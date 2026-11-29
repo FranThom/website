@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Actualització
 nav_order: 4
-translated_from: 656ff7668e57ae8b6183a2654c4943f046caba6a
+translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
 ---
 
 # Kubernetes
@@ -32,6 +32,7 @@ Prepara l'actualització de manera que puguis tornar enrere si alguna cosa va ma
 * **Llegeix el [registre de canvis](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md) del chart** per veure els canvis en els valors.
 * **Amb credencials generades** (`secrets.generate`), fes una còpia de seguretat del Secret `<release>-secrets`: `ENCRYPTION_SECRET` no es pot recuperar.
 * **Véns de la 7.2?** L'RTE del pod del servidor canvia de mode: consulta [De la 7.2 a la 7.3](#from-72-to-73).
+* **Véns de la 7.8?** L'RTE executa cada tasca en un pod propi: consulta [De la 7.8 a la 7.9](#from-78-to-79).
 
 ---
 
@@ -50,6 +51,17 @@ El chart 7.3.0 treu l'RTE que hi ha al costat de l'aplicació del mode database,
 
 Des de la 7.3.0 el chart també instal·la un Runner independent, amb `runner.enabled` (consulta
 [Un Runner a Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
+
+---
+
+## De la 7.8 a la 7.9
+
+El chart 7.9.0 executa l'RTE com a [RTE Runner](../rte/runner/) en Go, cada tasca en un pod propi (consulta
+[Tria la imatge de l'RTE](../installation/kubernetes.html#4-choose-the-rte-image)):
+
+* Fitxers del playbook al volum compartit: al seu repositori o a `containers.rte.podPerJob.mounts`
+* `containers.rte.podPerJob.enabled: false` manté l'RTE de Node, cada tasca al seu contenidor com abans
+* `keepOnUninstall` conserva els volums i les claus amb `helm uninstall`, consulta [Desinstal·lació](../installation/kubernetes.html#uninstalling)
 
 ---
 

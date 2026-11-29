@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: 升级
 nav_order: 4
-translated_from: 656ff7668e57ae8b6183a2654c4943f046caba6a
+translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
 ---
 
 # Kubernetes
@@ -32,6 +32,7 @@ translated_from: 656ff7668e57ae8b6183a2654c4943f046caba6a
 * **阅读 chart 的 [更新日志](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md)**，了解 values 的变化。
 * **使用生成的凭据时**（`secrets.generate`），请备份 `<release>-secrets` Secret：`ENCRYPTION_SECRET` 无法找回。
 * **从 7.2 升级？** server pod 中的 RTE 会改变模式：参见 [从 7.2 到 7.3](#from-72-to-73)。
+* **从 7.8 升级？** RTE 在各自独立的 pod 中运行每个作业：参见 [从 7.8 到 7.9](#from-78-to-79)。
 
 ---
 
@@ -50,6 +51,17 @@ chart 7.3.0 让应用旁边的 RTE 脱离数据库模式，该模式在 7.3.0 �
 
 从 7.3.0 起，chart 还可以通过 `runner.enabled` 单独安装一个运行器（参见
 [Kubernetes 上的运行器](../installation/kubernetes.html#a-runner-on-kubernetes)）。
+
+---
+
+## 从 7.8 到 7.9
+
+chart 7.9.0 以 Go 编写的 [RTE Runner](../rte/runner/) 运行 RTE，每个作业在独立的 pod 中运行（参见
+[选择 RTE 镜像](../installation/kubernetes.html#4-choose-the-rte-image)）：
+
+* playbook 从共享卷读取的文件须放入其仓库，或列在 `containers.rte.podPerJob.mounts` 中
+* `containers.rte.podPerJob.enabled: false` 保留 Node 的 RTE，每个作业像以前一样在其容器中运行
+* `keepOnUninstall` 在 `helm uninstall` 时保留卷和密钥，参见 [卸载](../installation/kubernetes.html#uninstalling)
 
 ---
 

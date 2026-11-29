@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: アップグレード
 nav_order: 4
-translated_from: 656ff7668e57ae8b6183a2654c4943f046caba6a
+translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
 ---
 
 # Kubernetes
@@ -32,6 +32,7 @@ Helm チャートで作成したインストールをアップグレードしま
 * values の変更点について **チャートの [変更履歴](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md) を読みます** 。
 * **生成された認証情報を使っている場合** （ `secrets.generate` ）は、 `<release>-secrets` Secret をバックアップしてください。 `ENCRYPTION_SECRET` は復元できません。
 * **7.2 から移行しますか?** サーバー Pod 内の RTE のモードが変わります。 [7.2 から 7.3 へ](#from-72-to-73) を参照してください。
+* **7.8 から移行しますか?** RTE は各ジョブを専用の Pod で実行します。 [7.8 から 7.9 へ](#from-78-to-79) を参照してください。
 
 ---
 
@@ -50,6 +51,17 @@ Helm チャートで作成したインストールをアップグレードしま
 
 7.3.0 以降、チャートは `runner.enabled` でランナーだけをインストールすることもできます（
 [Kubernetes 上のランナー](../installation/kubernetes.html#a-runner-on-kubernetes) を参照）。
+
+---
+
+## 7.8 から 7.9 へ
+
+チャート 7.9.0 では、RTE は Go の [RTE Runner](../rte/runner/) として各ジョブを専用の Pod で実行します（
+[RTE イメージを選ぶ](../installation/kubernetes.html#4-choose-the-rte-image) を参照）。
+
+* 共有ボリュームから読むプレイブックのファイルは、そのリポジトリか `containers.rte.podPerJob.mounts` に置きます
+* `containers.rte.podPerJob.enabled: false` にすると Node の RTE のまま、各ジョブはこれまでどおりそのコンテナーで動きます
+* `keepOnUninstall` は `helm uninstall` でボリュームと鍵を残します。 [アンインストール](../installation/kubernetes.html#uninstalling) を参照
 
 ---
 

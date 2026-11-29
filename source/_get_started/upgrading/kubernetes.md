@@ -31,6 +31,7 @@ Prepare the upgrade so that you can go back if something goes wrong:
 * **Read the chart's [changelog](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md)** for changes to the values.
 * **With generated credentials** (`secrets.generate`), back up the `<release>-secrets` Secret: `ENCRYPTION_SECRET` cannot be recovered.
 * **Coming from 7.2?** The RTE in the server pod changes mode: see [From 7.2 to 7.3](#from-72-to-73).
+* **Coming from 7.8?** The RTE runs each job in a pod of its own: see [From 7.8 to 7.9](#from-78-to-79).
 
 ---
 
@@ -49,6 +50,17 @@ Chart 7.3.0 moves the RTE next to the app out of database mode, deprecated in 7.
 
 The chart also installs a Runner on its own since 7.3.0, with `runner.enabled` (see
 [A Runner on Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
+
+---
+
+## From 7.8 to 7.9
+
+Chart 7.9.0 runs the RTE as the [RTE Runner](../rte/runner/) in Go, each job in a pod of its own (see
+[Choose the RTE image](../installation/kubernetes.html#4-choose-the-rte-image)):
+
+* A playbook's files on the shared volume go in its repository or in `containers.rte.podPerJob.mounts`
+* `containers.rte.podPerJob.enabled: false` keeps the Node RTE, every job in its container as before
+* `keepOnUninstall` keeps the volumes and the keys on `helm uninstall`, see [Uninstalling](../installation/kubernetes.html#uninstalling)
 
 ---
 

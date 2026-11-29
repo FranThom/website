@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Atualizar
 nav_order: 4
-translated_from: 656ff7668e57ae8b6183a2654c4943f046caba6a
+translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
 ---
 
 # Kubernetes
@@ -32,6 +32,7 @@ Prepare a atualização para poder voltar atrás se algo correr mal:
 * **Leia o [registo de alterações](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md) do chart** para ver as alterações aos valores.
 * **Com credenciais geradas** (`secrets.generate`), faça uma cópia de segurança do Secret `<release>-secrets`: o `ENCRYPTION_SECRET` não pode ser recuperado.
 * **Vem da 7.2?** O RTE no pod do servidor muda de modo: consulte [Da 7.2 para a 7.3](#from-72-to-73).
+* **Vem da 7.8?** O RTE executa cada tarefa num pod próprio: consulte [Da 7.8 para a 7.9](#from-78-to-79).
 
 ---
 
@@ -50,6 +51,17 @@ O chart 7.3.0 tira o RTE ao lado da aplicação do modo base de dados, descontin
 
 Desde a 7.3.0 o chart também instala um Runner sozinho, com `runner.enabled` (consulte
 [Um Runner em Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
+
+---
+
+## Da 7.8 para a 7.9
+
+O chart 7.9.0 executa o RTE como [RTE Runner](../rte/runner/) em Go, cada tarefa num pod próprio (consulte
+[Escolha a imagem do RTE](../installation/kubernetes.html#4-choose-the-rte-image)):
+
+* Ficheiros do playbook no volume partilhado: no seu repositório ou em `containers.rte.podPerJob.mounts`
+* `containers.rte.podPerJob.enabled: false` mantém o RTE em Node, cada tarefa no seu contentor como antes
+* `keepOnUninstall` mantém os volumes e as chaves no `helm uninstall`, consulte [Desinstalar](../installation/kubernetes.html#uninstalling)
 
 ---
 
