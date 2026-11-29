@@ -35,8 +35,7 @@ architecture of the machine that builds it: for arm64 hosts, build it on one, or
 
 ## Build your own RTE
 
-Build on `ansibleforms-rte-core` and add the collections and python libraries your playbooks use. This NetApp example is one of
-the Dockerfiles in [ansibleforms/rte](https://github.com/ansibleforms/rte/tree/main/examples):
+Build on `ansibleforms-rte-core` and add the collections and python libraries your playbooks use, as this NetApp one does:
 
 ```dockerfile
 FROM ghcr.io/ansibleforms/ansibleforms-rte-core:7
@@ -46,11 +45,13 @@ RUN ansible-galaxy collection install netapp.ontap -p /usr/share/ansible/collect
 
 The python environment and the collections folder belong to `node`, so these installs need no root. A layer that installs os
 packages switches to `USER root` for them and back to `USER node` at the end. To bring your own python and ansible, build on
-`ansibleforms-rte-base` (`Dockerfile.own-ansible` in the same folder).
+`ansibleforms-rte-base` instead, which has neither.
 
 Keep the image on the controller's release: `:7` follows the controller's `:7`. Collections and roles can also be mounted instead of baked in, at
 `/etc/ansible/collections` and `/etc/ansible/roles`. Then no rebuild is needed per change, but what runs depends on that volume;
 python libraries always go into the image. Baking everything in is reproducible and starts fast, which makes it the way for production.
+
+The Designer can also define such an image and build it for you: see [Build it in the Designer](#build-it-in-the-designer).
 
 ---
 

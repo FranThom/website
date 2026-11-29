@@ -3,7 +3,7 @@ layout: default
 title: Obrazy
 parent: RTE
 nav_order: 1
-translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
+translated_from: 0ab6690475734472631cbdbaae8e1ceb79ae5bcd
 ---
 
 # Obrazy RTE
@@ -36,8 +36,7 @@ architektury maszyny, która je buduje: dla hostów arm64 zbuduj je na takim ho�
 
 ## Zbuduj własne RTE
 
-Buduj na `ansibleforms-rte-core` i dodaj kolekcje i biblioteki pythona, których używają Twoje playbooki. Ten przykład dla NetApp to jeden z
-plików Dockerfile w [ansibleforms/rte](https://github.com/ansibleforms/rte/tree/main/examples):
+Buduj na `ansibleforms-rte-core` i dodaj kolekcje i biblioteki pythona swoich playbooków, tak jak ten Dockerfile dla NetApp:
 
 ```dockerfile
 FROM ghcr.io/ansibleforms/ansibleforms-rte-core:7
@@ -47,11 +46,13 @@ RUN ansible-galaxy collection install netapp.ontap -p /usr/share/ansible/collect
 
 Środowisko pythona i folder kolekcji należą do `node`, więc te instalacje nie wymagają roota. Warstwa, która instaluje pakiety
 systemowe, przełącza się na nie na `USER root`, a na końcu z powrotem na `USER node`. Aby użyć własnego pythona i ansible, buduj na
-`ansibleforms-rte-base` (`Dockerfile.own-ansible` w tym samym folderze).
+`ansibleforms-rte-base`, który nie ma żadnego z nich.
 
 Trzymaj obraz na wydaniu kontrolera: `:7` podąża za `:7` kontrolera. Kolekcje i role można też montować zamiast wbudowywać, w
 `/etc/ansible/collections` i `/etc/ansible/roles`. Wtedy żadna zmiana nie wymaga przebudowy, ale to, co działa, zależy od tego wolumenu;
 biblioteki pythona zawsze trafiają do obrazu. Wbudowanie wszystkiego jest powtarzalne i szybko startuje, dlatego to właściwa droga dla produkcji.
+
+Projektant też może zdefiniować taki obraz i zbudować go za Ciebie: zobacz [Zbuduj je w Projektancie](#build-it-in-the-designer).
 
 ---
 

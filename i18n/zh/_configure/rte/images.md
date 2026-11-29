@@ -3,7 +3,7 @@ layout: default
 title: 镜像
 parent: RTE
 nav_order: 1
-translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
+translated_from: 0ab6690475734472631cbdbaae8e1ceb79ae5bcd
 ---
 
 # RTE 镜像
@@ -36,8 +36,7 @@ RTE 分三层发布，每一层都基于前一层构建，标签与控制器相�
 
 ## 构建您自己的 RTE
 
-基于 `ansibleforms-rte-core` 构建，并添加您的 playbook 所用的集合和 python 库。这个 NetApp 示例是
-[ansibleforms/rte](https://github.com/ansibleforms/rte/tree/main/examples) 中的 Dockerfile 之一：
+基于 `ansibleforms-rte-core` 构建，并添加您的 playbook 所用的集合和 python 库，如下面这个 NetApp 的 Dockerfile：
 
 ```dockerfile
 FROM ghcr.io/ansibleforms/ansibleforms-rte-core:7
@@ -47,11 +46,13 @@ RUN ansible-galaxy collection install netapp.ontap -p /usr/share/ansible/collect
 
 python 环境和集合文件夹归 `node` 所有，因此这些安装不需要 root。安装操作系统
 软件包的层需要为此切换到 `USER root`，并在最后切换回 `USER node`。要使用您自己的 python 和 ansible，请基于
-`ansibleforms-rte-base` 构建（同一文件夹中的 `Dockerfile.own-ansible`）。
+`ansibleforms-rte-base` 构建，它两者都不包含。
 
 请让镜像与控制器的版本保持一致：`:7` 跟随控制器的 `:7`。集合和角色也可以挂载而不是打包进镜像，挂载到
 `/etc/ansible/collections` 和 `/etc/ansible/roles`。这样每次修改都无需重新构建，但运行的内容取决于该卷；
 python 库则始终要放进镜像。将所有内容打包进镜像可以复现且启动快，因此是生产环境的做法。
+
+设计器也可以定义并为您构建这样的镜像：请参阅 [在设计器中构建](#build-it-in-the-designer)。
 
 ---
 

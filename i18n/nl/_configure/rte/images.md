@@ -3,7 +3,7 @@ layout: default
 title: Images
 parent: RTE
 nav_order: 1
-translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
+translated_from: 0ab6690475734472631cbdbaae8e1ceb79ae5bcd
 ---
 
 # RTE-images
@@ -37,8 +37,7 @@ met `docker buildx build --platform linux/arm64`.
 
 ## Je eigen RTE bouwen
 
-Bouw op `ansibleforms-rte-core` en voeg de collecties en python-bibliotheken toe die je playbooks gebruiken. Dit NetApp-voorbeeld is een van
-de Dockerfiles in [ansibleforms/rte](https://github.com/ansibleforms/rte/tree/main/examples):
+Bouw op `ansibleforms-rte-core` en voeg de collecties en python-bibliotheken van je playbooks toe, zoals dit NetApp-Dockerfile:
 
 ```dockerfile
 FROM ghcr.io/ansibleforms/ansibleforms-rte-core:7
@@ -48,11 +47,13 @@ RUN ansible-galaxy collection install netapp.ontap -p /usr/share/ansible/collect
 
 De python-omgeving en de map met collecties zijn van `node`, dus deze installaties hebben geen root nodig. Een laag die os-pakketten
 installeert, schakelt daarvoor over naar `USER root` en aan het einde terug naar `USER node`. Bouw op
-`ansibleforms-rte-base` (`Dockerfile.own-ansible` in dezelfde map) om je eigen python en ansible mee te brengen.
+`ansibleforms-rte-base`, dat geen van beide heeft, om je eigen python en ansible mee te brengen.
 
 Houd de image op de release van de controller: `:7` volgt de `:7` van de controller. Collecties en rollen kunnen ook worden gekoppeld in plaats van ingebakken, op
 `/etc/ansible/collections` en `/etc/ansible/roles`. Dan is er per wijziging geen nieuwe build nodig, maar hangt wat er draait af van dat volume;
 python-bibliotheken gaan altijd in de image. Alles inbakken is reproduceerbaar en start snel, en is daarom de manier voor productie.
+
+De Designer kan zo'n image ook definiëren en voor je bouwen: zie [Bouw het in de Designer](#build-it-in-the-designer).
 
 ---
 

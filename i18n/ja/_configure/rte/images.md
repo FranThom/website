@@ -3,7 +3,7 @@ layout: default
 title: イメージ
 parent: RTE
 nav_order: 1
-translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
+translated_from: 0ab6690475734472631cbdbaae8e1ceb79ae5bcd
 ---
 
 # RTE イメージ
@@ -36,8 +36,7 @@ RTE は三つのレイヤーで公開されており、それぞれが前のも�
 
 ## 独自の RTE のビルド
 
-`ansibleforms-rte-core` の上に構築し、プレイブックが使うコレクションと python ライブラリを追加します。この NetApp の例は、
-[ansibleforms/rte](https://github.com/ansibleforms/rte/tree/main/examples) にある Dockerfile の一つです。
+`ansibleforms-rte-core` の上に構築し、プレイブックが使うコレクションと python ライブラリを追加します。NetApp 用の Dockerfile の例です。
 
 ```dockerfile
 FROM ghcr.io/ansibleforms/ansibleforms-rte-core:7
@@ -47,11 +46,13 @@ RUN ansible-galaxy collection install netapp.ontap -p /usr/share/ansible/collect
 
 python の環境とコレクションのフォルダーは `node` の所有なので、これらのインストールに root は不要です。OS のパッケージをインストールする
 レイヤーでは、そのために `USER root` に切り替え、最後に `USER node` に戻します。独自の python と ansible を使うには、
-`ansibleforms-rte-base` の上に構築します（同じフォルダーの `Dockerfile.own-ansible` ）。
+どちらも含まない `ansibleforms-rte-base` の上に構築します。
 
 イメージはコントローラーのリリースに合わせてください。 `:7` はコントローラーの `:7` に追従します。コレクションとロールは、組み込む代わりに
 `/etc/ansible/collections` と `/etc/ansible/roles` にマウントすることもできます。その場合は変更のたびにリビルドする必要はありませんが、実行されるものはそのボリュームに
 依存します。python ライブラリは常にイメージに含めます。すべてを組み込むと再現性があり起動も速いので、本番環境ではこの方法を使ってください。
+
+デザイナーでも、このようなイメージを定義してビルドできます。[デザイナーでビルドする](#build-it-in-the-designer) を参照してください。
 
 ---
 
