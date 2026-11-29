@@ -114,6 +114,26 @@ add its runner under **Connections > Runners**, type RTE, mode **Inbound**, as [
 
 ---
 
+## Host folders in the jobs
+
+From 7.9.0, like AWX's "Paths to expose to isolated jobs", `RTE_JOB_MOUNTS` gives every job's container folders or files of the host.
+
+It is a comma separated list of `host:container[:ro|rw]`, both paths absolute and read-only unless `rw`, for an `ansible.cfg`, roles,
+collections or python packages kept on the host. A Runner with a wrong entry does not start, and says which one:
+
+```bash
+-e RTE_JOB_MOUNTS=/app/dist/persistent/ansible/roles:/etc/ansible/roles,/app/dist/persistent/ssh:/home/node/.ssh
+```
+
+The first path is the Runner's own. In a container of the same engine, it finds its own mounts on the first job and gives the job the
+host's folder behind the mount that path is under: above, the folders of the `af-runner` volume. Run directly on a host, as
+[the binary](#the-binary) is, the Runner's paths are the host's.
+
+`PYTHONPATH`, when it is set on the Runner, reaches every job too, for python packages mounted this way. On Kubernetes the same setting
+mounts volumes of the Runner's pod instead (see [The Runner's volumes in the jobs](kubernetes.html#the-runners-volumes-in-the-jobs)).
+
+---
+
 ## The binary
 
 Each release of [ansibleforms/runner](https://github.com/ansibleforms/runner/releases) has static Linux binaries for amd64 and arm64.

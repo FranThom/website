@@ -88,9 +88,30 @@ The image brings python and ansible-core, and the collections and libraries the 
 one small binary, without Node.js or Python. Another of the [RTE images](../images.html), or one of your own with python and
 ansible-core, works too: build it as [Build your own RTE](../images.html#build-your-own-rte) shows.
 
-From 7.9.0 a job may run in another image: the one its form names with `executionEnvironment`, else the runner's **Default image**
-on [its page](../../runners/runner-page.html#an-rtes-settings), else `RTE_IMAGE`. A form names `rte-full`, `rte-core` or a runtime
-environment of the Designer with a successful build (see [Its runtime environment](../../forms/ansible.html#its-runtime-environment)).
+---
+
+## An image per job
+
+From 7.9.0 a job may run in another image, which the controller sends with the job and the Runner pulls before it starts the job.
+
+The image is the one its form names with `executionEnvironment`, else the runner's **Default image** on
+[its page](../../runners/runner-page.html#an-rtes-settings), else `RTE_IMAGE`. The controller offers only its allowed images: a form
+names `rte-full`, `rte-core` or a runtime environment of the Designer with a successful build (see
+[Its runtime environment](../../forms/ansible.html#its-runtime-environment)).
+
+Two settings of the Runner choose and limit the images its jobs run in:
+
+| Variable | What it does |
+|---|---|
+| `RTE_IMAGE` | The image of a job that names none (the runner page's **Default image** wins over it) |
+| `RTE_IMAGES_ALLOWED` | Patterns of the images a job may name, separated by commas, `*` for any text (`ghcr.io/myteam/*`); empty: any |
+
+The Runner trusts the controller with the playbooks it runs, so by default it takes any image the controller sends. `RTE_IMAGES_ALLOWED`
+adds a check on the Runner's side, for a controller that is shared or less trusted: a pattern matches the whole image, slashes included,
+and the Runner refuses a job whose image no pattern matches, naming the image.
+
+A private image is pulled with the login of its [registry](../../registries.html), sent sealed with the job, used for that one pull
+and never given to the job. On Kubernetes the jobs' pods pull with the secrets `RTE_IMAGE_PULL_SECRETS` names instead.
 
 ---
 

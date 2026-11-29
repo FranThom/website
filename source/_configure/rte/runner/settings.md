@@ -49,7 +49,8 @@ These say where and how its jobs run.
 | `RTE_IMAGE` | The image each job's container runs, with python and ansible-core in it (default `ghcr.io/ansibleforms/ansibleforms-rte-core:7`) |
 | `RTE_ENGINE` | `docker`, `podman` or `kubernetes`: what runs the jobs' containers (default `kubernetes` in a pod, else `docker`) |
 | `RTE_ENGINE_SOCKET` | The engine's socket (default `DOCKER_HOST` or `CONTAINER_HOST`, else `/var/run/docker.sock` or `/run/podman/podman.sock`) |
-| `RTE_JOB_MOUNTS` | Docker and Podman: folders or files every job's container gets, `source:container[:ro\|rw]` separated by commas, read-only unless `rw`. The source is the Runner's own path, the host's folder behind it when it runs in a container |
+| `RTE_IMAGES_ALLOWED` | The images a job may name, patterns separated by commas, `*` for any text (empty: any the controller sends; see [An image per job](./#an-image-per-job)) |
+| `RTE_JOB_MOUNTS` | Folders or files every job's container gets, `source:container[:ro\|rw]` separated by commas, read-only unless `rw`. The source is the Runner's own path: see [Host folders in the jobs](docker.html#host-folders-in-the-jobs), and on Kubernetes [The Runner's volumes in the jobs](kubernetes.html#the-runners-volumes-in-the-jobs) |
 | `PYTHONPATH` | Set on the Runner, it reaches every job too: for python libraries mounted with `RTE_JOB_MOUNTS` |
 
 `RTE_MAX_JOBS`, `RTE_FILES`, `RTE_CACHE_MB` and `RTE_DRAIN_SECONDS` can also be set on the runner's page, under the RTE tab, as for
@@ -66,6 +67,7 @@ These are read on the `kubernetes` engine only.
 | `RTE_NAMESPACE` | The namespace of the jobs' pods (default: the Runner's own) |
 | `RTE_RUNNER_IMAGE` | The Runner's own image, its binary copied into each job's pod (default: the image of its version) |
 | `RTE_IMAGE_PULL_SECRETS` | The image pull secrets of the jobs' pods, separated by commas |
+| `POD_NAME` | The Runner's own pod, whose volumes `RTE_JOB_MOUNTS` reads, set from the downward API (default: its host name) |
 
 ---
 

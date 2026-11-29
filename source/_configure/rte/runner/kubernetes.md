@@ -54,9 +54,9 @@ RoleBinding below. The jobs' pods take the release's `imagePullSecrets`. The cha
 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#installing-a-runner-on-its-own) has the rest.
 
 **What it gives, and what it doesn't yet.** Every job starts from a clean container, and from 7.9.0 a form can name the image its
-jobs run in (`executionEnvironment`). A job's pod mounts no volume: its playbook sees the files the job brings and what its image holds,
-not a volume's SSH key or vars files, so keep those in the image or give them as the form's credentials. The chart keeps the Node RTE
-in the server pod as its default until 8.0.0.
+jobs run in (`executionEnvironment`). A job's pod mounts no volume by default: its playbook sees the files the job brings and what its
+image holds. A volume's SSH key or vars files reach it through `RTE_JOB_MOUNTS`, as [The Runner's volumes in the jobs](#the-runners-volumes-in-the-jobs)
+shows, or live in the image or the form's credentials. The chart keeps the Node RTE in the server pod as its default until 8.0.0.
 
 ---
 
@@ -69,6 +69,7 @@ Without Helm, apply the Role yourself: the Runner's service account needs it on 
 | `pods` | create, get, list, patch, delete | Make a job's pod, follow it, stop it (its deadline lowered), remove it |
 | `pods/log` | get | Read the job's lines |
 | `pods/attach` | create, get | Write the job on the pod's stdin |
+| `persistentvolumeclaims` | get | Read a claim's access modes, for `RTE_JOB_MOUNTS` (its own pod is read with `pods` get) |
 
 [deploy/kubernetes-rbac.yaml](https://github.com/ansibleforms/runner/blob/main/deploy/kubernetes-rbac.yaml) makes the service
 account `af-runner`, that Role and its binding. Apply it in the namespace of the Runner and its jobs' pods:
@@ -122,3 +123,34 @@ spec:
 
 The claim `af-runner` is yours to make. The volume holds its spool and its files cache, so a restarted Runner finds its jobs' pods and reads on where it stopped.
 Private images take `RTE_IMAGE_PULL_SECRETS`, the names of the jobs' image pull secrets separated by commas.
+
+---
+
+## The Runner's volumes in the jobs
+
+From 7.9.0, `RTE_JOB_MOUNTS` gives every job's pod paths of the Runner's own volumes, as it gives host folders on [Docker](docker.html#host-folders-in-the-jobs).
+
+It takes the same `runner:job[:ro|rw]` entries, the first path on one of the Runner pod's volumes. Each job's pod mounts that volume at
+the second path, with a subPath for a folder below the Runner's mount, read-only unless `rw`. Give the Runner its own pod's name too:
+
+```yaml
+env:
+  - name: RTE_JOB_MOUNTS
+    value: /app/dist/persistent/ssh:/home/node/.ssh,/app/dist/persistent/vars:/vars
+  - name: POD_NAME
+    valueFrom: { fieldRef: { fieldPath: metadata.name } }
+```
+
+The Runner reads its own pod (`POD_NAME`, else its host name) and the claims of its volumes once, on the first job. The volume may be
+a persistentVolumeClaim, a secret or a configMap, and what each job's pod gets depends on it:
+
+| Volume | What the job's pod gets |
+|---|---|
+| A claim only `ReadWriteOnce` | The claim, the pod pinned to the Runner's node by a required node affinity |
+| A claim `ReadWriteMany` or `ReadOnlyMany` | The claim, on any node |
+| A secret or a configMap | The same secret or configMap, as the Runner's pod has it |
+
+The Runner's `fsGroup` goes to the jobs' pods with them, so their files read as they do for the Runner. A pod mounts only volumes of
+its own namespace, so with `RTE_JOB_MOUNTS` the jobs' pods stay in the Runner's: a Runner whose `RTE_NAMESPACE` names another does not start.
+
+A `ReadWriteOncePod` claim, an emptyDir, a hostPath or a mount with a subPathExpr cannot be shared, and the job fails, saying why.
