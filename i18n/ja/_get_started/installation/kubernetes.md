@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: インストール
 nav_order: 6
-translated_from: 86ca9c99a65359af4d7854ce6d57cf7277b6d71f
+translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
 ---
 
 # Kubernetes
@@ -19,7 +19,8 @@ Helm チャートで AnsibleForms とその MySQL データベースをインス
 
 Helm チャートは、AnsibleForms を MySQL とプレイブックを実行する RTE と一緒にデプロイします（ [values リファレンス](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md) を参照）。
 [インストーラー](installer.html) もいくつかの質問に答えるだけでこのチャートをインストールでき、インストーラーがインストールしていないリリースもアップグレードできます。同じ
-チャートで、別の場所で動いている AnsibleForms 用のランナーだけをインストールすることもできます（ [Kubernetes 上のランナー](#a-runner-on-kubernetes) を参照）。
+チャートで、別の場所で動いている AnsibleForms 用のランナーまたはビルダーだけをインストールすることもできます（ [Kubernetes 上のランナー](#a-runner-on-kubernetes)
+と [Kubernetes 上のビルダー](#a-builder-on-kubernetes) を参照）。
 
 ---
 
@@ -296,6 +297,68 @@ helm install runner1 ansibleforms/ansibleforms \
 
 **ジョブごとの Pod。** `runner.podPerJob.enabled` を指定すると、Pod は Node の RTE の代わりに Go の RTE Runner（`runner.podPerJob.image`）を実行し、
 各ジョブは `containers.rte.image` から専用の Pod で実行されます。[Kubernetes 上の RTE Runner](../rte/runner/kubernetes.html#with-helm) を参照してください。
+
+---
+
+## Kubernetes 上のビルダー
+
+`builder.enabled` を指定すると、チャートは [RTE ビルダー](../rte/builder.html) だけをインストールします。別の場所にインストールされた 7.9.0 以降の AnsibleForms が
+定義する RTE イメージをビルドし、それぞれのレジストリにプッシュします。ランナーと同じようにアプリに接続して 1 本の WebSocket を開いたままにするため、
+データベースも暗号化キーもインバウンドのポートも必要なく、アプリとレジストリへの外向きの経路だけが必要です。Pod には
+**privileged** の Pod Security レベルの Namespace が必要です（下の [Pod Security](#pod-security) を参照）。
+
+```bash
+kubectl create namespace builders
+kubectl label namespace builders pod-security.kubernetes.io/enforce=privileged
+helm install builder1 ansibleforms/ansibleforms \
+  --namespace builders \
+  --set builder.enabled=true \
+  --set builder.appUrl=https://forms.example.com \
+  --set builder.joinToken=afj_...
+```
+
+| 値 | 内容 |
+|---|---|
+| `builder.enabled` | ビルダーだけをインストールします。アプリ、MySQL、RTE、Service、Ingress はありません |
+| `builder.appUrl` | 利用者が開くアプリのアドレス。 `BASE_URL` があればそれも含めます（ `CONTROLLER_URL` ）。必須です |
+| `builder.name` | 参加するときのビルダー名（ `RTE_NAME` ）。空の場合はリリース名 |
+| `builder.joinToken` | アプリの API で作成した [参加トークン](../runners/registration.html#join-tokens) 。初回起動時に読み取られ、ビルダーをすぐに承認します |
+| `builder.appTlsVerify` | `false` にするとアプリの自己署名証明書を受け入れます（ `CONTROLLER_TLS_VERIFY=0` ）。信頼できる 1 つのネットワーク内でのみ使ってください |
+| `builder.token` 、 `builder.existingTokenSecret` | 16 文字以上の専用のトークン、またはそれを保持する Secret。空の場合は一度だけ生成され、 `<release>-keys` に保存されます |
+| `builder.buildkitHost` | ビルドに使う別の BuildKit（ `BUILDKIT_HOST` ）。空の場合は専用の rootless buildkitd |
+| `builder.image` | ビルダーのイメージ `ghcr.io/ansibleforms/ansibleforms-rte-builder` 。アプリのリリースに合わせてください |
+| `builder.resources` | CPU とメモリ。ビルドはビルダーの中で実行されるため、要求は 500m と 1Gi、上限は 4 CPU と 8Gi です |
+| `builder.storage` | スプール、ビルドのファイル、buildkitd のキャッシュ用のボリューム。50Gi、既定のクラス、 `ReadWriteOnce` |
+| `builder.env` | 環境変数。 `HTTPS_PROXY` 、 `NO_PROXY` 、 `NODE_EXTRA_CA_CERTS` 、 `LOG_LEVEL` など |
+
+レンダリングされるのは、レプリカ 1 つの Deployment `<release>-builder` 、そのボリューム、 `<release>-keys` Secret です。 `helm template` 、
+Argo CD、Flux では `builder.token` または `builder.existingTokenSecret` を設定してください。そこではチャートが生成したトークンを読み戻せません。
+`runner.enabled` と `builder.enabled` を同時に指定すると拒否されます。ランナーとビルダーは 2 つのリリースとしてインストールしてください。残りは
+[values リファレンス](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md) に記載されています。
+
+参加トークンがない場合、ビルダーは参加を求め、管理者が **接続 > ビルダー** で承認するまで待ちます。承認されると、
+自分の `RTE_TOKEN` でサインインします。 `<release>-keys` Secret はリリースと一緒に保持してください。ビルダーの役割と Kubernetes を選んだ場合、
+[インストーラー](installer.html#kubernetes) もこのビルダーモードをインストールします。
+
+確認するには、 `kubectl logs deploy/<release>-builder` に `dialing the controller at ...` と表示されること、アプリに迎え入れられると Pod が
+Ready になることを見ます。 `helm test` は、 `builder.appUrl` のアプリがビルダーの Namespace から応答することを確認します。
+
+### Pod Security
+
+ビルダーは専用の rootless buildkitd でビルドし、buildkitd はユーザー名前空間を作ります。Pod は uid 1000 で動き、root にも
+特権付きにもなりませんが、次の設定を使います。
+
+| 設定 | 理由 |
+|---|---|
+| `seccompProfile: Unconfined` | 既定のプロファイルは、buildkitd が作るユーザー名前空間を拒否します |
+| `appArmorProfile: Unconfined` | AppArmor のあるノードでは、ランタイムの AppArmor プロファイルがマウントを拒否します。Kubernetes 1.30 以降が必要です |
+| `allowPrivilegeEscalation: true` | newuidmap と newgidmap は、これがある場合にのみファイルケーパビリティを得ます |
+| `capabilities: drop ALL, add SETUID SETGID` | それらのファイルケーパビリティの 2 つのケーパビリティだけで、ほかにはありません |
+
+これらは **baseline** と **restricted** の Pod Security Standards に違反するため、Pod を受け入れるのは **privileged** の Namespace だけです。それ以外では
+ReplicaSet が `violates PodSecurity` を報告し、Pod は起動しません。Ubuntu 23.10 以降のノードは、AppArmor で非特権のユーザー名前空間も制限します。
+ビルダーを実行するノードで `kernel.apparmor_restrict_unprivileged_userns=0` を設定してください。 `builder.buildkitHost` で到達できる BuildKit を
+指定した場合、ビルダーは buildkitd を起動せず、Pod は **restricted** の要件どおりに動きます。
 
 ---
 

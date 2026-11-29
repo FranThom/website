@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 55830463d7134c2c7ea776065b82a1aa8c2ba678
+translated_from: 2f29dfbe28566b05acf7706ee6ce39d3e2f75dab
 ---
 
 # Installation
@@ -26,7 +26,7 @@ AnsibleForms unterstützt mehrere Installationsmethoden, jede auf einer eigenen 
 
 | Seite | Was sie behandelt |
 |---|---|
-| [Installer](installer.html) | Ein Befehl, der einen Controller oder einen Runner auf Docker, Podman, Kubernetes oder nativ installiert und ihn danach aktualisiert und sichert |
+| [Installer](installer.html) | Ein Befehl, der einen Controller, einen Runner oder einen Builder auf Docker, Podman, Kubernetes oder nativ installiert und ihn danach aktualisiert und sichert |
 | [Nativ](native.html) | Die Installation des Installers ohne Container: Node.js, MariaDB und Ansible auf dem Server, AnsibleForms als systemd-Dienste |
 | [Docker](docker.html) | MySQL installieren und das fertige Docker-Image mit den nötigen Umgebungsvariablen starten |
 | [Docker Compose](docker-compose.html) | Das [docker-compose-Projekt](https://github.com/ansibleforms/docker) herunterladen und mit docker-compose sowohl MySQL als auch AnsibleForms starten |

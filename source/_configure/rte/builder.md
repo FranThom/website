@@ -33,16 +33,32 @@ A builder needs a controller with runtime environments, AnsibleForms 7.9.0 or la
 
 ---
 
-## Before you start
+## Installing it
 
-A builder dials the controller and the registries it pushes to; nothing needs to reach it.
+A builder dials the controller and the registries it pushes to; nothing needs to reach it. Install it one of three ways:
 
-1. Open **Settings > Connections > Builders** and click **New**: give the builder a name, then choose its **Credential**, an RTE
-   token credential (**New credential** under the list makes one, with a token of at least 16 characters).
-2. Start the builder with that name as `RTE_NAME` and that credential's token as `RTE_TOKEN`: it connects at once.
+| How | Where it is described |
+|---|---|
+| The installer | [A Builder](../installation/installer.html#a-builder): `--role builder`, on Docker, Podman or Kubernetes, never directly on the server |
+| The Helm chart | [A Builder on Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes): the chart's builder mode, `builder.enabled` |
+| By hand | [Docker](#docker), [Docker Compose](#docker-compose) or [Podman](#podman) below |
 
-A builder started without one asks to join instead: an admin approves it in the notice above the list, or a join token
-(`RTE_JOIN_TOKEN`) approves it the first time.
+The installer and the chart give the builder a token of their own and let it ask to join, or join with a join token: see
+[Joining the controller](#joining-the-controller).
+
+---
+
+## Joining the controller
+
+The controller lets a builder in one of three ways, as it does a [Runner](../runners/registration.html).
+
+| Way | How |
+|---|---|
+| Added first | Open **Settings > Connections > Builders** and click **New**: give it a name and an RTE token credential (**New credential** under the list makes one, with a token of at least 16 characters). Start the builder with that name as `RTE_NAME` and the credential's token as `RTE_TOKEN`: it connects at once |
+| Approved by an admin | Started with a name and a token of its own, the builder asks to join and waits. An admin approves it in the notice above the list under **Builders**, after checking that the fingerprint shown is the one the installer printed |
+| With a join token | A [join token](../runners/registration.html#join-tokens), made with `POST /api/v2/runner/jointoken` (`maxUses: 1` for one builder), given as `RTE_JOIN_TOKEN`: it approves the builder the first time. Then it signs in with its own `RTE_TOKEN` |
+
+Once approved, the builder signs in with its own `RTE_TOKEN`, which the controller keeps in its credential: keep that token with the builder.
 
 ---
 
@@ -58,6 +74,9 @@ docker run -d --name af-builder --restart unless-stopped \
   -v af-builder:/home/node/work \
   ghcr.io/ansibleforms/ansibleforms-rte-builder:7
 ```
+
+For a builder that asks to join, give it a token of its own of at least 16 characters as `RTE_TOKEN`, and `RTE_JOIN_TOKEN` to be
+approved at once. The builder's [README](https://github.com/ansibleforms/builder#readme) holds the same command.
 
 ---
 
@@ -83,6 +102,30 @@ volumes:
 
 ---
 
+## Podman
+
+Podman as root runs the builder with the same command as Docker, `podman run` in place of `docker run`.
+
+Rootless Podman needs two more options: `--user 0` and `--privileged`.
+
+```bash
+podman run -d --name af-builder --restart unless-stopped --user 0 --privileged \
+  --security-opt seccomp=unconfined --security-opt apparmor=unconfined \
+  -e CONTROLLER_URL=https://forms.example.com \
+  -e RTE_NAME=builder-1 -e RTE_TOKEN=<its credential's token> \
+  -v af-builder:/home/node/work \
+  ghcr.io/ansibleforms/ansibleforms-rte-builder:7
+```
+
+A rootless container already lives in a user namespace, where rootlesskit cannot map the image's subordinate ids again. So the builder
+runs as the container's root and starts its buildkitd directly. That root is the host user's own unprivileged id, and `--privileged`
+grants capabilities only inside that user's namespace: the container gets no more on the host than the user who runs it already has.
+Its buildkitd then uses the `overlayfs` snapshotter on the work volume; `BUILDKIT_SNAPSHOTTER` names another one (`native` works
+anywhere but is slow, `fuse-overlayfs` needs `--device /dev/fuse`). The [installer](../installation/installer.html#a-builder) writes
+these options itself under rootless Podman.
+
+---
+
 ## amd64 and arm64
 
 A runtime environment's `arch` says what it is built for: `all` (the default) makes one image for amd64 and arm64.
@@ -100,10 +143,11 @@ a package that has no wheel for that architecture. Without QEMU, a build that ne
 
 ## Kubernetes
 
-A Deployment with one replica per builder, in a pod whose security context allows its user namespaces.
+The Helm chart's builder mode runs one builder per release: see [A Builder on Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes).
 
-Where those options are not allowed, run BuildKit as its own service (the BuildKit project's Helm chart or manifests)
-and point the builder at it with `BUILDKIT_HOST=tcp://buildkitd:1234`: the builder then needs no special option.
+Its pod needs a namespace at the **privileged** Pod Security level, for its user namespaces. Where that is not allowed, run BuildKit
+as its own service (the BuildKit project's Helm chart or manifests) and point the builder at it with `BUILDKIT_HOST=tcp://buildkitd:1234`
+(`builder.buildkitHost`): the builder then needs no special option, and its pod runs as the **restricted** level asks.
 
 ---
 
@@ -119,6 +163,7 @@ Each setting is an environment variable of the builder's container; only the fir
 | `RTE_JOIN_TOKEN` | Only for a builder not added in **New**: a join token that approves it the first time |
 | `CONTROLLER_TLS_VERIFY` | `0` accepts the controller's self-signed certificate, in one trusted network only |
 | `BUILDKIT_HOST` | Another BuildKit to build with; empty, its own rootless one |
+| `BUILDKIT_SNAPSHOTTER` | Under rootless Podman only: its buildkitd's snapshotter (`overlayfs`), `native` or `fuse-overlayfs` |
 | `BUILDER_WORK_PATH` | Its spool, its builds' files and BuildKit's cache (`/home/node/work`) |
 | `HTTPS_PROXY`, `NO_PROXY` | The proxy it dials the controller through |
 | `PORT` | Its `/live` and `/ready` (8000) |
@@ -132,7 +177,8 @@ The builder's log says why it cannot start or join; a build's own errors are in 
 
 | What you see | What to check |
 |---|---|
-| `buildkitd stopped`, `failed to setup UID/GID map` | Run it with the two security options, or set `BUILDKIT_HOST` |
+| `buildkitd stopped`, `failed to setup UID/GID map` | Run it with the two security options, or set `BUILDKIT_HOST`. Under rootless Podman, add `--user 0 --privileged` |
+| `violates PodSecurity`, no pod starts | Its namespace is not at the **privileged** level: label it, or set `builder.buildkitHost` |
 | A dial refused with 401 | Its `RTE_NAME` or `RTE_TOKEN` is not the builder's name and its credential's token, or the join token is used up, expired or revoked |
 | A dial refused with 409 | A runner, not a builder, has its name: set another `RTE_NAME` |
 | `waiting for an admin to approve it` | Approve it in **Settings > Connections > Builders** |

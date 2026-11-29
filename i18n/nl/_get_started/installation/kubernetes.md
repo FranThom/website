@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Installatie
 nav_order: 6
-translated_from: 86ca9c99a65359af4d7854ce6d57cf7277b6d71f
+translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
 ---
 
 # Kubernetes
@@ -19,7 +19,8 @@ Installeer AnsibleForms en de bijbehorende MySQL-database met de Helm-chart
 
 De Helm-chart deployt AnsibleForms met MySQL en de RTE die de playbooks uitvoert (zie de [referentie van de values](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md)).
 Het [installatieprogramma](installer.html) installeert de chart ook, op basis van een paar vragen, en upgradet een release die het niet zelf heeft geïnstalleerd. Dezelfde
-chart installeert ook een losse Runner, voor een AnsibleForms dat elders draait (zie [Een Runner op Kubernetes](#a-runner-on-kubernetes)).
+chart installeert ook een losse Runner of Builder, voor een AnsibleForms dat elders draait (zie [Een Runner op Kubernetes](#a-runner-on-kubernetes)
+en [Een Builder op Kubernetes](#a-builder-on-kubernetes)).
 
 ---
 
@@ -296,6 +297,68 @@ meldt hij zich aan met zijn eigen `RTE_TOKEN`, bewaard in de Secret `<release>-k
 
 **Een pod per job.** Met `runner.podPerJob.enabled` voert de pod de RTE Runner in Go (`runner.podPerJob.image`) uit in plaats van de Node-RTE,
 en elke job draait in een eigen pod uit `containers.rte.image`. Zie [De RTE Runner op Kubernetes](../rte/runner/kubernetes.html#with-helm).
+
+---
+
+## Een Builder op Kubernetes
+
+Met `builder.enabled` installeert de chart alleen de [RTE-builder](../rte/builder.html), die de RTE-images bouwt die een AnsibleForms dat
+elders is geïnstalleerd definieert, vanaf 7.9.0, en ze naar hun registry pusht. Hij belt de app aan zoals een Runner en houdt één WebSocket
+open, dus hij heeft geen database, geen versleutelingssleutel en geen inkomende poort nodig, alleen zijn weg naar buiten naar de app en de registries. Zijn pod heeft
+een namespace op het Pod Security-niveau **privileged** nodig (zie [Pod Security](#pod-security) hieronder):
+
+```bash
+kubectl create namespace builders
+kubectl label namespace builders pod-security.kubernetes.io/enforce=privileged
+helm install builder1 ansibleforms/ansibleforms \
+  --namespace builders \
+  --set builder.enabled=true \
+  --set builder.appUrl=https://forms.example.com \
+  --set builder.joinToken=afj_...
+```
+
+| Waarde | Wat het doet |
+|---|---|
+| `builder.enabled` | Installeert alleen de builder: geen app, geen MySQL, geen RTE, geen Service, geen Ingress |
+| `builder.appUrl` | Het adres van de app zoals mensen het openen, met de eventuele `BASE_URL` (`CONTROLLER_URL`). Verplicht |
+| `builder.name` | De buildernaam waarmee hij aansluit (`RTE_NAME`). Leeg: de naam van de release |
+| `builder.joinToken` | Een [jointoken](../runners/registration.html#join-tokens) gemaakt met de API van de app, gelezen bij de eerste start om de builder meteen goed te keuren |
+| `builder.appTlsVerify` | `false` accepteert het zelfondertekende certificaat van de app (`CONTROLLER_TLS_VERIFY=0`), alleen binnen één vertrouwd netwerk |
+| `builder.token`, `builder.existingTokenSecret` | Zijn eigen token, 16 tekens of meer, of een Secret die het bevat. Leeg: één keer gegenereerd en bewaard in `<release>-keys` |
+| `builder.buildkitHost` | Een andere BuildKit om mee te bouwen (`BUILDKIT_HOST`). Leeg: zijn eigen rootless buildkitd |
+| `builder.image` | De image van de builder, `ghcr.io/ansibleforms/ansibleforms-rte-builder`: houd hem op de release van de app |
+| `builder.resources` | Zijn CPU en geheugen: 500m en 1Gi gevraagd, hoogstens 4 CPU's en 8Gi, omdat de builds erin draaien |
+| `builder.storage` | Zijn volume voor zijn spool, de bestanden van zijn builds en de cache van buildkitd: 50Gi, de standaardklasse, `ReadWriteOnce` |
+| `builder.env` | Zijn omgeving, zoals `HTTPS_PROXY`, `NO_PROXY`, `NODE_EXTRA_CA_CERTS` of `LOG_LEVEL` |
+
+Hij rendert één Deployment, `<release>-builder`, met één replica, zijn volume en de Secret `<release>-keys`. Zet onder `helm template`,
+Argo CD of Flux `builder.token` of `builder.existingTokenSecret`: de chart kan daar een gegenereerd token niet teruglezen.
+`runner.enabled` en `builder.enabled` worden samen geweigerd: installeer een Runner en een builder als twee releases. De
+[referentie van de values](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md) noemt de rest.
+
+Zonder jointoken vraagt de builder om aan te sluiten en wacht hij tot een beheerder hem goedkeurt onder **Verbindingen > Builders**. Eenmaal goedgekeurd
+meldt hij zich aan met zijn eigen `RTE_TOKEN`: bewaar de Secret `<release>-keys` samen met de release. Het [installatieprogramma](installer.html#kubernetes)
+installeert deze buildermodus ook, als je de rol Builder en Kubernetes kiest.
+
+Om hem te controleren zegt `kubectl logs deploy/<release>-builder` `dialing the controller at ...`, en de pod wordt Ready zodra de app hem
+verwelkomd heeft. `helm test` controleert dat de app op `builder.appUrl` antwoordt vanuit de namespace van de builder.
+
+### Pod Security
+
+De builder bouwt met een eigen rootless buildkitd, die user namespaces maakt. Zijn pod draait als uid 1000, nooit als root en
+nooit privileged, maar met deze instellingen:
+
+| Instelling | Waarom |
+|---|---|
+| `seccompProfile: Unconfined` | Het standaardprofiel weigert de user namespace die buildkitd maakt |
+| `appArmorProfile: Unconfined` | Het AppArmor-profiel van de runtime weigert zijn mounts, op nodes met AppArmor. Vereist Kubernetes 1.30 of later |
+| `allowPrivilegeEscalation: true` | newuidmap en newgidmap krijgen hun file capabilities alleen hiermee |
+| `capabilities: drop ALL, add SETUID SETGID` | De twee capabilities van die file capabilities, geen andere |
+
+Ze breken de Pod Security Standards **baseline** en **restricted**, dus alleen een namespace op **privileged** laat de pod toe; elders
+meldt zijn ReplicaSet `violates PodSecurity` en start er geen pod. Nodes op Ubuntu 23.10 of later beperken ook unprivileged user namespaces
+via AppArmor: zet `kernel.apparmor_restrict_unprivileged_userns=0` op de nodes die de builder draaien. Als `builder.buildkitHost`
+in plaats daarvan een BuildKit noemt die hij bereikt, start de builder geen buildkitd, en draait zijn pod zoals **restricted** vraagt.
 
 ---
 

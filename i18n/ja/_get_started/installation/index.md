@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 55830463d7134c2c7ea776065b82a1aa8c2ba678
+translated_from: 2f29dfbe28566b05acf7706ee6ce39d3e2f75dab
 ---
 
 # インストール
@@ -26,7 +26,7 @@ AnsibleForms はいくつかのインストール方法に対応しており、�
 
 | ページ | 内容 |
 |---|---|
-| [インストーラー](installer.html) | 1 つのコマンドでコントローラーまたはランナーを Docker、Podman、Kubernetes、またはネイティブにインストールし、その後のアップグレードとバックアップも行います |
+| [インストーラー](installer.html) | 1 つのコマンドでコントローラー、ランナー、ビルダーのいずれかを Docker、Podman、Kubernetes、またはネイティブにインストールし、その後のアップグレードとバックアップも行います |
 | [ネイティブ](native.html) | コンテナーを使わないインストーラーのインストール。サーバーに Node.js、MariaDB、Ansible を入れ、AnsibleForms を systemd サービスとして動かします |
 | [Docker](docker.html) | MySQL をインストールし、必要な環境変数を指定してビルド済みの Docker イメージを実行します |
 | [Docker Compose](docker-compose.html) | [docker-compose プロジェクト](https://github.com/ansibleforms/docker) をダウンロードし、docker-compose で MySQL と AnsibleForms の両方を起動します |

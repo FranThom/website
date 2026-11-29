@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 55830463d7134c2c7ea776065b82a1aa8c2ba678
+translated_from: 2f29dfbe28566b05acf7706ee6ce39d3e2f75dab
 ---
 
 # 安装
@@ -26,7 +26,7 @@ AnsibleForms 支持多种安装方式，每种方式都有单独的页面介绍�
 
 | 页面 | 内容 |
 |---|---|
-| [安装程序](installer.html) | 一条命令即可在 Docker、Podman、Kubernetes 上或以原生方式安装控制器或运行器，之后还能升级和备份 |
+| [安装程序](installer.html) | 一条命令即可在 Docker、Podman、Kubernetes 上或以原生方式安装控制器、运行器或构建器，之后还能升级和备份 |
 | [原生安装](native.html) | 不使用容器的安装程序安装：服务器上运行 Node.js、MariaDB 和 Ansible，AnsibleForms 作为 systemd 服务运行 |
 | [Docker](docker.html) | 安装 MySQL，并使用所需的环境变量运行预构建的 Docker 镜像 |
 | [Docker Compose](docker-compose.html) | 下载 [docker-compose 项目](https://github.com/ansibleforms/docker)，用 docker-compose 同时启动 MySQL 和 AnsibleForms |

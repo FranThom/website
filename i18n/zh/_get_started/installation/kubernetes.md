@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: 安装
 nav_order: 6
-translated_from: 86ca9c99a65359af4d7854ce6d57cf7277b6d71f
+translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
 ---
 
 # Kubernetes
@@ -19,7 +19,8 @@ translated_from: 86ca9c99a65359af4d7854ce6d57cf7277b6d71f
 
 Helm chart 会部署 AnsibleForms、MySQL 以及运行 playbook 的 RTE（参见 [values 参考](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md)）。
 [安装程序](installer.html) 也能根据几个问题安装该 chart，并能升级不是由它安装的 release。同一个
-chart 还可以单独安装一个运行器，供运行在别处的 AnsibleForms 使用（参见 [Kubernetes 上的运行器](#a-runner-on-kubernetes)）。
+chart 还可以单独安装一个运行器或构建器，供运行在别处的 AnsibleForms 使用（参见 [Kubernetes 上的运行器](#a-runner-on-kubernetes)
+和 [Kubernetes 上的构建器](#a-builder-on-kubernetes)）。
 
 ---
 
@@ -296,6 +297,67 @@ helm install runner1 ansibleforms/ansibleforms \
 
 **每个作业一个 Pod。** 设置 `runner.podPerJob.enabled` 后，Pod 运行 Go 的 RTE Runner（`runner.podPerJob.image`）而不是 Node 的 RTE，
 每个作业从 `containers.rte.image` 在自己的 Pod 中运行。参见 [Kubernetes 上的 RTE Runner](../rte/runner/kubernetes.html#with-helm)。
+
+---
+
+## Kubernetes 上的构建器
+
+设置 `builder.enabled` 后，chart 只安装 [RTE 构建器](../rte/builder.html)，它为安装在别处的 AnsibleForms（7.9.0 起）构建其定义的
+RTE 镜像，并推送到各自的镜像仓库。它像运行器一样主动连接应用并保持一条 WebSocket 连接，因此不需要数据库、加密密钥或入站端口，
+只需要能出站访问应用和镜像仓库。它的 pod 需要一个处于 **privileged** Pod Security 级别的 namespace（参见下文 [Pod Security](#pod-security)）：
+
+```bash
+kubectl create namespace builders
+kubectl label namespace builders pod-security.kubernetes.io/enforce=privileged
+helm install builder1 ansibleforms/ansibleforms \
+  --namespace builders \
+  --set builder.enabled=true \
+  --set builder.appUrl=https://forms.example.com \
+  --set builder.joinToken=afj_...
+```
+
+| 值 | 作用 |
+|---|---|
+| `builder.enabled` | 只安装构建器：没有应用、MySQL、RTE、Service 和 Ingress |
+| `builder.appUrl` | 用户打开应用时的地址，如有 `BASE_URL` 也要包含（`CONTROLLER_URL`）。必填 |
+| `builder.name` | 它加入时使用的构建器名称（`RTE_NAME`）。为空时使用 release 名称 |
+| `builder.joinToken` | 通过应用的 API 生成的 [加入令牌](../runners/registration.html#join-tokens)，首次启动时读取，用于立即批准构建器 |
+| `builder.appTlsVerify` | `false` 表示接受应用的自签名证书（`CONTROLLER_TLS_VERIFY=0`），仅限在可信网络内使用 |
+| `builder.token`、`builder.existingTokenSecret` | 它自己的令牌，至少 16 个字符，或保存该令牌的 Secret。为空时生成一次并保存在 `<release>-keys` 中 |
+| `builder.buildkitHost` | 用于构建的另一个 BuildKit（`BUILDKIT_HOST`）。为空时使用它自己的 rootless buildkitd |
+| `builder.image` | 构建器的镜像 `ghcr.io/ansibleforms/ansibleforms-rte-builder`：请让它与应用的版本保持一致 |
+| `builder.resources` | 它的 CPU 和内存：请求 500m 和 1Gi，最多 4 个 CPU 和 8Gi，因为构建在它内部运行 |
+| `builder.storage` | 用于其队列、构建文件和 buildkitd 缓存的卷：50Gi、默认存储类、`ReadWriteOnce` |
+| `builder.env` | 它的环境变量，例如 `HTTPS_PROXY`、`NO_PROXY`、`NODE_EXTRA_CA_CERTS` 或 `LOG_LEVEL` |
+
+它渲染一个单副本的 Deployment `<release>-builder`、它的卷以及 `<release>-keys` Secret。在 `helm template`、
+Argo CD 或 Flux 下，请设置 `builder.token` 或 `builder.existingTokenSecret`：在那里 chart 无法读回生成的令牌。
+`runner.enabled` 和 `builder.enabled` 不能同时设置：请把运行器和构建器作为两个 release 安装。
+[values 参考](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md) 列出了其余选项。
+
+没有加入令牌时，构建器会请求加入，并等待管理员在 **连接 > 构建器** 下批准。获批后，它
+使用自己的 `RTE_TOKEN` 登录：请让 `<release>-keys` Secret 与 release 一起保留。当您选择构建器角色和 Kubernetes 时，
+[安装程序](installer.html#kubernetes) 也会安装这种 builder 模式。
+
+要检查它，`kubectl logs deploy/<release>-builder` 会显示 `dialing the controller at ...`，应用接纳它之后 pod 会变为 Ready。
+`helm test` 检查 `builder.appUrl` 上的应用能否从构建器的 namespace 访问。
+
+### Pod Security
+
+构建器使用它自己的 rootless buildkitd 进行构建，buildkitd 会创建用户命名空间。它的 pod 以 uid 1000 运行，从不以 root
+运行，也从不是特权的，但使用以下设置：
+
+| 设置 | 原因 |
+|---|---|
+| `seccompProfile: Unconfined` | 默认配置文件会拒绝 buildkitd 创建的用户命名空间 |
+| `appArmorProfile: Unconfined` | 在启用 AppArmor 的节点上，运行时的 AppArmor 配置文件会拒绝它的挂载。需要 Kubernetes 1.30 或更高版本 |
+| `allowPrivilegeEscalation: true` | 只有设置它，newuidmap 和 newgidmap 才能获得其文件权能 |
+| `capabilities: drop ALL, add SETUID SETGID` | 正是那些文件权能所需的两个权能，没有其他 |
+
+它们违反 **baseline** 和 **restricted** Pod Security Standards，因此只有 **privileged** 级别的 namespace 才会接纳该 pod；在其他地方，
+它的 ReplicaSet 会报告 `violates PodSecurity`，且没有 pod 启动。Ubuntu 23.10 或更高版本的节点还会通过 AppArmor 限制非特权用户命名空间：
+请在运行构建器的节点上设置 `kernel.apparmor_restrict_unprivileged_userns=0`。当 `builder.buildkitHost` 指向一个它能访问的 BuildKit 时，
+构建器不启动 buildkitd，它的 pod 可以按 **restricted** 的要求运行。
 
 ---
 

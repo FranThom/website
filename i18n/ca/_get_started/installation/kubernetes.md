@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instal·lació
 nav_order: 6
-translated_from: 86ca9c99a65359af4d7854ce6d57cf7277b6d71f
+translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
 ---
 
 # Kubernetes
@@ -19,7 +19,8 @@ Instal·la AnsibleForms i la seva base de dades MySQL amb el chart de Helm
 
 El chart de Helm desplega AnsibleForms amb MySQL i l'RTE que executa els playbooks (consulta la [referència de values](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md)).
 L'[instal·lador](installer.html) també instal·la el chart, a partir d'unes quantes preguntes, i actualitza una release que no ha instal·lat ell. El mateix
-chart també instal·la un Runner independent, per a un AnsibleForms que s'executa en un altre lloc (consulta [Un Runner a Kubernetes](#a-runner-on-kubernetes)).
+chart també instal·la un Runner o un Builder independent, per a un AnsibleForms que s'executa en un altre lloc (consulta [Un Runner a Kubernetes](#a-runner-on-kubernetes)
+i [Un Builder a Kubernetes](#a-builder-on-kubernetes)).
 
 ---
 
@@ -296,6 +297,68 @@ s'autentica amb el seu propi `RTE_TOKEN`, desat al Secret `<release>-keys`: cons
 
 **Un pod per tasca.** Amb `runner.podPerJob.enabled` el pod executa l'RTE Runner en Go (`runner.podPerJob.image`) en lloc de l'RTE de Node,
 i cada tasca s'executa en un pod propi a partir de `containers.rte.image`. Vegeu [L'RTE Runner a Kubernetes](../rte/runner/kubernetes.html#with-helm).
+
+---
+
+## Un Builder a Kubernetes
+
+Amb `builder.enabled`, el chart només instal·la el [builder RTE](../rte/builder.html), que construeix les imatges RTE que defineix un AnsibleForms
+instal·lat en un altre lloc, des de la 7.9.0, i les puja al seu registre. Truca a l'aplicació com ho fa un Runner i hi manté un WebSocket obert, així
+que no necessita cap base de dades, cap clau de xifratge ni cap port entrant, només la seva sortida cap a l'aplicació i cap als registres. El seu pod
+necessita un namespace al nivell **privileged** de Pod Security (consulta [Pod Security](#pod-security) més avall):
+
+```bash
+kubectl create namespace builders
+kubectl label namespace builders pod-security.kubernetes.io/enforce=privileged
+helm install builder1 ansibleforms/ansibleforms \
+  --namespace builders \
+  --set builder.enabled=true \
+  --set builder.appUrl=https://forms.example.com \
+  --set builder.joinToken=afj_...
+```
+
+| Valor | Què fa |
+|---|---|
+| `builder.enabled` | Instal·la només el builder: sense aplicació, sense MySQL, sense RTE, sense Service, sense Ingress |
+| `builder.appUrl` | L'adreça de l'aplicació tal com l'obre la gent, amb el seu `BASE_URL` si n'hi ha (`CONTROLLER_URL`). Obligatori |
+| `builder.name` | El nom de builder amb què s'uneix (`RTE_NAME`). Buit: el nom de la release |
+| `builder.joinToken` | Un [token d'unió](../runners/registration.html#join-tokens) creat amb l'API de l'aplicació, que es llegeix en el primer inici per aprovar el builder a l'instant |
+| `builder.appTlsVerify` | `false` accepta el certificat autosignat de l'aplicació (`CONTROLLER_TLS_VERIFY=0`), només dins d'una xarxa de confiança |
+| `builder.token`, `builder.existingTokenSecret` | El seu propi token, de 16 caràcters o més, o un Secret que el conté. Buit: generat una vegada i desat a `<release>-keys` |
+| `builder.buildkitHost` | Un altre BuildKit amb què construir (`BUILDKIT_HOST`). Buit: el seu propi buildkitd rootless |
+| `builder.image` | La imatge del builder, `ghcr.io/ansibleforms/ansibleforms-rte-builder`: mantén-la a la versió de l'aplicació |
+| `builder.resources` | La seva CPU i memòria: 500m i 1Gi sol·licitats, 4 CPU i 8Gi com a màxim, ja que les construccions s'executen a dins |
+| `builder.storage` | El seu volum per a la seva cua, els fitxers de les seves construccions i la memòria cau de buildkitd: 50Gi, la classe predeterminada, `ReadWriteOnce` |
+| `builder.env` | El seu entorn, com ara `HTTPS_PROXY`, `NO_PROXY`, `NODE_EXTRA_CA_CERTS` o `LOG_LEVEL` |
+
+Renderitza un Deployment, `<release>-builder`, amb una rèplica, el seu volum i el Secret `<release>-keys`. Amb `helm template`,
+Argo CD o Flux, defineix `builder.token` o `builder.existingTokenSecret`: allà el chart no pot tornar a llegir un token generat.
+`runner.enabled` i `builder.enabled` junts es rebutgen: instal·la un Runner i un builder com a dues releases. La
+[referència de values](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md) llista la resta.
+
+Sense token d'unió, el builder demana unir-se i espera fins que un administrador l'aprova a **Connexions > Builders**. Un cop aprovat,
+s'autentica amb el seu propi `RTE_TOKEN`: conserva el Secret `<release>-keys` amb la release. L'[instal·lador](installer.html#kubernetes)
+també instal·la aquest mode builder, quan tries el rol Builder i Kubernetes.
+
+Per comprovar-lo, `kubectl logs deploy/<release>-builder` diu `dialing the controller at ...`, i el pod passa a Ready un cop l'aplicació
+l'ha acollit. `helm test` comprova que l'aplicació a `builder.appUrl` respon des del namespace del builder.
+
+### Pod Security
+
+El builder construeix amb un buildkitd rootless propi, que crea espais de noms d'usuari. El seu pod s'executa com a uid 1000, mai com a root i
+mai privilegiat, però amb aquests paràmetres:
+
+| Paràmetre | Per què |
+|---|---|
+| `seccompProfile: Unconfined` | El perfil predeterminat rebutja l'espai de noms d'usuari que crea buildkitd |
+| `appArmorProfile: Unconfined` | El perfil d'AppArmor del runtime rebutja els seus muntatges, als nodes amb AppArmor. Necessita Kubernetes 1.30 o posterior |
+| `allowPrivilegeEscalation: true` | newuidmap i newgidmap només obtenen les seves capacitats de fitxer amb això |
+| `capabilities: drop ALL, add SETUID SETGID` | Les dues capacitats d'aquestes capacitats de fitxer, cap altra |
+
+Incompleixen els Pod Security Standards **baseline** i **restricted**, així que només un namespace a **privileged** admet el pod; en qualsevol altre,
+el seu ReplicaSet informa de `violates PodSecurity` i no s'inicia cap pod. Els nodes amb Ubuntu 23.10 o posterior també restringeixen els espais de noms
+d'usuari sense privilegis a través d'AppArmor: defineix `kernel.apparmor_restrict_unprivileged_userns=0` als nodes que executen el builder. Amb un
+`builder.buildkitHost` que indiqui un BuildKit on arriba, el builder no inicia cap buildkitd, i el seu pod s'executa tal com demana **restricted**.
 
 ---
 

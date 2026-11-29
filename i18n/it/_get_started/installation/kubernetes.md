@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Installazione
 nav_order: 6
-translated_from: 86ca9c99a65359af4d7854ce6d57cf7277b6d71f
+translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
 ---
 
 # Kubernetes
@@ -19,7 +19,8 @@ Installa AnsibleForms e il suo database MySQL con il chart Helm
 
 Il chart Helm distribuisce AnsibleForms con MySQL e l'RTE che esegue i playbook (vedi il [riferimento dei valori](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md)).
 Anche l'[installer](installer.html) installa il chart, a partire da poche domande, e aggiorna una release che non ha installato lui. Lo stesso
-chart installa anche un Runner da solo, per un AnsibleForms che gira altrove (vedi [Un Runner su Kubernetes](#a-runner-on-kubernetes)).
+chart installa anche un Runner o un Builder da solo, per un AnsibleForms che gira altrove (vedi [Un Runner su Kubernetes](#a-runner-on-kubernetes)
+e [Un Builder su Kubernetes](#a-builder-on-kubernetes)).
 
 ---
 
@@ -296,6 +297,68 @@ l'[installer](installer.html#kubernetes) installa questa modalità runner, quand
 
 **Un pod per job.** Con `runner.podPerJob.enabled` il pod esegue l'RTE Runner in Go (`runner.podPerJob.image`) invece dell'RTE Node,
 e ogni job gira in un pod proprio a partire da `containers.rte.image`. Vedi [L'RTE Runner su Kubernetes](../rte/runner/kubernetes.html#with-helm).
+
+---
+
+## Un Builder su Kubernetes
+
+Con `builder.enabled`, il chart installa solo il [builder RTE](../rte/builder.html), che costruisce le immagini RTE definite da un AnsibleForms
+installato altrove, dalla 7.9.0, e le invia al loro registry. Contatta l'app come fa un Runner e tiene aperto un WebSocket, quindi non ha bisogno
+di database, chiave di cifratura né porta in ingresso, solo della sua via d'uscita verso l'app e i registry. Il suo pod ha bisogno di
+un namespace al livello Pod Security **privileged** (vedi [Pod Security](#pod-security) più sotto):
+
+```bash
+kubectl create namespace builders
+kubectl label namespace builders pod-security.kubernetes.io/enforce=privileged
+helm install builder1 ansibleforms/ansibleforms \
+  --namespace builders \
+  --set builder.enabled=true \
+  --set builder.appUrl=https://forms.example.com \
+  --set builder.joinToken=afj_...
+```
+
+| Valore | Cosa fa |
+|---|---|
+| `builder.enabled` | Installa solo il builder: niente app, niente MySQL, niente RTE, niente Service, niente Ingress |
+| `builder.appUrl` | L'indirizzo dell'app come lo aprono le persone, con il suo `BASE_URL` se presente (`CONTROLLER_URL`). Obbligatorio |
+| `builder.name` | Il nome di builder con cui si unisce (`RTE_NAME`). Vuoto: il nome della release |
+| `builder.joinToken` | Un [token di adesione](../runners/registration.html#join-tokens) creato con l'API dell'app, letto al primo avvio per approvare subito il builder |
+| `builder.appTlsVerify` | `false` accetta il certificato autofirmato dell'app (`CONTROLLER_TLS_VERIFY=0`), solo all'interno di una rete fidata |
+| `builder.token`, `builder.existingTokenSecret` | Il suo token, di 16 caratteri o più, o un Secret che lo contiene. Vuoto: generato una volta e conservato in `<release>-keys` |
+| `builder.buildkitHost` | Un altro BuildKit con cui costruire (`BUILDKIT_HOST`). Vuoto: il suo buildkitd rootless |
+| `builder.image` | L'immagine del builder, `ghcr.io/ansibleforms/ansibleforms-rte-builder`: tienila sulla release dell'app |
+| `builder.resources` | La sua CPU e memoria: 500m e 1Gi richiesti, al massimo 4 CPU e 8Gi, perché le build girano al suo interno |
+| `builder.storage` | Il suo volume per lo spool, i file delle sue build e la cache di buildkitd: 50Gi, la classe predefinita, `ReadWriteOnce` |
+| `builder.env` | Il suo ambiente, come `HTTPS_PROXY`, `NO_PROXY`, `NODE_EXTRA_CA_CERTS` o `LOG_LEVEL` |
+
+Genera un Deployment, `<release>-builder`, con una replica, il suo volume e il Secret `<release>-keys`. Con `helm template`,
+Argo CD o Flux, imposta `builder.token` o `builder.existingTokenSecret`: lì il chart non può rileggere un token generato.
+`runner.enabled` e `builder.enabled` vengono rifiutati insieme: installa un Runner e un builder come due release. Il
+[riferimento dei valori](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md) elenca il resto.
+
+Senza un token di adesione, il builder chiede di unirsi e aspetta che un admin lo approvi in **Connessioni > Builder**. Una volta approvato,
+accede con il suo `RTE_TOKEN`: conserva il Secret `<release>-keys` insieme alla release. Anche l'[installer](installer.html#kubernetes)
+installa questa modalità builder, quando scegli il ruolo Builder e Kubernetes.
+
+Per controllarlo, `kubectl logs deploy/<release>-builder` dice `dialing the controller at ...`, e il pod diventa Ready quando l'app lo ha
+accolto. `helm test` controlla che l'app a `builder.appUrl` risponda dal namespace del builder.
+
+### Pod Security
+
+Il builder costruisce con un suo buildkitd rootless, che crea user namespace. Il suo pod gira come uid 1000, mai come root e
+mai privileged, ma con queste impostazioni:
+
+| Impostazione | Perché |
+|---|---|
+| `seccompProfile: Unconfined` | Il profilo predefinito rifiuta lo user namespace che crea buildkitd |
+| `appArmorProfile: Unconfined` | Il profilo AppArmor del runtime rifiuta i suoi mount, sui nodi con AppArmor. Richiede Kubernetes 1.30 o successivo |
+| `allowPrivilegeEscalation: true` | newuidmap e newgidmap ottengono le loro file capability solo con esso |
+| `capabilities: drop ALL, add SETUID SETGID` | Le due capability di quelle file capability, nessun'altra |
+
+Violano i Pod Security Standards **baseline** e **restricted**, quindi solo un namespace al livello **privileged** ammette il pod; altrove
+il suo ReplicaSet segnala `violates PodSecurity` e nessun pod parte. Anche i nodi con Ubuntu 23.10 o successivo limitano gli user namespace non privilegiati
+tramite AppArmor: imposta `kernel.apparmor_restrict_unprivileged_userns=0` sui nodi che eseguono il builder. Con `builder.buildkitHost`
+che indica invece un BuildKit raggiungibile, il builder non avvia nessun buildkitd, e il suo pod gira come richiede **restricted**.
 
 ---
 

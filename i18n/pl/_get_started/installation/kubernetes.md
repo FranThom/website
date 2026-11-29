@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instalacja
 nav_order: 6
-translated_from: 86ca9c99a65359af4d7854ce6d57cf7277b6d71f
+translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
 ---
 
 # Kubernetes
@@ -19,7 +19,8 @@ Zainstaluj AnsibleForms i jego bazę danych MySQL za pomocą chartu Helm
 
 Chart Helm wdraża AnsibleForms z MySQL i RTE, które uruchamia playbooki (zobacz [opis wartości](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md)).
 [Instalator](installer.html) również instaluje chart, na podstawie kilku pytań, i aktualizuje wydanie, którego sam nie zainstalował. Ten sam
-chart instaluje też samodzielny Runner, dla AnsibleForms działającego gdzie indziej (zobacz [Runner na Kubernetes](#a-runner-on-kubernetes)).
+chart instaluje też samodzielny Runner lub Builder, dla AnsibleForms działającego gdzie indziej (zobacz [Runner na Kubernetes](#a-runner-on-kubernetes)
+i [Builder na Kubernetes](#a-builder-on-kubernetes)).
 
 ---
 
@@ -296,6 +297,68 @@ loguje się własnym `RTE_TOKEN`, przechowywanym w Secrecie `<release>-keys`: za
 
 **Pod na zadanie.** Z `runner.podPerJob.enabled` pod uruchamia RTE Runner w Go (`runner.podPerJob.image`) zamiast RTE w Node,
 a każde zadanie działa we własnym podzie z `containers.rte.image`. Zobacz [RTE Runner na Kubernetesie](../rte/runner/kubernetes.html#with-helm).
+
+---
+
+## Builder na Kubernetes
+
+Przy `builder.enabled` chart instaluje tylko [builder RTE](../rte/builder.html), który buduje obrazy RTE zdefiniowane przez AnsibleForms
+zainstalowane gdzie indziej, od 7.9.0, i wypycha je do ich rejestru. Łączy się z aplikacją tak jak Runner i utrzymuje otwarty jeden WebSocket,
+więc nie potrzebuje bazy danych, klucza szyfrowania ani portu przychodzącego, tylko drogi wyjścia do aplikacji i do rejestrów. Jego pod wymaga
+przestrzeni nazw na poziomie Pod Security **privileged** (zobacz [Pod Security](#pod-security) poniżej):
+
+```bash
+kubectl create namespace builders
+kubectl label namespace builders pod-security.kubernetes.io/enforce=privileged
+helm install builder1 ansibleforms/ansibleforms \
+  --namespace builders \
+  --set builder.enabled=true \
+  --set builder.appUrl=https://forms.example.com \
+  --set builder.joinToken=afj_...
+```
+
+| Wartość | Co robi |
+|---|---|
+| `builder.enabled` | Instaluje tylko builder: bez aplikacji, MySQL, RTE, Service i Ingress |
+| `builder.appUrl` | Adres aplikacji, pod którym otwierają ją ludzie, z jej `BASE_URL`, jeśli jest (`CONTROLLER_URL`). Wymagane |
+| `builder.name` | Nazwa buildera, pod którą dołącza (`RTE_NAME`). Puste: nazwa wydania |
+| `builder.joinToken` | [Token dołączenia](../runners/registration.html#join-tokens) utworzony przez API aplikacji, odczytywany przy pierwszym uruchomieniu, aby od razu zatwierdzić builder |
+| `builder.appTlsVerify` | `false` akceptuje certyfikat samopodpisany aplikacji (`CONTROLLER_TLS_VERIFY=0`), tylko wewnątrz jednej zaufanej sieci |
+| `builder.token`, `builder.existingTokenSecret` | Jego własny token, co najmniej 16 znaków, lub Secret, który go zawiera. Puste: generowany raz i przechowywany w `<release>-keys` |
+| `builder.buildkitHost` | Inny BuildKit do budowania (`BUILDKIT_HOST`). Puste: własny buildkitd bez roota |
+| `builder.image` | Obraz buildera, `ghcr.io/ansibleforms/ansibleforms-rte-builder`: trzymaj go w tym samym wydaniu co aplikacja |
+| `builder.resources` | Jego CPU i pamięć: żądane 500m i 1Gi, maksymalnie 4 CPU i 8Gi, bo budowania działają w nim |
+| `builder.storage` | Jego wolumin na kolejkę, pliki budowań i cache buildkitd: 50Gi, domyślna klasa, `ReadWriteOnce` |
+| `builder.env` | Jego środowisko, na przykład `HTTPS_PROXY`, `NO_PROXY`, `NODE_EXTRA_CA_CERTS` lub `LOG_LEVEL` |
+
+Renderuje jeden Deployment, `<release>-builder`, z jedną repliką, jego woluminem i Secretem `<release>-keys`. Przy `helm template`,
+Argo CD lub Flux ustaw `builder.token` lub `builder.existingTokenSecret`: chart nie może tam odczytać wygenerowanego tokenu.
+`runner.enabled` i `builder.enabled` razem są odrzucane: zainstaluj Runner i builder jako dwa wydania.
+[Opis wartości](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md) wymienia resztę.
+
+Bez tokenu dołączenia builder prosi o dołączenie i czeka, aż administrator go zatwierdzi w **Połączenia > Buildery**. Po zatwierdzeniu
+loguje się własnym `RTE_TOKEN`: zachowaj Secret `<release>-keys` razem z wydaniem. [Instalator](installer.html#kubernetes)
+również instaluje ten tryb buildera, gdy wybierzesz rolę Builder i Kubernetes.
+
+Aby go sprawdzić: `kubectl logs deploy/<release>-builder` wypisuje `dialing the controller at ...`, a pod staje się Ready, gdy aplikacja
+go przyjmie. `helm test` sprawdza, czy aplikacja pod `builder.appUrl` odpowiada z przestrzeni nazw buildera.
+
+### Pod Security
+
+Builder buduje własnym buildkitd bez roota, który tworzy przestrzenie nazw użytkownika. Jego pod działa jako uid 1000, nigdy jako root i
+nigdy w trybie uprzywilejowanym, ale z tymi ustawieniami:
+
+| Ustawienie | Dlaczego |
+|---|---|
+| `seccompProfile: Unconfined` | Domyślny profil odrzuca przestrzeń nazw użytkownika, którą tworzy buildkitd |
+| `appArmorProfile: Unconfined` | Profil AppArmor środowiska uruchomieniowego odrzuca jego montowania, na węzłach z AppArmor. Wymaga Kubernetes 1.30 lub nowszego |
+| `allowPrivilegeEscalation: true` | newuidmap i newgidmap otrzymują swoje file capabilities tylko z nim |
+| `capabilities: drop ALL, add SETUID SETGID` | Dwa uprawnienia z tych file capabilities, żadne inne |
+
+Naruszają one standardy Pod Security **baseline** i **restricted**, więc pod jest dopuszczany tylko w przestrzeni nazw na poziomie **privileged**; gdzie indziej
+jego ReplicaSet zgłasza `violates PodSecurity` i żaden pod nie startuje. Węzły z Ubuntu 23.10 lub nowszym ograniczają też nieuprzywilejowane przestrzenie
+nazw użytkownika przez AppArmor: ustaw `kernel.apparmor_restrict_unprivileged_userns=0` na węzłach, na których działa builder. Gdy `builder.buildkitHost`
+wskazuje osiągalny dla niego BuildKit, builder nie uruchamia buildkitd, a jego pod działa tak, jak wymaga **restricted**.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Installateur
 parent: Installation
 nav_order: 1
-translated_from: 72dbe0a987c93d1b54d1972827c2b26e8cad5fe9
+translated_from: aa977d169b52108e2d747033736a40132a482e45
 ---
 
 # L'installateur
@@ -17,27 +17,28 @@ Installer, mettre à niveau et entretenir AnsibleForms sur un serveur Linux, en 
 
 ---
 
-Pour les administrateurs : le moyen le plus rapide d'obtenir une instance fonctionnelle, ou un Runner pour un AnsibleForms installé ailleurs. Depuis la 7.3.0.
+Pour les administrateurs : le moyen le plus rapide d'obtenir une instance fonctionnelle, ou un Runner ou un Builder pour un AnsibleForms installé ailleurs. Depuis la 7.3.0.
 
 ---
 
 ## Ce qu'il installe
 
 L'installateur pose quelques questions dans un assistant en plein écran, affiche chaque réponse pour vérification, et seulement ensuite modifie le serveur.
-Il installe l'un de deux rôles, sur l'un de quatre moteurs :
+Il installe l'un de trois rôles, sur l'un de quatre moteurs :
 
 | Rôle | Ce que c'est |
 |---|---|
 | Contrôleur | L'application complète : l'interface web, sa base de données et son propre Runner. Choisissez-le pour une première installation |
 | Runner | Un RTE qui exécute les playbooks d'un AnsibleForms installé ailleurs, par exemple dans un autre réseau, une DMZ ou un autre datacenter. Il communique avec AnsibleForms via un seul WebSocket et ne détient aucun identifiant de base de données |
+| Builder | Le [builder RTE](../rte/builder.html), qui construit les images RTE que définit un AnsibleForms installé ailleurs et les pousse vers leur registre. Il communique lui aussi avec AnsibleForms via un seul WebSocket. Pas directement sur le serveur : son BuildKit tourne dans un conteneur |
 
 Les moteurs sur lesquels il les installe :
 
 | Moteur | Comment il tourne |
 |---|---|
 | Docker | Le [projet Docker Compose](docker-compose.html), sur Docker Engine avec son plugin compose. Les conteneurs redémarrent avec Docker |
-| Podman | Le même projet sur Podman, rootless ou en root, avec podman-compose. Une unité systemd démarre les conteneurs au boot |
-| Kubernetes | Le [chart Helm](kubernetes.html), sur le cluster que `kubectl` atteint. Un contrôleur est servi derrière un ingress ; un Runner utilise le mode runner du chart |
+| Podman | Le même projet sur Podman, rootless ou en root, avec podman-compose ou le socket de Podman. Une unité systemd démarre les conteneurs au boot |
+| Kubernetes | Le [chart Helm](kubernetes.html), sur le cluster que `kubectl` atteint. Un contrôleur est servi derrière un ingress ; un Runner et un Builder utilisent les modes runner et builder du chart |
 | Directement sur ce serveur | Sans conteneurs : Node.js, MariaDB et Ansible sur le serveur, et AnsibleForms sous forme de services systemd. Voir [Installation native](native.html) |
 
 Après l'installation, le même programme met à niveau l'installation, la sauvegarde, affiche son état et la supprime. Il prend aussi en charge un
@@ -84,11 +85,11 @@ L'assistant pose une question à la fois, avec les étapes listées à gauche. *
 |---|---|
 | Langue | La langue de l'installateur, d'après la locale de ce serveur par défaut : catalan, allemand, anglais, espagnol, français, italien, japonais, néerlandais, polonais, portugais ou chinois. Demandée en premier, avant que l'installateur ne dise quoi que ce soit d'une installation qu'il a trouvée |
 | Nouveautés | Ce qui est nouveau dans la version qu'il installe, avec d'abord les changements incompatibles, les suppressions et les obsolescences |
-| Rôle | Contrôleur ou Runner |
+| Rôle | Contrôleur, Runner ou Builder |
 | Moteur | Docker, Podman, Kubernetes, ou directement sur ce serveur |
 | Dossier | Le dossier d'installation, et le nom de l'instance |
-| Adhésion, Application, Mode | Un Runner seulement : voir [Un Runner](#a-runner). Pas le mode sur Kubernetes |
-| Réseau | Le port de l'interface web, ou du Runner. Pas sur Kubernetes |
+| Adhésion, Application, Mode | Un Runner ou un Builder : voir [Un Runner](#a-runner) et [Un Builder](#a-builder). Pas de mode pour un Builder, ni sur Kubernetes |
+| Réseau | Le port de l'interface web, ou du Runner. Pas pour un Builder, ni sur Kubernetes |
 | HTTPS | La façon dont les navigateurs se connectent à un contrôleur |
 | Admin | Le mot de passe du premier admin, saisi deux fois |
 | Cluster, Ingress, Stockage | Kubernetes seulement : le namespace et la release, l'ingress (un contrôleur), la classe de stockage |
@@ -97,20 +98,27 @@ L'assistant pose une question à la fois, avec les étapes listées à gauche. *
 **Moteur.** La liste montre ce que ce serveur possède. Un moteur absent est proposé comme *Docker (non installé : l'installateur l'installe)*
 ou de même pour Podman : une fois que vous confirmez, l'installateur installe Docker avec le script de Docker lui-même (`get.docker.com`, plugin compose
 inclus) ou Podman avec podman-compose depuis les paquets de la distribution. Cela nécessite root. Kubernetes est proposé quand `kubectl` et
-`helm` sont installés et atteignent un cluster. *Directement sur ce serveur* nécessite root et un Linux pris en charge, et indique pourquoi quand il est grisé.
+`helm` sont installés et atteignent un cluster. *Directement sur ce serveur* nécessite root et un Linux pris en charge, et indique pourquoi quand il est grisé ;
+il est toujours grisé pour un Builder.
+
+**Compose sur Podman.** `podman compose` peut choisir le plugin compose de Docker, qui ne fonctionne que tant que le socket d'API de Podman tourne. L'installateur
+exécute compose via podman-compose quand il est installé, en gardant un `PODMAN_COMPOSE_PROVIDER` à vous. Sinon il démarre le socket,
+`systemctl --user enable --now podman.socket` (en root, `systemctl enable --now podman.socket`) ; quand cela échoue, en root, il propose
+d'installer podman-compose. Quand rien de tout cela ne fonctionne, il s'arrête avant de modifier quoi que ce soit, et son message indique les deux solutions.
 
 **Dossier.** Les valeurs par défaut :
 
-| | Contrôleur | Runner |
-|---|---|---|
-| Dossier, en root | `/opt/ansibleforms` | `/opt/ansibleforms-runner` |
-| Dossier, avec un autre utilisateur | `~/ansibleforms` | `~/ansibleforms-runner` |
-| Nom d'instance, Docker ou Podman | `af` | `runner` |
-| Nom d'instance, natif | `ansibleforms` | `ansibleforms-runner` |
+| | Contrôleur | Runner | Builder |
+|---|---|---|---|
+| Dossier, en root | `/opt/ansibleforms` | `/opt/ansibleforms-runner` | `/opt/ansibleforms-builder` |
+| Dossier, avec un autre utilisateur | `~/ansibleforms` | `~/ansibleforms-runner` | `~/ansibleforms-builder` |
+| Nom d'instance, Docker ou Podman | `af` | `runner` | `af-builder` |
+| Nom d'instance, natif | `ansibleforms` | `ansibleforms-runner` | Aucun : jamais natif |
 
 Avec Docker ou Podman, le dossier contient le fichier compose et son `.env` avec les secrets, ainsi que toutes les données : base de données, formulaires, playbooks
 et journaux. Il doit être vide. Le nom d'instance, en lettres minuscules, chiffres et `-`, préfixe les conteneurs (`af_app`, `af_db`, `af_rte`), si bien que plusieurs
-instances peuvent partager un serveur. Le nom d'instance d'un Runner est aussi le nom de son runner sous **Connexions > Runners** (`RTE_NAME`).
+instances peuvent partager un serveur. Le nom d'instance d'un Runner est aussi le nom de son runner sous **Connexions > Runners** (`RTE_NAME`). Celui d'un Builder
+est le nom de son unique conteneur, et son nom sous **Connexions > Builders**.
 
 **Réseau.** L'interface web d'un contrôleur écoute sur `443`, ou sur le port libre suivant. **HTTPS** propose ensuite :
 
@@ -184,6 +192,53 @@ ne l'atteint de l'extérieur (voir [Kubernetes](#kubernetes)).
 
 ---
 
+## Un Builder
+
+Un Builder est le [builder RTE](../rte/builder.html) d'un AnsibleForms qui tourne ailleurs, en version 7.9.0 ou ultérieure : il construit les
+images RTE que cet AnsibleForms définit et les pousse vers leur registre. Comme un Runner, il appelle AnsibleForms via un seul WebSocket et ne détient
+aucun identifiant de base de données ; rien ne l'atteint de l'extérieur, il n'a donc aucun port sur l'hôte. L'assistant demande deux choses qui lui sont propres :
+
+| Étape | Ce qu'elle demande |
+|---|---|
+| Dossier | Le nom de l'instance, `af-builder` par défaut : le nom de son conteneur, et son nom sous **Connexions > Builders** |
+| Application | L'adresse de l'AnsibleForms pour lequel il construit, celle que les gens ouvrent dans un navigateur |
+
+`--role builder` saute la question du rôle, si bien que cette commande, lancée sur le serveur du Builder, commence par les questions d'un Builder :
+
+```bash
+curl -fsSL https://ansibleforms.com/install | sh -s -- install --role builder
+```
+
+L'installateur se connecte ensuite à AnsibleForms comme pour un Runner : **Faire confiance à ce certificat ?** pour un certificat autosigné définit
+`CONTROLLER_TLS_VERIFY=0` sur le Builder, et le Builder est installé avec la version qu'exécute AnsibleForms. Le dossier contient
+`docker-compose.yml` et son `.env` :
+
+| Dans le `.env` | Ce qu'il contient |
+|---|---|
+| `CONTROLLER_URL` | L'adresse de l'application |
+| `RTE_NAME` | Son nom sous **Connexions > Builders** |
+| `RTE_TOKEN` | Son propre jeton, généré : AnsibleForms le garde une fois que le Builder a rejoint |
+| `RTE_JOIN_TOKEN` | Le jeton d'adhésion fourni par `--join`, s'il y en a un |
+| `CONTROLLER_TLS_VERIFY` | `0` quand vous avez fait confiance au certificat de l'application |
+
+Le fichier compose exécute le builder avec seccomp et AppArmor non confinés, ce dont son BuildKit rootless a besoin pour créer ses namespaces utilisateur,
+et un volume à lui, `work`, pour sa file d'attente, les fichiers de ses builds et le cache de BuildKit. Il n'y a pas de dossier de données : un Builder n'a aucune donnée
+à sauvegarder.
+
+**Podman rootless.** Un conteneur rootless vit déjà dans un namespace utilisateur, où BuildKit ne peut pas mapper ses ids une nouvelle fois. Là, le
+fichier compose exécute le builder en tant que root du conteneur (`user: "0:0"`), en privilégié. Ce root est l'id de l'utilisateur du serveur lui-même, et
+le mode privilégié n'accorde des capacités que dans le namespace de cet utilisateur : le conteneur n'obtient rien sur l'hôte que l'utilisateur n'ait déjà.
+Docker et Podman en root l'exécutent avec l'utilisateur propre à l'image.
+
+À la fin, l'installateur affiche le nom du Builder et l'application. Avec `--join`, il s'est inscrit lui-même et apparaît comme connecté sous
+**Connexions > Builders**. Sans lui, il a demandé à rejoindre : approuvez-le à cet endroit, après avoir vérifié que l'empreinte affichée est celle qu'il
+imprime (voir [Rejoindre le contrôleur](../rte/builder.html#joining-the-controller)).
+
+Sur Kubernetes, un Builder est le mode builder du chart Helm (voir [Kubernetes](#kubernetes)). Pour exécuter le builder à la main, voir
+[Le builder RTE](../rte/builder.html#docker).
+
+---
+
 ## Kubernetes
 
 Pour un contrôleur sur Kubernetes, l'installateur installe le [chart Helm](kubernetes.html) sur le cluster que `kubectl` atteint :
@@ -213,6 +268,13 @@ L'installateur crée le jeton du Runner et définit l'adresse de l'application, 
 `runner.appTlsVerify: false`. Avec `--join`, le jeton d'adhésion approuve le Runner tout de suite ; sans lui, le Runner demande à rejoindre, et
 l'installateur imprime son empreinte à vérifier avant que vous ne l'approuviez sous **Connexions > Runners**.
 
+Pour un Builder, l'installateur installe le chart dans son [mode builder](kubernetes.html#a-builder-on-kubernetes) (`builder.enabled`) : le
+builder seul, qui appelle AnsibleForms. Il pose les trois mêmes questions, avec `ansibleforms-builder` comme nom de release, qui est aussi
+son nom sous **Connexions > Builders**. Il crée le jeton du Builder (`builder.token`), définit l'adresse de l'application, son nom et, quand vous
+faites confiance au certificat de l'application, `builder.appTlsVerify: false`, et place son volume sur la classe de stockage choisie. Le pod du builder a besoin d'un
+namespace qui admet les pods **privileged** : sur un cluster qui applique Pod Security, étiquetez d'abord le namespace (voir
+[Pod Security](kubernetes.html#pod-security)).
+
 ---
 
 ## Commandes
@@ -221,10 +283,10 @@ L'installateur prend une commande, avant ou après ses options. Sans commande, i
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `install` | Installe AnsibleForms, comme contrôleur ou comme Runner (par défaut). Sur un serveur qui a déjà une installation, la sienne ou une qu'il trouve, il propose de la mettre à niveau |
+| `install` | Installe AnsibleForms, comme contrôleur (par défaut), comme Runner ou comme Builder. Sur un serveur qui a déjà une installation, la sienne ou une qu'il trouve, il propose de la mettre à niveau |
 | `upgrade` | Met à niveau vers une version plus récente, en affichant d'abord ses notes de version (voir [Mise à niveau](#upgrade)) |
 | `status` | Affiche l'installation (son rôle, son moteur et sa version) et ses conteneurs, pods ou services, et si elle répond. Il liste ensuite tout autre AnsibleForms qu'il trouve sur le serveur |
-| `backup` | Sauvegarde la base de données tout de suite, dans `installer-backups` du dossier d'installation (sur Kubernetes, `backups` à côté du fichier d'état de l'installateur). Un Runner n'a aucune donnée à sauvegarder |
+| `backup` | Sauvegarde la base de données tout de suite, dans `installer-backups` du dossier d'installation (sur Kubernetes, `backups` à côté du fichier d'état de l'installateur). Un Runner ou un Builder n'a aucune donnée à sauvegarder |
 | `release-notes` | Affiche les notes de version d'une version, `--version` ou celle de cet installateur, les changements incompatibles d'abord |
 | `uninstall` | Supprime l'installation, et avec `--purge` ses données |
 | `version` | Affiche la version de l'installateur |
@@ -252,18 +314,18 @@ Chaque option répond à une question, que l'assistant saute alors. `ansibleform
 |---|---|
 | `--lang <code>` | La langue : `ca`, `de`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt` ou `zh` |
 | `--version <version>` | La version d'AnsibleForms à installer ou vers laquelle mettre à niveau ; celle de cet installateur par défaut |
-| `--role <role>` | `controller` ou `runner` |
-| `--mode <mode>` | `compose`, `kubernetes` ou `native` |
+| `--role <role>` | `controller`, `runner` ou `builder` |
+| `--mode <mode>` | `compose`, `kubernetes` ou `native` (pas pour un Builder) |
 | `--runtime <runtime>` | `docker` ou `podman` (compose) |
 | `--install-runtime` | Installer Docker ou Podman s'il manque, sans demander |
 | `--dir <folder>` | Le dossier d'installation (compose) |
-| `--name <name>` | Le nom de l'instance, le préfixe de ses conteneurs (compose, `af` par défaut) |
+| `--name <name>` | Le nom de l'instance, le préfixe de ses conteneurs (compose, `af` par défaut) ; le nom d'un Builder sous **Connexions > Builders** |
 | `--port <port>` | Le port sur l'hôte : l'interface web pour un contrôleur, le RTE pour un Runner |
 | `--tls <choice>` | `self`, `own` ou `off` (un contrôleur compose) |
 | `--cert <file>`, `--key <file>` | Les fichiers du certificat et de la clé, avec `--tls own` |
 | `--admin-password <password>` | Le mot de passe du premier admin ; généré par défaut |
-| `--join <token>` | Un jeton d'adhésion (`afj_...`), créé via l'API, qui approuve le Runner tout de suite (un Runner, sans surveillance ; voir [Jetons d'adhésion](../runners/registration.html#join-tokens)) |
-| `--app-url <address>` | L'adresse de l'application, par exemple `https://forms.example.com` (un Runner) |
+| `--join <token>` | Un jeton d'adhésion (`afj_...`), créé via l'API, qui approuve le Runner ou le Builder tout de suite (sans surveillance ; voir [Jetons d'adhésion](../runners/registration.html#join-tokens)) |
+| `--app-url <address>` | L'adresse de l'application, par exemple `https://forms.example.com` (un Runner ou un Builder) |
 | `--runner-mode <mode>` | `outbound` (le RTE appelle l'application) ou `inbound` (l'application appelle le RTE) (un Runner) |
 | `--host <address>` | L'adresse de ce serveur, que l'application appelle (un Runner entrant) |
 | `--namespace <namespace>` | Le namespace Kubernetes, `ansibleforms` par défaut |
@@ -285,7 +347,7 @@ Chaque option répond à une question, que l'assistant saute alors. `ansibleform
 Avec `--yes`, ou sans terminal, l'installateur ne demande rien : les options répondent à leurs questions et les valeurs par défaut au reste. Il
 saute la langue, les nouveautés, le mot de passe admin (généré, sauf si `--admin-password` en fournit un) et la vérification, et affiche
 à la place le lien vers les notes de version. Il n'installe un Docker ou un Podman manquant qu'avec `--install-runtime` ou `--yes`, et un Runner
-a besoin de `--app-url`. Sans `--join`, le Runner demande à rejoindre et attend l'approbation d'un admin ; avec, il est approuvé tout de suite.
+ou un Builder a besoin de `--app-url`. Sans `--join`, il demande à rejoindre et attend l'approbation d'un admin ; avec, il est approuvé tout de suite.
 
 Un contrôleur sur Docker, en installant Docker s'il manque :
 
@@ -302,6 +364,13 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
   --runner-mode inbound --host rte-dmz.example.com --port 8000
 ```
 
+Un Builder sur Docker, approuvé tout de suite avec un jeton d'adhésion :
+
+```bash
+curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
+  --role builder --runtime docker --app-url https://forms.example.com --join afj_<...>
+```
+
 ---
 
 ## Une installation existante
@@ -312,6 +381,7 @@ AnsibleForms déjà présent sur le serveur, quel que soit ce qui l'a installé 
 | Trouvé | Comment il est trouvé | Pris en charge quand |
 |---|---|---|
 | Docker ou Podman | Des conteneurs de l'image de l'application ou du RTE, regroupés par projet compose | Le dossier contient le fichier compose et le `.env` du dépôt [ansibleforms/docker](https://github.com/ansibleforms/docker) : les services `mysqldb`, `app` et `rte`, dans les conteneurs `<name>_db`, `<name>_app` et `<name>_rte` |
+| Un Builder | L'image du builder RTE seule dans son projet compose | Son dossier contient les fichiers de Builder de l'installateur : l'unique service `builder`, nommé comme l'instance, et un `.env` avec `CONTROLLER_URL` et `RTE_TOKEN` |
 | Un Runner 7.2 | Un RTE seul dans son projet compose, avec les `DB_*` de l'application et sans `RTE_MODE` (mode base de données) | Son fichier compose est lisible. Sa mise à niveau le fait passer en mode socket (voir [Un Runner 7.2](#a-72-runner)) |
 | Kubernetes | Des releases Helm du chart `ansibleforms`, et des Deployments et StatefulSets de ses images | C'est une release du chart : ses valeurs actuelles deviennent son fichier de valeurs |
 | Natif | Des services systemd qui font tourner AnsibleForms avec Node.js | Ils suivent la disposition de l'installateur : `releases/`, `current`, `app.env` et `rte.env` (voir [Installation native](native.html#the-folder)) |
@@ -362,7 +432,8 @@ Un paramètre de base de données manquant (`MYSQLDB_USER` ou un mot de passe) n
 tout changement. Un retour arrière remet le fichier compose, le `.env` et le seed tels qu'ils étaient.
 
 Un Runner exécute la même version que son AnsibleForms : mettez d'abord AnsibleForms à niveau, puis ses Runners. La mise à niveau d'un Runner réécrit son
-fichier compose pour la nouvelle image RTE et garde son `.env` et ses données tels quels.
+fichier compose pour la nouvelle image RTE et garde son `.env` et ses données tels quels. Il en va de même pour un Builder : mettez d'abord AnsibleForms à niveau,
+puis ses Builders, dont la mise à niveau réécrit `docker-compose.yml` pour la nouvelle image et garde le `.env` et le volume `work`.
 
 ---
 

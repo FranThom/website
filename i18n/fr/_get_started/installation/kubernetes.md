@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Installation
 nav_order: 6
-translated_from: 86ca9c99a65359af4d7854ce6d57cf7277b6d71f
+translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
 ---
 
 # Kubernetes
@@ -19,7 +19,8 @@ Installer AnsibleForms et sa base de données MySQL avec le chart Helm
 
 Le chart Helm déploie AnsibleForms avec MySQL et le RTE qui exécute les playbooks (voir la [référence des valeurs](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md)).
 L'[installateur](installer.html) installe aussi le chart, à partir de quelques questions, et met à niveau une release qu'il n'a pas installée. Le même
-chart installe aussi un Runner seul, pour un AnsibleForms qui tourne ailleurs (voir [Un Runner sur Kubernetes](#a-runner-on-kubernetes)).
+chart installe aussi un Runner ou un Builder seul, pour un AnsibleForms qui tourne ailleurs (voir [Un Runner sur Kubernetes](#a-runner-on-kubernetes)
+et [Un Builder sur Kubernetes](#a-builder-on-kubernetes)).
 
 ---
 
@@ -296,6 +297,68 @@ L'[installateur](installer.html#kubernetes) installe aussi ce mode runner, quand
 
 **Un pod par job.** Avec `runner.podPerJob.enabled` le pod exécute le RTE Runner en Go (`runner.podPerJob.image`) au lieu du RTE Node,
 et chaque job tourne dans un pod à lui à partir de `containers.rte.image`. Voir [Le RTE Runner sur Kubernetes](../rte/runner/kubernetes.html#with-helm).
+
+---
+
+## Un Builder sur Kubernetes
+
+Avec `builder.enabled`, le chart n'installe que le [builder RTE](../rte/builder.html), qui construit les images RTE que définit un AnsibleForms
+installé ailleurs, à partir de la 7.9.0, et les pousse vers leur registre. Il appelle l'application comme le fait un Runner et garde un WebSocket
+ouvert, il n'a donc besoin d'aucune base de données, d'aucune clé de chiffrement ni d'aucun port entrant, seulement d'un accès sortant vers l'application et les registres. Son pod a besoin
+d'un namespace au niveau Pod Security **privileged** (voir [Pod Security](#pod-security) plus bas) :
+
+```bash
+kubectl create namespace builders
+kubectl label namespace builders pod-security.kubernetes.io/enforce=privileged
+helm install builder1 ansibleforms/ansibleforms \
+  --namespace builders \
+  --set builder.enabled=true \
+  --set builder.appUrl=https://forms.example.com \
+  --set builder.joinToken=afj_...
+```
+
+| Valeur | Ce qu'elle fait |
+|---|---|
+| `builder.enabled` | N'installe que le builder : ni application, ni MySQL, ni RTE, ni Service, ni Ingress |
+| `builder.appUrl` | L'adresse de l'application telle que les gens l'ouvrent, avec son `BASE_URL` s'il y en a un (`CONTROLLER_URL`). Obligatoire |
+| `builder.name` | Le nom de builder sous lequel il rejoint (`RTE_NAME`). Vide : le nom de la release |
+| `builder.joinToken` | Un [jeton d'adhésion](../runners/registration.html#join-tokens) créé avec l'API de l'application, lu au premier démarrage pour approuver le builder tout de suite |
+| `builder.appTlsVerify` | `false` accepte le certificat auto-signé de l'application (`CONTROLLER_TLS_VERIFY=0`), à l'intérieur d'un réseau de confiance uniquement |
+| `builder.token`, `builder.existingTokenSecret` | Son propre jeton, de 16 caractères ou plus, ou un Secret qui le contient. Vide : généré une fois et gardé dans `<release>-keys` |
+| `builder.buildkitHost` | Un autre BuildKit avec lequel construire (`BUILDKIT_HOST`). Vide : son propre buildkitd rootless |
+| `builder.image` | L'image du builder, `ghcr.io/ansibleforms/ansibleforms-rte-builder` : gardez-la sur la version de l'application |
+| `builder.resources` | Son CPU et sa mémoire : 500m et 1Gi demandés, 4 CPU et 8Gi au plus, car les builds tournent à l'intérieur |
+| `builder.storage` | Son volume pour sa file d'attente, les fichiers de ses builds et le cache de buildkitd : 50Gi, la classe par défaut, `ReadWriteOnce` |
+| `builder.env` | Son environnement, comme `HTTPS_PROXY`, `NO_PROXY`, `NODE_EXTRA_CA_CERTS` ou `LOG_LEVEL` |
+
+Il génère un Deployment, `<release>-builder`, avec un réplica, son volume et le Secret `<release>-keys`. Avec `helm template`,
+Argo CD ou Flux, définissez `builder.token` ou `builder.existingTokenSecret` : le chart ne peut pas y relire un jeton généré.
+`runner.enabled` et `builder.enabled` ensemble sont refusés : installez un Runner et un builder comme deux releases. La
+[référence des valeurs](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md) liste le reste.
+
+Sans jeton d'adhésion, le builder demande à rejoindre et attend qu'un admin l'approuve sous **Connexions > Builders**. Une fois approuvé, il
+s'authentifie avec son propre `RTE_TOKEN` : gardez le Secret `<release>-keys` avec la release. L'[installateur](installer.html#kubernetes)
+installe aussi ce mode builder, quand vous choisissez le rôle Builder et Kubernetes.
+
+Pour le vérifier, `kubectl logs deploy/<release>-builder` affiche `dialing the controller at ...`, et le pod passe à Ready une fois que l'application
+l'a accueilli. `helm test` vérifie que l'application à `builder.appUrl` répond depuis le namespace du builder.
+
+### Pod Security
+
+Le builder construit avec un buildkitd rootless à lui, qui crée des namespaces utilisateur. Son pod tourne avec l'uid 1000, jamais en root et
+jamais en privilégié, mais avec ces paramètres :
+
+| Paramètre | Pourquoi |
+|---|---|
+| `seccompProfile: Unconfined` | Le profil par défaut refuse le namespace utilisateur que crée buildkitd |
+| `appArmorProfile: Unconfined` | Le profil AppArmor du runtime refuse ses montages, sur les nœuds avec AppArmor. Nécessite Kubernetes 1.30 ou ultérieur |
+| `allowPrivilegeEscalation: true` | newuidmap et newgidmap n'obtiennent leurs capacités de fichier qu'avec lui |
+| `capabilities: drop ALL, add SETUID SETGID` | Les deux capacités de ces capacités de fichier, aucune autre |
+
+Ils enfreignent les Pod Security Standards **baseline** et **restricted**, si bien que seul un namespace au niveau **privileged** admet le pod ; ailleurs,
+son ReplicaSet signale `violates PodSecurity` et aucun pod ne démarre. Les nœuds sous Ubuntu 23.10 ou ultérieur restreignent aussi les namespaces utilisateur non privilégiés
+via AppArmor : définissez `kernel.apparmor_restrict_unprivileged_userns=0` sur les nœuds qui exécutent le builder. Avec `builder.buildkitHost`
+désignant un BuildKit qu'il atteint à la place, le builder ne démarre aucun buildkitd, et son pod tourne comme **restricted** l'exige.
 
 ---
 
