@@ -3,7 +3,7 @@ layout: default
 title: Rilancio
 parent: Validazione all'avvio
 nav_order: 6
-translated_from: 6f166e0990776006b4835e37b8ba058f5629c0b0
+translated_from: d804c76a45c5bf42e5155f93911ab982faea9433
 ---
 
 # Rilancio

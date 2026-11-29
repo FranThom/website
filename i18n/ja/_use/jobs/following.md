@@ -3,7 +3,7 @@ layout: default
 title: ジョブの追跡
 parent: ジョブ
 nav_order: 2
-translated_from: e09bc105634114a93b8cbb9d0799b33a32d398e3
+translated_from: c6335d2a536e34ea236c3555ebb39e287ebb9e67
 ---
 
 # ジョブの追跡

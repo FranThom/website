@@ -2,7 +2,7 @@
 layout: default
 title: Come funziona
 nav_order: 2
-translated_from: f5710ab47f7373fc6776ab3131dadbcfc92babcf
+translated_from: d31e5c658e863a4ef13b944e2c9df3c1e83c6306
 ---
 
 # Come funziona
@@ -158,7 +158,7 @@ Un avvio passa per gli stessi passi sia che arrivi dal browser sia dall'[API RES
 1. **Caricamento** : il server invia solo i moduli consentiti dai [ruoli](config/roles.html) dell'utente, e valuta le espressioni lato server
 2. **Invio** : il browser trasforma i valori dei campi in extravars e le invia a `POST /api/v2/job`
 3. **Controllo** : il server ricarica il modulo per i ruoli dell'utente e, con la [validazione all'avvio](launch-validation/) attiva, controlla i valori
-4. **Registrazione** : il job viene salvato con stato `running`, e il suo id viene aggiunto alle extravars come `__jobid__`
+4. **Registrazione** : il job viene salvato con stato `running`, e il suo id viene aggiunto alle extravars come `__jobid__`, e il nome del form come `__formname__`
 5. **Approvazione** : un modulo con un punto di [`approval`](forms/approval.html) aspetta finché un approvatore non accetta il job
 6. **Credenziali** : per un playbook, l'app (mai l'RTE) legge le credenziali del modulo dal database o da un [archivio di segreti](secret-stores/)
 7. **Esecuzione** : il job va al suo runner, quello che il modulo nomina con `runner:` o il predefinito del suo tipo. Per un playbook, l'app invia il job al suo

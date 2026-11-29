@@ -2,7 +2,7 @@
 layout: default
 title: Comment ça marche
 nav_order: 2
-translated_from: f5710ab47f7373fc6776ab3131dadbcfc92babcf
+translated_from: d31e5c658e863a4ef13b944e2c9df3c1e83c6306
 ---
 
 # Comment ça marche
@@ -160,7 +160,7 @@ Un lancement passe par les mêmes étapes, qu'il vienne du navigateur ou de l'[A
 1. **Chargement** : le serveur n'envoie que les formulaires que les [rôles](config/roles.html) de l'utilisateur autorisent, et évalue les expressions côté serveur
 2. **Envoi** : le navigateur transforme les valeurs des champs en extravars et les poste sur `POST /api/v2/job`
 3. **Vérification** : le serveur recharge le formulaire pour les rôles de l'utilisateur et, avec la [validation au lancement](launch-validation/) activée, vérifie les valeurs
-4. **Enregistrement** : le job est stocké avec le statut `running`, et son id est ajouté aux extravars sous `__jobid__`
+4. **Enregistrement** : le job est stocké avec le statut `running`, et son id est ajouté aux extravars sous `__jobid__`, ainsi que le nom du formulaire sous `__formname__`
 5. **Approbation** : un formulaire avec un point d'[`approval`](forms/approval.html) attend qu'un approbateur accepte le job
 6. **Identifiants** : pour un playbook, l'application (jamais le RTE) lit les identifiants du formulaire dans la base de données ou dans un [coffre de secrets](secret-stores/)
 7. **Exécution** : le job part vers son runner, celui que le formulaire nomme avec `runner:` ou celui par défaut de son type. Pour un playbook, l'application envoie le job à son

@@ -2,7 +2,7 @@
 layout: default
 title: Jak to działa
 nav_order: 2
-translated_from: f5710ab47f7373fc6776ab3131dadbcfc92babcf
+translated_from: d31e5c658e863a4ef13b944e2c9df3c1e83c6306
 ---
 
 # Jak to działa
@@ -160,7 +160,7 @@ Uruchomienie przechodzi przez te same kroki, niezależnie od tego, czy pochodzi 
 1. **Wczytanie** : serwer wysyła tylko formularze, na które pozwalają [role](config/roles.html) użytkownika, i oblicza wyrażenia serwerowe
 2. **Wysłanie** : przeglądarka zamienia wartości pól na extravars i wysyła je do `POST /api/v2/job`
 3. **Sprawdzenie** : serwer ponownie wczytuje formularz dla ról użytkownika i, gdy włączona jest [walidacja przy uruchomieniu](launch-validation/), sprawdza wartości
-4. **Zapis** : zadanie jest zapisywane ze stanem `running`, a jego id jest dodawane do extravars jako `__jobid__`
+4. **Zapis** : zadanie jest zapisywane ze stanem `running`, a jego id jest dodawane do extravars jako `__jobid__`, a nazwa formularza jako `__formname__`
 5. **Zatwierdzenie** : formularz z punktem [`approval`](forms/approval.html) czeka, aż osoba zatwierdzająca zaakceptuje zadanie
 6. **Poświadczenia** : w przypadku playbooka aplikacja (nigdy RTE) odczytuje poświadczenia formularza z bazy danych lub z [magazynu sekretów](secret-stores/)
 7. **Uruchomienie** : zadanie trafia do swojego runnera, tego, którego formularz wskazuje przez `runner:`, lub domyślnego dla swojego typu. W przypadku playbooka aplikacja wysyła zadanie do

@@ -3,7 +3,7 @@ layout: default
 title: Acciones de trabajo
 parent: Trabajos
 nav_order: 3
-translated_from: 6842b5564e9f629eed007085fa356df2e22cd031
+translated_from: 1a1dfd99403352ade1e6c3ec6103e214a0902ad9
 ---
 
 # Acciones de trabajo

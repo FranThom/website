@@ -2,7 +2,7 @@
 layout: default
 title: Wie es funktioniert
 nav_order: 2
-translated_from: f5710ab47f7373fc6776ab3131dadbcfc92babcf
+translated_from: d31e5c658e863a4ef13b944e2c9df3c1e83c6306
 ---
 
 # Wie es funktioniert
@@ -160,7 +160,7 @@ Ein Start durchläuft dieselben Schritte, ob er aus dem Browser oder über die [
 1. **Laden** : der Server sendet nur die Formulare, die die [Rollen](config/roles.html) des Benutzers erlauben, und wertet Server-Ausdrücke aus
 2. **Übermitteln** : der Browser macht aus den Feldwerten Extravars und sendet sie an `POST /api/v2/job`
 3. **Prüfen** : der Server lädt das Formular für die Rollen des Benutzers neu und prüft, bei eingeschalteter [Startvalidierung](launch-validation/), die Werte
-4. **Aufzeichnen** : der Job wird mit dem Status `running` gespeichert, und seine ID wird den Extravars als `__jobid__` hinzugefügt
+4. **Aufzeichnen** : der Job wird mit dem Status `running` gespeichert, und seine ID wird den Extravars als `__jobid__` und der Name des Formulars als `__formname__` hinzugefügt
 5. **Genehmigen** : ein Formular mit einem [`approval`](forms/approval.html)-Punkt wartet, bis ein Genehmiger den Job annimmt
 6. **Anmeldedaten** : für ein Playbook liest die App (nie die RTE) die Anmeldedaten des Formulars aus der Datenbank oder einem [Secret Store](secret-stores/)
 7. **Ausführen** : der Job geht an seinen Runner, den, den das Formular mit `runner:` nennt, oder den Standard seines Typs. Für ein Playbook sendet die App den Job über den

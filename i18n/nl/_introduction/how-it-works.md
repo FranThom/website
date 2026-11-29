@@ -2,7 +2,7 @@
 layout: default
 title: Hoe het werkt
 nav_order: 2
-translated_from: f5710ab47f7373fc6776ab3131dadbcfc92babcf
+translated_from: d31e5c658e863a4ef13b944e2c9df3c1e83c6306
 ---
 
 # Hoe het werkt
@@ -160,7 +160,7 @@ Een start doorloopt dezelfde stappen, of hij nu uit de browser komt of uit de [R
 1. **Laden** : de server stuurt alleen de formulieren die de [rollen](config/roles.html) van de gebruiker toestaan, en evalueert de serverexpressies
 2. **Verzenden** : de browser zet de veldwaarden om in extravars en post ze naar `POST /api/v2/job`
 3. **Controleren** : de server laadt het formulier opnieuw voor de rollen van de gebruiker en controleert, met [startvalidatie](launch-validation/) aan, de waarden
-4. **Vastleggen** : de job wordt opgeslagen met status `running`, en het id ervan wordt aan de extravars toegevoegd als `__jobid__`
+4. **Vastleggen** : de job wordt opgeslagen met status `running`, en het id ervan wordt aan de extravars toegevoegd als `__jobid__`, en de naam van het formulier als `__formname__`
 5. **Goedkeuren** : een formulier met een [`approval`](forms/approval.html)-punt wacht tot een goedkeurder de job accepteert
 6. **Referenties** : voor een playbook leest de app (nooit de RTE) de referenties van het formulier uit de database of een [secret store](secret-stores/)
 7. **Uitvoeren** : de job gaat naar zijn runner, de runner die het formulier met `runner:` noemt of de standaard van zijn type. Voor een playbook stuurt de app de job naar zijn

@@ -2,7 +2,7 @@
 layout: default
 title: Com funciona
 nav_order: 2
-translated_from: f5710ab47f7373fc6776ab3131dadbcfc92babcf
+translated_from: d31e5c658e863a4ef13b944e2c9df3c1e83c6306
 ---
 
 # Com funciona
@@ -160,7 +160,7 @@ Un llançament passa pels mateixos passos tant si ve del navegador com de l'[API
 1. **Càrrega** : el servidor envia només els formularis que permeten els [rols](config/roles.html) de l'usuari, i avalua les expressions del servidor
 2. **Enviament** : el navegador converteix els valors dels camps en extravars i els envia amb `POST /api/v2/job`
 3. **Comprovació** : el servidor torna a carregar el formulari per als rols de l'usuari i, amb la [validació del llançament](launch-validation/) activada, comprova els valors
-4. **Registre** : la tasca es desa amb l'estat `running`, i el seu id s'afegeix a les extravars com a `__jobid__`
+4. **Registre** : la tasca es desa amb l'estat `running`, i el seu id s'afegeix a les extravars com a `__jobid__`, i el nom del formulari com a `__formname__`
 5. **Aprovació** : un formulari amb un punt d'[`approval`](forms/approval.html) espera fins que un aprovador accepta la tasca
 6. **Credencials** : per a un playbook, l'aplicació (mai l'RTE) llegeix les credencials del formulari de la base de dades o d'un [magatzem de secrets](secret-stores/)
 7. **Execució** : la tasca va al seu runner, el que el formulari anomena amb `runner:` o el predeterminat del seu tipus. Per a un playbook, l'aplicació envia la tasca al seu
