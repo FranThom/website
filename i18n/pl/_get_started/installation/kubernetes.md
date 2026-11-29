@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instalacja
 nav_order: 6
-translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
+translated_from: c1635af268214af44e944fb964664e52d40d60d8
 ---
 
 # Kubernetes
@@ -149,10 +149,15 @@ Secret musi zawierać `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_USER
 ## 4. Wybór obrazu RTE
 
 AnsibleForms 7 sam nie uruchamia żadnego playbooka: robi to RTE (runtime environment). Chart uruchamia je jako drugi kontener w
-podzie serwera, na tym samym wolumenie, i rejestruje je jako domyślny runner `rte`, więc formularze playbooków działają bez żadnej konfiguracji. Od wersji 7.3.0
+podzie serwera i rejestruje je jako domyślny runner `rte`, więc formularze playbooków działają bez żadnej konfiguracji. Od wersji 7.3.0
 aplikacja łączy się z nim pod `127.0.0.1` i utrzymuje otwarty jeden WebSocket (`RTE_MODE=inbound`, zobacz [Tryby](../rte/modes.html)): RTE nie dostaje
 ustawień bazy danych ani klucza szyfrowania. Config seed chartu deklaruje poświadczenie RTE z tokenem i tym adresem oraz
 runner, w trybie inbound, który się nim loguje.
+
+To RTE to [RTE Runner](../rte/runner/) napisany w Go, który uruchamia każde zadanie we własnym podzie, w przestrzeni nazw wydania i
+z obrazu RTE, usuwanym po zakończeniu zadania. Aplikacja wysyła pliki zadania przez socket, więc każde zadanie startuje w czystym
+kontenerze i nie potrzebuje współdzielonego wolumenu. Chart dodaje ServiceAccount, Role i RoleBinding, których potrzebuje Runner (zobacz
+[RTE Runner na Kubernetesie](../rte/runner/kubernetes.html#with-helm)), a ich token dostaje tylko kontener RTE, nigdy aplikacja.
 
 Domyślny obraz, `ghcr.io/ansibleforms/ansibleforms-rte-full`, zawiera ansible z jego kolekcjami i biblioteki Pythona, które miał obraz 6.5.
 Jeśli potrzebujesz więcej lub mniej, zbuduj własny na jednej z trzech warstw RTE (`ansibleforms-rte-base`, `-rte-core` lub `-rte-full`, zobacz
@@ -161,12 +166,44 @@ Jeśli potrzebujesz więcej lub mniej, zbuduj własny na jednej z trzech warstw 
 ```yaml
 containers:
   rte:
-    image: registry.example.com/my-rte:7.0.0
+    image: registry.example.com/my-rte:7       # obraz, z którego działają pody zadań
+    podPerJob:
+      enabled: true                             # false: RTE w Node, każde zadanie w jego kontenerze
+      image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
+      mounts: []
 applications:
   rte:
     env:
       ANSIBLE_PATH: /app/dist/persistent/playbooks
 ```
+
+**Wolumeny w zadaniach.** Pod zadania nie montuje żadnego wolumenu, chyba że `containers.rte.podPerJob.mounts` jakiś wymienia: jego playbook
+widzi pliki, które zadanie przynosi (playbook, jego repozytorium, jego inwentarz), oraz to, co zawiera jego obraz. Każdy wpis daje podowi
+każdego zadania ścieżkę z kontenera RTE, tylko do odczytu, chyba że ma `readWrite`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /home/node/.ssh              # w kontenerze RTE
+          mountPath: /home/node/.ssh         # w podzie każdego zadania
+        - path: /app/dist/persistent/vars
+          mountPath: /vars
+          readWrite: true
+```
+
+Ścieżka leży na jednym z wolumenów kontenera RTE: wolumenie aplikacji, pod `/app/dist/persistent` i `/home/node/.ssh`, albo na Secrecie lub
+ConfigMap z `extraVolumes` zamontowanym przez `containers.rte.extraVolumeMounts`. Claim, który jest tylko `ReadWriteOnce`, przypina pod
+każdego zadania do węzła poda RTE; `ReadWriteMany` pozwala im działać na dowolnym węźle.
+
+**RTE w Node.** `containers.rte.podPerJob.enabled: false` zachowuje RTE w Node.js dokładnie jak wcześniej: każde zadanie działa we własnym
+kontenerze RTE, na wolumenie aplikacji, a chart nie renderuje ServiceAccount, Role ani RoleBinding.
+
+**Aktualizacja z RTE w Node.** Chart do wersji 7.8.0 uruchamiał RTE w Node. Zadania działają teraz we własnych podach zamiast w kontenerze
+RTE na wolumenie aplikacji. Playbook, który czytał pliki z tego wolumenu spoza swojego repozytorium, na przykład klucz SSH w `/home/node/.ssh`
+lub pliki vars w `/app/dist/persistent`, potrzebuje ich w swoim repozytorium lub obrazie, jako poświadczeń formularza albo wymienionych
+w `mounts`. Aby zachować RTE w Node, ustaw `containers.rte.podPerJob.enabled: false` przed aktualizacją.
 
 Token między aplikacją a RTE oraz klucz podpisujący sesje są generowane przy pierwszej instalacji do
 Secretu `<release>-keys` i zachowywane przy każdej aktualizacji. Przy własnym config seed dodaj do niego to poświadczenie i runner: uwagi, które Helm wypisuje po instalacji, pokazują, jak to zrobić
@@ -289,14 +326,18 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.name` | Nazwa runnera, pod którą dołącza (`RTE_NAME`). Puste: nazwa wydania |
 | `runner.joinToken` | [Token dołączenia](../runners/registration.html#join-tokens) utworzony przez API aplikacji, odczytywany przy pierwszym uruchomieniu, aby od razu zatwierdzić Runner |
 | `runner.appTlsVerify` | `false` akceptuje certyfikat samopodpisany aplikacji (`APP_TLS_VERIFY=0`), tylko wewnątrz jednej zaufanej sieci |
-| `runner.podPerJob.enabled` | Uruchamia [RTE Runner](../rte/runner/) w Go, każde zadanie we własnym podzie |
+| `containers.rte.podPerJob.enabled` | `true` (domyślnie) uruchamia [RTE Runner](../rte/runner/) w Go, pod na zadanie; `false` RTE w Node |
 
 Bez tokenu dołączenia Runner prosi o dołączenie i czeka, aż administrator go zatwierdzi w **Połączenia > Runnery**. Po zatwierdzeniu
 loguje się własnym `RTE_TOKEN`, przechowywanym w Secrecie `<release>-keys`: zachowaj ten Secret razem z wydaniem.
 [Instalator](installer.html#kubernetes) również instaluje ten tryb runnera, gdy wybierzesz rolę Runner i Kubernetes.
 
-**Pod na zadanie.** Z `runner.podPerJob.enabled` pod uruchamia RTE Runner w Go (`runner.podPerJob.image`) zamiast RTE w Node,
-a każde zadanie działa we własnym podzie z `containers.rte.image`. Zobacz [RTE Runner na Kubernetesie](../rte/runner/kubernetes.html#with-helm).
+**Pod na zadanie.** Domyślnie pod uruchamia RTE Runner w Go (`containers.rte.podPerJob.image`), tak jak pod serwera: każde zadanie
+działa we własnym podzie z `containers.rte.image`, a własny pod Runnera przechowuje tylko swoją kolejkę i cache plików zadań. Zadania
+nie montują żadnego wolumenu, chyba że `containers.rte.podPerJob.mounts` jakiś wymienia, a `containers.rte.podPerJob.enabled: false`
+uruchamia zamiast tego RTE w Node, każde zadanie w jego podzie. Przy przejściu z RTE w Node pliki jego playbooków wymagają tej samej
+uwagi co w przypadku [RTE poda serwera](#4-choose-the-rte-image). Zobacz [RTE Runner na Kubernetesie](../rte/runner/kubernetes.html#with-helm),
+aby poznać Role i resztę.
 
 ---
 
@@ -359,6 +400,30 @@ Naruszają one standardy Pod Security **baseline** i **restricted**, więc pod j
 jego ReplicaSet zgłasza `violates PodSecurity` i żaden pod nie startuje. Węzły z Ubuntu 23.10 lub nowszym ograniczają też nieuprzywilejowane przestrzenie
 nazw użytkownika przez AppArmor: ustaw `kernel.apparmor_restrict_unprivileged_userns=0` na węzłach, na których działa builder. Gdy `builder.buildkitHost`
 wskazuje osiągalny dla niego BuildKit, builder nie uruchamia buildkitd, a jego pod działa tak, jak wymaga **restricted**.
+
+---
+
+## Odinstalowanie
+
+`helm uninstall` usuwa wydanie, ale zachowuje jego dane, aby to samo wydanie zainstalowane ponownie je odnalazło:
+
+```bash
+helm uninstall ansibleforms --namespace ansibleforms
+```
+
+Pozostawia każdy PersistentVolumeClaim utworzony przez chart, Secret `<release>-keys` oraz Secret `<release>-secrets`, gdy chart go
+wygenerował (`secrets.generate`). Ponowna instalacja tego samego wydania w tej samej przestrzeni nazw przejmuje je w obecnym stanie: tę samą
+bazę danych, ten sam klucz szyfrowania, a dla Runnera lub buildera ten sam `RTE_TOKEN`, z którym aplikacja go zatwierdziła. To jest
+`keepOnUninstall`, domyślnie włączone; ustaw je na `false` przed instalacją, a `helm uninstall` usunie je razem z resztą.
+
+Aby usunąć to, co zostało zachowane, gdy masz pewność, że dane mogą zniknąć:
+
+```bash
+kubectl delete pvc,secret -l app.kubernetes.io/instance=<release> -n <namespace>
+```
+
+Usunięcie przestrzeni nazw również usuwa wszystko, co się w niej znajduje. Wolumen, którego StorageClass ma politykę odzyskiwania `Retain`,
+pozostaje jako PersistentVolume po usunięciu jego claimu: usuń go przez `kubectl delete pv`, jeśli taki jest Twój zamiar.
 
 ---
 

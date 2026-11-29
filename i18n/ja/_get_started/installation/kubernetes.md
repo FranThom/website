@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: インストール
 nav_order: 6
-translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
+translated_from: c1635af268214af44e944fb964664e52d40d60d8
 ---
 
 # Kubernetes
@@ -149,10 +149,15 @@ Secret には `DB_USER` 、 `DB_PASSWORD` 、 `ENCRYPTION_SECRET` 、 `ADMIN_USE
 ## 4. RTE イメージを選ぶ
 
 AnsibleForms 7 は自分ではプレイブックを実行せず、RTE（ランタイム環境）が実行します。チャートは RTE をサーバー Pod の
-2 つ目のコンテナーとして同じボリューム上で動かし、既定のランナー `rte` として登録するため、プレイブックのフォームは設定なしで動作します。7.3.0 以降、
+2 つ目のコンテナーとして動かし、既定のランナー `rte` として登録するため、プレイブックのフォームは設定なしで動作します。7.3.0 以降、
 アプリは `127.0.0.1` の RTE に接続して 1 本の WebSocket を開いたままにします（ `RTE_MODE=inbound` 、 [モード](../rte/modes.html) を参照）。RTE は
 データベースの設定も暗号化キーも受け取りません。チャートの設定シードは、トークンとそのアドレスを持つ RTE の認証情報と、それでサインインする
 モード inbound のランナーを宣言しています。
+
+この RTE は Go で書かれた [RTE Runner](../rte/runner/) で、各ジョブをリリースの Namespace で RTE イメージから専用の Pod で実行し、ジョブが終わると
+その Pod を削除します。アプリはジョブのファイルをソケットで送るため、どのジョブもクリーンなコンテナーから始まり、共有ボリュームは必要ありません。チャートは
+Runner に必要な ServiceAccount、Role、RoleBinding を追加し（ [Kubernetes 上の RTE Runner](../rte/runner/kubernetes.html#with-helm) を参照）、
+そのトークンを受け取るのは RTE コンテナーだけで、アプリには決して渡りません。
 
 既定のイメージ `ghcr.io/ansibleforms/ansibleforms-rte-full` には、ansible とそのコレクション、そして 6.5 のイメージにあった Python ライブラリが含まれています。
 これより多く、または少なくしたい場合は、3 つの RTE レイヤー（ `ansibleforms-rte-base` 、 `-rte-core` 、 `-rte-full` 。
@@ -161,12 +166,44 @@ AnsibleForms 7 は自分ではプレイブックを実行せず、RTE（ラン�
 ```yaml
 containers:
   rte:
-    image: registry.example.com/my-rte:7.0.0
+    image: registry.example.com/my-rte:7       # ジョブの Pod が実行するイメージ
+    podPerJob:
+      enabled: true                             # false: Node の RTE、各ジョブをそのコンテナーで実行
+      image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
+      mounts: []
 applications:
   rte:
     env:
       ANSIBLE_PATH: /app/dist/persistent/playbooks
 ```
+
+**ジョブのボリューム。** ジョブの Pod は、 `containers.rte.podPerJob.mounts` に指定がない限りボリュームをマウントしません。プレイブックから見えるのは、
+ジョブが持ち込むファイル（プレイブック、そのリポジトリ、そのインベントリ）とイメージの内容だけです。各エントリは RTE コンテナーのパスを
+すべてのジョブの Pod に渡し、 `readWrite` を指定しない限り読み取り専用です。
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /home/node/.ssh              # RTE コンテナー内
+          mountPath: /home/node/.ssh         # 各ジョブの Pod 内
+        - path: /app/dist/persistent/vars
+          mountPath: /vars
+          readWrite: true
+```
+
+パスは RTE コンテナーのボリュームのいずれかにあります。 `/app/dist/persistent` と `/home/node/.ssh` にあるアプリのボリューム、または
+`containers.rte.extraVolumeMounts` でマウントした `extraVolumes` の Secret や ConfigMap です。 `ReadWriteOnce` だけのクレームでは、すべてのジョブの
+Pod が RTE の Pod と同じノードに固定されます。 `ReadWriteMany` なら、どのノードでも実行できます。
+
+**Node の RTE。** `containers.rte.podPerJob.enabled: false` にすると、RTE はこれまでとまったく同じく Node.js のままです。各ジョブは RTE 自身の
+コンテナーでアプリのボリューム上で実行され、チャートは ServiceAccount、Role、RoleBinding をレンダリングしません。
+
+**Node の RTE からのアップグレード。** 7.8.0 までのチャートは Node の RTE を実行していました。ジョブは RTE コンテナーでアプリのボリューム上で実行される代わりに、専用の Pod で実行されるようになりました。
+リポジトリの外にあるそのボリュームのファイル（ `/home/node/.ssh` の SSH 鍵や `/app/dist/persistent` の下の vars ファイルなど）を読んでいたプレイブックは、
+それらをリポジトリやイメージに入れるか、フォームの認証情報にするか、 `mounts` に指定する必要があります。Node の RTE を使い続けるには、
+アップグレードの前に `containers.rte.podPerJob.enabled: false` を設定してください。
 
 アプリと RTE の間のトークンと、セッションに署名する鍵は、初回インストール時に
 `<release>-keys` Secret に生成され、アップグレードのたびに保持されます。独自の設定シードを使う場合は、その認証情報とランナーをシードに追加してください。方法はインストール後に Helm が表示するノートに記載されています
@@ -289,14 +326,17 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.name` | 参加するときのランナー名（ `RTE_NAME` ）。空の場合はリリース名 |
 | `runner.joinToken` | アプリの API で作成した [参加トークン](../runners/registration.html#join-tokens) 。初回起動時に読み取られ、ランナーをすぐに承認します |
 | `runner.appTlsVerify` | `false` にするとアプリの自己署名証明書を受け入れます（ `APP_TLS_VERIFY=0` ）。信頼できる 1 つのネットワーク内でのみ使ってください |
-| `runner.podPerJob.enabled` | Go で書かれた [RTE Runner](../rte/runner/) を実行し、ジョブごとに専用の Pod で実行します |
+| `containers.rte.podPerJob.enabled` | `true` （既定）では Go で書かれた [RTE Runner](../rte/runner/) をジョブごとの Pod で実行します。 `false` では Node の RTE |
 
 参加トークンがない場合、ランナーは参加を求め、管理者が **接続 > ランナー** で承認するまで待ちます。承認されると、
 `<release>-keys` Secret に保存された自分の `RTE_TOKEN` でサインインします。この Secret はリリースと一緒に保持してください。
 ランナーの役割と Kubernetes を選んだ場合、 [インストーラー](installer.html#kubernetes) もこのランナーモードをインストールします。
 
-**ジョブごとの Pod。** `runner.podPerJob.enabled` を指定すると、Pod は Node の RTE の代わりに Go の RTE Runner（`runner.podPerJob.image`）を実行し、
-各ジョブは `containers.rte.image` から専用の Pod で実行されます。[Kubernetes 上の RTE Runner](../rte/runner/kubernetes.html#with-helm) を参照してください。
+**ジョブごとの Pod。** 既定では、サーバー Pod と同じく、Pod は Go の RTE Runner（ `containers.rte.podPerJob.image` ）を実行します。各ジョブは
+`containers.rte.image` から専用の Pod で実行され、Runner 自身の Pod に残るのはスプールとジョブのファイルのキャッシュだけです。ジョブは
+`containers.rte.podPerJob.mounts` に指定がない限りボリュームをマウントせず、 `containers.rte.podPerJob.enabled: false` にすると代わりに Node の RTE を
+実行し、各ジョブをその Pod で実行します。Node の RTE から移行する場合、プレイブックのファイルには [サーバー Pod の RTE](#4-choose-the-rte-image) と同じ注意が必要です。
+Role などの詳細は [Kubernetes 上の RTE Runner](../rte/runner/kubernetes.html#with-helm) を参照してください。
 
 ---
 
@@ -359,6 +399,30 @@ Ready になることを見ます。 `helm test` は、 `builder.appUrl` のア�
 ReplicaSet が `violates PodSecurity` を報告し、Pod は起動しません。Ubuntu 23.10 以降のノードは、AppArmor で非特権のユーザー名前空間も制限します。
 ビルダーを実行するノードで `kernel.apparmor_restrict_unprivileged_userns=0` を設定してください。 `builder.buildkitHost` で到達できる BuildKit を
 指定した場合、ビルダーは buildkitd を起動せず、Pod は **restricted** の要件どおりに動きます。
+
+---
+
+## アンインストール
+
+`helm uninstall` はリリースを削除しますが、同じリリースを再びインストールしたときに見つかるよう、そのデータは残します。
+
+```bash
+helm uninstall ansibleforms --namespace ansibleforms
+```
+
+残るのは、チャートが作成したすべての PersistentVolumeClaim、 `<release>-keys` Secret、そしてチャートが生成した場合（ `secrets.generate` ）は
+`<release>-secrets` Secret です。同じリリースを同じ Namespace に再びインストールすると、それらをそのまま引き継ぎます。同じデータベース、同じ暗号化キー、
+そしてランナーやビルダーならアプリが承認したときと同じ `RTE_TOKEN` です。これは既定で有効な `keepOnUninstall` によるもので、インストールの前に
+`false` に設定すると、 `helm uninstall` はそれらもほかのものと一緒に削除します。
+
+残したものを削除するには、データを消してよいことを確認してから次のようにします。
+
+```bash
+kubectl delete pvc,secret -l app.kubernetes.io/instance=<release> -n <namespace>
+```
+
+Namespace を削除すると、その中のものもすべて削除されます。StorageClass の回収ポリシーが `Retain` のボリュームは、クレームが削除された後も
+PersistentVolume として残ります。削除する場合は `kubectl delete pv` を使ってください。
 
 ---
 

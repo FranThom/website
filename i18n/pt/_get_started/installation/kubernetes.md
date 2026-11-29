@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instalação
 nav_order: 6
-translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
+translated_from: c1635af268214af44e944fb964664e52d40d60d8
 ---
 
 # Kubernetes
@@ -149,10 +149,15 @@ O Secret tem de conter `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_USE
 ## 4. Escolha a imagem do RTE
 
 O AnsibleForms 7 não executa nenhum playbook por si: quem o faz é o RTE (ambiente de execução). O chart executa-o como um segundo contentor no
-pod do servidor, no mesmo volume, e regista-o como o runner predefinido `rte`, para que os formulários de playbook funcionem sem qualquer configuração. Desde a 7.3.0
+pod do servidor e regista-o como o runner predefinido `rte`, para que os formulários de playbook funcionem sem qualquer configuração. Desde a 7.3.0
 a aplicação liga-se a ele em `127.0.0.1` e mantém um WebSocket aberto (`RTE_MODE=inbound`, consulte [Modos](../rte/modes.html)): o RTE não recebe
 definições da base de dados nem a chave de cifragem. O config seed do chart declara uma credencial de RTE com o token e esse endereço, e
 o runner, em modo inbound, que inicia sessão com ela.
+
+Esse RTE é o [RTE Runner](../rte/runner/) escrito em Go, que executa cada tarefa num pod próprio, no namespace da release e a partir
+da imagem do RTE, removido quando a tarefa termina. A aplicação envia os ficheiros da tarefa pelo socket, por isso cada tarefa começa
+num contentor limpo e não precisa de nenhum volume partilhado. O chart adiciona a ServiceAccount, a Role e o RoleBinding de que o Runner
+precisa (consulte [O RTE Runner no Kubernetes](../rte/runner/kubernetes.html#with-helm)), e só o contentor do RTE recebe o seu token, nunca a aplicação.
 
 A imagem predefinida, `ghcr.io/ansibleforms/ansibleforms-rte-full`, contém o ansible com as suas coleções e as bibliotecas Python que a imagem 6.5 tinha.
 Para mais, ou para menos, construa a sua própria sobre uma das três camadas do RTE (`ansibleforms-rte-base`, `-rte-core` ou `-rte-full`, consulte
@@ -161,12 +166,44 @@ Para mais, ou para menos, construa a sua própria sobre uma das três camadas do
 ```yaml
 containers:
   rte:
-    image: registry.example.com/my-rte:7.0.0
+    image: registry.example.com/my-rte:7       # a imagem que os pods das tarefas executam
+    podPerJob:
+      enabled: true                             # false: o RTE em Node, cada tarefa no seu contentor
+      image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
+      mounts: []
 applications:
   rte:
     env:
       ANSIBLE_PATH: /app/dist/persistent/playbooks
 ```
+
+**Os volumes nas tarefas.** O pod de uma tarefa não monta nenhum volume, a menos que `containers.rte.podPerJob.mounts` indique um: o seu
+playbook vê os ficheiros que a tarefa traz (o playbook, o seu repositório, o seu inventário) e o que a sua imagem contém. Cada entrada dá
+ao pod de cada tarefa um caminho do contentor do RTE, só de leitura a menos que tenha `readWrite`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /home/node/.ssh              # no contentor do RTE
+          mountPath: /home/node/.ssh         # no pod de cada tarefa
+        - path: /app/dist/persistent/vars
+          mountPath: /vars
+          readWrite: true
+```
+
+O caminho está num dos volumes do contentor do RTE: o da aplicação, em `/app/dist/persistent` e `/home/node/.ssh`, ou um Secret ou ConfigMap
+de `extraVolumes` montado com `containers.rte.extraVolumeMounts`. Um claim que seja apenas `ReadWriteOnce` fixa o pod de cada tarefa no nó
+do pod do RTE; `ReadWriteMany` deixa-os correr em qualquer nó.
+
+**O RTE em Node.** `containers.rte.podPerJob.enabled: false` mantém o RTE em Node.js exatamente como antes: cada tarefa corre no próprio
+contentor do RTE, no volume da aplicação, e o chart não renderiza nenhuma ServiceAccount, Role nem RoleBinding.
+
+**Atualizar a partir do RTE em Node.** Um chart até à 7.8.0 executava o RTE em Node. As tarefas correm agora em pods próprios em vez de
+no contentor do RTE no volume da aplicação. Um playbook que lia ficheiros desse volume fora do seu repositório, como a chave SSH em
+`/home/node/.ssh` ou ficheiros de vars em `/app/dist/persistent`, precisa deles no seu repositório ou na sua imagem, como credenciais do
+formulário, ou indicados em `mounts`. Para manter o RTE em Node, defina `containers.rte.podPerJob.enabled: false` antes de atualizar.
 
 O token entre a aplicação e o RTE, e a chave que assina as sessões, são gerados na primeira instalação no
 Secret `<release>-keys` e mantidos em todas as atualizações. Com um config seed seu, adicione-lhe essa credencial e esse runner: as notas que o Helm imprime depois da instalação mostram como
@@ -289,14 +326,18 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.name` | O nome de runner com que adere (`RTE_NAME`). Vazio: o nome da release |
 | `runner.joinToken` | Um [token de adesão](../runners/registration.html#join-tokens) criado com a API da aplicação, lido no primeiro arranque para aprovar o Runner de imediato |
 | `runner.appTlsVerify` | `false` aceita o certificado autoassinado da aplicação (`APP_TLS_VERIFY=0`), apenas dentro de uma rede de confiança |
-| `runner.podPerJob.enabled` | Executa o [RTE Runner](../rte/runner/) em Go, cada tarefa num pod próprio |
+| `containers.rte.podPerJob.enabled` | `true` (a predefinição) executa o [RTE Runner](../rte/runner/) em Go, um pod por tarefa; `false` o RTE em Node |
 
 Sem um token de adesão, o Runner pede para aderir e espera até que um administrador o aprove em **Ligações > Runners**. Depois de aprovado,
 inicia sessão com o seu próprio `RTE_TOKEN`, guardado no Secret `<release>-keys`: mantenha esse Secret com a release. O
 [instalador](installer.html#kubernetes) também instala este modo runner, quando escolhe a função Runner e Kubernetes.
 
-**Um pod por tarefa.** Com `runner.podPerJob.enabled` o pod executa o RTE Runner em Go (`runner.podPerJob.image`) em vez do RTE em Node,
-e cada tarefa corre num pod próprio a partir de `containers.rte.image`. Consulte [O RTE Runner no Kubernetes](../rte/runner/kubernetes.html#with-helm).
+**Um pod por tarefa.** Por predefinição o pod executa o RTE Runner em Go (`containers.rte.podPerJob.image`), tal como o pod do servidor:
+cada tarefa corre num pod próprio a partir de `containers.rte.image`, e o pod do próprio Runner guarda apenas o seu spool e a sua cache dos
+ficheiros das tarefas. As tarefas não montam nenhum volume, a menos que `containers.rte.podPerJob.mounts` indique um, e
+`containers.rte.podPerJob.enabled: false` executa antes o RTE em Node, cada tarefa no seu pod. Vindo do RTE em Node, os ficheiros dos seus
+playbooks precisam do mesmo cuidado que para [o RTE do pod do servidor](#4-choose-the-rte-image).
+Consulte [O RTE Runner no Kubernetes](../rte/runner/kubernetes.html#with-helm) para a Role e o resto.
 
 ---
 
@@ -359,6 +400,30 @@ Violam os Pod Security Standards **baseline** e **restricted**, por isso só um 
 o seu ReplicaSet indica `violates PodSecurity` e nenhum pod arranca. Os nós com Ubuntu 23.10 ou posterior também restringem os user namespaces sem privilégios
 através do AppArmor: defina `kernel.apparmor_restrict_unprivileged_userns=0` nos nós que executam o builder. Com `builder.buildkitHost`
 a indicar um BuildKit que ele alcança, o builder não inicia nenhum buildkitd, e o seu pod corre como **restricted** exige.
+
+---
+
+## Desinstalar
+
+`helm uninstall` remove a release mas mantém os seus dados, para que a mesma release, instalada de novo, os encontre:
+
+```bash
+helm uninstall ansibleforms --namespace ansibleforms
+```
+
+Deixa cada PersistentVolumeClaim que o chart criou, o Secret `<release>-keys` e o Secret `<release>-secrets` quando o chart o gerou
+(`secrets.generate`). Instalar de novo a mesma release no mesmo namespace retoma-os tal como estão: a mesma base de dados, a mesma chave
+de cifragem e, para um Runner ou um builder, o mesmo `RTE_TOKEN` com que a aplicação o aprovou. É o `keepOnUninstall`, ativo por
+predefinição; defina-o como `false` antes de instalar e `helm uninstall` apaga-os com o resto.
+
+Para apagar o que foi mantido, quando tiver a certeza de que os dados podem ir:
+
+```bash
+kubectl delete pvc,secret -l app.kubernetes.io/instance=<release> -n <namespace>
+```
+
+Apagar o namespace também leva tudo o que contém. Um volume cuja StorageClass tem a política de recuperação `Retain` fica como
+PersistentVolume depois de o seu claim desaparecer: apague-o com `kubectl delete pv` se for essa a sua intenção.
 
 ---
 

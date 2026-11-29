@@ -148,10 +148,15 @@ The Secret must hold `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_USERN
 ## 4. Choose the RTE image
 
 AnsibleForms 7 runs no playbook itself: the RTE (runtime environment) does. The chart runs it as a second container in the
-server pod, on the same volume, and registers it as the default runner `rte`, so playbook forms work without any setup. Since 7.3.0
-the app dials it on `127.0.0.1` and keeps one WebSocket open (`RTE_MODE=inbound`, see [Modes](../rte/modes.html)): the RTE gets no
-database settings and no encryption key. The chart's config seed declares an RTE credential with the token and that address, and
-the runner, mode inbound, that signs in with it.
+server pod and registers it as the default runner `rte`, so playbook forms work without any setup. Since 7.3.0 the app dials it
+on `127.0.0.1` and keeps one WebSocket open (`RTE_MODE=inbound`, see [Modes](../rte/modes.html)): the RTE gets no database
+settings and no encryption key. The chart's config seed declares an RTE credential with the token and that address, and the
+runner, mode inbound, that signs in with it.
+
+That RTE is the [RTE Runner](../rte/runner/) written in Go, which runs each job in a pod of its own, in the release's namespace and
+from the RTE image, removed once the job ends. The app sends the job's files over the socket, so every job starts from a clean
+container and needs no shared volume. The chart adds the ServiceAccount, Role and RoleBinding the Runner needs (see
+[The RTE Runner on Kubernetes](../rte/runner/kubernetes.html#with-helm)), and only the RTE container gets their token, never the app.
 
 The default image, `ghcr.io/ansibleforms/ansibleforms-rte-full`, holds ansible with its collections and the Python libraries the 6.5 image had.
 For more, or less, build your own on one of the three RTE layers (`ansibleforms-rte-base`, `-rte-core` or `-rte-full`, see
@@ -160,12 +165,44 @@ For more, or less, build your own on one of the three RTE layers (`ansibleforms-
 ```yaml
 containers:
   rte:
-    image: registry.example.com/my-rte:7.0.0
+    image: registry.example.com/my-rte:7       # the image the jobs' pods run
+    podPerJob:
+      enabled: true                             # false: the Node RTE, every job in its container
+      image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
+      mounts: []
 applications:
   rte:
     env:
       ANSIBLE_PATH: /app/dist/persistent/playbooks
 ```
+
+**The volumes in the jobs.** A job's pod mounts no volume unless `containers.rte.podPerJob.mounts` lists one: its playbook sees the
+files the job brings (the playbook, its repository, its inventory) and what its image holds. Each entry gives every job's pod a path
+of the RTE container, read-only unless `readWrite`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /home/node/.ssh              # in the RTE container
+          mountPath: /home/node/.ssh         # in each job's pod
+        - path: /app/dist/persistent/vars
+          mountPath: /vars
+          readWrite: true
+```
+
+The path is on one of the RTE container's volumes: the app's, at `/app/dist/persistent` and `/home/node/.ssh`, or a Secret or ConfigMap of
+`extraVolumes` mounted with `containers.rte.extraVolumeMounts`. A claim that is only `ReadWriteOnce` pins every job's pod to the node of
+the RTE's pod; `ReadWriteMany` lets them run on any node.
+
+**The Node RTE.** `containers.rte.podPerJob.enabled: false` keeps the RTE in Node.js exactly as before: every job runs in the RTE's own
+container, on the app's volume, and the chart renders no ServiceAccount, Role or RoleBinding.
+
+**Upgrading from the Node RTE.** A chart up to 7.8.0 ran the Node RTE. The jobs now run in pods of their own instead of in the RTE container on the app's volume. A playbook
+that read files from that volume outside its repository, such as the SSH key at `/home/node/.ssh` or vars files under `/app/dist/persistent`,
+needs them in its repository or its image, as the form's credentials, or listed in `mounts`. To keep the Node RTE, set
+`containers.rte.podPerJob.enabled: false` before you upgrade.
 
 The token between the app and the RTE, and the key that signs the sessions, are generated on the first install into
 the `<release>-keys` Secret and kept on every upgrade. With a config seed of your own, add that credential and runner to it: the notes Helm prints after the install show how
@@ -288,14 +325,17 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.name` | The runner name it joins as (`RTE_NAME`). Empty: the release name |
 | `runner.joinToken` | A [join token](../runners/registration.html#join-tokens) made with the app's API, read on the first start to approve the Runner at once |
 | `runner.appTlsVerify` | `false` accepts the app's self-signed certificate (`APP_TLS_VERIFY=0`), inside one trusted network only |
-| `runner.podPerJob.enabled` | Runs the [RTE Runner](../rte/runner/) in Go, each job in a pod of its own |
+| `containers.rte.podPerJob.enabled` | `true` (the default) runs the [RTE Runner](../rte/runner/) in Go, a pod per job; `false` the Node RTE |
 
 Without a join token, the Runner asks to join and waits until an admin approves it under **Connections > Runners**. Once approved, it
 signs in with its own `RTE_TOKEN`, kept in the `<release>-keys` Secret: keep that Secret with the release. The
 [installer](installer.html#kubernetes) installs this runner mode too, when you choose the Runner role and Kubernetes.
 
-**A pod per job.** With `runner.podPerJob.enabled` the pod runs the RTE Runner in Go (`runner.podPerJob.image`) instead of the Node RTE,
-and each job runs in a pod of its own from `containers.rte.image`. See [The RTE Runner on Kubernetes](../rte/runner/kubernetes.html#with-helm).
+**A pod per job.** By default the pod runs the RTE Runner in Go (`containers.rte.podPerJob.image`), as the server pod does: each job runs
+in a pod of its own from `containers.rte.image`, and the Runner's own pod keeps only its spool and its cache of the jobs' files. The jobs
+mount no volume unless `containers.rte.podPerJob.mounts` lists one, and `containers.rte.podPerJob.enabled: false` runs the Node RTE
+instead, every job in its pod. Coming from the Node RTE, its playbooks' files need the same care as for [the server pod's RTE](#4-choose-the-rte-image).
+See [The RTE Runner on Kubernetes](../rte/runner/kubernetes.html#with-helm) for the Role and the rest.
 
 ---
 
@@ -358,6 +398,30 @@ They break the **baseline** and **restricted** Pod Security Standards, so only a
 its ReplicaSet reports `violates PodSecurity` and no pod starts. Nodes on Ubuntu 23.10 or later also restrict unprivileged user namespaces
 through AppArmor: set `kernel.apparmor_restrict_unprivileged_userns=0` on the nodes that run the builder. With `builder.buildkitHost`
 naming a BuildKit it reaches instead, the builder starts no buildkitd, and its pod runs as **restricted** asks.
+
+---
+
+## Uninstalling
+
+`helm uninstall` removes the release but keeps its data, so that the same release installed again finds it:
+
+```bash
+helm uninstall ansibleforms --namespace ansibleforms
+```
+
+It leaves every PersistentVolumeClaim the chart made, the `<release>-keys` Secret, and the `<release>-secrets` Secret when the chart
+generated it (`secrets.generate`). Installing the same release into the same namespace again takes them back as they are: the same
+database, the same encryption key, and for a Runner or a builder the same `RTE_TOKEN` the app approved it with. This is `keepOnUninstall`,
+on by default; set it to `false` before installing and `helm uninstall` deletes them with the rest.
+
+To delete what was kept, once you are sure the data can go:
+
+```bash
+kubectl delete pvc,secret -l app.kubernetes.io/instance=<release> -n <namespace>
+```
+
+Deleting the namespace takes everything in it too. A volume whose StorageClass has the `Retain` reclaim policy stays as a PersistentVolume
+after its claim goes: delete it with `kubectl delete pv` if you mean to.
 
 ---
 

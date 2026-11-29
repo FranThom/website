@@ -32,31 +32,55 @@ From Runner 7.9.0 on, the jobs' pods meet the restricted Pod Security Standard: 
 
 ## With Helm
 
-The AnsibleForms chart runs the Runner in its [runner mode](../../installation/kubernetes.html#a-runner-on-kubernetes), with `runner.podPerJob.enabled`.
+The AnsibleForms chart runs the Runner by default, as the RTE of the server pod and in its [runner mode](../../installation/kubernetes.html#a-runner-on-kubernetes).
+
+| Value | What it does |
+|---|---|
+| `containers.rte.podPerJob.enabled` | `true` (the default) runs the RTE Runner, each job in a pod of its own; `false` the Node RTE |
+| `containers.rte.podPerJob.image` | The Runner's image, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, at the app's version |
+| `containers.rte.podPerJob.mounts` | Paths of the Runner's volumes in every job's pod: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
+| `containers.rte.image` | The image the jobs' pods run, the Runner's `RTE_IMAGE` |
+
+A full install, the app with its MySQL, runs the Runner next to the app in the server pod, with nothing more to set:
+
+```bash
+helm install ansibleforms ansibleforms/ansibleforms \
+  --namespace ansibleforms --create-namespace \
+  --values my_values.yaml
+```
+
+The runner mode installs only the Runner, which dials an app installed elsewhere and joins it:
 
 ```bash
 helm install runner1 ansibleforms/ansibleforms \
   --namespace runners --create-namespace \
   --set runner.enabled=true \
   --set runner.appUrl=https://forms.example.com \
-  --set runner.joinToken=afj_... \
-  --set runner.podPerJob.enabled=true
+  --set runner.joinToken=afj_...
 ```
 
-| Value | What it does |
-|---|---|
-| `runner.podPerJob.enabled` | Runs the RTE Runner instead of the Node RTE, each job in a pod of its own |
-| `runner.podPerJob.image` | The Runner's image, `ghcr.io/ansibleforms/ansibleforms-rte-runner` by default, at the app's version |
-| `containers.rte.image` | The image the jobs' pods run, the Runner's `RTE_IMAGE` |
+Each entry of `mounts` is one of `RTE_JOB_MOUNTS`, as [The Runner's volumes in the jobs](#the-runners-volumes-in-the-jobs) explains:
 
-The chart adds a ServiceAccount, `<release>-rte`, unless `containers.server.serviceAccountName` names one, with the Role and
-RoleBinding below. The jobs' pods take the release's `imagePullSecrets`. The chart's
-[README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#installing-a-runner-on-its-own) has the rest.
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /home/node/.ssh              # in the Runner's container
+          mountPath: /home/node/.ssh         # in each job's pod
+```
 
-**What it gives, and what it doesn't yet.** Every job starts from a clean container, and from 7.9.0 a form can name the image its
-jobs run in (`executionEnvironment`). A job's pod mounts no volume by default: its playbook sees the files the job brings and what its
-image holds. A volume's SSH key or vars files reach it through `RTE_JOB_MOUNTS`, as [The Runner's volumes in the jobs](#the-runners-volumes-in-the-jobs)
-shows, or live in the image or the form's credentials. The chart keeps the Node RTE in the server pod as its default until 8.0.0.
+The chart adds a ServiceAccount, `<release>-rte`, unless `containers.server.serviceAccountName` names one, with [the Role](#the-role)
+below and its RoleBinding. In the server pod only the Runner's container gets the service account's token, never the app. The jobs'
+pods take the release's `imagePullSecrets`. The chart's [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#a-pod-per-job) has the rest.
+
+**What it gives.** Every job starts from a clean container, and from 7.9.0 a form can name the image its jobs run in
+(`executionEnvironment`). A job's pod mounts no volume unless `mounts` lists one: its playbook sees the files the job brings and what
+its image holds. A volume's SSH key or vars files reach it through `mounts`, or live in the image or the form's credentials.
+
+**Upgrading from the Node RTE.** A chart up to 7.8.0 ran the Node RTE, every job in its container on the app's volume. A playbook that
+read files from that volume outside its repository needs them in its repository or image, or listed in `mounts`. Set
+`containers.rte.podPerJob.enabled: false` before upgrading to keep the Node RTE.
 
 ---
 

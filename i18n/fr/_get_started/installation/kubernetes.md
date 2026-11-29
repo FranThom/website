@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Installation
 nav_order: 6
-translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
+translated_from: c1635af268214af44e944fb964664e52d40d60d8
 ---
 
 # Kubernetes
@@ -149,10 +149,15 @@ Le Secret doit contenir `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_US
 ## 4. Choisir l'image RTE
 
 AnsibleForms 7 n'exécute lui-même aucun playbook : c'est le RTE (runtime environment) qui le fait. Le chart le fait tourner comme second conteneur dans le
-pod du serveur, sur le même volume, et l'enregistre comme runner par défaut `rte`, les formulaires de playbook fonctionnent donc sans aucune configuration. Depuis la 7.3.0,
+pod du serveur et l'enregistre comme runner par défaut `rte`, les formulaires de playbook fonctionnent donc sans aucune configuration. Depuis la 7.3.0,
 l'application l'appelle sur `127.0.0.1` et garde un WebSocket ouvert (`RTE_MODE=inbound`, voir [Modes](../rte/modes.html)) : le RTE ne reçoit aucun
 paramètre de base de données ni aucune clé de chiffrement. Le seed de configuration du chart déclare un identifiant RTE avec le jeton et cette adresse, et
 le runner, en mode entrant, qui s'authentifie avec.
+
+Ce RTE est le [RTE Runner](../rte/runner/) écrit en Go, qui exécute chaque job dans un pod à lui, dans le namespace de la release et à partir de
+l'image RTE, supprimé une fois le job terminé. L'application envoie les fichiers du job par le socket, si bien que chaque job démarre dans un conteneur
+propre et n'a besoin d'aucun volume partagé. Le chart ajoute le ServiceAccount, le Role et le RoleBinding dont le Runner a besoin (voir
+[Le RTE Runner sur Kubernetes](../rte/runner/kubernetes.html#with-helm)), et seul le conteneur RTE reçoit leur jeton, jamais l'application.
 
 L'image par défaut, `ghcr.io/ansibleforms/ansibleforms-rte-full`, contient ansible avec ses collections et les bibliothèques Python qu'avait l'image 6.5.
 Pour plus, ou moins, construisez la vôtre sur l'une des trois couches RTE (`ansibleforms-rte-base`, `-rte-core` ou `-rte-full`, voir
@@ -161,12 +166,44 @@ Pour plus, ou moins, construisez la vôtre sur l'une des trois couches RTE (`ans
 ```yaml
 containers:
   rte:
-    image: registry.example.com/my-rte:7.0.0
+    image: registry.example.com/my-rte:7       # l'image qu'exécutent les pods des jobs
+    podPerJob:
+      enabled: true                             # false : le RTE Node, chaque job dans son conteneur
+      image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
+      mounts: []
 applications:
   rte:
     env:
       ANSIBLE_PATH: /app/dist/persistent/playbooks
 ```
+
+**Les volumes dans les jobs.** Le pod d'un job ne monte aucun volume sauf si `containers.rte.podPerJob.mounts` en liste un : son playbook voit les
+fichiers qu'apporte le job (le playbook, son dépôt, son inventaire) et ce que contient son image. Chaque entrée donne au pod de chaque job un chemin
+du conteneur RTE, en lecture seule sauf avec `readWrite` :
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /home/node/.ssh              # dans le conteneur RTE
+          mountPath: /home/node/.ssh         # dans le pod de chaque job
+        - path: /app/dist/persistent/vars
+          mountPath: /vars
+          readWrite: true
+```
+
+Le chemin se trouve sur l'un des volumes du conteneur RTE : celui de l'application, à `/app/dist/persistent` et `/home/node/.ssh`, ou un Secret ou une
+ConfigMap de `extraVolumes` monté avec `containers.rte.extraVolumeMounts`. Un claim qui n'est que `ReadWriteOnce` attache le pod de chaque job au nœud
+du pod du RTE ; `ReadWriteMany` leur permet de tourner sur n'importe quel nœud.
+
+**Le RTE Node.** `containers.rte.podPerJob.enabled: false` garde le RTE en Node.js exactement comme avant : chaque job tourne dans le propre conteneur
+du RTE, sur le volume de l'application, et le chart ne génère ni ServiceAccount, ni Role, ni RoleBinding.
+
+**Mise à niveau depuis le RTE Node.** Un chart jusqu'à la 7.8.0 exécutait le RTE Node. Les jobs tournent désormais dans des pods à eux au lieu du conteneur
+RTE sur le volume de l'application. Un playbook qui lisait des fichiers de ce volume hors de son dépôt, comme la clé SSH à `/home/node/.ssh` ou des fichiers
+de vars sous `/app/dist/persistent`, en a besoin dans son dépôt ou son image, comme identifiants du formulaire, ou listés dans `mounts`. Pour garder le
+RTE Node, définissez `containers.rte.podPerJob.enabled: false` avant la mise à niveau.
 
 Le jeton entre l'application et le RTE, et la clé qui signe les sessions, sont générés à la première installation dans
 le Secret `<release>-keys` et conservés à chaque mise à niveau. Avec un seed de configuration à vous, ajoutez-y cet identifiant et ce runner : les notes que Helm affiche après l'installation montrent comment faire
@@ -289,14 +326,17 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.name` | Le nom de runner sous lequel il rejoint (`RTE_NAME`). Vide : le nom de la release |
 | `runner.joinToken` | Un [jeton d'adhésion](../runners/registration.html#join-tokens) créé avec l'API de l'application, lu au premier démarrage pour approuver le Runner tout de suite |
 | `runner.appTlsVerify` | `false` accepte le certificat auto-signé de l'application (`APP_TLS_VERIFY=0`), à l'intérieur d'un réseau de confiance uniquement |
-| `runner.podPerJob.enabled` | Exécute le [RTE Runner](../rte/runner/) en Go, chaque job dans un pod à lui |
+| `containers.rte.podPerJob.enabled` | `true` (par défaut) exécute le [RTE Runner](../rte/runner/) en Go, un pod par job ; `false` le RTE Node |
 
 Sans jeton d'adhésion, le Runner demande à rejoindre et attend qu'un admin l'approuve sous **Connexions > Runners**. Une fois approuvé, il
 s'authentifie avec son propre `RTE_TOKEN`, conservé dans le Secret `<release>-keys` : gardez ce Secret avec la release.
 L'[installateur](installer.html#kubernetes) installe aussi ce mode runner, quand vous choisissez le rôle Runner et Kubernetes.
 
-**Un pod par job.** Avec `runner.podPerJob.enabled` le pod exécute le RTE Runner en Go (`runner.podPerJob.image`) au lieu du RTE Node,
-et chaque job tourne dans un pod à lui à partir de `containers.rte.image`. Voir [Le RTE Runner sur Kubernetes](../rte/runner/kubernetes.html#with-helm).
+**Un pod par job.** Par défaut, le pod exécute le RTE Runner en Go (`containers.rte.podPerJob.image`), comme le pod du serveur : chaque job tourne
+dans un pod à lui à partir de `containers.rte.image`, et le pod du Runner ne garde que sa file d'attente et son cache des fichiers des jobs. Les jobs
+ne montent aucun volume sauf si `containers.rte.podPerJob.mounts` en liste un, et `containers.rte.podPerJob.enabled: false` exécute le RTE Node à la
+place, chaque job dans son pod. En venant du RTE Node, les fichiers de ses playbooks demandent le même soin que pour [le RTE du pod du serveur](#4-choose-the-rte-image).
+Voir [Le RTE Runner sur Kubernetes](../rte/runner/kubernetes.html#with-helm) pour le Role et le reste.
 
 ---
 
@@ -359,6 +399,30 @@ Ils enfreignent les Pod Security Standards **baseline** et **restricted**, si bi
 son ReplicaSet signale `violates PodSecurity` et aucun pod ne démarre. Les nœuds sous Ubuntu 23.10 ou ultérieur restreignent aussi les namespaces utilisateur non privilégiés
 via AppArmor : définissez `kernel.apparmor_restrict_unprivileged_userns=0` sur les nœuds qui exécutent le builder. Avec `builder.buildkitHost`
 désignant un BuildKit qu'il atteint à la place, le builder ne démarre aucun buildkitd, et son pod tourne comme **restricted** l'exige.
+
+---
+
+## Désinstallation
+
+`helm uninstall` supprime la release mais garde ses données, pour que la même release installée à nouveau les retrouve :
+
+```bash
+helm uninstall ansibleforms --namespace ansibleforms
+```
+
+Il laisse chaque PersistentVolumeClaim créé par le chart, le Secret `<release>-keys`, et le Secret `<release>-secrets` quand le chart l'a
+généré (`secrets.generate`). Réinstaller la même release dans le même namespace les reprend tels quels : la même base de données, la même clé de
+chiffrement et, pour un Runner ou un builder, le même `RTE_TOKEN` avec lequel l'application l'a approuvé. C'est `keepOnUninstall`, activé par défaut ;
+mettez-le à `false` avant l'installation et `helm uninstall` les supprime avec le reste.
+
+Pour supprimer ce qui a été gardé, une fois sûr que les données peuvent disparaître :
+
+```bash
+kubectl delete pvc,secret -l app.kubernetes.io/instance=<release> -n <namespace>
+```
+
+Supprimer le namespace emporte aussi tout ce qu'il contient. Un volume dont la StorageClass a la politique de récupération `Retain` reste en
+PersistentVolume après la disparition de son claim : supprimez-le avec `kubectl delete pv` si c'est bien votre intention.
 
 ---
 

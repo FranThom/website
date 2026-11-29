@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: 安装
 nav_order: 6
-translated_from: 38eb2cebc0198f3b72fd785a7ca709b20cf3f39e
+translated_from: c1635af268214af44e944fb964664e52d40d60d8
 ---
 
 # Kubernetes
@@ -149,10 +149,14 @@ secrets:
 ## 4. 选择 RTE 镜像
 
 AnsibleForms 7 自身不运行任何 playbook：由 RTE（运行环境）来运行。chart 把它作为 server pod 中的第二个容器运行，
-使用同一个卷，并将它注册为默认运行器 `rte`，因此 playbook 表单无需任何设置即可工作。从 7.3.0 起，
+并将它注册为默认运行器 `rte`，因此 playbook 表单无需任何设置即可工作。从 7.3.0 起，
 应用通过 `127.0.0.1` 连接它并保持一条 WebSocket 连接（`RTE_MODE=inbound`，参见 [模式](../rte/modes.html)）：RTE 不获取
 数据库设置，也不获取加密密钥。chart 的配置种子声明一个包含该令牌和地址的 RTE 凭据，以及
 使用该凭据登录的运行器（inbound 模式）。
+
+该 RTE 是用 Go 编写的 [RTE Runner](../rte/runner/)，它在 release 的 namespace 中用 RTE 镜像为每个作业单独运行一个 pod，作业结束后即删除。
+应用通过 socket 发送作业的文件，因此每个作业都从一个干净的容器开始，无需共享卷。chart 会添加 Runner 所需的 ServiceAccount、Role 和
+RoleBinding（参见 [Kubernetes 上的 RTE Runner](../rte/runner/kubernetes.html#with-helm)），且只有 RTE 容器获得它们的令牌，应用永远不会获得。
 
 默认镜像 `ghcr.io/ansibleforms/ansibleforms-rte-full` 包含 ansible 及其 collection，以及 6.5 镜像中已有的 Python 库。
 需要更多或更少的内容时，请基于三层 RTE 镜像之一（`ansibleforms-rte-base`、`-rte-core` 或 `-rte-full`，参见
@@ -161,12 +165,42 @@ AnsibleForms 7 自身不运行任何 playbook：由 RTE（运行环境）来运�
 ```yaml
 containers:
   rte:
-    image: registry.example.com/my-rte:7.0.0
+    image: registry.example.com/my-rte:7       # 作业的 pod 运行的镜像
+    podPerJob:
+      enabled: true                             # false：Node 的 RTE，每个作业在它的容器中运行
+      image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
+      mounts: []
 applications:
   rte:
     env:
       ANSIBLE_PATH: /app/dist/persistent/playbooks
 ```
+
+**作业中的卷。** 除非 `containers.rte.podPerJob.mounts` 列出了卷，否则作业的 pod 不挂载任何卷：它的 playbook 只能看到作业带来的文件
+（playbook、它的仓库、它的清单）以及其镜像中的内容。每个条目把 RTE 容器中的一个路径提供给每个作业的 pod，除非设置 `readWrite`，否则为只读：
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /home/node/.ssh              # 在 RTE 容器中
+          mountPath: /home/node/.ssh         # 在每个作业的 pod 中
+        - path: /app/dist/persistent/vars
+          mountPath: /vars
+          readWrite: true
+```
+
+该路径位于 RTE 容器的某个卷上：应用的卷（位于 `/app/dist/persistent` 和 `/home/node/.ssh`），或通过 `containers.rte.extraVolumeMounts` 挂载的
+`extraVolumes` 中的 Secret 或 ConfigMap。仅为 `ReadWriteOnce` 的 claim 会把每个作业的 pod 固定在 RTE pod 所在的节点上；`ReadWriteMany`
+则允许它们在任何节点上运行。
+
+**Node 的 RTE。** `containers.rte.podPerJob.enabled: false` 让 RTE 完全像以前一样保持为 Node.js：每个作业都在 RTE 自己的容器中、
+在应用的卷上运行，chart 不渲染 ServiceAccount、Role 或 RoleBinding。
+
+**从 Node 的 RTE 升级。** 7.8.0 及之前的 chart 运行的是 Node 的 RTE。现在作业在各自的 pod 中运行，而不再在 RTE 容器中、在应用的卷上运行。如果 playbook
+读取该卷上其仓库之外的文件，例如 `/home/node/.ssh` 中的 SSH 密钥或 `/app/dist/persistent` 下的 vars 文件，就需要把它们放进其仓库或镜像中、
+作为表单的凭据提供，或在 `mounts` 中列出。要保留 Node 的 RTE，请在升级前设置 `containers.rte.podPerJob.enabled: false`。
 
 应用与 RTE 之间的令牌，以及签署会话的密钥，会在首次安装时生成到
 `<release>-keys` Secret 中，并在每次升级时保留。如果使用您自己的配置种子，请把该凭据和运行器加进去：Helm 在安装后打印的说明会告诉您如何操作
@@ -289,14 +323,17 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.name` | 它加入时使用的运行器名称（`RTE_NAME`）。为空时使用 release 名称 |
 | `runner.joinToken` | 通过应用的 API 生成的 [加入令牌](../runners/registration.html#join-tokens)，首次启动时读取，用于立即批准运行器 |
 | `runner.appTlsVerify` | `false` 表示接受应用的自签名证书（`APP_TLS_VERIFY=0`），仅限在可信网络内使用 |
-| `runner.podPerJob.enabled` | 运行用 Go 编写的 [RTE Runner](../rte/runner/)，每个作业在自己的 Pod 中运行 |
+| `containers.rte.podPerJob.enabled` | `true`（默认）运行用 Go 编写的 [RTE Runner](../rte/runner/)，每个作业一个 pod；`false` 运行 Node 的 RTE |
 
 没有加入令牌时，运行器会请求加入，并等待管理员在 **连接 > 运行器** 下批准。获批后，它
 使用自己的 `RTE_TOKEN` 登录，该令牌保存在 `<release>-keys` Secret 中：请让该 Secret 与 release 一起保留。
 当您选择运行器角色和 Kubernetes 时，[安装程序](installer.html#kubernetes) 也会安装这种 runner 模式。
 
-**每个作业一个 Pod。** 设置 `runner.podPerJob.enabled` 后，Pod 运行 Go 的 RTE Runner（`runner.podPerJob.image`）而不是 Node 的 RTE，
-每个作业从 `containers.rte.image` 在自己的 Pod 中运行。参见 [Kubernetes 上的 RTE Runner](../rte/runner/kubernetes.html#with-helm)。
+**每个作业一个 Pod。** 默认情况下，该 Pod 与 server pod 一样运行 Go 的 RTE Runner（`containers.rte.podPerJob.image`）：每个作业
+从 `containers.rte.image` 在自己的 Pod 中运行，Runner 自己的 Pod 只保留其队列和作业文件的缓存。除非 `containers.rte.podPerJob.mounts`
+列出了卷，否则作业不挂载任何卷；`containers.rte.podPerJob.enabled: false` 则改为运行 Node 的 RTE，每个作业在它的 Pod 中运行。从 Node 的 RTE
+迁移过来时，其 playbook 的文件需要与 [server pod 的 RTE](#4-choose-the-rte-image) 同样的处理。
+关于 Role 及其余内容，参见 [Kubernetes 上的 RTE Runner](../rte/runner/kubernetes.html#with-helm)。
 
 ---
 
@@ -358,6 +395,29 @@ Argo CD 或 Flux 下，请设置 `builder.token` 或 `builder.existingTokenSecre
 它的 ReplicaSet 会报告 `violates PodSecurity`，且没有 pod 启动。Ubuntu 23.10 或更高版本的节点还会通过 AppArmor 限制非特权用户命名空间：
 请在运行构建器的节点上设置 `kernel.apparmor_restrict_unprivileged_userns=0`。当 `builder.buildkitHost` 指向一个它能访问的 BuildKit 时，
 构建器不启动 buildkitd，它的 pod 可以按 **restricted** 的要求运行。
+
+---
+
+## 卸载
+
+`helm uninstall` 会删除 release，但保留其数据，以便再次安装的同一个 release 能找到它们：
+
+```bash
+helm uninstall ansibleforms --namespace ansibleforms
+```
+
+它会保留 chart 创建的每个 PersistentVolumeClaim、`<release>-keys` Secret，以及由 chart 生成时（`secrets.generate`）的 `<release>-secrets` Secret。
+把同一个 release 再次安装到同一个 namespace 中时，会原样取回它们：同一个数据库、同一个加密密钥，对于运行器或构建器，还有应用批准它时使用的
+同一个 `RTE_TOKEN`。这就是默认开启的 `keepOnUninstall`；在安装前把它设为 `false`，`helm uninstall` 就会把它们与其余内容一起删除。
+
+确定数据可以删除后，按以下方式删除保留下来的内容：
+
+```bash
+kubectl delete pvc,secret -l app.kubernetes.io/instance=<release> -n <namespace>
+```
+
+删除 namespace 也会删除其中的所有内容。StorageClass 回收策略为 `Retain` 的卷，在其 claim 删除后仍作为 PersistentVolume 保留：
+如有需要，请用 `kubectl delete pv` 删除它。
 
 ---
 
