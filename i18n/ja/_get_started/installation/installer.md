@@ -3,7 +3,7 @@ layout: default
 title: インストーラー
 parent: インストール
 nav_order: 1
-translated_from: aa977d169b52108e2d747033736a40132a482e45
+translated_from: aeaf2f0734103dca43107cdfa18550aa05652e5b
 ---
 
 # インストーラー
@@ -30,7 +30,7 @@ translated_from: aa977d169b52108e2d747033736a40132a482e45
 |---|---|
 | コントローラー | アプリケーション一式です。Web インターフェース、そのデータベース、そして専用のランナーを含みます。初めてのインストールではこれを選びます |
 | ランナー | 別の場所にインストールされた AnsibleForms のプレイブックを実行する RTE です。別のネットワーク、DMZ、別のデータセンターなどに置きます。1 本の WebSocket で AnsibleForms と通信し、データベースの認証情報は持ちません |
-| ビルダー | [RTE ビルダー](../rte/builder.html) です。別の場所の AnsibleForms が定義する RTE イメージをビルドし、それぞれのレジストリにプッシュします。これも 1 本の WebSocket で AnsibleForms と通信します。このサーバーに直接はインストールできません。BuildKit がコンテナーで動くためです |
+| ビルダー | [RTE ビルダー](../rte/builder.html) です。別の場所の AnsibleForms が定義する RTE イメージをビルドし、それぞれのレジストリにプッシュします。これも 1 本の WebSocket で AnsibleForms と通信します。このサーバーに直接インストールすると、BuildKit がその横で root のサービスとして動きます |
 
 インストール先のエンジンは次のとおりです。
 
@@ -39,7 +39,7 @@ translated_from: aa977d169b52108e2d747033736a40132a482e45
 | Docker | Docker Engine とその compose プラグイン上の [Docker Compose プロジェクト](docker-compose.html) 。コンテナーは Docker と一緒に再起動します |
 | Podman | 同じプロジェクトを Podman 上で、rootless または root として、podman-compose または Podman のソケットで動かします。systemd ユニットが起動時にコンテナーを開始します |
 | Kubernetes | `kubectl` が接続するクラスター上の [Helm チャート](kubernetes.html) 。コントローラーは Ingress の背後で公開され、ランナーとビルダーはチャートのランナーモードとビルダーモードを使います |
-| このサーバーに直接 | コンテナーなし。サーバーに Node.js、MariaDB、Ansible を入れ、AnsibleForms を systemd サービスとして動かします。 [ネイティブインストール](native.html) を参照してください |
+| このサーバーに直接 | コンテナーなし。サーバーに Node.js、MariaDB、Ansible を入れ、AnsibleForms を systemd サービスとして動かします（ビルダーはそのバイナリと BuildKit）。 [ネイティブインストール](native.html) を参照してください |
 
 インストール後は、同じプログラムでインストールのアップグレード、バックアップ、ステータス表示、削除を行えます。インストーラーが
 インストールしていない AnsibleForms、たとえば Docker Compose プロジェクトから手動で構築したものを引き継ぐこともできます（ [既存のインストール](#an-existing-installation) を参照）。
@@ -99,7 +99,7 @@ CI ジョブなど端末がない環境では、インストーラーは無人�
 のように表示され、Podman も同様です。確定すると、インストーラーは Docker を Docker 公式のスクリプト（ `get.docker.com` 、compose プラグイン
 付き）で、Podman をディストリビューションのパッケージから podman-compose と一緒にインストールします。これには root が必要です。Kubernetes は `kubectl` と
 `helm` がインストールされ、クラスターに接続できる場合に表示されます。 *このサーバーに直接* には root と対応する Linux が必要で、グレー表示のときはその理由が示されます。
-ビルダーでは常にグレー表示です。
+ビルダーもこの方法でインストールでき、BuildKit は root のサービスとして動きます（ [ネイティブのビルダー](#a-native-builder) を参照）。
 
 **Podman での compose。** `podman compose` は Docker の compose プラグインを選ぶことがあり、それは Podman の API ソケットが動いている間しか機能しません。インストーラーは
 podman-compose がインストールされていればそれで compose を実行し、独自に設定した `PODMAN_COMPOSE_PROVIDER` はそのまま使います。そうでなければソケットを起動します
@@ -113,7 +113,7 @@ podman-compose がインストールされていればそれで compose を実�
 | フォルダー（root の場合） | `/opt/ansibleforms` | `/opt/ansibleforms-runner` | `/opt/ansibleforms-builder` |
 | フォルダー（その他のユーザーの場合） | `~/ansibleforms` | `~/ansibleforms-runner` | `~/ansibleforms-builder` |
 | インスタンス名（Docker または Podman） | `af` | `runner` | `af-builder` |
-| インスタンス名（ネイティブ） | `ansibleforms` | `ansibleforms-runner` | なし。ネイティブにはなりません |
+| インスタンス名（ネイティブ） | `ansibleforms` | `ansibleforms-runner` | `ansibleforms-builder` |
 
 Docker または Podman の場合、フォルダーには compose ファイルとシークレットを含む `.env` 、そしてデータベース、フォーム、プレイブック、
 ログといったすべてのデータが入ります。フォルダーは空でなければなりません。インスタンス名は英小文字、数字、 `-` で構成し、コンテナーの接頭辞になります（ `af_app` 、 `af_db` 、 `af_rte` ）。そのため、
@@ -200,7 +200,7 @@ RTE イメージをビルドし、それぞれのレジストリにプッシュ�
 
 | ステップ | 質問の内容 |
 |---|---|
-| フォルダー | インスタンス名。既定は `af-builder` です。コンテナーの名前であり、 **接続 > ビルダー** での名前でもあります |
+| フォルダー | インスタンス名。既定は `af-builder` （ネイティブでは `ansibleforms-builder` ）です。コンテナーまたはサービスの名前であり、 **接続 > ビルダー** での名前でもあります |
 | アプリ | このビルダーがビルドする AnsibleForms のアドレス。利用者がブラウザーで開くアドレスです |
 
 `--role builder` を付けると役割の質問が省略されるので、ビルダーのサーバーで次のコマンドを実行すると、ビルダーの質問から始まります。
@@ -211,7 +211,7 @@ curl -fsSL https://ansibleforms.com/install | sh -s -- install --role builder
 
 インストーラーは次に、ランナーの場合と同じように AnsibleForms に接続します。自己署名証明書に対して **この証明書を信頼しますか?** ではいと答えると、ビルダーに
 `CONTROLLER_TLS_VERIFY=0` が設定されます。ビルダーは AnsibleForms が動かしているバージョンでインストールされます。フォルダーには
-`docker-compose.yml` とその `.env` が入ります。
+`docker-compose.yml` とその `.env` が入ります（ [ネイティブのビルダー](#a-native-builder) では `builder.env` ）。
 
 | `.env` の中身 | 保持するもの |
 |---|---|
@@ -236,6 +236,27 @@ Docker と root の Podman では、イメージ自身のユーザーとして�
 
 Kubernetes では、ビルダーは Helm チャートのビルダーモードです（ [Kubernetes](#kubernetes) を参照）。代わりにビルダーを手動で実行するには、
 [RTE ビルダー](../rte/builder.html#docker) を参照してください。
+
+### ネイティブのビルダー
+
+root で *このサーバーに直接* （ `--mode native` ）を選ぶと、Docker も Podman も使わずにビルダーを `/opt/ansibleforms-builder` にインストールします。
+
+| 対象 | 動き方 |
+|---|---|
+| builder | アプリのバージョンの [ビルダーのリリース](https://github.com/ansibleforms/builder/releases) にある静的バイナリで、その `SHA256SUMS` と照合します。サービス `ansibleforms-builder` として、同じ名前のシステムユーザーで動きます |
+| BuildKit | インストーラーが固定する [moby/buildkit](https://github.com/moby/buildkit) のリリース `v0.35.1` で、インストーラーが同じく固定する SHA-256 と照合します。root のサービス `ansibleforms-buildkitd` として動き、builder のサービスはこれを必要とします |
+
+`builder.env` にはビルダーの `.env` のキーに加えて、フォルダーの `data/` を指す `BUILDER_WORK_PATH` と、BuildKit のソケット
+`unix:///run/buildkit/buildkitd.sock` を指す `BUILDKIT_HOST` が入ります。このソケットを開けるのは builder のグループだけです。ビルドのステップはサーバーのネットワークを共有します。
+
+root でなければインストーラーはこれを拒否し、 `sudo` で実行するか、Docker、Podman、Kubernetes にビルダーをインストールするよう示します。
+バイナリを公開しているビルダーのリリースが必要で、それより古いバージョンではそう表示されます。アップグレード、ロールバック、アンインストール、
+引き継ぎはネイティブのランナーと同じです（ [ネイティブインストール](native.html) を参照）。アップグレードでは builder を新しいバージョンに、
+BuildKit をインストーラーが固定するバージョンに移します。BuildKit のサービスとソケットの名前は固定なので、1 台のサーバーにはネイティブのビルダーを 1 つだけ置けます。
+
+**BuildKit は root で動きます。** サーバー上の root のデーモンで、デザイナーのランタイム環境の Dockerfile から、各ビルドの `RUN` ステップを
+そこで実行します。サーバーはビルド専用にし、ランタイム環境は信頼できる人だけに任せてください。あるいは、BuildKit が root なしで動く
+Docker、Podman、Kubernetes にビルダーをインストールしてください。
 
 ---
 
@@ -314,7 +335,7 @@ sudo /usr/local/bin/ansibleforms-installer upgrade
 | `--lang <code>` | 言語。 `ca` 、 `de` 、 `en` 、 `es` 、 `fr` 、 `it` 、 `ja` 、 `nl` 、 `pl` 、 `pt` 、 `zh` のいずれか |
 | `--version <version>` | インストールまたはアップグレード先の AnsibleForms のバージョン。既定はこのインストーラーのバージョン |
 | `--role <role>` | `controller` 、 `runner` 、 `builder` のいずれか |
-| `--mode <mode>` | `compose` 、 `kubernetes` 、 `native` のいずれか（ビルダーには使いません） |
+| `--mode <mode>` | `compose` 、 `kubernetes` 、 `native` のいずれか |
 | `--runtime <runtime>` | `docker` または `podman` （compose） |
 | `--install-runtime` | Docker または Podman がない場合、質問せずにインストールします |
 | `--dir <folder>` | インストール先フォルダー（compose） |
@@ -383,7 +404,7 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 | ビルダー | compose プロジェクト内に単独で存在する RTE ビルダーのイメージ | フォルダーにインストーラーのビルダーのファイルがあること。インスタンス名の付いた 1 つだけのサービス `builder` と、 `CONTROLLER_URL` と `RTE_TOKEN` を含む `.env` |
 | 7.2 のランナー | compose プロジェクト内に単独で存在し、アプリの `DB_*` を持ち、 `RTE_MODE` がない RTE（データベースモード） | compose ファイルが読み取れること。アップグレードでソケットモードに移行します（ [7.2 のランナー](#a-72-runner) を参照） |
 | Kubernetes | `ansibleforms` チャートの Helm リリース、およびそのイメージの Deployment と StatefulSet | チャートのリリースであること。現在の values がその values ファイルになります |
-| ネイティブ | Node.js で AnsibleForms を実行している systemd サービス | インストーラーのレイアウトに従っていること。 `releases/` 、 `current` 、 `app.env` 、 `rte.env` （ [ネイティブインストール](native.html#the-folder) を参照） |
+| ネイティブ | Node.js で AnsibleForms を実行している systemd サービス、またはビルダーの builder と BuildKit | インストーラーのレイアウトに従っていること。 `releases/` 、 `current` 、 `app.env` 、 `rte.env` 、または `builder.env` （ [ネイティブインストール](native.html#the-folder) を参照） |
 | エンジンなし | 通常のポート（443、3000、3001、8000、8001、8010、8443）で応答するアプリまたは RTE | 引き継げません。ソースから、または手動で実行されています。インストーラーは報告するだけです |
 
 数えるのはアプリと RTE のイメージだけです。AnsibleForms にちなんだ名前の MySQL コンテナーはインストールとはみなしません。インストーラーは
@@ -433,6 +454,7 @@ Docker または Podman では、コントローラーのアップグレード�
 ランナーはその AnsibleForms と同じバージョンで動作します。先に AnsibleForms をアップグレードし、次にそのランナーをアップグレードしてください。ランナーのアップグレードでは
 新しい RTE イメージ用に compose ファイルを書き換え、 `.env` とデータはそのまま残します。ビルダーも同様です。先に AnsibleForms をアップグレードし、
 次にそのビルダーをアップグレードします。ビルダーのアップグレードでは新しいイメージ用に `docker-compose.yml` を書き換え、 `.env` と `work` ボリュームは残します。
+ネイティブのビルダーのアップグレードでは、builder を新しいバージョンに、BuildKit をインストーラーが固定するバージョンに移し、 `builder.env` は残します。
 
 ---
 

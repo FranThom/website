@@ -3,7 +3,7 @@ layout: default
 title: Nativa
 parent: Instalación
 nav_order: 2
-translated_from: eab01cbd3bc313b6a4cfd2b87dbcb2ac99408b78
+translated_from: a50e56c36c74e53a9d3e4c8bafad073f6e27dc85
 ---
 
 # Instalación nativa
@@ -34,13 +34,14 @@ Elige **Directly on this server, no containers** en el paso **Engine** del insta
   [Sin conexión](#air-gapped) para saber qué sustituye un bundle de release)
 
 En un servidor que no cumpla esto, el motor aparece como *Directly on this server (needs root: run the installer with sudo)* o
-*Directly on this server (not supported on this Linux)*. Ambos roles se instalan así: un controlador y un [Runner](installer.html#a-runner).
+*Directly on this server (not supported on this Linux)*. Todos los roles se instalan así: un controlador, un [Runner](installer.html#a-runner)
+y un Builder, cuyo binario, BuildKit y dos servicios se describen en [Un Builder nativo](installer.html#a-native-builder).
 
 ---
 
 ## Qué instala
 
-El instalador instala lo siguiente desde los paquetes de la distribución, para ambos roles:
+El instalador instala lo siguiente desde los paquetes de la distribución, para un controlador y un Runner:
 
 | Paquete | Por qué |
 |---|---|

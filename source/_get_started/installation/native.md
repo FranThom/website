@@ -33,13 +33,14 @@ Pick **Directly on this server, no containers** at the installer's **Engine** st
   [Air-gapped](#air-gapped) for what a release bundle replaces)
 
 On a server that does not meet these, the engine shows as *Directly on this server (needs root: run the installer with sudo)* or
-*Directly on this server (not supported on this Linux)*. Both roles install this way: a controller, and a [Runner](installer.html#a-runner).
+*Directly on this server (not supported on this Linux)*. Every role installs this way: a controller, a [Runner](installer.html#a-runner)
+and a Builder, whose binary, BuildKit and two services are described in [A native Builder](installer.html#a-native-builder).
 
 ---
 
 ## What it installs
 
-The installer installs these from the distribution's packages, for both roles:
+The installer installs these from the distribution's packages, for a controller and a Runner:
 
 | Package | Why |
 |---|---|

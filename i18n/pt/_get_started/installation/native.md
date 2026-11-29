@@ -3,7 +3,7 @@ layout: default
 title: Nativa
 parent: Instalação
 nav_order: 2
-translated_from: eab01cbd3bc313b6a4cfd2b87dbcb2ac99408b78
+translated_from: a50e56c36c74e53a9d3e4c8bafad073f6e27dc85
 ---
 
 # Instalação nativa
@@ -34,13 +34,14 @@ Escolha **Diretamente neste servidor, sem contentores** no passo **Motor** do in
   [Air-gapped](#air-gapped) para saber o que um pacote de versão substitui)
 
 Num servidor que não cumpra isto, o motor aparece como *Diretamente neste servidor (requer root: execute o instalador com sudo)* ou
-*Diretamente neste servidor (não suportado neste Linux)*. As duas funções instalam-se desta forma: um controlador e um [Runner](installer.html#a-runner).
+*Diretamente neste servidor (não suportado neste Linux)*. Todas as funções se instalam desta forma: um controlador, um [Runner](installer.html#a-runner)
+e um Builder, cujo binário, BuildKit e dois serviços estão descritos em [Um Builder nativo](installer.html#a-native-builder).
 
 ---
 
 ## O que instala
 
-O instalador instala o seguinte a partir dos pacotes da distribuição, para as duas funções:
+O instalador instala o seguinte a partir dos pacotes da distribuição, para um controlador e um Runner:
 
 | Pacote | Porquê |
 |---|---|

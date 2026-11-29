@@ -3,7 +3,7 @@ layout: default
 title: 安装程序
 parent: 安装
 nav_order: 1
-translated_from: aa977d169b52108e2d747033736a40132a482e45
+translated_from: aeaf2f0734103dca43107cdfa18550aa05652e5b
 ---
 
 # 安装程序
@@ -30,7 +30,7 @@ translated_from: aa977d169b52108e2d747033736a40132a482e45
 |---|---|
 | 控制器 | 完整的应用：Web 界面、其数据库和它自己的运行器。首次安装请选择此项 |
 | 运行器 | 为安装在别处的 AnsibleForms 运行 playbook 的 RTE，例如位于另一个网络、DMZ 或另一个数据中心。它通过单个 WebSocket 与 AnsibleForms 通信，且不持有任何数据库凭据 |
-| 构建器 | [RTE 构建器](../rte/builder.html)，为别处的 AnsibleForms 构建它所定义的 RTE 镜像，并推送到各自的镜像仓库。它同样通过单个 WebSocket 与 AnsibleForms 通信。不能直接安装在服务器上：它的 BuildKit 在容器中运行 |
+| 构建器 | [RTE 构建器](../rte/builder.html)，为别处的 AnsibleForms 构建它所定义的 RTE 镜像，并推送到各自的镜像仓库。它同样通过单个 WebSocket 与 AnsibleForms 通信。直接安装在服务器上时，BuildKit 作为 root 服务在它旁边运行 |
 
 可安装到的引擎：
 
@@ -39,7 +39,7 @@ translated_from: aa977d169b52108e2d747033736a40132a482e45
 | Docker | [Docker Compose 项目](docker-compose.html)，运行在带 compose 插件的 Docker Engine 上。容器随 Docker 一起重启 |
 | Podman | 同一个项目运行在 Podman 上，可以是 rootless 或 root，使用 podman-compose 或 Podman 的 socket。由一个 systemd 单元在开机时启动容器 |
 | Kubernetes | [Helm chart](kubernetes.html)，部署在 `kubectl` 可访问的集群上。控制器通过 ingress 对外提供服务；运行器和构建器分别使用 chart 的 runner 模式和 builder 模式 |
-| 直接安装在此服务器上 | 不使用容器：服务器上运行 Node.js、MariaDB 和 Ansible，AnsibleForms 作为 systemd 服务运行。参见 [原生安装](native.html) |
+| 直接安装在此服务器上 | 不使用容器：服务器上运行 Node.js、MariaDB 和 Ansible，AnsibleForms 作为 systemd 服务运行（构建器则是它的二进制文件和 BuildKit）。参见 [原生安装](native.html) |
 
 安装完成后，同一个程序还可以升级安装、进行备份、显示状态以及删除安装。它也能接管
 不是由它安装的 AnsibleForms，例如根据 Docker Compose 项目手动搭建的实例（参见 [已有的安装](#an-existing-installation)）。
@@ -98,8 +98,8 @@ curl -fsSL https://ansibleforms.com/install | AF_INSTALLER_VERSION=7.3.0 sh
 **引擎。** 列表显示此服务器已有的引擎。缺少的引擎会显示为 *Docker（未安装：安装程序会安装它）*，
 Podman 也是如此：确认后，安装程序会用 Docker 官方脚本（`get.docker.com`，包含 compose 插件）安装 Docker，
 或从发行版的软件包安装 Podman 和 podman-compose。这需要 root 权限。当 `kubectl` 和
-`helm` 已安装并能访问集群时，会提供 Kubernetes 选项。*直接安装在此服务器上* 需要 root 权限和受支持的 Linux，选项变灰时会说明原因；
-对构建器而言，它始终是灰色的。
+`helm` 已安装并能访问集群时，会提供 Kubernetes 选项。*直接安装在此服务器上* 需要 root 权限和受支持的 Linux，选项变灰时会说明原因。
+构建器也可以这样安装，BuildKit 作为 root 服务运行（参见 [原生构建器](#a-native-builder)）。
 
 **Podman 上的 compose。** `podman compose` 可能会选用 Docker 的 compose 插件，而它只在 Podman 的 API socket 运行时才能工作。安装程序
 在已安装 podman-compose 时通过它运行 compose，并保留您自己设置的 `PODMAN_COMPOSE_PROVIDER`。否则它会启动该 socket：
@@ -113,7 +113,7 @@ Podman 也是如此：确认后，安装程序会用 Docker 官方脚本（`get.
 | 文件夹，以 root 身份 | `/opt/ansibleforms` | `/opt/ansibleforms-runner` | `/opt/ansibleforms-builder` |
 | 文件夹，以其他用户身份 | `~/ansibleforms` | `~/ansibleforms-runner` | `~/ansibleforms-builder` |
 | 实例名称，Docker 或 Podman | `af` | `runner` | `af-builder` |
-| 实例名称，原生 | `ansibleforms` | `ansibleforms-runner` | 无：从不以原生方式安装 |
+| 实例名称，原生 | `ansibleforms` | `ansibleforms-runner` | `ansibleforms-builder` |
 
 使用 Docker 或 Podman 时，该文件夹存放 compose 文件和包含密钥的 `.env`，以及所有数据：数据库、表单、playbook
 和日志。它必须为空。实例名称由小写字母、数字和 `-` 组成，用作容器名的前缀（`af_app`、`af_db`、`af_rte`），因此多个
@@ -200,7 +200,7 @@ RTE 镜像，并推送到各自的镜像仓库。与运行器一样，它通过�
 
 | 步骤 | 询问内容 |
 |---|---|
-| 文件夹 | 实例名称，默认 `af-builder`：它的容器名称，也是它在 **连接 > 构建器** 下的名称 |
+| 文件夹 | 实例名称，默认 `af-builder`（原生为 `ansibleforms-builder`）：它的容器或服务名称，也是它在 **连接 > 构建器** 下的名称 |
 | 应用 | 它为之构建的 AnsibleForms 的地址，即用户在浏览器中打开的地址 |
 
 `--role builder` 会跳过角色问题，因此在构建器的服务器上执行以下命令，会直接从构建器的问题开始：
@@ -211,7 +211,7 @@ curl -fsSL https://ansibleforms.com/install | sh -s -- install --role builder
 
 随后安装程序会像对运行器那样连接 AnsibleForms：如果是自签名证书，选择 **信任此证书？** 会在构建器上设置
 `CONTROLLER_TLS_VERIFY=0`，并以 AnsibleForms 运行的版本安装构建器。该文件夹存放
-`docker-compose.yml` 及其 `.env`：
+`docker-compose.yml` 及其 `.env`（[原生构建器](#a-native-builder) 则为 `builder.env`）：
 
 | `.env` 中 | 存放的内容 |
 |---|---|
@@ -235,6 +235,25 @@ compose 文件以容器的 root（`user: "0:0"`）并以特权方式运行构建
 
 在 Kubernetes 上，构建器就是 Helm chart 的 builder 模式（参见 [Kubernetes](#kubernetes)）。要改为手动运行构建器，请参见
 [RTE 构建器](../rte/builder.html#docker)。
+
+### 原生构建器
+
+以 root 身份选择 *直接安装在此服务器上*（`--mode native`），会在不使用 Docker 或 Podman 的情况下把构建器安装到 `/opt/ansibleforms-builder`：
+
+| 内容 | 运行方式 |
+|---|---|
+| builder | 来自应用版本对应的 [构建器发布](https://github.com/ansibleforms/builder/releases) 的静态二进制文件，用其 `SHA256SUMS` 校验。它作为服务 `ansibleforms-builder` 运行，使用同名的系统用户 |
+| BuildKit | 安装程序固定的 [moby/buildkit](https://github.com/moby/buildkit) 发布 `v0.35.1`，用安装程序同样固定的 SHA-256 校验。它作为 root 服务 `ansibleforms-buildkitd` 运行，builder 的服务依赖它 |
+
+`builder.env` 包含构建器 `.env` 的各项，另加指向文件夹 `data/` 的 `BUILDER_WORK_PATH`，以及指向 BuildKit 套接字
+`unix:///run/buildkit/buildkitd.sock` 的 `BUILDKIT_HOST`，只有 builder 的用户组能打开该套接字。构建步骤共享服务器的网络。
+
+没有 root 权限时，安装程序会拒绝，并提示用 `sudo` 运行它，或把构建器安装在 Docker、Podman 或 Kubernetes 上。
+它需要带二进制文件的构建器发布，更早的版本会给出提示。升级、回滚、卸载和接管与原生运行器相同（参见 [原生安装](native.html)）：
+升级会把 builder 升到新版本，把 BuildKit 升到安装程序固定的版本。BuildKit 的服务和套接字名称固定，因此一台服务器只能有一个原生构建器。
+
+**BuildKit 以 root 身份运行。** 它是服务器上的 root 守护进程，并在那里根据设计器运行时环境的 Dockerfile 执行每次构建的 `RUN` 步骤。
+请让该服务器只用于构建，只把运行时环境交给可信的人，或者把构建器安装在 Docker、Podman 或 Kubernetes 上，在那里它的 BuildKit 无需 root 即可运行。
 
 ---
 
@@ -313,7 +332,7 @@ release）；否则它只删除容器、pod 或服务，并保留数据。
 | `--lang <code>` | 语言：`ca`、`de`、`en`、`es`、`fr`、`it`、`ja`、`nl`、`pl`、`pt` 或 `zh` |
 | `--version <version>` | 要安装或升级到的 AnsibleForms 版本；默认为此安装程序的版本 |
 | `--role <role>` | `controller`、`runner` 或 `builder` |
-| `--mode <mode>` | `compose`、`kubernetes` 或 `native`（构建器不适用） |
+| `--mode <mode>` | `compose`、`kubernetes` 或 `native` |
 | `--runtime <runtime>` | `docker` 或 `podman`（compose） |
 | `--install-runtime` | 缺少 Docker 或 Podman 时直接安装，不再询问 |
 | `--dir <folder>` | 安装文件夹（compose） |
@@ -382,7 +401,7 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 | 构建器 | 在自己的 compose 项目中单独运行的 RTE 构建器镜像 | 其文件夹中有安装程序的构建器文件：唯一的服务 `builder`，以实例名称命名，以及带有 `CONTROLLER_URL` 和 `RTE_TOKEN` 的 `.env` |
 | 7.2 运行器 | 在自己的 compose 项目中单独运行的 RTE，带有应用的 `DB_*` 且没有 `RTE_MODE`（数据库模式） | 其 compose 文件可读。升级会把它迁移到 socket 模式（参见 [7.2 运行器](#a-72-runner)） |
 | Kubernetes | `ansibleforms` chart 的 Helm release，以及使用其镜像的 Deployment 和 StatefulSet | 它是该 chart 的一个 release：其当前 values 会成为它的 values 文件 |
-| 原生 | 用 Node.js 运行 AnsibleForms 的 systemd 服务 | 它们符合安装程序的目录布局：`releases/`、`current`、`app.env` 和 `rte.env`（参见 [原生安装](native.html#the-folder)） |
+| 原生 | 用 Node.js 运行 AnsibleForms 的 systemd 服务，或构建器的 builder 和 BuildKit | 它们符合安装程序的目录布局：`releases/`、`current`、`app.env` 和 `rte.env`，或 `builder.env`（参见 [原生安装](native.html#the-folder)） |
 | 无引擎 | 在常用端口上响应的应用或 RTE：443、3000、3001、8000、8001、8010 或 8443 | 从不：它是从源码或手动运行的。安装程序只会报告它 |
 
 只计算应用和 RTE 的镜像：以 AnsibleForms 命名的 MySQL 容器不算一个安装。安装程序会列出它
@@ -432,6 +451,7 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 运行器与其 AnsibleForms 运行相同的版本：请先升级 AnsibleForms，再升级它的运行器。运行器的升级会为新的 RTE 镜像
 重写其 compose 文件，并原样保留其 `.env` 和数据。构建器也是如此：请先升级 AnsibleForms，
 再升级它的构建器；构建器的升级会为新镜像重写 `docker-compose.yml`，并保留 `.env` 和 `work` 卷。
+原生构建器的升级会把 builder 升到新版本，把 BuildKit 升到安装程序固定的版本，并保留 `builder.env`。
 
 ---
 

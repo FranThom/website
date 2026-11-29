@@ -3,7 +3,7 @@ layout: default
 title: Installatieprogramma
 parent: Installatie
 nav_order: 1
-translated_from: aa977d169b52108e2d747033736a40132a482e45
+translated_from: aeaf2f0734103dca43107cdfa18550aa05652e5b
 ---
 
 # Het installatieprogramma
@@ -30,7 +30,7 @@ Het installeert een van drie rollen, op een van vier engines:
 |---|---|
 | Controller | De complete applicatie: de webinterface, de database en een eigen Runner. Kies dit voor een eerste installatie |
 | Runner | Een RTE die de playbooks uitvoert van een AnsibleForms dat elders is geïnstalleerd, bijvoorbeeld in een ander netwerk, een DMZ of een ander datacenter. Hij praat met AnsibleForms over één WebSocket en bevat geen database-inloggegevens |
-| Builder | De [RTE-builder](../rte/builder.html), die de RTE-images bouwt die een AnsibleForms elders definieert en ze naar hun registry pusht. Ook hij praat met AnsibleForms over één WebSocket. Niet direct op de server: zijn BuildKit draait in een container |
+| Builder | De [RTE-builder](../rte/builder.html), die de RTE-images bouwt die een AnsibleForms elders definieert en ze naar hun registry pusht. Ook hij praat met AnsibleForms over één WebSocket. Direct op de server draait BuildKit ernaast als root-service |
 
 De engines waarop het ze installeert:
 
@@ -39,7 +39,7 @@ De engines waarop het ze installeert:
 | Docker | Het [Docker Compose-project](docker-compose.html), op Docker Engine met de compose-plugin. De containers herstarten samen met Docker |
 | Podman | Hetzelfde project op Podman, rootless of als root, met podman-compose of de socket van Podman. Een systemd-unit start de containers bij het opstarten |
 | Kubernetes | De [Helm-chart](kubernetes.html), op het cluster dat `kubectl` bereikt. Een controller wordt achter een ingress geserveerd; een Runner en een Builder gebruiken de runner- en buildermodus van de chart |
-| Direct op deze server | Geen containers: Node.js, MariaDB en Ansible op de server, en AnsibleForms als systemd-services. Zie [Native installatie](native.html) |
+| Direct op deze server | Geen containers: Node.js, MariaDB en Ansible op de server, en AnsibleForms als systemd-services (een Builder: zijn binary en BuildKit). Zie [Native installatie](native.html) |
 
 Na de installatie upgradet hetzelfde programma de installatie, maakt er back-ups van, toont de status en verwijdert haar. Het neemt ook een
 AnsibleForms over dat het niet zelf heeft geïnstalleerd, zoals een installatie die met de hand vanuit het Docker Compose-project is opgezet (zie [Een bestaande installatie](#an-existing-installation)).
@@ -98,8 +98,8 @@ De wizard stelt één vraag tegelijk, met de stappen links op een rij. **Esc** g
 **Engine.** De lijst toont wat deze server heeft. Een engine die ontbreekt wordt aangeboden als *Docker (niet geïnstalleerd: het installatieprogramma installeert het)*
 of hetzelfde voor Podman: zodra je bevestigt, installeert het installatieprogramma Docker met het eigen script van Docker (`get.docker.com`, compose-plugin
 inbegrepen) of Podman met podman-compose uit de pakketten van de distributie. Daarvoor is root nodig. Kubernetes wordt aangeboden als `kubectl` en
-`helm` geïnstalleerd zijn en een cluster bereiken. *Direct op deze server* vereist root en een ondersteunde Linux, en zegt waarom als de optie grijs is;
-voor een Builder is ze altijd grijs.
+`helm` geïnstalleerd zijn en een cluster bereiken. *Direct op deze server* vereist root en een ondersteunde Linux, en zegt waarom als de optie grijs is.
+Ook een Builder installeert zo, met BuildKit als root-service (zie [Een native Builder](#a-native-builder)).
 
 **Compose op Podman.** `podman compose` kan de compose-plugin van Docker kiezen, die alleen werkt zolang de API-socket van Podman draait. Het installatieprogramma
 draait compose via podman-compose als dat geïnstalleerd is, en houdt een eigen `PODMAN_COMPOSE_PROVIDER` aan. Anders start het de socket,
@@ -113,7 +113,7 @@ podman-compose te installeren. Als niets daarvan werkt, stopt het voordat het ie
 | Map, als root | `/opt/ansibleforms` | `/opt/ansibleforms-runner` | `/opt/ansibleforms-builder` |
 | Map, als andere gebruiker | `~/ansibleforms` | `~/ansibleforms-runner` | `~/ansibleforms-builder` |
 | Naam van de instantie, Docker of Podman | `af` | `runner` | `af-builder` |
-| Naam van de instantie, native | `ansibleforms` | `ansibleforms-runner` | Geen: nooit native |
+| Naam van de instantie, native | `ansibleforms` | `ansibleforms-runner` | `ansibleforms-builder` |
 
 Met Docker of Podman bevat de map het compose-bestand en de `.env` ervan met de secrets, en alle gegevens: database, formulieren, playbooks
 en logs. Hij moet leeg zijn. De naam van de instantie, kleine letters, cijfers en `-`, is het voorvoegsel van de containers (`af_app`, `af_db`, `af_rte`), zodat meerdere
@@ -200,7 +200,7 @@ bevat hij geen database-inloggegevens; niets bereikt hem van buitenaf, dus hij h
 
 | Stap | Wat hij vraagt |
 |---|---|
-| Map | De naam van de instantie, standaard `af-builder`: de naam van zijn container, en zijn naam onder **Verbindingen > Builders** |
+| Map | De naam van de instantie, standaard `af-builder` (native `ansibleforms-builder`): de naam van zijn container of service, en zijn naam onder **Verbindingen > Builders** |
 | App | Het adres van het AnsibleForms waarvoor hij bouwt, het adres dat mensen in een browser openen |
 
 `--role builder` slaat de vraag naar de rol over, dus dit commando, uitgevoerd op de server van de Builder, begint met de vragen voor een Builder:
@@ -211,7 +211,7 @@ curl -fsSL https://ansibleforms.com/install | sh -s -- install --role builder
 
 Het installatieprogramma maakt daarna verbinding met AnsibleForms zoals bij een Runner: **Dit certificaat vertrouwen?** bij een zelfondertekend certificaat zet
 `CONTROLLER_TLS_VERIFY=0` op de Builder, en de Builder wordt geïnstalleerd met de versie die AnsibleForms draait. De map bevat
-`docker-compose.yml` en de `.env` ervan:
+`docker-compose.yml` en de `.env` ervan (`builder.env` bij een [native Builder](#a-native-builder)):
 
 | In de `.env` | Wat het bevat |
 |---|---|
@@ -236,6 +236,27 @@ het installatieprogramma toont (zie [Aansluiten bij de controller](../rte/builde
 
 Op Kubernetes is een Builder de buildermodus van de Helm-chart (zie [Kubernetes](#kubernetes)). Om de builder in plaats daarvan met de hand te draaien, zie
 [De RTE-builder](../rte/builder.html#docker).
+
+### Een native Builder
+
+Als root installeert *Direct op deze server* (`--mode native`) een Builder zonder Docker of Podman, in `/opt/ansibleforms-builder`:
+
+| Wat | Hoe het draait |
+|---|---|
+| De builder | Zijn statische binary uit de [release van de builder](https://github.com/ansibleforms/builder/releases) op de versie van de app, gecontroleerd met zijn `SHA256SUMS`. Hij draait als de service `ansibleforms-builder`, onder een systeemgebruiker met dezelfde naam |
+| BuildKit | De release van [moby/buildkit](https://github.com/moby/buildkit) die het installatieprogramma vastlegt, `v0.35.1`, gecontroleerd met de SHA-256 die het ook vastlegt. Het draait als de root-service `ansibleforms-buildkitd`, die de service van de builder vereist |
+
+`builder.env` bevat de sleutels van de `.env` van een Builder, plus `BUILDER_WORK_PATH`, de `data/` van de map, en `BUILDKIT_HOST`, de socket
+van BuildKit `unix:///run/buildkit/buildkitd.sock`, die alleen de groep van de builder mag openen. De stappen van de builds delen het netwerk van de server.
+
+Zonder root weigert het installatieprogramma hem en zegt het hem met `sudo` te starten, of de Builder op Docker, Podman of Kubernetes te
+installeren. Hij heeft een builder-release met binaries nodig: een oudere versie meldt dat. Upgrade, rollback, verwijderen en overnemen
+werken als bij een native Runner (zie [Native installatie](native.html)): een upgrade brengt de builder naar de nieuwe versie en BuildKit
+naar die van het installatieprogramma. Een server draagt maar één native Builder, omdat de service en de socket van BuildKit vaste namen hebben.
+
+**BuildKit draait als root.** Het is een root-daemon op de server, en voert daar de `RUN`-stappen van elke build uit, vanuit de Dockerfiles
+van de runtime-omgevingen van de Designer. Houd de server voor builds, en de runtime-omgevingen voor mensen die u vertrouwt, of installeer
+de Builder op Docker, Podman of Kubernetes, waar zijn BuildKit zonder root draait.
 
 ---
 
@@ -315,7 +336,7 @@ Elke flag beantwoordt een vraag, die de wizard dan overslaat. `ansibleforms-inst
 | `--lang <code>` | De taal: `ca`, `de`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt` of `zh` |
 | `--version <version>` | De versie van AnsibleForms om te installeren of naar te upgraden; standaard die van dit installatieprogramma |
 | `--role <role>` | `controller`, `runner` of `builder` |
-| `--mode <mode>` | `compose`, `kubernetes` of `native` (niet bij een Builder) |
+| `--mode <mode>` | `compose`, `kubernetes` of `native` |
 | `--runtime <runtime>` | `docker` of `podman` (compose) |
 | `--install-runtime` | Installeert Docker of Podman als het ontbreekt, zonder te vragen |
 | `--dir <folder>` | De installatiemap (compose) |
@@ -384,7 +405,7 @@ AnsibleForms dat al op de server staat, ongeacht wat het heeft geïnstalleerd:
 | Een Builder | De image van de RTE-builder alleen in zijn compose-project | De map de Builder-bestanden van het installatieprogramma bevat: de enige service `builder`, genoemd naar de instantie, en een `.env` met `CONTROLLER_URL` en `RTE_TOKEN` |
 | Een 7.2-Runner | Een RTE alleen in zijn compose-project, met de `DB_*` van de app en zonder `RTE_MODE` (databasemodus) | Het compose-bestand leesbaar is. De upgrade zet hem over naar een socketmodus (zie [Een 7.2-Runner](#a-72-runner)) |
 | Kubernetes | Helm-releases van de chart `ansibleforms`, en Deployments en StatefulSets van de images ervan | Het een release van de chart is: de huidige waarden worden het valuesbestand |
-| Native | systemd-services die AnsibleForms met Node.js draaien | Ze de indeling van het installatieprogramma volgen: `releases/`, `current`, `app.env` en `rte.env` (zie [Native installatie](native.html#the-folder)) |
+| Native | systemd-services die AnsibleForms met Node.js draaien, of de builder en BuildKit van een Builder | Ze de indeling van het installatieprogramma volgen: `releases/`, `current`, `app.env` en `rte.env`, of `builder.env` (zie [Native installatie](native.html#the-folder)) |
 | Geen engine | De app of een RTE die antwoordt op een gebruikelijke poort: 443, 3000, 3001, 8000, 8001, 8010 of 8443 | Nooit: het draait vanuit de broncode of met de hand. Het installatieprogramma meldt het alleen |
 
 Alleen de images van de app en de RTE tellen: een MySQL-container met een naam die naar AnsibleForms verwijst is geen installatie. Het installatieprogramma somt op wat
@@ -434,6 +455,7 @@ enige wijziging. Een rollback zet het compose-bestand, de `.env` en de seed teru
 Een Runner draait dezelfde versie als zijn AnsibleForms: upgrade eerst AnsibleForms, en daarna de Runners. De upgrade van een Runner herschrijft het
 compose-bestand voor de nieuwe RTE-image en laat de `.env` en de gegevens zoals ze zijn. Hetzelfde geldt voor een Builder: upgrade eerst AnsibleForms,
 en daarna de Builders, waarvan de upgrade `docker-compose.yml` herschrijft voor de nieuwe image en de `.env` en het volume `work` behoudt.
+De upgrade van een native Builder brengt de builder naar de nieuwe versie en BuildKit naar die van het installatieprogramma, en behoudt `builder.env`.
 
 ---
 

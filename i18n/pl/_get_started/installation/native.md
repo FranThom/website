@@ -3,7 +3,7 @@ layout: default
 title: Natywnie
 parent: Instalacja
 nav_order: 2
-translated_from: eab01cbd3bc313b6a4cfd2b87dbcb2ac99408b78
+translated_from: a50e56c36c74e53a9d3e4c8bafad073f6e27dc85
 ---
 
 # Instalacja natywna
@@ -34,13 +34,14 @@ Wybierz **Bezpośrednio na tym serwerze, bez kontenerów** w kroku **Silnik** in
   [Bez dostępu do sieci](#air-gapped), aby dowiedzieć się, co zastępuje paczka wydania)
 
 Na serwerze, który tego nie spełnia, silnik jest wyświetlany jako *Bezpośrednio na tym serwerze (wymaga root: uruchom przez sudo)* lub
-*Bezpośrednio na tym serwerze (nieobsługiwane w tym Linuksie)*. W ten sposób instalują się obie role: kontroler i [Runner](installer.html#a-runner).
+*Bezpośrednio na tym serwerze (nieobsługiwane w tym Linuksie)*. W ten sposób instaluje się każda rola: kontroler, [Runner](installer.html#a-runner)
+i Builder, którego plik binarny, BuildKit i dwie usługi opisuje [Natywny Builder](installer.html#a-native-builder).
 
 ---
 
 ## Co instaluje
 
-Instalator instaluje z pakietów dystrybucji następujące elementy, dla obu ról:
+Instalator instaluje z pakietów dystrybucji następujące elementy, dla kontrolera i Runnera:
 
 | Pakiet | Do czego |
 |---|---|

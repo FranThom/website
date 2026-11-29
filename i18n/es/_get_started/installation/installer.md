@@ -3,7 +3,7 @@ layout: default
 title: Instalador
 parent: Instalación
 nav_order: 1
-translated_from: aa977d169b52108e2d747033736a40132a482e45
+translated_from: aeaf2f0734103dca43107cdfa18550aa05652e5b
 ---
 
 # El instalador
@@ -30,7 +30,7 @@ Instala uno de tres roles, en uno de cuatro motores:
 |---|---|
 | Controlador | La aplicación completa: la interfaz web, su base de datos y su propio Runner. Elígelo para una primera instalación |
 | Runner | Un RTE que ejecuta los playbooks de un AnsibleForms instalado en otro sitio, por ejemplo en otra red, una DMZ u otro centro de datos. Habla con AnsibleForms por un único WebSocket y no guarda credenciales de base de datos |
-| Builder | El [builder RTE](../rte/builder.html), que construye las imágenes RTE que define un AnsibleForms instalado en otro sitio y las sube a su registro. También habla con AnsibleForms por un único WebSocket. No directamente en el servidor: su BuildKit se ejecuta en un contenedor |
+| Builder | El [builder RTE](../rte/builder.html), que construye las imágenes RTE que define un AnsibleForms instalado en otro sitio y las sube a su registro. También habla con AnsibleForms por un único WebSocket. Directamente en el servidor, BuildKit se ejecuta a su lado como servicio de root |
 
 Los motores en los que los instala:
 
@@ -39,7 +39,7 @@ Los motores en los que los instala:
 | Docker | El [proyecto de Docker Compose](docker-compose.html), en Docker Engine con su plugin compose. Los contenedores se reinician junto con Docker |
 | Podman | El mismo proyecto en Podman, rootless o como root, con podman-compose o el socket de Podman. Una unidad de systemd arranca los contenedores al iniciar el sistema |
 | Kubernetes | El [chart de Helm](kubernetes.html), en el clúster al que llega `kubectl`. Un controlador se sirve detrás de un ingress; un Runner y un Builder usan los modos runner y builder del chart |
-| Directamente en este servidor | Sin contenedores: Node.js, MariaDB y Ansible en el servidor, y AnsibleForms como servicios de systemd. Consulta [Instalación nativa](native.html) |
+| Directamente en este servidor | Sin contenedores: Node.js, MariaDB y Ansible en el servidor, y AnsibleForms como servicios de systemd (un Builder: su binario y BuildKit). Consulta [Instalación nativa](native.html) |
 
 Tras la instalación, el mismo programa actualiza la instalación, hace sus copias de seguridad, muestra su estado y la elimina. También se hace cargo de un
 AnsibleForms que no instaló él, como uno montado a mano a partir del proyecto de Docker Compose (consulta [Una instalación existente](#an-existing-installation)).
@@ -98,8 +98,8 @@ El asistente hace una pregunta cada vez, con los pasos listados a la izquierda. 
 **Motor.** La lista muestra lo que tiene este servidor. Un motor que falta se ofrece como *Docker (no instalado: el instalador lo instala)*
 o lo mismo para Podman: al confirmar, el instalador instala Docker con el propio script de Docker (`get.docker.com`, con el plugin compose
 incluido) o Podman con podman-compose desde los paquetes de la distribución. Eso necesita root. Kubernetes se ofrece cuando `kubectl` y
-`helm` están instalados y llegan a un clúster. *Directamente en este servidor* necesita root y un Linux compatible, y dice por qué cuando aparece en gris;
-para un Builder siempre aparece en gris.
+`helm` están instalados y llegan a un clúster. *Directamente en este servidor* necesita root y un Linux compatible, y dice por qué cuando aparece en gris.
+Un Builder también se instala así, con BuildKit como servicio de root (consulta [Un Builder nativo](#a-native-builder)).
 
 **Compose en Podman.** `podman compose` puede elegir el plugin compose de Docker, que solo funciona mientras se ejecuta el socket de la API de Podman. El instalador
 ejecuta compose con podman-compose cuando está instalado, y respeta un `PODMAN_COMPOSE_PROVIDER` tuyo. Si no, arranca el socket,
@@ -113,7 +113,7 @@ instalar podman-compose. Cuando nada de eso funciona, se detiene antes de cambia
 | Carpeta, como root | `/opt/ansibleforms` | `/opt/ansibleforms-runner` | `/opt/ansibleforms-builder` |
 | Carpeta, como otro usuario | `~/ansibleforms` | `~/ansibleforms-runner` | `~/ansibleforms-builder` |
 | Nombre de la instancia, Docker o Podman | `af` | `runner` | `af-builder` |
-| Nombre de la instancia, nativa | `ansibleforms` | `ansibleforms-runner` | Ninguno: nunca nativa |
+| Nombre de la instancia, nativa | `ansibleforms` | `ansibleforms-runner` | `ansibleforms-builder` |
 
 Con Docker o Podman, la carpeta contiene el archivo compose y su `.env` con los secretos, y todos los datos: base de datos, formularios, playbooks
 y logs. Debe estar vacía. El nombre de la instancia, en minúsculas, dígitos y `-`, es el prefijo de los contenedores (`af_app`, `af_db`, `af_rte`), así que varias
@@ -200,7 +200,7 @@ credenciales de base de datos; nada le llega desde fuera, así que no tiene puer
 
 | Paso | Qué pregunta |
 |---|---|
-| Carpeta | El nombre de la instancia, `af-builder` por defecto: el nombre de su contenedor, y su nombre en **Conexiones > Builders** |
+| Carpeta | El nombre de la instancia, `af-builder` por defecto (`ansibleforms-builder` en nativo): el nombre de su contenedor o de su servicio, y su nombre en **Conexiones > Builders** |
 | Aplicación | La dirección del AnsibleForms para el que construye, la que la gente abre en un navegador |
 
 `--role builder` se salta la pregunta del rol, así que este comando, ejecutado en el servidor del Builder, empieza con las preguntas de un Builder:
@@ -211,7 +211,7 @@ curl -fsSL https://ansibleforms.com/install | sh -s -- install --role builder
 
 Después el instalador se conecta a AnsibleForms como lo hace para un Runner: **¿Confiar en este certificado?** para uno autofirmado define
 `CONTROLLER_TLS_VERIFY=0` en el Builder, y el Builder se instala con la versión que ejecuta AnsibleForms. La carpeta contiene
-`docker-compose.yml` y su `.env`:
+`docker-compose.yml` y su `.env` (`builder.env` en un [Builder nativo](#a-native-builder)):
 
 | En el `.env` | Qué contiene |
 |---|---|
@@ -236,6 +236,28 @@ imprime (consulta [Unirse al controlador](../rte/builder.html#joining-the-contro
 
 En Kubernetes, un Builder es el modo builder del chart de Helm (consulta [Kubernetes](#kubernetes)). Para ejecutar el builder a mano,
 consulta [El builder RTE](../rte/builder.html#docker).
+
+### Un Builder nativo
+
+Como root, *Directamente en este servidor* (`--mode native`) instala un Builder sin Docker ni Podman, en `/opt/ansibleforms-builder`:
+
+| Qué | Cómo se ejecuta |
+|---|---|
+| El builder | Su binario estático de la [release del builder](https://github.com/ansibleforms/builder/releases) en la versión de la aplicación, comprobado con su `SHA256SUMS`. Se ejecuta como el servicio `ansibleforms-builder`, con un usuario de sistema del mismo nombre |
+| BuildKit | La release de [moby/buildkit](https://github.com/moby/buildkit) que fija el instalador, `v0.35.1`, comprobada con el SHA-256 que el instalador también fija. Se ejecuta como el servicio de root `ansibleforms-buildkitd`, que el servicio del builder requiere |
+
+`builder.env` contiene las claves del `.env` de un Builder, más `BUILDER_WORK_PATH`, el `data/` de la carpeta, y `BUILDKIT_HOST`, el socket
+de BuildKit `unix:///run/buildkit/buildkitd.sock`, que solo el grupo del builder puede abrir. Los pasos de las compilaciones comparten la red del servidor.
+
+Sin root, el instalador lo rechaza y dice que lo ejecutes con `sudo`, o que instales el Builder en Docker, Podman o Kubernetes.
+Necesita una release del builder con binarios: una versión anterior lo indica. La actualización, la vuelta atrás, la desinstalación y
+la toma de control funcionan como para un Runner nativo (consulta [Instalación nativa](native.html)): una actualización lleva el builder
+a la nueva versión y BuildKit a la que fija el instalador. Un servidor admite un solo Builder nativo, ya que el servicio y el socket de
+BuildKit tienen nombres fijos.
+
+**BuildKit se ejecuta como root.** Es un daemon de root en el servidor, y ejecuta allí los pasos `RUN` de cada compilación, a partir de
+los Dockerfiles de los entornos de ejecución del Diseñador. Reserva el servidor para las compilaciones, y los entornos de ejecución para
+personas de confianza, o instala el Builder en Docker, Podman o Kubernetes, donde su BuildKit se ejecuta sin root.
 
 ---
 
@@ -315,7 +337,7 @@ Cada flag responde a una pregunta, que el asistente se salta entonces. `ansiblef
 | `--lang <code>` | El idioma: `ca`, `de`, `en`, `es`, `fr`, `it`, `ja`, `nl`, `pl`, `pt` o `zh` |
 | `--version <version>` | La versión de AnsibleForms que instalar o a la que actualizar; por defecto la de este instalador |
 | `--role <role>` | `controller`, `runner` o `builder` |
-| `--mode <mode>` | `compose`, `kubernetes` o `native` (no para un Builder) |
+| `--mode <mode>` | `compose`, `kubernetes` o `native` |
 | `--runtime <runtime>` | `docker` o `podman` (compose) |
 | `--install-runtime` | Instala Docker o Podman si faltan, sin preguntar |
 | `--dir <folder>` | La carpeta de instalación (compose) |
@@ -384,7 +406,7 @@ AnsibleForms que ya esté en el servidor, lo instalara quien lo instalara:
 | Un Builder | La imagen del builder RTE sola en su proyecto compose | Su carpeta contiene los archivos de Builder del instalador: el único servicio `builder`, con el nombre de la instancia, y un `.env` con `CONTROLLER_URL` y `RTE_TOKEN` |
 | Un Runner 7.2 | Un RTE solo en su proyecto compose, con los `DB_*` de la aplicación y sin `RTE_MODE` (modo base de datos) | Su archivo compose se puede leer. Su actualización lo pasa a un modo socket (consulta [Un Runner 7.2](#a-72-runner)) |
 | Kubernetes | Releases de Helm del chart `ansibleforms`, y Deployments y StatefulSets de sus imágenes | Es una release del chart: sus values actuales pasan a ser su archivo de values |
-| Nativa | Servicios de systemd que ejecutan AnsibleForms con Node.js | Siguen la estructura del instalador: `releases/`, `current`, `app.env` y `rte.env` (consulta [Instalación nativa](native.html#the-folder)) |
+| Nativa | Servicios de systemd que ejecutan AnsibleForms con Node.js, o el builder y el BuildKit de un Builder | Siguen la estructura del instalador: `releases/`, `current`, `app.env` y `rte.env`, o `builder.env` (consulta [Instalación nativa](native.html#the-folder)) |
 | Sin motor | La aplicación o un RTE respondiendo en un puerto habitual: 443, 3000, 3001, 8000, 8001, 8010 o 8443 | Nunca: se ejecuta desde el código fuente o a mano. El instalador solo informa de ello |
 
 Solo cuentan las imágenes de la aplicación y del RTE: un contenedor MySQL con el nombre de AnsibleForms no es una instalación. El instalador lista lo que
@@ -434,6 +456,7 @@ cualquier cambio. Una vuelta atrás deja el archivo compose, el `.env` y la semi
 Un Runner ejecuta la misma versión que su AnsibleForms: actualiza primero AnsibleForms y después sus Runners. La actualización de un Runner reescribe su
 archivo compose para la nueva imagen del RTE y conserva su `.env` y sus datos tal como están. Lo mismo vale para un Builder: actualiza primero AnsibleForms,
 y después sus Builders, cuya actualización reescribe `docker-compose.yml` para la nueva imagen y conserva el `.env` y el volumen `work`.
+La actualización de un Builder nativo lleva el builder a la nueva versión y BuildKit a la versión que fija el instalador, y conserva `builder.env`.
 
 ---
 

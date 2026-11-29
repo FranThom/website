@@ -3,7 +3,7 @@ layout: default
 title: 原生安装
 parent: 安装
 nav_order: 2
-translated_from: eab01cbd3bc313b6a4cfd2b87dbcb2ac99408b78
+translated_from: a50e56c36c74e53a9d3e4c8bafad073f6e27dc85
 ---
 
 # 原生安装
@@ -34,13 +34,14 @@ translated_from: eab01cbd3bc313b6a4cfd2b87dbcb2ac99408b78
   [离线环境](#air-gapped)）
 
 在不满足这些条件的服务器上，该引擎会显示为 *直接安装在此服务器上（需要 root：请用 sudo 运行安装程序）* 或
-*直接安装在此服务器上（此 Linux 不受支持）*。两种角色都可以这样安装：控制器和 [运行器](installer.html#a-runner)。
+*直接安装在此服务器上（此 Linux 不受支持）*。每种角色都可以这样安装：控制器、[运行器](installer.html#a-runner)
+和构建器；构建器的二进制文件、BuildKit 和两个服务见 [原生构建器](installer.html#a-native-builder)。
 
 ---
 
 ## 它安装什么
 
-对于两种角色，安装程序都会从发行版的软件包安装以下内容：
+对于控制器和运行器，安装程序都会从发行版的软件包安装以下内容：
 
 | 软件包 | 用途 |
 |---|---|

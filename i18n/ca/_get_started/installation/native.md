@@ -3,7 +3,7 @@ layout: default
 title: Nativa
 parent: Instal·lació
 nav_order: 2
-translated_from: eab01cbd3bc313b6a4cfd2b87dbcb2ac99408b78
+translated_from: a50e56c36c74e53a9d3e4c8bafad073f6e27dc85
 ---
 
 # Instal·lació nativa
@@ -34,13 +34,14 @@ Tria **Directament en aquest servidor, sense contenidors** al pas **Motor** de l
   [Sense connexió](#air-gapped) per saber què substitueix un bundle de versió)
 
 En un servidor que no compleixi això, el motor apareix com a *Directament en aquest servidor (cal root: executeu-lo amb sudo)* o
-*Directament en aquest servidor (no compatible amb aquest Linux)*. Tots dos rols s'instal·len així: un controlador i un [Runner](installer.html#a-runner).
+*Directament en aquest servidor (no compatible amb aquest Linux)*. Tots els rols s'instal·len així: un controlador, un [Runner](installer.html#a-runner)
+i un Builder, el binari, el BuildKit i els dos serveis del qual es descriuen a [Un Builder natiu](installer.html#a-native-builder).
 
 ---
 
 ## Què instal·la
 
-L'instal·lador instal·la això des dels paquets de la distribució, per a tots dos rols:
+L'instal·lador instal·la això des dels paquets de la distribució, per a un controlador i un Runner:
 
 | Paquet | Per què |
 |---|---|

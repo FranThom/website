@@ -3,7 +3,7 @@ layout: default
 title: Nativ
 parent: Installation
 nav_order: 2
-translated_from: eab01cbd3bc313b6a4cfd2b87dbcb2ac99408b78
+translated_from: a50e56c36c74e53a9d3e4c8bafad073f6e27dc85
 ---
 
 # Native Installation
@@ -34,13 +34,14 @@ Wählen Sie im Schritt **Engine** des Installers **Direkt auf diesem Server, ohn
   [Air-gapped](#air-gapped) für das, was ein Release-Bundle ersetzt)
 
 Auf einem Server, der diese Bedingungen nicht erfüllt, erscheint die Engine als *Direkt auf diesem Server (erfordert root: Installer mit sudo starten)* oder
-*Direkt auf diesem Server (auf diesem Linux nicht unterstützt)*. Beide Rollen lassen sich so installieren: ein Controller und ein [Runner](installer.html#a-runner).
+*Direkt auf diesem Server (auf diesem Linux nicht unterstützt)*. Jede Rolle lässt sich so installieren: ein Controller, ein [Runner](installer.html#a-runner) und ein
+Builder, dessen Binary, BuildKit und zwei Dienste unter [Ein nativer Builder](installer.html#a-native-builder) beschrieben sind.
 
 ---
 
 ## Was sie installiert
 
-Der Installer installiert für beide Rollen Folgendes aus den Paketen der Distribution:
+Der Installer installiert für einen Controller und einen Runner Folgendes aus den Paketen der Distribution:
 
 | Paket | Wofür |
 |---|---|

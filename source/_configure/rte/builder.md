@@ -39,7 +39,7 @@ A builder dials the controller and the registries it pushes to; nothing needs to
 
 | How | Where it is described |
 |---|---|
-| The installer | [A Builder](../installation/installer.html#a-builder): `--role builder`, on Docker, Podman or Kubernetes, never directly on the server |
+| The installer | [A Builder](../installation/installer.html#a-builder): `--role builder`, on Docker, Podman, Kubernetes or directly on the server, with BuildKit as a root service |
 | The Helm chart | [A Builder on Kubernetes](../installation/kubernetes.html#a-builder-on-kubernetes): the chart's builder mode, `builder.enabled` |
 | By hand | [Docker](#docker), [Docker Compose](#docker-compose) or [Podman](#podman) below |
 
@@ -137,7 +137,8 @@ docker run --privileged --rm tonistiigi/binfmt --install all
 
 Run it again after the host restarts, or start it with the host. Emulated builds are slower, often several times, when pip compiles
 a package that has no wheel for that architecture. Without QEMU, a build that needs it stops and says so: set the runtime environment's
-`arch` to the host's own, or register QEMU. On Kubernetes, register it on the nodes the builder runs on.
+`arch` to the host's own, or register QEMU. On Kubernetes, register it on the nodes the builder runs on. A
+[native Builder](../installation/installer.html#a-native-builder) needs none of it: its BuildKit brings its own QEMU emulators.
 
 ---
 

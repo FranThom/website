@@ -3,7 +3,7 @@ layout: default
 title: Nativa
 parent: Installazione
 nav_order: 2
-translated_from: eab01cbd3bc313b6a4cfd2b87dbcb2ac99408b78
+translated_from: a50e56c36c74e53a9d3e4c8bafad073f6e27dc85
 ---
 
 # Installazione nativa
@@ -34,13 +34,14 @@ Scegli **Direttamente su questo server, senza container** al passo **Motore** de
   [Air-gapped](#air-gapped) per ciò che sostituisce un bundle di release)
 
 Su un server che non soddisfa questi requisiti, il motore compare come *Direttamente su questo server (richiede root: eseguilo con sudo)* o
-*Direttamente su questo server (non supportato su questo Linux)*. Entrambi i ruoli si installano in questo modo: un controller e un [Runner](installer.html#a-runner).
+*Direttamente su questo server (non supportato su questo Linux)*. Tutti i ruoli si installano in questo modo: un controller, un [Runner](installer.html#a-runner)
+e un Builder, il cui binario, BuildKit e due servizi sono descritti in [Un Builder nativo](installer.html#a-native-builder).
 
 ---
 
 ## Cosa installa
 
-L'installer installa questi pacchetti della distribuzione, per entrambi i ruoli:
+L'installer installa questi pacchetti della distribuzione, per un controller e un Runner:
 
 | Pacchetto | Perché |
 |---|---|

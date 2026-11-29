@@ -3,7 +3,7 @@ layout: default
 title: Native
 parent: Installatie
 nav_order: 2
-translated_from: eab01cbd3bc313b6a4cfd2b87dbcb2ac99408b78
+translated_from: a50e56c36c74e53a9d3e4c8bafad073f6e27dc85
 ---
 
 # Native installatie
@@ -34,13 +34,14 @@ Kies **Direct op deze server, zonder containers** bij de stap **Engine** van het
   [Air-gapped](#air-gapped) voor wat een releasebundel vervangt)
 
 Op een server die hier niet aan voldoet, verschijnt de engine als *Direct op deze server (vereist root: start het met sudo)* of
-*Direct op deze server (niet ondersteund op deze Linux)*. Beide rollen installeren op deze manier: een controller, en een [Runner](installer.html#a-runner).
+*Direct op deze server (niet ondersteund op deze Linux)*. Elke rol installeert op deze manier: een controller, een [Runner](installer.html#a-runner)
+en een Builder, waarvan de binary, BuildKit en twee services beschreven staan in [Een native Builder](installer.html#a-native-builder).
 
 ---
 
 ## Wat het installeert
 
-Het installatieprogramma installeert deze uit de pakketten van de distributie, voor beide rollen:
+Het installatieprogramma installeert deze uit de pakketten van de distributie, voor een controller en een Runner:
 
 | Pakket | Waarom |
 |---|---|

@@ -3,7 +3,7 @@ layout: default
 title: Natif
 parent: Installation
 nav_order: 2
-translated_from: eab01cbd3bc313b6a4cfd2b87dbcb2ac99408b78
+translated_from: a50e56c36c74e53a9d3e4c8bafad073f6e27dc85
 ---
 
 # Installation native
@@ -34,13 +34,14 @@ Choisissez **Directement sur ce serveur, sans conteneurs** à l'étape **Moteur*
   [Hors ligne](#air-gapped) pour ce qu'un bundle de version remplace)
 
 Sur un serveur qui ne remplit pas ces conditions, le moteur apparaît comme *Directement sur ce serveur (nécessite root : lancez-le avec sudo)* ou
-*Directement sur ce serveur (non pris en charge sur ce Linux)*. Les deux rôles s'installent ainsi : un contrôleur, et un [Runner](installer.html#a-runner).
+*Directement sur ce serveur (non pris en charge sur ce Linux)*. Tous les rôles s'installent ainsi : un contrôleur, un [Runner](installer.html#a-runner)
+et un Builder, dont le binaire, BuildKit et les deux services sont décrits dans [Un Builder natif](installer.html#a-native-builder).
 
 ---
 
 ## Ce qu'il installe
 
-L'installateur installe ceci depuis les paquets de la distribution, pour les deux rôles :
+L'installateur installe ceci depuis les paquets de la distribution, pour un contrôleur et un Runner :
 
 | Paquet | Pourquoi |
 |---|---|
