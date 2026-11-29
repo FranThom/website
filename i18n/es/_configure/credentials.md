@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 0c8fddace3f97bb7d5a3a2642e3fccc296680454
+translated_from: a2187495ec68bb4d080559de264ab3deaf3b6427
 ---
 
 # Credenciales
@@ -53,6 +53,8 @@ Desde la 7.3.0 una credencial de la que depende una conexión o un inicio de ses
 |---|---|
 | Tipos de conexión: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` y `cyberark` | Un runner o un almacén de secretos toma de ella su dirección y su secreto |
 | Tipos de inicio de sesión: `oidc`, `entraid` y `ldap` | Un proveedor SSO o un directorio LDAP inicia la sesión de los usuarios con ella |
+| `registry`, desde la 7.9.0 | Un [registro](registries.html) le envía el acceso a su dirección: quien la nombra elige adónde va el acceso |
+| `signing_key`, desde la 7.9.0 | Un builder firma con ella las imágenes de los entornos de ejecución, como el equipo |
 | Cualquier credencial que nombre un runner | El runner inicia sesión con ella, y un cambio del propio runner también necesita un admin |
 
 Los demás usuarios con acceso a las credenciales las ven en solo lectura. Un usuario que pudiera apuntar una credencial así a otro
@@ -76,3 +78,16 @@ Una credencial que todavía nombran otros registros, entre ellos una [base de da
 renombrar, ya que quedarían apuntando a nada.
 El rechazo indica cuántos registros la usan; la pestaña **Usado por** de [su página](credentials/credential-page.html) los lista.
 Apúntalos antes a otra credencial y después elimínala o renómbrala.
+
+---
+
+## Desactivar una credencial
+
+Desde la 7.9.0 una credencial tiene un interruptor **Habilitado**, activado por defecto: desactivada, se conserva tal como está, pero nada inicia sesión ni se conecta con ella.
+
+Desactívala con **Desactivar** en el menú de su fila, al instante, o con el interruptor **Habilitado** al final de su pestaña **Detalles**, que escribe
+**Guardar**. Mientras está desactivada, se rechaza cualquier uso de ella, con el mensaje `The credential '<name>' is disabled`: un trabajo o un formulario que la nombra, una
+consulta de una base de datos que se conecta con ella, un inicio de sesión, el pull de un repositorio, un runner, un registro y un almacén de secretos que inician sesión con
+ella. Nada toma en silencio otra credencial en su lugar. Vuelve a activarla y sus usos funcionan como antes.
+
+La [semilla de configuración](seed/) y las entradas `controller_credentials:` de un repositorio aceptan `enabled: false` para una que está desactivada.

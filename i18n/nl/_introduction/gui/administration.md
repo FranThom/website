@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 65b6b65919b22de7d7973732ebd29647e20f3184
+translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 ---
 
 # Beheer
@@ -55,7 +55,8 @@ Vanaf 7.3.0 delen de lijsten en recordpagina's van de instellingen één indelin
 | Rijmenu | Korte labels, zoals **Bewerken** en **Verwijderen**. Een lijst met een kolom **Ingeschakeld** heeft die als eerste, en biedt in elk rijmenu **Inschakelen** of **Uitschakelen**, al naar gelang wat van toepassing is |
 
 De lijsten met een kolom **Ingeschakeld** zijn de SSO-providers, de LDAP-directory's, de runners, de planningen, de meldingskanalen,
-de syslogservers, de aankondigingen, de labels en de versies van de disclaimer.
+de syslogservers, de aankondigingen, de labels en de versies van de disclaimer, en vanaf 7.9.0 de repositories, de
+registries, de referenties, de secret stores en de databases.
 
 ---
 
@@ -125,9 +126,12 @@ De systemen die AnsibleForms bereikt, en waarmee het zich daarbij aanmeldt.
 | Pagina | Waarvoor het dient |
 |---|---|
 | **Repositories** | De git-repositories waar de formulieren en playbooks vandaan komen. Zie [Git-repositories](../repositories/). |
+| **Registries** | De containerregistries waarheen de runtime-omgevingen worden gepusht, vanaf 7.9.0. Zie [Registries](../registries.html). |
 | **Inloggegevens** | De accounts en secrets die formulieren, playbooks en verbindingen gebruiken. Zie [Referenties](../credentials.html). |
 | **Secret stores** | HashiCorp Vault en CyberArk, waaruit referenties kunnen worden gelezen. Zie [Secret stores](../secret-stores/). |
+| **Databases** | De databases die formulieren bevragen, elk met zijn referentie. Zie [Databases](../databases.html). |
 | **Runners** | Waar jobs draaien: RTE-containers voor playbooks, en AWX en dergelijke voor templates. Zie [Runners](../runners.html). |
+| **Builders** | De builders die de images van de runtime-omgevingen bouwen, vanaf 7.9.0. Zie [De RTE-builder](../rte/builder.html). |
 | **SSH** | Het sleutelpaar waarmee de app verbinding maakt met git, en de known hosts. Zie [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Meldingen** | SMTP-servers, Slack, Microsoft Teams, Telegram en webhooks. Zie [Meldingskanalen](../notification-channels.html). |
 | **Chat-assistent** | De AI-provider van de chat-assistent. Zie [Chat-assistent](../chat/). |

@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
+translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
 ---
 
 # Coffres de secrets
@@ -57,6 +57,7 @@ Depuis la 7.3.0, seul un admin peut ajouter, modifier ou supprimer un coffre, ca
 | Identifiant | Comment et où le coffre se connecte : un identifiant de [Connexions > Identifiants](../credentials.html), à l'étape **Identifiants**, de type **HashiCorp Vault** (son jeton et son adresse) ou **CyberArk**. Il contient l'URL de base, par ex. `https://vault.example.com:8200`, et les paramètres TLS : ignorer la vérification du certificat, ou un bundle CA en PEM pour une CA privée. Il ne peut pas lui-même lire depuis un coffre de secrets. |
 | Cache (secondes) | Combien de temps un secret lu est réutilisé. `0` le lit à chaque utilisation. Par défaut 60. |
 | Options supplémentaires (JSON) | Des options propres au type, sous forme d'objet JSON. |
+| Activé | Depuis la 7.9.0, activé par défaut : désactivé, le coffre n'est plus interrogé, voir [Désactiver un coffre](#turning-a-store-off). |
 
 Jusqu'à la 7.2.0, l'adresse, le jeton et les paramètres TLS étaient des champs du coffre. La mise à jour vers la 7.3.0 les déplace dans son
 identifiant, nommé `<store>-token` (ou `<store>-appid` pour CyberArk), voir [Adresses dans les identifiants](../credentials/types.html#addresses-in-credentials).
@@ -70,6 +71,17 @@ Chaque gestionnaire de secrets a sa propre page :
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | KV v1 et v2 avec authentification par jeton, et les identifiants de base de données dynamiques |
 | [CyberArk](cyberark.html) | Le Central Credential Provider (CCP) de l'Application Access Manager de CyberArk |
+
+---
+
+## Désactiver un coffre
+
+Depuis la 7.9.0, un coffre désactivé est conservé avec ses paramètres, mais n'est plus interrogé tant qu'il n'est pas réactivé.
+
+Désactivez-le avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin des **Détails** de sa page, écrit par
+**Enregistrer**. Tant qu'il est désactivé, les identifiants qu'il garde ne se résolvent plus : chaque usage de l'un d'eux est refusé, avec
+`The secret store '<name>' is disabled`, de même que le **Tester la connexion** du coffre. Le [seed de configuration](../seed/) et les entrées
+`controller_secret_stores:` d'un dépôt acceptent `enabled: false` pour un coffre désactivé.
 
 ---
 

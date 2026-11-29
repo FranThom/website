@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 65b6b65919b22de7d7973732ebd29647e20f3184
+translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 ---
 
 # Administracja
@@ -55,7 +55,8 @@ Od wersji 7.3.0 listy ustawień i strony rekordów mają wspólny układ, z elem
 | Menu wiersza | Krótkie etykiety, takie jak **Edytuj** i **Usuń**. Lista z kolumną **Włączony** ma ją na pierwszym miejscu i w menu każdego wiersza oferuje **Włącz** lub **Wyłącz**, w zależności od stanu |
 
 Listy z kolumną **Włączony** to dostawcy SSO, katalogi LDAP, runnery, harmonogramy, kanały
-powiadomień, serwery syslog, ogłoszenia, etykiety i wersje zastrzeżenia.
+powiadomień, serwery syslog, ogłoszenia, etykiety i wersje zastrzeżenia, a od 7.9.0 repozytoria,
+rejestry, poświadczenia, magazyny sekretów i bazy danych.
 
 ---
 
@@ -125,9 +126,12 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 | Strona | Do czego służy |
 |---|---|
 | **Repozytoria** | Repozytoria git, z których pochodzą formularze i playbooki. Zobacz [Repozytoria git](../repositories/). |
+| **Rejestry** | Rejestry kontenerów, do których wypychane są środowiska uruchomieniowe, od 7.9.0. Zobacz [Rejestry](../registries.html). |
 | **Poświadczenia** | Konta i sekrety, których używają formularze, playbooki i połączenia. Zobacz [Poświadczenia](../credentials.html). |
 | **Magazyny sekretów** | HashiCorp Vault i CyberArk, z których można odczytywać poświadczenia. Zobacz [Magazyny sekretów](../secret-stores/). |
+| **Bazy danych** | Bazy danych, które odpytują formularze, każda ze swoim poświadczeniem. Zobacz [Bazy danych](../databases.html). |
 | **Runnery** | Miejsca, w których działają zadania: kontenery RTE dla playbooków oraz AWX i podobne dla szablonów. Zobacz [Runnery](../runners.html). |
+| **Buildery** | Buildery, które budują obrazy środowisk uruchomieniowych, od 7.9.0. Zobacz [Builder RTE](../rte/builder.html). |
 | **SSH** | Para kluczy, którą aplikacja łączy się z git, oraz znane hosty. Zobacz [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Powiadomienia** | Serwery SMTP, Slack, Microsoft Teams, Telegram i webhooki. Zobacz [Kanały powiadomień](../notification-channels.html). |
 | **Asystent czatu** | Dostawca AI asystenta czatu. Zobacz [Asystent czatu](../chat/). |

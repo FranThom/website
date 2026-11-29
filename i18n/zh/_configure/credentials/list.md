@@ -3,7 +3,7 @@ layout: default
 title: 凭据页面
 parent: 凭据
 nav_order: 2
-translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
+translated_from: aa68232349365393d17bfc76430b02ef48a31914
 ---
 
 # 凭据页面
@@ -12,20 +12,20 @@ translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
 凭据列表，以及添加凭据的对话框
 {: .fs-6 .fw-300 }
 
-**连接 > 凭据** 下的页面列出所有凭据，包括其 **名称**、**类型**、**描述** 和 **使用者**，即
-引用它的记录、表单和工作流的数量（参见 [正在使用的凭据](../credentials.html#credentials-in-use)）。
+**连接 > 凭据** 下的页面列出所有凭据，包括其 **已启用**、**名称**、**类型**、**描述** 和
+**使用者**，即引用它的记录、表单和工作流的数量（参见 [正在使用的凭据](../credentials.html#credentials-in-use)）。
 
 **添加凭据** 会打开一个分步对话框：
 
 | 步骤 | 字段 |
 |---|---|
 | 凭据 | 名称和描述，均为必填。 |
-| 类型 | 18 种类型之一，见下文。 |
+| 类型 | 20 种类型之一，见下文。 |
 | 存储 | 用户和密码的保存位置：**数据库**（在 AnsibleForms 数据库中加密）或 **密钥库**。在 **密钥库** 下，**指向键** 读取存储中已有的密钥，**写入键** 在 **保存** 时将 **登录** 步骤中输入的用户和密码写入存储。然后选择存储并填写 **引用**；其示例随存储而定：HashiCorp Vault 路径或 CyberArk 账户。不适用于 CyberArk 和 HashiCorp Vault，密钥库用它们登录。 |
 | 登录 | 该类型用什么登录以及登录到哪里，见下文。 |
 
-**类型** 步骤按名称列出各种类型：AAP、API、Ascender、AWX、CyberArk、数据库、Git、HashiCorp Vault、Jenkins、LDAP、
-Microsoft Entra ID、Open ID、RTE、Rundeck、Semaphore、SMTP、SSH，以及用户名和密码（参见 [凭据类型](types.html)）。
+**类型** 步骤按名称列出各种类型：AAP、API、Ascender、AWX、容器镜像仓库、CyberArk、数据库、Git、HashiCorp Vault、
+Jenkins、LDAP、Microsoft Entra ID、Open ID、RTE、Rundeck、Semaphore、签名密钥、SMTP、SSH，以及用户名和密码（参见 [凭据类型](types.html)）。
 
 **登录** 步骤包含该类型的所有字段，包括地址；没有单独的连接步骤。从 7.6.0 起，某些类型会先询问如何登录，
 然后只显示该选择所需的字段（参见 [凭据如何登录](types.html#how-a-credential-signs-in)）：
@@ -50,5 +50,6 @@ Microsoft Entra ID、Open ID、RTE、Rundeck、Semaphore、SMTP、SSH，以及�
 使用 **写入键**（从 7.6.0 起）时，**登录** 步骤会询问用户和密码，只提供带密码的登录方式（参见
 [凭据如何登录](types.html#how-a-credential-signs-in)），**保存** 会将其写入存储中的 **引用**；AnsibleForms 只保留存储和引用。只提供允许写入的存储，**添加机密存储** 会创建一个已开启写入的存储。已有密钥的键只有在勾选 **覆盖已存在的密钥** 时才会被替换，参见 [写入凭据](../secret-stores/#writing-credentials)。
 
-点击某一行会打开该凭据自己的页面。其菜单提供 **编辑**、**测试连接**（仅限数据库凭据）和 **删除**。
+点击某一行会打开该凭据自己的页面。其菜单提供 **编辑**、**测试连接**（仅限数据库凭据）、**启用**或
+**禁用**（从 7.9.0 起，立即生效，参见[停用凭据](../credentials.html#turning-a-credential-off)）和 **删除**。
 密码在凭据页面的 **登录** 选项卡中修改。

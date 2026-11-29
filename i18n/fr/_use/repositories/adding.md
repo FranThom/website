@@ -3,7 +3,7 @@ layout: default
 title: Ajouter un dépôt
 parent: Dépôts git
 nav_order: 1
-translated_from: 0a211d4871e6f35618de90c7955c5b6949f59e08
+translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
 ---
 
 # Ajouter un dépôt
@@ -24,8 +24,8 @@ Les dépôts se gèrent dans **Paramètres > Connexions > Dépôts**, qui néces
 
 ![Dépôts](../assets/screenshots/git.jpg)
 
-La liste affiche le **Nom**, la **Description**, la **Branche**, le **Head** (le hash court du commit extrait), **Pull** et
-**Push**. L'onglet **Détails** d'un dépôt affiche les mêmes badges Pull et Push au-dessus de son head :
+La liste affiche **Activé** (depuis la 7.9.0), le **Nom**, la **Branche**, le **Head** (le hash court du commit extrait), la **Description**,
+**Pull** et **Push**. L'onglet **Détails** d'un dépôt affiche les mêmes badges Pull et Push au-dessus de son head :
 
 | Colonne | Ce qu'elle indique |
 |---|---|
@@ -42,11 +42,13 @@ pull rapatrie. Le menu de chaque ligne contient ces actions :
 | **Push** | Committer et pousser l'arbre de travail ; uniquement sur les dépôts ayant un type d'usage coché, et activé seulement tant qu'il y a des modifications non encore poussées |
 | **Réinitialiser** | Supprimer l'arbre de travail et le cloner de nouveau, ce qui abandonne les modifications locales |
 | **Modifier les identifiants** | Ouvrir l'onglet **Identifiants** du dépôt, pour choisir l'identifiant qu'utilise git |
+| **Activer** ou **Désactiver** | L'activer ou la désactiver à l'instant, selon le cas (depuis la 7.9.0), voir [Désactiver un dépôt](#turning-a-repository-off) |
 | **Afficher la sortie du dernier pull** | Afficher la sortie de git pour le dernier clonage, pull ou réinitialisation, avec le mot de passe masqué |
 | **Afficher la sortie du dernier push** | Afficher la sortie de git pour le dernier push, avec le mot de passe masqué |
 | **Supprimer** | Supprimer l'enregistrement et son arbre de travail sous `REPO_PATH` ; réservé à un admin |
 
-**Tout puller**, au-dessus de la liste, fait un pull de tous les dépôts à la fois.
+**Tout puller**, au-dessus de la liste, fait un pull de tous les dépôts à la fois, ceux qui sont désactivés exceptés. Depuis la 7.9.0, chaque ligne a une case à cocher : les
+lignes cochées sont supprimées ensemble, sauf un dépôt qui contient des objets de l'application, dont la suppression pose sa propre question depuis sa ligne.
 
 Une seule opération git s'exécute à la fois sur un dépôt. Une deuxième est refusée avec
 `Repository '<name>' not found or already running, try again later`.
@@ -71,9 +73,28 @@ du pull**), et AnsibleForms lance le clonage en arrière-plan dès que vous enre
 | **Description** | oui | Une description libre |
 | **Utilisation** | non | Les types d'usage, ce que contient le dépôt : une case chacun, sous six rubriques, voir [Configuration dans git](config-as-code.html#the-usage-types) |
 | **Pull au démarrage de l'application** | non | Cloner le dépôt, ou en faire un pull, à chaque démarrage d'AnsibleForms |
+| **Activé** | non | Depuis la 7.9.0, à la fin des **Détails** de sa page, activé par défaut : voir [Désactiver un dépôt](#turning-a-repository-off) |
 
 Renommer un dépôt déplace son arbre de travail vers le nouveau dossier, ainsi que sa planification de pull. Un dépôt d'avant
 la 7 qui a encore son propre utilisateur l'indique dans son onglet **Identifiants** : choisissez un identifiant pour le remplacer.
+
+---
+
+## Désactiver un dépôt
+
+Depuis la 7.9.0, un dépôt désactivé garde ses paramètres et son arbre de travail, mais l'application ne le puise plus et ne le lit plus.
+
+Désactivez-le avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin de son onglet **Détails**, écrit par
+**Enregistrer**. Tant qu'il est désactivé :
+
+- il n'est pas pullé : ni selon sa planification, ni au démarrage, ni par **Tout puller**, et un **Pull**, **Push** ou **Réinitialiser** de ce dépôt est refusé,
+  avec `The repository '<name>' is disabled` ;
+- rien n'en est lu : ses formulaires, playbooks, inventaires, workflows, rôles, catégories, constantes, environnements d'exécution et les
+  objets de ses types d'usage sont ignorés, comme s'il n'existait pas ;
+- rien n'y est enregistré : un enregistrement du concepteur ou d'un objet qu'il contient est refusé, en le disant.
+
+Réactivé, il est pullé aussitôt en arrière-plan, ou cloné s'il ne l'a jamais été. Un dépôt ajouté désactivé n'est pas cloné
+tant qu'il n'est pas activé.
 
 ---
 
@@ -115,5 +136,6 @@ l'application**) et `cron` (la planification du pull) compris ; `user` et `passw
 dépôt issu du seed est en lecture seule dans l'interface, et il est cloné de nouveau au démarrage quand son arbre de travail est absent ; voir
 [Objets gérés](../seed/managed-objects.html).
 
+Un dépôt avec `enabled: false` est désactivé, et l'entrée `controller_repositories:` d'un dépôt l'écrit quand il est désactivé.
 Chaque type d'usage est un drapeau `use_for_<type>`, comme `use_for_credentials`. Depuis la 7.8.0, `use_for_config` est un alias déprécié de
 `use_for_roles`, `use_for_categories` et `use_for_constants`, encore lu avec un avertissement et supprimé dans la 8.0.

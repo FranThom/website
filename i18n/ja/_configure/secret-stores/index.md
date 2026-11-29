@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
+translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
 ---
 
 # シークレットストア
@@ -57,6 +57,7 @@ translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
 | 認証情報 | ストアがどのように、どこにログインするか。 **認証情報** ステップで指定する、 [接続 > 認証情報](../credentials.html) の種類 **HashiCorp Vault** （トークンとアドレス）または **CyberArk** の認証情報です。ベース URL（例： `https://vault.example.com:8200` ）と TLS の設定（証明書の検証のスキップ、またはプライベート CA 用の PEM の CA バンドル）を保持します。それ自体をシークレットストアから読み込むことはできません。 |
 | キャッシュ (秒) | 読み込んだシークレットを再利用する期間。 `0` では使用のたびに読み込みます。既定は 60 です。 |
 | 追加オプション (JSON) | 種類に固有のオプション。JSON オブジェクトで指定します。 |
+| 有効 | 7.9.0 から、既定ではオンです。オフにするとストアには何も問い合わせません（ [ストアをオフにする](#turning-a-store-off) を参照）。 |
 
 7.2.0 までは、アドレス、トークン、TLS の設定はストアのフィールドでした。7.3.0 へのアップグレードでこれらは
 `<store>-token` （CyberArk の場合は `<store>-appid` ）という名前の認証情報に移されます。 [認証情報内のアドレス](../credentials/types.html#addresses-in-credentials) を参照してください。
@@ -70,6 +71,16 @@ translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | トークン認証による KV v1 と v2、および動的なデータベースの認証情報 |
 | [CyberArk](cyberark.html) | CyberArk の Application Access Manager の Central Credential Provider（CCP） |
+
+---
+
+## ストアをオフにする
+
+7.9.0 からは、オフにしたストアは設定を保持したまま、再びオンにするまで何も問い合わせられません。
+
+行メニューの **無効にする** を使うとすぐにオフになります。ページの **詳細** の末尾にある **有効** スイッチを使う場合は、 **保存** で書き込まれます。
+オフの間は、そのストアに保存されている認証情報は解決されず、その使用はすべて `The secret store '<name>' is disabled` と表示されて拒否され、
+ストアの **接続テスト** も同様です。 [構成シード](../seed/) とリポジトリの `controller_secret_stores:` エントリでは、オフにするものに `enabled: false` を指定できます。
 
 ---
 

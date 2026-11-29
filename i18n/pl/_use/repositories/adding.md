@@ -3,7 +3,7 @@ layout: default
 title: Dodawanie repozytorium
 parent: Repozytoria git
 nav_order: 1
-translated_from: 0a211d4871e6f35618de90c7955c5b6949f59e08
+translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
 ---
 
 # Dodawanie repozytorium
@@ -24,8 +24,8 @@ Repozytoriami zarządza się w **Ustawienia > Połączenia > Repozytoria**, co w
 
 ![Repozytoria](../assets/screenshots/git.jpg)
 
-Lista pokazuje **Nazwa**, **Opis**, **Gałąź**, **Head** (skrócony hash wybranego commita), **Pull** i
-**Push**. Karta **Szczegóły** repozytorium pokazuje te same odznaki Pull i Push nad jego head:
+Lista pokazuje **Włączone** (od 7.9.0), **Nazwa**, **Gałąź**, **Head** (skrócony hash wybranego commita), **Opis**,
+**Pull** i **Push**. Karta **Szczegóły** repozytorium pokazuje te same odznaki Pull i Push nad jego head:
 
 | Kolumna | Co oznacza |
 |---|---|
@@ -42,11 +42,13 @@ przyniesie pull. Menu każdego wiersza zawiera następujące akcje:
 | **Push** | Commituje i wypycha kopię roboczą; tylko w repozytoriach z zaznaczonym typem zastosowania i aktywne tylko wtedy, gdy są jeszcze niewypchnięte zmiany |
 | **Resetuj** | Usuwa kopię roboczą i klonuje ją ponownie, co odrzuca lokalne zmiany |
 | **Zmień poświadczenia** | Otwiera kartę **Poświadczenia** repozytorium, aby wybrać poświadczenie używane przez git |
+| **Włącz** lub **Wyłącz** | Włącza lub wyłącza go od razu, zależnie od stanu (od 7.9.0), zobacz [Wyłączanie repozytorium](#turning-a-repository-off) |
 | **Pokaż wynik ostatniego pull** | Pokazuje wynik git z ostatniego klonowania, pull lub resetu, z zamaskowanym hasłem |
 | **Pokaż wynik ostatniego push** | Pokazuje wynik git z ostatniego pushu, z zamaskowanym hasłem |
 | **Usuń** | Usuwa rekord i jego kopię roboczą w `REPO_PATH`; tylko administrator |
 
-**Pull wszystkich** nad listą wykonuje pull wszystkich repozytoriów naraz.
+**Pull wszystkich** nad listą wykonuje pull wszystkich repozytoriów naraz, z pominięciem wyłączonych. Od wersji 7.9.0 każdy wiersz ma pole wyboru:
+zaznaczone wiersze są usuwane razem, z wyjątkiem repozytorium, które zawiera obiekty aplikacji, bo jego usunięcie zadaje własne pytanie z jego wiersza.
 
 Na repozytorium działa naraz tylko jedna operacja git. Druga jest odrzucana z komunikatem
 `Repository '<name>' not found or already running, try again later`.
@@ -71,9 +73,28 @@ pull**), a AnsibleForms rozpoczyna klonowanie w tle, gdy tylko zapiszesz.
 | **Opis** | tak | Dowolny opis tekstowy |
 | **Zastosowanie** | nie | Typy zastosowania, czyli co zawiera repozytorium: po jednym polu wyboru, pod sześcioma nagłówkami, zobacz [Konfiguracja w git](config-as-code.html#the-usage-types) |
 | **Pull przy starcie aplikacji** | nie | Klonuje repozytorium lub wykonuje jego pull przy każdym starcie AnsibleForms |
+| **Włączone** | nie | Od 7.9.0, na końcu **Szczegółów** jego strony, domyślnie włączone: zobacz [Wyłączanie repozytorium](#turning-a-repository-off) |
 
 Zmiana nazwy repozytorium przenosi jego kopię roboczą do nowego folderu, a razem z nią jego harmonogram pull. Repozytorium sprzed
 wersji 7, które nadal ma własnego użytkownika, informuje o tym na swojej karcie **Poświadczenia**: wybierz poświadczenie, które go zastąpi.
+
+---
+
+## Wyłączanie repozytorium
+
+Od wersji 7.9.0 wyłączone repozytorium zachowuje swoje ustawienia i kopię roboczą, ale aplikacja ani nie wykonuje jego pull, ani go nie czyta.
+
+Wyłącz je przez **Wyłącz** w menu jego wiersza, od razu, albo przełącznikiem **Włączone** na końcu karty **Szczegóły**, zapisywanym przez
+**Zapisz**. Gdy jest wyłączone:
+
+- nie jest pobierane: ani według harmonogramu, ani przy starcie, ani przez **Pull wszystkich**, a jego **Pull**, **Push** lub **Resetuj** są odrzucane
+  z komunikatem `The repository '<name>' is disabled`;
+- nic się z niego nie czyta: jego formularze, playbooki, inwentarze, workflowy, role, kategorie, stałe, środowiska uruchomieniowe i
+  obiekty jego typów zastosowania są pomijane, jakby go nie było;
+- nic się do niego nie zapisuje: zapis projektanta lub obiektu, który zawiera, jest odrzucany z taką informacją.
+
+Po ponownym włączeniu jest od razu pobierane w tle lub klonowane, jeśli nigdy nie było. Repozytorium dodane jako wyłączone nie jest klonowane,
+dopóki go nie włączysz.
 
 ---
 
@@ -115,5 +136,6 @@ aplikacji**) i `cron` (harmonogram pull); `user` i `password` są nadal akceptow
 Repozytorium z seed jest w interfejsie tylko do odczytu i jest ponownie klonowane przy starcie, gdy brakuje jego kopii roboczej; zobacz
 [Obiekty zarządzane](../seed/managed-objects.html).
 
+Repozytorium z `enabled: false` jest wyłączone, a wpis `controller_repositories:` repozytorium zapisuje to, gdy jest wyłączone.
 Każdy typ zastosowania to flaga `use_for_<type>`, na przykład `use_for_credentials`. Od wersji 7.8.0 `use_for_config` jest przestarzałym aliasem
 `use_for_roles`, `use_for_categories` i `use_for_constants`, nadal odczytywanym z ostrzeżeniem i usuniętym w 8.0.

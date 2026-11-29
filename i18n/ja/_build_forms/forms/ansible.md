@@ -3,7 +3,7 @@ layout: default
 title: Ansible フォーム
 parent: フォーム
 nav_order: 2
-translated_from: 9ddbe366d28db1f9e009d33eb7358354339a5f77
+translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
 ---
 
 # Ansible フォーム
@@ -45,6 +45,39 @@ translated_from: 9ddbe366d28db1f9e009d33eb7358354339a5f77
 `playbookRepository: __self__` はフォーム自身の読み込み元のリポジトリを指すため、playbook と一緒に置かれたフォームは
 リポジトリを名前で指定する必要がありません。どのリポジトリにもないフォーム (ローカルのフォームフォルダー) では使えず、起動は拒否されます。
 [フォームがあるリポジトリ](../repositories/ansible-layout.html#the-repository-the-form-is-in) を参照してください。
+
+7.8.0 からは、playbook は起動したフォームの名前を extravar `__formname__` として受け取るため、複数のフォームで共有している playbook でも、
+どのフォームから起動されたかを判別できます。この名前は予約されており、フォームのフィールドには使えません。
+
+---
+
+## ランタイム環境
+
+7.9.0 からは、ansible フォームで `executionEnvironment` （デザイナーでは **ランタイム環境** ）を使って、ジョブを実行するイメージを指定できます。
+
+指定できるのは次のいずれかの名前で、デザイナーのドロップダウンにも表示されます。
+
+| 名前 | イメージ |
+|---|---|
+| `rte-full` 、 `rte-core` | アプリのメジャーリリースの、公開されている [RTE イメージ](../rte/images.html) 、 `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| デザイナーのランタイム環境 | 最新の成功したビルドのイメージ。その [レジストリ](../registries.html) から、そのレジストリのログインで取得されます |
+
+```yaml
+name: Create a volume
+type: ansible
+playbook: netapp/create-volume.yml
+runner: zone-a
+executionEnvironment: rte-netapp
+```
+
+各ジョブを専用のコンテナーで実行するランナー、つまり Go で書かれた [RTE Runner](../rte/runner/) が必要です。Node RTE はすべての
+ジョブを自身のイメージで実行するため、そこでイメージを指定したジョブはその旨を示して失敗し、デザイナーはフィールドの下に
+`Runner <name> runs every job in its own image: name a runner written in Go.` と警告します。ビルドされていないランタイム環境のように、
+ジョブが実行できるイメージではない名前を指定した場合も、ジョブは失敗します。
+
+指定しない場合、ジョブはランナーの **既定のイメージ** （ [ランナーのページ](../runners/runner-page.html#an-rtes-settings) の RTE タブで設定）で実行され、
+それもなければ Runner 自身の `RTE_IMAGE` で実行されます。ジョブのページには、実行したイメージが **イメージ** として表示されます。
+`__executionEnvironment__` という名前のフィールドで起動時に指定でき、 [マルチステップフォーム](multistep.html) の ansible ステップはそれぞれ独自に指定できます。
 
 ---
 

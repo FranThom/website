@@ -3,7 +3,7 @@ layout: default
 title: De pagina Databases
 parent: Databases
 nav_order: 1
-translated_from: 66ffec0a34395642b0208e81078dbc725bdc7123
+translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
 ---
 
 # De pagina Databases
@@ -23,9 +23,10 @@ De pagina onder **Verbindingen > Databases** toont elke database met deze kolomm
 
 | Kolom | Betekenis |
 |---|---|
+| Ingeschakeld | Vanaf 7.9.0, of formulieren hem mogen bevragen, zie [Een database uitschakelen](../databases.html#turning-a-database-off) |
 | Naam | Hoe formulieren ernaar verwijzen, met `dbConfig: <name>` |
+| Type | Het databasetype van zijn referentie: MySQL, MSSQL, PostgreSQL, Oracle of MongoDB |
 | Beschrijving | Waarvoor hij dient |
-| Database type | Dat van zijn referentie: MySQL, MSSQL, PostgreSQL, Oracle of MongoDB |
 | Database | De database die zijn referentie opent |
 
 **Kolommen** voegt er nog twee toe, standaard uit: **Host**, waar zijn referentie verbinding maakt, met de poort als die er is, en **Gebruikt door**,
@@ -58,6 +59,7 @@ Een rij opent de eigen pagina van de database, en het menu biedt:
 |---|---|
 | Bewerken | Opent zijn pagina |
 | Verbinding testen | Maakt verbinding met zijn referentie, voert de kleinste query van zijn databasetype uit, en zegt of het lukte |
+| Inschakelen of Uitschakelen | Zet hem meteen aan of uit, wat van toepassing is (vanaf 7.9.0) |
 | Verwijderen | Verwijdert de database, na een bevestiging. Zijn referentie blijft |
 
 Een database verwijderen die formulieren nog noemen, laat hun query's mislukken, tenzij er een referentie met dezelfde naam overblijft om op terug

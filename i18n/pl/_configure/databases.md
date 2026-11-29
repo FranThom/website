@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 7c14f8dd95d2314974c54a3f2c5aba279410d822
+translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
 ---
 
 # Bazy danych
@@ -59,6 +59,17 @@ Pole odpytuje bazę danych, wskazując ją w `dbConfig`:
 
 Nazwa, która nie jest bazą danych, jest wyszukiwana jako poświadczenie typu baza danych, jak przed 7.5.0, więc starsze formularze działają
 dalej bez zmian (zobacz [Bazy danych w formularzach](databases/in-forms.html)).
+
+---
+
+## Wyłączanie bazy danych
+
+Od wersji 7.9.0 baza danych ma przełącznik **Włączone**, domyślnie włączony: po wyłączeniu zostaje bez zmian, ale żaden formularz jej nie odpytuje.
+
+Wyłącz ją przez **Wyłącz** w menu jej wiersza, od razu, albo przełącznikiem **Włączone** na końcu karty **Szczegóły**, zapisywanym przez
+**Zapisz**. Gdy jest wyłączona, pole, którego `dbConfig` ją wskazuje, kończy się błędem `The database '<name>' is disabled`, tak samo jej
+**Testuj połączenie**. Poświadczenie o tej samej nazwie nie jest podstawiane w jej miejsce. [Config seed](seed/) i wpisy
+`controller_databases:` repozytorium przyjmują `enabled: false` dla wyłączonej.
 
 ---
 

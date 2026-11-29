@@ -3,7 +3,7 @@ layout: default
 title: Traer cambios
 parent: Repositorios git
 nav_order: 3
-translated_from: 76e0278523049a24fef4c509a02082c3405cfa5b
+translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
 ---
 
 # Traer cambios
@@ -19,14 +19,15 @@ Pulls programados, manuales y por API, y cambios locales
 
 ## Traer cambios
 
-Se hace pull de un repositorio según su programación, al iniciar, desde la página o a través de la API; no hay endpoint de webhook.
+Se hace pull de un repositorio según su programación, al iniciar, desde la página o a través de la API; no hay endpoint de webhook. Desde la 7.9.0 un
+repositorio desactivado no se trae por ninguno de ellos (consulta [Desactivar un repositorio](adding.html#turning-a-repository-off)).
 
 | Disparador | Cómo |
 |---|---|
 | Programación | **Activar el pull programado** y una **Programación del pull**, por ejemplo `0 * * * *` para cada hora |
 | Inicio | **Hacer pull al iniciar la aplicación** clona el repositorio, o hace pull cuando ya está clonado |
 | Página de configuración | **Pull** en el menú de la fila, o **Pull de todos** encima de la lista (a su lado, desde la 7.7.0, **Push de todos** hace push de cada repositorio con cambios aún sin enviar) |
-| Diseñador | **Cargar (repositorio)**, que hace pull de los repositorios de formularios y recarga el diseñador; tomar el bloqueo del diseñador también hace antes pull de todos los repositorios de formularios |
+| Diseñador | **Cargar (repositorio)**, el botón Recargar de Formularios, Categorías y Constantes, que hace pull de los repositorios de formularios y recarga el diseñador; tomar el bloqueo del diseñador también hace antes pull de todos los repositorios de formularios |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` o `showConnectionsSettings`) o `POST /api/v2/forms-repos/pull/<name>` (ver abajo) |
 
 ### Pull desde un pipeline o un webhook

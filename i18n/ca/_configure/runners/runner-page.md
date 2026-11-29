@@ -3,7 +3,7 @@ layout: default
 title: "La pàgina d'un runner"
 parent: Runners
 nav_order: 4
-translated_from: b7be7b15d86552e32ee2c296d4d14f2f49d39846
+translated_from: 7529c6f19da8c435c22a03d888221a6b301277ee
 ---
 
 # La pàgina d'un runner
@@ -25,7 +25,7 @@ La pàgina d'un runner mostra els passos del seu diàleg com a pestanyes, més e
 |---|---|
 | Detalls | El nom i la descripció, l'interruptor **És el predeterminat** i l'interruptor **Activat**, iguals per a tots els tipus de runner |
 | Tipus | El producte, com al diàleg. Per a un RTE també el seu **Mode**: **Base de dades (obsolet)**, **Entrant** o **Sortint**, l'`RTE_MODE` amb què s'executa el seu RTE (vegeu [Modes](../rte/modes.html)) |
-| RTE | Només per a un RTE: el seu **Mode** en paraules i, en un mode de sòcol, la seva **Connexió** i la seva configuració (vegeu [La configuració d'un RTE](#an-rtes-settings)) |
+| RTE | Només per a un RTE: el seu **Mode** en paraules i, en un mode de sòcol, la seva **Connexió**, la seva configuració (vegeu [La configuració d'un RTE](#an-rtes-settings)) i, per a un RTE Runner, la seva **Imatge per defecte** |
 | Credencials | La **Credencial** amb què inicia sessió, una credencial de Connexions > Credencials del tipus del runner, que conté el seu token o accés i l'adreça del seu servidor. La d'un RTE conté el seu `RTE_TOKEN`, i l'adreça de l'RTE tret que sigui sortint. **Projecte** per a Semaphore, Rundeck i Jenkins |
 | Formularis | Els formularis que s'hi executen, i com: **El nomena** o **Com a runner per defecte**. Una fila obre el formulari |
 | Tasques | Les 100 darreres tasques que s'hi han executat, amb el seu estat, inici, final i durada. Una fila obre la tasca |
@@ -33,7 +33,7 @@ La pàgina d'un runner mostra els passos del seu diàleg com a pestanyes, més e
 Cada pestanya té la seva pròpia adreça, com ara `/settings/runners/<id>/rte`, de manera que un enllaç o una adreça d'interès l'obre. Un runner sense aquesta pestanya s'obre a
 Detalls.
 
-Els dos interruptors de la pestanya Detalls es desen a l'instant. **És el predeterminat** fa que el runner sigui el predeterminat del seu tipus; es desactiva fent
+Els dos interruptors de la pestanya Detalls són camps com els altres, escrits amb **Desa**. **És el predeterminat** fa que el runner sigui el predeterminat del seu tipus; es desactiva fent
 que un altre runner sigui el predeterminat. **Activat** activa o desactiva el runner: desactivat, no hi va cap tasca, tampoc com a predeterminat del seu tipus (vegeu
 [Predeterminat i Activat](list.html#default-and-enabled)).
 
@@ -69,6 +69,12 @@ quan es connecta i cada vegada que es desen, i l'RTE els aplica a l'instant: una
 tasca següent. L'RTE només els conserva a la memòria i no escriu cap fitxer: després d'un reinici els torna a rebre en connectar-se, abans de la seva primera tasca.
 
 Un RTE en mode base de dades (obsolet) no té sòcol: llegeix aquests ajustos de les seves pròpies variables, i la pestanya ho indica.
+
+**Imatge per defecte.** Des de la 7.9.0 un [RTE Runner](../rte/runner/) connectat, que executa cada tasca en un contenidor propi, té una **Imatge per defecte**
+en aquesta pestanya: la imatge en què s'executen les seves tasques quan el seu formulari no n'indica cap. Ofereix `rte-full`, `rte-core` i els entorns
+d'execució del Designer amb una compilació correcta. Deixada a **La seva pròpia imatge (RTE_IMAGE)**, les tasques s'executen a l'`RTE_IMAGE` del Runner. Un formulari
+n'indica una de pròpia amb `executionEnvironment` (vegeu [El seu entorn d'execució](../forms/ansible.html#its-runtime-environment)). Un RTE de Node executa
+cada tasca en la seva pròpia imatge, de manera que la seva pestanya no té aquest camp.
 
 ---
 

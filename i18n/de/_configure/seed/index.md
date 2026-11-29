@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 45ee9fce4b7686786567d06efd6eceddf3ab4c76
+translated_from: 2b822a743098b34a076163694c0b025e02ba166e
 ---
 
 # Config-Seed
@@ -33,6 +33,7 @@ die es sonst nur in der Datenbank gibt:
 | `runners`          | Wo Jobs laufen: RTEs, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins           |
 | `secret_stores`    | Secret Stores (HashiCorp Vault, ...)                                              |
 | `credentials`      | Anmeldedaten                                                                      |
+| `registries`       | Die Container-Registries der Laufzeitumgebungen, ab 7.9.0                         |
 | `databases`        | Die Datenbanken, die Formulare abfragen, jede mit ihren Anmeldedaten, ab 7.5.0    |
 | `sso`              | SSO-Anbieter: Entra ID und OIDC (`oauth2` vor 7.8.0)                              |
 | `repositories`     | Git-Repositories, und was die App aus jedem liest                                 |

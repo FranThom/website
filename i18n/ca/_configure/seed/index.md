@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 45ee9fce4b7686786567d06efd6eceddf3ab4c76
+translated_from: 2b822a743098b34a076163694c0b025e02ba166e
 ---
 
 # Llavor de configuració
@@ -33,6 +33,7 @@ només existeixen a la base de dades:
 | `runners`          | On s'executen les tasques: RTE, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins |
 | `secret_stores`    | Magatzems de secrets (HashiCorp Vault, ...)                                       |
 | `credentials`      | Credencials                                                                       |
+| `registries`       | Els registres de contenidors dels entorns d'execució, des de la 7.9.0              |
 | `databases`        | Les bases de dades que consulten els formularis, cadascuna amb la seva credencial, des de la 7.5.0 |
 | `sso`              | Proveïdors SSO: Entra ID i OIDC (`oauth2` abans de la 7.8.0)                      |
 | `repositories`     | Repositoris git, i què en llegeix l'aplicació de cadascun                         |

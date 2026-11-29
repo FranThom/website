@@ -3,7 +3,7 @@ layout: default
 title: Aggiungere un repository
 parent: Repository Git
 nav_order: 1
-translated_from: 0a211d4871e6f35618de90c7955c5b6949f59e08
+translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
 ---
 
 # Aggiungere un repository
@@ -24,8 +24,8 @@ I repository si gestiscono in **Impostazioni > Connessioni > Repository**, che r
 
 ![Repository](../assets/screenshots/git.jpg)
 
-L'elenco mostra **Nome**, **Descrizione**, **Branch**, **Head** (l'hash breve del commit su cui è fatto il checkout), **Pull** e
-**Push**. La scheda **Dettagli** di un repository mostra gli stessi badge Pull e Push sopra il suo head:
+L'elenco mostra **Abilitato** (dalla 7.9.0), **Nome**, **Branch**, **Head** (l'hash breve del commit su cui è fatto il checkout), **Descrizione**,
+**Pull** e **Push**. La scheda **Dettagli** di un repository mostra gli stessi badge Pull e Push sopra il suo head:
 
 | Colonna | Cosa dice |
 |---|---|
@@ -42,11 +42,13 @@ pull porta dentro. Il menu di ogni riga contiene queste azioni:
 | **Push** | Fa il commit e il push della copia di lavoro; solo sui repository con un tipo di utilizzo spuntato, e attivo solo finché ci sono modifiche non ancora inviate |
 | **Reimposta** | Elimina la copia di lavoro e la clona di nuovo, scartando le modifiche locali |
 | **Modifica credenziali** | Apre la scheda **Credenziali** del repository, per scegliere la credenziale che usa git |
+| **Attiva** o **Disattiva** | Lo attiva o lo disattiva subito, a seconda di com'è (dalla 7.9.0), vedi [Disattivare un repository](#turning-a-repository-off) |
 | **Mostra output dell'ultimo pull** | Mostra l'output di git dell'ultimo clone, pull o reset, con la password mascherata |
 | **Mostra output dell'ultimo push** | Mostra l'output di git dell'ultimo push, con la password mascherata |
 | **Elimina** | Rimuove il record e la sua copia di lavoro sotto `REPO_PATH`; riservato a un amministratore |
 
-**Pull di tutti**, sopra l'elenco, fa il pull di tutti i repository in una volta.
+**Pull di tutti**, sopra l'elenco, fa il pull di tutti i repository in una volta, esclusi quelli disattivati. Dalla 7.9.0 ogni riga ha una casella di controllo: le
+righe spuntate vengono eliminate insieme, tranne un repository che contiene oggetti dell'app, il cui elimina pone la propria domanda dalla sua riga.
 
 Su un repository gira una sola operazione git alla volta. Una seconda viene rifiutata con
 `Repository '<name>' not found or already running, try again later`.
@@ -71,9 +73,28 @@ del pull**), e AnsibleForms avvia il clone in background appena salvi.
 | **Descrizione** | sì | Una descrizione a testo libero |
 | **Utilizzo** | no | I tipi di utilizzo, cosa contiene il repository: una casella ciascuno, sotto sei intestazioni, vedi [Configurazione in git](config-as-code.html#the-usage-types) |
 | **Pull all'avvio dell'app** | no | Clona il repository, o ne fa il pull, ogni volta che AnsibleForms si avvia |
+| **Abilitato** | no | Dalla 7.9.0, in fondo ai **Dettagli** della sua pagina, attivo per impostazione predefinita: vedi [Disattivare un repository](#turning-a-repository-off) |
 
 Rinominare un repository sposta la sua copia di lavoro nella nuova cartella e sposta con essa la sua pianificazione del pull. Un repository di
 prima della 7 che ha ancora un proprio utente lo segnala nella sua scheda **Credenziali**: scegli una credenziale per sostituirlo.
+
+---
+
+## Disattivare un repository
+
+Dalla 7.9.0 un repository disattivato conserva le sue impostazioni e la sua copia di lavoro, ma l'app non ne fa il pull né lo legge.
+
+Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo alla scheda **Dettagli**, scritto da
+**Salva**. Finché è disattivato:
+
+- non ne viene fatto il pull: non secondo la sua pianificazione, non all'avvio, non con **Pull di tutti**, e un **Pull**, **Push** o **Reimposta** su di
+  esso viene rifiutato con `The repository '<name>' is disabled`;
+- non si legge nulla da esso: i suoi moduli, playbook, inventari, workflow, ruoli, categorie, costanti, ambienti di esecuzione e gli
+  oggetti dei suoi tipi di utilizzo sono esclusi, come se non ci fosse;
+- non vi si salva nulla: un salvataggio del Designer o di un oggetto che contiene viene rifiutato, dicendolo.
+
+Riattivato, ne viene fatto subito il pull in background, o il clone se non è mai stato clonato. Un repository aggiunto disattivato non viene clonato
+finché non viene attivato.
 
 ---
 
@@ -115,5 +136,6 @@ dell'app**) e `cron` (la pianificazione del pull); `user` e `password` sono anco
 repository del seed è in sola lettura nell'interfaccia, e viene clonato di nuovo all'avvio quando manca la sua copia di lavoro; vedi
 [Oggetti gestiti](../seed/managed-objects.html).
 
+Un repository con `enabled: false` è disattivato, e la voce `controller_repositories:` di un repository lo scrive quando è disattivato.
 Ogni tipo di utilizzo è un flag `use_for_<type>`, come `use_for_credentials`. Dalla 7.8.0 `use_for_config` è un alias deprecato di
 `use_for_roles`, `use_for_categories` e `use_for_constants`, ancora letto con un avviso e rimosso nella 8.0.

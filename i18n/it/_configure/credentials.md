@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 0c8fddace3f97bb7d5a3a2642e3fccc296680454
+translated_from: a2187495ec68bb4d080559de264ab3deaf3b6427
 ---
 
 # Credenziali
@@ -53,6 +53,8 @@ Dalla 7.3.0 una credenziale da cui dipende una connessione o un accesso può ess
 |---|---|
 | Tipi di connessione: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` e `cyberark` | Un runner o un archivio di segreti ne prende l'indirizzo e il segreto |
 | Tipi di accesso: `oidc`, `entraid` e `ldap` | Un provider SSO o una directory LDAP fa accedere gli utenti con essa |
+| `registry`, dalla 7.9.0 | Un [registro](registries.html) le invia al suo indirizzo: chi la indica sceglie dove va l'accesso |
+| `signing_key`, dalla 7.9.0 | Un builder firma con essa le immagini degli ambienti di esecuzione, come il team |
 | Qualsiasi credenziale indicata da un runner | Il runner accede con essa, e anche una modifica del runner stesso richiede un admin |
 
 Gli altri utenti con accesso alle credenziali le vedono in sola lettura. Un utente che potesse puntare una credenziale del genere verso un altro
@@ -76,3 +78,16 @@ Una credenziale ancora indicata da dei record, tra cui un [database](databases.h
 questi resterebbero a puntare verso il nulla.
 Il rifiuto indica quanti record la usano; la scheda **Usato da** della [sua pagina](credentials/credential-page.html) li elenca.
 Puntali prima verso un'altra credenziale, poi eliminala o rinominala.
+
+---
+
+## Disattivare una credenziale
+
+Dalla 7.9.0 una credenziale ha un interruttore **Abilitato**, attivo per impostazione predefinita: disattivata, resta com'è, ma nulla accede o si connette con essa.
+
+Disattivala con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo alla scheda **Dettagli**, scritto da
+**Salva**. Finché è disattivata, ogni suo uso viene rifiutato con `The credential '<name>' is disabled`: un job o un modulo che la indica, una
+query di un database che si connette con essa, un accesso, il pull di un repository, un runner, un registro e un archivio di segreti che accedono con
+essa. Nulla prende in silenzio un'altra credenziale al suo posto. Riattivala e i suoi usi funzionano come prima.
+
+Il [config seed](seed/) e le voci `controller_credentials:` di un repository accettano `enabled: false` per una disattivata.

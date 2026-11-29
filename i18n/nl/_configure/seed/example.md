@@ -3,7 +3,7 @@ layout: default
 title: Voorbeeld
 parent: Configuratie-seed
 nav_order: 1
-translated_from: 4c570ca726391f1d55f86eafe947111c14a8ca11
+translated_from: a8de05b782774139ed2c6a867b0ee9ca47751d26
 ---
 
 # Voorbeeld
@@ -81,12 +81,24 @@ credentials:
       tenant_id: ${SEED_M365_TENANT}
       user: ${SEED_M365_CLIENT_ID}    # the client ID
       password: ${SEED_M365_SECRET}   # the client secret ; or client_cert and client_key
+    - name: ghcr-login
+      credential_type: registry  # a container registry's login, without an address (from 7.9.0)
+      user: af-bot
+      password: ${SEED_GHCR_TOKEN}   # its password or token
+
+registries:                      # from 7.9.0
+  items:
+    - name: ghcr                 # the name a runtime environment's registry gives
+      url: ghcr.io/myorg         # its host, with its port and path if any; https only
+      credential: ghcr-login     # a credential of type registry; none for a public registry
+      tls_verify: true           # false for a self-signed certificate
 
 databases:                       # from 7.5.0
   items:
     - name: production-db        # the name a field's dbConfig gives
       description: The CMDB
       credential: production-db  # a credential of the credentials section, of type database
+      enabled: true              # from 7.9.0, false: no form queries it
 
 sso:                             # oauth2 before 7.8.0
   items:
@@ -303,6 +315,13 @@ antwoordt, in plaats van een tweede runner voor dezelfde RTE.
 Vanaf 7.5.0 declareert de sectie `databases` de [databases](../databases.html) die formulieren bevragen. Een item heeft een `name`, een `credential`
 van het type database en een optionele `description`; de seed past het toe na de referenties, en weigert een referentie van een ander type.
 
+Vanaf 7.9.0 declareert de sectie `registries` de [registries](../registries.html) waarheen de runtime-omgevingen worden gepusht. Een item
+heeft een `name` en een `url`, en een optionele `description`, `credential` van het type registry en `tls_verify` (aan tenzij anders gezegd); de seed
+past het toe na de referenties, en weigert een referentie van een ander type.
+
+Vanaf 7.9.0 nemen een repository, een referentie, een secret store, een database en een registry `enabled: false` aan om te worden uitgeschakeld: bewaard, maar
+niet gebruikt (zie [Een repository uitschakelen](../repositories/adding.html#turning-a-repository-off)). Een nieuwe zonder `enabled` staat aan.
+
 ---
 
 ## SSO
@@ -326,12 +345,12 @@ al; de andere zijn nieuw:
 
 | Categorie | Vlaggen |
 |---|---|
-| Ontwerper | `use_for_categories`, `use_for_constants`, `use_for_forms`, `use_for_inventories`, `use_for_playbooks`, `use_for_workflows` |
+| Ontwerper | `use_for_categories`, `use_for_constants`, `use_for_forms`, `use_for_inventories`, `use_for_playbooks`, `use_for_workflows`, `use_for_rte` (vanaf 7.9.0) |
 | Taken | `use_for_schedules` |
 | Systeem | `use_for_general` |
 | Uiterlijk | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Toegang | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
-| Verbindingen | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
+| Verbindingen | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (vanaf 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Meerdere repositories kunnen formulieren, workflows en inventarissen bevatten. Elk ander type wordt door hoogstens één repository bevat: een seed die
 dezelfde van die vlaggen op twee repositories zet, wordt geweigerd. Wat elk type in git bewaart, staat beschreven in

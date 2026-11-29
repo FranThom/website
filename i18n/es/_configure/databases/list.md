@@ -3,7 +3,7 @@ layout: default
 title: La página de bases de datos
 parent: Bases de datos
 nav_order: 1
-translated_from: 66ffec0a34395642b0208e81078dbc725bdc7123
+translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
 ---
 
 # La página de bases de datos
@@ -23,9 +23,10 @@ La página de **Conexiones > Bases de datos** lista todas las bases de datos con
 
 | Columna | Significado |
 |---|---|
+| Habilitado | Desde la 7.9.0, si los formularios pueden consultarla, consulta [Desactivar una base de datos](../databases.html#turning-a-database-off) |
 | Nombre | Cómo la nombran los formularios, con `dbConfig: <name>` |
+| Tipo | El tipo de base de datos de su credencial: MySQL, MSSQL, PostgreSQL, Oracle o MongoDB |
 | Descripción | Para qué sirve |
-| Tipo de base de datos | El de su credencial: MySQL, MSSQL, PostgreSQL, Oracle o MongoDB |
 | Base de datos | La base de datos que abre su credencial |
 
 **Columnas** añade dos más, ocultas por defecto: **Host**, dónde se conecta su credencial, con su puerto cuando lo tiene, y **Usado por**,
@@ -58,6 +59,7 @@ Una fila abre la página propia de la base de datos, y su menú ofrece:
 |---|---|
 | Editar | Abre su página |
 | Probar conexión | Se conecta con su credencial, ejecuta la consulta mínima de su tipo de base de datos, y dice si ha funcionado |
+| Activar o Desactivar | La activa o la desactiva al instante, según corresponda (desde la 7.9.0) |
 | Eliminar | Elimina la base de datos, tras una confirmación. Su credencial se queda |
 
 Eliminar una base de datos que los formularios todavía nombran hace que sus consultas fallen, salvo que quede una credencial del mismo nombre

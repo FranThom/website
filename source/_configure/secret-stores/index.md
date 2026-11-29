@@ -56,6 +56,7 @@ From 7.3.0 only an admin can add, change or delete a store, as its token or key 
 | Credential | How and where the store logs in: a credential of [Connections > Credentials](../credentials.html), on the **Credentials** step, of type **HashiCorp Vault** (its token and address) or **CyberArk**. It holds the base URL, e.g. `https://vault.example.com:8200`, and the TLS settings: skip certificate verification, or a CA bundle in PEM for a private CA. It cannot read from a secret store itself. |
 | Cache (seconds) | How long a secret that was read is reused. `0` reads it on every use. Default 60. |
 | Extra options (JSON) | Options specific to the type, as a JSON object. |
+| Enabled | From 7.9.0, on by default: turned off, the store is asked nothing, see [Turning a store off](#turning-a-store-off). |
 
 Up to 7.2.0 the address, the token and the TLS settings were fields of the store. The upgrade to 7.3.0 moves them into its
 credential, named `<store>-token` (or `<store>-appid` for CyberArk), see [Addresses in credentials](../credentials/types.html#addresses-in-credentials).
@@ -69,6 +70,17 @@ Each secret manager has a page of its own:
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | KV v1 and v2 with token authentication, and dynamic database credentials |
 | [CyberArk](cyberark.html) | The Central Credential Provider (CCP) of CyberArk's Application Access Manager |
+
+---
+
+## Turning a store off
+
+From 7.9.0 a store turned off is kept with its settings, but asked nothing until it is turned on again.
+
+Turn it off with **Disable** in its row menu, at once, or with the **Enabled** switch at the end of its page's **Details**, written by
+**Save**. While it is off, the credentials kept in it do not resolve: each use of one is refused, saying
+`The secret store '<name>' is disabled`, as is the store's **Test connection**. The [config seed](../seed/) and a repository's
+`controller_secret_stores:` entries take `enabled: false` for one that is off.
 
 ---
 

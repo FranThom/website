@@ -3,7 +3,7 @@ layout: default
 title: "La page d'un runner"
 parent: Runners
 nav_order: 4
-translated_from: b7be7b15d86552e32ee2c296d4d14f2f49d39846
+translated_from: 7529c6f19da8c435c22a03d888221a6b301277ee
 ---
 
 # La page d'un runner
@@ -25,7 +25,7 @@ La page d'un runner affiche les étapes de sa boîte de dialogue sous forme d'on
 |---|---|
 | Détails | Le nom et la description, l'interrupteur **Par défaut** et l'interrupteur **Activé**, identiques pour tous les types de runners |
 | Type | Le produit, comme dans la boîte de dialogue. Pour un RTE, aussi son **Mode** : **Base de données (obsolète)**, **Entrant** ou **Sortant**, le `RTE_MODE` avec lequel tourne son RTE (voir [Modes](../rte/modes.html)) |
-| RTE | Propre à un RTE : son **Mode** en toutes lettres et, en mode socket, sa **Connexion** et ses paramètres (voir [Les paramètres d'un RTE](#an-rtes-settings)) |
+| RTE | Propre à un RTE : son **Mode** en toutes lettres et, en mode socket, sa **Connexion**, ses paramètres (voir [Les paramètres d'un RTE](#an-rtes-settings)) et, pour un RTE Runner, son **Image par défaut** |
 | Identifiants | L'**Identifiant** avec lequel il se connecte, un identifiant de Connexions > Identifiants du type du runner, qui contient son jeton ou son accès et l'adresse de son serveur. Celui d'un RTE contient son `RTE_TOKEN`, et l'adresse du RTE sauf s'il est sortant. **Projet** pour Semaphore, Rundeck et Jenkins |
 | Formulaires | Les formulaires qui s'exécutent sur lui, et comment : **Le nomme** ou **Comme runner par défaut**. Une ligne ouvre le formulaire |
 | Jobs | Les 100 derniers jobs exécutés sur lui, avec leur statut, leur début, leur fin et leur durée. Une ligne ouvre le job |
@@ -33,7 +33,7 @@ La page d'un runner affiche les étapes de sa boîte de dialogue sous forme d'on
 Chaque onglet a sa propre adresse, comme `/settings/runners/<id>/rte`, si bien qu'un lien ou un favori l'ouvre. Un runner sans cet onglet s'ouvre sur
 Détails.
 
-Les deux interrupteurs de l'onglet Détails sont enregistrés immédiatement. **Par défaut** fait du runner celui par défaut de son type ; il se désactive en faisant
+Les deux interrupteurs de l'onglet Détails sont des champs comme les autres, écrits par **Enregistrer**. **Par défaut** fait du runner celui par défaut de son type ; il se désactive en faisant
 d'un autre runner celui par défaut. **Activé** active ou désactive le runner : désactivé, aucun job ne lui est envoyé, y compris comme runner par défaut de son type (voir
 [Par défaut et Activé](list.html#default-and-enabled)).
 
@@ -69,6 +69,12 @@ quand il se connecte et chaque fois qu'ils sont enregistrés, et le RTE les appl
 job suivant. Le RTE ne les garde qu'en mémoire et n'écrit aucun fichier : après un redémarrage, il les reçoit à nouveau en se connectant, avant son premier job.
 
 Un RTE en mode base de données (obsolète) n'a pas de socket : il lit ces paramètres depuis ses propres variables, et l'onglet l'indique.
+
+**Image par défaut.** Depuis la 7.9.0, un [RTE Runner](../rte/runner/) connecté, qui exécute chaque job dans un conteneur à part, a une **Image par défaut**
+sur cet onglet : l'image dans laquelle ses jobs s'exécutent quand leur formulaire n'en nomme aucune. Il propose `rte-full`, `rte-core` et les environnements
+d'exécution du Designer dont la construction a réussi. Laissée sur **Sa propre image (RTE_IMAGE)**, les jobs s'exécutent dans le `RTE_IMAGE` du Runner. Un formulaire nomme
+la sienne avec `executionEnvironment` (voir [Son environnement d'exécution](../forms/ansible.html#its-runtime-environment)). Un RTE Node exécute
+chaque job dans sa propre image : son onglet n'a pas ce champ.
 
 ---
 

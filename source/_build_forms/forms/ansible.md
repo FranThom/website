@@ -50,6 +50,36 @@ by several forms can tell which one it was launched from. It is reserved: no fie
 
 ---
 
+## Its runtime environment
+
+Since 7.9.0 an ansible form may name the image its jobs run in, with `executionEnvironment` (**Runtime environment** in the Designer).
+
+It takes one of these names, which the Designer's dropdown offers:
+
+| Name | The image |
+|---|---|
+| `rte-full`, `rte-core` | The published [RTE image](../rte/images.html) of the app's major release, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| A runtime environment of the Designer | The image of its latest successful build, pulled from its [registry](../registries.html) with that registry's login |
+
+```yaml
+name: Create a volume
+type: ansible
+playbook: netapp/create-volume.yml
+runner: zone-a
+executionEnvironment: rte-netapp
+```
+
+It needs a runner that runs each job in a container of its own, the [RTE Runner](../rte/runner/) written in Go. A Node RTE runs every
+job in its own image: a job that names an image there fails, saying so, and under the field the Designer warns
+`Runner <name> runs every job in its own image: name a runner written in Go.` A name that is no image a job may run in, such as a
+runtime environment never built, fails the job too.
+
+Without it, the job runs in the runner's **Default image**, set on the RTE tab of [its page](../runners/runner-page.html#an-rtes-settings),
+else in the Runner's own `RTE_IMAGE`. The job's page shows the image it ran in, as **Image**. A field named
+`__executionEnvironment__` sets it at launch, and an ansible step of a [multistep form](multistep.html) may name its own.
+
+---
+
 ## Properties
 
 Properties specific to `type: ansible`, in addition to the [common form properties](common.html).

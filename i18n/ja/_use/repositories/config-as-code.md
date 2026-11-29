@@ -3,7 +3,7 @@ layout: default
 title: git での設定
 parent: Git リポジトリ
 nav_order: 5
-translated_from: 80e30306a069294520da314840328f669e2a2019
+translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
 ---
 
 # git での設定
@@ -25,18 +25,18 @@ translated_from: 80e30306a069294520da314840328f669e2a2019
 
 リポジトリの **用途** ステップ (ウィザード内とリポジトリのページの **用途** タブ) で、アプリがそこから何を取り込むかを指定します。
 
-種類は 6 つの見出しの下にまとめられ、各見出しには含まれる種類の数が付きます (例: **デザイナー (6)** )。種類ごとに
+種類は 6 つの見出しの下にまとめられ、各見出しには含まれる種類の数が付きます (例: **デザイナー (7)** )。種類ごとに
 チェックボックスと、そのためにリポジトリが何を保持するかを示す短い説明があります。見出しのチェックボックスは、その見出しの
 チェックできるすべての種類をまとめてオンまたはオフにします。
 
 | 見出し | 用途の種類 (フラグ) |
 |---|---|
-| **デザイナー** | **カテゴリ** ( `use_for_categories` )、 **定数** ( `use_for_constants` )、 **フォーム** ( `use_for_forms` )、 **インベントリ** ( `use_for_inventories` )、 **Playbook** ( `use_for_playbooks` )、 **ワークフロー** ( `use_for_workflows` ) |
+| **デザイナー** | **カテゴリ** ( `use_for_categories` )、 **定数** ( `use_for_constants` )、 **フォーム** ( `use_for_forms` )、 **インベントリ** ( `use_for_inventories` )、 **Playbook** ( `use_for_playbooks` )、 **ワークフロー** ( `use_for_workflows` )、 **ランタイム環境** ( `use_for_rte` 、7.9.0 以降) |
 | **ジョブ** | **スケジュール** ( `use_for_schedules` ) |
 | **システム** | **全般** ( `use_for_general` ) |
 | **外観** | **既定値** ( `use_for_defaults` )、 **ロゴ** ( `use_for_logo` )、 **アイコン** ( `use_for_icon` )、 **名前** ( `use_for_name` )、 **リンク** ( `use_for_links` )、 **ラベル** ( `use_for_labels` )、 **お知らせ** ( `use_for_announcements` ) |
 | **アクセス** | **免責事項** ( `use_for_disclaimer` )、 **ユーザー** ( `use_for_users` )、 **グループ** ( `use_for_groups` )、 **ロール** ( `use_for_roles` )、 **LDAP** ( `use_for_ldap` )、 **SSO** ( `use_for_sso` ) |
-| **接続** | **リポジトリ** ( `use_for_repositories` )、 **認証情報** ( `use_for_credentials` )、 **シークレットストア** ( `use_for_secret_stores` )、 **データベース** ( `use_for_databases` )、 **ランナー** ( `use_for_runners` )、 **SSH** ( `use_for_ssh` )、 **通知** ( `use_for_notifications` )、 **チャットアシスタント** ( `use_for_chat_assistant` )、 **MCP** ( `use_for_mcp` )、 **Syslog** ( `use_for_syslog` ) |
+| **接続** | **リポジトリ** ( `use_for_repositories` )、 **認証情報** ( `use_for_credentials` )、 **シークレットストア** ( `use_for_secret_stores` )、 **レジストリ** ( `use_for_registries` 、7.9.0 以降)、 **データベース** ( `use_for_databases` )、 **ランナー** ( `use_for_runners` )、 **SSH** ( `use_for_ssh` )、 **通知** ( `use_for_notifications` )、 **チャットアシスタント** ( `use_for_chat_assistant` )、 **MCP** ( `use_for_mcp` )、 **Syslog** ( `use_for_syslog` ) |
 
 **フォーム**、 **インベントリ**、 **Playbook**、 **ワークフロー** は複数のリポジトリでチェックできます。フォームは最初の **Playbook**
 リポジトリの playbook を実行しますが、 `playbookRepository` で自分のリポジトリを指定した場合はそちらを使います。ほかの種類はすべて
@@ -74,7 +74,9 @@ translated_from: 80e30306a069294520da314840328f669e2a2019
 この 3 つは `config.yaml` の形式を保ったまま、それぞれ独自のキーの下で、独自の用途の種類 (それぞれ 1 つのリポジトリ) になります。
 
 それぞれ、リポジトリ内でそのキーを最上位に持つファイルから読み取られます。名前もフォルダーも任意で、1 つのファイルに
-3 つすべてを入れることもできます。それを持つファイルがない場合は、リポジトリの `config.yaml` の通常のキー `roles:`、
+3 つすべてを入れることもできます。それぞれ複数のファイルに分けることもでき、各ロール、カテゴリ、定数は一度だけ記述します。デザイナーは
+カテゴリと定数のファイルをエディターの横に表示し、フォルダーやファイルの追加と削除ができます。リポジトリがない場合、それらのファイルは
+ローカルのフォームフォルダーに入ります。それを持つファイルがない場合は、リポジトリの `config.yaml` の通常のキー `roles:`、
 `categories:`、 `constants:` が引き続き読み取られます。これは 7.8.0 で非推奨となり、8.0 では読み取られなくなります。
 サーバーのログ、プルの出力、リポジトリのページにその旨が表示されます。各キーはそれぞれ専用のファイルに移してください
 (たとえば `controller_roles:` を持つ `roles.yaml` )。
@@ -382,6 +384,24 @@ controller_databases:
 
 まだ何かが使っている認証情報の項目を削除すると拒否され、プルの出力にそのことが示されます。
 
+### レジストリ
+
+7.9.0 以降、 [レジストリ](../registries.html) は `controller_registries:` のリストで、それぞれ種類がレジストリの認証情報を指定します。
+
+```yaml
+controller_registries:
+  - name: ghcr
+    description: The team's images
+    url: ghcr.io/myorg
+    credential: ghcr-login
+  - name: lab
+    url: registry.lab.example.com:5000
+    tls_verify: false
+```
+
+レジストリの `url` はホストで、ポートとパスがあればそれも含みます。 `credential` は公開レジストリでは省略し、 `tls_verify` は指定がなければオンです。
+ランタイム環境がまだ指定している項目 ( `registry: { name: ghcr }` ) は削除できません。
+
 ### ランナー
 
 ランナーはランナーの種類の認証情報を指定し、それがない間は待機します。
@@ -398,6 +418,13 @@ controller_runners:
 ```
 
 RTE が自分で登録したランナーや、承認待ちのランナーはアプリに残ります。
+
+### オフにしたもの
+
+7.9.0 以降、オフにしたリポジトリ、認証情報、シークレットストア、データベース、レジストリの項目には `enabled: false` と書かれます。
+
+アプリはオフのものにだけそれを書き込み、それがない項目はオンです。 [リポジトリをオフにする](adding.html#turning-a-repository-off) と
+[認証情報をオフにする](../credentials.html#turning-a-credential-off) を参照してください。
 
 ### SSH
 

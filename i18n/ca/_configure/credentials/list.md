@@ -3,7 +3,7 @@ layout: default
 title: La pàgina de credencials
 parent: Credencials
 nav_order: 2
-translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
+translated_from: aa68232349365393d17bfc76430b02ef48a31914
 ---
 
 # La pàgina de credencials
@@ -12,20 +12,20 @@ translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
 La llista de credencials i el diàleg que n'afegeix una
 {: .fs-6 .fw-300 }
 
-La pàgina de **Connexions > Credencials** llista totes les credencials amb el seu **Nom**, **Tipus**, **Descripció** i **Usat per**, el
-nombre de registres, formularis i workflows que la nomenen (vegeu [Credencials en ús](../credentials.html#credentials-in-use)).
+La pàgina de **Connexions > Credencials** llista totes les credencials amb el seu **Activat**, **Nom**, **Tipus**, **Descripció** i
+**Usat per**, el nombre de registres, formularis i workflows que la nomenen (vegeu [Credencials en ús](../credentials.html#credentials-in-use)).
 
 **Afegeix credencial** obre un diàleg per passos:
 
 | Pas | Camps |
 |---|---|
 | Credencial | Nom i descripció, tots dos obligatoris. |
-| Tipus | Un de 18 tipus, vegeu més avall. |
+| Tipus | Un de 20 tipus, vegeu més avall. |
 | Magatzem | On es guarden l'usuari i la contrasenya: **Base de dades** (xifrats a la base de dades d'AnsibleForms) o **Magatzem de secrets**. Sota **Magatzem de secrets**, **Apunta a una clau** llegeix un secret que ja és al magatzem, i **Escriu a una clau** escriu al magatzem, en **Desar**, l'usuari i la contrasenya escrits al pas **Accés**. Després tria el magatzem i omple la **Referència**; el seu exemple segueix el magatzem: un camí de HashiCorp Vault o un compte de CyberArk. No per a CyberArk ni HashiCorp Vault, amb els quals inicia la sessió un magatzem de secrets. |
 | Accés | Amb què i on inicia sessió el tipus, vegeu més avall. |
 
-El pas **Tipus** llista els tipus pel seu nom: AAP, API, Ascender, AWX, CyberArk, Base de dades, Git, HashiCorp Vault, Jenkins, LDAP,
-Microsoft Entra ID, Open ID, RTE, Rundeck, Semaphore, SMTP, SSH i Usuari i contrasenya (vegeu [Tipus de credencial](types.html)).
+El pas **Tipus** llista els tipus pel seu nom: AAP, API, Ascender, AWX, Registre de contenidors, CyberArk, Base de dades, Git, HashiCorp Vault,
+Jenkins, LDAP, Microsoft Entra ID, Open ID, RTE, Rundeck, Semaphore, Clau de signatura, SMTP, SSH i Usuari i contrasenya (vegeu [Tipus de credencial](types.html)).
 
 El pas **Accés** conté tots els camps del tipus, l'adreça inclosa; no hi ha cap pas de connexió a part. Des de la 7.6.0 alguns tipus
 pregunten primer com inicien la sessió, i després mostren només el que cal (vegeu [Com inicia la sessió una credencial](types.html#how-a-credential-signs-in)):
@@ -50,5 +50,6 @@ Amb **Apunta a una clau**, no es demanen l'usuari ni la contrasenya: els dona el
 Amb **Escriu a una clau** (des de 7.6.0), el pas **Accés** demana l'usuari i la contrasenya, i només ofereix les tries d'inici de sessió amb contrasenya (vegeu
 [Com inicia la sessió una credencial](types.html#how-a-credential-signs-in)), i **Desa** els escriu al magatzem a la **Referència**; AnsibleForms només en conserva el magatzem i la referència. Només s'ofereixen els magatzems que permeten escriure, i **Afegeix un magatzem de secrets** en crea un amb l'escriptura ja activada. Una clau que ja té un secret només es reemplaça si **Sobreescriu un secret que ja hi sigui** està marcat, vegeu [Escriure credencials](../secret-stores/#writing-credentials).
 
-Una fila obre la pàgina pròpia de la credencial. El seu menú ofereix **Edita**, **Prova la connexió** (només credencials de base de dades) i **Suprimeix**. La
+Una fila obre la pàgina pròpia de la credencial. El seu menú ofereix **Edita**, **Prova la connexió** (només credencials de base de dades), **Activa** o
+**Desactiva** (des de la 7.9.0, a l'instant, vegeu [Desactivar una credencial](../credentials.html#turning-a-credential-off)) i **Suprimeix**. La
 contrasenya es canvia a la pàgina de la credencial, a la seva pestanya **Accés**.

@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 0c8fddace3f97bb7d5a3a2642e3fccc296680454
+translated_from: a2187495ec68bb4d080559de264ab3deaf3b6427
 ---
 
 # Poświadczenia
@@ -53,6 +53,8 @@ Od wersji 7.3.0 poświadczenie, od którego zależy połączenie lub logowanie, 
 |---|---|
 | Typy połączeń: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` i `cyberark` | Runner lub magazyn sekretów bierze z niego swój adres i sekret |
 | Typy logowania: `oidc`, `entraid` i `ldap` | Dostawca SSO lub katalog LDAP loguje nim użytkowników |
+| `registry`, od 7.9.0 | [Rejestr](registries.html) wysyła je pod swój adres: kto je wskaże, wybiera, dokąd trafia logowanie |
+| `signing_key`, od 7.9.0 | Builder podpisuje nim obrazy środowisk uruchomieniowych, w imieniu zespołu |
 | Każde poświadczenie wskazane przez runner | Runner loguje się nim, a zmiana samego runnera też wymaga admina |
 
 Inni użytkownicy z dostępem do poświadczeń widzą je tylko do odczytu. Użytkownik, który mógłby skierować takie poświadczenie na inny
@@ -76,3 +78,16 @@ Poświadczenia, na które wciąż wskazują jakieś rekordy, od wersji 7.5.0 tak
 przemianować, bo te rekordy wskazywałyby na nic.
 Odmowa podaje, ile rekordów go używa; karta **Używane przez** na [jego stronie](credentials/credential-page.html) je wymienia.
 Najpierw skieruj je na inne poświadczenie, potem je usuń lub przemianuj.
+
+---
+
+## Wyłączanie poświadczenia
+
+Od wersji 7.9.0 poświadczenie ma przełącznik **Włączone**, domyślnie włączony: po wyłączeniu zostaje bez zmian, ale nic nie loguje się ani nie łączy za jego pomocą.
+
+Wyłącz je przez **Wyłącz** w menu jego wiersza, od razu, albo przełącznikiem **Włączone** na końcu karty **Szczegóły**, zapisywanym przez
+**Zapisz**. Gdy jest wyłączone, każde jego użycie jest odrzucane z komunikatem `The credential '<name>' is disabled`: zadanie lub formularz, który je wskazuje, zapytanie
+do bazy danych, która łączy się nim, logowanie, pobranie repozytorium, runner, rejestr i magazyn sekretów, które się nim logują.
+Nic po cichu nie podstawia innego poświadczenia. Włącz je ponownie, a jego użycia działają jak dawniej.
+
+[Config seed](seed/) i wpisy `controller_credentials:` repozytorium przyjmują `enabled: false` dla wyłączonego.

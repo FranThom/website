@@ -3,7 +3,7 @@ layout: default
 title: Konfiguration in git
 parent: Git-Repositories
 nav_order: 5
-translated_from: 80e30306a069294520da314840328f669e2a2019
+translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
 ---
 
 # Konfiguration in git
@@ -25,18 +25,18 @@ Für Admins, die die Einstellungen, die Benutzer und die Verbindungen von Ansibl
 
 Der Schritt **Verwendung** eines Repositorys, in seinem Assistenten und auf dem Tab **Verwendung** seiner Seite, sagt, was die App daraus übernimmt.
 
-Die Typen sind unter sechs Überschriften gruppiert, jede mit der Zahl der Typen, die sie enthält, zum Beispiel **Designer (6)**. Jeder Typ hat sein
+Die Typen sind unter sechs Überschriften gruppiert, jede mit der Zahl der Typen, die sie enthält, zum Beispiel **Designer (7)**. Jeder Typ hat sein
 eigenes Kontrollkästchen und eine kurze Zeile, die sagt, was das Repository dafür enthält; das Kästchen einer Überschrift hakt jeden Typ dieser
 Überschrift an oder ab, der angehakt werden kann.
 
 | Überschrift | Verwendungstypen (Flag) |
 |---|---|
-| **Designer** | **Kategorien** (`use_for_categories`), **Konstanten** (`use_for_constants`), **Formulare** (`use_for_forms`), **Inventare** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`) |
+| **Designer** | **Kategorien** (`use_for_categories`), **Konstanten** (`use_for_constants`), **Formulare** (`use_for_forms`), **Inventare** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Laufzeitumgebungen** (`use_for_rte`, ab 7.9.0) |
 | **Jobs** | **Zeitpläne** (`use_for_schedules`) |
 | **System** | **Allgemein** (`use_for_general`) |
 | **Erscheinungsbild** | **Standardwerte** (`use_for_defaults`), **Logo** (`use_for_logo`), **Symbol** (`use_for_icon`), **Name** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Ankündigungen** (`use_for_announcements`) |
 | **Zugriff** | **Haftungsausschluss** (`use_for_disclaimer`), **Benutzer** (`use_for_users`), **Gruppen** (`use_for_groups`), **Rollen** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Verbindungen** | **Repositories** (`use_for_repositories`), **Anmeldedaten** (`use_for_credentials`), **Secret Stores** (`use_for_secret_stores`), **Datenbanken** (`use_for_databases`), **Runner** (`use_for_runners`), **SSH** (`use_for_ssh`), **Benachrichtigungen** (`use_for_notifications`), **Chat-Assistent** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
+| **Verbindungen** | **Repositories** (`use_for_repositories`), **Anmeldedaten** (`use_for_credentials`), **Secret Stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, ab 7.9.0), **Datenbanken** (`use_for_databases`), **Runner** (`use_for_runners`), **SSH** (`use_for_ssh`), **Benachrichtigungen** (`use_for_notifications`), **Chat-Assistent** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formulare**, **Inventare**, **Playbooks** und **Workflows** dürfen bei mehreren Repositories angehakt sein. Ein Formular führt die
 Playbooks des ersten **Playbooks**-Repositorys aus, außer es nennt mit `playbookRepository` sein eigenes. Jeder andere Typ gehört höchstens einem Repository, und
@@ -73,8 +73,10 @@ bleibt unberührt, mit einem Hinweis in der Pull-Ausgabe.
 
 Diese drei behalten das Format von `config.yaml`, jetzt jeweils unter einem eigenen Schlüssel, in einem eigenen Verwendungstyp (je ein Repository).
 
-Jeder wird aus der Datei seines Repositorys gelesen, die seinen Schlüssel auf oberster Ebene liefert, mit beliebigem Namen in beliebigem Ordner;
-eine Datei kann alle drei liefern. Liefert keine Datei ihn, wird die `config.yaml` des Repositorys noch gelesen, mit ihren einfachen Schlüsseln
+Jeder wird aus den Dateien seines Repositorys gelesen, die seinen Schlüssel auf oberster Ebene liefern, mit beliebigem Namen in beliebigem Ordner;
+eine Datei kann alle drei liefern. Jeder kann auf mehrere Dateien verteilt sein, wobei jede Rolle, Kategorie oder Konstante einmal vorkommt: Der Designer
+zeigt die Dateien der Kategorien und der Konstanten neben ihren Editoren, wo Sie einen Ordner oder eine Datei hinzufügen und eine löschen. Ohne
+Repository gehen ihre Dateien in den lokalen Formularordner. Liefert keine Datei ihn, wird die `config.yaml` des Repositorys noch gelesen, mit ihren einfachen Schlüsseln
 `roles:`, `categories:` und `constants:`: Das ist seit 7.8.0 veraltet und wird ab 8.0 nicht mehr gelesen, und das Serverprotokoll, die Pull-Ausgabe
 und die Seite des Repositorys weisen darauf hin. Verschieben Sie jeden Schlüssel in eine eigene Datei, zum Beispiel `roles.yaml` mit `controller_roles:`.
 
@@ -380,6 +382,24 @@ controller_databases:
 
 Den Eintrag von Anmeldedaten zu entfernen, die noch etwas verwendet, wird abgelehnt, was die Pull-Ausgabe meldet.
 
+### Registries
+
+Ab 7.9.0 sind die [Registries](../registries.html) eine Liste `controller_registries:`, jede nennt ihre Anmeldedaten vom Typ Registry.
+
+```yaml
+controller_registries:
+  - name: ghcr
+    description: The team's images
+    url: ghcr.io/myorg
+    credential: ghcr-login
+  - name: lab
+    url: registry.lab.example.com:5000
+    tls_verify: false
+```
+
+Die `url` einer Registry ist ihr Host, mit Port und Pfad, falls vorhanden. Ihre `credential` entfällt bei einer öffentlichen Registry, und `tls_verify`
+ist an, wenn nichts anderes steht. Ein Eintrag, den noch eine Laufzeitumgebung nennt (`registry: { name: ghcr }`), kann nicht entfernt werden.
+
 ### Runner
 
 Ein Runner nennt seine Anmeldedaten, vom Typ des Runners, und wartet, solange sie fehlen.
@@ -396,6 +416,13 @@ controller_runners:
 ```
 
 Ein Runner, den ein RTE selbst registriert hat, oder einer, der auf Genehmigung wartet, bleibt in der App.
+
+### Ausgeschaltet
+
+Ab 7.9.0 sagt der Eintrag eines Repositorys, von Anmeldedaten, eines Secret Stores, einer Datenbank oder einer Registry, die ausgeschaltet ist, `enabled: false`.
+
+Die App schreibt es nur für einen ausgeschalteten Eintrag, und ein Eintrag ohne es ist an. Siehe
+[Ein Repository ausschalten](adding.html#turning-a-repository-off) und [Anmeldedaten ausschalten](../credentials.html#turning-a-credential-off).
 
 ### SSH
 

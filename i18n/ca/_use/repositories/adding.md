@@ -3,7 +3,7 @@ layout: default
 title: Afegir un repositori
 parent: Repositoris Git
 nav_order: 1
-translated_from: 0a211d4871e6f35618de90c7955c5b6949f59e08
+translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
 ---
 
 # Afegir un repositori
@@ -24,8 +24,8 @@ Els repositoris es gestionen a **Configuració > Connexions > Repositoris**, que
 
 ![Repositoris](../assets/screenshots/git.jpg)
 
-La llista mostra el **Nom**, la **Descripció**, la **Branca**, el **Head** (el hash curt del commit que hi ha descarregat), **Pull** i
-**Push**. La pestanya **Detalls** d'un repositori mostra les mateixes insígnies de Pull i Push a sobre del seu head:
+La llista mostra **Activat** (des de la 7.9.0), el **Nom**, la **Branca**, el **Head** (el hash curt del commit que hi ha descarregat), la **Descripció**,
+**Pull** i **Push**. La pestanya **Detalls** d'un repositori mostra les mateixes insígnies de Pull i Push a sobre del seu head:
 
 | Columna | Què indica |
 |---|---|
@@ -42,11 +42,13 @@ pull portarà. El menú de cada fila conté aquestes accions:
 | **Push** | Fa commit i push de la còpia de treball; només en els repositoris amb algun tipus d'ús marcat, i només està activat quan hi ha canvis que encara no s'han enviat |
 | **Restableix** | Esborra la còpia de treball i la torna a clonar, cosa que descarta els canvis locals |
 | **Canvia les credencials** | Obre la pestanya **Credencials** del repositori, per triar la credencial que fa servir git |
+| **Activa** o **Desactiva** | L'activa o la desactiva a l'instant, segons el cas (des de la 7.9.0), vegeu [Desactivar un repositori](#turning-a-repository-off) |
 | **Mostra la sortida de l'últim pull** | Mostra la sortida de git de l'últim clonatge, pull o restabliment, amb la contrasenya emmascarada |
 | **Mostra la sortida de l'últim push** | Mostra la sortida de git de l'últim push, amb la contrasenya emmascarada |
 | **Suprimeix** | Elimina el registre i la seva còpia de treball dins de `REPO_PATH`; només un administrador |
 
-**Pull de tots**, a sobre de la llista, fa pull de tots els repositoris alhora.
+**Pull de tots**, a sobre de la llista, fa pull de tots els repositoris alhora, sense els desactivats. Des de la 7.9.0 cada fila té una casella: les
+files marcades se suprimeixen juntes, tret d'un repositori que conté objectes de l'aplicació, el suprimir del qual fa la seva pròpia pregunta des de la seva fila.
 
 En un repositori només s'executa una operació git alhora. Una segona es rebutja amb
 `Repository '<name>' not found or already running, try again later`.
@@ -71,9 +73,28 @@ del pull**), i AnsibleForms comença el clonatge en segon pla tan bon punt deses
 | **Descripció** | sí | Una descripció en text lliure |
 | **Ús** | no | Els tipus d'ús, el que conté el repositori: una casella cadascun, sota sis encapçalaments, vegeu [Configuració a git](config-as-code.html#the-usage-types) |
 | **Fes pull en iniciar l'aplicació** | no | Clona el repositori, o en fa pull, cada vegada que s'inicia AnsibleForms |
+| **Activat** | no | Des de la 7.9.0, al final dels **Detalls** de la seva pàgina, activat per defecte: vegeu [Desactivar un repositori](#turning-a-repository-off) |
 
 Reanomenar un repositori mou la seva còpia de treball a la carpeta nova i també hi mou la seva programació de pull. Un repositori d'abans
 de la 7 que encara té el seu propi usuari ho indica a la seva pestanya **Credencials**: tria una credencial per substituir-lo.
+
+---
+
+## Desactivar un repositori
+
+Des de la 7.9.0 un repositori desactivat conserva els seus ajustos i la seva còpia de treball, però l'aplicació ni en fa pull ni el llegeix.
+
+Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'interruptor **Activat** al final de la seva pestanya **Detalls**, escrit amb
+**Desa**. Mentre és desactivat:
+
+- no se'n fa pull: ni segons la seva programació, ni en arrencar, ni amb **Pull de tots**, i un **Pull**, **Push** o **Restableix** seu es rebutja,
+  amb `The repository '<name>' is disabled`;
+- no se'n llegeix res: els seus formularis, playbooks, inventaris, workflows, rols, categories, constants, entorns d'execució i els
+  objectes dels seus tipus d'ús queden fora, com si no hi fos;
+- no s'hi desa res: un desat del Dissenyador o d'un objecte que conté es rebutja, i ho diu.
+
+Quan es torna a activar, se'n fa pull a l'instant en segon pla, o es clona si no s'havia clonat mai. Un repositori afegit desactivat no es clona
+fins que s'activa.
 
 ---
 
@@ -115,5 +136,6 @@ l'aplicació**) i `cron` (la programació del pull); `user` i `password` encara 
 repositori del seed és de només lectura a la interfície, i es torna a clonar en arrencar quan falta la seva còpia de treball; vegeu
 [Objectes gestionats](../seed/managed-objects.html).
 
+Un repositori amb `enabled: false` és desactivat, i l'entrada `controller_repositories:` d'un repositori l'escriu quan és desactivat.
 Cada tipus d'ús és un indicador `use_for_<type>`, com ara `use_for_credentials`. Des de la 7.8.0 `use_for_config` és un àlies obsolet de
 `use_for_roles`, `use_for_categories` i `use_for_constants`, que encara es llegeix amb un avís i s'elimina a la 8.0.

@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 45ee9fce4b7686786567d06efd6eceddf3ab4c76
+translated_from: 2b822a743098b34a076163694c0b025e02ba166e
 ---
 
 # Seed de configuration
@@ -33,6 +33,7 @@ des paramètres qui sinon n'existent que dans la base de données :
 | `runners`          | Où s'exécutent les jobs : RTE, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins  |
 | `secret_stores`    | Les coffres de secrets (HashiCorp Vault, ...)                                     |
 | `credentials`      | Les identifiants                                                                  |
+| `registries`       | Les registres de conteneurs des environnements d'exécution, depuis la 7.9.0      |
 | `databases`        | Les bases de données que les formulaires interrogent, chacune avec son identifiant, depuis la 7.5.0 |
 | `sso`              | Les fournisseurs SSO : Entra ID et OIDC (`oauth2` avant la 7.8.0)                 |
 | `repositories`     | Les dépôts Git, et ce que l'application lit dans chacun                           |

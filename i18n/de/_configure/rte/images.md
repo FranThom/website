@@ -3,7 +3,7 @@ layout: default
 title: Images
 parent: RTE
 nav_order: 1
-translated_from: 793f1c4efa7fb085bdd4b1551161e3b57b52ff12
+translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
 ---
 
 # RTE-Images
@@ -88,7 +88,7 @@ runner_rte:
     os_packages:
       - sshpass
     registry:
-      credential: ghcr
+      name: ghcr
       path: af/rte-netapp
       tag: app
     sbom: true
@@ -107,12 +107,15 @@ Jeder Schlüssel außer dem Namen kann entfallen; die Werkzeugleiste des Tabs **
 | `ansible_collections` | Die Collections, jede mit ihrem `name` (namespace.name) und einer optionalen `version`; die neueste, wenn sie fehlt. Was jede Collection selbst braucht, ihre `requirements.txt` und `bindep.txt` (oder ihre `meta/execution-environment.yml`), wird mit ihr installiert, wie ansible-builder es tut |
 | `python_packages` | Python-Pakete, als Zeilen einer `requirements.txt` |
 | `os_packages` | Pakete von Debian 13 (trixie) |
-| `registry` | `credential`: Anmeldedaten vom Typ **Container-Registry** mit der Adresse und dem Login der Registry; `path`: der Pfad des Images darin, sein Name, wenn er fehlt; `tag`: `app`, das Release der App (`7.9.0`), damit ein neuer Build jedem Upgrade folgt, oder ein eigener Tag |
+| `registry` | `name`: eine Registry unter [Verbindungen > Registries](../registries.html) mit ihrer Adresse, ihrer TLS-Prüfung und ihrem Login; `path`: der Pfad des Images darin, sein Name, wenn er fehlt; `tag`: `app`, das Release der App (`7.9.0`), damit ein neuer Build jedem Upgrade folgt, oder ein eigener Tag |
 | `sbom` | `true` hängt dem Image eine Software-Stückliste (SBOM) an |
 | `sign` | `credential`: Anmeldedaten vom Typ **Signaturschlüssel**, mit denen der Builder das Image mit cosign 3 signiert; prüfen Sie es mit `cosign verify --key <öffentlicher Schlüssel>` von cosign 3 (cosign 2 liest seine Signaturen nicht) |
 
 Jede Laufzeitumgebung wird aus `ansibleforms-rte-base` des Releases der App gebaut. Eine mit dem Tag `app`, deren Image für ein älteres Release
 gebaut wurde, wird daher auf der Seite **Laufzeitumgebungen** als solche angezeigt, mit **Neu bauen**.
+
+Ein Formular lässt seine Jobs in einer Laufzeitumgebung mit erfolgreichem Build laufen, indem es sie nennt, `executionEnvironment: rte-netapp`, auf einem Runner,
+der jeden Job in einem eigenen Container ausführt (siehe [Seine Laufzeitumgebung](../forms/ansible.html#its-runtime-environment)).
 
 ---
 

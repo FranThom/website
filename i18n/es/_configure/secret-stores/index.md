@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
+translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
 ---
 
 # Almacenes de secretos
@@ -57,6 +57,7 @@ Desde 7.3.0 solo un admin puede añadir, cambiar o eliminar un almacén, ya que 
 | Credencial | Cómo y dónde inicia sesión el almacén: una credencial de [Conexiones > Credenciales](../credentials.html), en el paso **Credenciales**, de tipo **HashiCorp Vault** (su token y su dirección) o **CyberArk**. Contiene la URL base, p. ej. `https://vault.example.com:8200`, y los ajustes TLS: omitir la verificación del certificado, o un bundle de CA en PEM para una CA privada. No puede leer ella misma de un almacén de secretos. |
 | Caché (segundos) | Cuánto tiempo se reutiliza un secreto leído. `0` lo lee en cada uso. 60 por defecto. |
 | Opciones adicionales (JSON) | Opciones propias del tipo, como objeto JSON. |
+| Habilitado | Desde la 7.9.0, activado por defecto: desactivado, al almacén no se le pide nada, consulta [Desactivar un almacén](#turning-a-store-off). |
 
 Hasta 7.2.0 la dirección, el token y los ajustes TLS eran campos del almacén. La actualización a 7.3.0 los mueve a su
 credencial, llamada `<store>-token` (o `<store>-appid` para CyberArk), consulta [Direcciones en las credenciales](../credentials/types.html#addresses-in-credentials).
@@ -70,6 +71,17 @@ Cada gestor de secretos tiene su propia página:
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | KV v1 y v2 con autenticación por token, y credenciales dinámicas de base de datos |
 | [CyberArk](cyberark.html) | El Central Credential Provider (CCP) del Application Access Manager de CyberArk |
+
+---
+
+## Desactivar un almacén
+
+Desde la 7.9.0 un almacén desactivado se conserva con sus ajustes, pero no se le pide nada hasta que se vuelve a activar.
+
+Desactívalo con **Desactivar** en el menú de su fila, al instante, o con el interruptor **Habilitado** al final de los **Detalles** de su página, que escribe
+**Guardar**. Mientras está desactivado, las credenciales que guarda no se resuelven: se rechaza cada uso de una, con el mensaje
+`The secret store '<name>' is disabled`, y lo mismo su **Probar conexión**. La [semilla de configuración](../seed/) y las entradas
+`controller_secret_stores:` de un repositorio aceptan `enabled: false` para uno que está desactivado.
 
 ---
 

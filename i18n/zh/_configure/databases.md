@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 7c14f8dd95d2314974c54a3f2c5aba279410d822
+translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
 ---
 
 # 数据库
@@ -59,6 +59,16 @@ translated_from: 7c14f8dd95d2314974c54a3f2c5aba279410d822
 
 不是数据库的名称会像 7.5.0 之前一样，作为类型为数据库的凭据来查找，因此旧表单无需修改即可继续
 工作（参见 [表单中的数据库](databases/in-forms.html)）。
+
+---
+
+## 停用数据库
+
+自 7.9.0 起，数据库有一个**已启用**开关，默认开启：关闭后，数据库原样保留，但没有任何表单会查询它。
+
+用其行菜单中的**禁用**可立即关闭，也可用其**详情**选项卡末尾的**已启用**开关关闭，由**保存**写入。关闭期间，`dbConfig` 指定它的字段会失败，
+并提示 `The database '<name>' is disabled`，其**测试连接**也是如此。不会改用同名的凭据。[配置种子](seed/)和仓库的
+`controller_databases:` 条目用 `enabled: false` 表示已关闭的数据库。
 
 ---
 

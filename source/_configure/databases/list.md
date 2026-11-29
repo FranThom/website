@@ -22,9 +22,10 @@ The page under **Connections > Databases** lists every database with these colum
 
 | Column | Meaning |
 |---|---|
+| Enabled | From 7.9.0, whether forms may query it, see [Turning a database off](../databases.html#turning-a-database-off) |
 | Name | How forms refer to it, with `dbConfig: <name>` |
+| Type | Its credential's database type: MySQL, MSSQL, PostgreSQL, Oracle or MongoDB |
 | Description | What it is for |
-| Database type | Its credential's: MySQL, MSSQL, PostgreSQL, Oracle or MongoDB |
 | Database | The database its credential opens |
 
 **Columns** adds two more, off by default: **Host**, where its credential connects, with its port when it has one, and **Used by**,
@@ -57,6 +58,7 @@ A row opens the database's own page, and its menu offers:
 |---|---|
 | Edit | Opens its page |
 | Test connection | Connects with its credential and runs the least query of its database type, and says whether it worked |
+| Enable or Disable | Turns it on or off at once, whichever applies (from 7.9.0) |
 | Delete | Deletes the database, after a confirmation. Its credential stays |
 
 Deleting a database that forms still name makes their queries fail, unless a credential of the same name is left for them to fall back to

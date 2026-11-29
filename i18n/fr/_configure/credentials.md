@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 0c8fddace3f97bb7d5a3a2642e3fccc296680454
+translated_from: a2187495ec68bb4d080559de264ab3deaf3b6427
 ---
 
 # Identifiants
@@ -53,6 +53,8 @@ Depuis la 7.3.0, un identifiant dont dépend une connexion ou une authentificati
 |---|---|
 | Types de connexion : `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` et `cyberark` | Un runner ou un coffre de secrets en tire son adresse et son secret |
 | Types d'authentification : `oidc`, `entraid` et `ldap` | Un fournisseur SSO ou un annuaire LDAP connecte les utilisateurs avec lui |
+| `registry`, depuis la 7.9.0 | Un [registre](registries.html) lui envoie son adresse : celui qui le nomme choisit où va la connexion |
+| `signing_key`, depuis la 7.9.0 | Un builder signe avec lui les images des environnements d'exécution, au nom de l'équipe |
 | Tout identifiant que nomme un runner | Le runner se connecte avec lui, et la modification du runner lui-même nécessite aussi un admin |
 
 Les autres utilisateurs ayant accès aux identifiants les voient en lecture seule. Un utilisateur qui pourrait pointer un tel identifiant vers un autre
@@ -76,3 +78,16 @@ Un identifiant que des enregistrements nomment encore, dont une [base de donnée
 renommé, car ils pointeraient alors vers rien.
 Le refus indique combien d'enregistrements l'utilisent ; l'onglet **Utilisé par** de [sa page](credentials/credential-page.html) les liste.
 Pointez-les d'abord vers un autre identifiant, puis supprimez-le ou renommez-le.
+
+---
+
+## Désactiver un identifiant
+
+Depuis la 7.9.0, un identifiant a un interrupteur **Activé**, activé par défaut : désactivé, il est conservé tel quel, mais plus rien ne se connecte avec lui.
+
+Désactivez-le avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin de son onglet **Détails**, écrit par
+**Enregistrer**. Tant qu'il est désactivé, tout usage est refusé, avec `The credential '<name>' is disabled` : une tâche ou un formulaire qui le nomme, une
+requête d'une base de données qui se connecte avec lui, une connexion d'utilisateur, le pull d'un dépôt, un runner, un registre et un coffre de secrets qui s'y
+connectent. Rien ne prend discrètement un autre identifiant à sa place. Réactivez-le et ses usages fonctionnent comme avant.
+
+Le [seed de configuration](seed/) et les entrées `controller_credentials:` d'un dépôt acceptent `enabled: false` pour un identifiant désactivé.

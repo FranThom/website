@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 45ee9fce4b7686786567d06efd6eceddf3ab4c76
+translated_from: 2b822a743098b34a076163694c0b025e02ba166e
 ---
 
 # Config seed
@@ -33,6 +33,7 @@ altrimenti esistono solo nel database:
 | `runners`          | Dove girano i job: RTE, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins         |
 | `secret_stores`    | Archivi di segreti (HashiCorp Vault, ...)                                         |
 | `credentials`      | Credenziali                                                                       |
+| `registries`       | I registri di container degli ambienti di esecuzione, dalla 7.9.0                 |
 | `databases`        | I database che i moduli interrogano, ognuno con la sua credenziale, dalla 7.5.0    |
 | `sso`              | Provider SSO: Entra ID e OIDC (`oauth2` prima della 7.8.0)                        |
 | `repositories`     | Repository git, e cosa l'app legge da ognuno                                      |

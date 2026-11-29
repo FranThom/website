@@ -3,7 +3,7 @@ layout: default
 title: Ansible 表单
 parent: 表单
 nav_order: 2
-translated_from: 9ddbe366d28db1f9e009d33eb7358354339a5f77
+translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
 ---
 
 # Ansible 表单
@@ -43,6 +43,38 @@ translated_from: 9ddbe366d28db1f9e009d33eb7358354339a5f77
 
 `playbookRepository: __self__` 指向读取表单本身的仓库，因此与 playbook 放在一起的表单无需指定其仓库。
 不在任何仓库中的表单（本地表单文件夹）不能使用它：其运行会被拒绝。参见[表单所在的仓库](../repositories/ansible-layout.html#the-repository-the-form-is-in)。
+
+自 7.8.0 起，playbook 会把启动它的表单的名称作为额外变量 `__formname__` 接收，因此由多个表单共用的 playbook 可以知道自己是从哪个表单启动的。
+它是保留名称：表单的任何字段都不能取这个名称。
+
+---
+
+## 运行时环境
+
+自 7.9.0 起，ansible 表单可以用 `executionEnvironment`（设计器中的**运行时环境**）指定其作业运行所用的镜像。
+
+它取下列名称之一，设计器的下拉列表会提供这些名称：
+
+| 名称 | 镜像 |
+|---|---|
+| `rte-full`、`rte-core` | 应用主版本的已发布 [RTE 镜像](../rte/images.html)，`ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| 设计器的某个运行时环境 | 其最近一次成功构建的镜像，使用该[镜像仓库](../registries.html)的登录信息从中拉取 |
+
+```yaml
+name: Create a volume
+type: ansible
+playbook: netapp/create-volume.yml
+runner: zone-a
+executionEnvironment: rte-netapp
+```
+
+它需要让每个作业在各自容器中运行的运行器，即用 Go 编写的 [RTE Runner](../rte/runner/)。Node RTE 让每个作业都在它自己的镜像中运行：
+在那里指定镜像的作业会失败并说明原因，设计器也会在字段下方警告
+`Runner <name> runs every job in its own image: name a runner written in Go.` 指定的名称不是作业可以运行的镜像（例如从未构建过的运行时环境）时，作业同样会失败。
+
+不指定时，作业在运行器的**默认镜像**中运行（在[其页面](../runners/runner-page.html#an-rtes-settings)的 RTE 选项卡上设置），
+否则在 Runner 自己的 `RTE_IMAGE` 中运行。作业页面会把它运行所用的镜像显示为**镜像**。名为
+`__executionEnvironment__` 的字段会在启动时设置它，[多步骤表单](multistep.html)的 ansible 步骤也可以指定自己的。
 
 ---
 

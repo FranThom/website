@@ -23,8 +23,8 @@ the `showConnectionsSettings` [role option](../config/roles.html#role-options). 
 
 ![Repositories](../assets/screenshots/git.jpg)
 
-The list shows the **Name**, **Description**, **Branch**, **Head** (the short commit hash checked out), **Pull** and
-**Push**. A repository's **Details** tab shows the same Pull and Push badges above its head:
+The list shows **Enabled** (from 7.9.0), the **Name**, **Branch**, **Head** (the short commit hash checked out), **Description**,
+**Pull** and **Push**. A repository's **Details** tab shows the same Pull and Push badges above its head:
 
 | Column | What it says |
 |---|---|
@@ -41,11 +41,13 @@ pull brings in. The menu of each row holds these actions:
 | **Push** | Commit and push the working tree; only on repositories with a usage type ticked, and enabled only while there are changes not pushed yet |
 | **Reset** | Delete the working tree and clone it again, which discards local changes |
 | **Change credentials** | Open the repository's **Credentials** tab, to pick the credential git uses |
+| **Enable** or **Disable** | Turn it on or off at once, whichever applies (from 7.9.0), see [Turning a repository off](#turning-a-repository-off) |
 | **Show last pull output** | Show git's output of the last clone, pull or reset, with the password masked |
 | **Show last push output** | Show git's output of the last push, with the password masked |
 | **Delete** | Remove the record and its working tree under `REPO_PATH`; an admin's only |
 
-**Pull all**, above the list, pulls every repository at once.
+**Pull all**, above the list, pulls every repository at once, those turned off left out. From 7.9.0 each row has a checkbox: the
+rows ticked are deleted together, except a repository that holds objects of the app, whose delete asks its own question from its row.
 
 Only one git operation runs on a repository at a time. A second one is refused with
 `Repository '<name>' not found or already running, try again later`.
@@ -70,9 +72,28 @@ schedule**), and AnsibleForms starts the clone in the background as soon as you 
 | **Description** | yes | A free text description |
 | **Usage** | no | The usage types, what the repository holds: a checkbox each, under six headings, see [Configuration in git](config-as-code.html#the-usage-types) |
 | **Pull on app start** | no | Clone the repository, or pull it, every time AnsibleForms starts |
+| **Enabled** | no | From 7.9.0, at the end of its page's **Details**, on by default: see [Turning a repository off](#turning-a-repository-off) |
 
 Renaming a repository moves its working tree to the new folder and moves its pull schedule with it. A repository from
 before 7 that still has its own user says so on its **Credentials** tab: pick a credential to replace it.
+
+---
+
+## Turning a repository off
+
+From 7.9.0 a repository turned off keeps its settings and its working tree, but the app neither pulls it nor reads it.
+
+Turn it off with **Disable** in its row menu, at once, or with the **Enabled** switch at the end of its **Details** tab, written by
+**Save**. While it is off:
+
+- it is not pulled: not on its schedule, not at start, not by **Pull all**, and a **Pull**, **Push** or **Reset** of it is refused,
+  saying `The repository '<name>' is disabled`;
+- nothing is read from it: its forms, playbooks, inventories, workflows, roles, categories, constants, runtime environments and the
+  objects of its usage types are left out, as if it were not there;
+- nothing is saved into it: a save of the Designer or of an object it holds is refused, saying so.
+
+Turned on again, it is pulled at once in the background, or cloned when it never was. A repository added turned off is not cloned
+until it is turned on.
 
 ---
 
@@ -114,5 +135,6 @@ start**) and `cron` (the pull schedule) included; `user` and `password` are stil
 seeded repository is read-only in the interface, and is cloned again at start when its working tree is missing; see
 [Managed objects](../seed/managed-objects.html).
 
+A repository with `enabled: false` is turned off, and a repository's `controller_repositories:` entry writes it when it is off.
 Each usage type is a `use_for_<type>` flag, such as `use_for_credentials`. Since 7.8.0 `use_for_config` is a deprecated alias of
 `use_for_roles`, `use_for_categories` and `use_for_constants`, still read with a warning and removed in 8.0.

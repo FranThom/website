@@ -18,14 +18,15 @@ Scheduled, manual and API pulls, and local changes
 
 ## Pulling changes
 
-A repository is pulled on its schedule, at start, from the page, or through the API; there is no webhook endpoint.
+A repository is pulled on its schedule, at start, from the page, or through the API; there is no webhook endpoint. From 7.9.0 a
+repository turned off is pulled by none of them (see [Turning a repository off](adding.html#turning-a-repository-off)).
 
 | Trigger | How |
 |---|---|
 | Schedule | **Enable scheduled pull** and a **Pull schedule**, for example `0 * * * *` for every hour |
 | Start | **Pull on app start** clones the repository, or pulls it when it is already cloned |
 | Settings page | **Pull** in the row menu, or **Pull all** above the list (beside it, from 7.7.0, **Push all** pushes every repository with changes not pushed yet) |
-| Designer | **Load (repository)**, which pulls the forms repositories and reloads the designer; taking the designer lock pulls every forms repository first too |
+| Designer | **Load (repository)**, the Reload button of the Forms, Categories and Constants, which pulls the forms repositories and reloads the designer; taking the designer lock pulls every forms repository first too |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` or `showConnectionsSettings`) or `POST /api/v2/forms-repos/pull/<name>` (see below) |
 
 ### Pull from a pipeline or a webhook

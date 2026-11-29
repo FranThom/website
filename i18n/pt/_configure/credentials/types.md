@@ -3,7 +3,7 @@ layout: default
 title: Tipos de credencial
 parent: Credenciais
 nav_order: 1
-translated_from: b84ae16b5b68d4d344d1c91c7b4da2f3e71a1db8
+translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
 ---
 
 # Tipos de credencial
@@ -38,12 +38,15 @@ O tipo diz para que serve uma credencial. Decide que campos a caixa de diálogo 
 | Semaphore, Rundeck | O token de API e o endereço desse produto | Um runner desse tipo |
 | Jenkins | Um utilizador, o seu token de API e o endereço de um Jenkins | Um runner Jenkins |
 | HashiCorp Vault | O token e o endereço com que um cofre Vault inicia sessão | Um cofre de segredos [HashiCorp Vault](../secret-stores/hashicorp-vault.html) |
+| Registo de contentores | Um utilizador e a sua palavra-passe ou token, sem endereço: o registo guarda-o. A partir da 7.9.0 | Um [registo](../registries.html), para onde um builder envia os ambientes de execução e de onde um runner os obtém |
+| Chave de assinatura | Uma chave privada cosign e a sua palavra-passe. A partir da 7.9.0 | O `sign` de um ambiente de execução, com que um [builder](../rte/builder.html) assina a sua imagem |
 
 Uma credencial de base de dados pode ser do tipo MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB. A partir da 7.5.0 é escolhida por uma base de
 dados de [Ligações > Bases de dados](../databases.html), e a atualização para a 7.5.0 cria uma base de dados para cada uma, com o mesmo nome.
 
 Na API e no [config seed](../seed/), os tipos são `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`,
-`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins` e `vault`. A atualização a partir da 6
+`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e a partir da 7.9.0
+`registry` e `signing_key`. A atualização a partir da 6
 dá a todas as credenciais o tipo `userpass`, ou `database` para uma de base de dados: um formulário usa-a como na 6. Altere-o para SSH num
 acesso com que se liga o playbook de um nó de workflow, ou para API numa API REST.
 

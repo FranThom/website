@@ -3,7 +3,7 @@ layout: default
 title: "La pàgina d'una credencial"
 parent: Credencials
 nav_order: 3
-translated_from: e6bb8581b39ffc997504889b1b6e8d245cd51d13
+translated_from: 131e4170dbd8383291c1d849a7659eab851ae162
 ---
 
 # La pàgina d'una credencial
@@ -16,7 +16,7 @@ La pàgina d'una credencial mostra els passos del seu diàleg com a pestanyes, m
 
 | Pestanya | Què conté |
 |---|---|
-| Detalls | Nom i descripció. |
+| Detalls | Nom i descripció, i des de la 7.9.0 l'interruptor **Activat** al final, escrit amb **Desa** (vegeu [Desactivar una credencial](../credentials.html#turning-a-credential-off)). |
 | Tipus | Per a què serveix la credencial. |
 | Accés | Tots els camps del seu tipus, com al pas **Accés** del diàleg: l'usuari, la contrasenya i on inicia sessió (host i port, la base de dades, el servidor de correu, els servidors del directori, el tenant o l'emissor, l'adreça del servidor i el seu TLS). L'AppID, el certificat de client i la clau d'una credencial CyberArk. Des de la 7.6.0, la tria de com inicia la sessió, i la clau privada i la frase de pas d'una credencial SSH. |
 | Magatzem | Base de dades o Magatzem de secrets, i el magatzem i la referència. No per a CyberArk ni HashiCorp Vault. |

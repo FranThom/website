@@ -54,7 +54,8 @@ From 7.3.0 the settings lists and record pages share one layout, with their cont
 | Row menu | Short labels, such as **Edit** and **Delete**. A list with an **Enabled** column has it first, and offers **Enable** or **Disable** in each row menu, whichever applies |
 
 The lists with an **Enabled** column are the SSO providers, the LDAP directories, the runners, the schedules, the notification
-channels, the syslog servers, the announcements, the labels and the disclaimer's versions.
+channels, the syslog servers, the announcements, the labels and the disclaimer's versions, and from 7.9.0 the repositories, the
+registries, the credentials, the secret stores and the databases.
 
 ---
 
@@ -124,9 +125,12 @@ The systems AnsibleForms reaches, and what it logs in to them with.
 | Page | What it is for |
 |---|---|
 | **Repositories** | The git repositories the forms and playbooks come from. See [Git repositories](../repositories/). |
+| **Registries** | The container registries the runtime environments are pushed to, from 7.9.0. See [Registries](../registries.html). |
 | **Credentials** | The accounts and secrets that forms, playbooks and connections use. See [Credentials](../credentials.html). |
 | **Secret stores** | HashiCorp Vault and CyberArk, where credentials can be read from. See [Secret stores](../secret-stores/). |
+| **Databases** | The databases forms query, each with its credential. See [Databases](../databases.html). |
 | **Runners** | Where jobs run: RTE containers for playbooks, and AWX and the like for templates. See [Runners](../runners.html). |
+| **Builders** | The builders that build the runtime environments' images, from 7.9.0. See [The RTE builder](../rte/builder.html). |
 | **SSH** | The key pair the app connects to git with, and the known hosts. See [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notifications** | SMTP servers, Slack, Microsoft Teams, Telegram and webhooks. See [Notification channels](../notification-channels.html). |
 | **Chat assistant** | The AI provider of the chat assistant. See [Chat assistant](../chat/). |

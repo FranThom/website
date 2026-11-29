@@ -3,7 +3,7 @@ layout: default
 title: Immagini
 parent: RTE
 nav_order: 1
-translated_from: 793f1c4efa7fb085bdd4b1551161e3b57b52ff12
+translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
 ---
 
 # Immagini RTE
@@ -88,7 +88,7 @@ runner_rte:
     os_packages:
       - sshpass
     registry:
-      credential: ghcr
+      name: ghcr
       path: af/rte-netapp
       tag: app
     sbom: true
@@ -107,12 +107,15 @@ Ogni chiave tranne il nome si può omettere; la barra degli strumenti della sche
 | `ansible_collections` | Le collection, ognuna con il suo `name` (namespace.name) e una `version` facoltativa; l'ultima se omessa. Ciò che ogni collection richiede, il suo `requirements.txt` e `bindep.txt` (o il suo `meta/execution-environment.yml`), viene installato con essa, come fa ansible-builder |
 | `python_packages` | Pacchetti python, come righe di un `requirements.txt` |
 | `os_packages` | Pacchetti di Debian 13 (trixie) |
-| `registry` | `credential`: una credenziale **Registro di container**, con l'indirizzo del registro e il suo login; `path`: il percorso dell'immagine al suo interno, il suo nome se omesso; `tag`: `app`, la release dell'app (`7.9.0`), così una nuova build segue ogni aggiornamento, o un tag tuo |
+| `registry` | `name`: un registro di [Connessioni > Registri](../registries.html), con il suo indirizzo, il suo controllo TLS e il suo login; `path`: il percorso dell'immagine al suo interno, il suo nome se omesso; `tag`: `app`, la release dell'app (`7.9.0`), così una nuova build segue ogni aggiornamento, o un tag tuo |
 | `sbom` | `true` allega all'immagine una distinta base del software (SBOM) |
 | `sign` | `credential`: una credenziale **Chiave di firma**, con cui il builder firma l'immagine con cosign 3; verificala con `cosign verify --key <chiave pubblica>` di cosign 3 (cosign 2 non legge le sue firme) |
 
 Ogni ambiente di esecuzione è costruito da `ansibleforms-rte-base` della release dell'app, quindi uno con il tag `app` la cui immagine è stata
 costruita per una release precedente è indicato come tale nella pagina **Ambienti di esecuzione**, con **Ricreali**.
+
+Un modulo esegue i suoi job in un ambiente di esecuzione con una build riuscita indicandolo, `executionEnvironment: rte-netapp`, su un runner
+che esegue ogni job in un container a sé (vedi [Il suo ambiente di esecuzione](../forms/ansible.html#its-runtime-environment)).
 
 ---
 

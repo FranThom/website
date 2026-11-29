@@ -3,7 +3,7 @@ layout: default
 title: Objetos gestionados
 parent: Semilla de configuración
 nav_order: 2
-translated_from: b007fcc08a96c4035422a238ae335bf4eedd48c5
+translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
 ---
 
 # Objetos gestionados
@@ -51,7 +51,7 @@ Las credenciales también pueden usar un [almacén de secretos](../secret-stores
 
 ## Objetos gestionados
 
-Un objeto de las secciones de lista (`runners`, `secret_stores`, `credentials`, `databases`, `sso`, `repositories`, `syslog`,
+Un objeto de las secciones de lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
 `notifications` y `labels`) o de una sección de una sola fila que viene de la semilla se marca como **gestionado**:
 
 - Se impone en **cada** arranque, así que el archivo sigue siendo la referencia.

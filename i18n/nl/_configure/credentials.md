@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 0c8fddace3f97bb7d5a3a2642e3fccc296680454
+translated_from: a2187495ec68bb4d080559de264ab3deaf3b6427
 ---
 
 # Inloggegevens
@@ -53,6 +53,8 @@ Vanaf 7.3.0 kan een referentie waarvan een verbinding of een aanmelding afhangt 
 |---|---|
 | Verbindingstypen: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` en `cyberark` | Een runner of een secret store haalt er zijn adres en zijn geheim uit |
 | Aanmeldtypen: `oidc`, `entraid` en `ldap` | Een SSO-provider of een LDAP-directory meldt er gebruikers mee aan |
+| `registry`, vanaf 7.9.0 | Een [registry](registries.html) stuurt haar naar zijn adres: wie haar noemt, kiest waar de login naartoe gaat |
+| `signing_key`, vanaf 7.9.0 | Een builder ondertekent de images van de runtime-omgevingen ermee, als het team |
 | Elke referentie die een runner noemt | De runner meldt zich ermee aan, en voor een wijziging van de runner zelf is ook een admin nodig |
 
 Andere gebruikers met toegang tot de referenties zien deze alleen-lezen. Een gebruiker die zo'n referentie naar een andere
@@ -76,3 +78,16 @@ Een referentie die nog door records wordt genoemd, vanaf 7.5.0 ook door een [dat
 omdat die records dan naar niets zouden wijzen.
 De weigering noemt hoeveel records haar gebruiken; het tabblad **Gebruikt door** van [haar pagina](credentials/credential-page.html) toont ze.
 Laat ze eerst naar een andere referentie wijzen, en verwijder of hernoem haar daarna.
+
+---
+
+## Een referentie uitschakelen
+
+Vanaf 7.9.0 heeft een referentie een schakelaar **Ingeschakeld**, standaard aan: uitgeschakeld blijft ze zoals ze is, maar niets meldt zich ermee aan of maakt er verbinding mee.
+
+Schakel haar uit met **Uitschakelen** in het rijmenu, meteen, of met de schakelaar **Ingeschakeld** aan het eind van haar tabblad **Details**, die door
+**Opslaan** wordt weggeschreven. Zolang ze uit staat, wordt elk gebruik geweigerd, met de melding `The credential '<name>' is disabled`: een job of een formulier dat haar noemt, een
+query van een database die ermee verbindt, een aanmelding, de pull van een repository, een runner, een registry en een secret store die ermee inloggen.
+Niets neemt stilzwijgend een andere referentie in haar plaats. Schakel haar weer in en haar gebruik werkt zoals eerder.
+
+De [configuratie-seed](seed/) en de `controller_credentials:`-items van een repository nemen `enabled: false` aan voor een referentie die uit staat.

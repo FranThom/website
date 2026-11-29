@@ -3,7 +3,7 @@ layout: default
 title: Tipos de credencial
 parent: Credenciales
 nav_order: 1
-translated_from: b84ae16b5b68d4d344d1c91c7b4da2f3e71a1db8
+translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
 ---
 
 # Tipos de credencial
@@ -38,12 +38,15 @@ El tipo indica para qué sirve una credencial. Decide qué campos pide el diálo
 | Semaphore, Rundeck | El token de API y la dirección de ese producto | Un runner de ese tipo |
 | Jenkins | Un usuario, su token de API y la dirección de un Jenkins | Un runner Jenkins |
 | HashiCorp Vault | El token y la dirección con los que accede un almacén Vault | Un almacén de secretos [HashiCorp Vault](../secret-stores/hashicorp-vault.html) |
+| Registro de contenedores | Un usuario y su contraseña o token, sin dirección: la tiene el registro. Desde la 7.9.0 | Un [registro](../registries.html), al que un builder envía los entornos de ejecución y del que un runner los descarga |
+| Clave de firma | Una clave privada de cosign y su contraseña. Desde la 7.9.0 | El `sign` de un entorno de ejecución, con el que un [builder](../rte/builder.html) firma su imagen |
 
 Una credencial de base de datos puede ser de tipo MySQL, MSSQL, PostgreSQL, Oracle o MongoDB. Desde la 7.5.0 la elige una base de datos de
 [Conexiones > Bases de datos](../databases.html), y la actualización a la 7.5.0 crea una base de datos para cada una, con el mismo nombre.
 
 En la API y en la [semilla de configuración](../seed/), los tipos son `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`,
-`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins` y `vault`. La actualización desde la 6
+`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, y desde la 7.9.0
+`registry` y `signing_key`. La actualización desde la 6
 da a cada credencial el tipo `userpass`, o `database` a una de base de datos: un formulario la usa como en la 6. Cámbiala a SSH para un
 acceso con el que se conecta el playbook de un nodo de workflow, o a API para una API REST.
 

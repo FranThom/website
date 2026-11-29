@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 65b6b65919b22de7d7973732ebd29647e20f3184
+translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 ---
 
 # Amministrazione
@@ -55,7 +55,8 @@ Dalla 7.3.0 gli elenchi delle impostazioni e le pagine dei record condividono un
 | Menu della riga | Etichette brevi, come **Modifica** ed **Elimina**. Un elenco con una colonna **Abilitato** la mette per prima, e offre **Attiva** o **Disattiva** nel menu di ogni riga, a seconda dei casi |
 
 Gli elenchi con una colonna **Abilitato** sono i provider SSO, le directory LDAP, i runner, le pianificazioni, i canali di
-notifica, i server syslog, gli annunci, le etichette e le versioni del disclaimer.
+notifica, i server syslog, gli annunci, le etichette e le versioni del disclaimer, e dalla 7.9.0 i repository, i
+registri, le credenziali, gli archivi di segreti e i database.
 
 ---
 
@@ -125,9 +126,12 @@ I sistemi che AnsibleForms raggiunge, e con cosa vi accede.
 | Pagina | A cosa serve |
 |---|---|
 | **Repository** | I repository git da cui provengono i moduli e i playbook. Vedi [Repository Git](../repositories/). |
+| **Registri** | I registri di container in cui vengono inviati gli ambienti di esecuzione, dalla 7.9.0. Vedi [Registri](../registries.html). |
 | **Credenziali** | Gli account e i segreti usati da moduli, playbook e connessioni. Vedi [Credenziali](../credentials.html). |
 | **Archivi di segreti** | HashiCorp Vault e CyberArk, da cui si possono leggere le credenziali. Vedi [Archivi di segreti](../secret-stores/). |
+| **Database** | I database che i moduli interrogano, ognuno con la sua credenziale. Vedi [Database](../databases.html). |
 | **Runner** | Dove girano i job: container RTE per i playbook, e AWX e simili per i template. Vedi [Runner](../runners.html). |
+| **Builder** | I builder che costruiscono le immagini degli ambienti di esecuzione, dalla 7.9.0. Vedi [Il builder RTE](../rte/builder.html). |
 | **SSH** | La coppia di chiavi con cui l'app si collega a git, e gli host conosciuti. Vedi [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notifiche** | Server SMTP, Slack, Microsoft Teams, Telegram e webhook. Vedi [Canali di notifica](../notification-channels.html). |
 | **Assistente chat** | Il fornitore di IA dell'assistente chat. Vedi [Assistente chat](../chat/). |

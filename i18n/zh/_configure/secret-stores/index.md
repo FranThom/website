@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
+translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
 ---
 
 # 密钥库
@@ -57,6 +57,7 @@ translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
 | 凭据 | 密钥库如何以及在哪里登录：[连接 > 凭据](../credentials.html) 中的一个凭据，在 **凭据** 步骤中选择，类型为 **HashiCorp Vault**（其令牌和地址）或 **CyberArk**。它保存基础 URL，例如 `https://vault.example.com:8200`，以及 TLS 设置：跳过证书验证，或用于私有 CA 的 PEM 格式 CA 证书包。它本身不能从密钥库读取。 |
 | 缓存（秒） | 已读取的密钥被复用的时长。`0` 表示每次使用时都读取。默认为 60。 |
 | 附加选项（JSON） | 特定于类型的选项，以 JSON 对象形式提供。 |
+| 已启用 | 自 7.9.0 起，默认开启：关闭后，不会向该密钥库请求任何内容，参见[停用密钥库](#turning-a-store-off)。 |
 
 在 7.2.0 及更早版本中，地址、令牌和 TLS 设置是密钥库的字段。升级到 7.3.0 时会将它们移入其
 凭据，名为 `<store>-token`（CyberArk 为 `<store>-appid`），参见 [凭据中的地址](../credentials/types.html#addresses-in-credentials)。
@@ -70,6 +71,16 @@ translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | 使用令牌认证的 KV v1 和 v2，以及动态数据库凭据 |
 | [CyberArk](cyberark.html) | CyberArk Application Access Manager 的 Central Credential Provider（CCP） |
+
+---
+
+## 停用密钥库
+
+自 7.9.0 起，已关闭的密钥库连同其设置一起保留，但在重新开启之前不会向它请求任何内容。
+
+用其行菜单中的**禁用**可立即关闭，也可用其页面**详情**末尾的**已启用**开关关闭，由**保存**写入。关闭期间，保存在其中的凭据无法解析：
+对它们的每次使用都会被拒绝，并提示 `The secret store '<name>' is disabled`，该密钥库的**测试连接**也是如此。
+[配置种子](../seed/)和仓库的 `controller_secret_stores:` 条目用 `enabled: false` 表示已关闭的密钥库。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Seed de configuration
 nav_order: 1
-translated_from: 4c570ca726391f1d55f86eafe947111c14a8ca11
+translated_from: a8de05b782774139ed2c6a867b0ee9ca47751d26
 ---
 
 # Exemple
@@ -81,12 +81,24 @@ credentials:
       tenant_id: ${SEED_M365_TENANT}
       user: ${SEED_M365_CLIENT_ID}    # the client ID
       password: ${SEED_M365_SECRET}   # the client secret ; or client_cert and client_key
+    - name: ghcr-login
+      credential_type: registry  # a container registry's login, without an address (from 7.9.0)
+      user: af-bot
+      password: ${SEED_GHCR_TOKEN}   # its password or token
+
+registries:                      # from 7.9.0
+  items:
+    - name: ghcr                 # the name a runtime environment's registry gives
+      url: ghcr.io/myorg         # its host, with its port and path if any; https only
+      credential: ghcr-login     # a credential of type registry; none for a public registry
+      tls_verify: true           # false for a self-signed certificate
 
 databases:                       # from 7.5.0
   items:
     - name: production-db        # the name a field's dbConfig gives
       description: The CMDB
       credential: production-db  # a credential of the credentials section, of type database
+      enabled: true              # from 7.9.0, false: no form queries it
 
 sso:                             # oauth2 before 7.8.0
   items:
@@ -304,6 +316,13 @@ répondre, au lieu d'avoir un second runner pour le même RTE.
 Depuis la 7.5.0, la section `databases` déclare les [bases de données](../databases.html) que les formulaires interrogent. Un élément a un `name`, un
 `credential` de type base de données et une `description` facultative ; le seed l'applique après les identifiants, et refuse un identifiant d'un autre type.
 
+Depuis la 7.9.0, la section `registries` déclare les [registres](../registries.html) où les environnements d'exécution sont poussés. Un élément
+a un `name` et une `url`, et une `description`, un `credential` de type registry et un `tls_verify` facultatifs (activé sauf indication contraire) ; le seed
+l'applique après les identifiants, et refuse un identifiant d'un autre type.
+
+Depuis la 7.9.0, un dépôt, un identifiant, un coffre de secrets, une base de données et un registre acceptent `enabled: false` pour être désactivés : conservés, mais
+non utilisés (voir [Désactiver un dépôt](../repositories/adding.html#turning-a-repository-off)). Un nouvel objet sans `enabled` est activé.
+
 ---
 
 ## SSO
@@ -327,12 +346,12 @@ existaient déjà ; les autres sont nouveaux :
 
 | Catégorie | Indicateurs |
 |---|---|
-| Designer | `use_for_categories`, `use_for_constants`, `use_for_forms`, `use_for_inventories`, `use_for_playbooks`, `use_for_workflows` |
+| Designer | `use_for_categories`, `use_for_constants`, `use_for_forms`, `use_for_inventories`, `use_for_playbooks`, `use_for_workflows`, `use_for_rte` (depuis la 7.9.0) |
 | Jobs | `use_for_schedules` |
 | Système | `use_for_general` |
 | Apparence | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Accès | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
-| Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
+| Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (depuis la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Plusieurs dépôts peuvent contenir des formulaires, des workflows et des inventaires. Chaque autre type est contenu par un dépôt au plus :
 un seed qui pose le même de ces indicateurs sur deux dépôts est refusé. Ce que chaque type garde dans git est décrit dans

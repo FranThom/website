@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 0c8fddace3f97bb7d5a3a2642e3fccc296680454
+translated_from: a2187495ec68bb4d080559de264ab3deaf3b6427
 ---
 
 # Credencials
@@ -53,6 +53,8 @@ Des de la 7.3.0, una credencial de la qual depèn una connexió o un inici de se
 |---|---|
 | Tipus de connexió: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` i `cyberark` | Un runner o un magatzem de secrets en pren l'adreça i el secret |
 | Tipus d'inici de sessió: `oidc`, `entraid` i `ldap` | Un proveïdor SSO o un directori LDAP hi inicia la sessió dels usuaris |
+| `registry`, des de la 7.9.0 | Un [registre](registries.html) li envia: qui la nomena tria on va l'inici de sessió |
+| `signing_key`, des de la 7.9.0 | Un builder signa amb ella les imatges dels entorns d'execució, com a equip |
 | Qualsevol credencial que nomeni un runner | El runner hi inicia sessió, i un canvi del mateix runner també necessita un admin |
 
 Els altres usuaris amb accés a les credencials les veuen només de lectura. Un usuari que pogués apuntar una credencial d'aquest tipus a un altre
@@ -76,3 +78,16 @@ Una credencial que encara nomenen altres registres, entre ells una [base de dade
 reanomenar, perquè quedarien apuntant a res.
 El rebuig indica quants registres la utilitzen; la pestanya **Usat per** de [la seva pàgina](credentials/credential-page.html) els llista.
 Apunta'ls primer a una altra credencial, i després suprimeix-la o reanomena-la.
+
+---
+
+## Desactivar una credencial
+
+Des de la 7.9.0 una credencial té un interruptor **Activat**, activat per defecte: desactivada, es conserva tal com és, però res hi inicia sessió ni s'hi connecta.
+
+Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'interruptor **Activat** al final de la seva pestanya **Detalls**, escrit amb
+**Desa**. Mentre és desactivada, tot ús es rebutja amb `The credential '<name>' is disabled`: una tasca o un formulari que la nomena, una
+consulta d'una base de dades que s'hi connecta, un inici de sessió, el pull d'un repositori, un runner, un registre i un magatzem de secrets que hi
+inicien sessió. Res no en pren d'amagat una altra en el seu lloc. Torna-la a activar i els seus usos funcionen com abans.
+
+La [llavor de configuració](seed/) i les entrades `controller_credentials:` d'un repositori accepten `enabled: false` per a una de desactivada.

@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 45ee9fce4b7686786567d06efd6eceddf3ab4c76
+translated_from: 2b822a743098b34a076163694c0b025e02ba166e
 ---
 
 # Config seed
@@ -33,6 +33,7 @@ inaczej istnieją tylko w bazie danych:
 | `runners`          | Gdzie działają zadania: RTE, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins    |
 | `secret_stores`    | Magazyny sekretów (HashiCorp Vault, ...)                                          |
 | `credentials`      | Poświadczenia                                                                     |
+| `registries`       | Rejestry kontenerów środowisk uruchomieniowych, od wersji 7.9.0                   |
 | `databases`        | Bazy danych, które odpytują formularze, każda ze swoim poświadczeniem, od wersji 7.5.0 |
 | `sso`              | Dostawców SSO: Entra ID i OIDC (`oauth2` przed wersją 7.8.0)                      |
 | `repositories`     | Repozytoria git i to, co aplikacja z każdego z nich odczytuje                     |

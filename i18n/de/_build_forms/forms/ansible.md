@@ -3,7 +3,7 @@ layout: default
 title: Ansible-Formulare
 parent: Formulare
 nav_order: 2
-translated_from: 9ddbe366d28db1f9e009d33eb7358354339a5f77
+translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
 ---
 
 # Ansible-Formulare
@@ -45,6 +45,39 @@ sodass dessen `ansible.cfg`, `roles/` und relative Inventarpfade gelten, und `pl
 `playbookRepository: __self__` nennt das Repository, aus dem das Formular selbst gelesen wird, sodass ein Formular, das bei
 seinem Playbook liegt, sein Repository nie nennt. Ein Formular in keinem Repository (dem lokalen Formularordner) kann es nicht
 verwenden: sein Start wird abgelehnt. Siehe [Das Repository, in dem das Formular liegt](../repositories/ansible-layout.html#the-repository-the-form-is-in).
+
+Seit 7.8.0 erhält das Playbook den Namen des Formulars, das es gestartet hat, als Extravar `__formname__`, sodass ein Playbook, das mehrere
+Formulare gemeinsam nutzen, erkennen kann, von welchem es gestartet wurde. Der Name ist reserviert: Kein Feld eines Formulars darf ihn tragen.
+
+---
+
+## Seine Laufzeitumgebung
+
+Seit 7.9.0 kann ein Ansible-Formular mit `executionEnvironment` das Image nennen, in dem seine Jobs laufen (**Laufzeitumgebung** im Designer).
+
+Es nimmt einen dieser Namen, die das Dropdown des Designers anbietet:
+
+| Name | Das Image |
+|---|---|
+| `rte-full`, `rte-core` | Das veröffentlichte [RTE-Image](../rte/images.html) des Hauptreleases der App, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| Eine Laufzeitumgebung des Designers | Das Image ihres letzten erfolgreichen Builds, aus ihrer [Registry](../registries.html) mit deren Anmeldedaten geladen |
+
+```yaml
+name: Create a volume
+type: ansible
+playbook: netapp/create-volume.yml
+runner: zone-a
+executionEnvironment: rte-netapp
+```
+
+Es braucht einen Runner, der jeden Job in einem eigenen Container ausführt, den in Go geschriebenen [RTE-Runner](../rte/runner/). Eine Node-RTE führt jeden
+Job in ihrem eigenen Image aus: Ein Job, der dort ein Image nennt, schlägt fehl und sagt das, und unter dem Feld warnt der Designer
+`Runner <name> runs every job in its own image: name a runner written in Go.` Ein Name, der kein Image ist, in dem ein Job laufen darf, etwa eine
+nie gebaute Laufzeitumgebung, lässt den Job ebenfalls fehlschlagen.
+
+Ohne ihn läuft der Job im **Standard-Image** des Runners, eingestellt im Tab RTE [seiner Seite](../runners/runner-page.html#an-rtes-settings),
+sonst in der eigenen `RTE_IMAGE` des Runners. Die Seite des Jobs zeigt das Image, in dem er lief, als **Image**. Ein Feld namens
+`__executionEnvironment__` setzt es beim Start, und ein Ansible-Schritt eines [mehrstufigen Formulars](multistep.html) kann ein eigenes nennen.
 
 ---
 

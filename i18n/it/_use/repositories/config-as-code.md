@@ -3,7 +3,7 @@ layout: default
 title: Configurazione in git
 parent: Repository Git
 nav_order: 5
-translated_from: 80e30306a069294520da314840328f669e2a2019
+translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
 ---
 
 # Configurazione in git
@@ -25,18 +25,18 @@ Per gli amministratori che vogliono le impostazioni, gli utenti e le connessioni
 
 Il passo **Utilizzo** di un repository, nel suo wizard e nella scheda **Utilizzo** della sua pagina, dice cosa l'app ne prende.
 
-I tipi sono raggruppati sotto sei intestazioni, ciascuna con il numero di tipi che contiene, per esempio **Designer (6)**. Ogni tipo ha
+I tipi sono raggruppati sotto sei intestazioni, ciascuna con il numero di tipi che contiene, per esempio **Designer (7)**. Ogni tipo ha
 la propria casella di spunta e una breve riga che dice cosa il repository contiene per esso; la casella di un'intestazione spunta o toglie
 la spunta a ogni tipo di quell'intestazione che si può spuntare.
 
 | Intestazione | Tipi di utilizzo (flag) |
 |---|---|
-| **Designer** | **Categorie** (`use_for_categories`), **Costanti** (`use_for_constants`), **Moduli** (`use_for_forms`), **Inventari** (`use_for_inventories`), **Playbook** (`use_for_playbooks`), **Workflow** (`use_for_workflows`) |
+| **Designer** | **Categorie** (`use_for_categories`), **Costanti** (`use_for_constants`), **Moduli** (`use_for_forms`), **Inventari** (`use_for_inventories`), **Playbook** (`use_for_playbooks`), **Workflow** (`use_for_workflows`), **Ambienti di esecuzione** (`use_for_rte`, dalla 7.9.0) |
 | **Job** | **Pianificazioni** (`use_for_schedules`) |
 | **Sistema** | **Generale** (`use_for_general`) |
 | **Aspetto** | **Valori predefiniti** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icona** (`use_for_icon`), **Nome** (`use_for_name`), **Collegamenti** (`use_for_links`), **Etichette** (`use_for_labels`), **Annunci** (`use_for_announcements`) |
 | **Accesso** | **Disclaimer** (`use_for_disclaimer`), **Utenti** (`use_for_users`), **Gruppi** (`use_for_groups`), **Ruoli** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Connessioni** | **Repository** (`use_for_repositories`), **Credenziali** (`use_for_credentials`), **Archivi di segreti** (`use_for_secret_stores`), **Database** (`use_for_databases`), **Runner** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifiche** (`use_for_notifications`), **Assistente chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
+| **Connessioni** | **Repository** (`use_for_repositories`), **Credenziali** (`use_for_credentials`), **Archivi di segreti** (`use_for_secret_stores`), **Registri** (`use_for_registries`, dalla 7.9.0), **Database** (`use_for_databases`), **Runner** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifiche** (`use_for_notifications`), **Assistente chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Moduli**, **Inventari**, **Playbook** e **Workflow** possono essere spuntati su più repository. Un modulo esegue i playbook del
 primo repository **Playbook**, a meno che non nomini il proprio con `playbookRepository`. Ogni altro tipo appartiene a un repository al massimo, e un
@@ -74,8 +74,10 @@ nessun tipo, e l'app non la legge né la scrive mai. Un modulo non è mai il fil
 
 Questi tre mantengono il formato di `config.yaml`, ora ciascuno sotto la propria chiave, in un tipo di utilizzo a sé (un repository ciascuno).
 
-Ciascuno viene letto dal file del suo repository che dà la sua chiave al primo livello, con qualsiasi nome e in qualsiasi cartella; un solo
-file può dare tutti e tre. Quando nessun file la dà, il `config.yaml` del repository viene ancora letto, con le sue chiavi semplici `roles:`,
+Ciascuno viene letto dai file del suo repository che danno la sua chiave al primo livello, con qualsiasi nome e in qualsiasi cartella; un solo
+file può dare tutti e tre. Ciascuno può essere distribuito su più file, con ogni ruolo, categoria o costante data una sola volta: il Designer mostra
+i file delle categorie e delle costanti accanto ai loro editor, dove aggiungi una cartella o un file e ne elimini uno. Senza un
+repository, i loro file vanno nella cartella locale dei moduli. Quando nessun file la dà, il `config.yaml` del repository viene ancora letto, con le sue chiavi semplici `roles:`,
 `categories:` e `constants:`: è deprecato dalla 7.8.0 e non più letto nella 8.0, e il log del server, l'output del pull e la pagina del
 repository lo segnalano. Sposta ogni chiave in un file a sé, per esempio `roles.yaml` con `controller_roles:`.
 
@@ -382,6 +384,24 @@ controller_databases:
 
 Rimuovere la voce di una credenziale mentre qualcosa la usa ancora viene rifiutato, come dice l'output del pull.
 
+### Registri
+
+Dalla 7.9.0 i [registri](../registries.html) sono una lista `controller_registries:`, ognuno con la sua credenziale, di tipo registry.
+
+```yaml
+controller_registries:
+  - name: ghcr
+    description: The team's images
+    url: ghcr.io/myorg
+    credential: ghcr-login
+  - name: lab
+    url: registry.lab.example.com:5000
+    tls_verify: false
+```
+
+L'`url` di un registro è il suo host, con la porta e il percorso se ci sono. La sua `credential` si omette per un registro pubblico, e `tls_verify`
+è attivo se non indicato. Una voce ancora nominata da un ambiente di esecuzione (`registry: { name: ghcr }`) non si può rimuovere.
+
 ### Runner
 
 Un runner nomina la sua credenziale, del tipo del runner, e attende finché manca.
@@ -398,6 +418,13 @@ controller_runners:
 ```
 
 Un runner che un RTE ha registrato da sé, o uno in attesa di approvazione, resta nell'app.
+
+### Disattivati
+
+Dalla 7.9.0 la voce di un repository, una credenziale, un archivio di segreti, un database o un registro disattivato dice `enabled: false`.
+
+L'app la scrive solo per uno disattivato, e una voce senza di essa è attiva. Vedi
+[Disattivare un repository](adding.html#turning-a-repository-off) e [Disattivare una credenziale](../credentials.html#turning-a-credential-off).
 
 ### SSH
 

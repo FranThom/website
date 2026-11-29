@@ -3,7 +3,7 @@ layout: default
 title: Strona baz danych
 parent: Bazy danych
 nav_order: 1
-translated_from: 66ffec0a34395642b0208e81078dbc725bdc7123
+translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
 ---
 
 # Strona baz danych
@@ -23,9 +23,10 @@ Strona w **Połączenia > Bazy danych** wyświetla każdą bazę danych z tymi k
 
 | Kolumna | Znaczenie |
 |---|---|
+| Włączone | Od 7.9.0, czy formularze mogą ją odpytywać, zobacz [Wyłączanie bazy danych](../databases.html#turning-a-database-off) |
 | Nazwa | Jak odwołują się do niej formularze, przez `dbConfig: <name>` |
+| Typ | Typ bazy danych jej poświadczenia: MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB |
 | Opis | Do czego służy |
-| Typ bazy danych | Typ jej poświadczenia: MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB |
 | Baza danych | Baza danych, którą otwiera jej poświadczenie |
 
 **Kolumny** dodaje dwie kolejne, domyślnie wyłączone: **Host**, gdzie łączy się jej poświadczenie, z portem, jeśli go ma, oraz **Używane przez**,
@@ -58,6 +59,7 @@ Wiersz otwiera własną stronę bazy danych, a jego menu oferuje:
 |---|---|
 | Edytuj | Otwiera jej stronę |
 | Testuj połączenie | Łączy się jej poświadczeniem, uruchamia najprostsze zapytanie jej typu bazy danych i mówi, czy się udało |
+| Włącz lub Wyłącz | Włącza ją lub wyłącza od razu, zależnie od stanu (od 7.9.0) |
 | Usuń | Usuwa bazę danych po potwierdzeniu. Jej poświadczenie zostaje |
 
 Usunięcie bazy danych, którą formularze nadal wskazują, sprawia, że ich zapytania kończą się błędem, chyba że zostaje poświadczenie o tej samej

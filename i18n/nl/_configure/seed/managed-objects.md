@@ -3,7 +3,7 @@ layout: default
 title: Beheerde objecten
 parent: Configuratie-seed
 nav_order: 2
-translated_from: b007fcc08a96c4035422a238ae335bf4eedd48c5
+translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
 ---
 
 # Beheerde objecten
@@ -51,7 +51,7 @@ Referenties kunnen ook een [secret store](../secret-stores) gebruiken (`secret_s
 
 ## Beheerde objecten
 
-Een object van de lijstsecties (`runners`, `secret_stores`, `credentials`, `databases`, `sso`, `repositories`, `syslog`,
+Een object van de lijstsecties (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
 `notifications` en `labels`) of van een sectie van één rij dat uit de seed komt, wordt gemarkeerd als **beheerd**:
 
 - Het wordt bij **elke** start afgedwongen, zodat het bestand leidend blijft.

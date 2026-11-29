@@ -3,7 +3,7 @@ layout: default
 title: Imatges
 parent: RTE
 nav_order: 1
-translated_from: 793f1c4efa7fb085bdd4b1551161e3b57b52ff12
+translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
 ---
 
 # Imatges de l'RTE
@@ -89,7 +89,7 @@ runner_rte:
     os_packages:
       - sshpass
     registry:
-      credential: ghcr
+      name: ghcr
       path: af/rte-netapp
       tag: app
     sbom: true
@@ -108,12 +108,15 @@ Totes les claus excepte el nom es poden ometre; la barra d'eines de la pestanya 
 | `ansible_collections` | Les col·leccions, cadascuna amb el seu `name` (namespace.name) i una `version` opcional; l'última si s'omet. El que cada col·lecció necessita, el seu `requirements.txt` i `bindep.txt` (o el seu `meta/execution-environment.yml`), s'instal·la amb ella, com fa ansible-builder |
 | `python_packages` | Paquets de python, com a línies d'un `requirements.txt` |
 | `os_packages` | Paquets de Debian 13 (trixie) |
-| `registry` | `credential`: una credencial de **Registre de contenidors**, que conté l'adreça del registre i el seu login; `path`: el camí de la imatge, el seu nom si s'omet; `tag`: `app`, la versió de l'app (`7.9.0`), perquè una recompilació segueixi cada actualització, o una etiqueta pròpia |
+| `registry` | `name`: un registre de [Connexions > Registres](../registries.html), que en conté l'adreça, la comprovació TLS i el login; `path`: el camí de la imatge, el seu nom si s'omet; `tag`: `app`, la versió de l'app (`7.9.0`), perquè una recompilació segueixi cada actualització, o una etiqueta pròpia |
 | `sbom` | `true` adjunta a la imatge una llista de materials de programari (SBOM) |
 | `sign` | `credential`: una credencial de **Clau de signatura**, amb què el builder signa la imatge amb cosign 3; comprova-la amb `cosign verify --key <clau pública>` de cosign 3 (cosign 2 no llegeix les seves signatures) |
 
 Cada entorn d'execució es construeix a partir de `ansibleforms-rte-base` de la versió de l'app, de manera que un amb l'etiqueta `app` la imatge
 del qual es va construir per a una versió anterior es mostra així a la pàgina **Entorns d'execució**, amb **Recompila-los**.
+
+Un formulari executa les seves tasques en un entorn d'execució amb una compilació correcta indicant-lo, `executionEnvironment: rte-netapp`, en un runner
+que executa cada tasca en un contenidor propi (vegeu [El seu entorn d'execució](../forms/ansible.html#its-runtime-environment)).
 
 ---
 

@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 65b6b65919b22de7d7973732ebd29647e20f3184
+translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 ---
 
 # Administració
@@ -55,7 +55,7 @@ Des de la 7.3.0, les llistes de configuració i les pàgines de cada registre co
 | Menú de la fila | Etiquetes curtes, com ara **Edita** i **Suprimeix**. Una llista amb una columna **Activat** la té en primer lloc, i ofereix **Activa** o **Desactiva** al menú de cada fila, segons correspongui |
 
 Les llistes amb una columna **Activat** són els proveïdors d'SSO, els directoris LDAP, els runners, les programacions, els canals de
-notificació, els servidors syslog, els anuncis, les etiquetes i les versions de l'avís legal.
+notificació, els servidors syslog, els anuncis, les etiquetes i les versions de l'avís legal, i des de la 7.9.0 els repositoris, els registres, les credencials, els magatzems de secrets i les bases de dades.
 
 ---
 
@@ -125,9 +125,12 @@ Els sistemes als quals accedeix AnsibleForms, i amb què hi inicia sessió.
 | Pàgina | Per a què serveix |
 |---|---|
 | **Repositoris** | Els repositoris git d'on vénen els formularis i els playbooks. Consulta [Repositoris git](../repositories/). |
+| **Registres** | Els registres de contenidors als quals es pugen els entorns d'execució, des de la 7.9.0. Consulta [Registres](../registries.html). |
 | **Credencials** | Els comptes i els secrets que fan servir els formularis, els playbooks i les connexions. Consulta [Credencials](../credentials.html). |
 | **Magatzems de secrets** | HashiCorp Vault i CyberArk, d'on es poden llegir les credencials. Consulta [Magatzems de secrets](../secret-stores/). |
+| **Bases de dades** | Les bases de dades que consulten els formularis, cadascuna amb la seva credencial. Consulta [Bases de dades](../databases.html). |
 | **Runners** | On s'executen les tasques: contenidors RTE per als playbooks, i AWX i similars per a les plantilles. Consulta [Runners](../runners.html). |
+| **Builders** | Els builders que construeixen les imatges dels entorns d'execució, des de la 7.9.0. Consulta [El builder RTE](../rte/builder.html). |
 | **SSH** | El parell de claus amb què l'aplicació es connecta a git, i els amfitrions coneguts. Consulta [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notificacions** | Servidors SMTP, Slack, Microsoft Teams, Telegram i webhooks. Consulta [Canals de notificació](../notification-channels.html). |
 | **Assistent de xat** | El proveïdor d'IA de l'assistent de xat. Consulta [Assistent de xat](../chat/). |

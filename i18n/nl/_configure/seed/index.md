@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 45ee9fce4b7686786567d06efd6eceddf3ab4c76
+translated_from: 2b822a743098b34a076163694c0b025e02ba166e
 ---
 
 # Configuratie-seed
@@ -33,6 +33,7 @@ instellingen die anders alleen in de database bestaan:
 | `runners`          | Waar jobs draaien: RTE's, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins       |
 | `secret_stores`    | Secret stores (HashiCorp Vault, ...)                                              |
 | `credentials`      | Referenties                                                                       |
+| `registries`       | De containerregistries van de runtime-omgevingen, vanaf 7.9.0                     |
 | `databases`        | De databases die formulieren bevragen, elk met zijn referentie, vanaf 7.5.0        |
 | `sso`              | SSO-providers: Entra ID en OIDC (`oauth2` vóór 7.8.0)                             |
 | `repositories`     | Git-repositories, en wat de app uit elk ervan leest                               |

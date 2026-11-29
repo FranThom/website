@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 0c8fddace3f97bb7d5a3a2642e3fccc296680454
+translated_from: a2187495ec68bb4d080559de264ab3deaf3b6427
 ---
 
 # 凭据
@@ -53,6 +53,8 @@ AnsibleForms 数据库中并用 `ENCRYPTION_SECRET` 加密，要么在每次使�
 |---|---|
 | 连接类型：`rte`、`awx`、`aap`、`ascender`、`semaphore`、`rundeck`、`jenkins`、`vault` 和 `cyberark` | 运行器或密钥库从中获取地址和密钥 |
 | 登录类型：`oidc`、`entraid` 和 `ldap` | SSO 提供商或 LDAP 目录用它让用户登录 |
+| `registry`，自 7.9.0 起 | [镜像仓库](registries.html)会把它发送到其地址：谁指定它，谁就决定登录信息发往哪里 |
+| `signing_key`，自 7.9.0 起 | 构建器用它以团队名义对运行时环境的镜像签名 |
 | 运行器引用的任何凭据 | 运行器用它登录，而修改运行器本身也需要管理员 |
 
 其他有权访问凭据的用户只能以只读方式查看这些凭据。能够把这类凭据指向另一台
@@ -75,3 +77,15 @@ AnsibleForms 数据库中并用 `ENCRYPTION_SECRET` 加密，要么在每次使�
 仍被记录引用的凭据（从 7.5.0 起也包括 [数据库](databases.html)）不能删除或重命名，否则这些记录将指向不存在的对象。
 拒绝消息会说明有多少条记录在使用它；[其页面](credentials/credential-page.html) 的 **使用者** 选项卡会列出这些记录。
 请先将它们指向另一个凭据，然后再删除或重命名该凭据。
+
+---
+
+## 停用凭据
+
+自 7.9.0 起，凭据有一个**已启用**开关，默认开启：关闭后，凭据原样保留，但不会再有任何对象用它登录或连接。
+
+用其行菜单中的**禁用**可立即关闭，也可用其**详情**选项卡末尾的**已启用**开关关闭，由**保存**写入。关闭期间，对它的每次使用都会被拒绝，
+并提示 `The credential '<name>' is disabled`：引用它的作业或表单、用它连接的数据库的查询、登录、仓库的拉取、运行器、镜像仓库，
+以及用它登录的密钥库。不会悄悄改用其他凭据。重新开启后，其用途恢复如前。
+
+[配置种子](seed/)和仓库的 `controller_credentials:` 条目用 `enabled: false` 表示已关闭的凭据。

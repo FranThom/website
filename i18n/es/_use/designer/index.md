@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: a7cdded9e86ceacae2af8b4ccb48a83d520d0257
+translated_from: 15ee9e7ed707905ec0b9c4004cd241952e1afcb9
 ---
 
 # Diseñador
@@ -39,16 +39,32 @@ Cada sección edita un tipo de archivo, guardado en local o en un [repositorio](
 | Sección | Qué edita |
 |---|---|
 | **Formularios** | Los archivos de formularios |
-| **Categorías** | Las categorías de `config.yaml` |
-| **Constantes** | Las constantes de `config.yaml` |
+| **Categorías** | Las categorías, en un archivo o repartidas en varios (consulta [Roles, categorías y constantes](../repositories/config-as-code.html#roles-categories-and-constants)) |
+| **Constantes** | Las constantes, en un archivo o repartidas en varios, como las categorías |
 | **Archivos de variables** | Los archivos de variables que cargan los formularios |
 | **Playbooks** | Los playbooks que ejecutan los formularios y los workflows: los del primer repositorio de playbooks, y luego cada otro en una carpeta con su nombre |
 | **Inventarios** | Los inventarios: `inventory.yaml`, `group_vars` y `host_vars` |
 | **Flujos de trabajo** | Los archivos de [workflow](../workflows/) |
+| **Entornos de ejecución** | Los [entornos de ejecución](../rte/images.html#build-it-in-the-designer) que compila un builder, desde la 7.9.0 |
 
-Las secciones con archivos los listan en un explorador de archivos y abren el primero; una sección que aún no tiene archivos lo indica. La
-sección **Formularios** y cada sección de archivos tienen un botón **Nuevo archivo** al principio de su barra de herramientas: en Inventarios crea un nuevo
-inventario, en Flujos de trabajo un workflow nuevo y vacío. La lupa del explorador abre un cuadro que filtra sus archivos por nombre.
+Cada sección lista sus archivos en un explorador de archivos junto a su editor y abre el primero; una sección que aún no tiene archivos lo indica.
+
+---
+
+## Los exploradores de archivos
+
+Desde la 7.9.0 el explorador de archivos de cada sección funciona igual, con los mismos botones en su cabecera.
+
+| Botón | Qué hace |
+|---|---|
+| **>** | Pliega el explorador para dar sitio al editor; el mismo botón lo vuelve a mostrar |
+| **Contraer todo** | Pliega todas las carpetas, y las despliega todas de nuevo cuando ya están todas plegadas |
+| **Buscar** | La lupa abre un cuadro que filtra los archivos por nombre |
+| **Nueva carpeta**, **Nuevo archivo** | Una carpeta o un archivo en la ruta que escribes. En Formularios, Categorías, Constantes, Playbooks, Archivos de variables y Flujos de trabajo |
+
+El archivo en el que se hace clic es el que abre el editor, y un archivo se elimina con la **×** roja de su fila, tras una pregunta que lo nombra. Una
+carpeta se conserva cuando se guarda un archivo en ella. Los Inventarios listan cada inventario con sus archivos `group_vars` y `host_vars`, y los
+Entornos de ejecución cada definición, con **Nuevo entorno de ejecución** en la cabecera.
 
 El cuadro de búsqueda de la línea del título busca un texto en el YAML abierto: marca cada lugar donde aparece. Funciona en la
 pestaña **YAML**, una vez que el bloqueo del diseñador es tuyo.
@@ -76,6 +92,74 @@ Lo que muestran las pestañas Visual y Vista previa, sección por sección:
 | **Flujos de trabajo** | El grafo del workflow, para [editarlo](../workflows/designer.html) | Una [ejecución de prueba](../workflows/designer.html#trying-it-out): haz clic en un nodo para que falle |
 
 Cuando el YAML no se puede leer, las pestañas Visual y Vista previa dicen por qué, con **Ver en YAML** para abrir el YAML en esa línea.
+
+---
+
+## La barra de herramientas
+
+Desde la 7.9.0 cada sección tiene la misma barra de herramientas: la misma acción tiene el mismo icono, en el mismo sitio, en todas las secciones.
+
+Un botón que tiene una sección se muestra siempre, y se atenúa mientras no puede actuar, como **Push** antes de que haya algo que enviar.
+
+| Botón | Qué hace |
+|---|---|
+| **Nuevo archivo** | El primero de cada barra: un archivo de formularios nuevo, un archivo de categorías o de constantes, un playbook, un archivo de variables. En Inventarios es **Nuevo inventario**, en Flujos de trabajo **Nuevo workflow**, en Entornos de ejecución **Nuevo entorno de ejecución** |
+| **Importar** | Trae contenido de un archivo de tu ordenador, consulta [Importar](#import) |
+| **Validar** | Comprueba lo que está abierto. En Formularios, Categorías y Constantes toda la configuración, como antes; en cada archivo YAML (playbooks, archivos de variables, inventarios, workflows, entornos de ejecución) su YAML: `The YAML is valid.`, o por qué no |
+| **Guardar** | Escribe las ediciones; **Guardar (local)** en una sección con un repositorio |
+| **Push** | Hace commit y push del repositorio, naranja mientras esperan cambios guardados. El contenido que aún no está en ningún repositorio pregunta adónde va, consulta [Enviar contenido local](../repositories/designer.html#pushing-local-content) |
+| **Restaurar** | Recupera una versión anterior, consulta [Restaurar una versión anterior](#restore-an-earlier-version) |
+| **Añadir** | En la pestaña Visual: un campo, una categoría, una constante, o una variable del archivo de variables abierto |
+| **Recargar** | Uno en cada sección. Formularios, Categorías y Constantes hacen antes pull de sus repositorios cuando los hay (**Cargar (repositorio)**), y si no se leen de nuevo; las demás secciones vuelven a leer sus archivos |
+| **Revertir** | Vuelve al archivo tal como se guardó por última vez |
+
+La pestaña YAML añade los botones del editor de texto en cada sección, también en Entornos de ejecución: deshacer, rehacer, cortar, copiar, pegar,
+formatear, buscar y reemplazar, los cambios desde el último guardado y **Descargar YAML**.
+
+---
+
+## Importar
+
+Desde la 7.9.0 cada sección tiene un botón **Importar**, atenuado mientras la sección no puede escribir.
+
+| Sección | Qué importa |
+|---|---|
+| **Formularios** | Los formularios de un archivo YAML, marcados en una lista, en el archivo de formularios elegido; un nombre ya ocupado se importa con un nombre nuevo |
+| **Categorías**, **Constantes**, **Entornos de ejecución** | Las entradas de un archivo YAML, marcadas en una lista. Las categorías y las constantes van al archivo abierto, un entorno de ejecución se guarda como uno nuevo; un nombre que ya existe se marca como **ya existe** y se omite |
+| **Playbooks**, **Archivos de variables**, **Flujos de trabajo** | Un archivo de tu ordenador como archivo nuevo, en la ruta que indiques, comprobada mientras la escribes. Un archivo de variables o de workflow debe ser YAML |
+| **Inventarios** | Un archivo YAML o INI como un nuevo [inventario local](#local-inventories): su `inventory.yaml` o `inventory.ini`, con el nombre que indiques, comprobado como lo comprueba **Nuevo inventario** |
+
+---
+
+## Restaurar una versión anterior
+
+Desde la 7.9.0 cada sección puede recuperar una versión anterior de lo que está abierto, en un solo diálogo.
+
+| Sección | Las versiones listadas |
+|---|---|
+| **Playbooks**, **Archivos de variables**, **Inventarios**, **Flujos de trabajo** | Un archivo de un repositorio: su historial de git, los últimos 30 commits, siguiendo sus renombrados. Un archivo local: una instantánea de cada guardado, el texto que reemplazó el guardado, las últimas 10 por archivo |
+| **Entornos de ejecución** | El historial de git del archivo que contiene la definición, y cada versión muestra la entrada de esa definición |
+| **Formularios**, **Categorías**, **Constantes** | Las copias de seguridad de la configuración, como antes (solo sin un repositorio de formularios, o con la configuración en la base de datos) |
+
+**Restaurar una versión anterior** lista las versiones, la más reciente primero. Una versión elegida muestra en qué se diferencia del texto abierto, bajo
+**Lo que cambia Restaurar**; **Restaurar** la pone en el editor, sin guardar, así que **Guardar** la conserva y **Revertir** la descarta. Una versión del archivo de un
+entorno de ejecución sin su entrada muestra el archivo entero, y no se puede restaurar. Las instantáneas locales se guardan en una
+carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+
+---
+
+## Inventarios locales
+
+Desde la 7.9.0 **Nuevo inventario** crea el inventario primero en la carpeta de inventarios locales, así que no hace falta ningún repositorio para empezar uno.
+
+Pide primero el nombre del inventario, comprobado mientras se escribe: letras, dígitos, puntos, guiones y guiones bajos, y que no exista ya un inventario con ese
+nombre. El inventario es entonces una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con su
+`inventory.yaml` y `group_vars/all.yaml`, y un formulario lo nombra con `inventory:` como cualquier otro.
+
+Su **Push**, naranja una vez guardado, lo guarda en git: cada repositorio de inventarios es un inventario, así que siempre va a un repositorio
+nuevo. Se abre el diálogo **Nuevo** de los repositorios, con el nombre del inventario y el uso **Inventarios** marcado; cuando el
+repositorio está clonado, el inventario pasa a él y se hace push. Esto necesita `allowInventoryDesign` y acceso a
+**Configuración > Conexiones > Repositorios**.
 
 ---
 

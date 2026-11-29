@@ -3,7 +3,7 @@ layout: default
 title: Configuração em git
 parent: Repositórios git
 nav_order: 5
-translated_from: 80e30306a069294520da314840328f669e2a2019
+translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
 ---
 
 # Configuração em git
@@ -25,18 +25,18 @@ Para administradores que querem as definições, os utilizadores e as ligações
 
 O passo **Utilização** de um repositório, no seu assistente e no separador **Utilização** da sua página, diz o que a aplicação tira dele.
 
-Os tipos estão agrupados sob seis títulos, cada um com o número de tipos que contém, por exemplo **Designer (6)**. Cada tipo tem
+Os tipos estão agrupados sob seis títulos, cada um com o número de tipos que contém, por exemplo **Designer (7)**. Cada tipo tem
 a sua própria caixa de verificação e uma linha curta que diz o que o repositório contém para ele; a caixa de um título marca ou desmarca
 todos os tipos desse título que podem ser marcados.
 
 | Título | Tipos de utilização (opção) |
 |---|---|
-| **Designer** | **Categorias** (`use_for_categories`), **Constantes** (`use_for_constants`), **Formulários** (`use_for_forms`), **Inventários** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`) |
+| **Designer** | **Categorias** (`use_for_categories`), **Constantes** (`use_for_constants`), **Formulários** (`use_for_forms`), **Inventários** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Ambientes de execução** (`use_for_rte`, a partir da 7.9.0) |
 | **Tarefas** | **Agendamentos** (`use_for_schedules`) |
 | **Sistema** | **Geral** (`use_for_general`) |
 | **Aparência** | **Predefinições** (`use_for_defaults`), **Logótipo** (`use_for_logo`), **Ícone** (`use_for_icon`), **Nome** (`use_for_name`), **Ligações** (`use_for_links`), **Etiquetas** (`use_for_labels`), **Anúncios** (`use_for_announcements`) |
 | **Acesso** | **Aviso legal** (`use_for_disclaimer`), **Utilizadores** (`use_for_users`), **Grupos** (`use_for_groups`), **Funções** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Ligações** | **Repositórios** (`use_for_repositories`), **Credenciais** (`use_for_credentials`), **Cofres de segredos** (`use_for_secret_stores`), **Bases de dados** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notificações** (`use_for_notifications`), **Assistente de chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
+| **Ligações** | **Repositórios** (`use_for_repositories`), **Credenciais** (`use_for_credentials`), **Cofres de segredos** (`use_for_secret_stores`), **Registos** (`use_for_registries`, a partir da 7.9.0), **Bases de dados** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notificações** (`use_for_notifications`), **Assistente de chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formulários**, **Inventários**, **Playbooks** e **Workflows** podem ser marcados em vários repositórios. Um formulário executa os
 playbooks do primeiro repositório de **Playbooks**, a menos que indique o seu com `playbookRepository`. Cada um dos outros tipos pertence a um repositório no
@@ -73,8 +73,10 @@ usado fica intocada, com uma indicação na saída do pull.
 
 Estas três mantêm o formato do `config.yaml`, agora cada uma sob a sua própria chave, num tipo de utilização próprio (um repositório cada).
 
-Cada uma é lida do ficheiro do seu repositório que dá a sua chave no nível de topo, com qualquer nome e em qualquer pasta; um ficheiro pode dar
-as três. Quando nenhum ficheiro a dá, o `config.yaml` do repositório continua a ser lido, com as suas chaves simples `roles:`, `categories:` e
+Cada uma é lida dos ficheiros do seu repositório que dão a sua chave no nível de topo, com qualquer nome e em qualquer pasta; um ficheiro pode dar
+as três. Cada uma pode estar repartida por vários ficheiros, cada função, categoria ou constante dada uma só vez: o Designer mostra os ficheiros das
+categorias e das constantes ao lado dos seus editores, onde se adiciona uma pasta ou um ficheiro e se elimina um. Sem um
+repositório, os seus ficheiros vão para a pasta local de formulários. Quando nenhum ficheiro a dá, o `config.yaml` do repositório continua a ser lido, com as suas chaves simples `roles:`, `categories:` e
 `constants:`: isto é obsoleto desde a 7.8.0 e já não é lido na 8.0, e o registo do servidor, a saída do pull e a página do
 repositório indicam-no. Mova cada chave para um ficheiro próprio, por exemplo `roles.yaml` com `controller_roles:`.
 
@@ -380,6 +382,24 @@ controller_databases:
 
 Remover a entrada de uma credencial enquanto algo ainda a usa é recusado, o que é dito na saída do pull.
 
+### Registos
+
+A partir da 7.9.0 os [registos](../registries.html) são uma lista `controller_registries:`, cada um indicando a sua credencial, do tipo registry.
+
+```yaml
+controller_registries:
+  - name: ghcr
+    description: The team's images
+    url: ghcr.io/myorg
+    credential: ghcr-login
+  - name: lab
+    url: registry.lab.example.com:5000
+    tls_verify: false
+```
+
+O `url` de um registo é o seu host, com a sua porta e o seu caminho, se os houver. A sua `credential` omite-se para um registo público, e `tls_verify`
+está ligado salvo indicação em contrário. Uma entrada ainda nomeada por um ambiente de execução (`registry: { name: ghcr }`) não pode ser removida.
+
 ### Runners
 
 Um runner indica a sua credencial, do tipo do runner, e fica à espera enquanto ela falta.
@@ -396,6 +416,13 @@ controller_runners:
 ```
 
 Um runner que um RTE registou por si, ou um que aguarda aprovação, fica na aplicação.
+
+### Desligado
+
+A partir da 7.9.0 uma entrada de um repositório, de uma credencial, de um cofre de segredos, de uma base de dados ou de um registo que está desligada diz `enabled: false`.
+
+A aplicação escreve-o só para uma que está desligada, e uma entrada sem ele está ligada. Consulte
+[Desativar um repositório](adding.html#turning-a-repository-off) e [Desativar uma credencial](../credentials.html#turning-a-credential-off).
 
 ### SSH
 

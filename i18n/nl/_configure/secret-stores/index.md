@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
+translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
 ---
 
 # Secret stores
@@ -57,6 +57,7 @@ Vanaf 7.3.0 kan alleen een admin een store toevoegen, wijzigen of verwijderen, o
 | Referentie | Hoe en waar de store zich aanmeldt: een referentie uit [Verbindingen > Inloggegevens](../credentials.html), in de stap **Referenties**, van het type **HashiCorp Vault** (het token en het adres) of **CyberArk**. Ze bevat de basis-URL, bijv. `https://vault.example.com:8200`, en de TLS-instellingen: certificaatcontrole overslaan, of een CA-bundel in PEM voor een private CA. Ze kan zelf niet uit een secret store lezen. |
 | Cache (seconden) | Hoe lang een gelezen geheim wordt hergebruikt. `0` leest het bij elk gebruik. Standaard 60. |
 | Extra opties (JSON) | Opties die specifiek zijn voor het type, als JSON-object. |
+| Ingeschakeld | Vanaf 7.9.0, standaard aan: uitgeschakeld wordt de store niets gevraagd, zie [Een store uitschakelen](#turning-a-store-off). |
 
 Tot en met 7.2.0 waren het adres, het token en de TLS-instellingen velden van de store. De upgrade naar 7.3.0 verplaatst ze naar zijn
 referentie, met de naam `<store>-token` (of `<store>-appid` voor CyberArk), zie [Adressen in referenties](../credentials/types.html#addresses-in-credentials).
@@ -70,6 +71,17 @@ Elke secret manager heeft een eigen pagina:
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | KV v1 en v2 met tokenauthenticatie, en dynamische databasereferenties |
 | [CyberArk](cyberark.html) | De Central Credential Provider (CCP) van de Application Access Manager van CyberArk |
+
+---
+
+## Een store uitschakelen
+
+Vanaf 7.9.0 blijft een uitgeschakelde store met zijn instellingen bewaard, maar wordt hem niets gevraagd tot hij weer is ingeschakeld.
+
+Schakel hem uit met **Uitschakelen** in het rijmenu, meteen, of met de schakelaar **Ingeschakeld** aan het eind van **Details** van zijn pagina, die door
+**Opslaan** wordt weggeschreven. Zolang hij uit staat, worden de referenties die erin bewaard zijn niet opgelost: elk gebruik ervan wordt geweigerd, met de melding
+`The secret store '<name>' is disabled`, en zijn **Verbinding testen** ook. De [configuratie-seed](../seed/) en de
+`controller_secret_stores:`-items van een repository nemen `enabled: false` aan voor een store die uit staat.
 
 ---
 

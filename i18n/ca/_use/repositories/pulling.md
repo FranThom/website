@@ -3,7 +3,7 @@ layout: default
 title: Fer pull dels canvis
 parent: Repositoris Git
 nav_order: 3
-translated_from: 76e0278523049a24fef4c509a02082c3405cfa5b
+translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
 ---
 
 # Fer pull dels canvis
@@ -19,14 +19,15 @@ Pulls programats, manuals i per API, i els canvis locals
 
 ## Fer pull dels canvis
 
-Es fa pull d'un repositori segons la seva programació, en arrencar, des de la pàgina o a través de l'API; no hi ha cap punt final de webhook.
+Es fa pull d'un repositori segons la seva programació, en arrencar, des de la pàgina o a través de l'API; no hi ha cap punt final de webhook. Des de la 7.9.0 un
+repositori desactivat no se'n fa pull per cap d'ells (vegeu [Desactivar un repositori](adding.html#turning-a-repository-off)).
 
 | Disparador | Com |
 |---|---|
 | Programació | **Activa el pull programat** i una **Programació del pull**, per exemple `0 * * * *` per a cada hora |
 | Arrencada | **Fes pull en iniciar l'aplicació** clona el repositori, o en fa pull quan ja està clonat |
 | Pàgina de configuració | **Pull** al menú de la fila, o **Pull de tots** a sobre de la llista (al costat, des de la 7.7.0, **Push de tots** fa push de cada repositori amb canvis encara sense enviar) |
-| Dissenyador | **Carrega (repositori)**, que fa pull dels repositoris de formularis i recarrega el dissenyador; obtenir el bloqueig del dissenyador també fa primer pull de tots els repositoris de formularis |
+| Dissenyador | **Carrega (repositori)**, el botó Torna a carregar de Formularis, Categories i Constants, que fa pull dels repositoris de formularis i recarrega el dissenyador; obtenir el bloqueig del dissenyador també fa primer pull de tots els repositoris de formularis |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` o `showConnectionsSettings`) o `POST /api/v2/forms-repos/pull/<name>` (vegeu més avall) |
 
 ### Pull des d'un pipeline o un webhook

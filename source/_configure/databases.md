@@ -61,6 +61,17 @@ unchanged (see [Databases in forms](databases/in-forms.html)).
 
 ---
 
+## Turning a database off
+
+From 7.9.0 a database has an **Enabled** switch, on by default: turned off, it is kept as it is, but no form queries it.
+
+Turn it off with **Disable** in its row menu, at once, or with the **Enabled** switch at the end of its **Details** tab, written by
+**Save**. While it is off, a field whose `dbConfig` names it fails, saying `The database '<name>' is disabled`, and so does its
+**Test connection**. A credential of the same name is not taken in its place. The [config seed](seed/) and a repository's
+`controller_databases:` entries take `enabled: false` for one that is off.
+
+---
+
 ## Upgrading to 7.5.0
 
 The upgrade fills **Connections > Databases** once, so the forms you have keep working without a change.

@@ -3,7 +3,7 @@ layout: default
 title: "De pagina van een database"
 parent: Databases
 nav_order: 2
-translated_from: b027ce5ca33397772148bb221bd9eaab4984f276
+translated_from: 2c331093784c6244007dfa7aa3aa2c5679380a86
 ---
 
 # De pagina van een database
@@ -23,7 +23,7 @@ De pagina van een database toont de stappen van zijn dialoogvenster als tabblade
 
 | Tabblad | Wat het bevat |
 |---|---|
-| Details | De **Naam**, die de `dbConfig` van een veld opgeeft, en de **Beschrijving** |
+| Details | De **Naam**, die de `dbConfig` van een veld opgeeft, de **Beschrijving**, en vanaf 7.9.0 **Ingeschakeld**, weggeschreven door **Opslaan** |
 | Referenties | De **Inloggegevens** waarmee hij verbinding maakt, een referentie uit Verbindingen > Inloggegevens van het type **Database**, die het databasetype, de host, de poort, de database, TLS en de aanmelding bevat |
 | Gebruikt door | De formulieren die hem bevragen, met het aantal op het tabblad, zie [Gebruikt door](#used-by) |
 
@@ -55,7 +55,7 @@ verbinding met dezelfde referentie, dus beide worden getoond. Als er geen is, ze
 De knoppen rechtsboven werken op de database zoals hij is opgeslagen.
 
 **Verbinding testen** maakt verbinding met zijn referentie, voert de kleinste query van zijn databasetype uit, en zegt het in een bericht,
-**&lt;name&gt; verbinding ok**, of waarom het mislukte. Het is dezelfde test als **Verbinding testen** van de referentie zelf.
+**&lt;name&gt; verbinding ok**, of waarom het mislukte. Het is dezelfde test als **Verbinding testen** van de referentie zelf. Een uitgeschakelde database wordt niet getest: de melding zegt dat ze is uitgeschakeld.
 
 **Verwijderen** vraagt eerst, verwijdert dan de database en gaat terug naar de lijst. Zijn referentie blijft onder **Verbindingen > Inloggegevens**.
 Ernaast slaat **Opslaan** de tabbladen Details en Referenties op.

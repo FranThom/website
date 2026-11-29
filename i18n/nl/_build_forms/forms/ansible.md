@@ -3,7 +3,7 @@ layout: default
 title: Ansible-formulieren
 parent: Formulieren
 nav_order: 2
-translated_from: 9ddbe366d28db1f9e009d33eb7358354339a5f77
+translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
 ---
 
 # Ansible-formulieren
@@ -45,6 +45,39 @@ Zonder deze sleutel draait het playbook zoals voorheen uit de eerste repository 
 `playbookRepository: __self__` noemt de repository waaruit het formulier zelf wordt gelezen, zodat een formulier dat bij zijn
 playbook staat zijn repository nooit noemt. Een formulier in geen enkele repository (de lokale formulierenmap) kan het niet
 gebruiken: zijn start wordt geweigerd. Zie [De repository waarin het formulier staat](../repositories/ansible-layout.html#the-repository-the-form-is-in).
+
+Sinds 7.8.0 ontvangt het playbook de naam van het formulier dat het startte als extravar `__formname__`, zodat een playbook dat door
+meerdere formulieren wordt gedeeld kan zien vanuit welk formulier het is gestart. De naam is gereserveerd: geen veld van een formulier mag zo heten.
+
+---
+
+## Zijn runtime-omgeving
+
+Sinds 7.9.0 mag een ansible-formulier met `executionEnvironment` (**Runtime-omgeving** in de Designer) het image noemen waarin zijn jobs draaien.
+
+Het neemt een van deze namen, die het dropdownmenu van de Designer aanbiedt:
+
+| Naam | Het image |
+|---|---|
+| `rte-full`, `rte-core` | Het gepubliceerde [RTE-image](../rte/images.html) van de hoofdrelease van de app, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| Een runtime-omgeving van de Designer | Het image van haar laatste geslaagde build, gepulld uit haar [registry](../registries.html) met de login van die registry |
+
+```yaml
+name: Create a volume
+type: ansible
+playbook: netapp/create-volume.yml
+runner: zone-a
+executionEnvironment: rte-netapp
+```
+
+Het vraagt een runner die elke job in een eigen container draait, de [RTE Runner](../rte/runner/) in Go. Een Node-RTE draait elke
+job in zijn eigen image: een job die daar een image noemt mislukt en zegt dat, en onder het veld waarschuwt de Designer
+`Runner <name> runs every job in its own image: name a runner written in Go.` Een naam die geen image is waarin een job mag draaien, zoals een
+runtime-omgeving die nooit is gebouwd, laat de job ook mislukken.
+
+Zonder deze sleutel draait de job in het **Standaardimage** van de runner, ingesteld op het RTE-tabblad van [zijn pagina](../runners/runner-page.html#an-rtes-settings),
+anders in de eigen `RTE_IMAGE` van de Runner. De pagina van de job toont het image waarin hij draaide, als **Image**. Een veld met de naam
+`__executionEnvironment__` stelt het in bij het starten, en een ansible-stap van een [multistep-formulier](multistep.html) mag zijn eigen noemen.
 
 ---
 

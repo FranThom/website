@@ -3,7 +3,7 @@ layout: default
 title: "La página de una credencial"
 parent: Credenciales
 nav_order: 3
-translated_from: e6bb8581b39ffc997504889b1b6e8d245cd51d13
+translated_from: 131e4170dbd8383291c1d849a7659eab851ae162
 ---
 
 # La página de una credencial
@@ -16,11 +16,11 @@ La página de una credencial muestra los pasos de su diálogo como pestañas, m�
 
 | Pestaña | Qué contiene |
 |---|---|
-| Detalles | Nombre y descripción. |
+| Detalles | Nombre y descripción, y desde la 7.9.0 el interruptor **Habilitado** al final, que escribe **Guardar** (consulta [Desactivar una credencial](../credentials.html#turning-a-credential-off)). |
 | Tipo | Para qué sirve la credencial. |
 | Acceso | Todos los campos de su tipo, como en el paso **Acceso** del diálogo: el usuario, la contraseña y dónde inicia sesión (host y puerto, la base de datos, el servidor de correo, los servidores del directorio, el inquilino o el emisor, la dirección del servidor y su TLS). El AppID, el certificado de cliente y la clave de una credencial CyberArk. Desde la 7.6.0, la opción de cómo inicia sesión, y la clave privada y la frase de contraseña de una credencial SSH. |
 | Almacén | Base de datos o Almacén de secretos, y el almacén y la referencia. No para CyberArk ni HashiCorp Vault. |
-| Usado por | Todo lo que nombra esta credencial: almacenes de secretos, canales de notificación, repositorios, directorios LDAP, proveedores SSO, runners, [bases de datos](../databases.html) (desde la 7.5.0), el asistente de chat, formularios y los workflows del diseñador. Una fila lo abre. |
+| Usado por | Todo lo que nombra esta credencial: almacenes de secretos, canales de notificación, repositorios, directorios LDAP, proveedores SSO, runners, [bases de datos](../databases.html) (desde la 7.5.0), [registros](../registries.html) (desde la 7.9.0), el asistente de chat, formularios y los workflows del diseñador. Una fila lo abre. |
 
 La contraseña se escribe en la pestaña **Acceso** y nunca se vuelve a mostrar una vez guardada: si se deja vacía, se mantiene la guardada. Lo mismo
 vale para la clave de cliente de una credencial CyberArk y, desde la 7.6.0, para la clave privada y la frase de contraseña de una credencial SSH.

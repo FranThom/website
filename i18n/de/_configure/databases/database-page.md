@@ -3,7 +3,7 @@ layout: default
 title: Die Seite einer Datenbank
 parent: Datenbanken
 nav_order: 2
-translated_from: b027ce5ca33397772148bb221bd9eaab4984f276
+translated_from: 2c331093784c6244007dfa7aa3aa2c5679380a86
 ---
 
 # Die Seite einer Datenbank
@@ -23,7 +23,7 @@ Die Seite einer Datenbank zeigt die Schritte ihres Dialogs als Tabs, dazu die Fo
 
 | Tab | Was er enthält |
 |---|---|
-| Details | Den **Namen**, den die `dbConfig` eines Feldes angibt, und die **Beschreibung** |
+| Details | Den **Namen**, den die `dbConfig` eines Feldes angibt, die **Beschreibung** und ab 7.9.0 **Aktiviert**, geschrieben mit **Speichern** |
 | Anmeldedaten | Die **Anmeldedaten**, mit denen sie sich verbindet, Anmeldedaten aus Verbindungen > Anmeldedaten vom Typ **Datenbank**, die ihren Datenbanktyp, Host, Port, Datenbank, TLS und Anmeldung enthalten |
 | Verwendet von | Die Formulare, die sie abfragen, mit der Anzahl auf dem Tab, siehe [Verwendet von](#used-by) |
 
@@ -55,7 +55,7 @@ mit denselben Anmeldedaten, daher werden beide aufgelistet. Gibt es keines, zeig
 Die Schaltflächen oben rechts wirken auf die Datenbank, wie sie gespeichert ist.
 
 **Verbindung testen** verbindet sich mit ihren Anmeldedaten, führt die kleinste Abfrage ihres Datenbanktyps aus und sagt das dann in einer Meldung,
-**&lt;name&gt; connection ok**, oder warum es fehlschlug. Es ist derselbe Test wie **Verbindung testen** der Anmeldedaten selbst.
+**&lt;name&gt; connection ok**, oder warum es fehlschlug. Es ist derselbe Test wie **Verbindung testen** der Anmeldedaten selbst. Eine ausgeschaltete Datenbank wird nicht getestet: Die Meldung sagt, dass sie deaktiviert ist.
 
 **Löschen** fragt zuerst nach, löscht dann die Datenbank und kehrt zur Liste zurück. Ihre Anmeldedaten bleiben unter **Verbindungen > Anmeldedaten**.
 Daneben speichert **Speichern** die Tabs Details und Anmeldedaten.

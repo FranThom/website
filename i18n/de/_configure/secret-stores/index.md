@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
+translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
 ---
 
 # Secret Stores
@@ -57,6 +57,7 @@ Ab 7.3.0 kann nur ein Admin einen Store hinzufügen, ändern oder löschen, da s
 | Anmeldeinformation | Wie und wo sich der Store anmeldet: Anmeldedaten aus [Verbindungen > Anmeldedaten](../credentials.html), im Schritt **Anmeldedaten**, vom Typ **HashiCorp Vault** (Token und Adresse) oder **CyberArk**. Sie enthalten die Basis-URL, z. B. `https://vault.example.com:8200`, und die TLS-Einstellungen: Zertifikatsprüfung überspringen oder ein CA-Bundle in PEM für eine private CA. Sie können selbst nicht aus einem Secret Store lesen. |
 | Cache (Sekunden) | Wie lange ein gelesenes Secret wiederverwendet wird. `0` liest es bei jeder Verwendung. Standard 60. |
 | Zusätzliche Optionen (JSON) | Typspezifische Optionen als JSON-Objekt. |
+| Aktiviert | Ab 7.9.0, standardmäßig an: Ausgeschaltet wird der Store nichts gefragt, siehe [Einen Store ausschalten](#turning-a-store-off). |
 
 Bis 7.2.0 waren Adresse, Token und TLS-Einstellungen Felder des Stores. Das Upgrade auf 7.3.0 verschiebt sie in seine
 Anmeldedaten namens `<store>-token` (oder `<store>-appid` bei CyberArk), siehe [Adressen in Anmeldedaten](../credentials/types.html#addresses-in-credentials).
@@ -70,6 +71,17 @@ Jeder Secret Manager hat eine eigene Seite:
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | KV v1 und v2 mit Token-Authentifizierung sowie dynamische Datenbank-Anmeldedaten |
 | [CyberArk](cyberark.html) | Der Central Credential Provider (CCP) des Application Access Manager von CyberArk |
+
+---
+
+## Einen Store ausschalten
+
+Ab 7.9.0 bleibt ein ausgeschalteter Store mit seinen Einstellungen erhalten, wird aber nichts gefragt, bis er wieder eingeschaltet wird.
+
+Schalten Sie ihn mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Schalter **Aktiviert** am Ende der **Details** seiner Seite, der erst mit
+**Speichern** geschrieben wird. Solange er aus ist, lösen sich die darin gehaltenen Anmeldedaten nicht auf: Jede Verwendung wird abgelehnt mit der Meldung
+`The secret store '<name>' is disabled`, ebenso sein **Verbindung testen**. Der [Config-Seed](../seed/) und die Einträge
+`controller_secret_stores:` eines Repositorys nehmen `enabled: false` für einen ausgeschalteten Store.
 
 ---
 

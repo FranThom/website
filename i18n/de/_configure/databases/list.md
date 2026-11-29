@@ -3,7 +3,7 @@ layout: default
 title: Die Seite Datenbanken
 parent: Datenbanken
 nav_order: 1
-translated_from: 66ffec0a34395642b0208e81078dbc725bdc7123
+translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
 ---
 
 # Die Seite Datenbanken
@@ -23,9 +23,10 @@ Die Seite unter **Verbindungen > Datenbanken** listet jede Datenbank mit diesen 
 
 | Spalte | Bedeutung |
 |---|---|
+| Aktiviert | Ab 7.9.0, ob Formulare sie abfragen dürfen, siehe [Eine Datenbank ausschalten](../databases.html#turning-a-database-off) |
 | Name | Wie Formulare auf sie verweisen, mit `dbConfig: <name>` |
+| Typ | Der Datenbanktyp ihrer Anmeldedaten: MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB |
 | Beschreibung | Wofür sie ist |
-| Datenbanktyp | Der ihrer Anmeldedaten: MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB |
 | Datenbank | Die Datenbank, die ihre Anmeldedaten öffnen |
 
 **Spalten** fügt zwei weitere hinzu, standardmäßig aus: **Host**, wohin sich ihre Anmeldedaten verbinden, mit dem Port, wenn es einen gibt, und **Verwendet von**,
@@ -58,6 +59,7 @@ Eine Zeile öffnet die eigene Seite der Datenbank, und ihr Menü bietet:
 |---|---|
 | Bearbeiten | Öffnet ihre Seite |
 | Verbindung testen | Verbindet sich mit ihren Anmeldedaten, führt die kleinste Abfrage ihres Datenbanktyps aus und meldet, ob es funktioniert hat |
+| Aktivieren oder Deaktivieren | Schaltet sie sofort ein oder aus, je nachdem, was zutrifft (ab 7.9.0) |
 | Löschen | Löscht die Datenbank nach einer Bestätigung. Ihre Anmeldedaten bleiben |
 
 Das Löschen einer Datenbank, die Formulare noch nennen, lässt deren Abfragen fehlschlagen, es sei denn, es bleiben Anmeldedaten mit demselben Namen,

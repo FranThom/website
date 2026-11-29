@@ -3,7 +3,7 @@ layout: default
 title: "De pagina van een runner"
 parent: Runners
 nav_order: 4
-translated_from: b7be7b15d86552e32ee2c296d4d14f2f49d39846
+translated_from: 7529c6f19da8c435c22a03d888221a6b301277ee
 ---
 
 # De pagina van een runner
@@ -25,7 +25,7 @@ De pagina van een runner toont de stappen van zijn dialoogvenster als tabbladen,
 |---|---|
 | Details | De naam en beschrijving, de schakelaar **Standaard** en de schakelaar **Ingeschakeld**, hetzelfde voor elk type runner |
 | Type | Het product, zoals in het dialoogvenster. Voor een RTE ook de **Modus**: **Database (verouderd)**, **Inkomend** of **Uitgaand**, de `RTE_MODE` waarmee zijn RTE draait (zie [Modi](../rte/modes.html)) |
-| RTE | Alleen voor een RTE: de **Modus** in woorden en, in een socketmodus, de **Verbinding** en de instellingen (zie [De instellingen van een RTE](#an-rtes-settings)) |
+| RTE | Alleen voor een RTE: de **Modus** in woorden en, in een socketmodus, de **Verbinding** de instellingen (zie [De instellingen van een RTE](#an-rtes-settings)) en, voor een RTE Runner, het **Standaardimage** |
 | Referenties | De **Referentie** waarmee hij zich aanmeldt, een referentie uit Verbindingen > Inloggegevens van het type van de runner, die het token of de aanmelding en het adres van de server bevat. Die van een RTE bevat zijn `RTE_TOKEN`, en het adres van de RTE tenzij hij uitgaand is. **Project** voor Semaphore, Rundeck en Jenkins |
 | Formulieren | De formulieren die erop draaien, en hoe: **Noemt hem** of **Als standaardrunner**. Een rij opent het formulier |
 | Jobs | De laatste 100 jobs die erop draaiden, met hun status, start, einde en duur. Een rij opent de job |
@@ -33,7 +33,7 @@ De pagina van een runner toont de stappen van zijn dialoogvenster als tabbladen,
 Elk tabblad heeft een eigen adres, zoals `/settings/runners/<id>/rte`, zodat een link of een bladwijzer het opent. Een runner zonder dat tabblad opent op
 Details.
 
-De twee schakelaars van het tabblad Details worden meteen opgeslagen. **Standaard** maakt de runner de standaard van zijn type; hij wordt uitgezet door
+De twee schakelaars van het tabblad Details zijn velden als de andere, weggeschreven door **Opslaan**. **Standaard** maakt de runner de standaard van zijn type; hij wordt uitgezet door
 een andere runner de standaard te maken. **Ingeschakeld** schakelt de runner in of uit: uitgeschakeld gaat er geen job naartoe, ook niet als standaard van zijn type (zie
 [Standaard en Ingeschakeld](list.html#default-and-enabled)).
 
@@ -69,6 +69,12 @@ wanneer die verbinding maakt en telkens wanneer ze worden opgeslagen, en de RTE 
 volgende job. De RTE bewaart ze alleen in het geheugen en schrijft geen bestand: na een herstart krijgt hij ze opnieuw als hij verbinding maakt, vóór zijn eerste job.
 
 Een RTE in databasemodus (verouderd) heeft geen socket: hij leest deze instellingen uit zijn eigen variabelen, en het tabblad vermeldt dat.
+
+**Standaardimage.** Vanaf 7.9.0 heeft een verbonden [RTE Runner](../rte/runner/), die elke job in een eigen container draait, een **Standaardimage**
+op dit tabblad: het image waarin zijn jobs draaien als hun formulier er geen noemt. Het biedt `rte-full`, `rte-core` en de runtime-omgevingen
+van de Designer met een geslaagde build. Blijft het op **Zijn eigen image (RTE_IMAGE)**, dan draaien de jobs in de `RTE_IMAGE` van de Runner. Een formulier noemt
+zijn eigen image met `executionEnvironment` (zie [Zijn runtime-omgeving](../forms/ansible.html#its-runtime-environment)). Een Node-RTE draait
+elke job in zijn eigen image, dus zijn tabblad heeft dat veld niet.
 
 ---
 

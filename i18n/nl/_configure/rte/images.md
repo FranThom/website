@@ -3,7 +3,7 @@ layout: default
 title: Images
 parent: RTE
 nav_order: 1
-translated_from: 793f1c4efa7fb085bdd4b1551161e3b57b52ff12
+translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
 ---
 
 # RTE-images
@@ -89,7 +89,7 @@ runner_rte:
     os_packages:
       - sshpass
     registry:
-      credential: ghcr
+      name: ghcr
       path: af/rte-netapp
       tag: app
     sbom: true
@@ -108,12 +108,15 @@ Elke sleutel behalve de naam mag ontbreken; de werkbalk van het tabblad **YAML**
 | `ansible_collections` | De collections, elk met zijn `name` (namespace.name) en een optionele `version`; de nieuwste als die ontbreekt. Wat elke collection zelf nodig heeft, zijn `requirements.txt` en `bindep.txt` (of zijn `meta/execution-environment.yml`), wordt ermee geïnstalleerd, zoals ansible-builder doet |
 | `python_packages` | Python-pakketten, als regels van een `requirements.txt` |
 | `os_packages` | Pakketten van Debian 13 (trixie) |
-| `registry` | `credential`: inloggegevens van het type **Container-registry**, met het adres en de login van de registry; `path`: het pad van het image daarin, zijn naam als het ontbreekt; `tag`: `app`, de release van de app (`7.9.0`), zodat een nieuwe build elke upgrade volgt, of een eigen tag |
+| `registry` | `name`: een registry uit [Verbindingen > Registries](../registries.html), met haar adres, haar TLS-controle en haar login; `path`: het pad van het image daarin, zijn naam als het ontbreekt; `tag`: `app`, de release van de app (`7.9.0`), zodat een nieuwe build elke upgrade volgt, of een eigen tag |
 | `sbom` | `true` voegt een software-stuklijst (SBOM) aan het image toe |
 | `sign` | `credential`: inloggegevens van het type **Ondertekeningssleutel**, waarmee de builder het image ondertekent met cosign 3; controleer het met `cosign verify --key <publieke sleutel>` van cosign 3 (cosign 2 leest zijn handtekeningen niet) |
 
 Elke runtime-omgeving wordt gebouwd op `ansibleforms-rte-base` van de release van de app, dus een met de tag `app` waarvan het image voor een oudere
 release is gebouwd, wordt als zodanig getoond op de pagina **Runtime-omgevingen**, met **Opnieuw bouwen**.
+
+Een formulier draait zijn jobs in een runtime-omgeving met een geslaagde build door haar te noemen, `executionEnvironment: rte-netapp`, op een runner
+die elke job in een eigen container draait (zie [Zijn runtime-omgeving](../forms/ansible.html#its-runtime-environment)).
 
 ---
 

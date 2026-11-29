@@ -3,7 +3,7 @@ layout: default
 title: Formularze Ansible
 parent: Formularze
 nav_order: 2
-translated_from: 9ddbe366d28db1f9e009d33eb7358354339a5f77
+translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
 ---
 
 # Formularze Ansible
@@ -45,6 +45,39 @@ z katalogu głównego), jak wcześniej. Z nim playbook działa z katalogu głów
 `playbookRepository: __self__` wskazuje repozytorium, z którego czytany jest sam formularz, więc formularz trzymany razem ze
 swoim playbookiem nigdy nie podaje nazwy repozytorium. Formularz spoza repozytoriów (z lokalnego folderu formularzy) nie może
 go użyć: jego uruchomienie jest odrzucane. Zobacz [Repozytorium, w którym jest formularz](../repositories/ansible-layout.html#the-repository-the-form-is-in).
+
+Od wersji 7.8.0 playbook otrzymuje nazwę formularza, który go uruchomił, jako extravar `__formname__`, więc playbook współdzielony
+przez kilka formularzy może rozpoznać, z którego został uruchomiony. Nazwa jest zarezerwowana: żadne pole formularza nie może jej przyjąć.
+
+---
+
+## Środowisko uruchomieniowe
+
+Od wersji 7.9.0 formularz ansible może wskazać obraz, w którym działają jego zadania, przez `executionEnvironment` (**Środowisko uruchomieniowe** w Projektancie).
+
+Przyjmuje jedną z tych nazw, które oferuje lista rozwijana Projektanta:
+
+| Nazwa | Obraz |
+|---|---|
+| `rte-full`, `rte-core` | Opublikowany [obraz RTE](../rte/images.html) głównego wydania aplikacji, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| Środowisko uruchomieniowe Projektanta | Obraz jego ostatniego udanego builda, pobrany z jego [rejestru](../registries.html) z logowaniem tego rejestru |
+
+```yaml
+name: Create a volume
+type: ansible
+playbook: netapp/create-volume.yml
+runner: zone-a
+executionEnvironment: rte-netapp
+```
+
+Wymaga runnera, który uruchamia każde zadanie w osobnym kontenerze, czyli [RTE Runnera](../rte/runner/) napisanego w Go. Node RTE uruchamia każde
+zadanie we własnym obrazie: zadanie, które tam wskazuje obraz, kończy się błędem z tą informacją, a pod polem Projektant ostrzega
+`Runner <name> runs every job in its own image: name a runner written in Go.` Nazwa, która nie jest obrazem, w którym zadanie może działać, np.
+środowisko uruchomieniowe, którego nigdy nie zbudowano, też kończy zadanie błędem.
+
+Bez niego zadanie działa w **Obrazie domyślnym** runnera, ustawionym na karcie RTE [jego strony](../runners/runner-page.html#an-rtes-settings),
+a w przeciwnym razie we własnym `RTE_IMAGE` Runnera. Strona zadania pokazuje obraz, w którym działało, jako **Obraz**. Pole o nazwie
+`__executionEnvironment__` ustawia go przy uruchomieniu, a krok ansible [formularza wieloetapowego](multistep.html) może wskazać własny.
 
 ---
 

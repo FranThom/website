@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
+translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
 ---
 
 # Cofres de segredos
@@ -57,6 +57,7 @@ A partir da 7.3.0, só um admin pode adicionar, alterar ou eliminar um cofre, j�
 | Credencial | Como e onde o cofre inicia sessão: uma credencial de [Ligações > Credenciais](../credentials.html), no passo **Credenciais**, do tipo **HashiCorp Vault** (o seu token e endereço) ou **CyberArk**. Contém o URL base, ex. `https://vault.example.com:8200`, e as definições de TLS: ignorar a verificação do certificado, ou um CA bundle em PEM para uma CA privada. Ela própria não pode ler de um cofre de segredos. |
 | Cache (segundos) | Durante quanto tempo um segredo lido é reutilizado. `0` lê-o em cada utilização. Predefinição 60. |
 | Opções extra (JSON) | Opções específicas do tipo, como objeto JSON. |
+| Ativado | A partir da 7.9.0, ligado por predefinição: desligado, nada é pedido ao cofre, consulte [Desativar um cofre](#turning-a-store-off). |
 
 Até à 7.2.0, o endereço, o token e as definições de TLS eram campos do cofre. A atualização para a 7.3.0 move-os para a sua
 credencial, chamada `<store>-token` (ou `<store>-appid` para CyberArk), consulte [Endereços nas credenciais](../credentials/types.html#addresses-in-credentials).
@@ -70,6 +71,17 @@ Cada gestor de segredos tem uma página própria:
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | KV v1 e v2 com autenticação por token, e credenciais dinâmicas de base de dados |
 | [CyberArk](cyberark.html) | O Central Credential Provider (CCP) do Application Access Manager da CyberArk |
+
+---
+
+## Desativar um cofre
+
+A partir da 7.9.0 um cofre desligado mantém-se com as suas definições, mas nada lhe é pedido até ser ligado de novo.
+
+Desligue-o com **Desativar** no menu da sua linha, de imediato, ou com o interruptor **Ativado** no fim dos **Detalhes** da sua página, escrito por
+**Guardar**. Enquanto está desligado, as credenciais nele guardadas não se resolvem: cada uso de uma é recusado, dizendo
+`The secret store '<name>' is disabled`, tal como o **Testar ligação** do cofre. O [seed de configuração](../seed/) e as entradas
+`controller_secret_stores:` de um repositório aceitam `enabled: false` para um que esteja desligado.
 
 ---
 

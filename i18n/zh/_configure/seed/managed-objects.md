@@ -3,7 +3,7 @@ layout: default
 title: 托管对象
 parent: 配置种子
 nav_order: 2
-translated_from: b007fcc08a96c4035422a238ae335bf4eedd48c5
+translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
 ---
 
 # 托管对象
@@ -51,7 +51,7 @@ Config seed failed, refusing to start: Seed file validation failed: /settings mu
 
 ## 托管对象
 
-列表部分（`runners`、`secret_stores`、`credentials`、`databases`、`sso`、`repositories`、`syslog`、
+列表部分（`runners`、`secret_stores`、`credentials`、`registries`、`databases`、`sso`、`repositories`、`syslog`、
 `notifications` 和 `labels`）或单行部分中来自种子的对象会被标记为 **托管**：
 
 - 它在 **每次** 启动时都会被强制应用，因此文件始终是权威来源。

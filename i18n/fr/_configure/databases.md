@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 7c14f8dd95d2314974c54a3f2c5aba279410d822
+translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
 ---
 
 # Bases de données
@@ -59,6 +59,17 @@ Un champ interroge une base de données en la nommant dans `dbConfig` :
 
 Un nom qui n'est pas une base de données est cherché comme un identifiant de type base de données, comme avant la 7.5.0, si bien que les
 anciens formulaires fonctionnent toujours sans changement (voir [Les bases de données dans les formulaires](databases/in-forms.html)).
+
+---
+
+## Désactiver une base de données
+
+Depuis la 7.9.0, une base de données a un interrupteur **Activé**, activé par défaut : désactivée, elle est conservée telle quelle, mais aucun formulaire ne l'interroge.
+
+Désactivez-la avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin de son onglet **Détails**, écrit par
+**Enregistrer**. Tant qu'elle est désactivée, un champ dont le `dbConfig` la nomme échoue, avec `The database '<name>' is disabled`, de même que son
+**Tester la connexion**. Un identifiant du même nom n'est pas pris à sa place. Le [seed de configuration](seed/) et les entrées
+`controller_databases:` d'un dépôt acceptent `enabled: false` pour une base désactivée.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: A página de credenciais
 parent: Credenciais
 nav_order: 2
-translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
+translated_from: aa68232349365393d17bfc76430b02ef48a31914
 ---
 
 # A página de credenciais
@@ -12,20 +12,20 @@ translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
 A lista de credenciais, e a caixa de diálogo que adiciona uma
 {: .fs-6 .fw-300 }
 
-A página em **Ligações > Credenciais** lista todas as credenciais com o seu **Nome**, **Tipo**, **Descrição** e **Usado por**, o
-número de registos, formulários e workflows que a nomeiam (consulte [Credenciais em uso](../credentials.html#credentials-in-use)).
+A página em **Ligações > Credenciais** lista todas as credenciais com o seu **Ativado**, **Nome**, **Tipo**, **Descrição** e
+**Usado por**, o número de registos, formulários e workflows que a nomeiam (consulte [Credenciais em uso](../credentials.html#credentials-in-use)).
 
 **Adicionar credencial** abre uma caixa de diálogo em passos:
 
 | Passo | Campos |
 |---|---|
 | Credencial | Nome e descrição, ambos obrigatórios. |
-| Tipo | Um de 18 tipos, ver abaixo. |
+| Tipo | Um de 20 tipos, ver abaixo. |
 | Armazenamento | Onde o utilizador e a palavra-passe são guardados: **Base de dados** (cifrados na base de dados do AnsibleForms) ou **Cofre de segredos**. Em **Cofre de segredos**, **Apontar para uma chave** lê um segredo que já está no cofre, e **Escrever numa chave** escreve no cofre, ao **Guardar**, o utilizador e a palavra-passe escritos no passo **Acesso**. Depois escolha o cofre e preencha a **Referência**; o seu exemplo segue o cofre: um caminho do HashiCorp Vault ou uma conta do CyberArk. Não para CyberArk nem HashiCorp Vault, com os quais um cofre de segredos inicia sessão. |
 | Acesso | Com que e onde o tipo inicia sessão, ver abaixo. |
 
-O passo **Tipo** lista os tipos pelo nome: AAP, API, Ascender, AWX, CyberArk, Base de dados, Git, HashiCorp Vault, Jenkins, LDAP,
-Microsoft Entra ID, Open ID, RTE, Rundeck, Semaphore, SMTP, SSH, e Utilizador e palavra-passe (consulte [Tipos de credencial](types.html)).
+O passo **Tipo** lista os tipos pelo nome: AAP, API, Ascender, AWX, Registo de contentores, CyberArk, Base de dados, Git, HashiCorp Vault,
+Jenkins, LDAP, Microsoft Entra ID, Open ID, RTE, Rundeck, Semaphore, Chave de assinatura, SMTP, SSH, e Utilizador e palavra-passe (consulte [Tipos de credencial](types.html)).
 
 O passo **Acesso** contém todos os campos do tipo, incluindo o endereço; não há um passo de ligação separado. A partir da 7.6.0, alguns
 tipos perguntam primeiro como iniciam sessão, e mostram só o que isso precisa (consulte [Como uma credencial inicia sessão](types.html#how-a-credential-signs-in)):
@@ -50,5 +50,6 @@ Com **Apontar para uma chave**, o utilizador e a palavra-passe não são pedidos
 Com **Escrever numa chave** (desde 7.6.0), o passo **Acesso** pede o utilizador e a palavra-passe, oferecendo só as escolhas de início de sessão com palavra-passe (consulte
 [Como uma credencial inicia sessão](types.html#how-a-credential-signs-in)), e **Guardar** escreve-os no cofre na **Referência**; o AnsibleForms guarda apenas o cofre e a referência. Só são oferecidos os cofres que permitem escrita, e **Adicionar cofre de segredos** cria um com a escrita já ligada. Uma chave que já tem um segredo só é substituída se **Substituir um segredo que já lá esteja** estiver marcado, ver [Escrever credenciais](../secret-stores/#writing-credentials).
 
-Uma linha abre a página própria da credencial. O seu menu oferece **Editar**, **Testar ligação** (só para credenciais de base de dados) e **Eliminar**. A
+Uma linha abre a página própria da credencial. O seu menu oferece **Editar**, **Testar ligação** (só para credenciais de base de dados), **Ativar** ou
+**Desativar** (a partir da 7.9.0, de imediato, consulte [Desativar uma credencial](../credentials.html#turning-a-credential-off)) e **Eliminar**. A
 palavra-passe altera-se na página da credencial, no seu separador **Acesso**.

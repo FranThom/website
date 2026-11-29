@@ -3,7 +3,7 @@ layout: default
 title: Objets gérés
 parent: Seed de configuration
 nav_order: 2
-translated_from: b007fcc08a96c4035422a238ae335bf4eedd48c5
+translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
 ---
 
 # Objets gérés
@@ -51,7 +51,7 @@ Les identifiants peuvent aussi utiliser un [coffre de secrets](../secret-stores)
 
 ## Objets gérés
 
-Un objet des sections de liste (`runners`, `secret_stores`, `credentials`, `databases`, `sso`, `repositories`, `syslog`,
+Un objet des sections de liste (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
 `notifications` et `labels`) ou d'une section à une seule ligne qui vient du seed est marqué **géré** :
 
 - Il est imposé à **chaque** démarrage, si bien que le fichier fait toujours foi.

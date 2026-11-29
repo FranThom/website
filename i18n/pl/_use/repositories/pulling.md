@@ -3,7 +3,7 @@ layout: default
 title: Pobieranie zmian
 parent: Repozytoria git
 nav_order: 3
-translated_from: 76e0278523049a24fef4c509a02082c3405cfa5b
+translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
 ---
 
 # Pobieranie zmian
@@ -19,14 +19,15 @@ Pull zaplanowany, ręczny i przez API oraz zmiany lokalne
 
 ## Pobieranie zmian
 
-Pull repozytorium jest wykonywany według jego harmonogramu, przy starcie, ze strony lub przez API; nie ma punktu końcowego webhooka.
+Pull repozytorium jest wykonywany według jego harmonogramu, przy starcie, ze strony lub przez API; nie ma punktu końcowego webhooka. Od wersji 7.9.0
+wyłączone repozytorium nie jest pobierane przez żaden z nich (zobacz [Wyłączanie repozytorium](adding.html#turning-a-repository-off)).
 
 | Wyzwalacz | Jak |
 |---|---|
 | Harmonogram | **Włącz zaplanowany pull** i **Harmonogram pull**, na przykład `0 * * * *` co godzinę |
 | Start | **Pull przy starcie aplikacji** klonuje repozytorium lub wykonuje jego pull, gdy jest już sklonowane |
 | Strona ustawień | **Pull** w menu wiersza lub **Pull wszystkich** nad listą (obok, od wersji 7.7.0, **Push wszystkich** wykonuje push każdego repozytorium ze zmianami, które nie zostały jeszcze wypchnięte) |
-| Projektant | **Wczytaj (repozytorium)**, które wykonuje pull repozytoriów formularzy i przeładowuje projektant; przejęcie blokady projektanta również najpierw wykonuje pull każdego repozytorium formularzy |
+| Projektant | **Wczytaj (repozytorium)**, przycisk Wczytaj ponownie w Formularzach, Kategoriach i Stałych, który wykonuje pull repozytoriów formularzy i przeładowuje projektant; przejęcie blokady projektanta również najpierw wykonuje pull każdego repozytorium formularzy |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` lub `showConnectionsSettings`) lub `POST /api/v2/forms-repos/pull/<name>` (zobacz niżej) |
 
 ### Pull z potoku lub webhooka

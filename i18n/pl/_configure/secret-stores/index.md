@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
+translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
 ---
 
 # Magazyny sekretów
@@ -57,6 +57,7 @@ Od wersji 7.3.0 tylko admin może dodać, zmienić lub usunąć magazyn, bo jego
 | Poświadczenie | Jak i gdzie loguje się magazyn: poświadczenie z [Połączenia > Poświadczenia](../credentials.html), w kroku **Poświadczenia**, typu **HashiCorp Vault** (jego token i adres) lub **CyberArk**. Zawiera bazowy URL, np. `https://vault.example.com:8200`, i ustawienia TLS: pominięcie weryfikacji certyfikatu albo pakiet CA w PEM dla prywatnego CA. Samo nie może odczytywać z magazynu sekretów. |
 | Pamięć podręczna (sekundy) | Jak długo odczytany sekret jest ponownie używany. `0` odczytuje go przy każdym użyciu. Domyślnie 60. |
 | Dodatkowe opcje (JSON) | Opcje specyficzne dla typu, jako obiekt JSON. |
+| Włączone | Od 7.9.0, domyślnie włączone: po wyłączeniu magazyn o nic nie jest pytany, zobacz [Wyłączanie magazynu](#turning-a-store-off). |
 
 Do wersji 7.2.0 adres, token i ustawienia TLS były polami magazynu. Aktualizacja do 7.3.0 przenosi je do jego
 poświadczenia o nazwie `<store>-token` (lub `<store>-appid` dla CyberArk), zobacz [Adresy w poświadczeniach](../credentials/types.html#addresses-in-credentials).
@@ -70,6 +71,17 @@ Każdy menedżer sekretów ma własną stronę:
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | KV v1 i v2 z uwierzytelnianiem tokenem oraz dynamiczne poświadczenia bazy danych |
 | [CyberArk](cyberark.html) | Central Credential Provider (CCP) z Application Access Manager firmy CyberArk |
+
+---
+
+## Wyłączanie magazynu
+
+Od wersji 7.9.0 wyłączony magazyn zostaje z ustawieniami, ale o nic nie jest pytany, dopóki go nie włączysz.
+
+Wyłącz go przez **Wyłącz** w menu jego wiersza, od razu, albo przełącznikiem **Włączone** na końcu **Szczegółów** jego strony, zapisywanym przez
+**Zapisz**. Gdy jest wyłączony, poświadczenia w nim przechowywane nie są rozwiązywane: każde ich użycie jest odrzucane z komunikatem
+`The secret store '<name>' is disabled`, tak samo **Testuj połączenie** magazynu. [Config seed](../seed/) i wpisy
+`controller_secret_stores:` repozytorium przyjmują `enabled: false` dla wyłączonego.
 
 ---
 

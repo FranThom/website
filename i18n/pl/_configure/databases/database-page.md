@@ -3,7 +3,7 @@ layout: default
 title: "Strona bazy danych"
 parent: Bazy danych
 nav_order: 2
-translated_from: b027ce5ca33397772148bb221bd9eaab4984f276
+translated_from: 2c331093784c6244007dfa7aa3aa2c5679380a86
 ---
 
 # Strona bazy danych
@@ -23,7 +23,7 @@ Strona bazy danych pokazuje kroki jej okna jako karty, a do tego formularze, kt�
 
 | Karta | Co zawiera |
 |---|---|
-| Szczegóły | **Nazwę**, tę, którą podaje `dbConfig` pola, i **Opis** |
+| Szczegóły | **Nazwę**, tę, którą podaje `dbConfig` pola, **Opis**, a od 7.9.0 **Włączone**, zapisywane przez **Zapisz** |
 | Poświadczenia | **Poświadczenie**, którym się łączy, czyli poświadczenie z Połączenia > Poświadczenia typu **Baza danych**, które zawiera jej typ bazy danych, host, port, bazę danych, TLS i login |
 | Używane przez | Formularze, które ją odpytują, z liczbą na karcie, zobacz [Używane przez](#used-by) |
 
@@ -55,7 +55,7 @@ Pole się liczy, gdy jego `dbConfig` wskazuje bazę danych albo jej poświadczen
 Przyciski w prawym górnym rogu działają na bazie danych w zapisanej postaci.
 
 **Testuj połączenie** łączy się jej poświadczeniem, uruchamia najprostsze zapytanie jej typu bazy danych, a potem mówi o tym w komunikacie,
-**&lt;name&gt; connection ok**, lub podaje, dlaczego się nie udało. To ten sam test co **Testuj połączenie** samego poświadczenia.
+**&lt;name&gt; connection ok**, lub podaje, dlaczego się nie udało. To ten sam test co **Testuj połączenie** samego poświadczenia. Wyłączona baza danych nie jest testowana: komunikat mówi, że jest wyłączona.
 
 **Usuń** najpierw pyta, potem usuwa bazę danych i wraca do listy. Jej poświadczenie zostaje w **Połączenia > Poświadczenia**.
 Obok nich **Zapisz** zapisuje karty Szczegóły i Poświadczenia.

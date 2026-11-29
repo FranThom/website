@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 65b6b65919b22de7d7973732ebd29647e20f3184
+translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 ---
 
 # Administration
@@ -55,7 +55,8 @@ Depuis la 7.3.0, les listes des paramètres et les pages d'enregistrement partag
 | Menu de ligne | Des libellés courts, comme **Modifier** et **Supprimer**. Une liste avec une colonne **Activé** la met en premier, et propose **Activer** ou **Désactiver** dans chaque menu de ligne, selon le cas |
 
 Les listes avec une colonne **Activé** sont les fournisseurs SSO, les annuaires LDAP, les runners, les planifications, les canaux
-de notification, les serveurs syslog, les annonces, les étiquettes et les versions de l'avertissement.
+de notification, les serveurs syslog, les annonces, les étiquettes et les versions de l'avertissement, et depuis la 7.9.0 les dépôts, les
+registres, les identifiants, les coffres de secrets et les bases de données.
 
 ---
 
@@ -125,9 +126,12 @@ Les systèmes qu'AnsibleForms contacte, et ce avec quoi il s'y connecte.
 | Page | À quoi elle sert |
 |---|---|
 | **Dépôts** | Les dépôts git d'où viennent les formulaires et les playbooks. Voir [Dépôts git](../repositories/). |
+| **Registres** | Les registres de conteneurs où les environnements d'exécution sont poussés, depuis la 7.9.0. Voir [Registres](../registries.html). |
 | **Identifiants** | Les comptes et les secrets qu'utilisent les formulaires, les playbooks et les connexions. Voir [Identifiants](../credentials.html). |
 | **Coffres de secrets** | HashiCorp Vault et CyberArk, où les identifiants peuvent être lus. Voir [Coffres de secrets](../secret-stores/). |
+| **Bases de données** | Les bases de données que les formulaires interrogent, chacune avec son identifiant. Voir [Bases de données](../databases.html). |
 | **Runners** | Là où les jobs s'exécutent : des conteneurs RTE pour les playbooks, et AWX et consorts pour les modèles. Voir [Runners](../runners.html). |
+| **Builders** | Les builders qui construisent les images des environnements d'exécution, depuis la 7.9.0. Voir [Le builder RTE](../rte/builder.html). |
 | **SSH** | La paire de clés avec laquelle l'application se connecte à git, et les hôtes connus. Voir [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notifications** | Serveurs SMTP, Slack, Microsoft Teams, Telegram et webhooks. Voir [Canaux de notification](../notification-channels.html). |
 | **Assistant de chat** | Le fournisseur d'IA de l'assistant de chat. Voir [Assistant de chat](../chat/). |

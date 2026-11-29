@@ -3,7 +3,7 @@ layout: default
 title: De pagina met inloggegevens
 parent: Inloggegevens
 nav_order: 2
-translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
+translated_from: aa68232349365393d17bfc76430b02ef48a31914
 ---
 
 # De pagina met inloggegevens
@@ -12,20 +12,20 @@ translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
 De lijst met referenties, en het dialoogvenster waarmee je er een toevoegt
 {: .fs-6 .fw-300 }
 
-De pagina onder **Verbindingen > Inloggegevens** toont elke referentie met haar **Naam**, **Type**, **Beschrijving** en **Gebruikt door**, het
-aantal records, formulieren en workflows dat haar noemt (zie [Referenties in gebruik](../credentials.html#credentials-in-use)).
+De pagina onder **Verbindingen > Inloggegevens** toont elke referentie met haar **Ingeschakeld**, **Naam**, **Type**, **Beschrijving** en
+**Gebruikt door**, het aantal records, formulieren en workflows dat haar noemt (zie [Referenties in gebruik](../credentials.html#credentials-in-use)).
 
 **Inloggegevens toevoegen** opent een dialoogvenster in stappen:
 
 | Stap | Velden |
 |---|---|
 | Referentie | Naam en beschrijving, beide verplicht. |
-| Type | Een van 18 typen, zie hieronder. |
+| Type | Een van 20 typen, zie hieronder. |
 | Opslag | Waar gebruiker en wachtwoord worden bewaard: **Database** (versleuteld in de AnsibleForms-database) of **Geheimenkluis**. Onder **Geheimenkluis** leest **Verwijzen naar een sleutel** een geheim dat al in de kluis staat, en **Schrijven naar een sleutel** schrijft de in de stap **Aanmelding** getypte gebruiker en wachtwoord bij **Opslaan** naar de kluis. Kies dan de kluis en vul de **Referentie** in; het voorbeeld volgt de kluis: een HashiCorp Vault-pad of een CyberArk-account. Niet voor CyberArk en HashiCorp Vault, waarmee een geheimenkluis zich aanmeldt. |
 | Aanmelding | Waarmee en waar het type zich aanmeldt, zie hieronder. |
 
-De stap **Type** toont de typen op naam: AAP, API, Ascender, AWX, CyberArk, Database, Git, HashiCorp Vault, Jenkins, LDAP,
-Microsoft Entra ID, Open ID, RTE, Rundeck, Semaphore, SMTP, SSH, en Gebruiker en wachtwoord (zie [Typen referenties](types.html)).
+De stap **Type** toont de typen op naam: AAP, API, Ascender, AWX, Container-registry, CyberArk, Database, Git, HashiCorp Vault,
+Jenkins, LDAP, Microsoft Entra ID, Open ID, RTE, Rundeck, Semaphore, Ondertekeningssleutel, SMTP, SSH, en Gebruiker en wachtwoord (zie [Typen referenties](types.html)).
 
 De stap **Aanmelding** bevat elk veld van het type, het adres inbegrepen; er is geen aparte verbindingsstap. Vanaf 7.6.0 vragen sommige
 typen eerst hoe ze zich aanmelden, en tonen dan alleen wat dat nodig heeft (zie [Hoe een referentie zich aanmeldt](types.html#how-a-credential-signs-in)):
@@ -50,5 +50,6 @@ Met **Verwijzen naar een sleutel** worden gebruiker en wachtwoord niet gevraagd:
 Met **Schrijven naar een sleutel** (vanaf 7.6.0) vraagt de stap **Aanmelding** gebruiker en wachtwoord, met alleen de aanmeldkeuzes met een wachtwoord (zie
 [Hoe een referentie zich aanmeldt](types.html#how-a-credential-signs-in)), en **Opslaan** schrijft ze op de **Referentie** naar de kluis; AnsibleForms bewaart alleen de kluis en de referentie. Alleen kluizen die schrijven toestaan worden aangeboden, en **Secret store toevoegen** maakt er een met schrijven al aan. Een sleutel waar al een geheim staat, wordt alleen vervangen als **Een bestaand geheim overschrijven** is aangevinkt, zie [Referenties schrijven](../secret-stores/#writing-credentials).
 
-Een rij opent de eigen pagina van de referentie. Het menu biedt **Bewerken**, **Verbinding testen** (alleen voor databasereferenties) en **Verwijderen**. Het
+Een rij opent de eigen pagina van de referentie. Het menu biedt **Bewerken**, **Verbinding testen** (alleen voor databasereferenties), **Inschakelen** of
+**Uitschakelen** (vanaf 7.9.0, meteen, zie [Een referentie uitschakelen](../credentials.html#turning-a-credential-off)) en **Verwijderen**. Het
 wachtwoord wordt gewijzigd op de pagina van de referentie, in het tabblad **Aanmelding**.

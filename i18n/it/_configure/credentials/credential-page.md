@@ -3,7 +3,7 @@ layout: default
 title: "La pagina di una credenziale"
 parent: Credenziali
 nav_order: 3
-translated_from: e6bb8581b39ffc997504889b1b6e8d245cd51d13
+translated_from: 131e4170dbd8383291c1d849a7659eab851ae162
 ---
 
 # La pagina di una credenziale
@@ -16,11 +16,11 @@ La pagina di una credenziale mostra i passaggi della sua finestra di dialogo com
 
 | Scheda | Cosa contiene |
 |---|---|
-| Dettagli | Nome e descrizione. |
+| Dettagli | Nome e descrizione, e dalla 7.9.0 l'interruttore **Abilitato** in fondo, scritto da **Salva** (vedi [Disattivare una credenziale](../credentials.html#turning-a-credential-off)). |
 | Tipo | A cosa serve la credenziale. |
 | Accesso | Ogni campo del suo tipo, come nel passaggio **Accesso** della finestra di dialogo: l'utente, la password, e dove accede (host e porta, il database, il server mail, i server della directory, il tenant o l'issuer, l'indirizzo del server e il suo TLS). Per una credenziale CyberArk, l'AppID, il certificato client e la chiave. Dalla 7.6.0 la scelta di come accede, e la chiave privata e la passphrase di una credenziale SSH. |
 | Archivio | Database o Archivio di segreti, e l'archivio e il riferimento. Non per CyberArk né per HashiCorp Vault. |
-| Usato da | Tutto ciò che indica questa credenziale: archivi di segreti, canali di notifica, repository, directory LDAP, provider SSO, runner, [database](../databases.html) (dalla 7.5.0), l'assistente chat, i moduli e i workflow del designer. Una riga lo apre. |
+| Usato da | Tutto ciò che indica questa credenziale: archivi di segreti, canali di notifica, repository, directory LDAP, provider SSO, runner, [database](../databases.html) (dalla 7.5.0), [registri](../registries.html) (dalla 7.9.0), l'assistente chat, i moduli e i workflow del designer. Una riga lo apre. |
 
 La password si digita nella scheda **Accesso**, e una volta salvata non viene più mostrata: se la lasci vuota, resta quella salvata. Lo stesso
 vale per la chiave client di una credenziale CyberArk, e dalla 7.6.0 per la chiave privata e la passphrase di una credenziale SSH.

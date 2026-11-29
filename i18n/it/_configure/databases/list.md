@@ -3,7 +3,7 @@ layout: default
 title: La pagina dei database
 parent: Database
 nav_order: 1
-translated_from: 66ffec0a34395642b0208e81078dbc725bdc7123
+translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
 ---
 
 # La pagina dei database
@@ -23,9 +23,10 @@ La pagina in **Connessioni > Database** elenca ogni database con queste colonne:
 
 | Colonna | Significato |
 |---|---|
+| Abilitato | Dalla 7.9.0, se i moduli possono interrogarlo, vedi [Disattivare un database](../databases.html#turning-a-database-off) |
 | Nome | Come lo indicano i moduli, con `dbConfig: <name>` |
+| Tipo | Il tipo di database della sua credenziale: MySQL, MSSQL, PostgreSQL, Oracle o MongoDB |
 | Descrizione | A cosa serve |
-| Tipo database | Quello della sua credenziale: MySQL, MSSQL, PostgreSQL, Oracle o MongoDB |
 | Database | Il database che apre la sua credenziale |
 
 **Colonne** ne aggiunge altre due, disattivate per impostazione predefinita: **Host**, dove si connette la sua credenziale, con la porta quando
@@ -58,6 +59,7 @@ Una riga apre la pagina del database, e il suo menu offre:
 |---|---|
 | Modifica | Apre la sua pagina |
 | Testa connessione | Si connette con la sua credenziale ed esegue la query minima del suo tipo di database, e dice se ha funzionato |
+| Attiva o Disattiva | Lo attiva o lo disattiva subito, a seconda di com'è (dalla 7.9.0) |
 | Elimina | Elimina il database, dopo una conferma. La sua credenziale resta |
 
 Eliminare un database che dei moduli indicano ancora fa fallire le loro query, a meno che non resti una credenziale con lo stesso nome a cui

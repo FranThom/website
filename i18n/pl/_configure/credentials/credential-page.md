@@ -3,7 +3,7 @@ layout: default
 title: "Strona poświadczenia"
 parent: Poświadczenia
 nav_order: 3
-translated_from: e6bb8581b39ffc997504889b1b6e8d245cd51d13
+translated_from: 131e4170dbd8383291c1d849a7659eab851ae162
 ---
 
 # Strona poświadczenia
@@ -16,11 +16,11 @@ Strona poświadczenia pokazuje kroki jego okna jako karty, a do tego to, co go u
 
 | Karta | Co zawiera |
 |---|---|
-| Szczegóły | Nazwa i opis. |
+| Szczegóły | Nazwa i opis, a od 7.9.0 przełącznik **Włączone** na końcu, zapisywany przez **Zapisz** (zobacz [Wyłączanie poświadczenia](../credentials.html#turning-a-credential-off)). |
 | Typ | Do czego służy poświadczenie. |
 | Logowanie | Każde pole jego typu, jak w kroku **Logowanie** okna: użytkownik, hasło i miejsce logowania (host i port, baza danych, serwer poczty, serwery katalogu, dzierżawa lub wystawca, adres serwera i jego TLS). W poświadczeniu CyberArk: AppID, certyfikat klienta i klucz. Od wersji 7.6.0 wybór sposobu logowania, a w poświadczeniu SSH klucz prywatny i jego hasło. |
 | Magazyn | Baza danych lub Magazyn sekretów oraz magazyn i odwołanie. Nie dotyczy CyberArk ani HashiCorp Vault. |
-| Używane przez | Wszystko, co wskazuje to poświadczenie: magazyny sekretów, kanały powiadomień, repozytoria, katalogi LDAP, dostawcy SSO, runnery, [bazy danych](../databases.html) (od wersji 7.5.0), asystent czatu, formularze i workflowy projektanta. Wiersz je otwiera. |
+| Używane przez | Wszystko, co wskazuje to poświadczenie: magazyny sekretów, kanały powiadomień, repozytoria, katalogi LDAP, dostawcy SSO, runnery, [bazy danych](../databases.html) (od wersji 7.5.0), [rejestry](../registries.html) (od 7.9.0), asystent czatu, formularze i workflowy projektanta. Wiersz je otwiera. |
 
 Hasło wpisuje się na karcie **Logowanie** i po zapisaniu nigdy nie jest już pokazywane: pozostawione puste, zapisane hasło zostaje. To samo
 dotyczy klucza klienta poświadczenia CyberArk, a od wersji 7.6.0 klucza prywatnego i hasła klucza poświadczenia SSH.

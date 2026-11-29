@@ -3,7 +3,7 @@ layout: default
 title: "La pagina di un runner"
 parent: Runner
 nav_order: 4
-translated_from: b7be7b15d86552e32ee2c296d4d14f2f49d39846
+translated_from: 7529c6f19da8c435c22a03d888221a6b301277ee
 ---
 
 # La pagina di un runner
@@ -25,7 +25,7 @@ La pagina di un runner mostra i passaggi della sua finestra di dialogo come sche
 |---|---|
 | Dettagli | Il nome e la descrizione, l'interruttore **Predefinito** e l'interruttore **Abilitato**, uguali per ogni tipo di runner |
 | Tipo | Il prodotto, come nella finestra di dialogo. Per un RTE anche la sua **Modalità**: **Database (deprecato)**, **In entrata** o **In uscita**, l'`RTE_MODE` con cui gira il suo RTE (vedi [Modalità](../rte/modes.html)) |
-| RTE | Solo per un RTE: la sua **Modalità** a parole e, in una modalità socket, la sua **Connessione** e le sue impostazioni (vedi [Le impostazioni di un RTE](#an-rtes-settings)) |
+| RTE | Solo per un RTE: la sua **Modalità** a parole e, in una modalità socket, la sua **Connessione**, le sue impostazioni (vedi [Le impostazioni di un RTE](#an-rtes-settings)) e, per un Runner RTE, la sua **Immagine predefinita** |
 | Credenziali | La **Credenziale** con cui accede, una credenziale di Connessioni > Credenziali del tipo del runner, che contiene il suo token o accesso e l'indirizzo del suo server. Quella di un RTE contiene il suo `RTE_TOKEN`, e l'indirizzo dell'RTE a meno che non sia in uscita. **Progetto** per Semaphore, Rundeck e Jenkins |
 | Moduli | I moduli che girano su di esso, e come: **Lo nomina** o **Come runner predefinito**. Una riga apre il modulo |
 | Job | Gli ultimi 100 job che sono girati su di esso, con il loro stato, inizio, fine e durata. Una riga apre il job |
@@ -33,7 +33,7 @@ La pagina di un runner mostra i passaggi della sua finestra di dialogo come sche
 Ogni scheda ha il suo indirizzo, come `/settings/runners/<id>/rte`, così un collegamento o un segnalibro la apre. Un runner senza quella scheda si apre su
 Dettagli.
 
-I due interruttori della scheda Dettagli vengono salvati subito. **Predefinito** rende il runner il predefinito del suo tipo; si disattiva rendendo
+I due interruttori della scheda Dettagli sono campi come gli altri, scritti da **Salva**. **Predefinito** rende il runner il predefinito del suo tipo; si disattiva rendendo
 predefinito un altro runner. **Abilitato** attiva o disattiva il runner: se è disattivato, nessun job va a lui, nemmeno come predefinito del suo tipo (vedi
 [Predefinito e Abilitato](list.html#default-and-enabled)).
 
@@ -69,6 +69,12 @@ quando si connette e ogni volta che vengono salvate, e l'RTE le applica subito: 
 job successivo. L'RTE le tiene solo in memoria e non scrive nessun file: dopo un riavvio le riceve di nuovo quando si connette, prima del suo primo job.
 
 Un RTE in modalità database (deprecata) non ha un socket: legge queste impostazioni dalle proprie variabili, e la scheda lo dice.
+
+**Immagine predefinita.** Dalla 7.9.0 un [Runner RTE](../rte/runner/) connesso, che esegue ogni job in un container a sé, ha in questa scheda un'**Immagine predefinita**:
+l'immagine in cui girano i suoi job quando il loro modulo non ne indica nessuna. Offre `rte-full`, `rte-core` e gli ambienti di esecuzione
+del Designer con una build riuscita. Lasciata su **La sua immagine (RTE_IMAGE)**, i job girano nell'`RTE_IMAGE` del Runner. Un modulo indica
+la propria con `executionEnvironment` (vedi [Il suo ambiente di esecuzione](../forms/ansible.html#its-runtime-environment)). Un RTE Node esegue
+ogni job nella propria immagine, quindi la sua scheda non ha un campo del genere.
 
 ---
 

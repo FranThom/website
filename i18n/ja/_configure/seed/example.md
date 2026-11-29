@@ -3,7 +3,7 @@ layout: default
 title: 例
 parent: 構成シード
 nav_order: 1
-translated_from: 4c570ca726391f1d55f86eafe947111c14a8ca11
+translated_from: a8de05b782774139ed2c6a867b0ee9ca47751d26
 ---
 
 # 例
@@ -81,12 +81,24 @@ credentials:
       tenant_id: ${SEED_M365_TENANT}
       user: ${SEED_M365_CLIENT_ID}    # the client ID
       password: ${SEED_M365_SECRET}   # the client secret ; or client_cert and client_key
+    - name: ghcr-login
+      credential_type: registry  # a container registry's login, without an address (from 7.9.0)
+      user: af-bot
+      password: ${SEED_GHCR_TOKEN}   # its password or token
+
+registries:                      # from 7.9.0
+  items:
+    - name: ghcr                 # the name a runtime environment's registry gives
+      url: ghcr.io/myorg         # its host, with its port and path if any; https only
+      credential: ghcr-login     # a credential of type registry; none for a public registry
+      tls_verify: true           # false for a self-signed certificate
 
 databases:                       # from 7.5.0
   items:
     - name: production-db        # the name a field's dbConfig gives
       description: The CMDB
       credential: production-db  # a credential of the credentials section, of type database
+      enabled: true              # from 7.9.0, false: no form queries it
 
 sso:                             # oauth2 before 7.8.0
   items:
@@ -304,6 +316,13 @@ RTE で設定された同じ変数より優先され、データベースモー�
 7.5.0 からは、 `databases` セクションでフォームが照会する [データベース](../databases.html) を宣言します。項目には `name` 、種類がデータベースの
 `credential` 、任意の `description` があります。シードは認証情報の後にそれを適用し、ほかの種類の認証情報は拒否します。
 
+7.9.0 からは、 `registries` セクションでランタイム環境のプッシュ先となる [レジストリ](../registries.html) を宣言します。項目には `name` と `url` があり、
+任意で `description` 、種類がレジストリの `credential` 、 `tls_verify` （指定がなければオン）を指定できます。シードは認証情報の後にそれを適用し、
+ほかの種類の認証情報は拒否します。
+
+7.9.0 からは、リポジトリ、認証情報、シークレットストア、データベース、レジストリに `enabled: false` を指定してオフにできます。保持はされますが
+使用されません（ [リポジトリをオフにする](../repositories/adding.html#turning-a-repository-off) を参照）。 `enabled` のない新しいものはオンです。
+
 ---
 
 ## SSO
@@ -327,12 +346,12 @@ RTE で設定された同じ変数より優先され、データベースモー�
 
 | カテゴリ | フラグ |
 |---|---|
-| デザイナー | `use_for_categories` 、 `use_for_constants` 、 `use_for_forms` 、 `use_for_inventories` 、 `use_for_playbooks` 、 `use_for_workflows` |
+| デザイナー | `use_for_categories` 、 `use_for_constants` 、 `use_for_forms` 、 `use_for_inventories` 、 `use_for_playbooks` 、 `use_for_workflows` 、 `use_for_rte` （7.9.0 から） |
 | ジョブ | `use_for_schedules` |
 | システム | `use_for_general` |
 | 外観 | `use_for_defaults` 、 `use_for_logo` 、 `use_for_icon` 、 `use_for_name` 、 `use_for_links` 、 `use_for_labels` 、 `use_for_announcements` |
 | アクセス | `use_for_disclaimer` 、 `use_for_users` 、 `use_for_groups` 、 `use_for_roles` 、 `use_for_ldap` 、 `use_for_sso` |
-| 接続 | `use_for_repositories` 、 `use_for_credentials` 、 `use_for_secret_stores` 、 `use_for_databases` 、 `use_for_runners` 、 `use_for_ssh` 、 `use_for_notifications` 、 `use_for_chat_assistant` 、 `use_for_mcp` 、 `use_for_syslog` |
+| 接続 | `use_for_repositories` 、 `use_for_credentials` 、 `use_for_secret_stores` 、 `use_for_registries` （7.9.0 から）、 `use_for_databases` 、 `use_for_runners` 、 `use_for_ssh` 、 `use_for_notifications` 、 `use_for_chat_assistant` 、 `use_for_mcp` 、 `use_for_syslog` |
 
 フォーム、ワークフロー、インベントリは複数のリポジトリが保持できます。それ以外の種類はそれぞれ最大一つのリポジトリが保持します。
 それらのフラグの同じものを二つのリポジトリに設定したシードは拒否されます。各種類が git に何を保持するかは

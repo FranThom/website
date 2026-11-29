@@ -37,12 +37,15 @@ The type says what a credential is for. It decides which fields the dialog asks 
 | Semaphore, Rundeck | The API token and address of that product | A runner of that type |
 | Jenkins | A user, its API token and the address of a Jenkins | A Jenkins runner |
 | HashiCorp Vault | The token and address a Vault store logs in with | A [HashiCorp Vault](../secret-stores/hashicorp-vault.html) secret store |
+| Container registry | A user and its password or token, without an address: the registry holds it. From 7.9.0 | A [registry](../registries.html), which a builder pushes the runtime environments to and a runner pulls them from |
+| Signing key | A cosign private key and its password. From 7.9.0 | A runtime environment's `sign`, with which a [builder](../rte/builder.html) signs its image |
 
 A database credential can be of type MySQL, MSSQL, PostgreSQL, Oracle or MongoDB. From 7.5.0 it is picked by a database of
 [Connections > Databases](../databases.html), and the upgrade to 7.5.0 makes one database for each, with the same name.
 
 In the API and the [config seed](../seed/), the types are `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`,
-`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins` and `vault`. The upgrade from 6
+`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, and from 7.9.0
+`registry` and `signing_key`. The upgrade from 6
 gives every credential the type `userpass`, or `database` for a database one: a form uses it as in 6. Change it to SSH for a
 login a workflow node's playbook connects with, or to API for a REST API.
 

@@ -3,7 +3,7 @@ layout: default
 title: Types d'identifiants
 parent: Identifiants
 nav_order: 1
-translated_from: b84ae16b5b68d4d344d1c91c7b4da2f3e71a1db8
+translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
 ---
 
 # Types d'identifiants
@@ -38,12 +38,15 @@ Le type indique à quoi sert un identifiant. Il décide des champs que demande l
 | Semaphore, Rundeck | Le jeton d'API et l'adresse de ce produit | Un runner de ce type |
 | Jenkins | Un utilisateur, son jeton d'API et l'adresse d'un Jenkins | Un runner Jenkins |
 | HashiCorp Vault | Le jeton et l'adresse avec lesquels se connecte un coffre Vault | Un coffre de secrets [HashiCorp Vault](../secret-stores/hashicorp-vault.html) |
+| Registre de conteneurs | Un utilisateur et son mot de passe ou jeton, sans adresse : le registre la porte. Depuis la 7.9.0 | Un [registre](../registries.html), où un builder pousse les environnements d'exécution et d'où un runner les tire |
+| Clé de signature | Une clé privée cosign et son mot de passe. Depuis la 7.9.0 | Le `sign` d'un environnement d'exécution, avec lequel un [builder](../rte/builder.html) signe son image |
 
 Un identifiant de base de données peut être de type MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB. Depuis la 7.5.0, il est choisi par une base de données de
 [Connexions > Bases de données](../databases.html), et la mise à jour vers la 7.5.0 crée une base de données pour chacun, avec le même nom.
 
 Dans l'API et le [seed de configuration](../seed/), les types sont `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`,
-`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins` et `vault`. La mise à jour depuis la 6
+`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, et depuis la 7.9.0
+`registry` et `signing_key`. La mise à jour depuis la 6
 donne à chaque identifiant le type `userpass`, ou `database` pour un identifiant de base de données : un formulaire l'utilise comme dans la 6. Passez-le en SSH pour un
 accès avec lequel se connecte le playbook d'un nœud de workflow, ou en API pour une API REST.
 

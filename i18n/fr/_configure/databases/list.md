@@ -3,7 +3,7 @@ layout: default
 title: La page des bases de données
 parent: Bases de données
 nav_order: 1
-translated_from: 66ffec0a34395642b0208e81078dbc725bdc7123
+translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
 ---
 
 # La page des bases de données
@@ -23,9 +23,10 @@ La page **Connexions > Bases de données** liste chaque base de données avec ce
 
 | Colonne | Signification |
 |---|---|
+| Activé | Depuis la 7.9.0, si les formulaires peuvent l'interroger, voir [Désactiver une base de données](../databases.html#turning-a-database-off) |
 | Nom | Comment les formulaires y font référence, avec `dbConfig: <name>` |
+| Type | Le type de base de données de son identifiant : MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB |
 | Description | À quoi elle sert |
-| Type de base de données | Celui de son identifiant : MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB |
 | Base de données | La base que son identifiant ouvre |
 
 **Colonnes** en ajoute deux autres, masquées par défaut : **Hôte**, où son identifiant se connecte, avec son port quand il en a un, et **Utilisé par**,
@@ -58,6 +59,7 @@ Une ligne ouvre la page propre de la base de données, et son menu propose :
 |---|---|
 | Modifier | Ouvre sa page |
 | Tester la connexion | Se connecte avec son identifiant, exécute la requête minimale de son type de base de données, et dit si cela a fonctionné |
+| Activer ou Désactiver | L'active ou la désactive à l'instant, selon le cas (depuis la 7.9.0) |
 | Supprimer | Supprime la base de données, après confirmation. Son identifiant reste |
 
 Supprimer une base de données que des formulaires nomment encore fait échouer leurs requêtes, sauf s'il reste un identifiant du même nom

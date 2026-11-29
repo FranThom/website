@@ -3,7 +3,7 @@ layout: default
 title: Typy poświadczeń
 parent: Poświadczenia
 nav_order: 1
-translated_from: b84ae16b5b68d4d344d1c91c7b4da2f3e71a1db8
+translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
 ---
 
 # Typy poświadczeń
@@ -38,12 +38,15 @@ Typ mówi, do czego służy poświadczenie. Decyduje, o które pola pyta okno i 
 | Semaphore, Rundeck | Token API i adres tego produktu | Runner tego typu |
 | Jenkins | Użytkownik, jego token API i adres Jenkinsa | Runner Jenkins |
 | HashiCorp Vault | Token i adres, którymi loguje się magazyn Vault | Magazyn sekretów [HashiCorp Vault](../secret-stores/hashicorp-vault.html) |
+| Rejestr kontenerów | Użytkownik i jego hasło lub token, bez adresu: ten ma rejestr. Od 7.9.0 | [Rejestr](../registries.html), do którego builder wypycha środowiska uruchomieniowe, a runner je z niego pobiera |
+| Klucz podpisu | Prywatny klucz cosign i jego hasło. Od 7.9.0 | `sign` środowiska uruchomieniowego, którym [builder](../rte/builder.html) podpisuje swój obraz |
 
 Poświadczenie bazy danych może być typu MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB. Od wersji 7.5.0 wybiera je baza danych z
 [Połączenia > Bazy danych](../databases.html), a aktualizacja do 7.5.0 tworzy jedną bazę danych dla każdego z nich, o tej samej nazwie.
 
 W API i w [config seed](../seed/) typy to `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`,
-`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins` i `vault`. Aktualizacja z wersji 6
+`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, a od 7.9.0
+`registry` i `signing_key`. Aktualizacja z wersji 6
 nadaje każdemu poświadczeniu typ `userpass` albo `database` dla poświadczenia bazy danych: formularz używa go tak jak w 6. Zmień go na SSH dla
 logowania, którym łączy się playbook węzła workflow, albo na API dla API REST.
 

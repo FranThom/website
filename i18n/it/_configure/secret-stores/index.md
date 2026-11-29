@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
+translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
 ---
 
 # Archivi di segreti
@@ -57,6 +57,7 @@ Dalla 7.3.0 solo un admin può aggiungere, modificare o eliminare un archivio, p
 | Credenziale | Come e dove accede l'archivio: una credenziale di [Connessioni > Credenziali](../credentials.html), nel passaggio **Credenziali**, di tipo **HashiCorp Vault** (il suo token e il suo indirizzo) o **CyberArk**. Contiene l'URL di base, es. `https://vault.example.com:8200`, e le impostazioni TLS: salta la verifica del certificato, o un Bundle CA in PEM per una CA privata. Non può leggere a sua volta da un archivio di segreti. |
 | Cache (secondi) | Per quanto tempo un segreto letto viene riutilizzato. `0` lo legge a ogni utilizzo. Predefinito 60. |
 | Opzioni aggiuntive (JSON) | Opzioni specifiche del tipo, come oggetto JSON. |
+| Abilitato | Dalla 7.9.0, attivo per impostazione predefinita: disattivato, all'archivio non si chiede nulla, vedi [Disattivare un archivio](#turning-a-store-off). |
 
 Fino alla 7.2.0 l'indirizzo, il token e le impostazioni TLS erano campi dell'archivio. L'aggiornamento alla 7.3.0 li sposta nella sua
 credenziale, chiamata `<store>-token` (o `<store>-appid` per CyberArk), vedi [Indirizzi nelle credenziali](../credentials/types.html#addresses-in-credentials).
@@ -70,6 +71,17 @@ Ogni gestore di segreti ha una pagina propria:
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | KV v1 e v2 con autenticazione con token, e credenziali dinamiche per database |
 | [CyberArk](cyberark.html) | Il Central Credential Provider (CCP) dell'Application Access Manager di CyberArk |
+
+---
+
+## Disattivare un archivio
+
+Dalla 7.9.0 un archivio disattivato resta con le sue impostazioni, ma non gli si chiede nulla finché non viene riattivato.
+
+Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo ai **Dettagli** della sua pagina, scritto da
+**Salva**. Finché è disattivato, le credenziali conservate al suo interno non si risolvono: ogni loro uso viene rifiutato con
+`The secret store '<name>' is disabled`, come il **Testa connessione** dell'archivio. Il [config seed](../seed/) e le voci
+`controller_secret_stores:` di un repository accettano `enabled: false` per uno disattivato.
 
 ---
 

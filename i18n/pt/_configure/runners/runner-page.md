@@ -3,7 +3,7 @@ layout: default
 title: "A página de um runner"
 parent: Runners
 nav_order: 4
-translated_from: b7be7b15d86552e32ee2c296d4d14f2f49d39846
+translated_from: 7529c6f19da8c435c22a03d888221a6b301277ee
 ---
 
 # A página de um runner
@@ -25,7 +25,7 @@ A página de um runner mostra os passos da sua caixa de diálogo como separadore
 |---|---|
 | Detalhes | O nome e a descrição, o interruptor **É predefinido** e o interruptor **Ativado**, iguais para todos os tipos de runner |
 | Tipo | O produto, como na caixa de diálogo. Para um RTE também o seu **Modo**: **Base de dados (obsoleto)**, **Entrada** ou **Saída**, o `RTE_MODE` com que o seu RTE corre (consulte [Modos](../rte/modes.html)) |
-| RTE | Só de um RTE: o seu **Modo** por extenso e, num modo socket, a sua **Ligação** e as suas definições (consulte [As definições de um RTE](#an-rtes-settings)) |
+| RTE | Só de um RTE: o seu **Modo** por extenso e, num modo socket, a sua **Ligação**, as suas definições (consulte [As definições de um RTE](#an-rtes-settings)) e, para um RTE Runner, a sua **Imagem predefinida** |
 | Credenciais | A **Credencial** com que inicia sessão, uma credencial de Ligações > Credenciais do tipo do runner, que contém o seu token ou acesso e o endereço do seu servidor. A de um RTE contém o seu `RTE_TOKEN`, e o endereço do RTE a menos que seja de saída. **Projeto** para Semaphore, Rundeck e Jenkins |
 | Formulários | Os formulários que correm nele, e como: **Nomeia-o** ou **Como runner predefinido**. Uma linha abre o formulário |
 | Trabalhos | As últimas 100 tarefas que correram nele, com o seu estado, início, fim e duração. Uma linha abre a tarefa |
@@ -33,7 +33,7 @@ A página de um runner mostra os passos da sua caixa de diálogo como separadore
 Cada separador tem o seu próprio endereço, como `/settings/runners/<id>/rte`, por isso uma ligação ou um marcador abre-o. Um runner sem esse separador abre em
 Detalhes.
 
-Os dois interruptores do separador Detalhes são guardados de imediato. **É predefinido** torna o runner o predefinido do seu tipo; é desligado tornando
+Os dois interruptores do separador Detalhes são campos como os outros, escritos por **Guardar**. **É predefinido** torna o runner o predefinido do seu tipo; é desligado tornando
 outro runner o predefinido. **Ativado** ativa ou desativa o runner: desativado, nenhuma tarefa vai para ele, nem como predefinido do seu tipo (consulte
 [Predefinido e Ativado](list.html#default-and-enabled)).
 
@@ -69,6 +69,12 @@ quando ele se liga e sempre que são guardadas, e o RTE aplica-as de imediato: u
 tarefa seguinte. O RTE guarda-as só em memória e não escreve nenhum ficheiro: depois de um reinício recebe-as de novo ao ligar-se, antes da sua primeira tarefa.
 
 Um RTE em modo base de dados (obsoleto) não tem socket: lê estas definições das suas próprias variáveis, e o separador indica-o.
+
+**Imagem predefinida.** A partir da 7.9.0 um [RTE Runner](../rte/runner/) ligado, que executa cada tarefa num contentor próprio, tem uma **Imagem predefinida**
+neste separador: a imagem em que correm as suas tarefas quando o formulário não indica nenhuma. Oferece `rte-full`, `rte-core` e os ambientes de
+execução do Designer com uma compilação bem-sucedida. Deixada em **A sua própria imagem (RTE_IMAGE)**, as tarefas correm no `RTE_IMAGE` do Runner. Um formulário indica
+a sua com `executionEnvironment` (consulte [O seu ambiente de execução](../forms/ansible.html#its-runtime-environment)). Um RTE Node executa
+cada tarefa na sua própria imagem, por isso o seu separador não tem esse campo.
 
 ---
 

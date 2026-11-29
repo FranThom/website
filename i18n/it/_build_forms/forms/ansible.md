@@ -3,7 +3,7 @@ layout: default
 title: Moduli Ansible
 parent: Moduli
 nav_order: 2
-translated_from: 9ddbe366d28db1f9e009d33eb7358354339a5f77
+translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
 ---
 
 # Moduli Ansible
@@ -45,6 +45,39 @@ struttura e un esempio completo sono in [Un repository nella struttura propria d
 `playbookRepository: __self__` indica il repository da cui viene letto il modulo stesso, così un modulo tenuto insieme al suo
 playbook non indica mai il suo repository. Un modulo che non si trova in nessun repository (la cartella locale dei moduli) non
 può usarlo: il suo avvio viene rifiutato. Vedi [Il repository in cui si trova il modulo](../repositories/ansible-layout.html#the-repository-the-form-is-in).
+
+Dalla 7.8.0 il playbook riceve il nome del modulo che lo ha avviato come extravar `__formname__`, così un playbook condiviso
+da più moduli può sapere da quale è stato lanciato. È riservato: nessun campo di un modulo può avere questo nome.
+
+---
+
+## Il suo ambiente di esecuzione
+
+Dalla 7.9.0 un modulo ansible può indicare l'immagine in cui girano i suoi job, con `executionEnvironment` (**Ambiente di esecuzione** nel Designer).
+
+Accetta uno di questi nomi, che il menu a discesa del Designer offre:
+
+| Nome | L'immagine |
+|---|---|
+| `rte-full`, `rte-core` | L'[immagine RTE](../rte/images.html) pubblicata della versione maggiore dell'app, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| Un ambiente di esecuzione del Designer | L'immagine della sua ultima build riuscita, scaricata dal suo [registro](../registries.html) con l'accesso di quel registro |
+
+```yaml
+name: Create a volume
+type: ansible
+playbook: netapp/create-volume.yml
+runner: zone-a
+executionEnvironment: rte-netapp
+```
+
+Richiede un runner che esegue ogni job in un container a sé, il [Runner RTE](../rte/runner/) scritto in Go. Un RTE Node esegue ogni
+job nella propria immagine: un job che indica un'immagine lì fallisce, dicendolo, e sotto il campo il Designer avverte
+`Runner <name> runs every job in its own image: name a runner written in Go.` Anche un nome che non è un'immagine in cui un job può girare, come un
+ambiente di esecuzione mai costruito, fa fallire il job.
+
+Senza, il job gira nell'**Immagine predefinita** del runner, impostata nella scheda RTE della [sua pagina](../runners/runner-page.html#an-rtes-settings),
+altrimenti nell'`RTE_IMAGE` del Runner stesso. La pagina del job mostra l'immagine in cui è girato, come **Immagine**. Un campo chiamato
+`__executionEnvironment__` la imposta all'avvio, e un passo ansible di un [modulo a più passi](multistep.html) può indicare la propria.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Wijzigingen pullen
 parent: Git-repositories
 nav_order: 3
-translated_from: 76e0278523049a24fef4c509a02082c3405cfa5b
+translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
 ---
 
 # Wijzigingen pullen
@@ -19,14 +19,15 @@ Geplande, handmatige en API-pulls, en lokale wijzigingen
 
 ## Wijzigingen pullen
 
-Een repository wordt gepulld volgens haar schema, bij het starten, vanaf de pagina of via de API; er is geen webhook-endpoint.
+Een repository wordt gepulld volgens haar schema, bij het starten, vanaf de pagina of via de API; er is geen webhook-endpoint. Vanaf 7.9.0 wordt een
+repository die uit staat door geen van die gepulld (zie [Een repository uitschakelen](adding.html#turning-a-repository-off)).
 
 | Aanleiding | Hoe |
 |---|---|
 | Schema | **Geplande pull inschakelen** en een **Pull-schema**, bijvoorbeeld `0 * * * *` voor elk uur |
 | Start | **Pullen bij het starten van de app** kloont de repository, of pullt haar als ze al gekloond is |
 | Instellingenpagina | **Pull** in het menu van de rij, of **Alles pullen** boven de lijst (ernaast pusht **Alles pushen**, vanaf 7.7.0, elke repository met wijzigingen die nog niet gepusht zijn) |
-| Ontwerper | **Laden (repository)**, dat de formulierenrepositories pullt en de ontwerper opnieuw laadt; het nemen van de vergrendeling van de ontwerper pullt ook eerst elke formulierenrepository |
+| Ontwerper | **Laden (repository)**, de knop Opnieuw laden van Formulieren, Categorieën en Constanten, die de formulierenrepositories pullt en de ontwerper opnieuw laadt; het nemen van de vergrendeling van de ontwerper pullt ook eerst elke formulierenrepository |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` of `showConnectionsSettings`) of `POST /api/v2/forms-repos/pull/<name>` (zie hieronder) |
 
 ### Pullen vanuit een pipeline of een webhook

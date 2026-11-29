@@ -3,7 +3,7 @@ layout: default
 title: git 中的配置
 parent: Git 仓库
 nav_order: 5
-translated_from: 80e30306a069294520da314840328f669e2a2019
+translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
 ---
 
 # git 中的配置
@@ -25,18 +25,18 @@ translated_from: 80e30306a069294520da314840328f669e2a2019
 
 仓库的**用途**步骤（在其向导中，以及在其页面的**用途**选项卡上）说明应用从中获取什么。
 
-这些类型分组在六个标题下，每个标题带有其包含的类型数量，例如**设计器 (6)**。每种类型都有
+这些类型分组在六个标题下，每个标题带有其包含的类型数量，例如**设计器 (7)**。每种类型都有
 自己的复选框和一行简短说明，说明仓库为它包含什么；标题上的复选框会勾选或取消勾选该标题下
 所有可勾选的类型。
 
 | 标题 | 用途类型（标志） |
 |---|---|
-| **设计器** | **类别**（`use_for_categories`）、**常量**（`use_for_constants`）、**表单**（`use_for_forms`）、**清单**（`use_for_inventories`）、**Playbook**（`use_for_playbooks`）、**工作流**（`use_for_workflows`） |
+| **设计器** | **类别**（`use_for_categories`）、**常量**（`use_for_constants`）、**表单**（`use_for_forms`）、**清单**（`use_for_inventories`）、**Playbook**（`use_for_playbooks`）、**工作流**（`use_for_workflows`）、**运行时环境**（`use_for_rte`，自 7.9.0 起） |
 | **作业** | **调度**（`use_for_schedules`） |
 | **系统** | **常规**（`use_for_general`） |
 | **外观** | **默认值**（`use_for_defaults`）、**徽标**（`use_for_logo`）、**图标**（`use_for_icon`）、**名称**（`use_for_name`）、**链接**（`use_for_links`）、**标签**（`use_for_labels`）、**公告**（`use_for_announcements`） |
 | **访问** | **免责声明**（`use_for_disclaimer`）、**用户**（`use_for_users`）、**组**（`use_for_groups`）、**角色**（`use_for_roles`）、**LDAP**（`use_for_ldap`）、**SSO**（`use_for_sso`） |
-| **连接** | **仓库**（`use_for_repositories`）、**凭据**（`use_for_credentials`）、**密钥库**（`use_for_secret_stores`）、**数据库**（`use_for_databases`）、**运行器**（`use_for_runners`）、**SSH**（`use_for_ssh`）、**通知**（`use_for_notifications`）、**聊天助手**（`use_for_chat_assistant`）、**MCP**（`use_for_mcp`）、**Syslog**（`use_for_syslog`） |
+| **连接** | **仓库**（`use_for_repositories`）、**凭据**（`use_for_credentials`）、**密钥库**（`use_for_secret_stores`）、**镜像仓库**（`use_for_registries`，自 7.9.0 起）、**数据库**（`use_for_databases`）、**运行器**（`use_for_runners`）、**SSH**（`use_for_ssh`）、**通知**（`use_for_notifications`）、**聊天助手**（`use_for_chat_assistant`）、**MCP**（`use_for_mcp`）、**Syslog**（`use_for_syslog`） |
 
 **表单**、**清单**、**Playbook** 和**工作流**可以在多个仓库上勾选。表单运行第一个 **Playbook** 仓库中的
 playbook，除非它用 `playbookRepository` 指定自己的仓库。其他每种类型最多属于一个仓库，
@@ -73,8 +73,9 @@ playbook，除非它用 `playbookRepository` 指定自己的仓库。其他每�
 
 这三项保留 `config.yaml` 的格式，现在各自位于自己的键下，各自成为一种用途类型（每种一个仓库）。
 
-每一项都从其仓库中在顶层给出其键的文件中读取，名称和文件夹任意；一个文件可以给出
-全部三项。没有文件给出它时，仍会读取仓库的 `config.yaml` 及其普通的 `roles:`、`categories:` 和
+每一项都从其仓库中在顶层给出其键的多个文件中读取，名称和文件夹任意；一个文件可以给出
+全部三项。每一项都可以分布在多个文件中，每个角色、类别或常量只给出一次：设计器会把类别和常量的文件显示在其编辑器旁，
+您可以在那里添加文件夹或文件，也可以删除文件。没有仓库时，它们的文件放在本地表单文件夹中。没有文件给出它时，仍会读取仓库的 `config.yaml` 及其普通的 `roles:`、`categories:` 和
 `constants:` 键：这自 7.8.0 起已弃用，8.0 中将不再读取；服务器日志、拉取输出和
 仓库页面都会说明这一点。请把每个键移到单独的文件中，例如由 `roles.yaml` 包含 `controller_roles:`。
 
@@ -380,6 +381,24 @@ controller_databases:
 
 在凭据仍被使用时删除其条目会被拒绝，这会在拉取输出中说明。
 
+### 镜像仓库
+
+自 7.9.0 起，[镜像仓库](../registries.html)是一个 `controller_registries:` 列表，每个都指定其凭据，类型为 registry。
+
+```yaml
+controller_registries:
+  - name: ghcr
+    description: The team's images
+    url: ghcr.io/myorg
+    credential: ghcr-login
+  - name: lab
+    url: registry.lab.example.com:5000
+    tls_verify: false
+```
+
+镜像仓库的 `url` 是其主机，如有端口和路径则一并给出。公共镜像仓库省略其 `credential`，`tls_verify` 除非另行说明，否则开启。
+仍被运行时环境引用的条目（`registry: { name: ghcr }`）不能删除。
+
 ### 运行器
 
 运行器指定其凭据（运行器类型的凭据），凭据缺失时会等待。
@@ -396,6 +415,13 @@ controller_runners:
 ```
 
 RTE 自行注册的运行器，或等待批准的运行器，保留在应用中。
+
+### 已关闭
+
+自 7.9.0 起，已关闭的仓库、凭据、密钥库、数据库或镜像仓库的条目写作 `enabled: false`。
+
+应用只为已关闭的对象写入它，没有它的条目为开启。参见
+[停用仓库](adding.html#turning-a-repository-off)和[停用凭据](../credentials.html#turning-a-credential-off)。
 
 ### SSH
 

@@ -3,7 +3,7 @@ layout: default
 title: 镜像
 parent: RTE
 nav_order: 1
-translated_from: 793f1c4efa7fb085bdd4b1551161e3b57b52ff12
+translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
 ---
 
 # RTE 镜像
@@ -88,7 +88,7 @@ runner_rte:
     os_packages:
       - sshpass
     registry:
-      credential: ghcr
+      name: ghcr
       path: af/rte-netapp
       tag: app
     sbom: true
@@ -107,12 +107,14 @@ runner_rte:
 | `ansible_collections` | 集合，每个都有其 `name`（namespace.name）和可选的 `version`；省略时为最新版本。每个集合自身需要的内容，即其 `requirements.txt` 和 `bindep.txt`（或其 `meta/execution-environment.yml`），会与它一起安装，与 ansible-builder 的做法相同 |
 | `python_packages` | Python 包，写成 `requirements.txt` 的行 |
 | `os_packages` | Debian 13（trixie）的软件包 |
-| `registry` | `credential`：一个 **容器镜像仓库** 凭据，保存镜像仓库的地址和登录信息；`path`：镜像在其中的路径，省略时为其名称；`tag`：`app` 表示应用的版本（`7.9.0`），让重新构建跟随每次升级，或使用你自己的标签 |
+| `registry` | `name`：[连接 > 镜像仓库](../registries.html)中的一个镜像仓库，保存其地址、TLS 检查和登录信息；`path`：镜像在其中的路径，省略时为其名称；`tag`：`app` 表示应用的版本（`7.9.0`），让重新构建跟随每次升级，或使用你自己的标签 |
 | `sbom` | `true` 为镜像附加软件物料清单（SBOM） |
 | `sign` | `credential`：一个 **签名密钥** 凭据，构建器用它通过 cosign 3 为镜像签名；用 cosign 3 的 `cosign verify --key <公钥>` 验证（cosign 2 无法读取其签名） |
 
 每个运行时环境都基于应用版本的 `ansibleforms-rte-base` 构建，因此标签为 `app` 而镜像是为旧版本构建的运行时环境，
 会在 **运行时环境** 页面上如此显示，并附带 **重新构建**。
+
+表单通过指定 `executionEnvironment: rte-netapp`，让其作业在有成功构建的运行时环境中运行，前提是运行器让每个作业在各自的容器中运行（参见[其运行时环境](../forms/ansible.html#its-runtime-environment)）。
 
 ---
 

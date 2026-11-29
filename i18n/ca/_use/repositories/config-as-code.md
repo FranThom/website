@@ -3,7 +3,7 @@ layout: default
 title: Configuració a git
 parent: Repositoris Git
 nav_order: 5
-translated_from: 80e30306a069294520da314840328f669e2a2019
+translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
 ---
 
 # Configuració a git
@@ -25,18 +25,18 @@ Per als administradors que volen els ajustos, els usuaris i les connexions d'Ans
 
 El pas **Ús** d'un repositori, al seu assistent i a la pestanya **Ús** de la seva pàgina, indica què n'agafa l'aplicació.
 
-Els tipus s'agrupen sota sis encapçalaments, cadascun amb el nombre de tipus que conté, per exemple **Dissenyador (6)**. Cada tipus té
+Els tipus s'agrupen sota sis encapçalaments, cadascun amb el nombre de tipus que conté, per exemple **Dissenyador (7)**. Cada tipus té
 la seva pròpia casella i una línia curta que diu què hi conté el repositori; la casella d'un encapçalament marca o desmarca tots els
 tipus d'aquest encapçalament que es poden marcar.
 
 | Encapçalament | Tipus d'ús (indicador) |
 |---|---|
-| **Dissenyador** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Formularis** (`use_for_forms`), **Inventaris** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`) |
+| **Dissenyador** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Formularis** (`use_for_forms`), **Inventaris** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Entorns d'execució** (`use_for_rte`, des de la 7.9.0) |
 | **Tasques** | **Programacions** (`use_for_schedules`) |
 | **Sistema** | **General** (`use_for_general`) |
 | **Aparença** | **Valors predeterminats** (`use_for_defaults`), **Logotip** (`use_for_logo`), **Icona** (`use_for_icon`), **Nom** (`use_for_name`), **Enllaços** (`use_for_links`), **Etiquetes** (`use_for_labels`), **Anuncis** (`use_for_announcements`) |
 | **Accés** | **Avís legal** (`use_for_disclaimer`), **Usuaris** (`use_for_users`), **Grups** (`use_for_groups`), **Rols** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Connexions** | **Repositoris** (`use_for_repositories`), **Credencials** (`use_for_credentials`), **Magatzems de secrets** (`use_for_secret_stores`), **Bases de dades** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notificacions** (`use_for_notifications`), **Assistent de xat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
+| **Connexions** | **Repositoris** (`use_for_repositories`), **Credencials** (`use_for_credentials`), **Magatzems de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, des de la 7.9.0), **Bases de dades** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notificacions** (`use_for_notifications`), **Assistent de xat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formularis**, **Inventaris**, **Playbooks** i **Workflows** es poden marcar en diversos repositoris. Un formulari executa els
 playbooks del primer repositori de **Playbooks**, tret que n'anomeni un de propi amb `playbookRepository`. Cadascun dels altres tipus pertany a un repositori com a màxim, i
@@ -73,8 +73,10 @@ el repositori es deixa tal com és, amb una indicació a la sortida del pull.
 
 Aquests tres mantenen el format de `config.yaml`, ara cadascun sota la seva pròpia clau, en un tipus d'ús propi (un repositori cadascun).
 
-Cadascun es llegeix del fitxer del seu repositori que dona la seva clau al nivell superior, amb qualsevol nom i a qualsevol carpeta; un
-fitxer pot donar-ne tots tres. Quan cap fitxer no la dona, encara es llegeix el `config.yaml` del repositori, amb les seves claus simples
+Cadascun es llegeix dels fitxers del seu repositori que donen la seva clau al nivell superior, amb qualsevol nom i a qualsevol carpeta; un
+fitxer pot donar-ne tots tres. Cadascun pot repartir-se en diversos fitxers, amb cada rol, categoria o constant donat una sola vegada: el Dissenyador mostra els
+fitxers de les categories i de les constants al costat dels seus editors, on pots afegir una carpeta o un fitxer i suprimir-ne un. Sense
+repositori, els seus fitxers van a la carpeta local de formularis. Quan cap fitxer no la dona, encara es llegeix el `config.yaml` del repositori, amb les seves claus simples
 `roles:`, `categories:` i `constants:`: això és obsolet des de la 7.8.0 i ja no es llegeix a la 8.0, i el log del servidor, la sortida del
 pull i la pàgina del repositori ho indiquen. Mou cada clau a un fitxer propi, per exemple `roles.yaml` amb `controller_roles:`.
 
@@ -379,6 +381,24 @@ controller_databases:
 
 Eliminar l'entrada d'una credencial mentre alguna cosa encara la fa servir es rebutja, i s'indica a la sortida del pull.
 
+### Registres
+
+Des de la 7.9.0 els [registres](../registries.html) són una llista `controller_registries:`, cadascun amb la seva credencial, de tipus registre.
+
+```yaml
+controller_registries:
+  - name: ghcr
+    description: The team's images
+    url: ghcr.io/myorg
+    credential: ghcr-login
+  - name: lab
+    url: registry.lab.example.com:5000
+    tls_verify: false
+```
+
+La `url` d'un registre és el seu host, amb el port i el camí si en té. La seva `credential` s'omet per a un registre públic, i `tls_verify`
+és activat si no es diu el contrari. Una entrada que un entorn d'execució encara anomena (`registry: { name: ghcr }`) no es pot eliminar.
+
 ### Runners
 
 Un runner anomena la seva credencial, del tipus del runner, i espera mentre falta.
@@ -395,6 +415,13 @@ controller_runners:
 ```
 
 Un runner que un RTE ha registrat per si mateix, o un que espera aprovació, es queda a l'aplicació.
+
+### Desactivats
+
+Des de la 7.9.0 una entrada d'un repositori, una credencial, un magatzem de secrets, una base de dades o un registre que és desactivat diu `enabled: false`.
+
+L'aplicació l'escriu només per a un que és desactivat, i una entrada sense aquesta clau és activada. Vegeu
+[Desactivar un repositori](adding.html#turning-a-repository-off) i [Desactivar una credencial](../credentials.html#turning-a-credential-off).
 
 ### SSH
 

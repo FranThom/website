@@ -3,7 +3,7 @@ layout: default
 title: "Strona runnera"
 parent: Runnery
 nav_order: 4
-translated_from: b7be7b15d86552e32ee2c296d4d14f2f49d39846
+translated_from: 7529c6f19da8c435c22a03d888221a6b301277ee
 ---
 
 # Strona runnera
@@ -25,7 +25,7 @@ Strona runnera pokazuje kroki jego okna jako karty, a do tego to, co na nim dzia
 |---|---|
 | Szczegóły | Nazwę i opis, przełącznik **Domyślne** i przełącznik **Włączony**, takie same dla każdego typu runnera |
 | Typ | Produkt, jak w oknie. Dla RTE także jego **Tryb**: **Baza danych (przestarzały)**, **Przychodzący** lub **Wychodzący**, czyli `RTE_MODE`, z którym działa jego RTE (zobacz [Tryby](../rte/modes.html)) |
-| RTE | Tylko dla RTE: jego **Tryb** opisany słowami, a w trybie gniazda także jego **Połączenie** i ustawienia (zobacz [Ustawienia RTE](#an-rtes-settings)) |
+| RTE | Tylko dla RTE: jego **Tryb** opisany słowami, a w trybie gniazda także jego **Połączenie**, ustawienia (zobacz [Ustawienia RTE](#an-rtes-settings)), a dla RTE Runnera jego **Obraz domyślny** |
 | Poświadczenia | **Poświadczenie**, którym się loguje, czyli poświadczenie z Połączenia > Poświadczenia typu runnera, które zawiera jego token lub login i adres jego serwera. Poświadczenie RTE zawiera jego `RTE_TOKEN` i adres RTE, chyba że jest w trybie wychodzącym. **Projekt** dla Semaphore, Rundeck i Jenkins |
 | Formularze | Formularze, które na nim działają, i w jaki sposób: **Wskazuje go** lub **Jako domyślny runner**. Wiersz otwiera formularz |
 | Zadania | Ostatnie 100 zadań, które na nim działały, z ich statusem, startem, końcem i czasem trwania. Wiersz otwiera zadanie |
@@ -33,7 +33,7 @@ Strona runnera pokazuje kroki jego okna jako karty, a do tego to, co na nim dzia
 Każda karta ma własny adres, np. `/settings/runners/<id>/rte`, więc link lub zakładka ją otwiera. Runner bez danej karty otwiera się na
 Szczegóły.
 
-Oba przełączniki karty Szczegóły zapisują się od razu. **Domyślne** ustawia runner jako domyślny dla jego typu; wyłącza się go, ustawiając
+Oba przełączniki karty Szczegóły są polami jak inne, zapisywanymi przez **Zapisz**. **Domyślne** ustawia runner jako domyślny dla jego typu; wyłącza się go, ustawiając
 inny runner jako domyślny. **Włączony** włącza lub wyłącza runner: wyłączony nie dostaje żadnych zadań, także jako domyślny dla swojego typu (zobacz
 [Domyślny i Włączony](list.html#default-and-enabled)).
 
@@ -69,6 +69,12 @@ gdy się ono połączy i przy każdym ich zapisaniu, a RTE od razu je stosuje: m
 następnego zadania. RTE trzyma je tylko w pamięci i nie zapisuje żadnego pliku: po restarcie dostaje je ponownie przy połączeniu, przed pierwszym zadaniem.
 
 RTE w trybie bazy danych (przestarzałym) nie ma gniazda: odczytuje te ustawienia z własnych zmiennych, o czym informuje karta.
+
+**Obraz domyślny.** Od wersji 7.9.0 podłączony [RTE Runner](../rte/runner/), który uruchamia każde zadanie w osobnym kontenerze, ma na tej karcie **Obraz domyślny**:
+obraz, w którym działają jego zadania, gdy ich formularz żadnego nie wskazuje. Oferuje `rte-full`, `rte-core` i środowiska uruchomieniowe Projektanta
+z udanym buildem. Przy **Własny obraz (RTE_IMAGE)** zadania działają w `RTE_IMAGE` Runnera. Formularz wskazuje
+własny przez `executionEnvironment` (zobacz [Jego środowisko uruchomieniowe](../forms/ansible.html#its-runtime-environment)). Node RTE uruchamia
+każde zadanie we własnym obrazie, więc jego karta nie ma takiego pola.
 
 ---
 

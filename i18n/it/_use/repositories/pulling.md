@@ -3,7 +3,7 @@ layout: default
 title: Fare il pull delle modifiche
 parent: Repository Git
 nav_order: 3
-translated_from: 76e0278523049a24fef4c509a02082c3405cfa5b
+translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
 ---
 
 # Fare il pull delle modifiche
@@ -19,14 +19,15 @@ Pull pianificati, manuali e via API, e modifiche locali
 
 ## Fare il pull delle modifiche
 
-Il pull di un repository avviene secondo la sua pianificazione, all'avvio, dalla pagina, o tramite l'API; non esiste un endpoint per i webhook.
+Il pull di un repository avviene secondo la sua pianificazione, all'avvio, dalla pagina, o tramite l'API; non esiste un endpoint per i webhook. Dalla 7.9.0 un
+repository disattivato non viene aggiornato da nessuno di questi (vedi [Disattivare un repository](adding.html#turning-a-repository-off)).
 
 | Attivazione | Come |
 |---|---|
 | Pianificazione | **Attiva il pull pianificato** e una **Pianificazione del pull**, per esempio `0 * * * *` per ogni ora |
 | Avvio | **Pull all'avvio dell'app** clona il repository, o ne fa il pull se è già clonato |
 | Pagina delle impostazioni | **Pull** nel menu della riga, o **Pull di tutti** sopra l'elenco (accanto, dalla 7.7.0, **Push di tutti** fa il push di ogni repository con modifiche non ancora inviate) |
-| Designer | **Carica (repository)**, che fa il pull dei repository dei moduli e ricarica il designer; anche prendere il blocco del designer fa prima il pull di ogni repository di moduli |
+| Designer | **Carica (repository)**, il pulsante Ricarica di Moduli, Categorie e Costanti, che fa il pull dei repository dei moduli e ricarica il designer; anche prendere il blocco del designer fa prima il pull di ogni repository di moduli |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` o `showConnectionsSettings`) oppure `POST /api/v2/forms-repos/pull/<name>` (vedi sotto) |
 
 ### Pull da una pipeline o da un webhook

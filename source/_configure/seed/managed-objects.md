@@ -50,7 +50,7 @@ Credentials can also use a [secret store](../secret-stores) (`secret_store`, `se
 
 ## Managed objects
 
-An object of the list sections (`runners`, `secret_stores`, `credentials`, `databases`, `sso`, `repositories`, `syslog`,
+An object of the list sections (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
 `notifications` and `labels`) or of a single-row section that comes from the seed is flagged **managed**:
 
 - It is enforced on **every** start, so the file stays authoritative.

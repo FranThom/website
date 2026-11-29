@@ -82,11 +82,15 @@ approves it at once (see [Registration](../../runners/registration.html)).
 
 ## The jobs' image
 
-Every job runs in the image `RTE_IMAGE` names: `ghcr.io/ansibleforms/ansibleforms-rte-core:7` by default.
+A job runs in the image `RTE_IMAGE` names, `ghcr.io/ansibleforms/ansibleforms-rte-core:7` by default, unless its form names another.
 
 The image brings python and ansible-core, and the collections and libraries the playbooks use. The Runner itself brings neither: it is
 one small binary, without Node.js or Python. Another of the [RTE images](../images.html), or one of your own with python and
 ansible-core, works too: build it as [Build your own RTE](../images.html#build-your-own-rte) shows.
+
+From 7.9.0 a job may run in another image: the one its form names with `executionEnvironment`, else the runner's **Default image**
+on [its page](../../runners/runner-page.html#an-rtes-settings), else `RTE_IMAGE`. A form names `rte-full`, `rte-core` or a runtime
+environment of the Designer with a successful build (see [Its runtime environment](../../forms/ansible.html#its-runtime-environment)).
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Konfiguracja w git
 parent: Repozytoria git
 nav_order: 5
-translated_from: 80e30306a069294520da314840328f669e2a2019
+translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
 ---
 
 # Konfiguracja w git
@@ -25,18 +25,18 @@ Dla administratorów, którzy chcą przeglądać i wersjonować w git ustawienia
 
 Krok **Zastosowanie** repozytorium, w jego kreatorze i na karcie **Zastosowanie** jego strony, określa, co aplikacja z niego bierze.
 
-Typy są pogrupowane pod sześcioma nagłówkami, każdy z liczbą zawartych typów, na przykład **Projektant (6)**. Każdy typ ma
+Typy są pogrupowane pod sześcioma nagłówkami, każdy z liczbą zawartych typów, na przykład **Projektant (7)**. Każdy typ ma
 własne pole wyboru i krótki wiersz mówiący, co repozytorium dla niego zawiera; pole przy nagłówku zaznacza lub odznacza wszystkie typy
 tego nagłówka, które można zaznaczyć.
 
 | Nagłówek | Typy zastosowania (flaga) |
 |---|---|
-| **Projektant** | **Kategorie** (`use_for_categories`), **Stałe** (`use_for_constants`), **Formularze** (`use_for_forms`), **Inwentarze** (`use_for_inventories`), **Playbooki** (`use_for_playbooks`), **Workflowy** (`use_for_workflows`) |
+| **Projektant** | **Kategorie** (`use_for_categories`), **Stałe** (`use_for_constants`), **Formularze** (`use_for_forms`), **Inwentarze** (`use_for_inventories`), **Playbooki** (`use_for_playbooks`), **Workflowy** (`use_for_workflows`), **Środowiska uruchomieniowe** (`use_for_rte`, od 7.9.0) |
 | **Zadania** | **Harmonogramy** (`use_for_schedules`) |
 | **System** | **Ogólne** (`use_for_general`) |
 | **Wygląd** | **Wartości domyślne** (`use_for_defaults`), **Logo** (`use_for_logo`), **Ikona** (`use_for_icon`), **Nazwa** (`use_for_name`), **Linki** (`use_for_links`), **Etykiety** (`use_for_labels`), **Ogłoszenia** (`use_for_announcements`) |
 | **Dostęp** | **Zastrzeżenie** (`use_for_disclaimer`), **Użytkownicy** (`use_for_users`), **Grupy** (`use_for_groups`), **Role** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Połączenia** | **Repozytoria** (`use_for_repositories`), **Poświadczenia** (`use_for_credentials`), **Magazyny sekretów** (`use_for_secret_stores`), **Bazy danych** (`use_for_databases`), **Runnery** (`use_for_runners`), **SSH** (`use_for_ssh`), **Powiadomienia** (`use_for_notifications`), **Asystent czatu** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
+| **Połączenia** | **Repozytoria** (`use_for_repositories`), **Poświadczenia** (`use_for_credentials`), **Magazyny sekretów** (`use_for_secret_stores`), **Rejestry** (`use_for_registries`, od 7.9.0), **Bazy danych** (`use_for_databases`), **Runnery** (`use_for_runners`), **SSH** (`use_for_ssh`), **Powiadomienia** (`use_for_notifications`), **Asystent czatu** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formularze**, **Inwentarze**, **Playbooki** i **Workflowy** można zaznaczyć w kilku repozytoriach. Formularz uruchamia playbooki
 pierwszego repozytorium **Playbooki**, chyba że wskaże własne przez `playbookRepository`. Każdy inny typ należy najwyżej do jednego repozytorium, a drugie
@@ -73,8 +73,10 @@ pull.
 
 Te trzy zachowują format `config.yaml`, teraz każde pod własnym kluczem, we własnym typie zastosowania (po jednym repozytorium).
 
-Każde jest odczytywane z tego pliku swojego repozytorium, który podaje jego klucz na najwyższym poziomie, o dowolnej nazwie i w dowolnym folderze;
-jeden plik może podać wszystkie trzy. Gdy żaden plik go nie podaje, nadal odczytywany jest `config.yaml` repozytorium, z jego zwykłymi kluczami
+Każde jest odczytywane z tych plików swojego repozytorium, które podają jego klucz na najwyższym poziomie, o dowolnej nazwie i w dowolnym folderze;
+jeden plik może podać wszystkie trzy. Każde może być rozłożone na kilka plików, każda rola, kategoria lub stała podana raz: Projektant pokazuje pliki
+kategorii i stałych obok ich edytorów, gdzie dodajesz folder lub plik i usuwasz plik. Bez repozytorium ich pliki trafiają do lokalnego
+folderu formularzy. Gdy żaden plik go nie podaje, nadal odczytywany jest `config.yaml` repozytorium, z jego zwykłymi kluczami
 `roles:`, `categories:` i `constants:`: jest to przestarzałe od wersji 7.8.0 i nieodczytywane w 8.0, o czym informują dziennik serwera, wynik pull
 i strona repozytorium. Przenieś każdy klucz do osobnego pliku, na przykład `roles.yaml` z `controller_roles:`.
 
@@ -380,6 +382,24 @@ controller_databases:
 
 Usunięcie wpisu poświadczenia, dopóki coś go jeszcze używa, jest odrzucane, o czym mówi wynik pull.
 
+### Rejestry
+
+Od wersji 7.9.0 [rejestry](../registries.html) to lista `controller_registries:`, każdy ze swoim poświadczeniem, typu registry.
+
+```yaml
+controller_registries:
+  - name: ghcr
+    description: The team's images
+    url: ghcr.io/myorg
+    credential: ghcr-login
+  - name: lab
+    url: registry.lab.example.com:5000
+    tls_verify: false
+```
+
+`url` rejestru to jego host, z portem i ścieżką, jeśli są. Jego `credential` pomija się dla rejestru publicznego, a `tls_verify` jest włączone,
+dopóki nie powiesz inaczej. Wpisu, który wciąż wskazuje środowisko uruchomieniowe (`registry: { name: ghcr }`), nie można usunąć.
+
 ### Runnery
 
 Runner wskazuje swoje poświadczenie, typu tego runnera, i czeka, dopóki go brakuje.
@@ -396,6 +416,13 @@ controller_runners:
 ```
 
 Runner, który RTE zarejestrował sam, lub runner oczekujący na zatwierdzenie zostaje w aplikacji.
+
+### Wyłączone
+
+Od wersji 7.9.0 wpis repozytorium, poświadczenia, magazynu sekretów, bazy danych lub rejestru, który jest wyłączony, mówi `enabled: false`.
+
+Aplikacja zapisuje to tylko dla wyłączonego, a wpis bez tego jest włączony. Zobacz
+[Wyłączanie repozytorium](adding.html#turning-a-repository-off) i [Wyłączanie poświadczenia](../credentials.html#turning-a-credential-off).
 
 ### SSH
 

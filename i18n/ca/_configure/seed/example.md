@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Llavor de configuració
 nav_order: 1
-translated_from: 4c570ca726391f1d55f86eafe947111c14a8ca11
+translated_from: a8de05b782774139ed2c6a867b0ee9ca47751d26
 ---
 
 # Exemple
@@ -81,12 +81,24 @@ credentials:
       tenant_id: ${SEED_M365_TENANT}
       user: ${SEED_M365_CLIENT_ID}    # the client ID
       password: ${SEED_M365_SECRET}   # the client secret ; or client_cert and client_key
+    - name: ghcr-login
+      credential_type: registry  # a container registry's login, without an address (from 7.9.0)
+      user: af-bot
+      password: ${SEED_GHCR_TOKEN}   # its password or token
+
+registries:                      # from 7.9.0
+  items:
+    - name: ghcr                 # the name a runtime environment's registry gives
+      url: ghcr.io/myorg         # its host, with its port and path if any; https only
+      credential: ghcr-login     # a credential of type registry; none for a public registry
+      tls_verify: true           # false for a self-signed certificate
 
 databases:                       # from 7.5.0
   items:
     - name: production-db        # the name a field's dbConfig gives
       description: The CMDB
       credential: production-db  # a credential of the credentials section, of type database
+      enabled: true              # from 7.9.0, false: no form queries it
 
 sso:                             # oauth2 before 7.8.0
   items:
@@ -303,6 +315,13 @@ respondre, en lloc de crear un segon runner per al mateix RTE.
 Des de la 7.5.0 la secció `databases` declara les [bases de dades](../databases.html) que consulten els formularis. Un element té un `name`, una
 `credential` de tipus base de dades i una `description` opcional; la llavor l'aplica després de les credencials, i rebutja una credencial d'un altre tipus.
 
+Des de la 7.9.0 la secció `registries` declara els [registres](../registries.html) als quals es pugen els entorns d'execució. Un element
+té un `name` i una `url`, i una `description`, una `credential` de tipus registre i un `tls_verify` opcionals (activat si no es diu el contrari); la llavor
+l'aplica després de les credencials, i rebutja una credencial d'un altre tipus.
+
+Des de la 7.9.0 un repositori, una credencial, un magatzem de secrets, una base de dades i un registre accepten `enabled: false` per desactivar-se: es conserven, però
+no s'utilitzen (vegeu [Desactivar un repositori](../repositories/adding.html#turning-a-repository-off)). Un de nou sense `enabled` és activat.
+
 ---
 
 ## SSO
@@ -326,12 +345,12 @@ existien; els altres són nous:
 
 | Categoria | Indicadors |
 |---|---|
-| Dissenyador | `use_for_categories`, `use_for_constants`, `use_for_forms`, `use_for_inventories`, `use_for_playbooks`, `use_for_workflows` |
+| Dissenyador | `use_for_categories`, `use_for_constants`, `use_for_forms`, `use_for_inventories`, `use_for_playbooks`, `use_for_workflows`, `use_for_rte` (des de la 7.9.0) |
 | Tasques | `use_for_schedules` |
 | Sistema | `use_for_general` |
 | Aparença | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Accés | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
-| Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
+| Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (des de la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Diversos repositoris poden contenir formularis, workflows i inventaris. Cada altre tipus el conté com a màxim un repositori: una llavor que
 posa un mateix d'aquests indicadors a dos repositoris es rebutja. El que cada tipus desa a git es descriu a

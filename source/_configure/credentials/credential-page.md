@@ -15,11 +15,11 @@ A credential's page shows the steps of its dialog as tabs, plus what uses it:
 
 | Tab | What it holds |
 |---|---|
-| Details | Name and description. |
+| Details | Name and description, and from 7.9.0 the **Enabled** switch at the end, written by **Save** (see [Turning a credential off](../credentials.html#turning-a-credential-off)). |
 | Type | What the credential is for. |
 | Login | Every field of its type, as in the dialog's **Login** step: the user, the password, and where it logs in (host and port, the database, the mail server, the directory's servers, the tenant or issuer, the server's address and its TLS). A CyberArk credential's AppID, client certificate and key. From 7.6.0 the choice of how it signs in, and an SSH credential's private key and passphrase. |
 | Store | Database or Secret store, and the store and reference. Not for CyberArk nor HashiCorp Vault. |
-| Used by | Everything that names this credential: secret stores, notification channels, repositories, LDAP directories, SSO providers, runners, [databases](../databases.html) (from 7.5.0), the chat assistant, forms and the designer's workflows. A row opens it. |
+| Used by | Everything that names this credential: secret stores, notification channels, repositories, LDAP directories, SSO providers, runners, [databases](../databases.html) (from 7.5.0), [registries](../registries.html) (from 7.9.0), the chat assistant, forms and the designer's workflows. A row opens it. |
 
 The password is typed in the **Login** tab, and is never shown again once saved: left empty, the stored one stays. The same goes
 for a CyberArk credential's client key, and from 7.6.0 for an SSH credential's private key and passphrase.

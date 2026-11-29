@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: 46ee77acbbf03c7b7536aa87ab0f44f0d486de6f
+translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
 ---
 
 # Magatzems de secrets
@@ -57,6 +57,7 @@ Des de la 7.3.0 només un admin pot afegir, canviar o suprimir un magatzem, ja q
 | Credencial | Com i on inicia sessió el magatzem: una credencial de [Connexions > Credencials](../credentials.html), al pas **Credencials**, de tipus **HashiCorp Vault** (el seu token i la seva adreça) o **CyberArk**. Conté la URL base, p. ex. `https://vault.example.com:8200`, i els ajustos de TLS: ometre la verificació del certificat, o un paquet de CA en PEM per a una CA privada. No pot llegir ella mateixa d'un magatzem de secrets. |
 | Memòria cau (segons) | Quant de temps es reutilitza un secret que s'ha llegit. `0` el llegeix a cada ús. Per defecte 60. |
 | Opcions addicionals (JSON) | Opcions pròpies del tipus, com a objecte JSON. |
+| Activat | Des de la 7.9.0, activat per defecte: desactivat, no se li demana res, vegeu [Desactivar un magatzem](#turning-a-store-off). |
 
 Fins a la 7.2.0 l'adreça, el token i els ajustos de TLS eren camps del magatzem. L'actualització a la 7.3.0 els trasllada a la seva
 credencial, anomenada `<store>-token` (o `<store>-appid` per a CyberArk), vegeu [Adreces a les credencials](../credentials/types.html#addresses-in-credentials).
@@ -70,6 +71,17 @@ Cada gestor de secrets té la seva pròpia pàgina:
 |---|---|
 | [HashiCorp Vault](hashicorp-vault.html) | KV v1 i v2 amb autenticació per token, i credencials dinàmiques de base de dades |
 | [CyberArk](cyberark.html) | El Central Credential Provider (CCP) de l'Application Access Manager de CyberArk |
+
+---
+
+## Desactivar un magatzem
+
+Des de la 7.9.0 un magatzem desactivat es conserva amb els seus ajustos, però no se li demana res fins que es torna a activar.
+
+Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'interruptor **Activat** al final dels **Detalls** de la seva pàgina, escrit amb
+**Desa**. Mentre és desactivat, les credencials que hi ha desades no es resolen: cada ús d'una es rebutja, amb
+`The secret store '<name>' is disabled`, igual que la **Prova la connexió** del magatzem. La [llavor de configuració](../seed/) i les entrades
+`controller_secret_stores:` d'un repositori accepten `enabled: false` per a un de desactivat.
 
 ---
 

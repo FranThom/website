@@ -3,7 +3,7 @@ layout: default
 title: Typen von Anmeldedaten
 parent: Anmeldedaten
 nav_order: 1
-translated_from: b84ae16b5b68d4d344d1c91c7b4da2f3e71a1db8
+translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
 ---
 
 # Typen von Anmeldedaten
@@ -38,12 +38,15 @@ Der Typ sagt, wofür Anmeldedaten sind. Er bestimmt, welche Felder der Dialog ab
 | Semaphore, Rundeck | Das API-Token und die Adresse dieses Produkts | Ein Runner dieses Typs |
 | Jenkins | Ein Benutzer, sein API-Token und die Adresse eines Jenkins | Ein Jenkins-Runner |
 | HashiCorp Vault | Das Token und die Adresse, mit denen sich ein Vault-Store anmeldet | Ein [HashiCorp Vault](../secret-stores/hashicorp-vault.html)-Secret-Store |
+| Container-Registry | Ein Benutzer und sein Passwort oder Token, ohne Adresse: Die Registry hält sie. Ab 7.9.0 | Eine [Registry](../registries.html), in die ein Builder die Laufzeitumgebungen pusht und aus der ein Runner sie lädt |
+| Signaturschlüssel | Ein privater cosign-Schlüssel und sein Passwort. Ab 7.9.0 | Das `sign` einer Laufzeitumgebung, mit dem ein [Builder](../rte/builder.html) sein Image signiert |
 
 Datenbank-Anmeldedaten können vom Typ MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB sein. Ab 7.5.0 wählt sie eine Datenbank unter
 [Verbindungen > Datenbanken](../databases.html), und das Upgrade auf 7.5.0 legt für jeden Eintrag eine Datenbank mit demselben Namen an.
 
 In der API und im [Config-Seed](../seed/) heißen die Typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`,
-`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins` und `vault`. Das Upgrade von 6
+`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, und ab 7.9.0
+`registry` und `signing_key`. Das Upgrade von 6
 gibt allen Anmeldedaten den Typ `userpass`, oder `database` für Datenbank-Anmeldedaten: Ein Formular verwendet sie wie in 6. Ändern Sie ihn auf SSH für eine
 Anmeldung, mit der sich das Playbook eines Workflow-Knotens verbindet, oder auf API für eine REST-API.
 

@@ -38,16 +38,32 @@ Each section edits one kind of file, kept locally or in a [repository](../reposi
 | Section | What it edits |
 |---|---|
 | **Forms** | The form files |
-| **Categories** | The categories of `config.yaml` |
-| **Constants** | The constants of `config.yaml` |
+| **Categories** | The categories, in one file or spread over several (see [Roles, categories and constants](../repositories/config-as-code.html#roles-categories-and-constants)) |
+| **Constants** | The constants, in one file or spread over several, as the categories |
 | **Vars files** | The vars files that forms load |
 | **Playbooks** | The playbooks that forms and workflows run: the first playbooks repository's, then each other one in a folder named after it |
 | **Inventories** | The inventories: `inventory.yaml`, `group_vars` and `host_vars` |
 | **Workflows** | The [workflow](../workflows/) files |
+| **Runtime environments** | The [runtime environments](../rte/images.html#build-it-in-the-designer) a builder builds, from 7.9.0 |
 
-The sections with files list them in a file explorer and open the first one; a section with no files yet says so. The
-**Forms** section and every file section have a **New file** button first in their toolbar: in the Inventories it makes a new
-inventory, in the Workflows a new, empty workflow. The explorer's magnifying glass opens a box that filters its files by name.
+Every section lists its files in a file explorer beside its editor and opens the first one; a section with no files yet says so.
+
+---
+
+## The file explorers
+
+From 7.9.0 every section's file explorer works the same way, with the same buttons in its header.
+
+| Button | What it does |
+|---|---|
+| **>** | Folds the explorer away, to give the editor the room; the same button brings it back |
+| **Collapse all** | Folds every folder, and unfolds them all again once they are all folded |
+| **Search** | The magnifying glass opens a box that filters the files by name |
+| **New folder**, **New file** | A folder or a file at the path you type. In Forms, Categories, Constants, Playbooks, Vars files and Workflows |
+
+The file clicked is the one the editor opens, and a file is deleted with the red **×** on its row, after a question naming it. A
+folder is kept once a file is saved in it. The Inventories list each inventory with its `group_vars` and `host_vars` files, and the
+Runtime environments each definition, with **New runtime environment** in the header.
 
 The search box on the title line finds a text in the YAML that is open: it marks every place it appears. It works on the
 **YAML** tab, once the designer lock is yours.
@@ -75,6 +91,74 @@ What the Visual and Preview tabs show, section by section:
 | **Workflows** | The workflow's graph, to [edit it](../workflows/designer.html) | A [dry run](../workflows/designer.html#trying-it-out): click a node to make it fail |
 
 When the YAML cannot be read, the Visual and Preview tabs say why, with **Show in YAML** to open the YAML on the line.
+
+---
+
+## The toolbar
+
+From 7.9.0 every section has the same toolbar: the same action has the same icon, in the same place, in every section.
+
+A button a section has is always shown, and greyed out while it cannot act, such as **Push** before there is anything to push.
+
+| Button | What it does |
+|---|---|
+| **New file** | First on every toolbar: a new form file, a new categories or constants file, a playbook, a vars file. In the Inventories it is **New inventory**, in the Workflows **New workflow**, in the Runtime environments **New runtime environment** |
+| **Import** | Brings in content from a file of your computer, see [Import](#import) |
+| **Validate** | Checks what is open. In the Forms, Categories and Constants the whole configuration, as before; in every YAML file (playbooks, vars files, inventories, workflows, runtime environments) its YAML: `The YAML is valid.`, or why not |
+| **Save** | Writes the edits; **Save (local)** in a section with a repository |
+| **Push** | Commits and pushes the repository, orange while saved changes wait for it. Content in no repository yet asks where it goes, see [Pushing local content](../repositories/designer.html#pushing-local-content) |
+| **Restore** | Puts back an earlier version, see [Restore an earlier version](#restore-an-earlier-version) |
+| **Add** | On the Visual tab: a field, a category, a constant, or a variable of the vars file open |
+| **Reload** | One in every section. The Forms, Categories and Constants pull their repositories first when there are (**Load (repository)**), else are read again; the other sections read their files again |
+| **Revert** | Back to the file as it was last saved |
+
+The YAML tab adds the text editor's buttons in every section, the Runtime environments included: undo, redo, cut, copy, paste,
+format, find and replace, the changes since the last save, and **Download YAML**.
+
+---
+
+## Import
+
+From 7.9.0 every section has an **Import**, greyed out while the section cannot write.
+
+| Section | What it imports |
+|---|---|
+| **Forms** | The forms of a YAML file, ticked in a list, into the forms file chosen; a name already taken is imported under a new one |
+| **Categories**, **Constants**, **Runtime environments** | The entries of a YAML file, ticked in a list. The categories and constants go into the file open, a runtime environment is saved as a new one; a name already there is marked **already there** and skipped |
+| **Playbooks**, **Vars files**, **Workflows** | One file from your computer as a new file, at the path you give, checked as it is typed. A vars file or a workflow file must be YAML |
+| **Inventories** | A YAML or INI file as a new [local inventory](#local-inventories): its `inventory.yaml` or `inventory.ini`, under the name you give, checked as **New inventory** checks it |
+
+---
+
+## Restore an earlier version
+
+From 7.9.0 every section can put back an earlier version of what is open, in one dialog.
+
+| Section | The versions listed |
+|---|---|
+| **Playbooks**, **Vars files**, **Inventories**, **Workflows** | A file in a repository: its git history, the latest 30 commits, its renames followed. A local file: a snapshot of each save, the text the save replaced, the latest 10 per file |
+| **Runtime environments** | The git history of the file holding the definition, each version showing that definition's entry |
+| **Forms**, **Categories**, **Constants** | The configuration backups, as before (only without a forms repository, or with the configuration in the database) |
+
+**Restore an earlier version** lists the versions, newest first. A version picked shows how it differs from the text open, under
+**What Restore changes**; **Restore** puts it in the editor, unsaved, so **Save** keeps it and **Revert** drops it. A version of a
+runtime environment's file without its entry shows the whole file, and cannot be restored. The local snapshots are kept in a
+hidden folder of [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+
+---
+
+## Local inventories
+
+From 7.9.0 **New inventory** makes the inventory in the local inventories folder first, so no repository is needed to start one.
+
+It asks the inventory's name first, checked as it is typed: letters, digits, dots, dashes and underscores, and no inventory of that
+name yet. The inventory is then a folder of [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) with its
+`inventory.yaml` and `group_vars/all.yaml`, and a form names it with `inventory:` as any other.
+
+Its **Push**, orange once it is saved, saves it in git: each inventories repository is one inventory, so it always goes into a new
+repository. The repositories' **New** dialog opens, named after the inventory and with the **Inventories** usage ticked; once the
+repository is cloned, the inventory moves into it and is pushed. This needs `allowInventoryDesign` and access to
+**Settings > Repositories**.
 
 ---
 

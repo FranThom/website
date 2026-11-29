@@ -3,7 +3,7 @@ layout: default
 title: 管理対象オブジェクト
 parent: 構成シード
 nav_order: 2
-translated_from: b007fcc08a96c4035422a238ae335bf4eedd48c5
+translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
 ---
 
 # 管理対象オブジェクト
@@ -51,7 +51,7 @@ Config seed failed, refusing to start: Seed file validation failed: /settings mu
 
 ## 管理対象オブジェクト
 
-リストのセクション（ `runners` 、 `secret_stores` 、 `credentials` 、 `databases` 、 `sso` 、 `repositories` 、 `syslog` 、
+リストのセクション（ `runners` 、 `secret_stores` 、 `credentials` 、 `registries` 、 `databases` 、 `sso` 、 `repositories` 、 `syslog` 、
 `notifications` 、 `labels` ）または単一行のセクションのオブジェクトで、シードから来たものには **管理対象** のフラグが付きます。
 
 - **起動のたびに** 適用されるので、ファイルが正であり続けます。

@@ -24,18 +24,18 @@ For admins who want the settings, the users and the connections of AnsibleForms 
 
 A repository's **Usage** step, in its wizard and on the **Usage** tab of its page, says what the app takes from it.
 
-The types are grouped under six headings, each with the number of types it holds, for example **Designer (6)**. Every type has
+The types are grouped under six headings, each with the number of types it holds, for example **Designer (7)**. Every type has
 its own checkbox and a short line saying what the repository holds for it; the box on a heading ticks or unticks every type of
 that heading that can be ticked.
 
 | Heading | Usage types (flag) |
 |---|---|
-| **Designer** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Forms** (`use_for_forms`), **Inventories** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`) |
+| **Designer** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Forms** (`use_for_forms`), **Inventories** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Runtime environments** (`use_for_rte`, from 7.9.0) |
 | **Jobs** | **Schedules** (`use_for_schedules`) |
 | **System** | **General** (`use_for_general`) |
 | **Appearance** | **Defaults** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icon** (`use_for_icon`), **Name** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Announcements** (`use_for_announcements`) |
 | **Access** | **Disclaimer** (`use_for_disclaimer`), **Users** (`use_for_users`), **Groups** (`use_for_groups`), **Roles** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Connections** | **Repositories** (`use_for_repositories`), **Credentials** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifications** (`use_for_notifications`), **Chat assistant** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
+| **Connections** | **Repositories** (`use_for_repositories`), **Credentials** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, from 7.9.0), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifications** (`use_for_notifications`), **Chat assistant** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Forms**, **Inventories**, **Playbooks** and **Workflows** may be ticked on several repositories. A form runs the playbooks
 of the first **Playbooks** repository, unless it names its own with `playbookRepository`. Every other type belongs to one repository at
@@ -381,6 +381,24 @@ controller_databases:
 
 Removing a credential's entry while something still uses it is refused, said in the pull output.
 
+### Registries
+
+From 7.9.0 the [registries](../registries.html) are a `controller_registries:` list, each naming its credential, of type registry.
+
+```yaml
+controller_registries:
+  - name: ghcr
+    description: The team's images
+    url: ghcr.io/myorg
+    credential: ghcr-login
+  - name: lab
+    url: registry.lab.example.com:5000
+    tls_verify: false
+```
+
+A registry's `url` is its host, with its port and path if any. Its `credential` is left out for a public registry, and `tls_verify`
+is on unless said. An entry still named by a runtime environment (`registry: { name: ghcr }`) cannot be removed.
+
 ### Runners
 
 A runner names its credential, of the runner's type, and waits while it is missing.
@@ -397,6 +415,13 @@ controller_runners:
 ```
 
 A runner an RTE registered itself, or one waiting for approval, stays in the app.
+
+### Turned off
+
+From 7.9.0 an entry of a repository, a credential, a secret store, a database or a registry that is turned off says `enabled: false`.
+
+The app writes it only for one that is off, and an entry without it is on. See
+[Turning a repository off](adding.html#turning-a-repository-off) and [Turning a credential off](../credentials.html#turning-a-credential-off).
 
 ### SSH
 

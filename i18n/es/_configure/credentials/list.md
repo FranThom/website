@@ -3,7 +3,7 @@ layout: default
 title: La página de credenciales
 parent: Credenciales
 nav_order: 2
-translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
+translated_from: aa68232349365393d17bfc76430b02ef48a31914
 ---
 
 # La página de credenciales
@@ -12,20 +12,20 @@ translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
 La lista de credenciales y el diálogo que añade una
 {: .fs-6 .fw-300 }
 
-La página de **Conexiones > Credenciales** lista todas las credenciales con su **Nombre**, **Tipo**, **Descripción** y **Usado por**, el
-número de registros, formularios y workflows que la nombran (consulta [Credenciales en uso](../credentials.html#credentials-in-use)).
+La página de **Conexiones > Credenciales** lista todas las credenciales con su **Habilitado**, **Nombre**, **Tipo**, **Descripción** y
+**Usado por**, el número de registros, formularios y workflows que la nombran (consulta [Credenciales en uso](../credentials.html#credentials-in-use)).
 
 **Añadir credencial** abre un diálogo por pasos:
 
 | Paso | Campos |
 |---|---|
 | Credencial | Nombre y descripción, ambos obligatorios. |
-| Tipo | Uno de 18 tipos, ver más abajo. |
+| Tipo | Uno de 20 tipos, ver más abajo. |
 | Almacén | Dónde se guardan el usuario y la contraseña: **Base de datos** (cifrados en la base de datos de AnsibleForms) o **Almacén de secretos**. En **Almacén de secretos**, **Apuntar a una clave** lee un secreto que ya está en el almacén, y **Escribir en una clave** escribe en el almacén, al **Guardar**, el usuario y la contraseña escritos en el paso **Acceso**. Luego elige el almacén y rellena la **Referencia**; su ejemplo sigue al almacén: una ruta de HashiCorp Vault o una cuenta de CyberArk. No para CyberArk ni HashiCorp Vault, con los que inicia sesión un almacén de secretos. |
 | Acceso | Con qué y dónde inicia sesión el tipo, ver más abajo. |
 
-El paso **Tipo** lista los tipos por su nombre: AAP, API, Ascender, AWX, CyberArk, Base de datos, Git, HashiCorp Vault, Jenkins, LDAP,
-Microsoft Entra ID, Open ID, RTE, Rundeck, Semaphore, SMTP, SSH y Usuario y contraseña (consulta [Tipos de credencial](types.html)).
+El paso **Tipo** lista los tipos por su nombre: AAP, API, Ascender, AWX, Registro de contenedores, CyberArk, Base de datos, Git, HashiCorp Vault,
+Jenkins, LDAP, Microsoft Entra ID, Open ID, RTE, Rundeck, Semaphore, Clave de firma, SMTP, SSH y Usuario y contraseña (consulta [Tipos de credencial](types.html)).
 
 El paso **Acceso** contiene todos los campos del tipo, la dirección incluida; no hay un paso de conexión aparte. Desde la 7.6.0 algunos
 tipos preguntan primero cómo inician sesión, y luego muestran solo lo que eso pide (consulta [Cómo inicia sesión una credencial](types.html#how-a-credential-signs-in)):
@@ -50,5 +50,6 @@ Con **Apuntar a una clave**, no se piden el usuario ni la contraseña: los da el
 Con **Escribir en una clave** (desde 7.6.0), el paso **Acceso** pide el usuario y la contraseña, y solo ofrece las opciones de inicio de sesión con contraseña
 (consulta [Cómo inicia sesión una credencial](types.html#how-a-credential-signs-in)), y **Guardar** los escribe en el almacén en la **Referencia**; AnsibleForms solo guarda el almacén y la referencia. Solo se ofrecen los almacenes que permiten escribir, y **Añadir almacén de secretos** crea uno con la escritura ya activada. Una clave que ya tiene un secreto solo se reemplaza si **Sobrescribir un secreto que ya esté allí** está marcado, ver [Escribir credenciales](../secret-stores/#writing-credentials).
 
-Una fila abre la página propia de la credencial. Su menú ofrece **Editar**, **Probar conexión** (solo credenciales de base de datos) y **Eliminar**. La
+Una fila abre la página propia de la credencial. Su menú ofrece **Editar**, **Probar conexión** (solo credenciales de base de datos), **Activar** o
+**Desactivar** (desde la 7.9.0, al instante, consulta [Desactivar una credencial](../credentials.html#turning-a-credential-off)) y **Eliminar**. La
 contraseña se cambia en la página de la credencial, en su pestaña **Acceso**.

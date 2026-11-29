@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 7c14f8dd95d2314974c54a3f2c5aba279410d822
+translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
 ---
 
 # Bases de dades
@@ -59,6 +59,17 @@ Un camp consulta una base de dades nomenant-la al `dbConfig`:
 
 Un nom que no és cap base de dades es busca com una credencial de tipus base de dades, com abans de la 7.5.0, de manera que els formularis més antics
 continuen funcionant sense canvis (vegeu [Bases de dades als formularis](databases/in-forms.html)).
+
+---
+
+## Desactivar una base de dades
+
+Des de la 7.9.0 una base de dades té un interruptor **Activat**, activat per defecte: desactivada, es conserva tal com és, però cap formulari la consulta.
+
+Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'interruptor **Activat** al final de la seva pestanya **Detalls**, escrit amb
+**Desa**. Mentre és desactivada, un camp el `dbConfig` del qual la nomena falla, amb `The database '<name>' is disabled`, i també la seva
+**Prova la connexió**. Una credencial del mateix nom no en pren el lloc. La [llavor de configuració](seed/) i les entrades
+`controller_databases:` d'un repositori accepten `enabled: false` per a una de desactivada.
 
 ---
 

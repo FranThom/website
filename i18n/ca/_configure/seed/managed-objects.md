@@ -3,7 +3,7 @@ layout: default
 title: Objectes gestionats
 parent: Llavor de configuració
 nav_order: 2
-translated_from: b007fcc08a96c4035422a238ae335bf4eedd48c5
+translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
 ---
 
 # Objectes gestionats
@@ -51,7 +51,7 @@ Les credencials també poden fer servir un [magatzem de secrets](../secret-store
 
 ## Objectes gestionats
 
-Un objecte de les seccions de llista (`runners`, `secret_stores`, `credentials`, `databases`, `sso`, `repositories`, `syslog`,
+Un objecte de les seccions de llista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
 `notifications` i `labels`) o d'una secció d'una sola fila que ve de la llavor es marca com a **gestionat**:
 
 - S'imposa a **cada** arrencada, de manera que el fitxer continua sent la referència.

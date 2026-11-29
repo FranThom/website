@@ -3,7 +3,7 @@ layout: default
 title: Configuration dans git
 parent: Dépôts git
 nav_order: 5
-translated_from: 80e30306a069294520da314840328f669e2a2019
+translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
 ---
 
 # Configuration dans git
@@ -25,18 +25,18 @@ Pour les admins qui veulent les paramètres, les utilisateurs et les connexions 
 
 L'étape **Utilisation** d'un dépôt, dans son assistant et dans l'onglet **Utilisation** de sa page, dit ce que l'application en tire.
 
-Les types sont regroupés sous six rubriques, chacune avec le nombre de types qu'elle contient, par exemple **Designer (6)**. Chaque type a
+Les types sont regroupés sous six rubriques, chacune avec le nombre de types qu'elle contient, par exemple **Designer (7)**. Chaque type a
 sa propre case à cocher et une courte ligne qui dit ce que le dépôt contient pour lui ; la case d'une rubrique coche ou décoche chaque type
 de cette rubrique qui peut être coché.
 
 | Rubrique | Types d'usage (drapeau) |
 |---|---|
-| **Designer** | **Catégories** (`use_for_categories`), **Constantes** (`use_for_constants`), **Formulaires** (`use_for_forms`), **Inventaires** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`) |
+| **Designer** | **Catégories** (`use_for_categories`), **Constantes** (`use_for_constants`), **Formulaires** (`use_for_forms`), **Inventaires** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Environnements d'exécution** (`use_for_rte`, depuis la 7.9.0) |
 | **Jobs** | **Planifications** (`use_for_schedules`) |
 | **Système** | **Général** (`use_for_general`) |
 | **Apparence** | **Valeurs par défaut** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icône** (`use_for_icon`), **Nom** (`use_for_name`), **Liens** (`use_for_links`), **Étiquettes** (`use_for_labels`), **Annonces** (`use_for_announcements`) |
 | **Accès** | **Avertissement** (`use_for_disclaimer`), **Utilisateurs** (`use_for_users`), **Groupes** (`use_for_groups`), **Rôles** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Connexions** | **Dépôts** (`use_for_repositories`), **Identifiants** (`use_for_credentials`), **Coffres de secrets** (`use_for_secret_stores`), **Bases de données** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifications** (`use_for_notifications`), **Assistant de chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
+| **Connexions** | **Dépôts** (`use_for_repositories`), **Identifiants** (`use_for_credentials`), **Coffres de secrets** (`use_for_secret_stores`), **Registres** (`use_for_registries`, depuis la 7.9.0), **Bases de données** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifications** (`use_for_notifications`), **Assistant de chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formulaires**, **Inventaires**, **Playbooks** et **Workflows** peuvent être cochés sur plusieurs dépôts. Un formulaire exécute les
 playbooks du premier dépôt **Playbooks**, sauf s'il nomme le sien avec `playbookRepository`. Chaque autre type appartient à un dépôt au plus,
@@ -74,8 +74,10 @@ dépôt n'est pas utilisé est laissée telle quelle, avec une indication dans l
 
 Ces trois-là gardent le format de `config.yaml`, désormais chacun sous sa propre clé, dans un type d'usage à part (un dépôt chacun).
 
-Chacun est lu depuis le fichier de son dépôt qui donne sa clé au premier niveau, de n'importe quel nom et dans n'importe quel dossier ; un
-seul fichier peut donner les trois. Quand aucun fichier ne la donne, le `config.yaml` du dépôt est encore lu, avec ses clés simples `roles:`,
+Chacun est lu depuis les fichiers de son dépôt qui donnent sa clé au premier niveau, de n'importe quel nom et dans n'importe quel dossier ; un
+seul fichier peut donner les trois. Chacun peut être réparti sur plusieurs fichiers, chaque rôle, catégorie ou constante n'étant donné qu'une fois : le concepteur montre les
+fichiers des catégories et des constantes à côté de leurs éditeurs, où l'on ajoute un dossier ou un fichier et où l'on en supprime un. Sans
+dépôt, leurs fichiers vont dans le dossier local des formulaires. Quand aucun fichier ne la donne, le `config.yaml` du dépôt est encore lu, avec ses clés simples `roles:`,
 `categories:` et `constants:` : c'est déprécié depuis la 7.8.0 et plus lu dans la 8.0, et le journal du serveur, la sortie du pull et la
 page du dépôt le signalent. Déplacez chaque clé dans un fichier à part, par exemple `roles.yaml` contenant `controller_roles:`.
 
@@ -384,6 +386,24 @@ controller_databases:
 
 Retirer l'entrée d'un identifiant tant que quelque chose l'utilise encore est refusé, ce que signale la sortie du pull.
 
+### Registres
+
+Depuis la 7.9.0, les [registres](../registries.html) sont une liste `controller_registries:`, chacun nommant son identifiant, de type registry.
+
+```yaml
+controller_registries:
+  - name: ghcr
+    description: The team's images
+    url: ghcr.io/myorg
+    credential: ghcr-login
+  - name: lab
+    url: registry.lab.example.com:5000
+    tls_verify: false
+```
+
+L'`url` d'un registre est son hôte, avec son port et son chemin s'il y en a. Son `credential` est omis pour un registre public, et `tls_verify`
+est activé sauf indication contraire. Une entrée que nomme encore un environnement d'exécution (`registry: { name: ghcr }`) ne peut pas être retirée.
+
 ### Runners
 
 Un runner nomme son identifiant, du type du runner, et attend tant que celui-ci manque.
@@ -400,6 +420,13 @@ controller_runners:
 ```
 
 Un runner qu'un RTE a enregistré lui-même, ou un runner en attente d'approbation, reste dans l'application.
+
+### Désactivés
+
+Depuis la 7.9.0, l'entrée d'un dépôt, d'un identifiant, d'un coffre de secrets, d'une base de données ou d'un registre désactivé dit `enabled: false`.
+
+L'application ne l'écrit que pour un objet désactivé, et une entrée sans elle est activée. Voir
+[Désactiver un dépôt](adding.html#turning-a-repository-off) et [Désactiver un identifiant](../credentials.html#turning-a-credential-off).
 
 ### SSH
 

@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 7c14f8dd95d2314974c54a3f2c5aba279410d822
+translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
 ---
 
 # Datenbanken
@@ -59,6 +59,17 @@ Ein Feld fragt eine Datenbank ab, indem es sie in `dbConfig` nennt:
 
 Ein Name, der keine Datenbank ist, wird wie vor 7.5.0 als Anmeldedaten vom Typ Datenbank gesucht, sodass ältere Formulare unverändert
 weiter funktionieren (siehe [Datenbanken in Formularen](databases/in-forms.html)).
+
+---
+
+## Eine Datenbank ausschalten
+
+Ab 7.9.0 hat eine Datenbank einen Schalter **Aktiviert**, standardmäßig an: Ausgeschaltet bleibt sie unverändert erhalten, aber kein Formular fragt sie ab.
+
+Schalten Sie sie mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Schalter **Aktiviert** am Ende ihres Tabs **Details**, der erst mit
+**Speichern** geschrieben wird. Solange sie aus ist, schlägt ein Feld, dessen `dbConfig` sie nennt, mit der Meldung `The database '<name>' is disabled` fehl,
+ebenso ihr **Verbindung testen**. Anmeldedaten mit demselben Namen werden nicht an ihrer Stelle genommen. Der [Config-Seed](seed/) und die Einträge
+`controller_databases:` eines Repositorys nehmen `enabled: false` für eine ausgeschaltete Datenbank.
 
 ---
 

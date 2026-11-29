@@ -80,12 +80,24 @@ credentials:
       tenant_id: ${SEED_M365_TENANT}
       user: ${SEED_M365_CLIENT_ID}    # the client ID
       password: ${SEED_M365_SECRET}   # the client secret ; or client_cert and client_key
+    - name: ghcr-login
+      credential_type: registry  # a container registry's login, without an address (from 7.9.0)
+      user: af-bot
+      password: ${SEED_GHCR_TOKEN}   # its password or token
+
+registries:                      # from 7.9.0
+  items:
+    - name: ghcr                 # the name a runtime environment's registry gives
+      url: ghcr.io/myorg         # its host, with its port and path if any; https only
+      credential: ghcr-login     # a credential of type registry; none for a public registry
+      tls_verify: true           # false for a self-signed certificate
 
 databases:                       # from 7.5.0
   items:
     - name: production-db        # the name a field's dbConfig gives
       description: The CMDB
       credential: production-db  # a credential of the credentials section, of type database
+      enabled: true              # from 7.9.0, false: no form queries it
 
 sso:                             # oauth2 before 7.8.0
   items:
@@ -303,6 +315,13 @@ answering, instead of a second runner for the same RTE.
 From 7.5.0 the `databases` section declares the [databases](../databases.html) forms query. An item has a `name`, a `credential` of
 type database and an optional `description`; the seed applies it after the credentials, and refuses a credential of another type.
 
+From 7.9.0 the `registries` section declares the [registries](../registries.html) the runtime environments are pushed to. An item
+has a `name` and a `url`, and an optional `description`, `credential` of type registry and `tls_verify` (on unless said); the seed
+applies it after the credentials, and refuses a credential of another type.
+
+From 7.9.0 a repository, a credential, a secret store, a database and a registry take `enabled: false` to be turned off: kept, but
+not used (see [Turning a repository off](../repositories/adding.html#turning-a-repository-off)). A new one without `enabled` is on.
+
 ---
 
 ## SSO
@@ -326,12 +345,12 @@ before; the others are new:
 
 | Category | Flags |
 |---|---|
-| Designer | `use_for_categories`, `use_for_constants`, `use_for_forms`, `use_for_inventories`, `use_for_playbooks`, `use_for_workflows` |
+| Designer | `use_for_categories`, `use_for_constants`, `use_for_forms`, `use_for_inventories`, `use_for_playbooks`, `use_for_workflows`, `use_for_rte` (from 7.9.0) |
 | Jobs | `use_for_schedules` |
 | System | `use_for_general` |
 | Appearance | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Access | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
-| Connections | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
+| Connections | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (from 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
 Several repositories may hold forms, workflows and inventories. Every other type is held by one repository at most: a seed that
 sets the same one of those flags on two repositories is refused. What each type keeps in git is described in

@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 7c14f8dd95d2314974c54a3f2c5aba279410d822
+translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
 ---
 
 # Bases de datos
@@ -59,6 +59,17 @@ Un campo consulta una base de datos nombrándola en `dbConfig`:
 
 Un nombre que no es una base de datos se busca como una credencial de tipo base de datos, como antes de la 7.5.0, así que los formularios
 antiguos siguen funcionando sin cambios (consulta [Bases de datos en los formularios](databases/in-forms.html)).
+
+---
+
+## Desactivar una base de datos
+
+Desde la 7.9.0 una base de datos tiene un interruptor **Habilitado**, activado por defecto: desactivada, se conserva tal como está, pero ningún formulario la consulta.
+
+Desactívala con **Desactivar** en el menú de su fila, al instante, o con el interruptor **Habilitado** al final de su pestaña **Detalles**, que escribe
+**Guardar**. Mientras está desactivada, un campo cuyo `dbConfig` la nombra falla, con el mensaje `The database '<name>' is disabled`, y lo mismo su
+**Probar conexión**. No se toma en su lugar una credencial del mismo nombre. La [semilla de configuración](seed/) y las entradas
+`controller_databases:` de un repositorio aceptan `enabled: false` para una que está desactivada.
 
 ---
 

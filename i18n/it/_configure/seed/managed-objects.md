@@ -3,7 +3,7 @@ layout: default
 title: Oggetti gestiti
 parent: Config seed
 nav_order: 2
-translated_from: b007fcc08a96c4035422a238ae335bf4eedd48c5
+translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
 ---
 
 # Oggetti gestiti
@@ -51,7 +51,7 @@ Le credenziali possono anche usare un [archivio di segreti](../secret-stores) (`
 
 ## Oggetti gestiti
 
-Un oggetto delle sezioni a lista (`runners`, `secret_stores`, `credentials`, `databases`, `sso`, `repositories`, `syslog`,
+Un oggetto delle sezioni a lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
 `notifications` e `labels`) o di una sezione a riga singola che viene dal seed è contrassegnato come **gestito**:
 
 - Viene imposto a **ogni** avvio, così il file resta la fonte autorevole.

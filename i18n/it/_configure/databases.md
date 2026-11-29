@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 7c14f8dd95d2314974c54a3f2c5aba279410d822
+translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
 ---
 
 # Database
@@ -59,6 +59,17 @@ Un campo interroga un database indicandolo nel `dbConfig`:
 
 Un nome che non è un database viene cercato come credenziale di tipo database, come prima della 7.5.0, così i moduli più vecchi continuano
 a funzionare senza modifiche (vedi [I database nei moduli](databases/in-forms.html)).
+
+---
+
+## Disattivare un database
+
+Dalla 7.9.0 un database ha un interruttore **Abilitato**, attivo per impostazione predefinita: disattivato, resta com'è, ma nessun modulo lo interroga.
+
+Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo alla scheda **Dettagli**, scritto da
+**Salva**. Finché è disattivato, un campo il cui `dbConfig` lo indica fallisce con `The database '<name>' is disabled`, e così il suo
+**Testa connessione**. Una credenziale con lo stesso nome non prende il suo posto. Il [config seed](seed/) e le voci
+`controller_databases:` di un repository accettano `enabled: false` per uno disattivato.
 
 ---
 

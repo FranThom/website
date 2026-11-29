@@ -3,7 +3,7 @@ layout: default
 title: Typen referenties
 parent: Inloggegevens
 nav_order: 1
-translated_from: b84ae16b5b68d4d344d1c91c7b4da2f3e71a1db8
+translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
 ---
 
 # Typen referenties
@@ -38,12 +38,15 @@ Het type zegt waarvoor een referentie dient. Het bepaalt welke velden het dialoo
 | Semaphore, Rundeck | Het API-token en het adres van dat product | Een runner van dat type |
 | Jenkins | Een gebruiker, het API-token en het adres van een Jenkins | Een Jenkins-runner |
 | HashiCorp Vault | Het token en het adres waarmee een Vault-store zich aanmeldt | Een [HashiCorp Vault](../secret-stores/hashicorp-vault.html)-secret store |
+| Container-registry | Een gebruiker en haar wachtwoord of token, zonder adres: dat staat in de registry. Vanaf 7.9.0 | Een [registry](../registries.html), waarheen een builder de runtime-omgevingen pusht en waaruit een runner ze pullt |
+| Ondertekeningssleutel | Een privésleutel van cosign en zijn wachtwoord. Vanaf 7.9.0 | De `sign` van een runtime-omgeving, waarmee een [builder](../rte/builder.html) zijn image ondertekent |
 
 Een databasereferentie kan van het type MySQL, MSSQL, PostgreSQL, Oracle of MongoDB zijn. Vanaf 7.5.0 wordt ze gekozen door een database uit
 [Verbindingen > Databases](../databases.html), en de upgrade naar 7.5.0 maakt voor elke databasereferentie een database met dezelfde naam.
 
 In de API en de [configuratie-seed](../seed/) zijn de typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`,
-`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins` en `vault`. De upgrade vanaf 6
+`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, en vanaf 7.9.0
+`registry` en `signing_key`. De upgrade vanaf 6
 geeft elke referentie het type `userpass`, of `database` voor een databasereferentie: een formulier gebruikt haar zoals in 6. Wijzig het naar SSH voor een
 aanmelding waarmee het playbook van een workflownode verbinding maakt, of naar API voor een REST API.
 

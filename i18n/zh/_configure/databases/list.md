@@ -3,7 +3,7 @@ layout: default
 title: 数据库页面
 parent: 数据库
 nav_order: 1
-translated_from: 66ffec0a34395642b0208e81078dbc725bdc7123
+translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
 ---
 
 # 数据库页面
@@ -23,9 +23,10 @@ translated_from: 66ffec0a34395642b0208e81078dbc725bdc7123
 
 | 列 | 含义 |
 |---|---|
+| 已启用 | 自 7.9.0 起，表单是否可以查询它，参见[停用数据库](../databases.html#turning-a-database-off) |
 | 名称 | 表单通过 `dbConfig: <name>` 引用它的名称 |
+| 类型 | 其凭据的数据库类型：MySQL、MSSQL、PostgreSQL、Oracle 或 MongoDB |
 | 描述 | 它的用途 |
-| 数据库类型 | 其凭据的类型：MySQL、MSSQL、PostgreSQL、Oracle 或 MongoDB |
 | 数据库 | 其凭据打开的数据库 |
 
 **列** 可以再添加两列，默认关闭：**主机**，即其凭据连接的位置，有端口时附带端口；以及 **使用者**，
@@ -58,6 +59,7 @@ translated_from: 66ffec0a34395642b0208e81078dbc725bdc7123
 |---|---|
 | 编辑 | 打开其页面 |
 | 测试连接 | 使用其凭据连接，运行其数据库类型最简单的查询，并说明是否成功 |
+| 启用或禁用 | 立即开启或关闭，视当前状态而定（自 7.9.0 起） |
 | 删除 | 确认后删除数据库。其凭据保留 |
 
 删除仍被表单引用的数据库会使这些表单的查询失败，除非还留有同名的凭据可供回退

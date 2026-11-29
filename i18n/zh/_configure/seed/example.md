@@ -3,7 +3,7 @@ layout: default
 title: 示例
 parent: 配置种子
 nav_order: 1
-translated_from: 4c570ca726391f1d55f86eafe947111c14a8ca11
+translated_from: a8de05b782774139ed2c6a867b0ee9ca47751d26
 ---
 
 # 示例
@@ -81,12 +81,24 @@ credentials:
       tenant_id: ${SEED_M365_TENANT}
       user: ${SEED_M365_CLIENT_ID}    # the client ID
       password: ${SEED_M365_SECRET}   # the client secret ; or client_cert and client_key
+    - name: ghcr-login
+      credential_type: registry  # a container registry's login, without an address (from 7.9.0)
+      user: af-bot
+      password: ${SEED_GHCR_TOKEN}   # its password or token
+
+registries:                      # from 7.9.0
+  items:
+    - name: ghcr                 # the name a runtime environment's registry gives
+      url: ghcr.io/myorg         # its host, with its port and path if any; https only
+      credential: ghcr-login     # a credential of type registry; none for a public registry
+      tls_verify: true           # false for a self-signed certificate
 
 databases:                       # from 7.5.0
   items:
     - name: production-db        # the name a field's dbConfig gives
       description: The CMDB
       credential: production-db  # a credential of the credentials section, of type database
+      enabled: true              # from 7.9.0, false: no form queries it
 
 sso:                             # oauth2 before 7.8.0
   items:
@@ -304,6 +316,12 @@ ssh:
 从 7.5.0 起，`databases` 部分声明表单查询的 [数据库](../databases.html)。每一项有一个 `name`、一个类型为数据库的
 `credential` 和可选的 `description`；种子在凭据之后应用它，并拒绝其他类型的凭据。
 
+从 7.9.0 起，`registries` 部分声明运行时环境推送到的[镜像仓库](../registries.html)。每一项有一个 `name` 和一个 `url`，以及可选的
+`description`、类型为 registry 的 `credential` 和 `tls_verify`（除非另行说明，否则开启）；种子在凭据之后应用它，并拒绝其他类型的凭据。
+
+从 7.9.0 起，仓库、凭据、密钥库、数据库和镜像仓库可用 `enabled: false` 关闭：保留，但不使用
+（参见[停用仓库](../repositories/adding.html#turning-a-repository-off)）。没有 `enabled` 的新对象为开启。
+
 ---
 
 ## SSO
@@ -327,12 +345,12 @@ ssh:
 
 | 类别 | 标志 |
 |---|---|
-| 设计器 | `use_for_categories`、`use_for_constants`、`use_for_forms`、`use_for_inventories`、`use_for_playbooks`、`use_for_workflows` |
+| 设计器 | `use_for_categories`、`use_for_constants`、`use_for_forms`、`use_for_inventories`、`use_for_playbooks`、`use_for_workflows`、`use_for_rte`（自 7.9.0 起） |
 | 作业 | `use_for_schedules` |
 | 系统 | `use_for_general` |
 | 外观 | `use_for_defaults`、`use_for_logo`、`use_for_icon`、`use_for_name`、`use_for_links`、`use_for_labels`、`use_for_announcements` |
 | 访问 | `use_for_disclaimer`、`use_for_users`、`use_for_groups`、`use_for_roles`、`use_for_ldap`、`use_for_sso` |
-| 连接 | `use_for_repositories`、`use_for_credentials`、`use_for_secret_stores`、`use_for_databases`、`use_for_runners`、`use_for_ssh`、`use_for_notifications`、`use_for_chat_assistant`、`use_for_mcp`、`use_for_syslog` |
+| 连接 | `use_for_repositories`、`use_for_credentials`、`use_for_secret_stores`、`use_for_registries`（自 7.9.0 起）、`use_for_databases`、`use_for_runners`、`use_for_ssh`、`use_for_notifications`、`use_for_chat_assistant`、`use_for_mcp`、`use_for_syslog` |
 
 表单、工作流和清单可以由多个仓库保存。其他每种类型最多由一个仓库保存：在两个仓库上设置同一个这类标志的种子
 会被拒绝。每种类型在 git 中保存什么，请参见 [Git 仓库](../repositories/)。

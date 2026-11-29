@@ -3,7 +3,7 @@ layout: default
 title: Obrazy
 parent: RTE
 nav_order: 1
-translated_from: 793f1c4efa7fb085bdd4b1551161e3b57b52ff12
+translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
 ---
 
 # Obrazy RTE
@@ -88,7 +88,7 @@ runner_rte:
     os_packages:
       - sshpass
     registry:
-      credential: ghcr
+      name: ghcr
       path: af/rte-netapp
       tag: app
     sbom: true
@@ -107,12 +107,15 @@ Każdy klucz poza nazwą można pominąć; pasek narzędzi karty **YAML** ustawi
 | `ansible_collections` | Kolekcje, każda ze swoim `name` (namespace.name) i opcjonalną `version`; najnowsza, gdy pominięta. To, czego każda kolekcja potrzebuje, jej `requirements.txt` i `bindep.txt` (lub jej `meta/execution-environment.yml`), jest instalowane razem z nią, jak robi to ansible-builder |
 | `python_packages` | Pakiety pythona, jako wiersze pliku `requirements.txt` |
 | `os_packages` | Pakiety Debiana 13 (trixie) |
-| `registry` | `credential`: poświadczenie typu **Rejestr kontenerów** z adresem rejestru i loginem; `path`: ścieżka obrazu w nim, jego nazwa, gdy pominięta; `tag`: `app`, wydanie aplikacji (`7.9.0`), aby ponowne budowanie podążało za każdą aktualizacją, albo własny tag |
+| `registry` | `name`: rejestr z [Połączenia > Rejestry](../registries.html), który zawiera jego adres, sprawdzanie TLS i login; `path`: ścieżka obrazu w nim, jego nazwa, gdy pominięta; `tag`: `app`, wydanie aplikacji (`7.9.0`), aby ponowne budowanie podążało za każdą aktualizacją, albo własny tag |
 | `sbom` | `true` dołącza do obrazu wykaz składników oprogramowania (SBOM) |
 | `sign` | `credential`: poświadczenie typu **Klucz podpisu**, którym builder podpisuje obraz za pomocą cosign 3; sprawdź go poleceniem `cosign verify --key <klucz publiczny>` z cosign 3 (cosign 2 nie czyta jego podpisów) |
 
 Każde środowisko uruchomieniowe jest budowane z `ansibleforms-rte-base` wydania aplikacji, więc takie z tagiem `app`, którego obraz zbudowano
 dla starszego wydania, jest oznaczone na stronie **Środowiska uruchomieniowe**, z przyciskiem **Przebuduj je**.
+
+Formularz uruchamia swoje zadania w środowisku uruchomieniowym z udanym buildem, wskazując je przez `executionEnvironment: rte-netapp`, na runnerze,
+który uruchamia każde zadanie w osobnym kontenerze (zobacz [Jego środowisko uruchomieniowe](../forms/ansible.html#its-runtime-environment)).
 
 ---
 

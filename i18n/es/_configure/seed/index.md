@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 45ee9fce4b7686786567d06efd6eceddf3ab4c76
+translated_from: 2b822a743098b34a076163694c0b025e02ba166e
 ---
 
 # Semilla de configuración
@@ -33,6 +33,7 @@ de otro modo solo existen en la base de datos:
 | `runners`          | Dónde se ejecutan los trabajos: RTE, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins |
 | `secret_stores`    | Almacenes de secretos (HashiCorp Vault, ...)                                      |
 | `credentials`      | Credenciales                                                                      |
+| `registries`       | Los registros de contenedores de los entornos de ejecución, desde la 7.9.0        |
 | `databases`        | Las bases de datos que consultan los formularios, cada una con su credencial, desde la 7.5.0 |
 | `sso`              | Proveedores SSO: Entra ID y OIDC (`oauth2` antes de la 7.8.0)                     |
 | `repositories`     | Repositorios git, y lo que la aplicación lee de cada uno                          |

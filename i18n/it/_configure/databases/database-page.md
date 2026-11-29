@@ -3,7 +3,7 @@ layout: default
 title: "La pagina di un database"
 parent: Database
 nav_order: 2
-translated_from: b027ce5ca33397772148bb221bd9eaab4984f276
+translated_from: 2c331093784c6244007dfa7aa3aa2c5679380a86
 ---
 
 # La pagina di un database
@@ -23,7 +23,7 @@ La pagina di un database mostra i passaggi della sua finestra di dialogo come sc
 
 | Scheda | Cosa contiene |
 |---|---|
-| Dettagli | Il **Nome**, quello che indica il `dbConfig` di un campo, e la **Descrizione** |
+| Dettagli | Il **Nome**, quello che indica il `dbConfig` di un campo, la **Descrizione**, e dalla 7.9.0 **Abilitato**, scritto da **Salva** |
 | Credenziali | La **Credenziale** con cui si connette, una credenziale di Connessioni > Credenziali di tipo **Database**, che contiene il tipo di database, l'host, la porta, il database, il TLS e l'accesso |
 | Usato da | I moduli che lo interrogano, con il conteggio sulla scheda, vedi [Usato da](#used-by) |
 
@@ -55,7 +55,7 @@ si connettono con la stessa credenziale, quindi entrambi sono elencati. Quando n
 I pulsanti in alto a destra agiscono sul database così come è salvato.
 
 **Testa connessione** si connette con la sua credenziale ed esegue la query minima del suo tipo di database, poi lo dice in un messaggio,
-**Connessione &lt;name&gt; OK**, o perché non è riuscito. È lo stesso test del **Testa connessione** della credenziale stessa.
+**Connessione &lt;name&gt; OK**, o perché non è riuscito. È lo stesso test del **Testa connessione** della credenziale stessa. Un database disattivato non viene testato: il messaggio dice che è disattivato.
 
 **Elimina** chiede prima, poi elimina il database e torna alla lista. La sua credenziale resta in **Connessioni > Credenziali**.
 Accanto a questi, **Salva** salva le schede Dettagli e Credenziali.

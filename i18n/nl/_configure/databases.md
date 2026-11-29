@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 7c14f8dd95d2314974c54a3f2c5aba279410d822
+translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
 ---
 
 # Databases
@@ -59,6 +59,17 @@ Een veld bevraagt een database door hem in `dbConfig` te noemen:
 
 Een naam die geen database is, wordt opgezocht als referentie van het type database, zoals vóór 7.5.0, zodat oudere formulieren
 ongewijzigd blijven werken (zie [Databases in formulieren](databases/in-forms.html)).
+
+---
+
+## Een database uitschakelen
+
+Vanaf 7.9.0 heeft een database een schakelaar **Ingeschakeld**, standaard aan: uitgeschakeld blijft ze zoals ze is, maar geen formulier bevraagt haar.
+
+Schakel haar uit met **Uitschakelen** in het rijmenu, meteen, of met de schakelaar **Ingeschakeld** aan het eind van haar tabblad **Details**, die door
+**Opslaan** wordt weggeschreven. Zolang ze uit staat, mislukt een veld waarvan de `dbConfig` haar noemt, met de melding `The database '<name>' is disabled`, en
+haar **Verbinding testen** ook. Een referentie met dezelfde naam komt niet in haar plaats. De [configuratie-seed](seed/) en de
+`controller_databases:`-items van een repository nemen `enabled: false` aan voor een database die uit staat.
 
 ---
 

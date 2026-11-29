@@ -3,7 +3,7 @@ layout: default
 title: Imágenes
 parent: RTE
 nav_order: 1
-translated_from: 793f1c4efa7fb085bdd4b1551161e3b57b52ff12
+translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
 ---
 
 # Imágenes del RTE
@@ -88,7 +88,7 @@ runner_rte:
     os_packages:
       - sshpass
     registry:
-      credential: ghcr
+      name: ghcr
       path: af/rte-netapp
       tag: app
     sbom: true
@@ -107,12 +107,15 @@ Todas las claves salvo el nombre se pueden omitir; la barra de herramientas de l
 | `ansible_collections` | Las colecciones, cada una con su `name` (namespace.name) y una `version` opcional; la última si se omite. Lo que cada colección necesita, su `requirements.txt` y `bindep.txt` (o su `meta/execution-environment.yml`), se instala con ella, como hace ansible-builder |
 | `python_packages` | Paquetes de python, como líneas de un `requirements.txt` |
 | `os_packages` | Paquetes de Debian 13 (trixie) |
-| `registry` | `credential`: una credencial de **Registro de contenedores**, que guarda la dirección del registro y su login; `path`: la ruta de la imagen en él, su nombre si se omite; `tag`: `app`, la versión de la app (`7.9.0`), para que una recompilación siga cada actualización, o una etiqueta propia |
+| `registry` | `name`: un registro de [Conexiones > Registros](../registries.html), que guarda su dirección, su comprobación TLS y su login; `path`: la ruta de la imagen en él, su nombre si se omite; `tag`: `app`, la versión de la app (`7.9.0`), para que una recompilación siga cada actualización, o una etiqueta propia |
 | `sbom` | `true` adjunta a la imagen una lista de materiales de software (SBOM) |
 | `sign` | `credential`: una credencial de **Clave de firma**, con la que el builder firma la imagen con cosign 3; compruébala con `cosign verify --key <clave pública>` de cosign 3 (cosign 2 no lee sus firmas) |
 
 Cada entorno de ejecución se construye a partir de `ansibleforms-rte-base` de la versión de la app, así que uno con la etiqueta `app` cuya imagen se
 construyó para una versión anterior aparece como tal en la página **Entornos de ejecución**, con **Recompilarlos**.
+
+Un formulario ejecuta sus trabajos en un entorno de ejecución con una compilación correcta nombrándolo, `executionEnvironment: rte-netapp`, en un runner
+que ejecute cada trabajo en un contenedor propio (consulta [Su entorno de ejecución](../forms/ansible.html#its-runtime-environment)).
 
 ---
 

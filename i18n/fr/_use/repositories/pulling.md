@@ -3,7 +3,7 @@ layout: default
 title: Récupérer les modifications
 parent: Dépôts git
 nav_order: 3
-translated_from: 76e0278523049a24fef4c509a02082c3405cfa5b
+translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
 ---
 
 # Récupérer les modifications
@@ -19,14 +19,15 @@ Pulls planifiés, manuels et via l'API, et modifications locales
 
 ## Récupérer les modifications
 
-Un pull d'un dépôt se fait selon sa planification, au démarrage, depuis la page ou via l'API ; il n'existe pas de point de terminaison webhook.
+Un pull d'un dépôt se fait selon sa planification, au démarrage, depuis la page ou via l'API ; il n'existe pas de point de terminaison webhook. Depuis la 7.9.0, un
+dépôt désactivé n'est pullé par aucun d'eux (voir [Désactiver un dépôt](adding.html#turning-a-repository-off)).
 
 | Déclencheur | Comment |
 |---|---|
 | Planification | **Activer le pull planifié** et une **Planification du pull**, par exemple `0 * * * *` pour toutes les heures |
 | Démarrage | **Pull au démarrage de l'application** clone le dépôt, ou fait un pull s'il est déjà cloné |
 | Page des paramètres | **Pull** dans le menu de la ligne, ou **Tout puller** au-dessus de la liste (à côté, depuis la 7.7.0, **Tout pousser** pousse chaque dépôt ayant des modifications pas encore poussées) |
-| Concepteur | **Charger (dépôt)**, qui fait un pull des dépôts de formulaires et recharge le concepteur ; prendre le verrou du concepteur fait aussi d'abord un pull de tous les dépôts de formulaires |
+| Concepteur | **Charger (dépôt)**, le bouton Recharger de Formulaires, Catégories et Constantes, qui fait un pull des dépôts de formulaires et recharge le concepteur ; prendre le verrou du concepteur fait aussi d'abord un pull de tous les dépôts de formulaires |
 | API | `POST /api/v2/repository/<name>/pull` (`showSettings` ou `showConnectionsSettings`) ou `POST /api/v2/forms-repos/pull/<name>` (voir ci-dessous) |
 
 ### Pull depuis un pipeline ou un webhook

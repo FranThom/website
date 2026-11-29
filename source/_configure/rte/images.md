@@ -87,7 +87,7 @@ runner_rte:
     os_packages:
       - sshpass
     registry:
-      credential: ghcr
+      name: ghcr
       path: af/rte-netapp
       tag: app
     sbom: true
@@ -106,12 +106,15 @@ Every key but the name can be left out; the **YAML** tab's toolbar sets each par
 | `ansible_collections` | The collections, each its `name` (namespace.name) and an optional `version`; the latest when left out. What each collection needs itself, its `requirements.txt` and `bindep.txt` (or its `meta/execution-environment.yml`), is installed with it, as ansible-builder does |
 | `python_packages` | Python packages, as lines of a `requirements.txt` |
 | `os_packages` | Debian 13 (trixie) packages |
-| `registry` | `credential`: a **Container registry** credential, which holds the registry's address and login; `path`: the image's path in it, its name when left out; `tag`: `app`, the app's release (`7.9.0`), so a rebuild follows each upgrade, or a tag of your own |
+| `registry` | `name`: a registry of [Connections > Registries](../registries.html), which holds its address, its TLS check and its login; `path`: the image's path in it, its name when left out; `tag`: `app`, the app's release (`7.9.0`), so a rebuild follows each upgrade, or a tag of your own |
 | `sbom` | `true` attaches a software bill of materials to the image |
 | `sign` | `credential`: a **Signing key** credential, with which the builder signs the image with cosign 3; check it with cosign 3's `cosign verify --key <public key>` (cosign 2 does not read its signatures) |
 
 Every runtime environment is built from `ansibleforms-rte-base` of the app's release, so one tagged `app` whose image was built
 for an older release is shown as such on the **Runtime environments** page, with **Rebuild them**.
+
+A form runs its jobs in a runtime environment with a successful build by naming it, `executionEnvironment: rte-netapp`, on a runner
+that runs each job in a container of its own (see [Its runtime environment](../forms/ansible.html#its-runtime-environment)).
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Verwaltete Objekte
 parent: Config-Seed
 nav_order: 2
-translated_from: b007fcc08a96c4035422a238ae335bf4eedd48c5
+translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
 ---
 
 # Verwaltete Objekte
@@ -51,7 +51,7 @@ Anmeldedaten können auch einen [Secret Store](../secret-stores) verwenden (`sec
 
 ## Verwaltete Objekte
 
-Ein Objekt der Listenabschnitte (`runners`, `secret_stores`, `credentials`, `databases`, `sso`, `repositories`, `syslog`,
+Ein Objekt der Listenabschnitte (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
 `notifications` und `labels`) oder eines einzeiligen Abschnitts, das aus dem Seed stammt, wird als **verwaltet** markiert:
 
 - Es wird bei **jedem** Start durchgesetzt, sodass die Datei maßgeblich bleibt.

@@ -3,7 +3,7 @@ layout: default
 title: Formulaires Ansible
 parent: Formulaires
 nav_order: 2
-translated_from: 9ddbe366d28db1f9e009d33eb7358354339a5f77
+translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
 ---
 
 # Formulaires Ansible
@@ -45,6 +45,39 @@ La structure et un exemple complet sont dans [Un dépôt dans la structure propr
 `playbookRepository: __self__` nomme le dépôt depuis lequel le formulaire lui-même est lu, de sorte qu'un formulaire gardé
 avec son playbook ne nomme jamais son dépôt. Un formulaire qui n'est dans aucun dépôt (le dossier local des formulaires) ne
 peut pas l'utiliser : son lancement est refusé. Voir [Le dépôt où se trouve le formulaire](../repositories/ansible-layout.html#the-repository-the-form-is-in).
+
+Depuis la 7.8.0, le playbook reçoit le nom du formulaire qui l'a lancé dans l'extravar `__formname__`, de sorte qu'un playbook partagé
+par plusieurs formulaires sait depuis lequel il a été lancé. Il est réservé : aucun champ d'un formulaire ne peut prendre ce nom.
+
+---
+
+## Son environnement d'exécution
+
+Depuis la 7.9.0, un formulaire ansible peut nommer l'image dans laquelle ses tâches s'exécutent, avec `executionEnvironment` (**Environnement d'exécution** dans le Designer).
+
+Il prend l'un de ces noms, que propose la liste déroulante du Designer :
+
+| Nom | L'image |
+|---|---|
+| `rte-full`, `rte-core` | L'[image RTE](../rte/images.html) publiée de la version majeure de l'application, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| Un environnement d'exécution du Designer | L'image de sa dernière construction réussie, tirée de son [registre](../registries.html) avec la connexion de ce registre |
+
+```yaml
+name: Create a volume
+type: ansible
+playbook: netapp/create-volume.yml
+runner: zone-a
+executionEnvironment: rte-netapp
+```
+
+Il faut un runner qui exécute chaque tâche dans un conteneur à part, le [RTE Runner](../rte/runner/) écrit en Go. Un RTE Node exécute chaque
+tâche dans sa propre image : une tâche qui y nomme une image échoue, en le disant, et sous le champ le Designer avertit
+`Runner <name> runs every job in its own image: name a runner written in Go.` Un nom qui n'est pas une image où une tâche peut s'exécuter, comme un
+environnement d'exécution jamais construit, fait aussi échouer la tâche.
+
+Sans lui, la tâche s'exécute dans l'**Image par défaut** du runner, définie dans l'onglet RTE de [sa page](../runners/runner-page.html#an-rtes-settings),
+sinon dans le `RTE_IMAGE` du Runner lui-même. La page de la tâche affiche l'image dans laquelle elle s'est exécutée, comme **Image**. Un champ nommé
+`__executionEnvironment__` la définit au lancement, et une étape ansible d'un [formulaire multi-étapes](multistep.html) peut nommer la sienne.
 
 ---
 

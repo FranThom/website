@@ -3,7 +3,7 @@ layout: default
 title: イメージ
 parent: RTE
 nav_order: 1
-translated_from: 793f1c4efa7fb085bdd4b1551161e3b57b52ff12
+translated_from: fc8d9b62a900804231e3522b129a2b39a1e27a0e
 ---
 
 # RTE イメージ
@@ -88,7 +88,7 @@ runner_rte:
     os_packages:
       - sshpass
     registry:
-      credential: ghcr
+      name: ghcr
       path: af/rte-netapp
       tag: app
     sbom: true
@@ -107,12 +107,15 @@ runner_rte:
 | `ansible_collections` | コレクション。それぞれ `name`（namespace.name）と任意の `version`。省略時は最新。各コレクション自体が必要とするもの、その `requirements.txt` と `bindep.txt`（または `meta/execution-environment.yml`）は、ansible-builder と同じく一緒にインストールされます |
 | `python_packages` | Python パッケージ。`requirements.txt` の行として記述します |
 | `os_packages` | Debian 13（trixie）のパッケージ |
-| `registry` | `credential`：レジストリのアドレスとログインを保持する **コンテナレジストリ** の認証情報。`path`：その中のイメージのパス、省略時はその名前。`tag`：`app` はアプリのリリース（`7.9.0`）で、再ビルドが各アップグレードに追従します。または独自のタグ |
+| `registry` | `name`： [接続 > レジストリ](../registries.html) のレジストリで、そのアドレス、TLS の確認、ログインを保持します。`path`：その中のイメージのパス、省略時はその名前。`tag`：`app` はアプリのリリース（`7.9.0`）で、再ビルドが各アップグレードに追従します。または独自のタグ |
 | `sbom` | `true` でソフトウェア部品表（SBOM）をイメージに添付します |
 | `sign` | `credential`：ビルダーが cosign 3 でイメージに署名する **署名鍵** の認証情報。cosign 3 の `cosign verify --key <公開鍵>` で確認します（cosign 2 はその署名を読めません） |
 
 各ランタイム環境はアプリのリリースの `ansibleforms-rte-base` からビルドされるため、タグ `app` で古いリリース向けにビルドされたイメージは、
 **ランタイム環境** ページにその旨が **再ビルド** とともに表示されます。
+
+フォームは、ビルドが成功したランタイム環境を `executionEnvironment: rte-netapp` のように指定することで、そこでジョブを実行します。
+各ジョブを専用のコンテナーで実行するランナーが必要です（ [ランタイム環境](../forms/ansible.html#its-runtime-environment) を参照）。
 
 ---
 

@@ -24,7 +24,7 @@ A runner's page shows the steps of its dialog as tabs, plus what runs on it:
 |---|---|
 | Details | The name and description, the **Default** switch and the **Enabled** switch, the same for every type of runner |
 | Type | The product, as in the dialog. For an RTE also its **Mode**: **Database (deprecated)**, **Inbound** or **Outbound**, the `RTE_MODE` its RTE runs with (see [Modes](../rte/modes.html)) |
-| RTE | An RTE's only: its **Mode** in words and, in a socket mode, its **Connection** and its settings (see [An RTE's settings](#an-rtes-settings)) |
+| RTE | An RTE's only: its **Mode** in words and, in a socket mode, its **Connection**, its settings (see [An RTE's settings](#an-rtes-settings)) and, for an RTE Runner, its **Default image** |
 | Credentials | The **Credential** it signs in with, a credential of Connections > Credentials of the runner's type, which holds its token or login and its server's address. An RTE's holds its `RTE_TOKEN`, and the RTE's address unless it is outbound. **Project** for Semaphore, Rundeck and Jenkins |
 | Forms | The forms that run on it, and how: **Names it** or **As the default runner**. A row opens the form |
 | Jobs | The latest 100 jobs that ran on it, with their status, start, end and duration. A row opens the job |
@@ -32,7 +32,7 @@ A runner's page shows the steps of its dialog as tabs, plus what runs on it:
 Each tab has its own address, such as `/settings/runners/<id>/rte`, so a link or a bookmark opens it. A runner without that tab opens on
 Details.
 
-The two switches of the Details tab are saved at once. **Default** makes the runner the default of its type; it is turned off by making
+The two switches of the Details tab are fields as the others, written by **Save**. **Default** makes the runner the default of its type; it is turned off by making
 another runner the default. **Enabled** turns the runner on or off: turned off, no job goes to it, its type's default included (see
 [Default and Enabled](list.html#default-and-enabled)).
 
@@ -68,6 +68,12 @@ when it connects and whenever they are saved, and the RTE applies them at once: 
 next job. The RTE keeps them in memory only and writes no file: after a restart it gets them again as it connects, before its first job.
 
 An RTE in database mode (deprecated) has no socket: it reads these settings from its own variables, and the tab says so.
+
+**Default image.** From 7.9.0 an [RTE Runner](../rte/runner/) that is connected, which runs each job in a container of its own, has a **Default image**
+on this tab: the image its jobs run in when their form names none. It offers `rte-full`, `rte-core` and the Designer's runtime
+environments with a successful build. Left at **Its own image (RTE_IMAGE)**, the jobs run in the Runner's `RTE_IMAGE`. A form names
+its own with `executionEnvironment` (see [Its runtime environment](../forms/ansible.html#its-runtime-environment)). A Node RTE runs
+every job in its own image, so its tab has no such field.
 
 ---
 

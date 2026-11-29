@@ -3,7 +3,7 @@ layout: default
 title: "La pàgina d'una base de dades"
 parent: Bases de dades
 nav_order: 2
-translated_from: b027ce5ca33397772148bb221bd9eaab4984f276
+translated_from: 2c331093784c6244007dfa7aa3aa2c5679380a86
 ---
 
 # La pàgina d'una base de dades
@@ -23,7 +23,7 @@ La pàgina d'una base de dades mostra els passos del seu diàleg com a pestanyes
 
 | Pestanya | Què conté |
 |---|---|
-| Detalls | El **Nom**, el que dona el `dbConfig` d'un camp, i la **Descripció** |
+| Detalls | El **Nom**, el que dona el `dbConfig` d'un camp, la **Descripció**, i des de la 7.9.0 **Activat**, escrit amb **Desa** |
 | Credencials | La **Credencial** amb què es connecta, una credencial de Connexions > Credencials de tipus **Base de dades**, que conté el seu tipus de base de dades, host, port, base de dades, TLS i accés |
 | Usat per | Els formularis que la consulten, amb el recompte a la pestanya, vegeu [Usat per](#used-by) |
 
@@ -55,7 +55,7 @@ es connecten amb la mateixa credencial, així que tots dos es llisten. Quan no n
 Els botons de dalt a la dreta actuen sobre la base de dades tal com està desada.
 
 **Prova la connexió** es connecta amb la seva credencial i executa la consulta mínima del seu tipus de base de dades, i després ho indica en un missatge,
-**&lt;name&gt; connection ok**, o per què ha fallat. És la mateixa prova que la **Prova la connexió** de la credencial mateixa.
+**&lt;name&gt; connection ok**, o per què ha fallat. És la mateixa prova que la **Prova la connexió** de la credencial mateixa. Una base de dades desactivada no es prova: el missatge diu que és desactivada.
 
 **Suprimeix** demana confirmació, després suprimeix la base de dades i torna a la llista. La seva credencial es queda a **Connexions > Credencials**.
 Al seu costat, **Desa** desa les pestanyes Detalls i Credencials.

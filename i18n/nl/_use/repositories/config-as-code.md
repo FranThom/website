@@ -3,7 +3,7 @@ layout: default
 title: Configuratie in git
 parent: Git-repositories
 nav_order: 5
-translated_from: 80e30306a069294520da314840328f669e2a2019
+translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
 ---
 
 # Configuratie in git
@@ -25,18 +25,18 @@ Voor beheerders die de instellingen, de gebruikers en de verbindingen van Ansibl
 
 De stap **Gebruik** van een repository, in de wizard en op het tabblad **Gebruik** van haar pagina, zegt wat de app eruit haalt.
 
-De typen zijn gegroepeerd onder zes kopjes, elk met het aantal typen dat het bevat, bijvoorbeeld **Ontwerper (6)**. Elk type heeft een eigen
+De typen zijn gegroepeerd onder zes kopjes, elk met het aantal typen dat het bevat, bijvoorbeeld **Ontwerper (7)**. Elk type heeft een eigen
 selectievakje en een korte regel die zegt wat de repository ervoor bevat; het vakje van een kopje vinkt elk type van dat kopje aan of uit dat
 aangevinkt kan worden.
 
 | Kopje | Gebruikstypen (vlag) |
 |---|---|
-| **Ontwerper** | **Categorieën** (`use_for_categories`), **Constanten** (`use_for_constants`), **Formulieren** (`use_for_forms`), **Inventarissen** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`) |
+| **Ontwerper** | **Categorieën** (`use_for_categories`), **Constanten** (`use_for_constants`), **Formulieren** (`use_for_forms`), **Inventarissen** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Runtime-omgevingen** (`use_for_rte`, vanaf 7.9.0) |
 | **Taken** | **Planners** (`use_for_schedules`) |
 | **Systeem** | **Algemeen** (`use_for_general`) |
 | **Uiterlijk** | **Standaardwaarden** (`use_for_defaults`), **Logo** (`use_for_logo`), **Pictogram** (`use_for_icon`), **Naam** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Aankondigingen** (`use_for_announcements`) |
 | **Toegang** | **Disclaimer** (`use_for_disclaimer`), **Gebruikers** (`use_for_users`), **Groepen** (`use_for_groups`), **Rollen** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
-| **Verbindingen** | **Repositories** (`use_for_repositories`), **Inloggegevens** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Meldingen** (`use_for_notifications`), **Chat-assistent** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
+| **Verbindingen** | **Repositories** (`use_for_repositories`), **Inloggegevens** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, vanaf 7.9.0), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Meldingen** (`use_for_notifications`), **Chat-assistent** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
 **Formulieren**, **Inventarissen**, **Playbooks** en **Workflows** mogen op meerdere repositories aangevinkt zijn. Een formulier voert
 de playbooks van de eerste **Playbooks**-repository uit, tenzij het met `playbookRepository` zijn eigen noemt. Elk ander type hoort bij hoogstens één repository, en een tweede
@@ -73,8 +73,10 @@ niet wordt gebruikt, blijft ongemoeid, met een hint in de pull-uitvoer.
 
 Deze drie houden het formaat van `config.yaml`, nu elk onder een eigen sleutel, in een eigen gebruikstype (elk één repository).
 
-Elk wordt gelezen uit het bestand van zijn repository dat zijn sleutel op het hoogste niveau geeft, met elke naam en in elke map; één bestand kan
-alle drie geven. Geeft geen enkel bestand hem, dan wordt de `config.yaml` van de repository nog gelezen, met zijn gewone sleutels `roles:`,
+Elk wordt gelezen uit de bestanden van zijn repository die zijn sleutel op het hoogste niveau geven, met elke naam en in elke map; één bestand kan
+alle drie geven. Elk mag over meerdere bestanden zijn verspreid, waarbij elke rol, categorie of constante één keer wordt gegeven: de Designer toont de
+bestanden van de categorieën en de constanten naast hun editors, waar je een map of een bestand toevoegt en er een verwijdert. Zonder
+repository gaan hun bestanden naar de lokale formulierenmap. Geeft geen enkel bestand hem, dan wordt de `config.yaml` van de repository nog gelezen, met zijn gewone sleutels `roles:`,
 `categories:` en `constants:`: dit is verouderd sinds 7.8.0 en wordt vanaf 8.0 niet meer gelezen, en de serverlog, de pull-uitvoer en de pagina
 van de repository melden dat. Verplaats elke sleutel naar een eigen bestand, bijvoorbeeld `roles.yaml` met `controller_roles:`.
 
@@ -380,6 +382,24 @@ controller_databases:
 
 Het item van inloggegevens verwijderen terwijl iets ze nog gebruikt, wordt geweigerd, wat de pull-uitvoer meldt.
 
+### Registries
+
+Vanaf 7.9.0 zijn de [registries](../registries.html) een lijst `controller_registries:`, elk met zijn inloggegevens, van het type registry.
+
+```yaml
+controller_registries:
+  - name: ghcr
+    description: The team's images
+    url: ghcr.io/myorg
+    credential: ghcr-login
+  - name: lab
+    url: registry.lab.example.com:5000
+    tls_verify: false
+```
+
+De `url` van een registry is haar host, met haar poort en pad als die er zijn. Haar `credential` blijft weg voor een publieke registry, en `tls_verify`
+staat aan tenzij anders gezegd. Een item dat nog door een runtime-omgeving wordt genoemd (`registry: { name: ghcr }`) kan niet worden verwijderd.
+
 ### Runners
 
 Een runner noemt zijn inloggegevens, van het type van de runner, en wacht zolang ze ontbreken.
@@ -396,6 +416,13 @@ controller_runners:
 ```
 
 Een runner die een RTE zelf registreerde, of een die op goedkeuring wacht, blijft in de app.
+
+### Uitgeschakeld
+
+Vanaf 7.9.0 zegt het item van een repository, een referentie, een secret store, een database of een registry die uit staat `enabled: false`.
+
+De app schrijft het alleen voor een item dat uit staat, en een item zonder staat aan. Zie
+[Een repository uitschakelen](adding.html#turning-a-repository-off) en [Een referentie uitschakelen](../credentials.html#turning-a-credential-off).
 
 ### SSH
 

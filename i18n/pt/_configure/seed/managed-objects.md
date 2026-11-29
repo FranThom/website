@@ -3,7 +3,7 @@ layout: default
 title: Objetos geridos
 parent: Config seed
 nav_order: 2
-translated_from: b007fcc08a96c4035422a238ae335bf4eedd48c5
+translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
 ---
 
 # Objetos geridos
@@ -51,7 +51,7 @@ As credenciais também podem usar um [cofre de segredos](../secret-stores) (`sec
 
 ## Objetos geridos
 
-Um objeto das secções de lista (`runners`, `secret_stores`, `credentials`, `databases`, `sso`, `repositories`, `syslog`,
+Um objeto das secções de lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
 `notifications` e `labels`) ou de uma secção de linha única que vem do seed fica marcado como **gerido**:
 
 - É imposto em **cada** arranque, para que o ficheiro continue a ser a referência.

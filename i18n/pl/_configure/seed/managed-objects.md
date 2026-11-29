@@ -3,7 +3,7 @@ layout: default
 title: Obiekty zarządzane
 parent: Config seed
 nav_order: 2
-translated_from: b007fcc08a96c4035422a238ae335bf4eedd48c5
+translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
 ---
 
 # Obiekty zarządzane
@@ -51,7 +51,7 @@ Poświadczenia mogą też używać [magazynu sekretów](../secret-stores) (`secr
 
 ## Obiekty zarządzane
 
-Obiekt sekcji listowych (`runners`, `secret_stores`, `credentials`, `databases`, `sso`, `repositories`, `syslog`,
+Obiekt sekcji listowych (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
 `notifications` i `labels`) lub sekcji jednowierszowej, który pochodzi z seeda, jest oznaczony jako **zarządzany**:
 
 - Jest wymuszany przy **każdym** starcie, więc plik pozostaje źródłem prawdy.

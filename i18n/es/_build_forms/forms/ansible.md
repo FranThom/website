@@ -3,7 +3,7 @@ layout: default
 title: Formularios de Ansible
 parent: Formularios
 nav_order: 2
-translated_from: 9ddbe366d28db1f9e009d33eb7358354339a5f77
+translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
 ---
 
 # Formularios de Ansible
@@ -45,6 +45,39 @@ estructura y un ejemplo completo están en [Un repositorio con la estructura pro
 `playbookRepository: __self__` nombra el repositorio del que se lee el propio formulario, así que un formulario guardado con
 su playbook nunca nombra su repositorio. Un formulario que no está en ningún repositorio (la carpeta local de formularios) no
 puede usarlo: su lanzamiento se rechaza. Consulta [El repositorio en el que está el formulario](../repositories/ansible-layout.html#the-repository-the-form-is-in).
+
+Desde la 7.8.0 el playbook recibe el nombre del formulario que lo inició como la extravar `__formname__`, así que un playbook compartido
+por varios formularios puede saber desde cuál se lanzó. Está reservada: ningún campo de un formulario puede tomar ese nombre.
+
+---
+
+## Su entorno de ejecución
+
+Desde la 7.9.0 un formulario ansible puede nombrar la imagen en la que se ejecutan sus trabajos, con `executionEnvironment` (**Entorno de ejecución** en el diseñador).
+
+Toma uno de estos nombres, que ofrece la lista desplegable del diseñador:
+
+| Nombre | La imagen |
+|---|---|
+| `rte-full`, `rte-core` | La [imagen RTE](../rte/images.html) publicada de la versión mayor de la app, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| Un entorno de ejecución del diseñador | La imagen de su última compilación correcta, descargada de su [registro](../registries.html) con el acceso de ese registro |
+
+```yaml
+name: Create a volume
+type: ansible
+playbook: netapp/create-volume.yml
+runner: zone-a
+executionEnvironment: rte-netapp
+```
+
+Necesita un runner que ejecute cada trabajo en un contenedor propio, el [RTE Runner](../rte/runner/) escrito en Go. Un RTE de Node ejecuta cada
+trabajo en su propia imagen: un trabajo que nombra una imagen allí falla, y lo dice, y bajo el campo el diseñador avisa
+`Runner <name> runs every job in its own image: name a runner written in Go.` Un nombre que no es una imagen en la que pueda ejecutarse un trabajo, como un
+entorno de ejecución nunca compilado, también hace fallar el trabajo.
+
+Sin él, el trabajo se ejecuta en la **Imagen predeterminada** del runner, fijada en la pestaña RTE de [su página](../runners/runner-page.html#an-rtes-settings),
+o si no en el `RTE_IMAGE` del propio Runner. La página del trabajo muestra la imagen en la que se ejecutó, como **Imagen**. Un campo llamado
+`__executionEnvironment__` la fija al lanzar, y un paso ansible de un [formulario de varios pasos](multistep.html) puede nombrar la suya.
 
 ---
 

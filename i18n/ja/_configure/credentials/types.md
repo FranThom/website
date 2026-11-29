@@ -3,7 +3,7 @@ layout: default
 title: 認証情報の種類
 parent: 認証情報
 nav_order: 1
-translated_from: b84ae16b5b68d4d344d1c91c7b4da2f3e71a1db8
+translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
 ---
 
 # 認証情報の種類
@@ -38,12 +38,15 @@ translated_from: b84ae16b5b68d4d344d1c91c7b4da2f3e71a1db8
 | Semaphore、Rundeck | その製品の API トークンとアドレス | その種類のランナー |
 | Jenkins | Jenkins のユーザー、その API トークンとアドレス | Jenkins ランナー |
 | HashiCorp Vault | Vault ストアがログインに使うトークンとアドレス | [HashiCorp Vault](../secret-stores/hashicorp-vault.html) シークレットストア |
+| コンテナレジストリ | ユーザーと、そのパスワードまたはトークン。アドレスは含みません（レジストリが持ちます）。7.9.0 から | [レジストリ](../registries.html) 。ビルダーがランタイム環境をそこへプッシュし、ランナーがそこから取得します |
+| 署名鍵 | cosign の秘密鍵とそのパスワード。7.9.0 から | ランタイム環境の `sign` 。 [ビルダー](../rte/builder.html) がこれでイメージに署名します |
 
 データベースの認証情報の種類には、MySQL、MSSQL、PostgreSQL、Oracle、MongoDB があります。7.5.0 からは
 [接続 > データベース](../databases.html) のデータベースがそれを選び、7.5.0 へのアップグレードでは、それぞれに同じ名前のデータベースが一つ作られます。
 
 API と [構成シード](../seed/) では、種類は `userpass` 、 `ssh` 、 `git` 、 `api` 、 `database` 、 `cyberark` 、 `smtp` 、
-`ldap` 、 `entraid` 、 `oidc` 、 `rte` 、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、 `vault` です。バージョン 6 からの
+`ldap` 、 `entraid` 、 `oidc` 、 `rte` 、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、 `vault` 、そして 7.9.0 からは
+`registry` と `signing_key` です。バージョン 6 からの
 アップグレードでは、すべての認証情報に種類 `userpass` 、データベースのものには `database` が付与されます。フォームでは 6 と同じように使われます。ワークフローノードの
 プレイブックが接続に使うログインは SSH に、REST API 用のものは API に変更してください。
 

@@ -3,7 +3,7 @@ layout: default
 title: "La página de un runner"
 parent: Runners
 nav_order: 4
-translated_from: b7be7b15d86552e32ee2c296d4d14f2f49d39846
+translated_from: 7529c6f19da8c435c22a03d888221a6b301277ee
 ---
 
 # La página de un runner
@@ -25,7 +25,7 @@ La página de un runner muestra los pasos de su diálogo como pestañas, más lo
 |---|---|
 | Detalles | El nombre y la descripción, el interruptor **Predeterminado** y el interruptor **Activado**, iguales para todos los tipos de runner |
 | Tipo | El producto, como en el diálogo. Para un RTE también su **Modo**: **Base de datos (obsoleto)**, **Entrante** o **Saliente**, el `RTE_MODE` con el que funciona su RTE (consulta [Modos](../rte/modes.html)) |
-| RTE | Solo de un RTE: su **Modo** en palabras y, en un modo de socket, su **Conexión** y sus ajustes (consulta [Los ajustes de un RTE](#an-rtes-settings)) |
+| RTE | Solo de un RTE: su **Modo** en palabras y, en un modo de socket, su **Conexión**, sus ajustes (consulta [Los ajustes de un RTE](#an-rtes-settings)) y, para un RTE Runner, su **Imagen predeterminada** |
 | Credenciales | La **Credencial** con la que inicia sesión, una credencial de Conexiones > Credenciales del tipo del runner, que contiene su token o su login y la dirección de su servidor. La de un RTE contiene su `RTE_TOKEN`, y la dirección del RTE salvo que sea saliente. **Proyecto** para Semaphore, Rundeck y Jenkins |
 | Formularios | Los formularios que se ejecutan en él, y cómo: **Lo nombra** o **Como runner por defecto**. Una fila abre el formulario |
 | Trabajos | Los últimos 100 trabajos que se ejecutaron en él, con su estado, inicio, final y duración. Una fila abre el trabajo |
@@ -33,7 +33,7 @@ La página de un runner muestra los pasos de su diálogo como pestañas, más lo
 Cada pestaña tiene su propia dirección, como `/settings/runners/<id>/rte`, así que un enlace o un marcador la abre. Un runner sin esa pestaña se abre en
 Detalles.
 
-Los dos interruptores de la pestaña Detalles se guardan al momento. **Predeterminado** convierte el runner en el predeterminado de su tipo; se desactiva
+Los dos interruptores de la pestaña Detalles son campos como los demás, que escribe **Guardar**. **Predeterminado** convierte el runner en el predeterminado de su tipo; se desactiva
 haciendo predeterminado a otro runner. **Activado** activa o desactiva el runner: desactivado, no le llega ningún trabajo, tampoco como predeterminado de su tipo (consulta
 [Predeterminado y Activado](list.html#default-and-enabled)).
 
@@ -69,6 +69,12 @@ cuando se conecta y cada vez que se guardan, y el RTE los aplica al momento: una
 siguiente trabajo. El RTE los guarda solo en memoria y no escribe ningún archivo: tras un reinicio los vuelve a recibir al conectarse, antes de su primer trabajo.
 
 Un RTE en modo base de datos (obsoleto) no tiene socket: lee estos ajustes de sus propias variables, y la pestaña lo indica.
+
+**Imagen predeterminada.** Desde la 7.9.0 un [RTE Runner](../rte/runner/) conectado, que ejecuta cada trabajo en un contenedor propio, tiene una **Imagen predeterminada**
+en esta pestaña: la imagen en la que se ejecutan sus trabajos cuando su formulario no nombra ninguna. Ofrece `rte-full`, `rte-core` y los entornos de ejecución
+del diseñador con una compilación correcta. Con **Su propia imagen (RTE_IMAGE)**, los trabajos se ejecutan en el `RTE_IMAGE` del Runner. Un formulario nombra
+la suya con `executionEnvironment` (consulta [Su entorno de ejecución](../forms/ansible.html#its-runtime-environment)). Un RTE de Node ejecuta
+cada trabajo en su propia imagen, así que su pestaña no tiene ese campo.
 
 ---
 

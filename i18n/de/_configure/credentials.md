@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: 0c8fddace3f97bb7d5a3a2642e3fccc296680454
+translated_from: a2187495ec68bb4d080559de264ab3deaf3b6427
 ---
 
 # Anmeldedaten
@@ -53,6 +53,8 @@ Ab 7.3.0 können Anmeldedaten, von denen eine Verbindung oder eine Anmeldung abh
 |---|---|
 | Verbindungstypen: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` und `cyberark` | Ein Runner oder ein Secret Store nimmt daraus seine Adresse und sein Geheimnis |
 | Anmeldetypen: `oidc`, `entraid` und `ldap` | Ein SSO-Anbieter oder ein LDAP-Verzeichnis meldet Benutzer damit an |
+| `registry`, ab 7.9.0 | Eine [Registry](registries.html) sendet sie an ihre Adresse: Wer sie nennt, wählt, wohin die Anmeldung geht |
+| `signing_key`, ab 7.9.0 | Ein Builder signiert die Images der Laufzeitumgebungen damit, als das Team |
 | Alle Anmeldedaten, die ein Runner nennt | Der Runner meldet sich damit an, und eine Änderung am Runner selbst braucht ebenfalls einen Admin |
 
 Andere Benutzer mit Zugriff auf die Anmeldedaten sehen diese schreibgeschützt. Ein Benutzer, der solche Anmeldedaten auf einen anderen
@@ -76,3 +78,16 @@ Anmeldedaten, die noch von Datensätzen genannt werden, ab 7.5.0 auch von einer 
 umbenannt werden, da diese sonst ins Leere zeigen würden.
 Die Ablehnung nennt, wie viele Datensätze sie verwenden; der Tab **Verwendet von** [ihrer Seite](credentials/credential-page.html) listet sie auf.
 Richten Sie diese zuerst auf andere Anmeldedaten und löschen oder benennen Sie sie dann um.
+
+---
+
+## Anmeldedaten ausschalten
+
+Ab 7.9.0 haben Anmeldedaten einen Schalter **Aktiviert**, standardmäßig an: Ausgeschaltet bleiben sie unverändert erhalten, aber nichts meldet sich mehr damit an oder verbindet sich damit.
+
+Schalten Sie sie mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Schalter **Aktiviert** am Ende ihres Tabs **Details**, der erst mit
+**Speichern** geschrieben wird. Solange sie aus sind, wird jede Verwendung abgelehnt mit der Meldung `The credential '<name>' is disabled`: ein Job oder ein Formular, das sie nennt, eine
+Abfrage einer Datenbank, die sich damit verbindet, eine Anmeldung, der Pull eines Repositorys, ein Runner, eine Registry und ein Secret Store, die sich damit
+anmelden. Nichts nimmt stillschweigend andere Anmeldedaten an ihrer Stelle. Schalten Sie sie wieder ein, und ihre Verwendungen funktionieren wie zuvor.
+
+Der [Config-Seed](seed/) und die Einträge `controller_credentials:` eines Repositorys nehmen `enabled: false` für ausgeschaltete Anmeldedaten.

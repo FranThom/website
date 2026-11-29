@@ -25,6 +25,10 @@ When someone builds a runtime environment, the controller writes its Dockerfile 
 with the registry login and the signing key sealed for that builder. The builder builds its image with BuildKit, pushes it, signs it when asked,
 and streams the build's log back as a job on the **Jobs** page.
 
+It pushes to the registry the runtime environment names, one of [Connections > Registries](../registries.html), with that
+registry's address and its credential's login. With the registry's **TLS check** off, it pushes and signs without checking the
+registry's certificate, for a self-signed one.
+
 A builder needs a controller with runtime environments, AnsibleForms 7.9.0 or later. It never reads the controller's database nor its repositories, and runs no playbook.
 
 ---
@@ -132,6 +136,8 @@ The builder's log says why it cannot start or join; a build's own errors are in 
 | A dial refused with 401 | Its `RTE_NAME` or `RTE_TOKEN` is not the builder's name and its credential's token, or the join token is used up, expired or revoked |
 | A dial refused with 409 | A runner, not a builder, has its name: set another `RTE_NAME` |
 | `waiting for an admin to approve it` | Approve it in **Settings > Connections > Builders** |
-| A push says `unauthorized` | The registry credential's user, password or token |
-| `server gave HTTP response to HTTPS client` | The registry is plain http: give its credential an `http://` address |
+| A push says `unauthorized` | The user, password or token of the registry's credential: **Test connection** on the registry checks them |
+| A push says `x509: certificate signed by unknown authority` | The registry has a self-signed certificate: turn its **TLS check** off |
+| `server gave HTTP response to HTTPS client` | The registry answers plain http: a registry is reached over https only |
+| **Build** says `The registry '<name>' is disabled` | The registry is turned off: turn it on under **Connections > Registries** |
 | Signing fails with `decrypt` | The signing key credential's password is not the key's; the image is pushed, unsigned |

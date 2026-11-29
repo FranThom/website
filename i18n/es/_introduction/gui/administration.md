@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 65b6b65919b22de7d7973732ebd29647e20f3184
+translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 ---
 
 # Administración
@@ -55,7 +55,8 @@ Desde la 7.3.0, las listas de configuración y las páginas de cada registro com
 | Menú de la fila | Etiquetas cortas, como **Editar** y **Eliminar**. Una lista con una columna **Activado** la tiene en primer lugar, y ofrece **Activar** o **Desactivar** en el menú de cada fila, según corresponda |
 
 Las listas con una columna **Activado** son los proveedores de SSO, los directorios LDAP, los runners, las programaciones, los canales de notificación,
-los servidores syslog, los anuncios, las etiquetas y las versiones del aviso legal.
+los servidores syslog, los anuncios, las etiquetas y las versiones del aviso legal, y desde la 7.9.0 los repositorios, los
+registros, las credenciales, los almacenes de secretos y las bases de datos.
 
 ---
 
@@ -125,9 +126,12 @@ Los sistemas a los que accede AnsibleForms, y con qué inicia sesión en ellos.
 | Página | Para qué sirve |
 |---|---|
 | **Repositorios** | Los repositorios git de los que vienen los formularios y los playbooks. Consulta [Repositorios git](../repositories/). |
+| **Registros** | Los registros de contenedores a los que se envían los entornos de ejecución, desde la 7.9.0. Consulta [Registros](../registries.html). |
 | **Credenciales** | Las cuentas y los secretos que usan los formularios, los playbooks y las conexiones. Consulta [Credenciales](../credentials.html). |
 | **Almacenes de secretos** | HashiCorp Vault y CyberArk, de donde se pueden leer las credenciales. Consulta [Almacenes de secretos](../secret-stores/). |
+| **Bases de datos** | Las bases de datos que consultan los formularios, cada una con su credencial. Consulta [Bases de datos](../databases.html). |
 | **Runners** | Dónde se ejecutan los trabajos: contenedores RTE para los playbooks, y AWX y similares para las plantillas. Consulta [Runners](../runners.html). |
+| **Builders** | Los builders que compilan las imágenes de los entornos de ejecución, desde la 7.9.0. Consulta [El builder RTE](../rte/builder.html). |
 | **SSH** | El par de claves con el que la aplicación se conecta a git, y los hosts conocidos. Consulta [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notificaciones** | Servidores SMTP, Slack, Microsoft Teams, Telegram y webhooks. Consulta [Canales de notificación](../notification-channels.html). |
 | **Asistente de chat** | El proveedor de IA del asistente de chat. Consulta [Asistente de chat](../chat/). |

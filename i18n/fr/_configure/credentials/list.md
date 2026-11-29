@@ -3,7 +3,7 @@ layout: default
 title: La page des identifiants
 parent: Identifiants
 nav_order: 2
-translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
+translated_from: aa68232349365393d17bfc76430b02ef48a31914
 ---
 
 # La page des identifiants
@@ -12,20 +12,20 @@ translated_from: e91c49850d61e193daa84ddbd0b841f65d8b3090
 La liste des identifiants, et la boîte de dialogue qui en ajoute un
 {: .fs-6 .fw-300 }
 
-La page **Connexions > Identifiants** liste chaque identifiant avec son **Nom**, son **Type**, sa **Description** et **Utilisé par**, le
-nombre d'enregistrements, de formulaires et de workflows qui le nomment (voir [Identifiants utilisés](../credentials.html#credentials-in-use)).
+La page **Connexions > Identifiants** liste chaque identifiant avec son **Activé**, son **Nom**, son **Type**, sa **Description** et
+**Utilisé par**, le nombre d'enregistrements, de formulaires et de workflows qui le nomment (voir [Identifiants utilisés](../credentials.html#credentials-in-use)).
 
 **Ajouter un identifiant** ouvre une boîte de dialogue en étapes :
 
 | Étape | Champs |
 |---|---|
 | Identifiant | Nom et description, tous deux obligatoires. |
-| Type | L'un des 18 types, voir plus bas. |
+| Type | L'un des 20 types, voir plus bas. |
 | Stockage | Où l'utilisateur et le mot de passe sont conservés : **Base de données** (chiffrés dans la base de données d'AnsibleForms) ou **Coffre de secrets**. Sous **Coffre de secrets**, **Pointer vers une clé** lit un secret déjà présent dans le coffre, et **Écrire dans une clé** écrit dans le coffre, à l'**Enregistrement**, l'utilisateur et le mot de passe saisis à l'étape **Connexion**. Choisissez ensuite le coffre et remplissez la **Référence** ; son exemple suit le coffre : un chemin HashiCorp Vault ou un compte CyberArk. Pas pour CyberArk ni HashiCorp Vault, avec lesquels un coffre de secrets se connecte. |
 | Connexion | Ce avec quoi le type se connecte et où, voir plus bas. |
 
-L'étape **Type** liste les types par leur nom : AAP, API, Ascender, AWX, CyberArk, Base de données, Git, HashiCorp Vault, Jenkins, LDAP,
-Microsoft Entra ID, Open ID, RTE, Rundeck, Semaphore, SMTP, SSH, et Utilisateur et mot de passe (voir [Types d'identifiants](types.html)).
+L'étape **Type** liste les types par leur nom : AAP, API, Ascender, AWX, Registre de conteneurs, CyberArk, Base de données, Git, HashiCorp Vault,
+Jenkins, LDAP, Microsoft Entra ID, Open ID, RTE, Rundeck, Semaphore, Clé de signature, SMTP, SSH, et Utilisateur et mot de passe (voir [Types d'identifiants](types.html)).
 
 L'étape **Connexion** contient tous les champs du type, adresse comprise ; il n'y a pas d'étape de connexion séparée. Depuis la 7.6.0, certains
 types demandent d'abord comment ils se connectent, puis n'affichent que ce qu'il faut (voir [Comment un identifiant se connecte](types.html#how-a-credential-signs-in)) :
@@ -50,5 +50,6 @@ Avec **Pointer vers une clé**, l'utilisateur et le mot de passe ne sont pas dem
 Avec **Écrire dans une clé** (depuis 7.6.0), l'étape **Connexion** demande l'utilisateur et le mot de passe, en ne proposant que les choix de connexion avec un mot de passe
 (voir [Comment un identifiant se connecte](types.html#how-a-credential-signs-in)), et **Enregistrer** les écrit dans le coffre à la **Référence** ; AnsibleForms ne garde que le coffre et la référence. Seuls les coffres qui autorisent l'écriture sont proposés, et **Ajouter un coffre de secrets** en crée un avec l'écriture déjà activée. Une clé qui contient déjà un secret n'est remplacée que si **Écraser un secret déjà présent** est coché, voir [Écrire des identifiants](../secret-stores/#writing-credentials).
 
-Une ligne ouvre la page de l'identifiant. Son menu propose **Modifier**, **Tester la connexion** (identifiants de base de données uniquement) et **Supprimer**. Le
+Une ligne ouvre la page de l'identifiant. Son menu propose **Modifier**, **Tester la connexion** (identifiants de base de données uniquement), **Activer** ou
+**Désactiver** (depuis la 7.9.0, à l'instant, voir [Désactiver un identifiant](../credentials.html#turning-a-credential-off)) et **Supprimer**. Le
 mot de passe se change sur la page de l'identifiant, dans son onglet **Connexion**.

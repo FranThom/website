@@ -3,7 +3,7 @@ layout: default
 title: La pàgina de bases de dades
 parent: Bases de dades
 nav_order: 1
-translated_from: 66ffec0a34395642b0208e81078dbc725bdc7123
+translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
 ---
 
 # La pàgina de bases de dades
@@ -23,9 +23,10 @@ La pàgina de **Connexions > Bases de dades** llista totes les bases de dades am
 
 | Columna | Significat |
 |---|---|
+| Activat | Des de la 7.9.0, si els formularis la poden consultar, vegeu [Desactivar una base de dades](../databases.html#turning-a-database-off) |
 | Nom | Com la nomenen els formularis, amb `dbConfig: <name>` |
+| Tipus | El tipus de base de dades de la seva credencial: MySQL, MSSQL, PostgreSQL, Oracle o MongoDB |
 | Descripció | Per a què serveix |
-| Tipus de base de dades | El de la seva credencial: MySQL, MSSQL, PostgreSQL, Oracle o MongoDB |
 | Base de dades | La base de dades que obre la seva credencial |
 
 **Columnes** n'afegeix dues més, desactivades per defecte: **Amfitrió**, on es connecta la seva credencial, amb el port quan en té, i **Usat per**,
@@ -58,6 +59,7 @@ Una fila obre la pàgina pròpia de la base de dades, i el seu menú ofereix:
 |---|---|
 | Edita | Obre la seva pàgina |
 | Prova la connexió | Es connecta amb la seva credencial i executa la consulta mínima del seu tipus de base de dades, i diu si ha funcionat |
+| Activa o Desactiva | L'activa o la desactiva a l'instant, segons el cas (des de la 7.9.0) |
 | Suprimeix | Suprimeix la base de dades, després d'una confirmació. La seva credencial es queda |
 
 Suprimir una base de dades que els formularis encara nomenen fa fallar les seves consultes, tret que quedi una credencial del mateix nom a la qual

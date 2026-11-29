@@ -3,7 +3,7 @@ layout: default
 title: "Die Seite eines Runners"
 parent: Runner
 nav_order: 4
-translated_from: b7be7b15d86552e32ee2c296d4d14f2f49d39846
+translated_from: 7529c6f19da8c435c22a03d888221a6b301277ee
 ---
 
 # Die Seite eines Runners
@@ -25,7 +25,7 @@ Die Seite eines Runners zeigt die Schritte seines Dialogs als Tabs, dazu was auf
 |---|---|
 | Details | Name und Beschreibung, den Schalter **Standard** und den Schalter **Aktiviert**, für jeden Runner-Typ gleich |
 | Typ | Das Produkt, wie im Dialog. Bei einer RTE außerdem ihren **Modus**: **Datenbank (veraltet)**, **Eingehend** oder **Ausgehend**, das `RTE_MODE`, mit dem ihre RTE läuft (siehe [Modi](../rte/modes.html)) |
-| RTE | Nur bei einer RTE: ihren **Modus** in Worten und in einem Socket-Modus ihre **Verbindung** und ihre Einstellungen (siehe [Die Einstellungen einer RTE](#an-rtes-settings)) |
+| RTE | Nur bei einer RTE: ihren **Modus** in Worten und in einem Socket-Modus ihre **Verbindung**, ihre Einstellungen (siehe [Die Einstellungen einer RTE](#an-rtes-settings)) und bei einem RTE-Runner sein **Standard-Image** |
 | Anmeldedaten | Den **Anmeldedaten-Eintrag**, mit dem er sich anmeldet, Anmeldedaten aus Verbindungen > Anmeldedaten vom Typ des Runners, die sein Token oder seine Anmeldung und die Adresse seines Servers enthalten. Die einer RTE enthalten ihr `RTE_TOKEN` und die Adresse der RTE, sofern sie nicht ausgehend ist. **Projekt** bei Semaphore, Rundeck und Jenkins |
 | Formulare | Die Formulare, die auf ihm laufen, und wie: **Nennt ihn** oder **Als Standard-Runner**. Eine Zeile öffnet das Formular |
 | Jobs | Die letzten 100 Jobs, die auf ihm liefen, mit Status, Start, Ende und Dauer. Eine Zeile öffnet den Job |
@@ -33,7 +33,7 @@ Die Seite eines Runners zeigt die Schritte seines Dialogs als Tabs, dazu was auf
 Jeder Tab hat eine eigene Adresse, etwa `/settings/runners/<id>/rte`, sodass ein Link oder ein Lesezeichen ihn öffnet. Ein Runner ohne diesen Tab öffnet sich auf
 Details.
 
-Die beiden Schalter des Tabs Details werden sofort gespeichert. **Standard** macht den Runner zum Standard seines Typs; ausgeschaltet wird er, indem man
+Die beiden Schalter des Tabs Details sind Felder wie die anderen und werden mit **Speichern** geschrieben. **Standard** macht den Runner zum Standard seines Typs; ausgeschaltet wird er, indem man
 einen anderen Runner zum Standard macht. **Aktiviert** schaltet den Runner ein oder aus: Ausgeschaltet geht kein Job an ihn, auch nicht als Standard seines Typs (siehe
 [Standard und Aktiviert](list.html#default-and-enabled)).
 
@@ -69,6 +69,12 @@ wenn diese sich verbindet und wann immer sie gespeichert werden, und die RTE wen
 nächsten Job. Die RTE hält sie nur im Speicher und schreibt keine Datei: Nach einem Neustart erhält sie sie beim Verbinden erneut, vor ihrem ersten Job.
 
 Eine RTE im Datenbankmodus (veraltet) hat keinen Socket: Sie liest diese Einstellungen aus ihren eigenen Variablen, und der Tab sagt das.
+
+**Standard-Image.** Ab 7.9.0 hat ein verbundener [RTE-Runner](../rte/runner/), der jeden Job in einem eigenen Container ausführt, auf diesem Tab ein **Standard-Image**:
+das Image, in dem seine Jobs laufen, wenn ihr Formular keines nennt. Es bietet `rte-full`, `rte-core` und die Laufzeitumgebungen des Designers
+mit erfolgreichem Build an. Bleibt es bei **Sein eigenes Image (RTE_IMAGE)**, laufen die Jobs im `RTE_IMAGE` des Runners. Ein Formular nennt
+sein eigenes mit `executionEnvironment` (siehe [Seine Laufzeitumgebung](../forms/ansible.html#its-runtime-environment)). Eine Node-RTE führt
+jeden Job in ihrem eigenen Image aus, daher hat ihr Tab kein solches Feld.
 
 ---
 
