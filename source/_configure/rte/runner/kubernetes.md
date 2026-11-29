@@ -53,6 +53,11 @@ The chart adds a ServiceAccount, `<release>-rte`, unless `containers.server.serv
 RoleBinding below. The jobs' pods take the release's `imagePullSecrets`. The chart's
 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms#installing-a-runner-on-its-own) has the rest.
 
+**What it gives, and what it doesn't yet.** Every job starts from a clean container, and from 7.9.0 a form can name the image its
+jobs run in (`executionEnvironment`). A job's pod mounts no volume: its playbook sees the files the job brings and what its image holds,
+not a volume's SSH key or vars files, so keep those in the image or give them as the form's credentials. The chart keeps the Node RTE
+in the server pod as its default until 8.0.0.
+
 ---
 
 ## The Role
