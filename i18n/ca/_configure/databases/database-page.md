@@ -55,7 +55,7 @@ es connecten amb la mateixa credencial, així que tots dos es llisten. Quan no n
 Els botons de dalt a la dreta actuen sobre la base de dades tal com està desada.
 
 **Prova la connexió** es connecta amb la seva credencial i executa la consulta mínima del seu tipus de base de dades, i després ho indica en un missatge,
-**&lt;name&gt; connection ok**, o per què ha fallat. És la mateixa prova que la **Prova la connexió** de la credencial mateixa. Una base de dades desactivada no es prova: el missatge diu que és desactivada.
+**Connexió &lt;name&gt; correcta**, o per què ha fallat. És la mateixa prova que la **Prova la connexió** de la credencial mateixa. Una base de dades desactivada no es prova: el missatge diu que és desactivada.
 
 **Suprimeix** demana confirmació, després suprimeix la base de dades i torna a la llista. La seva credencial es queda a **Connexions > Credencials**.
 Al seu costat, **Desa** desa les pestanyes Detalls i Credencials.

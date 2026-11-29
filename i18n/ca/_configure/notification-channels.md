@@ -67,7 +67,7 @@ La pàgina de **Connexions > Notificacions** llista tots els canals amb aquestes
 | Tipus | Correu, Slack, Microsoft Teams, Telegram o Webhook. El canal de correu predeterminat mostra una etiqueta **Predeterminat** després del seu tipus. |
 | Descripció | Per a què serveix el canal. |
 
-**Afegeix canal de notificació** obre un diàleg: **Canal** (nom i descripció), **Tipus** i després els passos del tipus
+**Afegeix un canal de notificació** obre un diàleg: **Canal** (nom i descripció), **Tipus** i després els passos del tipus
 triat. El tipus es fixa quan es crea el canal i ja no canvia. Una fila obre la pàgina pròpia del canal, amb els mateixos passos com a
 pestanyes després de **Detalls**, i **Envia una prova**, **Suprimeix** i **Desa** a dalt a la dreta. El menú de la fila ofereix
 **Edita**, **Activa** o **Desactiva** (segons correspongui), **Fes-lo predeterminat** (correu), **Envia una prova** i **Suprimeix**.

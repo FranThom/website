@@ -44,7 +44,7 @@ Té aquests camps:
 | Adreça | El host del registre, amb el port i el camí si en té: `ghcr.io/myorg`, `registry.example.com:5000` |
 | Comprovació TLS | Activada per defecte: es comprova el certificat del registre. Desactivada per a un registre amb un certificat autosignat |
 | Credencial | Opcional: una credencial de [Connexions > Credencials](credentials.html), de tipus **Registre de contenidors**. Cap per a un registre públic |
-| Habilitat | Activat per defecte. Desactivat, no s'hi compila res ni se'n baixa res, vegeu [Desactivar un registre](#turning-a-registry-off) |
+| Activat | Sí per defecte. Desactivat, no s'hi compila res ni se'n baixa res, vegeu [Desactivar un registre](#turning-a-registry-off) |
 
 A un registre sempre s'hi arriba per https. Una adreça escrita amb `https://` es desa sense, i qualsevol altre esquema, inclòs `http://`,
 es rebutja. Amb la **Comprovació TLS** desactivada, un [builder](rte/builder.html) puja la imatge i la signa sense comprovar el
@@ -73,7 +73,7 @@ d'un formulari que nomena aquest entorn d'execució (`executionEnvironment`) bai
 
 Un registre desactivat es conserva tal com és, però res no l'utilitza fins que es torna a activar.
 
-Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'interruptor **Habilitat** al final de la seva pestanya **Detalls**,
+Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'interruptor **Activat** al final de la seva pestanya **Detalls**,
 escrit amb **Desa**. Mentre és desactivat, es rebutgen la compilació d'un entorn d'execució que el nomena, una tasca la imatge de la qual se'n
 baixa i la seva **Prova la connexió**, cadascuna amb `The registry '<name>' is disabled`. Mai no se'n pren un altre registre al seu lloc.
 

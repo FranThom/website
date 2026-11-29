@@ -24,7 +24,7 @@ translated_from: aa68232349365393d17bfc76430b02ef48a31914
 | 保存先 | ユーザーとパスワードの保存場所：**データベース**（AnsibleForms のデータベースで暗号化）または **シークレットストア**。**シークレットストア** では、**キーを指す** はすでにストアにあるシークレットを読み取り、**キーに書き込む** は **ログイン** ステップで入力したユーザーとパスワードを **保存** 時にストアへ書き込みます。次にストアを選び **参照** を入力します。例はストアに合わせて HashiCorp Vault のパスか CyberArk のアカウントになります。シークレットストアのログインに使う CyberArk と HashiCorp Vault には使えません。 |
 | ログイン | その種類が何を使ってどこにログインするか。下記を参照。 |
 
-**種類** ステップには、種類が名前で表示されます。AAP、API、Ascender、AWX、コンテナレジストリ、CyberArk、データベース、Git、HashiCorp Vault、Jenkins、LDAP、
+**種類** ステップには、種類が名前で表示されます。AAP、API、Ascender、AWX、コンテナーレジストリ、CyberArk、データベース、Git、HashiCorp Vault、Jenkins、LDAP、
 Microsoft Entra ID、Open ID、RTE、Rundeck、Semaphore、署名鍵、SMTP、SSH、ユーザーとパスワードです（ [認証情報の種類](types.html) を参照）。
 
 **ログイン** ステップには、アドレスを含め、その種類のすべてのフィールドがあります。接続用の別のステップはありません。7.6.0 からは、

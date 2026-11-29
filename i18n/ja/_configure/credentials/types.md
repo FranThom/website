@@ -38,7 +38,7 @@ translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
 | Semaphore、Rundeck | その製品の API トークンとアドレス | その種類のランナー |
 | Jenkins | Jenkins のユーザー、その API トークンとアドレス | Jenkins ランナー |
 | HashiCorp Vault | Vault ストアがログインに使うトークンとアドレス | [HashiCorp Vault](../secret-stores/hashicorp-vault.html) シークレットストア |
-| コンテナレジストリ | ユーザーと、そのパスワードまたはトークン。アドレスは含みません（レジストリが持ちます）。7.9.0 から | [レジストリ](../registries.html) 。ビルダーがランタイム環境をそこへプッシュし、ランナーがそこから取得します |
+| コンテナーレジストリ | ユーザーと、そのパスワードまたはトークン。アドレスは含みません（レジストリが持ちます）。7.9.0 から | [レジストリ](../registries.html) 。ビルダーがランタイム環境をそこへプッシュし、ランナーがそこから取得します |
 | 署名鍵 | cosign の秘密鍵とそのパスワード。7.9.0 から | ランタイム環境の `sign` 。 [ビルダー](../rte/builder.html) がこれでイメージに署名します |
 
 データベースの認証情報の種類には、MySQL、MSSQL、PostgreSQL、Oracle、MongoDB があります。7.5.0 からは

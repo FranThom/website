@@ -55,7 +55,7 @@ se ligam com a mesma credencial, por isso ambos são listados. Quando não há n
 Os botões no canto superior direito atuam sobre a base de dados tal como está guardada.
 
 **Testar ligação** liga-se com a sua credencial e corre a consulta mínima do seu tipo de base de dados, e depois indica-o numa mensagem,
-**&lt;name&gt; connection ok**, ou porque falhou. É o mesmo teste que o **Testar ligação** da própria credencial. Uma base de dados desligada não é testada: a mensagem diz que está desativada.
+**Ligação &lt;name&gt; correta**, ou porque falhou. É o mesmo teste que o **Testar ligação** da própria credencial. Uma base de dados desligada não é testada: a mensagem diz que está desativada.
 
 **Eliminar** pergunta primeiro, depois elimina a base de dados e volta à lista. A sua credencial mantém-se em **Ligações > Credenciais**.
 Ao lado deles, **Guardar** guarda os separadores Detalhes e Credenciais.

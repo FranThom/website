@@ -15,7 +15,7 @@ La llista de credencials i el diàleg que n'afegeix una
 La pàgina de **Connexions > Credencials** llista totes les credencials amb el seu **Activat**, **Nom**, **Tipus**, **Descripció** i
 **Usat per**, el nombre de registres, formularis i workflows que la nomenen (vegeu [Credencials en ús](../credentials.html#credentials-in-use)).
 
-**Afegeix credencial** obre un diàleg per passos:
+**Afegeix una credencial** obre un diàleg per passos:
 
 | Pas | Camps |
 |---|---|

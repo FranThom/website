@@ -55,7 +55,7 @@ Pole się liczy, gdy jego `dbConfig` wskazuje bazę danych albo jej poświadczen
 Przyciski w prawym górnym rogu działają na bazie danych w zapisanej postaci.
 
 **Testuj połączenie** łączy się jej poświadczeniem, uruchamia najprostsze zapytanie jej typu bazy danych, a potem mówi o tym w komunikacie,
-**&lt;name&gt; connection ok**, lub podaje, dlaczego się nie udało. To ten sam test co **Testuj połączenie** samego poświadczenia. Wyłączona baza danych nie jest testowana: komunikat mówi, że jest wyłączona.
+**&lt;name&gt;: połączenie działa poprawnie**, lub podaje, dlaczego się nie udało. To ten sam test co **Testuj połączenie** samego poświadczenia. Wyłączona baza danych nie jest testowana: komunikat mówi, że jest wyłączona.
 
 **Usuń** najpierw pyta, potem usuwa bazę danych i wraca do listy. Jej poświadczenie zostaje w **Połączenia > Poświadczenia**.
 Obok nich **Zapisz** zapisuje karty Szczegóły i Poświadczenia.

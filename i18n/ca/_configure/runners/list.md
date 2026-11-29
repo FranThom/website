@@ -33,7 +33,7 @@ La pàgina de **Connexions > Runners** llista tots els runners amb aquestes colu
 **No connectat**.
 
 Des de la 7.3.0 els runners pendents d'aprovació no són a la llista sinó en un avís damunt seu, vegeu [Aprovar un RTE](registration.html#approving-an-rte).
-**Afegeix runner** obre un diàleg per passos: **Runner** (nom i descripció), **Tipus** i **Credencials**, amb un pas **Mode** després de
+**Afegeix un runner** obre un diàleg per passos: **Runner** (nom i descripció), **Tipus** i **Credencials**, amb un pas **Mode** després de
 **Tipus** per a un RTE (Sortint, el predeterminat per a un de nou, Entrant o Base de dades (obsolet)): quatre passos per a un RTE, tres per als
 altres. Al pas **Tipus** cada producte té una pista: la de l'RTE en dona el nom complet, *Entorn d'execució*. Una fila obre la pàgina
 pròpia del runner, i el seu menú ofereix:

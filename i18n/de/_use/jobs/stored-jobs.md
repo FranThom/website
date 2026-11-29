@@ -41,7 +41,7 @@ eines zweiten mit demselben Namen schlägt mit „Ein gespeichertes Formular mit
 
 Die Seite **Gespeicherte Jobs** listet gespeicherte Jobs mit Formular, Benutzer, Erstellungs- und Ablaufdatum auf und braucht `allowStoredJobs`.
 
-Ab 7.6.0 öffnet `allowStoredJobs` allein **Jobs > Gespeichert** und **Gespeicherter Job hinzufügen**, wofür vorher auch
+Ab 7.6.0 öffnet `allowStoredJobs` allein **Jobs > Gespeichert** und **Gespeicherten Job hinzufügen**, wofür vorher auch
 `showSettings` oder `allowScheduledJobs` nötig war. Seine Liste **Formular** bietet die Formulare an, die Ihre Rollen öffnen;
 Benutzer mit `showSettings` oder `allowScheduledJobs` erhalten jedes Formular.
 

@@ -36,7 +36,7 @@ Un clic en una fila, o **Edita** al menú de la fila, obre la [pàgina de la ver
 
 ## Afegir una versió
 
-**Afegeix avís** obre un diàleg per a una versió nova, amb el número següent, que no queda activada fins que l'activis:
+**Afegeix un avís** obre un diàleg per a una versió nova, amb el número següent, que no queda activada fins que l'activis:
 
 | Camp | Significat |
 |---|---|

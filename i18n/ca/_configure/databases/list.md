@@ -39,7 +39,7 @@ El tipus de base de dades, la base de dades i l'amfitrió es llegeixen de la cre
 
 ## Afegir una base de dades
 
-**Afegeix base de dades** obre un diàleg en dos passos, com el d'un runner.
+**Afegeix una base de dades** obre un diàleg en dos passos, com el d'un runner.
 
 | Pas | Camps |
 |---|---|

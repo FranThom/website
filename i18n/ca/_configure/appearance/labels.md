@@ -38,7 +38,7 @@ i un telèfon mostra la primera etiqueta i el **+N**. Una etiqueta desada es mos
 
 ## Afegir una etiqueta
 
-**Afegeix etiqueta** obre un diàleg amb els dos camps de l'etiqueta, tots dos obligatoris:
+**Afegeix una etiqueta** obre un diàleg amb els dos camps de l'etiqueta, tots dos obligatoris:
 
 | Camp | Significat |
 |---|---|

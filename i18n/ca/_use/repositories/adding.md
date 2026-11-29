@@ -57,7 +57,7 @@ En un repositori només s'executa una operació git alhora. Una segona es rebutj
 
 ## Afegir un repositori
 
-Fes clic a **Afegeix repositori**: un assistent demana els camps en quatre passos (**Repositori**, **Credencials**, **Ús**, **Programació
+Fes clic a **Afegeix un repositori**: un assistent demana els camps en quatre passos (**Repositori**, **Credencials**, **Ús**, **Programació
 del pull**), i AnsibleForms comença el clonatge en segon pla tan bon punt deses.
 
 ![Edita el repositori](../assets/screenshots/git-edit.jpg)

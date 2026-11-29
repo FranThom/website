@@ -12,7 +12,7 @@ translated_from: 0391ac4a8ba2f25d94a030831cc1a421d70ea0ba
 L'assistent de dos passos: el missatge i, després, quan es mostra
 {: .fs-6 .fw-300 }
 
-**Afegeix anunci** obre un assistent de dos passos. **Missatge** pregunta què diu:
+**Afegeix un anunci** obre un assistent de dos passos. **Missatge** pregunta què diu:
 
 | Camp | Significat |
 |---|---|

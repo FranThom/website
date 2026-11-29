@@ -33,7 +33,7 @@ git から構築する管理者向けです。管理オブジェクトをファ�
 | `runners`          | ジョブの実行場所：RTE、AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins           |
 | `secret_stores`    | シークレットストア（HashiCorp Vault など）                                          |
 | `credentials`      | 認証情報                                                                          |
-| `registries`       | ランタイム環境のコンテナレジストリ（7.9.0 から）                                    |
+| `registries`       | ランタイム環境のコンテナーレジストリ（7.9.0 から）                                    |
 | `databases`        | フォームが照会するデータベースとその認証情報（7.5.0 から）                           |
 | `sso`              | SSO プロバイダー：Entra ID と OIDC（7.8.0 より前は `oauth2`）                       |
 | `repositories`     | Git リポジトリと、アプリがそれぞれから読み込むもの                                   |

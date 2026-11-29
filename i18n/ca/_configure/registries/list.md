@@ -23,7 +23,7 @@ La pàgina de **Connexions > Registres** llista tots els registres amb aquestes 
 
 | Columna | Significat |
 |---|---|
-| Habilitat | Si les compilacions i les tasques el poden utilitzar, vegeu [Desactivar un registre](../registries.html#turning-a-registry-off) |
+| Activat | Si les compilacions i les tasques el poden utilitzar, vegeu [Desactivar un registre](../registries.html#turning-a-registry-off) |
 | Nom | Com hi fa referència un entorn d'execució, amb `registry: { name: <name> }` |
 | Adreça | El seu host, amb el port i el camí si en té |
 | Descripció | Per a què serveix |
@@ -35,7 +35,7 @@ Cap columna no mostra un usuari ni una contrasenya: l'accés és el de la seva c
 
 ## Afegir un registre
 
-**Afegeix registre** obre un diàleg en tres passos, com el d'un runner.
+**Afegeix un registre** obre un diàleg en tres passos, com el d'un runner.
 
 | Pas | Camps |
 |---|---|

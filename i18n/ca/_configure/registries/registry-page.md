@@ -23,7 +23,7 @@ La pàgina d'un registre mostra els passos del seu diàleg com a pestanyes, més
 
 | Pestanya | Què conté |
 |---|---|
-| Detalls | El **Nom**, el que dona el `registry` d'un entorn d'execució, la **Descripció**, l'**Adreça** i la **Comprovació TLS**, després **Habilitat** |
+| Detalls | El **Nom**, el que dona el `registry` d'un entorn d'execució, la **Descripció**, l'**Adreça** i la **Comprovació TLS**, després **Activat** |
 | Credencials | La **Credencial** amb què inicia sessió, una credencial de Connexions > Credencials de tipus **Registre de contenidors**, o cap per a un registre públic |
 | Usat per | Els entorns d'execució que s'hi pugen, amb el recompte a la pestanya, vegeu [Usat per](#used-by) |
 
@@ -31,7 +31,7 @@ Cada pestanya té la seva pròpia adreça, com ara `/settings/registries/<id>/us
 de la línia del títol filtra totes les pestanyes alhora. Un registre desat en un [repositori git](../repositories/config-as-code.html) mostra aquest
 repositori a dalt de la seva pestanya **Detalls**.
 
-**Habilitat** i **Comprovació TLS** són camps com els altres: marquen la pàgina com a canviada i s'escriuen amb **Desa**. A la pestanya
+**Activat** i **Comprovació TLS** són camps com els altres: marquen la pàgina com a canviada i s'escriuen amb **Desa**. A la pestanya
 **Credencials**, **Afegeix una credencial** crea una credencial nova de tipus **Registre de contenidors** i la tria. Una contrasenya o un token
 no es torna a mostrar mai un cop desat: canvia'l a la credencial.
 

@@ -55,7 +55,7 @@ mit denselben Anmeldedaten, daher werden beide aufgelistet. Gibt es keines, zeig
 Die Schaltflächen oben rechts wirken auf die Datenbank, wie sie gespeichert ist.
 
 **Verbindung testen** verbindet sich mit ihren Anmeldedaten, führt die kleinste Abfrage ihres Datenbanktyps aus und sagt das dann in einer Meldung,
-**&lt;name&gt; connection ok**, oder warum es fehlschlug. Es ist derselbe Test wie **Verbindung testen** der Anmeldedaten selbst. Eine ausgeschaltete Datenbank wird nicht getestet: Die Meldung sagt, dass sie deaktiviert ist.
+**&lt;name&gt;-Verbindung OK**, oder warum es fehlschlug. Es ist derselbe Test wie **Verbindung testen** der Anmeldedaten selbst. Eine ausgeschaltete Datenbank wird nicht getestet: Die Meldung sagt, dass sie deaktiviert ist.
 
 **Löschen** fragt zuerst nach, löscht dann die Datenbank und kehrt zur Liste zurück. Ihre Anmeldedaten bleiben unter **Verbindungen > Anmeldedaten**.
 Daneben speichert **Speichern** die Tabs Details und Anmeldedaten.

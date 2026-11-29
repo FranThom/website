@@ -29,4 +29,4 @@ AWX、AAP、Ascender のアドレスには API パスを含めます。 `/api/v2
 RTE は `AF_ROLE=rte` で起動した AnsibleForms のイメージで、その実行方法は
 [ランタイム環境](../rte/) で説明しています。
 
-Go で書かれた [RTE Runner](../rte/runner/) も RTE です。ジョブごとに専用のコンテナで実行します。
+Go で書かれた [RTE Runner](../rte/runner/) も RTE です。ジョブごとに専用のコンテナーで実行します。

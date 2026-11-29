@@ -35,7 +35,7 @@ Aucune colonne n'affiche un utilisateur ni un mot de passe : l'accès est celui 
 
 ## Ajouter un registre
 
-**Ajouter registre** ouvre une boîte de dialogue en trois étapes, comme celle d'un runner.
+**Ajouter un registre** ouvre une boîte de dialogue en trois étapes, comme celle d'un runner.
 
 | Étape | Champs |
 |---|---|

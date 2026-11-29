@@ -28,7 +28,7 @@ RTE とは何か、プレイブックをどのように実行するか、何に�
 | [RTE の実行](run.html) | 各モードの設定と、それぞれの `docker run` の例 |
 | [複数の RTE](several.html) | 容量、一つのアドレスの背後のレプリカ、RTE が停止または異常終了したときに起きること |
 | [別のデータセンター](another-datacenter.html) | 手順書：何もないホストから最初のジョブまで、2 つ目のデータセンターに RTE を追加します |
-| [RTE Runner](runner/) | Go で書かれた Runner：Docker、Podman、Kubernetes 上で、ジョブごとに専用のコンテナで実行します |
+| [RTE Runner](runner/) | Go で書かれた Runner：Docker、Podman、Kubernetes 上で、ジョブごとに専用のコンテナーで実行します |
 
 ---
 
