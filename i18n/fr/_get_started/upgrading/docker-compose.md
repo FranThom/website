@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Mise à niveau
 nav_order: 2
-translated_from: e0588e18950ebc7164327833bdc85871783048ba
+translated_from: ba006377064a3c58b3939e724ab436f7374c257b
 ---
 
 # Docker Compose
@@ -39,6 +39,7 @@ Préparez la mise à niveau pour pouvoir revenir en arrière si quelque chose se
   MySQL à MySQL, avec `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
   Le dossier `data/ssh` est désormais monté sur `/home/node/.ssh` au lieu de `/root/.ssh`.
 * **Vous venez de la 7.2 ?** Mettez à jour `docker-compose.yml` et `data/seed.yaml` ensemble : voir d'abord [De la 7.2 à la 7.3](#from-72-to-73).
+* **Vous venez de la 7.8 ?** La RTE exécute chaque job dans un conteneur à lui : voir [De la 7.8 à la 7.9](#from-78-to-79).
 
 ---
 
@@ -63,6 +64,20 @@ seed appliqué libère un runner qu'il ne déclare plus. Gardez donc le seed et 
 
 L'[installateur](../installation/installer.html#upgrade) le fait tout seul : sa mise à niveau remplace `docker-compose.yml`, et `data/seed.yaml`
 quand c'est celui livré par le dépôt, non modifié. Un seed modifié à la main est conservé, et le nouveau est enregistré à côté.
+
+---
+
+## De la 7.8 à la 7.9
+
+Depuis 7.9.0, le service `rte` est le [RTE Runner](../rte/runner/) en Go : il lance chaque job dans un conteneur à lui, depuis `RTE_IMAGE`,
+par le socket du moteur. Reprenez `docker-compose.yml` de la branche `main` du dépôt, en gardant votre `.env` :
+
+* Ajoutez `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` et `RTE_USER` à votre `.env`, comme le `.env` du dépôt les a
+* Un job voit ses playbooks, `data/ansible`, la clé SSH, `data/git/.gitconfig` et `data/python`, pas le reste de `data`
+* Les autres fichiers de `data` qu'un playbook lit vont dans son dépôt ou dans [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
+
+L'[installeur](../installation/installer.html#upgrade) écrit le nouveau fichier compose et ajoute ces réglages au `.env` de lui-même. Un
+fichier de `data` que vos playbooks lisent hors de ces dossiers a toujours besoin de son dépôt ou de `RTE_JOB_MOUNTS`.
 
 ---
 

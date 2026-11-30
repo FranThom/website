@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Actualizar
 nav_order: 2
-translated_from: e0588e18950ebc7164327833bdc85871783048ba
+translated_from: ba006377064a3c58b3939e724ab436f7374c257b
 ---
 
 # Docker Compose
@@ -39,6 +39,7 @@ Prepara la actualización para poder volver atrás si algo sale mal:
   de MySQL a MySQL, con `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
   La carpeta `data/ssh` se monta ahora en `/home/node/.ssh` en lugar de en `/root/.ssh`.
 * **¿Vienes de la 7.2?** Actualiza `docker-compose.yml` y `data/seed.yaml` a la vez: consulta primero [De la 7.2 a la 7.3](#from-72-to-73).
+* **¿Vienes de la 7.8?** La RTE ejecuta cada job en un contenedor propio: consulta [De la 7.8 a la 7.9](#from-78-to-79).
 
 ---
 
@@ -63,6 +64,20 @@ semilla que se aplica libera un runner que ya no declara. Así que conserva la s
 
 El [instalador](../installation/installer.html#upgrade) lo hace por sí solo: su actualización sustituye `docker-compose.yml`, y `data/seed.yaml`
 cuando es uno que trajo el repositorio, sin cambios. Uno cambiado a mano se conserva, y el nuevo se guarda a su lado.
+
+---
+
+## De la 7.8 a la 7.9
+
+Desde la 7.9.0 el servicio `rte` es el [RTE Runner](../rte/runner/) en Go: arranca cada job en un contenedor propio, desde `RTE_IMAGE`,
+a través del socket del motor. Toma `docker-compose.yml` de la rama `main` del repositorio, conservando tu `.env`:
+
+* Añade `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` y `RTE_USER` a tu `.env`, como los tiene el `.env` del repositorio
+* Un job ve sus playbooks, `data/ansible`, la clave SSH, `data/git/.gitconfig` y `data/python`, no el resto de `data`
+* Los demás ficheros de `data` que lee un playbook van en su repositorio o en [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
+
+El [instalador](../installation/installer.html#upgrade) escribe el nuevo fichero compose y añade esos ajustes al `.env` por sí solo. Un
+fichero de `data` que tus playbooks leen fuera de esas carpetas sigue necesitando su repositorio o `RTE_JOB_MOUNTS`.
 
 ---
 

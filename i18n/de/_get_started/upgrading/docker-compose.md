@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Aktualisieren
 nav_order: 2
-translated_from: e0588e18950ebc7164327833bdc85871783048ba
+translated_from: ba006377064a3c58b3939e724ab436f7374c257b
 ---
 
 # Docker Compose
@@ -39,6 +39,7 @@ Bereiten Sie die Aktualisierung so vor, dass Sie zurückkehren können, falls et
   Dateien MySQL, mit `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
   Der Ordner `data/ssh` wird jetzt unter `/home/node/.ssh` statt `/root/.ssh` eingehängt.
 * **Sie kommen von 7.2?** Aktualisieren Sie `docker-compose.yml` und `data/seed.yaml` gemeinsam: siehe zuerst [Von 7.2 auf 7.3](#from-72-to-73).
+* **Sie kommen von 7.8?** Die RTE führt jeden Job in einem eigenen Container aus: siehe [Von 7.8 auf 7.9](#from-78-to-79).
 
 ---
 
@@ -63,6 +64,20 @@ Seed, der angewendet wird, gibt einen Runner frei, den er nicht mehr deklariert.
 
 Der [Installer](../installation/installer.html#upgrade) erledigt das selbst: seine Aktualisierung ersetzt `docker-compose.yml`, und `data/seed.yaml`,
 wenn es ein unveränderter Seed aus dem Repository ist. Ein von Hand geänderter bleibt erhalten, und der neue wird daneben gespeichert.
+
+---
+
+## Von 7.8 auf 7.9
+
+Ab 7.9.0 ist der Dienst `rte` der [RTE Runner](../rte/runner/) in Go: Er startet jeden Job in einem eigenen Container aus `RTE_IMAGE`,
+über den Socket der Engine. Übernehmen Sie `docker-compose.yml` aus dem Branch `main` des Repositorys und behalten Sie Ihre `.env`:
+
+* Ergänzen Sie `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` und `RTE_USER` in Ihrer `.env`, wie die `.env` des Repositorys sie hat
+* Ein Job sieht seine Playbooks, `data/ansible`, den SSH-Schlüssel, `data/git/.gitconfig` und `data/python`, nicht den Rest von `data`
+* Andere Dateien aus `data`, die ein Playbook liest, gehören in sein Repository oder in [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
+
+Der [Installer](../installation/installer.html#upgrade) schreibt die neue Compose-Datei und ergänzt diese Einstellungen in `.env` selbst. Eine
+Datei aus `data`, die Ihre Playbooks außerhalb dieser Ordner lesen, braucht weiterhin ihr Repository oder `RTE_JOB_MOUNTS`.
 
 ---
 

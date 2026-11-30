@@ -38,6 +38,7 @@ Prepare the upgrade so that you can go back if something goes wrong:
   files to MySQL, with `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
   The `data/ssh` folder is now mounted at `/home/node/.ssh` instead of `/root/.ssh`.
 * **Coming from 7.2?** Update `docker-compose.yml` and `data/seed.yaml` together: see [From 7.2 to 7.3](#from-72-to-73) first.
+* **Coming from 7.8?** The RTE runs each job in a container of its own: see [From 7.8 to 7.9](#from-78-to-79).
 
 ---
 
@@ -62,6 +63,20 @@ seed that is applied releases a runner it no longer declares. So keep the seed a
 
 The [installer](../installation/installer.html#upgrade) does this on its own: its upgrade replaces `docker-compose.yml`, and `data/seed.yaml`
 when it is one the repository shipped, unchanged. One changed by hand is kept, and the new one is saved beside it.
+
+---
+
+## From 7.8 to 7.9
+
+From 7.9.0 the `rte` service is the [RTE Runner](../rte/runner/) in Go: it starts each job in a container of its own, from `RTE_IMAGE`,
+through the engine's socket. Take `docker-compose.yml` from the repository's `main` branch, keeping your `.env`:
+
+* Add `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` and `RTE_USER` to your `.env`, as the repository's `.env` has them
+* A job sees its playbooks, `data/ansible`, the SSH key, `data/git/.gitconfig` and `data/python`, not the rest of `data`
+* Other files of `data` a playbook reads go in its repository or in [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
+
+The [installer](../installation/installer.html#upgrade) writes the new compose file and adds those settings to `.env` on its own. A file
+of `data` your playbooks read outside those folders still needs its repository or `RTE_JOB_MOUNTS`.
 
 ---
 

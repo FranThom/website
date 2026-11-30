@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: 升级
 nav_order: 2
-translated_from: e0588e18950ebc7164327833bdc85871783048ba
+translated_from: ba006377064a3c58b3939e724ab436f7374c257b
 ---
 
 # Docker Compose
@@ -39,6 +39,7 @@ playbook 的 RTE（`rte`）。AnsibleForms 和 RTE 使用镜像标签 `7`，它�
   `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`，把 `data` 文件夹交给该用户，MySQL 的文件则留给 MySQL。
   `data/ssh` 文件夹现在挂载到 `/home/node/.ssh`，而不是 `/root/.ssh`。
 * **从 7.2 升级？** 请同时更新 `docker-compose.yml` 和 `data/seed.yaml`：先参见 [从 7.2 到 7.3](#from-72-to-73)。
+* **从 7.8 升级？** RTE 在各自独立的容器中运行每个作业：参见 [从 7.8 到 7.9](#from-78-to-79)。
 
 ---
 
@@ -63,6 +64,20 @@ playbook 的 RTE（`rte`）。AnsibleForms 和 RTE 使用镜像标签 `7`，它�
 
 [安装程序](../installation/installer.html#upgrade) 会自行完成这些：它的升级会替换 `docker-compose.yml`；如果 `data/seed.yaml`
 是仓库附带且未修改的种子，也会替换它。手动修改过的会保留，新的种子保存在它旁边。
+
+---
+
+## 从 7.8 到 7.9
+
+从 7.9.0 起，`rte` 服务是以 Go 编写的 [RTE Runner](../rte/runner/)：它通过引擎的套接字，从 `RTE_IMAGE` 在独立的容器中启动每个作业。
+保留你的 `.env`，从仓库的 `main` 分支获取 `docker-compose.yml`：
+
+* 像仓库的 `.env` 那样，在你的 `.env` 中添加 `RTE_ENGINE`、`ENGINE_SOCKET`、`ENGINE_SOCKET_GID` 和 `RTE_USER`
+* 作业能看到它的 playbook、`data/ansible`、SSH 密钥、`data/git/.gitconfig` 和 `data/python`，看不到 `data` 的其余部分
+* playbook 读取的 `data` 中的其他文件须放入其仓库，或列在 [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) 中
+
+[安装程序](../installation/installer.html#upgrade) 会自行写入新的 compose 文件，并把这些设置加入 `.env`。playbook 在这些文件夹之外读取的
+`data` 中的文件，仍然需要其仓库或 `RTE_JOB_MOUNTS`。
 
 ---
 

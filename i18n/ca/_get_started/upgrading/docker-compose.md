@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Actualització
 nav_order: 2
-translated_from: e0588e18950ebc7164327833bdc85871783048ba
+translated_from: ba006377064a3c58b3939e724ab436f7374c257b
 ---
 
 # Docker Compose
@@ -39,6 +39,7 @@ Prepara l'actualització de manera que puguis tornar enrere si alguna cosa va ma
   a MySQL, amb `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
   La carpeta `data/ssh` ara es munta a `/home/node/.ssh` en lloc de `/root/.ssh`.
 * **Véns de la 7.2?** Actualitza `docker-compose.yml` i `data/seed.yaml` alhora: consulta primer [De la 7.2 a la 7.3](#from-72-to-73).
+* **Véns de la 7.8?** La RTE executa cada job en un contenidor propi: consulta [De la 7.8 a la 7.9](#from-78-to-79).
 
 ---
 
@@ -63,6 +64,20 @@ seed que s'aplica allibera un runner que ja no declara. Així que conserva el se
 
 L'[instal·lador](../installation/installer.html#upgrade) ho fa tot sol: la seva actualització substitueix `docker-compose.yml`, i `data/seed.yaml`
 quan és un dels que venien amb el repositori, sense canvis. Un que s'hagi canviat a mà es conserva, i el nou es desa al costat.
+
+---
+
+## De la 7.8 a la 7.9
+
+Des de la 7.9.0 el servei `rte` és el [RTE Runner](../rte/runner/) en Go: arrenca cada job en un contenidor propi, des de `RTE_IMAGE`,
+a través del sòcol del motor. Agafa `docker-compose.yml` de la branca `main` del repositori, i conserva el teu `.env`:
+
+* Afegeix `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` i `RTE_USER` al teu `.env`, com els té el `.env` del repositori
+* Un job veu els seus playbooks, `data/ansible`, la clau SSH, `data/git/.gitconfig` i `data/python`, no la resta de `data`
+* Els altres fitxers de `data` que llegeix un playbook van al seu repositori o a [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
+
+L'[instal·lador](../installation/installer.html#upgrade) escriu el nou fitxer compose i afegeix aquests paràmetres al `.env` tot sol. Un
+fitxer de `data` que els teus playbooks llegeixen fora d'aquestes carpetes encara necessita el seu repositori o `RTE_JOB_MOUNTS`.
 
 ---
 

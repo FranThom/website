@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Upgraden
 nav_order: 2
-translated_from: e0588e18950ebc7164327833bdc85871783048ba
+translated_from: ba006377064a3c58b3939e724ab436f7374c257b
 ---
 
 # Docker Compose
@@ -39,6 +39,7 @@ Bereid de upgrade zo voor dat je terug kunt als er iets misgaat:
   bestanden aan MySQL, met `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
   De map `data/ssh` wordt nu gekoppeld op `/home/node/.ssh` in plaats van `/root/.ssh`.
 * **Kom je van 7.2?** Werk `docker-compose.yml` en `data/seed.yaml` samen bij: zie eerst [Van 7.2 naar 7.3](#from-72-to-73).
+* **Kom je van 7.8?** De RTE voert elke job uit in een eigen container: zie [Van 7.8 naar 7.9](#from-78-to-79).
 
 ---
 
@@ -63,6 +64,20 @@ seed die wordt toegepast, geeft een runner vrij die hij niet meer declareert. Ho
 
 Het [installatieprogramma](../installation/installer.html#upgrade) doet dit zelf: de upgrade vervangt `docker-compose.yml`, en `data/seed.yaml`
 als dat een seed is die de repository meeleverde, ongewijzigd. Een met de hand gewijzigde seed blijft staan, en de nieuwe wordt ernaast opgeslagen.
+
+---
+
+## Van 7.8 naar 7.9
+
+Vanaf 7.9.0 is de service `rte` de [RTE Runner](../rte/runner/) in Go: hij start elke job in een eigen container, vanuit `RTE_IMAGE`,
+via de socket van de engine. Neem `docker-compose.yml` over van de branch `main` van de repository en houd je `.env`:
+
+* Voeg `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` en `RTE_USER` toe aan je `.env`, zoals de `.env` van de repository ze heeft
+* Een job ziet zijn playbooks, `data/ansible`, de SSH-sleutel, `data/git/.gitconfig` en `data/python`, niet de rest van `data`
+* Andere bestanden uit `data` die een playbook leest, horen in zijn repository of in [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
+
+De [installer](../installation/installer.html#upgrade) schrijft het nieuwe compose-bestand en voegt die instellingen zelf aan `.env` toe. Een
+bestand uit `data` dat je playbooks buiten die mappen lezen, heeft nog steeds zijn repository of `RTE_JOB_MOUNTS` nodig.
 
 ---
 

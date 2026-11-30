@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: アップグレード
 nav_order: 2
-translated_from: e0588e18950ebc7164327833bdc85871783048ba
+translated_from: ba006377064a3c58b3939e724ab436f7374c257b
 ---
 
 # Docker Compose
@@ -39,6 +39,7 @@ RTE（ `rte` ）です。AnsibleForms と RTE はイメージタグ `7` を使�
   `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +` で `data` フォルダーの所有者を一度だけこのユーザーにします。
   `data/ssh` フォルダーは `/root/.ssh` ではなく `/home/node/.ssh` にマウントされるようになりました。
 * **7.2 から移行しますか?** `docker-compose.yml` と `data/seed.yaml` を一緒に更新します。まず [7.2 から 7.3 へ](#from-72-to-73) を参照してください。
+* **7.8 から移行しますか?** RTE は各ジョブを専用のコンテナーで実行します。 [7.8 から 7.9 へ](#from-78-to-79) を参照してください。
 
 ---
 
@@ -62,6 +63,20 @@ RTE（ `rte` ）です。AnsibleForms と RTE はイメージタグ `7` を使�
 
 [インストーラー](../installation/installer.html#upgrade) はこれを自動で行います。アップグレードで `docker-compose.yml` を置き換え、 `data/seed.yaml` も
 リポジトリが配布したもので変更されていなければ置き換えます。手動で変更したものは残し、新しいものをその隣に保存します。
+
+---
+
+## 7.8 から 7.9 へ
+
+7.9.0 から、 `rte` サービスは Go の [RTE Runner](../rte/runner/) です。エンジンのソケットを通して、各ジョブを `RTE_IMAGE` から専用のコンテナーで起動します。
+`.env` は残したまま、リポジトリの `main` ブランチから `docker-compose.yml` を取得してください。
+
+* リポジトリの `.env` と同じように、 `RTE_ENGINE` 、 `ENGINE_SOCKET` 、 `ENGINE_SOCKET_GID` 、 `RTE_USER` を `.env` に追加します
+* ジョブから見えるのはプレイブック、 `data/ansible` 、SSH 鍵、 `data/git/.gitconfig` 、 `data/python` で、 `data` の残りは見えません
+* プレイブックが読む `data` のほかのファイルは、そのリポジトリか [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) に置きます
+
+[インストーラー](../installation/installer.html#upgrade) は新しい compose ファイルを書き、これらの設定を `.env` に自動で追加します。これらのフォルダーの外で
+プレイブックが読む `data` のファイルには、引き続きそのリポジトリか `RTE_JOB_MOUNTS` が必要です。
 
 ---
 

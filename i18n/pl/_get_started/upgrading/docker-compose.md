@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Aktualizacja
 nav_order: 2
-translated_from: e0588e18950ebc7164327833bdc85871783048ba
+translated_from: ba006377064a3c58b3939e724ab436f7374c257b
 ---
 
 # Docker Compose
@@ -39,6 +39,7 @@ Przygotuj aktualizację tak, aby można było wrócić, jeśli coś pójdzie nie
   MySQL dla MySQL, poleceniem `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
   Folder `data/ssh` jest teraz montowany w `/home/node/.ssh` zamiast w `/root/.ssh`.
 * **Przechodzisz z 7.2?** Zaktualizuj razem `docker-compose.yml` i `data/seed.yaml`: najpierw zobacz [Z 7.2 do 7.3](#from-72-to-73).
+* **Przechodzisz z 7.8?** RTE uruchamia każde zadanie we własnym kontenerze: zobacz [Z 7.8 do 7.9](#from-78-to-79).
 
 ---
 
@@ -63,6 +64,20 @@ zastosowany seed zwalnia runner, którego już nie deklaruje. Dlatego zachowaj s
 
 [Instalator](../installation/installer.html#upgrade) robi to sam: jego aktualizacja zastępuje `docker-compose.yml`, a także `data/seed.yaml`,
 gdy jest to niezmieniony plik dostarczony z repozytorium. Plik zmieniony ręcznie zostaje zachowany, a nowy jest zapisywany obok niego.
+
+---
+
+## Z 7.8 do 7.9
+
+Od 7.9.0 usługa `rte` to [RTE Runner](../rte/runner/) w Go: uruchamia każde zadanie we własnym kontenerze, z `RTE_IMAGE`,
+przez gniazdo silnika. Weź `docker-compose.yml` z gałęzi `main` repozytorium, zachowując swój plik `.env`:
+
+* Dodaj `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` i `RTE_USER` do swojego `.env`, tak jak ma je `.env` repozytorium
+* Zadanie widzi swoje playbooki, `data/ansible`, klucz SSH, `data/git/.gitconfig` i `data/python`, ale nie resztę `data`
+* Inne pliki z `data`, które czyta playbook, trafiają do jego repozytorium lub do [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
+
+[Instalator](../installation/installer.html#upgrade) sam zapisuje nowy plik compose i dodaje te ustawienia do `.env`. Plik z `data`,
+który Twoje playbooki czytają poza tymi folderami, nadal wymaga swojego repozytorium lub `RTE_JOB_MOUNTS`.
 
 ---
 

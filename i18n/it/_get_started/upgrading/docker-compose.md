@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Aggiornamento
 nav_order: 2
-translated_from: e0588e18950ebc7164327833bdc85871783048ba
+translated_from: ba006377064a3c58b3939e724ab436f7374c257b
 ---
 
 # Docker Compose
@@ -39,6 +39,7 @@ Prepara l'aggiornamento in modo da poter tornare indietro se qualcosa va storto:
   di MySQL a MySQL, con `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
   La cartella `data/ssh` ora è montata su `/home/node/.ssh` invece che su `/root/.ssh`.
 * **Arrivi dalla 7.2?** Aggiorna insieme `docker-compose.yml` e `data/seed.yaml`: vedi prima [Dalla 7.2 alla 7.3](#from-72-to-73).
+* **Arrivi dalla 7.8?** La RTE esegue ogni job in un container tutto suo: vedi [Dalla 7.8 alla 7.9](#from-78-to-79).
 
 ---
 
@@ -63,6 +64,20 @@ seed applicato rilascia un runner che non dichiara più. Quindi mantieni il seed
 
 L'[installer](../installation/installer.html#upgrade) lo fa da solo: il suo aggiornamento sostituisce `docker-compose.yml`, e `data/seed.yaml`
 quando è uno fornito dal repository, non modificato. Uno modificato a mano viene mantenuto, e quello nuovo viene salvato accanto.
+
+---
+
+## Dalla 7.8 alla 7.9
+
+Dalla 7.9.0 il servizio `rte` è il [RTE Runner](../rte/runner/) in Go: avvia ogni job in un container tutto suo, da `RTE_IMAGE`,
+tramite il socket del motore. Prendi `docker-compose.yml` dal branch `main` del repository, mantenendo il tuo `.env`:
+
+* Aggiungi `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` e `RTE_USER` al tuo `.env`, come li ha il `.env` del repository
+* Un job vede i suoi playbook, `data/ansible`, la chiave SSH, `data/git/.gitconfig` e `data/python`, non il resto di `data`
+* Gli altri file di `data` che un playbook legge vanno nel suo repository o in [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
+
+L'[installer](../installation/installer.html#upgrade) scrive il nuovo file compose e aggiunge da solo queste impostazioni al `.env`. Un
+file di `data` che i tuoi playbook leggono fuori da queste cartelle ha ancora bisogno del suo repository o di `RTE_JOB_MOUNTS`.
 
 ---
 

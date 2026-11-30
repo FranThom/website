@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Atualizar
 nav_order: 2
-translated_from: e0588e18950ebc7164327833bdc85871783048ba
+translated_from: ba006377064a3c58b3939e724ab436f7374c257b
 ---
 
 # Docker Compose
@@ -39,6 +39,7 @@ Prepare a atualização para poder voltar atrás se algo correr mal:
   do MySQL ao MySQL, com `sudo find data -path data/mysql -prune -o -exec chown 1000:1000 {} +`.
   A pasta `data/ssh` passa a ser montada em `/home/node/.ssh` em vez de `/root/.ssh`.
 * **Vem da 7.2?** Atualize `docker-compose.yml` e `data/seed.yaml` em conjunto: consulte primeiro [Da 7.2 para a 7.3](#from-72-to-73).
+* **Vem da 7.8?** O RTE executa cada job num contentor próprio: veja [Da 7.8 para a 7.9](#from-78-to-79).
 
 ---
 
@@ -63,6 +64,20 @@ seed aplicado liberta um runner que já não declara. Por isso mantenha o seed e
 
 O [instalador](../installation/installer.html#upgrade) faz isto sozinho: a sua atualização substitui `docker-compose.yml`, e `data/seed.yaml`
 quando é um fornecido pelo repositório, sem alterações. Um alterado à mão é mantido, e o novo é guardado ao lado.
+
+---
+
+## Da 7.8 para a 7.9
+
+A partir da 7.9.0 o serviço `rte` é o [RTE Runner](../rte/runner/) em Go: inicia cada job num contentor próprio, a partir de `RTE_IMAGE`,
+através do socket do motor. Use o `docker-compose.yml` do ramo `main` do repositório, mantendo o seu `.env`:
+
+* Acrescente `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` e `RTE_USER` ao seu `.env`, como o `.env` do repositório os tem
+* Um job vê os seus playbooks, `data/ansible`, a chave SSH, `data/git/.gitconfig` e `data/python`, não o resto de `data`
+* Os outros ficheiros de `data` que um playbook lê vão para o seu repositório ou para [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
+
+O [instalador](../installation/installer.html#upgrade) escreve o novo ficheiro compose e acrescenta essas definições ao `.env` sozinho. Um
+ficheiro de `data` que os seus playbooks leem fora dessas pastas continua a precisar do seu repositório ou de `RTE_JOB_MOUNTS`.
 
 ---
 
