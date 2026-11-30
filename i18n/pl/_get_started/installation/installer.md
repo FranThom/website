@@ -3,7 +3,7 @@ layout: default
 title: Instalator
 parent: Instalacja
 nav_order: 1
-translated_from: aeaf2f0734103dca43107cdfa18550aa05652e5b
+translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
 ---
 
 # Instalator
@@ -274,7 +274,19 @@ Dla kontrolera na Kubernetes instalator instaluje [chart Helm](kubernetes.html) 
 | Klasa storage dla woluminów | Domyślna klastra |
 
 Hasło administratora jest w Secrecie `<release>-secrets` tej przestrzeni nazw, pod kluczem `ADMIN_PASSWORD`. Instalator przechowuje
-wartości chartu w pliku obok swojego pliku stanu, `<release>-values.yaml`, i stosuje je ponownie przy aktualizacjach; `--values` dodaje własny plik. Chart danego wydania jest publikowany krótko po nim.
+wartości chartu w pliku obok swojego pliku stanu, `<release>-values.yaml`, i stosuje je ponownie przy aktualizacjach. Chart danego wydania jest publikowany krótko po nim.
+
+**Własne wartości.** `--values <file>` dodaje własny plik wartości, na przykład dla zewnętrznej bazy danych, zasobów lub rozmiaru woluminu.
+Instalator zapamiętuje jego ścieżkę i stosuje go ponownie przy każdej aktualizacji, a własne `--values` aktualizacji zajmuje jego miejsce.
+Przy zainstalowanej wersji `upgrade --values <file>` ponownie stosuje zmieniony plik, bez przechodzenia na inną wersję.
+
+**Inny chart.** `AF_CHART` wskazuje chart, z którego instalować zamiast opublikowanego: folder chartu lub plik `.tgz`, na przykład
+build testowy lub kopię dla klastra odciętego od sieci, albo adres mirrora. Używają go zarówno instalacje, jak i aktualizacje;
+dla folderu lub pliku Helm ignoruje wersję:
+
+```bash
+AF_CHART=./ansibleforms-<version>.tgz ansibleforms-installer upgrade
+```
 
 Dla Runnera instalator instaluje ten sam chart w jego [trybie runnera](kubernetes.html#a-runner-on-kubernetes) (`runner.enabled`): samo RTE,
 bez aplikacji, bazy danych i ingress, które łączy się z AnsibleForms (wychodzące). Po adresie aplikacji kreator pyta o:
@@ -293,8 +305,9 @@ Dla Buildera instalator instaluje chart w jego [trybie buildera](kubernetes.html
 builder, który łączy się z AnsibleForms. Zadaje te same trzy pytania, z `ansibleforms-builder` jako nazwą wydania, która jest też
 jego nazwą w **Połączenia > Buildery**. Tworzy token Buildera (`builder.token`), ustawia adres aplikacji, jego nazwę oraz, gdy ufasz
 certyfikatowi aplikacji, `builder.appTlsVerify: false`, a jego wolumin umieszcza w wybranej klasie storage. Pod buildera wymaga
-przestrzeni nazw, która dopuszcza pody **privileged**: na klastrze, który wymusza Pod Security, najpierw nadaj przestrzeni nazw etykietę (zobacz
-[Pod Security](kubernetes.html#pod-security)).
+przestrzeni nazw, która dopuszcza pody **privileged** (zobacz [Pod Security](kubernetes.html#pod-security)): instalator tworzy
+przestrzeń nazw, gdy jej brakuje, i nadaje jej etykietę `pod-security.kubernetes.io/enforce=privileged`, także audit i warn. Gdy nie
+może, zatrzymuje się i wypisuje polecenia, które uruchamia administrator klastra.
 
 ---
 

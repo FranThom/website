@@ -3,7 +3,7 @@ layout: default
 title: Installer
 parent: Installation
 nav_order: 1
-translated_from: aeaf2f0734103dca43107cdfa18550aa05652e5b
+translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
 ---
 
 # Der Installer
@@ -275,7 +275,19 @@ Für einen Controller auf Kubernetes installiert der Installer das [Helm-Chart](
 | Storage-Klasse für die Volumes | Der Standard des Clusters |
 
 Das Admin-Passwort steht im Secret `<release>-secrets` dieses Namespace, unter dem Schlüssel `ADMIN_PASSWORD`. Der Installer bewahrt die
-Chart-Values in einer Datei neben seiner Statusdatei auf, `<release>-values.yaml`, und wendet sie bei Aktualisierungen erneut an; `--values` fügt eine eigene Datei hinzu. Das Chart einer Version wird kurz nach ihr veröffentlicht.
+Chart-Values in einer Datei neben seiner Statusdatei auf, `<release>-values.yaml`, und wendet sie bei Aktualisierungen erneut an. Das Chart einer Version wird kurz nach ihr veröffentlicht.
+
+**Eigene Values.** `--values <file>` fügt eine eigene Values-Datei hinzu, etwa für eine externe Datenbank, Ressourcen oder die Größe eines Volumes.
+Der Installer merkt sich ihren Pfad und wendet sie bei jeder Aktualisierung erneut an; das eigene `--values` einer Aktualisierung tritt an ihre Stelle.
+Bei der installierten Version wendet `upgrade --values <file>` eine geänderte Datei erneut an, ohne zu einer anderen Version zu wechseln.
+
+**Ein anderes Chart.** `AF_CHART` nennt das Chart, aus dem statt aus dem veröffentlichten installiert wird: einen Chart-Ordner oder eine `.tgz`,
+etwa einen Test-Build oder eine Kopie für einen Air-Gapped-Cluster, oder die Adresse eines Mirrors. Installationen und Aktualisierungen
+verwenden es beide; bei einem Ordner oder einer Datei ignoriert Helm die Version:
+
+```bash
+AF_CHART=./ansibleforms-<version>.tgz ansibleforms-installer upgrade
+```
 
 Für einen Runner installiert der Installer dasselbe Chart in seinem [Runner-Modus](kubernetes.html#a-runner-on-kubernetes) (`runner.enabled`): eine RTE
 allein, ohne App, ohne Datenbank und ohne Ingress, die sich mit AnsibleForms verbindet (ausgehend). Nach der Adresse der App fragt der Assistent:
@@ -294,8 +306,9 @@ Für einen Builder installiert der Installer das Chart in seinem [Builder-Modus]
 Builder allein, der sich mit AnsibleForms verbindet. Er stellt dieselben drei Fragen, mit `ansibleforms-builder` als Name des Release, das ist auch
 sein Name unter **Verbindungen > Builder**. Er erzeugt das Token des Builders (`builder.token`), setzt die Adresse der App, seinen Namen und, wenn Sie
 dem Zertifikat der App vertrauen, `builder.appTlsVerify: false`, und legt sein Volume auf die gewählte Storage-Klasse. Der Pod des Builders braucht einen
-Namespace, der **privileged**-Pods zulässt: auf einem Cluster, der Pod Security durchsetzt, versehen Sie den Namespace zuerst mit einem Label (siehe
-[Pod Security](kubernetes.html#pod-security)).
+Namespace, der **privileged**-Pods zulässt (siehe [Pod Security](kubernetes.html#pod-security)): Der Installer legt den Namespace an,
+wenn er fehlt, und versieht ihn mit dem Label `pod-security.kubernetes.io/enforce=privileged`, auch für audit und warn. Darf er das
+nicht, hält er an und gibt die Befehle aus, die ein Cluster-Admin ausführt.
 
 ---
 

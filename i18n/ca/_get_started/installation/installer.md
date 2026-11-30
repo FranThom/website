@@ -3,7 +3,7 @@ layout: default
 title: Instal·lador
 parent: Instal·lació
 nav_order: 1
-translated_from: aeaf2f0734103dca43107cdfa18550aa05652e5b
+translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
 ---
 
 # L'instal·lador
@@ -275,7 +275,19 @@ Per a un controlador a Kubernetes, l'instal·lador instal·la el [chart de Helm]
 | Classe d'emmagatzematge per als volums | La predeterminada del clúster |
 
 La contrasenya de l'administrador és al Secret `<release>-secrets` d'aquest namespace, amb la clau `ADMIN_PASSWORD`. L'instal·lador guarda els
-values del chart en un fitxer al costat del seu fitxer d'estat, `<release>-values.yaml`, i el torna a aplicar en les actualitzacions; `--values` hi afegeix un fitxer propi. El chart d'una versió es publica poc després d'ella.
+values del chart en un fitxer al costat del seu fitxer d'estat, `<release>-values.yaml`, i el torna a aplicar en les actualitzacions. El chart d'una versió es publica poc després d'ella.
+
+**Values propis.** `--values <file>` hi afegeix un fitxer de values propi, per exemple per a una base de dades externa, recursos o la mida d'un volum.
+L'instal·lador en desa el camí i el torna a aplicar a cada actualització, i el `--values` propi d'una actualització n'ocupa el lloc.
+A la versió instal·lada, `upgrade --values <file>` torna a aplicar un fitxer modificat, sense passar a una altra versió.
+
+**Un altre chart.** `AF_CHART` indica el chart des del qual instal·lar en lloc del publicat: una carpeta de chart o un `.tgz`, com una
+compilació de prova o una còpia per a un clúster aïllat, o l'adreça d'un mirall. L'usen tant les instal·lacions com les
+actualitzacions; Helm ignora la versió per a una carpeta o un fitxer:
+
+```bash
+AF_CHART=./ansibleforms-<version>.tgz ansibleforms-installer upgrade
+```
 
 Per a un Runner, l'instal·lador instal·la el mateix chart en el seu [mode runner](kubernetes.html#a-runner-on-kubernetes) (`runner.enabled`): un RTE
 sol, sense aplicació, sense base de dades i sense ingress, que truca a AnsibleForms (sortint). Després de l'adreça de l'aplicació, l'assistent pregunta:
@@ -294,8 +306,9 @@ Per a un Builder, l'instal·lador instal·la el chart en el seu [mode builder](k
 builder sol, que truca a AnsibleForms. Fa les mateixes tres preguntes, amb `ansibleforms-builder` com a nom de la release, que també és
 el seu nom a **Connexions > Builders**. Crea el token del Builder (`builder.token`), defineix l'adreça de l'aplicació, el seu nom i, quan confies
 en el certificat de l'aplicació, `builder.appTlsVerify: false`, i posa el seu volum a la classe d'emmagatzematge triada. El pod del builder necessita un
-namespace que admeti pods **privileged**: en un clúster que aplica Pod Security, etiqueta primer el namespace (consulta
-[Pod Security](kubernetes.html#pod-security)).
+namespace que admeti pods **privileged** (consulta [Pod Security](kubernetes.html#pod-security)): l'instal·lador crea el namespace
+quan falta i l'etiqueta amb `pod-security.kubernetes.io/enforce=privileged`, també audit i warn. Quan no pot, s'atura i mostra les
+ordres que executa un administrador del clúster.
 
 ---
 

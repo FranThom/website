@@ -3,7 +3,7 @@ layout: default
 title: Installatieprogramma
 parent: Installatie
 nav_order: 1
-translated_from: aeaf2f0734103dca43107cdfa18550aa05652e5b
+translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
 ---
 
 # Het installatieprogramma
@@ -274,7 +274,19 @@ Voor een controller op Kubernetes installeert het installatieprogramma de [Helm-
 | Storage-klasse voor de volumes | De standaard van het cluster |
 
 Het beheerderswachtwoord staat in de Secret `<release>-secrets` van die namespace, onder de sleutel `ADMIN_PASSWORD`. Het installatieprogramma bewaart de
-chartwaarden in een bestand naast zijn statusbestand, `<release>-values.yaml`, en past het bij upgrades opnieuw toe; met `--values` voeg je een eigen bestand toe. De chart van een release wordt kort na de release gepubliceerd.
+chartwaarden in een bestand naast zijn statusbestand, `<release>-values.yaml`, en past het bij upgrades opnieuw toe. De chart van een release wordt kort na de release gepubliceerd.
+
+**Eigen waarden.** `--values <file>` voegt een eigen valuesbestand toe, bijvoorbeeld voor een externe database, resources of de grootte van een volume.
+Het installatieprogramma onthoudt het pad en past het bij elke upgrade opnieuw toe, en de eigen `--values` van een upgrade neemt zijn plaats in.
+Op de geïnstalleerde versie past `upgrade --values <file>` een gewijzigd bestand opnieuw toe, zonder naar een andere versie te gaan.
+
+**Een andere chart.** `AF_CHART` noemt de chart waaruit geïnstalleerd wordt in plaats van de gepubliceerde: een chartmap of een `.tgz`,
+zoals een testbuild of een kopie voor een air-gapped cluster, of het adres van een mirror. Installaties en upgrades gebruiken hem
+allebei; voor een map of een bestand negeert Helm de versie:
+
+```bash
+AF_CHART=./ansibleforms-<version>.tgz ansibleforms-installer upgrade
+```
 
 Voor een Runner installeert het installatieprogramma dezelfde chart in de [runnermodus](kubernetes.html#a-runner-on-kubernetes) (`runner.enabled`): een RTE
 alleen, zonder app, zonder database en zonder ingress, die AnsibleForms aanbelt (uitgaand). Na het adres van de app vraagt de wizard:
@@ -293,8 +305,9 @@ Voor een Builder installeert het installatieprogramma de chart in de [buildermod
 builder alleen, die AnsibleForms aanbelt. Het stelt dezelfde drie vragen, met `ansibleforms-builder` als naam van de release, wat ook
 zijn naam is onder **Verbindingen > Builders**. Het maakt het token van de Builder (`builder.token`), stelt het adres van de app in, zijn naam en, als je
 het certificaat van de app vertrouwt, `builder.appTlsVerify: false`, en zet zijn volume op de gekozen storage-klasse. De pod van de builder heeft een
-namespace nodig die **privileged** pods toelaat: label op een cluster dat Pod Security afdwingt eerst de namespace (zie
-[Pod Security](kubernetes.html#pod-security)).
+namespace nodig die **privileged** pods toelaat (zie [Pod Security](kubernetes.html#pod-security)): het installatieprogramma maakt de
+namespace aan als die ontbreekt en geeft hem het label `pod-security.kubernetes.io/enforce=privileged`, ook voor audit en warn. Mag het
+dat niet, dan stopt het en toont het de commando's die een clusterbeheerder uitvoert.
 
 ---
 

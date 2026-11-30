@@ -3,7 +3,7 @@ layout: default
 title: インストーラー
 parent: インストール
 nav_order: 1
-translated_from: aeaf2f0734103dca43107cdfa18550aa05652e5b
+translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
 ---
 
 # インストーラー
@@ -274,7 +274,19 @@ Kubernetes 上のコントローラーでは、インストーラーは `kubectl
 | ボリュームのストレージクラス | クラスターの既定 |
 
 管理者のパスワードは、その Namespace の Secret `<release>-secrets` のキー `ADMIN_PASSWORD` にあります。インストーラーは
-チャートの values を状態ファイルの隣にあるファイル `<release>-values.yaml` に保存し、アップグレードのたびに再適用します。 `--values` で独自のファイルを追加できます。リリースのチャートは、リリースの少し後に公開されます。
+チャートの values を状態ファイルの隣にあるファイル `<release>-values.yaml` に保存し、アップグレードのたびに再適用します。リリースのチャートは、リリースの少し後に公開されます。
+
+**独自の values。** `--values <file>` で独自の values ファイルを追加できます。外部データベース、リソース、ボリュームのサイズなどに使います。
+インストーラーはそのパスを保存してアップグレードのたびに再適用し、アップグレードに `--values` を指定すると、そのファイルに置き換わります。
+インストール済みのバージョンでは、 `upgrade --values <file>` が、変更したファイルを別のバージョンに移らずに再適用します。
+
+**別のチャート。** `AF_CHART` は、公開チャートの代わりにインストール元とするチャートを指定します。チャートのフォルダーか `.tgz` （テストビルドや
+エアギャップ環境のクラスター用のコピーなど）、またはミラーのアドレスです。インストールとアップグレードの両方で使われ、フォルダーや
+ファイルの場合、Helm はバージョンを無視します。
+
+```bash
+AF_CHART=./ansibleforms-<version>.tgz ansibleforms-installer upgrade
+```
 
 ランナーの場合、インストーラーは同じチャートを [ランナーモード](kubernetes.html#a-runner-on-kubernetes) （ `runner.enabled` ）でインストールします。アプリもデータベースも Ingress もない
 RTE だけの構成で、AnsibleForms に接続します（アウトバウンド）。アプリのアドレスの後、ウィザードは次を質問します。
@@ -293,7 +305,8 @@ RTE だけの構成で、AnsibleForms に接続します（アウトバウンド
 接続するビルダーだけの構成です。同じ 3 つの質問をし、リリース名の既定は `ansibleforms-builder` で、これは **接続 > ビルダー** での名前にもなります。
 インストーラーはビルダーのトークン（ `builder.token` ）を作成し、アプリのアドレスと名前を設定します。アプリの証明書を信頼した場合は
 `builder.appTlsVerify: false` も設定し、ボリュームは選んだストレージクラスに置きます。ビルダーの Pod には **privileged** の Pod を許可する Namespace が
-必要です。Pod Security を強制しているクラスターでは、先に Namespace にラベルを付けてください（ [Pod Security](kubernetes.html#pod-security) を参照）。
+必要です（ [Pod Security](kubernetes.html#pod-security) を参照）。Namespace がなければインストーラーが作成し、 `pod-security.kubernetes.io/enforce=privileged`
+のラベル（audit と warn も）を付けます。その権限がない場合は停止し、クラスター管理者が実行するコマンドを表示します。
 
 ---
 

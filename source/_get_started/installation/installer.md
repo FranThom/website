@@ -273,7 +273,19 @@ For a controller on Kubernetes, the installer installs the [Helm chart](kubernet
 | Storage class for the volumes | The cluster default |
 
 The admin password is in the Secret `<release>-secrets` of that namespace, under the key `ADMIN_PASSWORD`. The installer keeps the
-chart values in a file next to its state file, `<release>-values.yaml`, and applies it again on upgrades; `--values` adds a file of your own. The chart of a release is published shortly after it.
+chart values in a file next to its state file, `<release>-values.yaml`, and applies it again on upgrades. The chart of a release is published shortly after it.
+
+**Values of your own.** `--values <file>` adds a values file of your own, such as for an external database, resources or a volume's size.
+The installer keeps its path and applies it again on every upgrade, and an upgrade's own `--values` takes its place. At the installed
+version, `upgrade --values <file>` applies a changed file again, without moving to another version.
+
+**Another chart.** `AF_CHART` names the chart to install from instead of the published one: a chart folder or a `.tgz`, such as a test
+build or a copy for an air-gapped cluster, or a mirror's address. Installs and upgrades both use it; Helm ignores the version for a
+folder or a file:
+
+```bash
+AF_CHART=./ansibleforms-<version>.tgz ansibleforms-installer upgrade
+```
 
 For a Runner, the installer installs the same chart in its [runner mode](kubernetes.html#a-runner-on-kubernetes) (`runner.enabled`): an RTE
 alone, with no app, no database and no ingress, which dials AnsibleForms (outbound). After the app's address, the wizard asks:
@@ -292,8 +304,9 @@ For a Builder, the installer installs the chart in its [builder mode](kubernetes
 builder alone, which dials AnsibleForms. It asks the same three questions, with `ansibleforms-builder` as the release name, which is also
 its name under **Connections > Builders**. It makes the Builder's token (`builder.token`), sets the app's address, its name and, when you
 trust the app's certificate, `builder.appTlsVerify: false`, and puts its volume on the storage class chosen. The builder's pod needs a
-namespace that admits **privileged** pods: on a cluster that enforces Pod Security, label the namespace first (see
-[Pod Security](kubernetes.html#pod-security)).
+namespace that admits **privileged** pods (see [Pod Security](kubernetes.html#pod-security)): the installer creates the namespace when
+it is missing and labels it `pod-security.kubernetes.io/enforce=privileged`, audit and warn too. When it may not, it stops and prints
+the commands a cluster admin runs.
 
 ---
 

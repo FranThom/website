@@ -3,7 +3,7 @@ layout: default
 title: 安装程序
 parent: 安装
 nav_order: 1
-translated_from: aeaf2f0734103dca43107cdfa18550aa05652e5b
+translated_from: 4f560007f306ab1e0b6f9731d824c0f8bba01b4a
 ---
 
 # 安装程序
@@ -271,7 +271,17 @@ compose 文件以容器的 root（`user: "0:0"`）并以特权方式运行构建
 | 卷的存储类 | 集群默认值 |
 
 管理员密码位于该 namespace 的 Secret `<release>-secrets` 中，键为 `ADMIN_PASSWORD`。安装程序把
-chart 的 values 保存在其状态文件旁边的 `<release>-values.yaml` 文件中，并在升级时再次应用；`--values` 可添加您自己的文件。每个版本的 chart 会在该版本发布后不久发布。
+chart 的 values 保存在其状态文件旁边的 `<release>-values.yaml` 文件中，并在升级时再次应用。每个版本的 chart 会在该版本发布后不久发布。
+
+**您自己的 values。** `--values <file>` 添加您自己的 values 文件，例如用于外部数据库、资源或卷的大小。安装程序会记住它的路径，
+并在每次升级时再次应用；升级时自带的 `--values` 会取而代之。在已安装的版本上，`upgrade --values <file>` 会再次应用修改过的文件，而不切换到其他版本。
+
+**另一个 chart。** `AF_CHART` 指定用于安装的 chart，代替已发布的 chart：一个 chart 文件夹或 `.tgz`（例如测试构建，或供隔离网络集群使用的副本），
+或镜像的地址。安装和升级都会使用它；对于文件夹或文件，Helm 会忽略版本：
+
+```bash
+AF_CHART=./ansibleforms-<version>.tgz ansibleforms-installer upgrade
+```
 
 对于运行器，安装程序以 [runner 模式](kubernetes.html#a-runner-on-kubernetes)（`runner.enabled`）安装同一个 chart：只有一个 RTE，
 没有应用、没有数据库、也没有 ingress，由它主动连接 AnsibleForms（出站）。在询问应用地址之后，向导还会询问：
@@ -289,8 +299,8 @@ chart 的 values 保存在其状态文件旁边的 `<release>-values.yaml` 文�
 对于构建器，安装程序以 [builder 模式](kubernetes.html#a-builder-on-kubernetes)（`builder.enabled`）安装该 chart：只有
 构建器，由它主动连接 AnsibleForms。它询问同样的三个问题，release 名称默认为 `ansibleforms-builder`，也是它在 **连接 > 构建器** 下的名称。
 安装程序会生成构建器的令牌（`builder.token`），设置应用地址、它的名称；如果您信任应用的证书，还会设置 `builder.appTlsVerify: false`，
-并把它的卷放在所选的存储类上。构建器的 pod 需要一个允许 **privileged** pod 的 namespace：在强制执行 Pod Security 的集群上，请先给该
-namespace 加标签（参见 [Pod Security](kubernetes.html#pod-security)）。
+并把它的卷放在所选的存储类上。构建器的 pod 需要一个允许 **privileged** pod 的 namespace（参见 [Pod Security](kubernetes.html#pod-security)）：namespace 不存在时，
+安装程序会创建它，并加上标签 `pod-security.kubernetes.io/enforce=privileged`（audit 和 warn 也一样）。没有权限时，它会停止并显示集群管理员要运行的命令。
 
 ---
 
