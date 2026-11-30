@@ -3,7 +3,7 @@ layout: default
 title: Enum
 parent: Formularfelder
 nav_order: 10
-translated_from: 011ba48e2eebc9a26159fdf981d89b86b43de630
+translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 ---
 
 # Enum-Feld
@@ -104,6 +104,109 @@ Die für ein `enum`-Feld verfügbaren Eigenschaften, nach Zweck gruppiert:
     {% endfor %}
   </tbody>
 </table>
+
+---
+
+## Bäume
+
+Zeilen können eigene Zeilen enthalten: eine Gruppe mit ihren Jobs, ein Rechenzentrum mit seinen Clustern und deren Hosts. Geben Sie den Schlüssel, der sie enthält, in `childrenColumn` an, und das Enum zeigt einen aufklappbaren Baum, so tief wie die Daten reichen. Mit einer Spalte sieht er wie ein Baum aus, mit mehreren wie eine Tabelle, deren Zeilen aufklappen.
+
+```yaml
+- name: groups
+  type: enum
+  sticky: true
+  multiple: true
+  childrenColumn: jobs
+  columns: [name, description, owner]
+  valueColumn: name
+  values:
+  - name: nightly
+    description: Nightly jobs
+    jobs:
+    - { name: backup-db, description: Back up the databases, owner: dba }
+    - { name: rotate-logs, description: Rotate the logs, owner: ops }
+  - name: weekly
+    description: Weekly jobs
+    jobs:
+    - { name: patch, description: Patch the servers, owner: ops }
+```
+
+- Ein Pfeil klappt eine Zeile auf oder zu; die Zeilen beginnen zugeklappt.
+- Die Spalten sind die der Zeilen aller Ebenen: ein Job kann eine Spalte zeigen, die seine Gruppe nicht hat. `columns` wählt und ordnet sie weiterhin.
+- Eine Eingabe im Suchfeld zeigt die passenden Zeilen, mit den Zeilen darüber aufgeklappt.
+- Ein Spaltenkopf sortiert jede Ebene für sich; die Kinder bleiben unter ihrem Elternteil.
+- Eine ausgewählte Zeile wird so gesendet, wie sie ist, mitsamt ihren Kindern. Verwenden Sie `valueColumn` oder `model`, um nur einen Teil davon zu senden.
+
+Die Zeilen kommen meist aus einem Ausdruck oder einer Abfrage, `jq` kann sie formen, solange jede Zeile ihre Kinder unter demselben Schlüssel hält.
+
+### Welche Ebenen ausgewählt werden können
+
+`selectableLevels` listet die Ebenen, die ein Benutzer auswählen kann: `0` ist die oberste Ebene, `1` ihre Kinder, `2` deren Kinder. Standard ist `[0]`. Eine Zeile auf einer anderen Ebene ist abgeschwächt, und ein Klick darauf klappt sie nur auf oder zu.
+
+```yaml
+- name: jobs
+  type: enum
+  sticky: true
+  multiple: true
+  childrenColumn: jobs
+  selectableLevels: [1]
+  columns: [name, description]
+  valueColumn: name
+  expression: "fn.fnReadJsonFile('/app/dist/persistent/jobgroups.json')"
+```
+
+Mit `multiple` erhält eine Zeile, die nicht ausgewählt werden kann, ein eigenes Kästchen, wenn darunter Zeilen liegen, die es können: es wählt sie alle aus, oder keine, wenn schon alle ausgewählt sind, und zeigt, ob alle, einige oder keine ausgewählt sind. Oben wählt ein Klick auf das Kästchen von `nightly` alle seine Jobs aus; der Wert enthält die Jobs, nie die Gruppe. Das Kästchen im Kopf wählt jede auswählbare Zeile aus, aufgeklappt oder nicht.
+
+Eine Zeile auszuwählen wählt nie ihre Kinder aus. Wenn mehrere Ebenen ausgewählt werden können (`[0, 1]`), kann der Wert Zeilen verschiedener Ebenen enthalten.
+
+---
+
+## Details
+
+Eine Zeile kann mehr als ihre Spalten zeigen. `detailView` legt fest, wo:
+
+- `row`: jede Zeile erhält am Ende ein Info-Symbol, und ein Klick darauf öffnet die Details der Zeile unter ihr.
+- `split`: die Zeilen links, die Details der zuletzt angeklickten Zeile rechts. Für ein `sticky` Enum; eine Dropdown-Liste zeigt sie wie bei `row`.
+
+Ohne Weiteres sind die Details die Zeile auf der Seite liegend: jede Spalte mit ihrem Wert. Eine Spalte mit einer Liste von Objekten wird als kleine Tabelle gezeigt, so zeigt eine Gruppe ihre Jobs. `detailColumns` wählt und ordnet die Spalten.
+
+```yaml
+- name: groups
+  type: enum
+  sticky: true
+  columns: [name]
+  valueColumn: name
+  detailView: split
+  detailColumns: [description, jobs]
+  values: ...
+```
+
+### Eine Vorlage
+
+`detailTemplate` schreibt die Details in Markdown, HTML darin erlaubt. `$(column)` wird aus der Zeile gefüllt; ein Pfad geht tiefer, `$(owner.name)` oder `$(disks[0].dev)`, und `$(.)` ist die Zeile selbst, wenn sie kein Objekt ist.
+
+```yaml
+- name: servers
+  type: enum
+  sticky: true
+  columns: [name, os]
+  valueColumn: name
+  detailView: split
+  detailTemplate: |
+    ### $(name)
+    **OS**: $(os) - **owner**: $(owner.name)
+
+    | disk | GB |
+    |---|---|
+    | $(disks[0].dev) | $(disks[0].gb) |
+
+    _$(notes)_
+  expression: "fn.fnReadJsonFile('/app/dist/persistent/servers.json')"
+```
+
+Die Werte der Zeile werden kodiert und das Ergebnis bereinigt: Daten werden nie zu HTML, und die Vorlage behält nur, was sicher ist, keine Skripte und keine Event-Handler.
+
+Bäume und Details passen zusammen: mit `childrenColumn` und `detailView` hat jede Zeile auf jeder Ebene ihre Details.
 
 ---
 

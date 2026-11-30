@@ -3,7 +3,7 @@ layout: default
 title: Enum
 parent: Campos de formulario
 nav_order: 10
-translated_from: 011ba48e2eebc9a26159fdf981d89b86b43de630
+translated_from: 84d09243e587caa9e71730d228d20c92de9c93aa
 ---
 
 # Campo Enum
@@ -104,6 +104,109 @@ Las propiedades disponibles para un campo `enum`, agrupadas por finalidad:
     {% endfor %}
   </tbody>
 </table>
+
+---
+
+## Árboles
+
+Las filas pueden contener sus propias filas: un grupo con sus jobs, un centro de datos con sus clústeres y sus hosts. Indique la clave que las contiene en `childrenColumn` y el enum muestra un árbol desplegable, tan profundo como lleguen los datos. Con una columna parece un árbol, con varias una tabla cuyas filas se despliegan.
+
+```yaml
+- name: groups
+  type: enum
+  sticky: true
+  multiple: true
+  childrenColumn: jobs
+  columns: [name, description, owner]
+  valueColumn: name
+  values:
+  - name: nightly
+    description: Nightly jobs
+    jobs:
+    - { name: backup-db, description: Back up the databases, owner: dba }
+    - { name: rotate-logs, description: Rotate the logs, owner: ops }
+  - name: weekly
+    description: Weekly jobs
+    jobs:
+    - { name: patch, description: Patch the servers, owner: ops }
+```
+
+- Una flecha despliega o pliega una fila; las filas empiezan plegadas.
+- Las columnas son las de las filas de todos los niveles: un job puede mostrar una columna que su grupo no tiene. `columns` sigue eligiéndolas y ordenándolas.
+- Escribir en el cuadro de búsqueda muestra las filas que coinciden, con las filas superiores desplegadas.
+- Una cabecera de columna ordena cada nivel por separado; los hijos permanecen bajo su padre.
+- Una fila seleccionada se envía tal cual, con sus hijos. Use `valueColumn` o `model` para enviar solo una parte.
+
+Las filas suelen venir de una expresión o una consulta, `jq` puede darles forma, siempre que cada fila guarde sus hijos bajo la misma clave.
+
+### Qué niveles se pueden seleccionar
+
+`selectableLevels` enumera los niveles que un usuario puede seleccionar: `0` es el nivel superior, `1` sus hijos, `2` los de estos. Por defecto es `[0]`. Una fila de otro nivel aparece atenuada, y un clic en ella solo la despliega o la pliega.
+
+```yaml
+- name: jobs
+  type: enum
+  sticky: true
+  multiple: true
+  childrenColumn: jobs
+  selectableLevels: [1]
+  columns: [name, description]
+  valueColumn: name
+  expression: "fn.fnReadJsonFile('/app/dist/persistent/jobgroups.json')"
+```
+
+Con `multiple`, una fila que no se puede seleccionar recibe su propia casilla cuando debajo hay filas que sí se pueden: las selecciona todas, o ninguna cuando ya lo están todas, y muestra si están seleccionadas todas, algunas o ninguna. Arriba, un clic en la casilla de `nightly` selecciona todos sus jobs; el valor contiene los jobs, nunca el grupo. La casilla de la cabecera selecciona todas las filas seleccionables, desplegadas o no.
+
+Seleccionar una fila nunca selecciona sus hijos. Cuando se pueden seleccionar varios niveles (`[0, 1]`), el valor puede contener filas de distintos niveles.
+
+---
+
+## Detalles
+
+Una fila puede mostrar más que sus columnas. `detailView` indica dónde:
+
+- `row`: cada fila recibe un icono de información al final, y un clic en él abre los detalles de la fila debajo de ella.
+- `split`: las filas a la izquierda, los detalles de la última fila pulsada a la derecha. Para un enum `sticky`; una lista desplegable los muestra como con `row`.
+
+Sin nada más, los detalles son la fila tumbada: cada columna con su valor. Una columna con una lista de objetos se muestra como una pequeña tabla, así un grupo muestra sus jobs. `detailColumns` elige y ordena las columnas.
+
+```yaml
+- name: groups
+  type: enum
+  sticky: true
+  columns: [name]
+  valueColumn: name
+  detailView: split
+  detailColumns: [description, jobs]
+  values: ...
+```
+
+### Una plantilla
+
+`detailTemplate` escribe los detalles en markdown, con html permitido. `$(column)` se rellena desde la fila; una ruta va más hondo, `$(owner.name)` o `$(disks[0].dev)`, y `$(.)` es la propia fila cuando no es un objeto.
+
+```yaml
+- name: servers
+  type: enum
+  sticky: true
+  columns: [name, os]
+  valueColumn: name
+  detailView: split
+  detailTemplate: |
+    ### $(name)
+    **OS**: $(os) - **owner**: $(owner.name)
+
+    | disk | GB |
+    |---|---|
+    | $(disks[0].dev) | $(disks[0].gb) |
+
+    _$(notes)_
+  expression: "fn.fnReadJsonFile('/app/dist/persistent/servers.json')"
+```
+
+Los valores de la fila se codifican y el resultado se sanea: los datos nunca se convierten en html, y la plantilla solo conserva lo seguro, sin scripts ni manejadores de eventos.
+
+Árboles y detalles van juntos: con `childrenColumn` y `detailView`, cada fila, en cada nivel, tiene sus detalles.
 
 ---
 
