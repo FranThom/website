@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 8cf41438dcd6f75b145856a890b8bbbcd674c9fc
+translated_from: 71885f8772747576d2d338065109301ee3a94e75
 ---
 
 # Formulaires
@@ -50,6 +50,45 @@ AnsibleForms charge les formulaires depuis les emplacements suivants :
 
 {: .warning }
 > **Remarque :** quand « Utiliser pour les formulaires ? » est activé sur plusieurs dépôts, tous leurs formulaires sont fusionnés. Les noms de formulaire doivent être uniques entre les dépôts pour éviter les conflits.
+
+---
+
+## Des formulaires pour certaines versions
+
+Un formulaire peut indiquer pour quelles versions d'AnsibleForms il est fait, avec `appVersion`, une plage de versions écrite comme dans npm. Une version hors de la plage ne charge pas le formulaire : pas de tuile, pas de lancement, ni relance ni planification. Sans elle, un formulaire est pour toutes les versions. *(ajouté en 7.9.0)*
+
+| `appVersion` | pour |
+|---|---|
+| `>=7.9` | 7.9 et suivantes |
+| `<8` | les versions avant 8.0 (un formulaire qu'on retire) |
+| `7.9.x` | toute 7.9 |
+| `7.9.2` | exactement 7.9.2 |
+| `>=7.5 <7.9` | à partir de 7.5, avant 7.9 |
+| `7.8.x \|\| >=7.10` | l'une ou l'autre |
+
+Une release candidate compte comme sa version : `7.9.0-rc.12` est `7.9.0`.
+
+### Le même formulaire, deux fois
+
+Un nom de formulaire peut être défini plusieurs fois si chaque copie vise d'autres versions, ainsi un même ensemble de formulaires sert plusieurs versions d'AnsibleForms. La copie pour la version en cours est chargée, les autres non. Une copie avec `appVersion` l'emporte sur une copie sans. Les copies dont les plages partagent une version sont des doublons, comme avant : la première lue est utilisée.
+
+```yaml
+# d'abord : les versions avant 7.9 chargent cette copie et ignorent l'autre
+- name: Create VM
+  type: ansible
+  playbook: create_vm.yaml
+  fields: []
+# 7.9 et suivantes : cette copie
+- name: Create VM
+  type: ansible
+  appVersion: ">=7.9"
+  playbook: create_vm.yaml
+  fields: []
+```
+
+Les versions avant 7.9 ne connaissent pas `appVersion` et refusent un formulaire qui l'a. Pour elles, gardez une copie **sans** `appVersion` et placez-la **en premier**, dans un fichier antérieur ou plus haut dans le même fichier : elles la chargent et ignorent l'autre copie comme doublon.
+
+Le Designer affiche chaque copie, sa plage à côté de son nom. Une copie qui n'est pas pour la version en cours n'est pas validée par celle-ci, qui ne peut savoir ce qu'une autre version accepte : vous pouvez la modifier et l'enregistrer, avec un avertissement que rien ne la vérifie.
 
 ---
 

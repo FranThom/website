@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 8cf41438dcd6f75b145856a890b8bbbcd674c9fc
+translated_from: 71885f8772747576d2d338065109301ee3a94e75
 ---
 
 # Formulários
@@ -50,6 +50,45 @@ O AnsibleForms carrega os formulários a partir das seguintes localizações:
 
 {: .warning }
 > **Nota:** Quando "Usar para formulários" está ativado em vários repositórios, todos os seus formulários são juntados. Os nomes dos formulários têm de ser únicos entre repositórios para evitar conflitos.
+
+---
+
+## Formulários para algumas versões
+
+Um formulário pode dizer para que versões do AnsibleForms é, com `appVersion`, um intervalo de versões escrito como no npm. Uma versão fora do intervalo não carrega o formulário: sem mosaico, lançamento, relançamento ou agendamento. Sem ele, um formulário é para todas as versões. *(adicionado na 7.9.0)*
+
+| `appVersion` | para |
+|---|---|
+| `>=7.9` | 7.9 e posteriores |
+| `<8` | versões anteriores à 8.0 (um formulário a ser retirado) |
+| `7.9.x` | qualquer 7.9 |
+| `7.9.2` | exatamente 7.9.2 |
+| `>=7.5 <7.9` | a partir da 7.5, antes da 7.9 |
+| `7.8.x \|\| >=7.10` | uma ou outra |
+
+Uma release candidate conta como a sua versão: `7.9.0-rc.12` é `7.9.0`.
+
+### O mesmo formulário, duas vezes
+
+Um nome de formulário pode ser definido mais de uma vez quando cada cópia é para outras versões, assim um conjunto de formulários serve várias versões do AnsibleForms. A cópia para a versão em execução é carregada, as outras não. Uma cópia com `appVersion` ganha a uma sem. Cópias cujos intervalos partilham uma versão são duplicados, como antes: usa-se a primeira lida.
+
+```yaml
+# primeiro : as versões anteriores à 7.9 carregam esta cópia e ignoram a outra
+- name: Create VM
+  type: ansible
+  playbook: create_vm.yaml
+  fields: []
+# 7.9 e posteriores : esta cópia
+- name: Create VM
+  type: ansible
+  appVersion: ">=7.9"
+  playbook: create_vm.yaml
+  fields: []
+```
+
+As versões anteriores à 7.9 não conhecem `appVersion` e rejeitam um formulário que o tenha. Para elas, mantenha uma cópia **sem** `appVersion` e coloque-a **primeiro**, num ficheiro anterior ou mais acima no mesmo ficheiro: carregam-na e ignoram a outra cópia como duplicado.
+
+O Designer mostra cada cópia, com o seu intervalo junto ao nome. Uma cópia que não é para a versão em execução não é validada por ela, que não pode saber o que outra versão aceita: pode editá-la e guardá-la, com um aviso de que nada a verifica.
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 8cf41438dcd6f75b145856a890b8bbbcd674c9fc
+translated_from: 71885f8772747576d2d338065109301ee3a94e75
 ---
 
 # Formularze
@@ -50,6 +50,45 @@ AnsibleForms ładuje formularze z następujących miejsc:
 
 {: .warning }
 > **Uwaga:** Gdy „Używać do formularzy?” jest włączone w kilku repozytoriach, wszystkie ich formularze są scalane. Nazwy formularzy muszą być unikalne we wszystkich repozytoriach, aby uniknąć konfliktów.
+
+---
+
+## Formularze dla wybranych wersji
+
+Formularz może wskazać, dla których wersji AnsibleForms jest przeznaczony, za pomocą `appVersion`, zakresu wersji zapisanego jak w npm. Wersja spoza zakresu nie wczytuje formularza: brak kafelka, uruchomienia, ponownego uruchomienia i harmonogramu. Bez niego formularz jest dla każdej wersji. *(dodano w 7.9.0)*
+
+| `appVersion` | dla |
+|---|---|
+| `>=7.9` | 7.9 i nowszych |
+| `<8` | wersji przed 8.0 (formularz wycofywany) |
+| `7.9.x` | dowolnej 7.9 |
+| `7.9.2` | dokładnie 7.9.2 |
+| `>=7.5 <7.9` | od 7.5, przed 7.9 |
+| `7.8.x \|\| >=7.10` | jednej lub drugiej |
+
+Release candidate liczy się jako jego wydanie: `7.9.0-rc.12` to `7.9.0`.
+
+### Ten sam formularz, dwa razy
+
+Nazwę formularza można zdefiniować więcej niż raz, gdy każda kopia jest dla innych wersji, dzięki czemu jeden zestaw formularzy obsługuje kilka wersji AnsibleForms. Wczytywana jest kopia dla działającej wersji, pozostałe nie. Kopia z `appVersion` wygrywa z kopią bez niego. Kopie, których zakresy mają wspólną wersję, są duplikatami, jak dotąd: używana jest pierwsza wczytana.
+
+```yaml
+# najpierw : wersje przed 7.9 wczytują tę kopię i pomijają drugą
+- name: Create VM
+  type: ansible
+  playbook: create_vm.yaml
+  fields: []
+# 7.9 i nowsze : ta kopia
+- name: Create VM
+  type: ansible
+  appVersion: ">=7.9"
+  playbook: create_vm.yaml
+  fields: []
+```
+
+Wersje przed 7.9 nie znają `appVersion` i odrzucają formularz, który go ma. Dla nich zachowaj kopię **bez** `appVersion` i umieść ją **pierwszą**, we wcześniejszym pliku lub wyżej w tym samym pliku: wczytują ją i pomijają drugą kopię jako duplikat.
+
+Designer pokazuje każdą kopię z jej zakresem obok nazwy. Kopia, która nie jest dla działającej wersji, nie jest przez nią sprawdzana, bo nie może ona wiedzieć, co akceptuje inna wersja: możesz ją edytować i zapisać, z ostrzeżeniem, że nic jej nie sprawdza.
 
 ---
 

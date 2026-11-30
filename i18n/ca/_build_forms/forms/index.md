@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 8cf41438dcd6f75b145856a890b8bbbcd674c9fc
+translated_from: 71885f8772747576d2d338065109301ee3a94e75
 ---
 
 # Formularis
@@ -50,6 +50,45 @@ AnsibleForms carrega els formularis des de les ubicacions següents:
 
 {: .warning }
 > **Nota:** quan "Utilitzar per als formularis" està activat en diversos repositoris, se'n fusionen tots els formularis. Els noms dels formularis han de ser únics entre repositoris per evitar conflictes.
+
+---
+
+## Formularis per a algunes versions
+
+Un formulari pot dir per a quines versions d'AnsibleForms és, amb `appVersion`, un interval de versions escrit com a npm. Una versió fora de l'interval no carrega el formulari: ni mosaic, ni llançament, ni rellançament ni programació. Sense, un formulari és per a totes les versions. *(afegit a la 7.9.0)*
+
+| `appVersion` | per a |
+|---|---|
+| `>=7.9` | 7.9 i posteriors |
+| `<8` | versions anteriors a la 8.0 (un formulari que es retira) |
+| `7.9.x` | qualsevol 7.9 |
+| `7.9.2` | exactament 7.9.2 |
+| `>=7.5 <7.9` | des de la 7.5, abans de la 7.9 |
+| `7.8.x \|\| >=7.10` | l'una o l'altra |
+
+Una release candidate compta com la seva versió: `7.9.0-rc.12` és `7.9.0`.
+
+### El mateix formulari, dues vegades
+
+Un nom de formulari es pot definir més d'una vegada quan cada còpia és per a altres versions, així un mateix conjunt de formularis serveix diverses versions d'AnsibleForms. Es carrega la còpia per a la versió en execució, les altres no. Una còpia amb `appVersion` guanya una sense. Les còpies els intervals de les quals comparteixen una versió són duplicats, com abans: s'utilitza la primera llegida.
+
+```yaml
+# primer : les versions anteriors a la 7.9 carreguen aquesta còpia i ometen l'altra
+- name: Create VM
+  type: ansible
+  playbook: create_vm.yaml
+  fields: []
+# 7.9 i posteriors : aquesta còpia
+- name: Create VM
+  type: ansible
+  appVersion: ">=7.9"
+  playbook: create_vm.yaml
+  fields: []
+```
+
+Les versions anteriors a la 7.9 no coneixen `appVersion` i rebutgen un formulari que el tingui. Per a elles, mantingueu una còpia **sense** `appVersion` i poseu-la **primer**, en un fitxer anterior o més amunt al mateix fitxer: la carreguen i ometen l'altra còpia com a duplicat.
+
+El Designer mostra cada còpia, amb el seu interval al costat del nom. Una còpia que no és per a la versió en execució no la valida aquesta, que no pot saber què accepta una altra versió: la podeu editar i desar, amb un avís que res no la comprova.
 
 ---
 

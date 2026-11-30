@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 8cf41438dcd6f75b145856a890b8bbbcd674c9fc
+translated_from: 71885f8772747576d2d338065109301ee3a94e75
 ---
 
 # Formulare
@@ -50,6 +50,45 @@ AnsibleForms lädt Formulare von folgenden Orten:
 
 {: .warning }
 > **Hinweis:** Ist „Für Formulare verwenden“ bei mehreren Repositories aktiviert, werden alle ihre Formulare zusammengeführt. Formularnamen müssen über alle Repositories hinweg eindeutig sein, um Konflikte zu vermeiden.
+
+---
+
+## Formulare für bestimmte Versionen
+
+Ein Formular kann angeben, für welche Versionen von AnsibleForms es gedacht ist, mit `appVersion`, einem Versionsbereich, wie npm ihn schreibt. Eine Version außerhalb des Bereichs lädt das Formular nicht: keine Kachel, kein Start, kein erneuter Start und keine Planung. Ohne die Angabe ist ein Formular für jede Version. *(hinzugefügt in 7.9.0)*
+
+| `appVersion` | für |
+|---|---|
+| `>=7.9` | 7.9 und später |
+| `<8` | Versionen vor 8.0 (ein auslaufendes Formular) |
+| `7.9.x` | jede 7.9 |
+| `7.9.2` | genau 7.9.2 |
+| `>=7.5 <7.9` | ab 7.5, vor 7.9 |
+| `7.8.x \|\| >=7.10` | das eine oder das andere |
+
+Ein Release Candidate zählt als sein Release: `7.9.0-rc.12` ist `7.9.0`.
+
+### Dasselbe Formular, zweimal
+
+Ein Formularname darf mehrfach definiert werden, wenn jede Kopie für andere Versionen ist, so bedient ein Satz Formulare mehrere Versionen von AnsibleForms. Die Kopie für die laufende Version wird geladen, die anderen nicht. Eine Kopie mit `appVersion` gewinnt gegen eine ohne. Kopien, deren Bereiche eine Version teilen, sind Duplikate wie bisher: die zuerst gelesene wird verwendet.
+
+```yaml
+# zuerst : die Versionen vor 7.9 laden diese Kopie und überspringen die andere
+- name: Create VM
+  type: ansible
+  playbook: create_vm.yaml
+  fields: []
+# 7.9 und später : diese Kopie
+- name: Create VM
+  type: ansible
+  appVersion: ">=7.9"
+  playbook: create_vm.yaml
+  fields: []
+```
+
+Versionen vor 7.9 kennen `appVersion` nicht und lehnen ein Formular damit ab. Behalten Sie für sie eine Kopie **ohne** `appVersion` und stellen Sie sie **an den Anfang**, in eine frühere Datei oder weiter oben in derselben Datei: sie laden diese und überspringen die andere Kopie als Duplikat.
+
+Der Designer zeigt jede Kopie, mit ihrem Bereich neben dem Namen. Eine Kopie, die nicht für die laufende Version ist, wird von ihr nicht validiert, da sie nicht wissen kann, was eine andere Version akzeptiert: Sie können sie bearbeiten und speichern, mit einer Warnung, dass nichts sie prüft.
 
 ---
 

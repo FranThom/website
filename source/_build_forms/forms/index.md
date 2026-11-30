@@ -52,6 +52,45 @@ AnsibleForms loads forms from the following locations:
 
 ---
 
+## Forms for some versions
+
+A form can say which versions of AnsibleForms it is for, with `appVersion`, a version range as npm writes them. A version outside the range does not load the form: no tile, no launch, no relaunch or schedule. Without it, a form is for every version. *(added in 7.9.0)*
+
+| `appVersion` | for |
+|---|---|
+| `>=7.9` | 7.9 and later |
+| `<8` | versions before 8.0 (a form being retired) |
+| `7.9.x` | any 7.9 |
+| `7.9.2` | exactly 7.9.2 |
+| `>=7.5 <7.9` | from 7.5, before 7.9 |
+| `7.8.x \|\| >=7.10` | one or the other |
+
+A release candidate counts as its release: `7.9.0-rc.12` is `7.9.0`.
+
+### The same form, twice
+
+A form name can be defined more than once when each copy is for other versions, so one set of forms serves several AnsibleForms versions. The copy for the running version is loaded, the others are not. A copy with `appVersion` wins over a copy without. Copies whose ranges share a version are duplicates, as before: the first one read is used.
+
+```yaml
+# first : the versions before 7.9 load this copy, and skip the other
+- name: Create VM
+  type: ansible
+  playbook: create_vm.yaml
+  fields: []
+# 7.9 and later : this copy
+- name: Create VM
+  type: ansible
+  appVersion: ">=7.9"
+  playbook: create_vm.yaml
+  fields: []
+```
+
+Versions before 7.9 do not know `appVersion` and reject a form that has it. For them, keep a copy **without** `appVersion` and put it **first**, in an earlier file or higher in the same file: they load it and skip the other copy as a duplicate.
+
+The Designer shows every copy, its range next to its name. A copy that is not for the version running is not validated by it, since it cannot know what another version accepts: you can edit and save it, with a warning that nothing checks it.
+
+---
+
 ## Where a form runs
 
 A form's type decides the kind of [runner](../runners.html) its job runs on: an RTE for `ansible`, an AWX runner for `awx`,

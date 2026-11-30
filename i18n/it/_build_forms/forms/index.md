@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 8cf41438dcd6f75b145856a890b8bbbcd674c9fc
+translated_from: 71885f8772747576d2d338065109301ee3a94e75
 ---
 
 # Moduli
@@ -50,6 +50,45 @@ AnsibleForms carica i moduli dalle seguenti posizioni:
 
 {: .warning }
 > **Nota:** quando "Usare per moduli?" è attivo su più repository, tutti i loro moduli vengono uniti. I nomi dei moduli devono essere univoci tra i repository per evitare conflitti.
+
+---
+
+## Moduli per alcune versioni
+
+Un modulo può dire per quali versioni di AnsibleForms è, con `appVersion`, un intervallo di versioni scritto come in npm. Una versione fuori dall'intervallo non carica il modulo: niente riquadro, avvio, rilancio o pianificazione. Senza, un modulo è per ogni versione. *(aggiunto in 7.9.0)*
+
+| `appVersion` | per |
+|---|---|
+| `>=7.9` | 7.9 e successive |
+| `<8` | versioni precedenti alla 8.0 (un modulo in dismissione) |
+| `7.9.x` | qualsiasi 7.9 |
+| `7.9.2` | esattamente 7.9.2 |
+| `>=7.5 <7.9` | dalla 7.5, prima della 7.9 |
+| `7.8.x \|\| >=7.10` | l'una o l'altra |
+
+Una release candidate conta come la sua versione: `7.9.0-rc.12` è `7.9.0`.
+
+### Lo stesso modulo, due volte
+
+Un nome di modulo può essere definito più volte se ogni copia è per altre versioni, così un unico insieme di moduli serve più versioni di AnsibleForms. Viene caricata la copia per la versione in esecuzione, le altre no. Una copia con `appVersion` prevale su una senza. Le copie i cui intervalli condividono una versione sono duplicati, come prima: si usa la prima letta.
+
+```yaml
+# prima : le versioni precedenti alla 7.9 caricano questa copia e saltano l'altra
+- name: Create VM
+  type: ansible
+  playbook: create_vm.yaml
+  fields: []
+# 7.9 e successive : questa copia
+- name: Create VM
+  type: ansible
+  appVersion: ">=7.9"
+  playbook: create_vm.yaml
+  fields: []
+```
+
+Le versioni precedenti alla 7.9 non conoscono `appVersion` e rifiutano un modulo che lo contiene. Per loro, tenete una copia **senza** `appVersion` e mettetela **per prima**, in un file precedente o più in alto nello stesso file: la caricano e saltano l'altra copia come duplicato.
+
+Il Designer mostra ogni copia, con il suo intervallo accanto al nome. Una copia che non è per la versione in esecuzione non viene validata da questa, che non può sapere cosa accetta un'altra versione: potete modificarla e salvarla, con un avviso che nulla la verifica.
 
 ---
 

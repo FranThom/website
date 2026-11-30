@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 8cf41438dcd6f75b145856a890b8bbbcd674c9fc
+translated_from: 71885f8772747576d2d338065109301ee3a94e75
 ---
 
 # Formulieren
@@ -50,6 +50,45 @@ AnsibleForms laadt formulieren vanaf de volgende locaties:
 
 {: .warning }
 > **Let op:** staat "Gebruiken voor formulieren?" bij meerdere repositories aan, dan worden al hun formulieren samengevoegd. Formuliernamen moeten over alle repositories heen uniek zijn om conflicten te voorkomen.
+
+---
+
+## Formulieren voor bepaalde versies
+
+Een formulier kan zeggen voor welke versies van AnsibleForms het is, met `appVersion`, een versiebereik zoals npm ze schrijft. Een versie buiten het bereik laadt het formulier niet: geen tegel, geen start, geen herstart of planning. Zonder `appVersion` is een formulier voor elke versie. *(toegevoegd in 7.9.0)*
+
+| `appVersion` | voor |
+|---|---|
+| `>=7.9` | 7.9 en later |
+| `<8` | versies vóór 8.0 (een formulier dat verdwijnt) |
+| `7.9.x` | elke 7.9 |
+| `7.9.2` | precies 7.9.2 |
+| `>=7.5 <7.9` | vanaf 7.5, vóór 7.9 |
+| `7.8.x \|\| >=7.10` | het een of het ander |
+
+Een release candidate telt als zijn release: `7.9.0-rc.12` is `7.9.0`.
+
+### Hetzelfde formulier, twee keer
+
+Een formuliernaam mag meer dan eens gedefinieerd worden als elke kopie voor andere versies is, zodat één set formulieren meerdere versies van AnsibleForms bedient. De kopie voor de draaiende versie wordt geladen, de andere niet. Een kopie met `appVersion` wint van een kopie zonder. Kopieën waarvan de bereiken een versie delen zijn duplicaten, zoals voorheen: de eerst gelezen wordt gebruikt.
+
+```yaml
+# eerst : de versies vóór 7.9 laden deze kopie en slaan de andere over
+- name: Create VM
+  type: ansible
+  playbook: create_vm.yaml
+  fields: []
+# 7.9 en later : deze kopie
+- name: Create VM
+  type: ansible
+  appVersion: ">=7.9"
+  playbook: create_vm.yaml
+  fields: []
+```
+
+Versies vóór 7.9 kennen `appVersion` niet en weigeren een formulier dat het heeft. Houd voor hen een kopie **zonder** `appVersion` en zet die **eerst**, in een eerder bestand of hoger in hetzelfde bestand: zij laden die en slaan de andere kopie over als duplicaat.
+
+De Designer toont elke kopie, met haar bereik naast haar naam. Een kopie die niet voor de draaiende versie is, wordt er niet door gevalideerd, want die kan niet weten wat een andere versie aanvaardt: je kunt ze bewerken en opslaan, met een waarschuwing dat niets ze controleert.
 
 ---
 

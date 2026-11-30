@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 8cf41438dcd6f75b145856a890b8bbbcd674c9fc
+translated_from: 71885f8772747576d2d338065109301ee3a94e75
 ---
 
 # Formularios
@@ -50,6 +50,45 @@ AnsibleForms carga los formularios desde las siguientes ubicaciones:
 
 {: .warning }
 > **Nota:** Cuando "Usar para formularios" está activado en varios repositorios, todos sus formularios se combinan. Los nombres de los formularios deben ser únicos entre repositorios para evitar conflictos.
+
+---
+
+## Formularios para algunas versiones
+
+Un formulario puede indicar para qué versiones de AnsibleForms es, con `appVersion`, un rango de versiones escrito como en npm. Una versión fuera del rango no carga el formulario: ni mosaico, ni lanzamiento, ni relanzamiento ni programación. Sin él, un formulario es para todas las versiones. *(añadido en 7.9.0)*
+
+| `appVersion` | para |
+|---|---|
+| `>=7.9` | 7.9 y posteriores |
+| `<8` | versiones anteriores a 8.0 (un formulario que se retira) |
+| `7.9.x` | cualquier 7.9 |
+| `7.9.2` | exactamente 7.9.2 |
+| `>=7.5 <7.9` | desde 7.5, antes de 7.9 |
+| `7.8.x \|\| >=7.10` | una u otra |
+
+Una release candidate cuenta como su versión: `7.9.0-rc.12` es `7.9.0`.
+
+### El mismo formulario, dos veces
+
+Un nombre de formulario puede definirse más de una vez si cada copia es para otras versiones, así un mismo conjunto de formularios sirve a varias versiones de AnsibleForms. Se carga la copia para la versión en ejecución, las demás no. Una copia con `appVersion` gana a una sin él. Las copias cuyos rangos comparten una versión son duplicados, como antes: se usa la primera leída.
+
+```yaml
+# primero : las versiones anteriores a 7.9 cargan esta copia y omiten la otra
+- name: Create VM
+  type: ansible
+  playbook: create_vm.yaml
+  fields: []
+# 7.9 y posteriores : esta copia
+- name: Create VM
+  type: ansible
+  appVersion: ">=7.9"
+  playbook: create_vm.yaml
+  fields: []
+```
+
+Las versiones anteriores a 7.9 no conocen `appVersion` y rechazan un formulario que lo tenga. Para ellas, mantenga una copia **sin** `appVersion` y póngala **primero**, en un archivo anterior o más arriba en el mismo archivo: la cargan y omiten la otra copia como duplicado.
+
+El Designer muestra cada copia, con su rango junto a su nombre. Una copia que no es para la versión en ejecución no se valida en ella, que no puede saber qué acepta otra versión: puede editarla y guardarla, con un aviso de que nada la comprueba.
 
 ---
 
