@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: 安装
 nav_order: 4
-translated_from: 25caf8bbfcc4dc5174eb55f39917d45418bacfbe
+translated_from: 20a62fa499966139fcdb35436318f33e23168afa
 ---
 
 # Docker Compose
@@ -241,7 +241,7 @@ RTE 即 [RTE Runner](../rte/runner/)，不会发布到主机上。应用使用 `
 并保持一个 WebSocket 打开（`RTE_MODE=inbound`，参见 [模式](../rte/modes.html)）：它不会获得数据库设置，也不会获得 `.env` 中的机密。
 配置种子 `data/seed.yaml` 声明一个带有该令牌和该地址的 RTE 凭据，以及使用它登录的默认运行器 `rte`（inbound 模式）。
 自 7.9.0 起，Runner 从 `ansibleforms-rte-full`（`RTE_IMAGE`）在各自的容器中启动每个 playbook，
-作业的文件来自同一个 `data` 文件夹（`RTE_FILES=local`），并把 `data/ansible`、SSH 密钥和 pip 库挂载到每个容器中（`RTE_JOB_MOUNTS`）。
+作业的文件来自同一个 `data` 文件夹（`RTE_FILES=local`），并把 `data/ansible`、SSH 密钥、pip 库以及 vars 文件和上传文件（只读）挂载到每个容器中（`RTE_JOB_MOUNTS`）。
 它通过引擎的 socket 启动这些容器，这使它拥有该引擎在主机上的全部权限：请将该服务器专用于 AnsibleForms。
 如果您的 playbook 需要更多 collection 或 Python 库，请构建自己的镜像并将其设为 `RTE_IMAGE`（参见 [构建自己的 RTE](../rte/images.html#build-your-own-rte)）。
 

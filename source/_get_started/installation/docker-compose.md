@@ -240,10 +240,10 @@ The RTE is the [RTE Runner](../rte/runner/), and it is not published on the host
 and keeps one WebSocket open (`RTE_MODE=inbound`, see [Modes](../rte/modes.html)): it gets no database settings and not the `.env`'s secrets.
 The config seed `data/seed.yaml` declares an RTE credential with the token and that address, and the default runner `rte`, mode inbound,
 that signs in with it. Since 7.9.0 the Runner starts each playbook in a container of its own from `ansibleforms-rte-full` (`RTE_IMAGE`),
-with the job's files from the same `data` folder (`RTE_FILES=local`), and mounts `data/ansible`, the SSH key and the pip libraries into
-each one (`RTE_JOB_MOUNTS`). It starts them through the engine's socket, which gives it that engine's full rights on the host: keep that
-server for AnsibleForms. When your playbooks need more collections or Python libraries, build an image of your own and set it as
-`RTE_IMAGE` (see [Build your own RTE](../rte/images.html#build-your-own-rte)).
+with the job's files from the same `data` folder (`RTE_FILES=local`), and mounts `data/ansible`, the SSH key, the pip libraries, and
+the vars files and uploads (read-only) into each one (`RTE_JOB_MOUNTS`). It starts them through the engine's socket, which gives it that
+engine's full rights on the host: keep that server for AnsibleForms. When your playbooks need more collections or Python libraries,
+build an image of your own and set it as `RTE_IMAGE` (see [Build your own RTE](../rte/images.html#build-your-own-rte)).
 
 ---
 

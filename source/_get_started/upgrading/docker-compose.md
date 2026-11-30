@@ -72,11 +72,12 @@ From 7.9.0 the `rte` service is the [RTE Runner](../rte/runner/) in Go: it start
 through the engine's socket. Take `docker-compose.yml` from the repository's `main` branch, keeping your `.env`:
 
 * Add `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` and `RTE_USER` to your `.env`, as the repository's `.env` has them
-* A job sees its playbooks, `data/ansible`, the SSH key, `data/git/.gitconfig` and `data/python`, not the rest of `data`
+* A job sees its playbooks and these of `data`: `ansible`, `ssh`, `git/.gitconfig`, `python`, `vars` and `uploads`
 * Other files of `data` a playbook reads go in its repository or in [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
 
-The [installer](../installation/installer.html#upgrade) writes the new compose file and adds those settings to `.env` on its own. A file
-of `data` your playbooks read outside those folders still needs its repository or `RTE_JOB_MOUNTS`.
+The [installer](../installation/installer.html#upgrade) writes the new compose file and adds those settings to `.env` on its own. Jobs
+read `vars` and `uploads` but cannot change them, and a file of `data` your playbooks read outside those folders still needs its
+repository or `RTE_JOB_MOUNTS`.
 
 ---
 

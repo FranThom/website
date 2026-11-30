@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Aktualisieren
 nav_order: 2
-translated_from: ba006377064a3c58b3939e724ab436f7374c257b
+translated_from: 03cc03c87f4edbfa417a75e42d3070e8ca348e8d
 ---
 
 # Docker Compose
@@ -73,11 +73,11 @@ Ab 7.9.0 ist der Dienst `rte` der [RTE Runner](../rte/runner/) in Go: Er startet
 über den Socket der Engine. Übernehmen Sie `docker-compose.yml` aus dem Branch `main` des Repositorys und behalten Sie Ihre `.env`:
 
 * Ergänzen Sie `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` und `RTE_USER` in Ihrer `.env`, wie die `.env` des Repositorys sie hat
-* Ein Job sieht seine Playbooks, `data/ansible`, den SSH-Schlüssel, `data/git/.gitconfig` und `data/python`, nicht den Rest von `data`
+* Ein Job sieht seine Playbooks und diese aus `data`: `ansible`, `ssh`, `git/.gitconfig`, `python`, `vars` und `uploads`
 * Andere Dateien aus `data`, die ein Playbook liest, gehören in sein Repository oder in [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
 
-Der [Installer](../installation/installer.html#upgrade) schreibt die neue Compose-Datei und ergänzt diese Einstellungen in `.env` selbst. Eine
-Datei aus `data`, die Ihre Playbooks außerhalb dieser Ordner lesen, braucht weiterhin ihr Repository oder `RTE_JOB_MOUNTS`.
+Der [Installer](../installation/installer.html#upgrade) schreibt die neue Compose-Datei und ergänzt diese Einstellungen in `.env` selbst. Jobs
+lesen `vars` und `uploads`, können sie aber nicht ändern, und eine Datei aus `data`, die Ihre Playbooks außerhalb dieser Ordner lesen, braucht weiterhin ihr Repository oder `RTE_JOB_MOUNTS`.
 
 ---
 

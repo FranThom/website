@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Installation
 nav_order: 4
-translated_from: 25caf8bbfcc4dc5174eb55f39917d45418bacfbe
+translated_from: 20a62fa499966139fcdb35436318f33e23168afa
 ---
 
 # Docker Compose
@@ -241,8 +241,8 @@ La RTE est le [RTE Runner](../rte/runner/) et n'est pas publiée sur l'hôte. L'
 et garde un WebSocket ouvert (`RTE_MODE=inbound`, voir [Modes](../rte/modes.html)) : elle ne reçoit ni les réglages de la base de données ni les secrets du `.env`.
 La graine de configuration `data/seed.yaml` déclare un identifiant RTE avec le jeton et cette adresse, et le runner par défaut `rte`, en mode inbound,
 qui s'y connecte avec lui. Depuis 7.9.0 le Runner lance chaque playbook dans un conteneur à part à partir de `ansibleforms-rte-full` (`RTE_IMAGE`),
-avec les fichiers du job pris dans le même dossier `data` (`RTE_FILES=local`), et monte `data/ansible`, la clé SSH et les bibliothèques pip dans
-chacun (`RTE_JOB_MOUNTS`). Il les lance via le socket du moteur, qui lui donne tous les droits de ce moteur sur l'hôte : réservez ce
+avec les fichiers du job pris dans le même dossier `data` (`RTE_FILES=local`), et monte `data/ansible`, la clé SSH, les bibliothèques pip, ainsi que
+les fichiers de variables et les téléversements (en lecture seule) dans chacun (`RTE_JOB_MOUNTS`). Il les lance via le socket du moteur, qui lui donne tous les droits de ce moteur sur l'hôte : réservez ce
 serveur à AnsibleForms. Si vos playbooks ont besoin d'autres collections ou bibliothèques Python, construisez votre propre image et indiquez-la comme
 `RTE_IMAGE` (voir [Construire votre propre RTE](../rte/images.html#build-your-own-rte)).
 

@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: Actualització
 nav_order: 2
-translated_from: ba006377064a3c58b3939e724ab436f7374c257b
+translated_from: 03cc03c87f4edbfa417a75e42d3070e8ca348e8d
 ---
 
 # Docker Compose
@@ -73,11 +73,11 @@ Des de la 7.9.0 el servei `rte` és el [RTE Runner](../rte/runner/) en Go: arren
 a través del sòcol del motor. Agafa `docker-compose.yml` de la branca `main` del repositori, i conserva el teu `.env`:
 
 * Afegeix `RTE_ENGINE`, `ENGINE_SOCKET`, `ENGINE_SOCKET_GID` i `RTE_USER` al teu `.env`, com els té el `.env` del repositori
-* Un job veu els seus playbooks, `data/ansible`, la clau SSH, `data/git/.gitconfig` i `data/python`, no la resta de `data`
+* Un job veu els seus playbooks i aquests de `data`: `ansible`, `ssh`, `git/.gitconfig`, `python`, `vars` i `uploads`
 * Els altres fitxers de `data` que llegeix un playbook van al seu repositori o a [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs)
 
-L'[instal·lador](../installation/installer.html#upgrade) escriu el nou fitxer compose i afegeix aquests paràmetres al `.env` tot sol. Un
-fitxer de `data` que els teus playbooks llegeixen fora d'aquestes carpetes encara necessita el seu repositori o `RTE_JOB_MOUNTS`.
+L'[instal·lador](../installation/installer.html#upgrade) escriu el nou fitxer compose i afegeix aquests paràmetres al `.env` tot sol. Els jobs
+llegeixen `vars` i `uploads` però no els poden canviar, i un fitxer de `data` que els teus playbooks llegeixen fora d'aquestes carpetes encara necessita el seu repositori o `RTE_JOB_MOUNTS`.
 
 ---
 

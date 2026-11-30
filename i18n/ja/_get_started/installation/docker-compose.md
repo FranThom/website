@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: インストール
 nav_order: 4
-translated_from: 25caf8bbfcc4dc5174eb55f39917d45418bacfbe
+translated_from: 20a62fa499966139fcdb35436318f33e23168afa
 ---
 
 # Docker Compose
@@ -241,7 +241,7 @@ RTE は [RTE Runner](../rte/runner/) で、ホストには公開されません�
 1 本の WebSocket を開いたままにします（`RTE_MODE=inbound`、 [モード](../rte/modes.html) を参照）。データベースの設定も `.env` の秘密情報も受け取りません。
 構成シード `data/seed.yaml` は、トークンとそのアドレスを持つ RTE 資格情報と、それでサインインする既定のランナー `rte`（inbound モード）を宣言します。
 7.9.0 以降、Runner は各 playbook を `ansibleforms-rte-full`（`RTE_IMAGE`）から専用のコンテナーで起動し、
-ジョブのファイルは同じ `data` フォルダーから取り（`RTE_FILES=local`）、`data/ansible`、SSH 鍵、pip ライブラリーを各コンテナーにマウントします（`RTE_JOB_MOUNTS`）。
+ジョブのファイルは同じ `data` フォルダーから取り（`RTE_FILES=local`）、`data/ansible`、SSH 鍵、pip ライブラリー、vars ファイルとアップロード（読み取り専用）を各コンテナーにマウントします（`RTE_JOB_MOUNTS`）。
 エンジンの socket を通じて起動するため、そのエンジンのホスト上の全権限を持ちます。そのサーバーは AnsibleForms 専用にしてください。
 playbook に追加のコレクションや Python ライブラリーが必要な場合は、独自のイメージをビルドして `RTE_IMAGE` に設定してください（ [独自の RTE をビルドする](../rte/images.html#build-your-own-rte) を参照）。
 

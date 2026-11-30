@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: アップグレード
 nav_order: 2
-translated_from: ba006377064a3c58b3939e724ab436f7374c257b
+translated_from: 03cc03c87f4edbfa417a75e42d3070e8ca348e8d
 ---
 
 # Docker Compose
@@ -72,11 +72,11 @@ RTE（ `rte` ）です。AnsibleForms と RTE はイメージタグ `7` を使�
 `.env` は残したまま、リポジトリの `main` ブランチから `docker-compose.yml` を取得してください。
 
 * リポジトリの `.env` と同じように、 `RTE_ENGINE` 、 `ENGINE_SOCKET` 、 `ENGINE_SOCKET_GID` 、 `RTE_USER` を `.env` に追加します
-* ジョブから見えるのはプレイブック、 `data/ansible` 、SSH 鍵、 `data/git/.gitconfig` 、 `data/python` で、 `data` の残りは見えません
+* ジョブから見えるのはプレイブックと `data` の `ansible` 、 `ssh` 、 `git/.gitconfig` 、 `python` 、 `vars` 、 `uploads` です
 * プレイブックが読む `data` のほかのファイルは、そのリポジトリか [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) に置きます
 
-[インストーラー](../installation/installer.html#upgrade) は新しい compose ファイルを書き、これらの設定を `.env` に自動で追加します。これらのフォルダーの外で
-プレイブックが読む `data` のファイルには、引き続きそのリポジトリか `RTE_JOB_MOUNTS` が必要です。
+[インストーラー](../installation/installer.html#upgrade) は新しい compose ファイルを書き、これらの設定を `.env` に自動で追加します。ジョブは `vars` と `uploads` を
+読めますが変更はできません。これらのフォルダーの外でプレイブックが読む `data` のファイルには、引き続きそのリポジトリか `RTE_JOB_MOUNTS` が必要です。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Docker Compose
 parent: 升级
 nav_order: 2
-translated_from: ba006377064a3c58b3939e724ab436f7374c257b
+translated_from: 03cc03c87f4edbfa417a75e42d3070e8ca348e8d
 ---
 
 # Docker Compose
@@ -73,10 +73,11 @@ playbook 的 RTE（`rte`）。AnsibleForms 和 RTE 使用镜像标签 `7`，它�
 保留你的 `.env`，从仓库的 `main` 分支获取 `docker-compose.yml`：
 
 * 像仓库的 `.env` 那样，在你的 `.env` 中添加 `RTE_ENGINE`、`ENGINE_SOCKET`、`ENGINE_SOCKET_GID` 和 `RTE_USER`
-* 作业能看到它的 playbook、`data/ansible`、SSH 密钥、`data/git/.gitconfig` 和 `data/python`，看不到 `data` 的其余部分
+* 作业能看到它的 playbook 以及 `data` 中的 `ansible`、`ssh`、`git/.gitconfig`、`python`、`vars` 和 `uploads`
 * playbook 读取的 `data` 中的其他文件须放入其仓库，或列在 [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) 中
 
-[安装程序](../installation/installer.html#upgrade) 会自行写入新的 compose 文件，并把这些设置加入 `.env`。playbook 在这些文件夹之外读取的
+[安装程序](../installation/installer.html#upgrade) 会自行写入新的 compose 文件，并把这些设置加入 `.env`。作业可以读取 `vars` 和 `uploads`，但不能修改它们。
+playbook 在这些文件夹之外读取的
 `data` 中的文件，仍然需要其仓库或 `RTE_JOB_MOUNTS`。
 
 ---
