@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: アップグレード
 nav_order: 4
-translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
+translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
 ---
 
 # Kubernetes
@@ -62,6 +62,25 @@ Helm チャートで作成したインストールをアップグレードしま
 * 共有ボリュームから読むプレイブックのファイルは、そのリポジトリか `containers.rte.podPerJob.mounts` に置きます
 * `containers.rte.podPerJob.enabled: false` にすると Node の RTE のまま、各ジョブはこれまでどおりそのコンテナーで動きます
 * `keepOnUninstall` は `helm uninstall` でボリュームと鍵を残します。 [アンインストール](../installation/kubernetes.html#uninstalling) を参照
+
+### ボリュームのロールやコレクションを使うプレイブック
+
+Docker では、各ジョブはボリュームのロールとコレクションを `/etc/ansible/roles` と `/etc/ansible/collections` で受け取ります。Kubernetes のジョブの Pod は [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image) にあるものしかマウントせず、それらを使うプレイブックは失敗します。
+
+values ファイルで、両方を読み取り専用で各ジョブの Pod にマウントします。
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /app/dist/persistent/ansible/roles          # RTE コンテナー内
+          mountPath: /etc/ansible/roles                     # 各ジョブの Pod 内
+        - path: /app/dist/persistent/ansible/collections
+          mountPath: /etc/ansible/collections
+```
+
+パスは先にボリューム上に必要です。ないと Kubernetes が root 所有の空フォルダーを作り、`ansible.cfg` なら全ジョブが失敗します。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Atualizar
 nav_order: 4
-translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
+translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
 ---
 
 # Kubernetes
@@ -62,6 +62,27 @@ O chart 7.9.0 executa o RTE como [RTE Runner](../rte/runner/) em Go, cada tarefa
 * Ficheiros do playbook no volume partilhado: no seu repositório ou em `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` mantém o RTE em Node, cada tarefa no seu contentor como antes
 * `keepOnUninstall` mantém os volumes e as chaves no `helm uninstall`, consulte [Desinstalar](../installation/kubernetes.html#uninstalling)
+
+### Playbooks que usam roles ou coleções do volume
+
+No Docker cada tarefa recebe os roles e as coleções do volume, em `/etc/ansible/roles` e `/etc/ansible/collections`. No Kubernetes o
+pod de uma tarefa só monta o que [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image) indica, e
+um playbook que os usa falha.
+
+Monte ambos no pod de cada tarefa, só de leitura, no seu ficheiro de valores:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /app/dist/persistent/ansible/roles          # no contentor do RTE
+          mountPath: /etc/ansible/roles                     # no pod de cada tarefa
+        - path: /app/dist/persistent/ansible/collections
+          mountPath: /etc/ansible/collections
+```
+
+Um caminho tem de existir antes no volume, ou o Kubernetes cria uma pasta vazia de root: como `ansible.cfg`, todas as tarefas falham.
 
 ---
 

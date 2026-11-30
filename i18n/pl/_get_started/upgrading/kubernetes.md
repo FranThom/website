@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Aktualizacja
 nav_order: 4
-translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
+translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
 ---
 
 # Kubernetes
@@ -62,6 +62,27 @@ Chart 7.9.0 uruchamia RTE jako [RTE Runner](../rte/runner/) w Go, każde zadanie
 * Pliki playbooka ze wspólnego woluminu: w jego repozytorium lub w `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` zachowuje RTE w Node, każde zadanie w jego kontenerze jak wcześniej
 * `keepOnUninstall` zachowuje woluminy i klucze przy `helm uninstall`, zobacz [Odinstalowanie](../installation/kubernetes.html#uninstalling)
+
+### Playbooki korzystające z ról lub kolekcji z woluminu
+
+W Dockerze każde zadanie dostaje role i kolekcje woluminu, w `/etc/ansible/roles` i `/etc/ansible/collections`. W Kubernetesie pod
+zadania montuje tylko to, co wymienia [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image), więc
+playbook, który ich używa, zawodzi.
+
+Zamontuj oba w podzie każdego zadania, tylko do odczytu, w swoim pliku wartości:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /app/dist/persistent/ansible/roles          # w kontenerze RTE
+          mountPath: /etc/ansible/roles                     # w podzie każdego zadania
+        - path: /app/dist/persistent/ansible/collections
+          mountPath: /etc/ansible/collections
+```
+
+Ścieżka musi najpierw istnieć na woluminie, inaczej Kubernetes tworzy pusty folder roota: jako `ansible.cfg` psuje każde zadanie.
 
 ---
 

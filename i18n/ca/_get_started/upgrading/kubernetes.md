@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Actualització
 nav_order: 4
-translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
+translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
 ---
 
 # Kubernetes
@@ -62,6 +62,27 @@ El chart 7.9.0 executa l'RTE com a [RTE Runner](../rte/runner/) en Go, cada tasc
 * Fitxers del playbook al volum compartit: al seu repositori o a `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` manté l'RTE de Node, cada tasca al seu contenidor com abans
 * `keepOnUninstall` conserva els volums i les claus amb `helm uninstall`, consulta [Desinstal·lació](../installation/kubernetes.html#uninstalling)
+
+### Playbooks que fan servir rols o col·leccions del volum
+
+A Docker cada tasca rep els rols i les col·leccions del volum, a `/etc/ansible/roles` i `/etc/ansible/collections`. A Kubernetes el pod
+d'una tasca només munta el que indica [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image), i un
+playbook que els usa falla.
+
+Munta'ls al pod de cada tasca, només de lectura, al teu fitxer de valors:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /app/dist/persistent/ansible/roles          # al contenidor de l'RTE
+          mountPath: /etc/ansible/roles                     # al pod de cada tasca
+        - path: /app/dist/persistent/ansible/collections
+          mountPath: /etc/ansible/collections
+```
+
+Un camí ha d'existir abans al volum, o Kubernetes hi crea una carpeta buida de root: com a `ansible.cfg`, trenca totes les tasques.
 
 ---
 

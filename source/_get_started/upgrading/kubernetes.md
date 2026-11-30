@@ -62,6 +62,27 @@ Chart 7.9.0 runs the RTE as the [RTE Runner](../rte/runner/) in Go, each job in 
 * `containers.rte.podPerJob.enabled: false` keeps the Node RTE, every job in its container as before
 * `keepOnUninstall` keeps the volumes and the keys on `helm uninstall`, see [Uninstalling](../installation/kubernetes.html#uninstalling)
 
+### Playbooks that use roles or collections from the volume
+
+On Docker every job gets the volume's shared roles and collections, at `/etc/ansible/roles` and `/etc/ansible/collections`. On
+Kubernetes a job's pod mounts only what [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image)
+lists, so a playbook using them fails.
+
+Mount both into every job's pod, read-only, in your values file:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /app/dist/persistent/ansible/roles          # in the RTE container
+          mountPath: /etc/ansible/roles                     # in each job's pod
+        - path: /app/dist/persistent/ansible/collections
+          mountPath: /etc/ansible/collections
+```
+
+A path must exist on the volume first, or Kubernetes makes it an empty root-owned folder: as `ansible.cfg`, that breaks every job.
+
 ---
 
 ## 1. Find the new chart version

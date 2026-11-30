@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Upgraden
 nav_order: 4
-translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
+translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
 ---
 
 # Kubernetes
@@ -62,6 +62,27 @@ Chart 7.9.0 draait de RTE als [RTE Runner](../rte/runner/) in Go, elke job in ee
 * Playbookbestanden op het gedeelde volume horen in de repository of in `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` houdt de Node-RTE, elke job in zijn container zoals voorheen
 * `keepOnUninstall` houdt de volumes en de sleutels bij `helm uninstall`, zie [Deïnstalleren](../installation/kubernetes.html#uninstalling)
+
+### Playbooks die rollen of collections van het volume gebruiken
+
+Op Docker krijgt elke job de rollen en collections van het volume, op `/etc/ansible/roles` en `/etc/ansible/collections`. Op Kubernetes
+koppelt de pod van een job alleen wat [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image)
+noemt: een playbook dat ze gebruikt faalt.
+
+Koppel beide alleen-lezen in de pod van elke job, in je valuesbestand:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /app/dist/persistent/ansible/roles          # in de RTE-container
+          mountPath: /etc/ansible/roles                     # in de pod van elke job
+        - path: /app/dist/persistent/ansible/collections
+          mountPath: /etc/ansible/collections
+```
+
+Een pad moet eerst op het volume bestaan, anders maakt Kubernetes een lege map van root: als `ansible.cfg` breekt die elke job.
 
 ---
 

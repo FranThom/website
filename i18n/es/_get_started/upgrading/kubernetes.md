@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Actualizar
 nav_order: 4
-translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
+translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
 ---
 
 # Kubernetes
@@ -62,6 +62,27 @@ El chart 7.9.0 ejecuta el RTE como [RTE Runner](../rte/runner/) en Go, cada trab
 * Archivos del playbook en el volumen compartido: en su repositorio o en `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` mantiene el RTE de Node, cada trabajo en su contenedor como antes
 * `keepOnUninstall` conserva los volúmenes y las claves en `helm uninstall`, consulta [Desinstalación](../installation/kubernetes.html#uninstalling)
+
+### Playbooks que usan roles o colecciones del volumen
+
+En Docker cada trabajo recibe los roles y colecciones del volumen, en `/etc/ansible/roles` y `/etc/ansible/collections`. En Kubernetes
+el pod de un trabajo solo monta lo que lista
+[`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image), y un playbook que los usa falla.
+
+Móntalos en el pod de cada trabajo, de solo lectura, en tu archivo de valores:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /app/dist/persistent/ansible/roles          # en el contenedor del RTE
+          mountPath: /etc/ansible/roles                     # en el pod de cada trabajo
+        - path: /app/dist/persistent/ansible/collections
+          mountPath: /etc/ansible/collections
+```
+
+Una ruta debe existir antes en el volumen, o Kubernetes crea una carpeta vacía de root: como `ansible.cfg`, rompe todos los trabajos.
 
 ---
 

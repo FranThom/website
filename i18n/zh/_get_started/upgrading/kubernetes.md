@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: 升级
 nav_order: 4
-translated_from: 41cc2074e12385d0666bf43ea5bf6faa3c23898d
+translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
 ---
 
 # Kubernetes
@@ -62,6 +62,25 @@ chart 7.9.0 以 Go 编写的 [RTE Runner](../rte/runner/) 运行 RTE，每个作
 * playbook 从共享卷读取的文件须放入其仓库，或列在 `containers.rte.podPerJob.mounts` 中
 * `containers.rte.podPerJob.enabled: false` 保留 Node 的 RTE，每个作业像以前一样在其容器中运行
 * `keepOnUninstall` 在 `helm uninstall` 时保留卷和密钥，参见 [卸载](../installation/kubernetes.html#uninstalling)
+
+### 使用卷中角色或集合的 playbook
+
+在 Docker 上，每个作业都会在 `/etc/ansible/roles` 和 `/etc/ansible/collections` 获得卷中共享的角色和集合。在 Kubernetes 上，作业的 pod 只挂载 [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image) 列出的路径，因此使用它们的 playbook 会失败。
+
+在 values 文件中把两者以只读方式挂载到每个作业的 pod：
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      mounts:
+        - path: /app/dist/persistent/ansible/roles          # 在 RTE 容器中
+          mountPath: /etc/ansible/roles                     # 在每个作业的 pod 中
+        - path: /app/dist/persistent/ansible/collections
+          mountPath: /etc/ansible/collections
+```
+
+路径须先在卷上存在，否则 Kubernetes 会建一个属于 root 的空文件夹：若是 `ansible.cfg`，每个作业都会失败。
 
 ---
 
