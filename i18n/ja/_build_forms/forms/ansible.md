@@ -3,7 +3,7 @@ layout: default
 title: Ansible フォーム
 parent: フォーム
 nav_order: 2
-translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
+translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
 ---
 
 # Ansible フォーム
@@ -46,8 +46,9 @@ translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
 リポジトリを名前で指定する必要がありません。どのリポジトリにもないフォーム (ローカルのフォームフォルダー) では使えず、起動は拒否されます。
 [フォームがあるリポジトリ](../repositories/ansible-layout.html#the-repository-the-form-is-in) を参照してください。
 
-7.8.0 からは、playbook は起動したフォームの名前を extravar `__formname__` として受け取るため、複数のフォームで共有している playbook でも、
-どのフォームから起動されたかを判別できます。この名前は予約されており、フォームのフィールドには使えません。
+7.9.0 からは、playbook は起動したフォームの名前を `__ansibleforms__.form.name` として受け取るため、複数のフォームで共有している
+playbook でも、どのフォームから起動されたかを判別できます。 `__ansibleforms__` にほかに何が入っているかは
+[AnsibleForms 情報](../faq.html#ansibleforms-info) を参照してください。この名前は予約されており、フォームのフィールドには使えません。
 
 ---
 

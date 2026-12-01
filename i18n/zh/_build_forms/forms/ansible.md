@@ -3,7 +3,7 @@ layout: default
 title: Ansible 表单
 parent: 表单
 nav_order: 2
-translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
+translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
 ---
 
 # Ansible 表单
@@ -44,8 +44,8 @@ translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
 `playbookRepository: __self__` 指向读取表单本身的仓库，因此与 playbook 放在一起的表单无需指定其仓库。
 不在任何仓库中的表单（本地表单文件夹）不能使用它：其运行会被拒绝。参见[表单所在的仓库](../repositories/ansible-layout.html#the-repository-the-form-is-in)。
 
-自 7.8.0 起，playbook 会把启动它的表单的名称作为额外变量 `__formname__` 接收，因此由多个表单共用的 playbook 可以知道自己是从哪个表单启动的。
-它是保留名称：表单的任何字段都不能取这个名称。
+自 7.9.0 起，playbook 会把启动它的表单的名称作为 `__ansibleforms__.form.name` 接收，因此由多个表单共用的 playbook 可以知道自己是从哪个表单启动的。
+`__ansibleforms__` 中还包含哪些内容，请参见 [AnsibleForms info](../faq.html#ansibleforms-info)。它是保留名称：表单的任何字段都不能取这个名称。
 
 ---
 

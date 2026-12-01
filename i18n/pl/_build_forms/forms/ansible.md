@@ -3,7 +3,7 @@ layout: default
 title: Formularze Ansible
 parent: Formularze
 nav_order: 2
-translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
+translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
 ---
 
 # Formularze Ansible
@@ -46,8 +46,10 @@ z katalogu głównego), jak wcześniej. Z nim playbook działa z katalogu głów
 swoim playbookiem nigdy nie podaje nazwy repozytorium. Formularz spoza repozytoriów (z lokalnego folderu formularzy) nie może
 go użyć: jego uruchomienie jest odrzucane. Zobacz [Repozytorium, w którym jest formularz](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-Od wersji 7.8.0 playbook otrzymuje nazwę formularza, który go uruchomił, jako extravar `__formname__`, więc playbook współdzielony
-przez kilka formularzy może rozpoznać, z którego został uruchomiony. Nazwa jest zarezerwowana: żadne pole formularza nie może jej przyjąć.
+Od wersji 7.9.0 playbook otrzymuje nazwę formularza, który go uruchomił, jako `__ansibleforms__.form.name`, więc playbook
+współdzielony przez kilka formularzy może rozpoznać, z którego został uruchomiony. Zobacz
+[Informacje o AnsibleForms](../faq.html#ansibleforms-info), aby dowiedzieć się, co jeszcze zawiera `__ansibleforms__`. Nazwa
+jest zarezerwowana: żadne pole formularza nie może jej przyjąć.
 
 ---
 

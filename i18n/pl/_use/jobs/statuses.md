@@ -3,7 +3,7 @@ layout: default
 title: Stany i typy
 parent: Zadania
 nav_order: 1
-translated_from: de3ae8ab9d1bd42e3d78336c40b963276b936ff4
+translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
 ---
 
 # Stany i typy
@@ -51,7 +51,7 @@ jeden z dwóch sposobów:
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -71,7 +71,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms przekazuje `__jobid__` w extravars, więc playbook może zbudować ścieżkę pliku. Gdy playbook robi jedno i drugie,
+AnsibleForms przekazuje id zadania w extravars (`__ansibleforms__.job.id`), więc playbook może zbudować ścieżkę pliku. Gdy playbook robi jedno i drugie,
 wygrywa plik.
 
 * Tylko playbook, który **zakończył się powodzeniem**, może zakończyć się jako Wymaga uwagi: nieudane zadanie pozostaje `failed`,

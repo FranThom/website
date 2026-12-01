@@ -3,7 +3,7 @@ layout: default
 title: 状态和类型
 parent: 作业
 nav_order: 1
-translated_from: de3ae8ab9d1bd42e3d78336c40b963276b936ff4
+translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
 ---
 
 # 状态和类型
@@ -50,7 +50,7 @@ AnsibleForms 会为作业设置以下状态。列表中每种状态都显示为�
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -70,7 +70,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms 会在 extravars 中传递 `__jobid__` ，因此 playbook 可以构建该文件的路径。如果 playbook 两种方式都用了，以文件为准。
+AnsibleForms 会在 extravars 中传递作业 ID（`__ansibleforms__.job.id`），因此 playbook 可以构建该文件的路径。如果 playbook 两种方式都用了，以文件为准。
 
 * 只有**成功**的 playbook 才能以需要关注结束：失败的作业仍为 `failed` ，已中止的作业仍为 `aborted` ，无论文件中写了什么
 * 无效的文件（没有消息、其他状态、损坏的 YAML）会被忽略：作业仍为成功，其输出会在一行 `[WARNING]` 中说明原因

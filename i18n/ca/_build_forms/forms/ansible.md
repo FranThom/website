@@ -3,7 +3,7 @@ layout: default
 title: Formularis d'Ansible
 parent: Formularis
 nav_order: 2
-translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
+translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
 ---
 
 # Formularis d'Ansible
@@ -46,8 +46,10 @@ l'arrel (`playbooks/site.yml`). L'estructura i un exemple complet són a [Un rep
 desat amb el seu playbook no indica mai el seu repositori. Un formulari que no és a cap repositori (la carpeta local de
 formularis) no el pot fer servir: el seu llançament es rebutja. Vegeu [El repositori on és el formulari](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-Des de la 7.8.0 el playbook rep el nom del formulari que l'ha iniciat com a extravar `__formname__`, de manera que un playbook compartit
-per diversos formularis pot saber des de quin s'ha llançat. És reservat: cap camp d'un formulari pot tenir aquest nom.
+Des de la 7.9.0 el playbook rep el nom del formulari que l'ha iniciat com a `__ansibleforms__.form.name`, de manera que un playbook
+compartit per diversos formularis pot saber des de quin s'ha llançat. Consulta
+[Informació d'AnsibleForms](../faq.html#ansibleforms-info) per veure què més conté `__ansibleforms__`. És reservat: cap
+camp d'un formulari pot tenir aquest nom.
 
 ---
 

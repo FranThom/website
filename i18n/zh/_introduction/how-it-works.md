@@ -2,7 +2,7 @@
 layout: default
 title: 工作原理
 nav_order: 2
-translated_from: d31e5c658e863a4ef13b944e2c9df3c1e83c6306
+translated_from: b3bbd7bf7c18bbf253511be409e703858911619e
 ---
 
 # 工作原理
@@ -158,7 +158,7 @@ YAML 文件读取表单，自身不运行任何东西：它把每个作业交给
 1. **加载**：服务器只发送用户的 [角色](config/roles.html) 所允许的表单，并对服务器端表达式求值
 2. **提交**：浏览器把字段值转换为 extravars，并发送到 `POST /api/v2/job`
 3. **检查**：服务器按用户的角色重新加载表单，在开启 [运行验证](launch-validation/) 时检查这些值
-4. **记录**：作业以 `running` 状态存储，其 ID 以 `__jobid__`、表单名称以 `__formname__` 添加到 extravars 中
+4. **记录**：作业以 `running` 状态存储，AnsibleForms 告诉 playbook 的作业信息（其 ID、表单、用户、版本）以 `__ansibleforms__` 添加到 extravars 中
 5. **审批**：带有 [`approval`](forms/approval.html) 点的表单会等待审批人接受该作业
 6. **凭据**：对于 playbook，由应用（而不是 RTE）从数据库或 [密钥库](secret-stores/) 读取表单的凭据
 7. **运行**：作业交给其运行器，即表单用 `runner:` 指定的运行器或其类型的默认运行器。对于 playbook，应用通过 RTE 的 WebSocket

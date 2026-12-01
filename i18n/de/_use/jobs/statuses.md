@@ -3,7 +3,7 @@ layout: default
 title: Status und Typen
 parent: Jobs
 nav_order: 1
-translated_from: de3ae8ab9d1bd42e3d78336c40b963276b936ff4
+translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
 ---
 
 # Status und Typen
@@ -51,7 +51,7 @@ offen ist. Das Playbook teilt das auf eine von zwei Arten mit:
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -71,7 +71,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms übergibt `__jobid__` in den Extravars, sodass das Playbook den Pfad der Datei bilden kann. Tut ein Playbook beides,
+AnsibleForms übergibt die Job-ID in den Extravars (`__ansibleforms__.job.id`), sodass das Playbook den Pfad der Datei bilden kann. Tut ein Playbook beides,
 gewinnt die Datei.
 
 * Nur ein **erfolgreiches** Playbook kann als Erfordert Aufmerksamkeit enden: Ein fehlgeschlagener Job bleibt `failed` und ein

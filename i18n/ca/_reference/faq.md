@@ -2,7 +2,7 @@
 layout: default
 title: PMF
 nav_order: 2
-translated_from: 70c0b4f7aea16e027394738d375903b4f5dd92f3
+translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
 ---
 
 # Preguntes més freqüents
@@ -105,11 +105,11 @@ El fitxer de registre s'ha d'escriure en aquesta ruta:
 <playbook_dir>/.joblogs/job_log_<jobid>.log
 ```
 
-**AnsibleForms passa `__jobid__` automàticament**, així que pots construir la ruta al teu playbook sense cap configuració addicional:
+**AnsibleForms passa l'id de la tasca automàticament** (`__ansibleforms__.job.id`), així que pots construir la ruta al teu playbook sense cap configuració addicional:
 
 {% raw %}
 ```yaml
-job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __jobid__ }}.log"
+job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __ansibleforms__.job.id }}.log"
 ```
 {% endraw %}
 
@@ -127,17 +127,58 @@ Els codis d'escapament ANSI estàndard (per exemple, `\033[92m` per al verd i `\
 **Cas d'ús típic:**  
 Un mòdul d'Ansible personalitzat en Python que fa una llarga seqüència de crides a API o d'operacions de dades (per exemple, un workflow de DR amb SnapMirror) pot afegir una línia per pas al fitxer de registre. Un operador que segueix la tasca a AnsibleForms veu aleshores el progrés en directe a la secció Fitxer de registre mentre la pàgina de la tasca la segueix.
 
+### Informació d'AnsibleForms
+
+El que AnsibleForms diu al playbook sobre la tasca.
+
+Des de la 7.9.0 cada tasca rep `__ansibleforms__` a les seves extravars; no cal cap configuració. El servidor sempre el construeix
+ell mateix: un valor amb aquest nom al formulari, a la petició o a les extra vars d'una programació es substitueix.
+
+{% raw %}
+```yaml
+__ansibleforms__:
+  version: 7.9.0            # the AnsibleForms running the job
+  form:
+    name: Create VM         # the form that started it
+    repository: forms-ops   # the forms repository it is in ; null : none
+  job:
+    id: 1234
+    parent_id: 1200         # the multistep or workflow job of a step ; null otherwise
+    step: Create disk       # the step's name ; null otherwise
+    launch: form            # form, stored, schedule, relaunch, mcp or step
+  user:                     # who launched it (see Userinfo) ; left out under none
+    username: jane.doe
+    # ...
+```
+
+```yaml
+- ansible.builtin.debug:
+    msg: "Job {{ __ansibleforms__.job.id }} of form {{ __ansibleforms__.form.name }} on AnsibleForms {{ __ansibleforms__.version }}"
+```
+{% endraw %}
+
+`job.launch` indica com s'ha iniciat la tasca: `form` (llançada des del formulari), `stored` (des d'una tasca desada), `schedule`,
+`relaunch`, `mcp` (per un assistent d'IA a través del servidor MCP) o `step` (un pas d'un multistep o d'un workflow, que rep
+el formulari i l'usuari del seu pare).
+
 ### Jobid
 
 Passar l'ID de la tasca actual.
 
-AnsibleForms envia automàticament l'ID de la tasca actual a les extravars com a `__jobid__`; no cal cap configuració.
+AnsibleForms envia automàticament l'ID de la tasca actual a les extravars com a `__ansibleforms__.job.id`; no cal cap configuració.
+
+{: .note }
+> `__jobid__` encara s'envia i està obsolet: llegeix `__ansibleforms__.job.id`.
 
 ### Informació de l'usuari
 
 Passar l'usuari actual.
 
-AnsibleForms envia automàticament la informació de l'usuari a les extravars com a `ansibleforms_user`; no cal cap configuració.
+AnsibleForms envia automàticament la informació de l'usuari a les extravars com a `__ansibleforms__.user`; no cal cap configuració.
+Un rellançament conserva l'usuari que va enviar la tasca.
+
+{: .note }
+> `ansibleforms_user` encara s'envia i està obsolet: llegeix `__ansibleforms__.user`.
 
 Pots triar quanta s'envia. `EXTRAVARS_USER_FIELDS` accepta una llista de claus de primer nivell separades per comes
 (`username,email,type`), o `none` per no enviar res; un formulari la pot substituir amb la seva pròpia propietat `userExtravars`.
@@ -883,21 +924,22 @@ La identitat de l'usuari està disponible tant al frontend com al backend a cada
 A cada enviament d'un formulari, AnsibleForms injecta automàticament la identitat completa de l'usuari actual a les extravars que s'envien a Ansible:
 
 ```yaml
-ansibleforms_user:
-  username: jane.doe
-  groups:
-    - local/admins
-    - ldap/network-team
-  roles:
-    - admin
-    - operators
-  options:
-    showLogs: true
-    allowJobRelaunch: true
-    # ...all resolved role options
+__ansibleforms__:
+  user:
+    username: jane.doe
+    groups:
+      - local/admins
+      - ldap/network-team
+    roles:
+      - admin
+      - operators
+    options:
+      showLogs: true
+      allowJobRelaunch: true
+      # ...all resolved role options
 ```
 
-El teu playbook o qualsevol mòdul d'Ansible personalitzat pot, per tant, fer servir `ansibleforms_user` directament per a decisions detallades, per exemple per permetre només a certs grups modificar l'inventari de producció, o per escriure una traça d'auditoria amb el nom d'usuari de qui l'envia.
+El teu playbook o qualsevol mòdul d'Ansible personalitzat pot, per tant, fer servir `__ansibleforms__.user` directament per a decisions detallades, per exemple per permetre només a certs grups modificar l'inventari de producció, o per escriure una traça d'auditoria amb el nom d'usuari de qui l'envia.
 
 Al **frontend**, el mateix objecte està disponible a través del camp especial `__user__`:
 
@@ -925,14 +967,15 @@ fields:
 La identitat de l'usuari admet patrons com els següents:
 
 - **Creuar dades amb un fitxer de configuració RBAC o una base de dades**: carrega un fitxer YAML o JSON (amb `fn.fnReadYamlFile` o una expressió) que relacioni grups amb recursos permesos, i després filtra per `$(__user__.groups)`
-- **Traça d'auditoria**: passa `ansibleforms_user.username` com a variable extra per registrar qui ha llançat la tasca
+- **Traça d'auditoria**: passa `__ansibleforms__.user.username` com a variable extra per registrar qui ha llançat la tasca
 - **Valors de camp dinàmics**: mostra un conjunt diferent d'opcions d'enum, emplena camps per avançat o oculta seccions segons els grups o els rols de l'usuari
-- **Autorització al costat del playbook**: comprova que `ansibleforms_user.groups` conté un grup obligatori abans que el playbook continuï, com a comprovació de defensa en profunditat independent de la llista `roles` del formulari
+- **Autorització al costat del playbook**: comprova que `__ansibleforms__.user.groups` conté un grup obligatori abans que el playbook continuï, com a comprovació de defensa en profunditat independent de la llista `roles` del formulari
 
 {: .note }
 > L'objecte anterior és el que s'envia per defecte. Si la instància defineix `EXTRAVARS_USER_FIELDS`,
 > o el formulari defineix `userExtravars`, només s'envien les claus que s'hi indiquen, així que un playbook que
-> comprova `ansibleforms_user.groups` necessita que `groups` en sigui una. El camp `__user__`
+> comprova `__ansibleforms__.user.groups` necessita que `groups` en sigui una. Abans de la 7.9.0 l'objecte és `ansibleforms_user`, que encara s'envia i està obsolet.
+> El camp `__user__`
 > del frontend ve del token d'inici de sessió i cap d'aquests paràmetres no el retalla mai.
 
 ---

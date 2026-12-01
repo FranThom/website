@@ -49,7 +49,7 @@ broken automation or a `success` that hides what is left. The playbook says so i
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -69,7 +69,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms passes `__jobid__` in the extravars, so the playbook can build the file's path. The file wins when a playbook
+AnsibleForms passes the job id in the extravars (`__ansibleforms__.job.id`), so the playbook can build the file's path. The file wins when a playbook
 does both.
 
 * Only a playbook that **succeeded** can end as Needs attention: a failed job stays `failed` and an aborted one `aborted`,

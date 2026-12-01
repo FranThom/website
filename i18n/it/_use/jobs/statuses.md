@@ -3,7 +3,7 @@ layout: default
 title: Stati e tipi
 parent: Job
 nav_order: 1
-translated_from: de3ae8ab9d1bd42e3d78336c40b963276b936ff4
+translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
 ---
 
 # Stati e tipi
@@ -50,7 +50,7 @@ sembra un'automazione guasta o di un `success` che nasconde ciò che resta da fa
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -70,7 +70,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms passa `__jobid__` nelle extravars, così il playbook può costruire il percorso del file. Il file prevale quando un
+AnsibleForms passa l'id del job nelle extravars (`__ansibleforms__.job.id`), così il playbook può costruire il percorso del file. Il file prevale quando un
 playbook fa entrambe le cose.
 
 * Solo un playbook **riuscito** può terminare come Richiede attenzione: un job fallito resta `failed` e uno interrotto `aborted`,

@@ -3,7 +3,7 @@ layout: default
 title: Ansible-Formulare
 parent: Formulare
 nav_order: 2
-translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
+translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
 ---
 
 # Ansible-Formulare
@@ -46,8 +46,10 @@ sodass dessen `ansible.cfg`, `roles/` und relative Inventarpfade gelten, und `pl
 seinem Playbook liegt, sein Repository nie nennt. Ein Formular in keinem Repository (dem lokalen Formularordner) kann es nicht
 verwenden: sein Start wird abgelehnt. Siehe [Das Repository, in dem das Formular liegt](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-Seit 7.8.0 erhält das Playbook den Namen des Formulars, das es gestartet hat, als Extravar `__formname__`, sodass ein Playbook, das mehrere
-Formulare gemeinsam nutzen, erkennen kann, von welchem es gestartet wurde. Der Name ist reserviert: Kein Feld eines Formulars darf ihn tragen.
+Seit 7.9.0 erhält das Playbook den Namen des Formulars, das es gestartet hat, als `__ansibleforms__.form.name`, sodass ein
+Playbook, das mehrere Formulare gemeinsam nutzen, erkennen kann, von welchem es gestartet wurde. Was `__ansibleforms__` sonst
+noch enthält, steht unter [AnsibleForms-Info](../faq.html#ansibleforms-info). Der Name ist reserviert: Kein Feld eines
+Formulars darf ihn tragen.
 
 ---
 

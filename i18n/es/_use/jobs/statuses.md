@@ -3,7 +3,7 @@ layout: default
 title: Estados y tipos
 parent: Trabajos
 nav_order: 1
-translated_from: de3ae8ab9d1bd42e3d78336c40b963276b936ff4
+translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
 ---
 
 # Estados y tipos
@@ -51,7 +51,7 @@ formas:
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -71,7 +71,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms pasa `__jobid__` en las extravars, para que el playbook pueda construir la ruta del archivo. El archivo gana cuando
+AnsibleForms pasa el id del trabajo en las extravars (`__ansibleforms__.job.id`), para que el playbook pueda construir la ruta del archivo. El archivo gana cuando
 un playbook hace ambas cosas.
 
 * Solo un playbook que **terminó correctamente** puede terminar como Requiere atención: un trabajo fallido sigue `failed` y uno

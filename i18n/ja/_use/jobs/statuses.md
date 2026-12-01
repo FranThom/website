@@ -3,7 +3,7 @@ layout: default
 title: ステータスと種類
 parent: ジョブ
 nav_order: 1
-translated_from: de3ae8ab9d1bd42e3d78336c40b963276b936ff4
+translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
 ---
 
 # ステータスと種類
@@ -50,7 +50,7 @@ AnsibleForms はジョブに次のステータスを設定します。一覧で�
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -70,7 +70,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms は extravars で `__jobid__` を渡すため、playbook はファイルのパスを組み立てられます。playbook が両方を行った場合は
+AnsibleForms は extravars でジョブ ID (`__ansibleforms__.job.id`) を渡すため、playbook はファイルのパスを組み立てられます。playbook が両方を行った場合は
 ファイルが優先されます。
 
 * **成功した** playbook だけが要対応で終了できます。失敗したジョブは `failed` のまま、中止したジョブは `aborted` のままで、

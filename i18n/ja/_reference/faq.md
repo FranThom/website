@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 70c0b4f7aea16e027394738d375903b4f5dd92f3
+translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
 ---
 
 # よくある質問
@@ -105,11 +105,11 @@ AnsibleForms は、Ansible の出力と並べて **ジョブ専用のログフ�
 <playbook_dir>/.joblogs/job_log_<jobid>.log
 ```
 
-**AnsibleForms は `__jobid__` を自動的に渡す** ため、追加の設定なしでプレイブック内でパスを組み立てられます。
+**AnsibleForms はジョブ ID を自動的に渡す** (`__ansibleforms__.job.id`) ため、追加の設定なしでプレイブック内でパスを組み立てられます。
 
 {% raw %}
 ```yaml
-job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __jobid__ }}.log"
+job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __ansibleforms__.job.id }}.log"
 ```
 {% endraw %}
 
@@ -127,17 +127,58 @@ RTE は、プレイブックが終了して最後の内容がジョブに保存�
 **典型的な使い方:**  
 API 呼び出しやデータ操作を長く続けて実行するカスタムの Python Ansible モジュール（たとえば SnapMirror の DR ワークフロー）は、ステップごとに 1 行をログファイルに追記できます。AnsibleForms でジョブを見ているオペレーターには、ジョブのページがジョブを追跡するにつれて、ログファイルのセクションに進捗がライブで表示されます。
 
+### AnsibleForms 情報
+
+AnsibleForms がジョブについてプレイブックに伝える内容。
+
+7.9.0 からは、すべてのジョブの extravars に `__ansibleforms__` が入ります。設定は必要ありません。サーバーは常にこれを
+自分で組み立てます。フォーム、リクエスト、またはスケジュールの extra vars にある同じ名前の値は置き換えられます。
+
+{% raw %}
+```yaml
+__ansibleforms__:
+  version: 7.9.0            # the AnsibleForms running the job
+  form:
+    name: Create VM         # the form that started it
+    repository: forms-ops   # the forms repository it is in ; null : none
+  job:
+    id: 1234
+    parent_id: 1200         # the multistep or workflow job of a step ; null otherwise
+    step: Create disk       # the step's name ; null otherwise
+    launch: form            # form, stored, schedule, relaunch, mcp or step
+  user:                     # who launched it (see Userinfo) ; left out under none
+    username: jane.doe
+    # ...
+```
+
+```yaml
+- ansible.builtin.debug:
+    msg: "Job {{ __ansibleforms__.job.id }} of form {{ __ansibleforms__.form.name }} on AnsibleForms {{ __ansibleforms__.version }}"
+```
+{% endraw %}
+
+`job.launch` はジョブがどのように開始されたかを示します： `form` (フォームから起動)、 `stored` (保存済みジョブから)、 `schedule` 、
+`relaunch` 、 `mcp` (AI アシスタントが MCP サーバー経由で起動) 、または `step` (マルチステップやワークフローのステップで、
+親のフォームとユーザーを引き継ぎます)。
+
 ### Jobid
 
 現在のジョブ ID を渡します。
 
-AnsibleForms は、現在のジョブ ID を extravars の `__jobid__` として自動的に送ります。設定は必要ありません。
+AnsibleForms は、現在のジョブ ID を extravars の `__ansibleforms__.job.id` として自動的に送ります。設定は必要ありません。
+
+{: .note }
+> `__jobid__` は引き続き送られますが非推奨です。 `__ansibleforms__.job.id` を読んでください。
 
 ### ユーザー情報
 
 現在のユーザーを渡します。
 
-AnsibleForms は、ユーザーの情報を extravars の `ansibleforms_user` として自動的に送ります。設定は必要ありません。
+AnsibleForms は、ユーザーの情報を extravars の `__ansibleforms__.user` として自動的に送ります。設定は必要ありません。
+再実行しても、ジョブを送信したユーザーが保持されます。
+
+{: .note }
+> `ansibleforms_user` は引き続き送られますが非推奨です。 `__ansibleforms__.user` を読んでください。
 
 送る量は選べます。 `EXTRAVARS_USER_FIELDS` には最上位のキーのカンマ区切りのリスト（ `username,email,type` ）、
 または何も送らない場合は `none` を指定します。フォームでは独自の `userExtravars` プロパティでこれを上書きできます。
@@ -882,21 +923,22 @@ constants:
 フォームが送信されるたびに、AnsibleForms は現在のユーザーの完全な ID を、Ansible に送る extravars に自動的に入れます。
 
 ```yaml
-ansibleforms_user:
-  username: jane.doe
-  groups:
-    - local/admins
-    - ldap/network-team
-  roles:
-    - admin
-    - operators
-  options:
-    showLogs: true
-    allowJobRelaunch: true
-    # ...all resolved role options
+__ansibleforms__:
+  user:
+    username: jane.doe
+    groups:
+      - local/admins
+      - ldap/network-team
+    roles:
+      - admin
+      - operators
+    options:
+      showLogs: true
+      allowJobRelaunch: true
+      # ...all resolved role options
 ```
 
-そのため、プレイブックや任意のカスタム Ansible モジュールは、 `ansibleforms_user` を直接使って細かな判断ができます。たとえば、本番のインベントリの変更を特定のグループだけに許可したり、送信者のユーザー名で監査証跡を書き込んだりできます。
+そのため、プレイブックや任意のカスタム Ansible モジュールは、 `__ansibleforms__.user` を直接使って細かな判断ができます。たとえば、本番のインベントリの変更を特定のグループだけに許可したり、送信者のユーザー名で監査証跡を書き込んだりできます。
 
 **フロントエンド** では、同じオブジェクトを特別なフィールド `__user__` で利用できます。
 
@@ -924,14 +966,15 @@ fields:
 ユーザーの ID を使うと、次のようなパターンを実現できます。
 
 - **RBAC の設定ファイルやデータベースとの照合** : グループと許可されたリソースを対応付ける YAML や JSON のファイルを（ `fn.fnReadYamlFile` や式で）読み込み、 `$(__user__.groups)` で絞り込みます
-- **監査証跡** : `ansibleforms_user.username` を追加変数として渡し、誰がジョブを実行したかを記録します
+- **監査証跡** : `__ansibleforms__.user.username` を追加変数として渡し、誰がジョブを実行したかを記録します
 - **動的なフィールドの値** : ユーザーのグループやロールに応じて、異なる enum の選択肢を示したり、フィールドに値を入れたり、セクションを非表示にしたりします
-- **プレイブック側での認可** : フォームの `roles` リストとは独立した多層防御のチェックとして、プレイブックが処理を進める前に `ansibleforms_user.groups` に必要なグループが含まれていることを確認します
+- **プレイブック側での認可** : フォームの `roles` リストとは独立した多層防御のチェックとして、プレイブックが処理を進める前に `__ansibleforms__.user.groups` に必要なグループが含まれていることを確認します
 
 {: .note }
 > 上のオブジェクトは既定で送られるものです。インスタンスで `EXTRAVARS_USER_FIELDS` が設定されている場合、
 > またはフォームで `userExtravars` が設定されている場合は、そこで指定したキーだけが送られます。そのため、
-> `ansibleforms_user.groups` を確認するプレイブックでは、 `groups` がその中に含まれている必要があります。フロントエンドの
+> `__ansibleforms__.user.groups` を確認するプレイブックでは、 `groups` がその中に含まれている必要があります。7.9.0 より前はこのオブジェクトは `ansibleforms_user` で、引き続き送られますが非推奨です。
+> フロントエンドの
 > `__user__` フィールドはログインのトークンから来るもので、どちらの設定によっても削られることはありません。
 
 ---

@@ -3,7 +3,7 @@ layout: default
 title: Estats i tipus
 parent: Tasques
 nav_order: 1
-translated_from: de3ae8ab9d1bd42e3d78336c40b963276b936ff4
+translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
 ---
 
 # Estats i tipus
@@ -51,7 +51,7 @@ dues maneres:
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -71,7 +71,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms passa `__jobid__` a les extravars, perquè el playbook pugui construir el camí del fitxer. El fitxer guanya quan un
+AnsibleForms passa l'id de la tasca a les extravars (`__ansibleforms__.job.id`), perquè el playbook pugui construir el camí del fitxer. El fitxer guanya quan un
 playbook fa totes dues coses.
 
 * Només un playbook que ha **acabat correctament** pot acabar com a Cal atenció: una tasca fallida es queda `failed` i una avortada

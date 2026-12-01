@@ -3,7 +3,7 @@ layout: default
 title: Estados e tipos
 parent: Tarefas
 nav_order: 1
-translated_from: de3ae8ab9d1bd42e3d78336c40b963276b936ff4
+translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
 ---
 
 # Estados e tipos
@@ -50,7 +50,7 @@ um passo manual, uma aplicação parcial), pode terminar a sua tarefa como **Req
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -70,7 +70,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-O AnsibleForms passa `__jobid__` nas extravars, para que o playbook possa construir o caminho do ficheiro. O ficheiro prevalece
+O AnsibleForms passa o ID da tarefa nas extravars (`__ansibleforms__.job.id`), para que o playbook possa construir o caminho do ficheiro. O ficheiro prevalece
 quando um playbook faz as duas coisas.
 
 * Só um playbook **bem-sucedido** pode terminar como Requer atenção: uma tarefa falhada fica `failed` e uma interrompida `aborted`,

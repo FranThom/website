@@ -3,7 +3,7 @@ layout: default
 title: Statussen en typen
 parent: Jobs
 nav_order: 1
-translated_from: de3ae8ab9d1bd42e3d78336c40b963276b936ff4
+translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
 ---
 
 # Statussen en typen
@@ -51,7 +51,7 @@ van twee manieren aan:
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -71,7 +71,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms geeft `__jobid__` mee in de extravars, zodat het playbook het pad van het bestand kan opbouwen. Het bestand wint als
+AnsibleForms geeft het job-id mee in de extravars (`__ansibleforms__.job.id`), zodat het playbook het pad van het bestand kan opbouwen. Het bestand wint als
 een playbook beide doet.
 
 * Alleen een playbook dat **geslaagd** is kan eindigen als Vraagt aandacht: een mislukte job blijft `failed` en een afgebroken

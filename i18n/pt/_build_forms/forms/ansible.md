@@ -3,7 +3,7 @@ layout: default
 title: Formulários de Ansible
 parent: Formulários
 nav_order: 2
-translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
+translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
 ---
 
 # Formulários de Ansible
@@ -46,8 +46,10 @@ A estrutura e um exemplo completo estão em [Um repositório na estrutura própr
 guardado com o seu playbook nunca indica o seu repositório. Um formulário que não está em nenhum repositório (a pasta local de
 formulários) não o pode usar: o seu início é recusado. Ver [O repositório em que está o formulário](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-Desde 7.8.0 o playbook recebe o nome do formulário que o iniciou como extravar `__formname__`, pelo que um playbook partilhado
-por vários formulários sabe a partir de qual foi lançado. É reservado: nenhum campo de um formulário pode ter esse nome.
+Desde 7.9.0 o playbook recebe o nome do formulário que o iniciou como `__ansibleforms__.form.name`, pelo que um playbook
+partilhado por vários formulários sabe a partir de qual foi lançado. Consulte
+[Informação do AnsibleForms](../faq.html#ansibleforms-info) para saber o que mais contém `__ansibleforms__`. É reservado:
+nenhum campo de um formulário pode ter esse nome.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Statuts et types
 parent: Jobs
 nav_order: 1
-translated_from: de3ae8ab9d1bd42e3d78336c40b963276b936ff4
+translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
 ---
 
 # Statuts et types
@@ -51,7 +51,7 @@ de l'une de deux façons :
 
 {% raw %}
 ```yaml
-# .joblogs/job_status_{{ __jobid__ }}.yml
+# .joblogs/job_status_{{ __ansibleforms__.job.id }}.yml
 status: attention        # or warning ; success leaves the job a success
 message: >               # required : one line
   Follow-up required: 3 items are waiting for operator approval.
@@ -71,7 +71,7 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms passe `__jobid__` dans les extravars, pour que le playbook puisse construire le chemin du fichier. Le fichier
+AnsibleForms passe l'id du job dans les extravars (`__ansibleforms__.job.id`), pour que le playbook puisse construire le chemin du fichier. Le fichier
 l'emporte quand un playbook fait les deux.
 
 * Seul un playbook qui a **réussi** peut se terminer en Requiert une attention : un job échoué reste `failed` et un job annulé

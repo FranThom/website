@@ -3,7 +3,7 @@ layout: default
 title: Formulaires Ansible
 parent: Formulaires
 nav_order: 2
-translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
+translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
 ---
 
 # Formulaires Ansible
@@ -46,8 +46,10 @@ La structure et un exemple complet sont dans [Un dépôt dans la structure propr
 avec son playbook ne nomme jamais son dépôt. Un formulaire qui n'est dans aucun dépôt (le dossier local des formulaires) ne
 peut pas l'utiliser : son lancement est refusé. Voir [Le dépôt où se trouve le formulaire](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-Depuis la 7.8.0, le playbook reçoit le nom du formulaire qui l'a lancé dans l'extravar `__formname__`, de sorte qu'un playbook partagé
-par plusieurs formulaires sait depuis lequel il a été lancé. Il est réservé : aucun champ d'un formulaire ne peut prendre ce nom.
+Depuis la 7.9.0, le playbook reçoit le nom du formulaire qui l'a lancé dans `__ansibleforms__.form.name`, de sorte qu'un
+playbook partagé par plusieurs formulaires sait depuis lequel il a été lancé. Voir
+[AnsibleForms info](../faq.html#ansibleforms-info) pour ce que `__ansibleforms__` contient d'autre. Il est réservé : aucun
+champ d'un formulaire ne peut prendre ce nom.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: Como funciona
 nav_order: 2
-translated_from: d31e5c658e863a4ef13b944e2c9df3c1e83c6306
+translated_from: b3bbd7bf7c18bbf253511be409e703858911619e
 ---
 
 # Como funciona
@@ -160,7 +160,7 @@ Um lançamento passa pelos mesmos passos, venha do navegador ou da [API REST](ap
 1. **Carregar** : o servidor envia apenas os formulários que as [funções](config/roles.html) do utilizador permitem, e avalia as expressões do servidor
 2. **Submeter** : o navegador transforma os valores dos campos em extravars e envia-os para `POST /api/v2/job`
 3. **Verificar** : o servidor volta a carregar o formulário para as funções do utilizador e, com a [validação do lançamento](launch-validation/) ativa, verifica os valores
-4. **Registar** : a tarefa é guardada com o estado `running`, e o seu ID é adicionado às extravars como `__jobid__`, e o nome do formulário como `__formname__`
+4. **Registar** : a tarefa é guardada com o estado `running`, e o que o AnsibleForms diz ao playbook sobre a tarefa (o seu ID, o formulário, o utilizador, a versão) é adicionado às extravars como `__ansibleforms__`
 5. **Aprovar** : um formulário com um ponto de [`approval`](forms/approval.html) espera até que um aprovador aceite a tarefa
 6. **Credenciais** : para um playbook, a aplicação (nunca o RTE) lê as credenciais do formulário a partir da base de dados ou de um [cofre de segredos](secret-stores/)
 7. **Executar** : a tarefa vai para o seu runner, aquele que o formulário indica com `runner:` ou o predefinido do seu tipo. Para um playbook, a aplicação envia a tarefa ao seu

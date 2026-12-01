@@ -3,7 +3,7 @@ layout: default
 title: Moduli Ansible
 parent: Moduli
 nav_order: 2
-translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
+translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
 ---
 
 # Moduli Ansible
@@ -46,8 +46,10 @@ struttura e un esempio completo sono in [Un repository nella struttura propria d
 playbook non indica mai il suo repository. Un modulo che non si trova in nessun repository (la cartella locale dei moduli) non
 può usarlo: il suo avvio viene rifiutato. Vedi [Il repository in cui si trova il modulo](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-Dalla 7.8.0 il playbook riceve il nome del modulo che lo ha avviato come extravar `__formname__`, così un playbook condiviso
-da più moduli può sapere da quale è stato lanciato. È riservato: nessun campo di un modulo può avere questo nome.
+Dalla 7.9.0 il playbook riceve il nome del modulo che lo ha avviato come `__ansibleforms__.form.name`, così un playbook
+condiviso da più moduli può sapere da quale è stato lanciato. Vedi
+[Informazioni su AnsibleForms](../faq.html#ansibleforms-info) per cos'altro contiene `__ansibleforms__`. È riservato:
+nessun campo di un modulo può avere questo nome.
 
 ---
 

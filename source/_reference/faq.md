@@ -104,11 +104,11 @@ The log file must be written to this path:
 <playbook_dir>/.joblogs/job_log_<jobid>.log
 ```
 
-**AnsibleForms passes `__jobid__` automatically**, so you can assemble the path in your playbook without any extra configuration:
+**AnsibleForms passes the job id automatically** (`__ansibleforms__.job.id`), so you can assemble the path in your playbook without any extra configuration:
 
 {% raw %}
 ```yaml
-job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __jobid__ }}.log"
+job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __ansibleforms__.job.id }}.log"
 ```
 {% endraw %}
 
@@ -126,17 +126,58 @@ Standard ANSI escape codes (for example, `\033[92m` for green and `\033[91m` for
 **Typical use case:**  
 A custom Python Ansible module that performs a long sequence of API calls or data operations (for example, a SnapMirror DR workflow) can append one line per step to the log file. An operator watching the job in AnsibleForms then sees live progress in the Log file section as the job page follows the job.
 
+### AnsibleForms info
+
+What AnsibleForms tells the playbook about the job.
+
+Since 7.9.0 every job gets `__ansibleforms__` in its extravars; no configuration is required. The server always builds it
+itself: a value with that name in the form, the request or a schedule's extra vars is replaced.
+
+{% raw %}
+```yaml
+__ansibleforms__:
+  version: 7.9.0            # the AnsibleForms running the job
+  form:
+    name: Create VM         # the form that started it
+    repository: forms-ops   # the forms repository it is in ; null : none
+  job:
+    id: 1234
+    parent_id: 1200         # the multistep or workflow job of a step ; null otherwise
+    step: Create disk       # the step's name ; null otherwise
+    launch: form            # form, stored, schedule, relaunch, mcp or step
+  user:                     # who launched it (see Userinfo) ; left out under none
+    username: jane.doe
+    # ...
+```
+
+```yaml
+- ansible.builtin.debug:
+    msg: "Job {{ __ansibleforms__.job.id }} of form {{ __ansibleforms__.form.name }} on AnsibleForms {{ __ansibleforms__.version }}"
+```
+{% endraw %}
+
+`job.launch` says how the job was started: `form` (launched from the form), `stored` (from a stored job), `schedule`,
+`relaunch`, `mcp` (by an AI assistant through the MCP server) or `step` (a step of a multistep or a workflow, which gets
+its parent's form and user).
+
 ### Jobid
 
 Pass the current job ID.
 
-AnsibleForms automatically sends the current job ID in the extravars as `__jobid__`; no configuration is required.
+AnsibleForms automatically sends the current job ID in the extravars as `__ansibleforms__.job.id`; no configuration is required.
+
+{: .note }
+> `__jobid__` is still sent and is deprecated: read `__ansibleforms__.job.id`.
 
 ### Userinfo
 
 Pass the current user.
 
-AnsibleForms automatically sends the user information in the extravars as `ansibleforms_user`; no configuration is required.
+AnsibleForms automatically sends the user information in the extravars as `__ansibleforms__.user`; no configuration is required.
+A relaunch keeps the user who submitted the job.
+
+{: .note }
+> `ansibleforms_user` is still sent and is deprecated: read `__ansibleforms__.user`.
 
 You can choose how much of it is sent. `EXTRAVARS_USER_FIELDS` takes a comma-separated list of top-level keys
 (`username,email,type`), or `none` to send nothing; a form can override it with its own `userExtravars` property.
@@ -882,21 +923,22 @@ User identity is available in both the frontend and the backend at every executi
 On every form submission, AnsibleForms automatically injects the current user's full identity into the extravars sent to Ansible:
 
 ```yaml
-ansibleforms_user:
-  username: jane.doe
-  groups:
-    - local/admins
-    - ldap/network-team
-  roles:
-    - admin
-    - operators
-  options:
-    showLogs: true
-    allowJobRelaunch: true
-    # ...all resolved role options
+__ansibleforms__:
+  user:
+    username: jane.doe
+    groups:
+      - local/admins
+      - ldap/network-team
+    roles:
+      - admin
+      - operators
+    options:
+      showLogs: true
+      allowJobRelaunch: true
+      # ...all resolved role options
 ```
 
-Your playbook or any custom Ansible module can therefore use `ansibleforms_user` directly for fine-grained decisions, for example to allow only certain groups to modify the production inventory, or to write an audit trail with the submitter's username.
+Your playbook or any custom Ansible module can therefore use `__ansibleforms__.user` directly for fine-grained decisions, for example to allow only certain groups to modify the production inventory, or to write an audit trail with the submitter's username.
 
 In the **frontend**, the same object is available through the special `__user__` field:
 
@@ -924,14 +966,15 @@ fields:
 The user identity supports patterns such as the following:
 
 - **Cross-reference an RBAC config file or database**: load a YAML or JSON file (with `fn.fnReadYamlFile` or an expression) that maps groups to allowed resources, then filter on `$(__user__.groups)`
-- **Audit trail**: pass `ansibleforms_user.username` as an extra variable to record who triggered the job
+- **Audit trail**: pass `__ansibleforms__.user.username` as an extra variable to record who triggered the job
 - **Dynamic field values**: show a different set of enum choices, pre-fill fields, or hide sections based on the user's groups or roles
-- **Playbook-side authorization**: assert that `ansibleforms_user.groups` contains a required group before the playbook proceeds, as a defence-in-depth check independent of the form's `roles` list
+- **Playbook-side authorization**: assert that `__ansibleforms__.user.groups` contains a required group before the playbook proceeds, as a defence-in-depth check independent of the form's `roles` list
 
 {: .note }
 > The object above is what is sent by default. If the instance sets `EXTRAVARS_USER_FIELDS`,
 > or the form sets `userExtravars`, only the keys named there are sent, so a playbook that
-> asserts on `ansibleforms_user.groups` requires `groups` to be one of them. The frontend
+> asserts on `__ansibleforms__.user.groups` requires `groups` to be one of them. Before 7.9.0 the object is
+> `ansibleforms_user`, still sent and deprecated. The frontend
 > `__user__` field comes from the login token and is never trimmed by either setting.
 
 ---

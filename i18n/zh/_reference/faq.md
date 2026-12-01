@@ -2,7 +2,7 @@
 layout: default
 title: 常见问题
 nav_order: 2
-translated_from: 70c0b4f7aea16e027394738d375903b4f5dd92f3
+translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
 ---
 
 # 常见问题
@@ -104,11 +104,11 @@ AnsibleForms 可以在 Ansible 输出旁边显示一个 **作业专属的日志�
 <playbook_dir>/.joblogs/job_log_<jobid>.log
 ```
 
-**AnsibleForms 会自动传入 `__jobid__`**，因此您无需任何额外配置即可在 playbook 中拼出该路径：
+**AnsibleForms 会自动传入作业 ID**（`__ansibleforms__.job.id`），因此您无需任何额外配置即可在 playbook 中拼出该路径：
 
 {% raw %}
 ```yaml
-job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __jobid__ }}.log"
+job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __ansibleforms__.job.id }}.log"
 ```
 {% endraw %}
 
@@ -126,17 +126,57 @@ playbook 结束、最后的内容保存到作业后，RTE 会删除该文件。
 **典型用例：**  
 一个执行一长串 API 调用或数据操作的自定义 Python Ansible 模块（例如 SnapMirror DR 工作流）可以每一步向日志文件追加一行。在 AnsibleForms 中查看该作业的操作人员会在作业页面跟踪作业时，于日志文件部分看到实时进度。
 
+### AnsibleForms info
+
+AnsibleForms 告诉 playbook 的作业信息。
+
+自 7.9.0 起，每个作业的 extravars 中都会有 `__ansibleforms__`；无需任何配置。服务器始终自行构建它：
+表单、请求或调度的 extra vars 中同名的值会被替换。
+
+{% raw %}
+```yaml
+__ansibleforms__:
+  version: 7.9.0            # the AnsibleForms running the job
+  form:
+    name: Create VM         # the form that started it
+    repository: forms-ops   # the forms repository it is in ; null : none
+  job:
+    id: 1234
+    parent_id: 1200         # the multistep or workflow job of a step ; null otherwise
+    step: Create disk       # the step's name ; null otherwise
+    launch: form            # form, stored, schedule, relaunch, mcp or step
+  user:                     # who launched it (see Userinfo) ; left out under none
+    username: jane.doe
+    # ...
+```
+
+```yaml
+- ansible.builtin.debug:
+    msg: "Job {{ __ansibleforms__.job.id }} of form {{ __ansibleforms__.form.name }} on AnsibleForms {{ __ansibleforms__.version }}"
+```
+{% endraw %}
+
+`job.launch` 说明作业是如何启动的：`form`（从表单启动）、`stored`（从保存的作业启动）、`schedule`、
+`relaunch`、`mcp`（由 AI 助手通过 MCP 服务器启动）或 `step`（multistep 或工作流的一个步骤，它沿用父作业的表单和用户）。
+
 ### Jobid
 
 传入当前作业 ID。
 
-AnsibleForms 会自动在 extravars 中以 `__jobid__` 发送当前作业 ID；无需任何配置。
+AnsibleForms 会自动在 extravars 中以 `__ansibleforms__.job.id` 发送当前作业 ID；无需任何配置。
+
+{: .note }
+> `__jobid__` 仍会发送，但已弃用：请读取 `__ansibleforms__.job.id`。
 
 ### Userinfo
 
 传入当前用户。
 
-AnsibleForms 会自动在 extravars 中以 `ansibleforms_user` 发送用户信息；无需任何配置。
+AnsibleForms 会自动在 extravars 中以 `__ansibleforms__.user` 发送用户信息；无需任何配置。
+重新启动时会保留提交该作业的用户。
+
+{: .note }
+> `ansibleforms_user` 仍会发送，但已弃用：请读取 `__ansibleforms__.user`。
 
 您可以选择发送其中多少内容。`EXTRAVARS_USER_FIELDS` 接受以逗号分隔的顶层键列表
 （`username,email,type`），或 `none` 表示什么都不发送；表单可以用自己的 `userExtravars` 属性覆盖它。
@@ -881,21 +921,22 @@ constants:
 每次提交表单时，AnsibleForms 都会自动把当前用户的完整身份注入发送给 Ansible 的 extravars 中：
 
 ```yaml
-ansibleforms_user:
-  username: jane.doe
-  groups:
-    - local/admins
-    - ldap/network-team
-  roles:
-    - admin
-    - operators
-  options:
-    showLogs: true
-    allowJobRelaunch: true
-    # ...all resolved role options
+__ansibleforms__:
+  user:
+    username: jane.doe
+    groups:
+      - local/admins
+      - ldap/network-team
+    roles:
+      - admin
+      - operators
+    options:
+      showLogs: true
+      allowJobRelaunch: true
+      # ...all resolved role options
 ```
 
-因此，您的 playbook 或任何自定义 Ansible 模块都可以直接使用 `ansibleforms_user` 做细粒度的决策，例如只允许某些组修改生产清单，或者用提交者的用户名写入审计记录。
+因此，您的 playbook 或任何自定义 Ansible 模块都可以直接使用 `__ansibleforms__.user` 做细粒度的决策，例如只允许某些组修改生产清单，或者用提交者的用户名写入审计记录。
 
 在 **前端**，同一个对象可以通过特殊字段 `__user__` 获得：
 
@@ -923,14 +964,15 @@ fields:
 用户身份支持以下这些模式：
 
 - **对照 RBAC 配置文件或数据库**：加载一个把组映射到允许资源的 YAML 或 JSON 文件（用 `fn.fnReadYamlFile` 或表达式），然后按 `$(__user__.groups)` 进行筛选
-- **审计记录**：把 `ansibleforms_user.username` 作为额外变量传入，记录是谁触发了作业
+- **审计记录**：把 `__ansibleforms__.user.username` 作为额外变量传入，记录是谁触发了作业
 - **动态字段值**：根据用户的组或角色，显示不同的 enum 选项、预填字段或隐藏某些部分
-- **playbook 端授权**：在 playbook 继续执行之前，断言 `ansibleforms_user.groups` 包含所需的组，作为独立于表单 `roles` 列表的纵深防御检查
+- **playbook 端授权**：在 playbook 继续执行之前，断言 `__ansibleforms__.user.groups` 包含所需的组，作为独立于表单 `roles` 列表的纵深防御检查
 
 {: .note }
 > 上面的对象是默认发送的内容。如果实例设置了 `EXTRAVARS_USER_FIELDS`，
 > 或者表单设置了 `userExtravars`，则只发送其中指定的键，因此对
-> `ansibleforms_user.groups` 进行断言的 playbook 要求 `groups` 在其中。前端的
+> `__ansibleforms__.user.groups` 进行断言的 playbook 要求 `groups` 在其中。7.9.0 之前该对象为 `ansibleforms_user`，仍会发送但已弃用。
+> 前端的
 > `__user__` 字段来自登录令牌，从不会被这两个设置裁剪。
 
 ---

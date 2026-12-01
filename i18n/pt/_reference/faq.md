@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 70c0b4f7aea16e027394738d375903b4f5dd92f3
+translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
 ---
 
 # Perguntas frequentes
@@ -105,11 +105,11 @@ O ficheiro de registo tem de ser escrito neste caminho:
 <playbook_dir>/.joblogs/job_log_<jobid>.log
 ```
 
-**O AnsibleForms passa `__jobid__` automaticamente**, por isso pode montar o caminho no seu playbook sem qualquer configuração adicional:
+**O AnsibleForms passa o ID da tarefa automaticamente** (`__ansibleforms__.job.id`), por isso pode montar o caminho no seu playbook sem qualquer configuração adicional:
 
 {% raw %}
 ```yaml
-job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __jobid__ }}.log"
+job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __ansibleforms__.job.id }}.log"
 ```
 {% endraw %}
 
@@ -127,17 +127,58 @@ Os códigos de escape ANSI padrão (por exemplo, `\033[92m` para verde e `\033[9
 **Caso de utilização típico:**  
 Um módulo Ansible personalizado em Python que executa uma longa sequência de chamadas à API ou de operações sobre dados (por exemplo, um workflow de DR com SnapMirror) pode acrescentar uma linha por passo ao ficheiro de registo. Um operador que acompanhe a tarefa no AnsibleForms vê então o progresso em direto na secção Arquivo de log, à medida que a página da tarefa a acompanha.
 
+### Informação do AnsibleForms
+
+O que o AnsibleForms diz ao playbook sobre a tarefa.
+
+Desde 7.9.0 cada tarefa recebe `__ansibleforms__` nas suas extravars; não é necessária nenhuma configuração. O servidor constrói-o
+sempre ele próprio: um valor com esse nome no formulário, no pedido ou nas extra vars de um agendamento é substituído.
+
+{% raw %}
+```yaml
+__ansibleforms__:
+  version: 7.9.0            # the AnsibleForms running the job
+  form:
+    name: Create VM         # the form that started it
+    repository: forms-ops   # the forms repository it is in ; null : none
+  job:
+    id: 1234
+    parent_id: 1200         # the multistep or workflow job of a step ; null otherwise
+    step: Create disk       # the step's name ; null otherwise
+    launch: form            # form, stored, schedule, relaunch, mcp or step
+  user:                     # who launched it (see Userinfo) ; left out under none
+    username: jane.doe
+    # ...
+```
+
+```yaml
+- ansible.builtin.debug:
+    msg: "Job {{ __ansibleforms__.job.id }} of form {{ __ansibleforms__.form.name }} on AnsibleForms {{ __ansibleforms__.version }}"
+```
+{% endraw %}
+
+`job.launch` indica como a tarefa foi iniciada: `form` (lançada a partir do formulário), `stored` (a partir de uma tarefa guardada), `schedule`,
+`relaunch`, `mcp` (por um assistente de IA através do servidor MCP) ou `step` (um passo de um multistep ou de um workflow, que recebe
+o formulário e o utilizador da tarefa-mãe).
+
 ### Jobid
 
 Passe o ID da tarefa atual.
 
-O AnsibleForms envia automaticamente o ID da tarefa atual nas extravars como `__jobid__`; não é necessária nenhuma configuração.
+O AnsibleForms envia automaticamente o ID da tarefa atual nas extravars como `__ansibleforms__.job.id`; não é necessária nenhuma configuração.
+
+{: .note }
+> `__jobid__` continua a ser enviado e está obsoleto: leia `__ansibleforms__.job.id`.
 
 ### Informação do utilizador
 
 Passe o utilizador atual.
 
-O AnsibleForms envia automaticamente a informação do utilizador nas extravars como `ansibleforms_user`; não é necessária nenhuma configuração.
+O AnsibleForms envia automaticamente a informação do utilizador nas extravars como `__ansibleforms__.user`; não é necessária nenhuma configuração.
+Um relançamento mantém o utilizador que submeteu a tarefa.
+
+{: .note }
+> `ansibleforms_user` continua a ser enviado e está obsoleto: leia `__ansibleforms__.user`.
 
 Pode escolher quanta informação é enviada. `EXTRAVARS_USER_FIELDS` aceita uma lista de chaves de nível superior separadas por vírgulas
 (`username,email,type`), ou `none` para não enviar nada; um formulário pode substituí-la com a sua própria propriedade `userExtravars`.
@@ -883,21 +924,22 @@ A identidade do utilizador está disponível tanto no frontend como no backend e
 Em cada submissão de um formulário, o AnsibleForms injeta automaticamente a identidade completa do utilizador atual nas extravars enviadas ao Ansible:
 
 ```yaml
-ansibleforms_user:
-  username: jane.doe
-  groups:
-    - local/admins
-    - ldap/network-team
-  roles:
-    - admin
-    - operators
-  options:
-    showLogs: true
-    allowJobRelaunch: true
-    # ...all resolved role options
+__ansibleforms__:
+  user:
+    username: jane.doe
+    groups:
+      - local/admins
+      - ldap/network-team
+    roles:
+      - admin
+      - operators
+    options:
+      showLogs: true
+      allowJobRelaunch: true
+      # ...all resolved role options
 ```
 
-O seu playbook ou qualquer módulo Ansible personalizado pode portanto usar `ansibleforms_user` diretamente para decisões detalhadas, por exemplo para permitir apenas a certos grupos alterar o inventário de produção, ou para escrever um registo de auditoria com o nome de utilizador de quem submeteu.
+O seu playbook ou qualquer módulo Ansible personalizado pode portanto usar `__ansibleforms__.user` diretamente para decisões detalhadas, por exemplo para permitir apenas a certos grupos alterar o inventário de produção, ou para escrever um registo de auditoria com o nome de utilizador de quem submeteu.
 
 No **frontend**, o mesmo objeto está disponível através do campo especial `__user__`:
 
@@ -925,14 +967,15 @@ fields:
 A identidade do utilizador suporta padrões como os seguintes:
 
 - **Cruzar com um ficheiro de configuração ou uma base de dados de RBAC**: carregue um ficheiro YAML ou JSON (com `fn.fnReadYamlFile` ou uma expressão) que associe grupos aos recursos permitidos, e depois filtre por `$(__user__.groups)`
-- **Registo de auditoria**: passe `ansibleforms_user.username` como variável extra para registar quem desencadeou a tarefa
+- **Registo de auditoria**: passe `__ansibleforms__.user.username` como variável extra para registar quem desencadeou a tarefa
 - **Valores de campos dinâmicos**: mostre um conjunto diferente de opções de enum, preencha campos, ou oculte secções com base nos grupos ou funções do utilizador
-- **Autorização do lado do playbook**: verifique que `ansibleforms_user.groups` contém um grupo obrigatório antes de o playbook continuar, como verificação de defesa em profundidade independente da lista `roles` do formulário
+- **Autorização do lado do playbook**: verifique que `__ansibleforms__.user.groups` contém um grupo obrigatório antes de o playbook continuar, como verificação de defesa em profundidade independente da lista `roles` do formulário
 
 {: .note }
 > O objeto acima é o que é enviado por predefinição. Se a instância definir `EXTRAVARS_USER_FIELDS`,
 > ou o formulário definir `userExtravars`, só são enviadas as chaves aí indicadas, por isso um playbook que
-> verifica `ansibleforms_user.groups` exige que `groups` seja uma delas. O campo `__user__` do
+> verifica `__ansibleforms__.user.groups` exige que `groups` seja uma delas. Antes de 7.9.0 o objeto é `ansibleforms_user`, ainda enviado e obsoleto.
+> O campo `__user__` do
 > frontend vem do token de início de sessão e nunca é reduzido por nenhuma das definições.
 
 ---

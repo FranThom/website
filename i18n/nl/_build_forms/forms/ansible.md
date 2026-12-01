@@ -3,7 +3,7 @@ layout: default
 title: Ansible-formulieren
 parent: Formulieren
 nav_order: 2
-translated_from: c7b4dc39a8956357ce2d13fc8d879c5f6967c496
+translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
 ---
 
 # Ansible-formulieren
@@ -46,8 +46,10 @@ Zonder deze sleutel draait het playbook zoals voorheen uit de eerste repository 
 playbook staat zijn repository nooit noemt. Een formulier in geen enkele repository (de lokale formulierenmap) kan het niet
 gebruiken: zijn start wordt geweigerd. Zie [De repository waarin het formulier staat](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-Sinds 7.8.0 ontvangt het playbook de naam van het formulier dat het startte als extravar `__formname__`, zodat een playbook dat door
-meerdere formulieren wordt gedeeld kan zien vanuit welk formulier het is gestart. De naam is gereserveerd: geen veld van een formulier mag zo heten.
+Sinds 7.9.0 ontvangt het playbook de naam van het formulier dat het startte als `__ansibleforms__.form.name`, zodat een
+playbook dat door meerdere formulieren wordt gedeeld kan zien vanuit welk formulier het is gestart. Zie
+[AnsibleForms-informatie](../faq.html#ansibleforms-info) voor wat `__ansibleforms__` nog meer bevat. De naam is gereserveerd:
+geen veld van een formulier mag zo heten.
 
 ---
 
