@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /authentication/
-translated_from: 024cff3760cf611daeacea8aea7d72b85c0a6d17
+translated_from: 618196c471950fa9dcc9247f151b00f2a8f115f3
 ---
 
 # Authentification
@@ -32,6 +32,9 @@ AnsibleForms prend en charge quatre méthodes de connexion, et plusieurs peuvent
 
 Les comptes locaux et LDAP se configurent dans **Accès > Utilisateurs**, **Groupes** et **LDAP** ; Entra ID et OIDC dans
 **Accès > SSO**.
+
+Les intégrations qui détiennent les tokens de leurs utilisateurs issus d'un fournisseur OpenID Connect peuvent appeler l'API
+avec eux, sans connexion : voir [Authentification JWT](jwt.html).
 
 ---
 

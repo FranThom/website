@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /authentication/
-translated_from: 024cff3760cf611daeacea8aea7d72b85c0a6d17
+translated_from: 618196c471950fa9dcc9247f151b00f2a8f115f3
 ---
 
 # 身份验证
@@ -32,6 +32,9 @@ AnsibleForms 支持四种登录方式，并且可以同时启用多种：
 
 本地账户和 LDAP 在 **访问 > 用户**、**组** 和 **LDAP** 下配置；Entra ID 和 OIDC 在
 **访问 > SSO** 下配置。
+
+持有来自 OpenID Connect 提供商的用户令牌的集成，可以用这些令牌调用 API，无需登录：
+参见 [JWT 身份验证](jwt.html)。
 
 ---
 

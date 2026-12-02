@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /authentication/
-translated_from: 024cff3760cf611daeacea8aea7d72b85c0a6d17
+translated_from: 618196c471950fa9dcc9247f151b00f2a8f115f3
 ---
 
 # Authentifizierung
@@ -32,6 +32,9 @@ AnsibleForms unterstützt vier Anmeldemethoden, und mehrere können gleichzeitig
 
 Lokale Konten und LDAP werden unter **Zugriff > Benutzer**, **Gruppen** und **LDAP** konfiguriert; Entra ID und OIDC unter
 **Zugriff > SSO**.
+
+Integrationen, die die Token ihrer Benutzer von einem OpenID Connect-Anbieter haben, können die API damit ohne Anmeldung
+aufrufen: siehe [JWT-Authentifizierung](jwt.html).
 
 ---
 

@@ -32,6 +32,9 @@ AnsibleForms supports four login methods, and several can be active at the same 
 Local accounts and LDAP are configured under **Access > Users**, **Groups** and **LDAP**; Entra ID and OIDC under
 **Access > SSO**.
 
+Integrations that hold their users' tokens from an OpenID Connect provider can call the API with them, without a login:
+see [JWT Authentication](jwt.html).
+
 ---
 
 ## How a login picks the method

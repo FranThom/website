@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /authentication/
-translated_from: 024cff3760cf611daeacea8aea7d72b85c0a6d17
+translated_from: 618196c471950fa9dcc9247f151b00f2a8f115f3
 ---
 
 # Autenticación
@@ -32,6 +32,9 @@ AnsibleForms admite cuatro métodos de inicio de sesión, y varios pueden estar 
 
 Las cuentas locales y LDAP se configuran en **Acceso > Usuarios**, **Grupos** y **LDAP**; Entra ID y OIDC en
 **Acceso > SSO**.
+
+Las integraciones que tienen los tokens de sus usuarios de un proveedor OpenID Connect pueden llamar a la API con ellos,
+sin iniciar sesión: consulta [Autenticación JWT](jwt.html).
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /authentication/
-translated_from: 024cff3760cf611daeacea8aea7d72b85c0a6d17
+translated_from: 618196c471950fa9dcc9247f151b00f2a8f115f3
 ---
 
 # 認証
@@ -32,6 +32,9 @@ AnsibleForms は 4 つのログイン方法に対応しており、複数を同�
 
 ローカルアカウントと LDAP は **アクセス > ユーザー** 、 **グループ** 、 **LDAP** で、Entra ID と OIDC は
 **アクセス > SSO** で設定します。
+
+OpenID Connect プロバイダーからユーザーのトークンを受け取っている連携は、ログインせずにそのトークンで API を呼び出せます。
+[JWT 認証](jwt.html) を参照してください。
 
 ---
 
