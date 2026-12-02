@@ -282,8 +282,11 @@ body::before {
 // line with the VERSION label, no rule under them
 .site-nav .nav-category {
   border-bottom: 0;
-  margin-top: 1rem;
-  padding: 0.35rem 2rem 0.25rem;
+  // as much room under a heading, to its group's first entry, as over it, from the entry before
+  // (half of the 1rem it had above moved under it : a folded group keeps its place). Padding,
+  // not a margin, under it, so it never collapses into the next heading's margin
+  margin-top: 0.5rem;
+  padding: 0.35rem 2rem 0.75rem;
   font-weight: 650;
   color: $af-muted;
   font-size: calc(0.7rem + 1px) !important;
