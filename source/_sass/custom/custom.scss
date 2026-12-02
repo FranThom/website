@@ -322,7 +322,8 @@ body::before {
       color: $body-heading-color;
       font-weight: 500;
       margin-left: 0.5rem;
-      padding-left: calc(1.25rem + 4px);
+      // in line with the group heading's words, past its icon (1.1rem and its 0.5rem gap)
+      padding-left: calc(1.25rem + 4px + 1.6rem);
 
       &:hover,
       &.active {
@@ -336,6 +337,11 @@ body::before {
 
     > .nav-list-item > .nav-list-expander {
       color: $af-muted;
+    }
+
+    // a section's own pages : their guide line moved in as far as the section's name
+    > .nav-list-item > .nav-list {
+      margin-left: calc(2rem + 1.6rem);
     }
   }
 }
