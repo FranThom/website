@@ -54,7 +54,7 @@ The controller lets a builder in one of three ways, as it does a [Runner](../run
 
 | Way | How |
 |---|---|
-| Added first | Open **Settings > Connections > Builders** and click **New**: give it a name and an RTE token credential (**New credential** under the list makes one, with a token of at least 16 characters). Start the builder with that name as `RTE_NAME` and the credential's token as `RTE_TOKEN`: it connects at once |
+| Added first | Open **Settings > Connections > Builders** and click **New**: give it a name and an RTE token credential (**Add credential** under the list makes one, with a token of at least 16 characters). Start the builder with that name as `RTE_NAME` and the credential's token as `RTE_TOKEN`: it connects at once |
 | Approved by an admin | Started with a name and a token of its own, the builder asks to join and waits. An admin approves it in the notice above the list under **Builders**, after checking that the fingerprint shown is the one the installer printed |
 | With a join token | A [join token](../runners/registration.html#join-tokens), made with `POST /api/v2/runner/jointoken` (`maxUses: 1` for one builder), given as `RTE_JOIN_TOKEN`: it approves the builder the first time. Then it signs in with its own `RTE_TOKEN` |
 

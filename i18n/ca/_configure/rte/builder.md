@@ -3,7 +3,7 @@ layout: default
 title: El builder de l'RTE
 parent: RTE
 nav_order: 6
-translated_from: 8ba44c9191e33cdb780e95897704e07be3173f8d
+translated_from: 27445559c75fb7a1d78274482495e78a7280c470
 ---
 
 # El builder de l'RTE
@@ -55,7 +55,7 @@ El controlador admet un builder d'una d'aquestes tres maneres, com fa amb un [Ru
 
 | Manera | Com |
 |---|---|
-| Afegit primer | Obre **Configuració > Connexions > Builders** i fes clic a **Nou**: dona-li un nom i una credencial de token RTE (**Nova credencial** sota la llista en crea una, amb un token d'almenys 16 caràcters). Inicia el builder amb aquest nom com a `RTE_NAME` i el token de la credencial com a `RTE_TOKEN`: es connecta a l'instant |
+| Afegit primer | Obre **Configuració > Connexions > Builders** i fes clic a **Nou**: dona-li un nom i una credencial de token RTE (**Afegeix una credencial** sota la llista en crea una, amb un token d'almenys 16 caràcters). Inicia el builder amb aquest nom com a `RTE_NAME` i el token de la credencial com a `RTE_TOKEN`: es connecta a l'instant |
 | Aprovat per un admin | Iniciat amb un nom i un token propis, el builder demana unir-se i espera. Un admin l'aprova a l'avís de sobre la llista a **Builders**, després de comprovar que l'empremta que s'hi mostra és la que va imprimir l'instal·lador |
 | Amb un token d'unió | Un [token d'unió](../runners/registration.html#join-tokens), creat amb `POST /api/v2/runner/jointoken` (`maxUses: 1` per a un sol builder), donat com a `RTE_JOIN_TOKEN`: aprova el builder la primera vegada. Després inicia sessió amb el seu propi `RTE_TOKEN` |
 

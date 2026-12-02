@@ -3,7 +3,7 @@ layout: default
 title: De RTE-builder
 parent: RTE
 nav_order: 6
-translated_from: 8ba44c9191e33cdb780e95897704e07be3173f8d
+translated_from: 27445559c75fb7a1d78274482495e78a7280c470
 ---
 
 # De RTE-builder
@@ -56,7 +56,7 @@ De controller laat een builder op een van drie manieren toe, zoals hij een [Runn
 
 | Manier | Hoe |
 |---|---|
-| Eerst toegevoegd | Open **Instellingen > Verbindingen > Builders** en klik op **Nieuw**: geef hem een naam en een RTE-tokenreferentie (**Nieuwe referentie** onder de lijst maakt er een, met een token van minstens 16 tekens). Start de builder met die naam als `RTE_NAME` en het token van de referentie als `RTE_TOKEN`: hij maakt meteen verbinding |
+| Eerst toegevoegd | Open **Instellingen > Verbindingen > Builders** en klik op **Nieuw**: geef hem een naam en een RTE-tokenreferentie (**Referentie toevoegen** onder de lijst maakt er een, met een token van minstens 16 tekens). Start de builder met die naam als `RTE_NAME` en het token van de referentie als `RTE_TOKEN`: hij maakt meteen verbinding |
 | Goedgekeurd door een admin | Gestart met een naam en een eigen token vraagt de builder om lid te worden en wacht. Een admin keurt hem goed in de melding boven de lijst onder **Builders**, na te controleren dat de getoonde vingerafdruk die is die het installatieprogramma toonde |
 | Met een jointoken | Een [jointoken](../runners/registration.html#join-tokens), gemaakt met `POST /api/v2/runner/jointoken` (`maxUses: 1` voor één builder), meegegeven als `RTE_JOIN_TOKEN`: het keurt de builder de eerste keer goed. Daarna meldt hij zich aan met zijn eigen `RTE_TOKEN` |
 

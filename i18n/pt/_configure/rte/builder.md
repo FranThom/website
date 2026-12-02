@@ -3,7 +3,7 @@ layout: default
 title: O builder RTE
 parent: RTE
 nav_order: 6
-translated_from: 8ba44c9191e33cdb780e95897704e07be3173f8d
+translated_from: 27445559c75fb7a1d78274482495e78a7280c470
 ---
 
 # O builder RTE
@@ -55,7 +55,7 @@ O controlador aceita um builder de uma de três formas, como faz com um [Runner]
 
 | Forma | Como |
 |---|---|
-| Adicionado primeiro | Abra **Definições > Ligações > Builders** e clique em **Novo**: dê-lhe um nome e uma credencial de token RTE (**Nova credencial** por baixo da lista cria uma, com um token de pelo menos 16 caracteres). Arranque o builder com esse nome como `RTE_NAME` e o token da credencial como `RTE_TOKEN`: liga-se de imediato |
+| Adicionado primeiro | Abra **Definições > Ligações > Builders** e clique em **Novo**: dê-lhe um nome e uma credencial de token RTE (**Adicionar credencial** por baixo da lista cria uma, com um token de pelo menos 16 caracteres). Arranque o builder com esse nome como `RTE_NAME` e o token da credencial como `RTE_TOKEN`: liga-se de imediato |
 | Aprovado por um admin | Arrancado com um nome e um token próprios, o builder pede para aderir e espera. Um admin aprova-o no aviso acima da lista em **Builders**, depois de verificar que a impressão digital mostrada é a que o instalador imprimiu |
 | Com um join token | Um [join token](../runners/registration.html#join-tokens), criado com `POST /api/v2/runner/jointoken` (`maxUses: 1` para um builder), dado como `RTE_JOIN_TOKEN`: aprova o builder da primeira vez. Depois entra com o seu próprio `RTE_TOKEN` |
 

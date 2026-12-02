@@ -3,7 +3,7 @@ layout: default
 title: RTE 构建器
 parent: RTE
 nav_order: 6
-translated_from: 8ba44c9191e33cdb780e95897704e07be3173f8d
+translated_from: 27445559c75fb7a1d78274482495e78a7280c470
 ---
 
 # RTE 构建器
@@ -54,7 +54,7 @@ RTE 构建器是一个独立的小产品 [ansibleforms/builder](https://github.c
 
 | 方式 | 做法 |
 |---|---|
-| 先添加 | 打开 **设置 > 连接 > 构建器** 并点击 **新建**：为它指定名称和一个 RTE 令牌凭据（列表下方的 **新建凭据** 可创建一个，令牌至少 16 个字符）。以该名称作为 `RTE_NAME`、凭据的令牌作为 `RTE_TOKEN` 启动构建器：它会立即连接 |
+| 先添加 | 打开 **设置 > 连接 > 构建器** 并点击 **新建**：为它指定名称和一个 RTE 令牌凭据（列表下方的 **添加凭据** 可创建一个，令牌至少 16 个字符）。以该名称作为 `RTE_NAME`、凭据的令牌作为 `RTE_TOKEN` 启动构建器：它会立即连接 |
 | 由管理员批准 | 以自己的名称和令牌启动的构建器会请求加入并等待。管理员在 **构建器** 下列表上方的提示中批准它，先核对显示的指纹与安装程序打印的指纹一致 |
 | 使用加入令牌 | 用 `POST /api/v2/runner/jointoken` 创建的 [加入令牌](../runners/registration.html#join-tokens)（一个构建器用 `maxUses: 1`），作为 `RTE_JOIN_TOKEN` 提供：它在第一次时批准构建器。之后构建器用自己的 `RTE_TOKEN` 登录 |
 

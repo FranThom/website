@@ -3,7 +3,7 @@ layout: default
 title: Der RTE-Builder
 parent: RTE
 nav_order: 6
-translated_from: 8ba44c9191e33cdb780e95897704e07be3173f8d
+translated_from: 27445559c75fb7a1d78274482495e78a7280c470
 ---
 
 # Der RTE-Builder
@@ -56,7 +56,7 @@ Der Controller lässt einen Builder auf einem von drei Wegen zu, wie einen [Runn
 
 | Weg | Wie |
 |---|---|
-| Zuerst hinzugefügt | Öffnen Sie **Einstellungen > Verbindungen > Builder** und klicken Sie auf **Neu**: Geben Sie einen Namen und RTE-Token-Anmeldedaten an (**Neue Anmeldedaten** unter der Liste legt sie an, mit einem Token von mindestens 16 Zeichen). Starten Sie den Builder mit diesem Namen als `RTE_NAME` und dem Token der Anmeldedaten als `RTE_TOKEN`: Er verbindet sich sofort |
+| Zuerst hinzugefügt | Öffnen Sie **Einstellungen > Verbindungen > Builder** und klicken Sie auf **Neu**: Geben Sie einen Namen und RTE-Token-Anmeldedaten an (**Anmeldedaten hinzufügen** unter der Liste legt sie an, mit einem Token von mindestens 16 Zeichen). Starten Sie den Builder mit diesem Namen als `RTE_NAME` und dem Token der Anmeldedaten als `RTE_TOKEN`: Er verbindet sich sofort |
 | Von einem Admin freigegeben | Mit einem Namen und einem eigenen Token gestartet, bittet der Builder um Beitritt und wartet. Ein Admin gibt ihn im Hinweis über der Liste unter **Builder** frei, nachdem er geprüft hat, dass der angezeigte Fingerabdruck der vom Installationsprogramm ausgegebene ist |
 | Mit einem Beitrittstoken | Ein [Beitrittstoken](../runners/registration.html#join-tokens), erstellt mit `POST /api/v2/runner/jointoken` (`maxUses: 1` für einen Builder), als `RTE_JOIN_TOKEN` übergeben: Es gibt den Builder beim ersten Mal frei. Danach meldet er sich mit seinem eigenen `RTE_TOKEN` an |
 
