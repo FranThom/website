@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 3bdc1d81296ad5d056901f5a6595b78856e79e63
+translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
 ---
 
 # Tarefas
@@ -55,6 +55,7 @@ O menu da esquerda organiza as tarefas no tempo, com o número de tarefas em cad
 | | **Rejeitado** | Tarefas com o estado `rejected` |
 | | **Abandonado** | Tarefas com o estado `abandoned` |
 | **Presente** | **Em execução** | Tarefas com o estado `running` |
+| | **Em pausa** | Tarefas com o estado `paused`, a partir da 7.10.0 (ver [Pausar tarefas](pausing.html)) |
 | | **À espera de aprovação** | Tarefas com o estado `approve`; a contagem fica laranja quando há uma à espera |
 | **Futuro** | **Agendados** | A página [Agendamentos](schedules.html) (opção de função `allowScheduledJobs`) |
 | | **Guardados** | A página [Tarefas guardadas](stored-jobs.html) (opção de função `allowStoredJobs`) |
@@ -110,6 +111,7 @@ Cada tema tem a sua própria página:
 | [Estados e tipos](statuses.html) | Todos os estados que uma tarefa pode ter, e os tipos de tarefa |
 | [Acompanhar uma tarefa](following.html) | Resultado em direto, extravars, filtros e transferências |
 | [Ações sobre tarefas](actions.html) | Lançar, interromper, relançar, aprovar ou rejeitar, e eliminar uma tarefa |
+| [Pausar tarefas](pausing.html) | Suspender uma tarefa em execução entre dois passos, e deixá-la continuar mais tarde |
 | [Agendamentos](schedules.html) | Executar um formulário mais tarde, segundo um cron ou uma rrule, e gerir todos os agendamentos |
 | [Tarefas guardadas](stored-jobs.html) | Guardar os dados de um formulário para os carregar de novo mais tarde |
 | [Limpeza](cleanup.html) | Tarefas interrompidas por um reinício, e durante quanto tempo se guardam as tarefas terminadas |

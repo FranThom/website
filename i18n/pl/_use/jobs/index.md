@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 3bdc1d81296ad5d056901f5a6595b78856e79e63
+translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
 ---
 
 # Zadania
@@ -55,6 +55,7 @@ Lewe menu porządkuje zadania w czasie, z liczbą zadań przy każdej pozycji; p
 | | **Odrzucone** | Zadania o stanie `rejected` |
 | | **Porzucone** | Zadania o stanie `abandoned` |
 | **Bieżące** | **Uruchomione** | Zadania o stanie `running` |
+| | **Wstrzymane** | Zadania o stanie `paused`, od wersji 7.10.0 (zobacz [Wstrzymywanie zadań](pausing.html)) |
 | | **Oczekuje na zatwierdzenie** | Zadania o stanie `approve`; licznik zmienia kolor na pomarańczowy, gdy któreś czeka |
 | **Przyszłe** | **Zaplanowane** | Strona [Harmonogramy](schedules.html) (opcja roli `allowScheduledJobs`) |
 | | **Zapisane** | Strona [Zapisane zadania](stored-jobs.html) (opcja roli `allowStoredJobs`) |
@@ -110,6 +111,7 @@ Każdy temat ma własną stronę:
 | [Stany i typy](statuses.html) | Każdy stan, jaki może mieć zadanie, i rodzaje zadań |
 | [Śledzenie zadania](following.html) | Wynik na żywo, extravars, filtry i pobieranie |
 | [Akcje na zadaniach](actions.html) | Uruchamianie, przerywanie, ponowne uruchamianie, zatwierdzanie lub odrzucanie i usuwanie zadania |
+| [Wstrzymywanie zadań](pausing.html) | Zatrzymaj działające zadanie między dwoma krokami i pozwól mu działać dalej później |
 | [Harmonogramy](schedules.html) | Uruchamianie formularza później, według crona lub reguły rrule, i zarządzanie wszystkimi harmonogramami |
 | [Zapisane zadania](stored-jobs.html) | Przechowywanie danych formularza, aby wczytać je później |
 | [Czyszczenie](cleanup.html) | Zadania przerwane przez restart i jak długo przechowywane są zakończone zadania |

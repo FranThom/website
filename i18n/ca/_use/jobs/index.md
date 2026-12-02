@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 3bdc1d81296ad5d056901f5a6595b78856e79e63
+translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
 ---
 
 # Tasques
@@ -55,6 +55,7 @@ El menú de l'esquerra ordena les tasques en el temps, amb el nombre de tasques 
 | | **Rebutjat** | Tasques amb l'estat `rejected` |
 | | **Abandonat** | Tasques amb l'estat `abandoned` |
 | **Present** | **En execució** | Tasques amb l'estat `running` |
+| | **En pausa** | Tasques amb l'estat `paused`, a partir de la 7.10.0 (vegeu [Posar tasques en pausa](pausing.html)) |
 | | **Esperant aprovació** | Tasques amb l'estat `approve`; el comptador es torna taronja quan n'hi ha una d'esperant |
 | **Futur** | **Programats** | La pàgina [Programacions](schedules.html) (opció de rol `allowScheduledJobs`) |
 | | **Desats** | La pàgina [Tasques desades](stored-jobs.html) (opció de rol `allowStoredJobs`) |
@@ -110,6 +111,7 @@ Cada tema té la seva pròpia pàgina:
 | [Estats i tipus](statuses.html) | Tots els estats que pot tenir una tasca, i els tipus de tasca |
 | [Seguir una tasca](following.html) | Sortida en directe, extravars, filtres i baixades |
 | [Accions sobre les tasques](actions.html) | Llançar, avortar, rellançar, aprovar o rebutjar, i suprimir una tasca |
+| [Posar tasques en pausa](pausing.html) | Aturar una tasca en execució entre dos passos, i deixar que continuï més tard |
 | [Programacions](schedules.html) | Executar un formulari més tard, segons un cron o una rrule, i gestionar totes les programacions |
 | [Tasques desades](stored-jobs.html) | Guardar les dades d'un formulari per tornar-les a carregar més tard |
 | [Neteja](cleanup.html) | Tasques interrompudes per un reinici, i quant de temps es conserven les tasques acabades |

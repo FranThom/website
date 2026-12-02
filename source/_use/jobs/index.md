@@ -54,6 +54,7 @@ The left menu sorts the jobs in time, with the number of jobs in each entry; a s
 | | **Rejected** | Jobs with status `rejected` |
 | | **Abandoned** | Jobs with status `abandoned` |
 | **Present** | **Running** | Jobs with status `running` |
+| | **Paused** | Jobs with status `paused`, from 7.10.0 (see [Pausing jobs](pausing.html)) |
 | | **Waiting for approval** | Jobs with status `approve`; the count turns orange when one is waiting |
 | **Future** | **Scheduled** | The [Schedules](schedules.html) page (role option `allowScheduledJobs`) |
 | | **Stored** | The [Stored jobs](stored-jobs.html) page (role option `allowStoredJobs`) |
@@ -109,6 +110,7 @@ Each topic has a page of its own:
 | [Statuses and types](statuses.html) | Every status a job can have, and the kinds of job |
 | [Following a job](following.html) | Live output, extravars, filters and downloads |
 | [Job actions](actions.html) | Launch, abort, relaunch, approve or reject, and delete a job |
+| [Pausing jobs](pausing.html) | Hold a running job between two steps, and let it go on later |
 | [Schedules](schedules.html) | Run a form later, on a cron or a rrule, and manage every schedule |
 | [Stored jobs](stored-jobs.html) | Keep the data of a form to load it again later |
 | [Cleanup](cleanup.html) | Jobs cut off by a restart, and how long finished jobs are kept |

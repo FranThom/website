@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 3bdc1d81296ad5d056901f5a6595b78856e79e63
+translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
 ---
 
 # Jobs
@@ -55,6 +55,7 @@ Das linke Menü ordnet die Jobs zeitlich, mit der Anzahl der Jobs in jedem Eintr
 | | **Abgelehnt** | Jobs mit Status `rejected` |
 | | **Verwaist** | Jobs mit Status `abandoned` |
 | **Gegenwart** | **Läuft** | Jobs mit Status `running` |
+| | **Pausiert** | Jobs mit Status `paused`, ab 7.10.0 (siehe [Jobs pausieren](pausing.html)) |
 | | **Wartet auf Genehmigung** | Jobs mit Status `approve`; die Anzahl wird orange, wenn einer wartet |
 | **Zukunft** | **Geplant** | Die Seite [Zeitpläne](schedules.html) (Rollenoption `allowScheduledJobs`) |
 | | **Gespeichert** | Die Seite [Gespeicherte Jobs](stored-jobs.html) (Rollenoption `allowStoredJobs`) |
@@ -110,6 +111,7 @@ Jedes Thema hat eine eigene Seite:
 | [Status und Typen](statuses.html) | Jeder Status, den ein Job haben kann, und die Arten von Jobs |
 | [Einen Job verfolgen](following.html) | Live-Ausgabe, Extravars, Filter und Downloads |
 | [Job-Aktionen](actions.html) | Einen Job starten, abbrechen, neu starten, genehmigen oder ablehnen und löschen |
+| [Jobs pausieren](pausing.html) | Einen laufenden Job zwischen zwei Schritten anhalten und später fortsetzen |
 | [Zeitpläne](schedules.html) | Ein Formular später, nach einem Cron oder einer rrule ausführen, und alle Zeitpläne verwalten |
 | [Gespeicherte Jobs](stored-jobs.html) | Die Daten eines Formulars aufbewahren, um sie später wieder zu laden |
 | [Bereinigung](cleanup.html) | Durch einen Neustart abgeschnittene Jobs, und wie lange beendete Jobs aufbewahrt werden |

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 3bdc1d81296ad5d056901f5a6595b78856e79e63
+translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
 ---
 
 # 作业
@@ -55,6 +55,7 @@ translated_from: 3bdc1d81296ad5d056901f5a6595b78856e79e63
 | | **已拒绝** | 状态为 `rejected` 的作业 |
 | | **已放弃** | 状态为 `abandoned` 的作业 |
 | **现在** | **运行中** | 状态为 `running` 的作业 |
+| | **已暂停** | 状态为 `paused` 的作业，从 7.10.0 起（参见[暂停作业](pausing.html)） |
 | | **等待审批** | 状态为 `approve` 的作业；有作业等待时计数变为橙色 |
 | **未来** | **已计划** | [调度](schedules.html)页面（角色选项 `allowScheduledJobs` ） |
 | | **已保存** | [保存的作业](stored-jobs.html)页面（角色选项 `allowStoredJobs` ） |
@@ -110,6 +111,7 @@ translated_from: 3bdc1d81296ad5d056901f5a6595b78856e79e63
 | [状态和类型](statuses.html) | 作业可能具有的每种状态，以及作业的种类 |
 | [跟踪作业](following.html) | 实时输出、extravars、筛选和下载 |
 | [作业操作](actions.html) | 运行、中止、重新运行、批准或拒绝以及删除作业 |
+| [暂停作业](pausing.html) | 在两个步骤之间暂停正在运行的作业，稍后再让它继续 |
 | [调度](schedules.html) | 稍后运行表单，或按 cron 或 rrule 运行，以及管理所有调度 |
 | [保存的作业](stored-jobs.html) | 保存表单的数据，以便以后再次加载 |
 | [清理](cleanup.html) | 因重启而中断的作业，以及已结束作业的保留时长 |

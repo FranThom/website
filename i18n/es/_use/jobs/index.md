@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 3bdc1d81296ad5d056901f5a6595b78856e79e63
+translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
 ---
 
 # Trabajos
@@ -55,6 +55,7 @@ El menú de la izquierda ordena los trabajos en el tiempo, con el número de tra
 | | **Rechazado** | Trabajos con estado `rejected` |
 | | **Abandonado** | Trabajos con estado `abandoned` |
 | **Presente** | **En ejecución** | Trabajos con estado `running` |
+| | **En pausa** | Trabajos con estado `paused`, desde 7.10.0 (ver [Pausar trabajos](pausing.html)) |
 | | **Esperando aprobación** | Trabajos con estado `approve`; el contador se vuelve naranja cuando uno está esperando |
 | **Futuro** | **Programados** | La página de [Programaciones](schedules.html) (opción de rol `allowScheduledJobs`) |
 | | **Guardados** | La página de [Trabajos almacenados](stored-jobs.html) (opción de rol `allowStoredJobs`) |
@@ -110,6 +111,7 @@ Cada tema tiene su propia página:
 | [Estados y tipos](statuses.html) | Todos los estados que puede tener un trabajo, y los tipos de trabajo |
 | [Seguir un trabajo](following.html) | Salida en directo, extravars, filtros y descargas |
 | [Acciones de trabajo](actions.html) | Lanzar, abortar, relanzar, aprobar o rechazar, y eliminar un trabajo |
+| [Pausar trabajos](pausing.html) | Detener un trabajo en ejecución entre dos pasos, y dejar que siga más tarde |
 | [Programaciones](schedules.html) | Ejecutar un formulario más tarde, según un cron o una rrule, y gestionar todas las programaciones |
 | [Trabajos almacenados](stored-jobs.html) | Guardar los datos de un formulario para volver a cargarlos más tarde |
 | [Limpieza](cleanup.html) | Trabajos cortados por un reinicio, y cuánto tiempo se conservan los trabajos terminados |

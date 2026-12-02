@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 3bdc1d81296ad5d056901f5a6595b78856e79e63
+translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
 ---
 
 # Jobs
@@ -55,6 +55,7 @@ Le menu de gauche classe les jobs dans le temps, avec le nombre de jobs de chaqu
 | | **Rejeté** | Les jobs au statut `rejected` |
 | | **Abandonné** | Les jobs au statut `abandoned` |
 | **Présent** | **En cours** | Les jobs au statut `running` |
+| | **En pause** | Les jobs au statut `paused`, depuis la 7.10.0 (voir [Mettre des jobs en pause](pausing.html)) |
 | | **En attente d'approbation** | Les jobs au statut `approve` ; le compteur passe à l'orange quand un job attend |
 | **Futur** | **Planifiés** | La page [Planifications](schedules.html) (option de rôle `allowScheduledJobs`) |
 | | **Enregistrés** | La page [Jobs enregistrés](stored-jobs.html) (option de rôle `allowStoredJobs`) |
@@ -110,6 +111,7 @@ Chaque sujet a sa propre page :
 | [Statuts et types](statuses.html) | Chaque statut qu'un job peut avoir, et les types de job |
 | [Suivre un job](following.html) | Sortie en direct, extravars, filtres et téléchargements |
 | [Actions sur les jobs](actions.html) | Lancer, arrêter, relancer, approuver ou rejeter, et supprimer un job |
+| [Mettre des jobs en pause](pausing.html) | Arrêter un job en cours entre deux étapes, et le laisser reprendre plus tard |
 | [Planifications](schedules.html) | Exécuter un formulaire plus tard, selon un cron ou une rrule, et gérer toutes les planifications |
 | [Jobs enregistrés](stored-jobs.html) | Conserver les données d'un formulaire pour les recharger plus tard |
 | [Nettoyage](cleanup.html) | Les jobs interrompus par un redémarrage, et la durée de conservation des jobs terminés |

@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 3bdc1d81296ad5d056901f5a6595b78856e79e63
+translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
 ---
 
 # Jobs
@@ -55,6 +55,7 @@ Het linkermenu ordent de jobs in de tijd, met het aantal jobs bij elk item; een 
 | | **Afgewezen** | Jobs met status `rejected` |
 | | **Verlaten** | Jobs met status `abandoned` |
 | **Heden** | **Bezig** | Jobs met status `running` |
+| | **Gepauzeerd** | Jobs met status `paused`, vanaf 7.10.0 (zie [Jobs pauzeren](pausing.html)) |
 | | **Wacht op goedkeuring** | Jobs met status `approve`; het aantal wordt oranje zodra er een wacht |
 | **Toekomst** | **Gepland** | De pagina [Planner](schedules.html) (roloptie `allowScheduledJobs`) |
 | | **Opgeslagen** | De pagina [Opgeslagen invoer](stored-jobs.html) (roloptie `allowStoredJobs`) |
@@ -110,6 +111,7 @@ Elk onderwerp heeft een eigen pagina:
 | [Statussen en typen](statuses.html) | Elke status die een job kan hebben, en de soorten jobs |
 | [Een job volgen](following.html) | Live uitvoer, extravars, filters en downloads |
 | [Jobacties](actions.html) | Een job starten, afbreken, herstarten, goedkeuren of afwijzen, en verwijderen |
+| [Jobs pauzeren](pausing.html) | Een lopende job tussen twee stappen stilzetten, en hem later verder laten gaan |
 | [Planningen](schedules.html) | Een formulier later, volgens een cron of een rrule, uitvoeren, en elke planning beheren |
 | [Opgeslagen jobs](stored-jobs.html) | De gegevens van een formulier bewaren om ze later weer te laden |
 | [Opruimen](cleanup.html) | Jobs die door een herstart zijn afgebroken, en hoe lang afgeronde jobs bewaard blijven |
