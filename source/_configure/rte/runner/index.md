@@ -58,6 +58,20 @@ on where it stopped, and what the controller did not store yet is sent again aft
 
 ---
 
+## Pause and resume
+
+From Runner 7.10.0 a playbook job can be paused and resumed on Docker, Podman and Kubernetes, as on the Node RTE.
+
+A pause lets the playbook finish the task it runs and holds it before its next one, its process alive, until a resume lets it go on.
+The Runner keeps its pauses over a restart, and a playbook whose container a restart lost resumes at its first unfinished task.
+
+A pause does not reach every job:
+
+- On Kubernetes, a job started before the Runner's upgrade to 7.10.0 cannot be paused
+- A pause that cannot reach a job is logged by the Runner, and the job runs on
+
+---
+
 ## Modes and engines
 
 Two settings shape a Runner: how it meets the controller, and what runs its jobs' containers.
@@ -125,6 +139,7 @@ Both are runners of type RTE to the controller, and a controller may have some o
 | Modes | `outbound`, `inbound`, and `database` (deprecated) | `outbound` and `inbound` |
 | Where a playbook runs | In the RTE's own container, as a child process | In a fresh container per job, of `RTE_IMAGE` |
 | What it needs | python and ansible in its own image | A Docker or Podman socket, or a Role on Kubernetes |
+| Pause and resume | Yes | Yes, from 7.10.0, on Docker, Podman and Kubernetes |
 | Image | `ansibleforms-rte-base`, `-core` or `-full` | `ghcr.io/ansibleforms/ansibleforms-rte-runner` |
 
 ---

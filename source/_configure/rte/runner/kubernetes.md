@@ -25,6 +25,9 @@ The Runner makes the job's pod through the Kubernetes API, writes the job on the
 An init container copies the Runner's binary from its own image (`RTE_RUNNER_IMAGE`, by default the Runner's image of its own version),
 and the job's container, of `RTE_IMAGE`, runs it. In a pod the Runner picks the `kubernetes` engine without `RTE_ENGINE`.
 
+From Runner 7.10.0 on, a pause or a resume goes on the pod's stdin too, which the pod keeps open; no new permission is needed.
+A job started by an earlier Runner closed its pod's stdin, so it cannot be paused after the upgrade: it runs on, the pause logged.
+
 From Runner 7.9.0 on, the jobs' pods meet the restricted Pod Security Standard: they run as uid and gid 1000, as non-root, with the
 `RuntimeDefault` seccomp profile, no privilege escalation and every capability dropped. A namespace that enforces it takes them.
 
@@ -92,7 +95,7 @@ Without Helm, apply the Role yourself: the Runner's service account needs it on 
 |---|---|---|
 | `pods` | create, get, list, patch, delete | Make a job's pod, follow it, stop it (its deadline lowered), remove it |
 | `pods/log` | get | Read the job's lines |
-| `pods/attach` | create, get | Write the job on the pod's stdin |
+| `pods/attach` | create, get | Write the job, and its pauses and resumes, on the pod's stdin |
 | `persistentvolumeclaims` | get | Read a claim's access modes, for `RTE_JOB_MOUNTS` (its own pod is read with `pods` get) |
 
 [deploy/kubernetes-rbac.yaml](https://github.com/ansibleforms/runner/blob/main/deploy/kubernetes-rbac.yaml) makes the service
