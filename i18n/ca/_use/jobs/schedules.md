@@ -8,7 +8,7 @@ redirect_from:
   - /schedules/
   - /schedules/scheduling.html
   - /schedules/schedules-page.html
-translated_from: 57383a13d04c8157937b3c6caa33ad7af84c93b7
+translated_from: 0597d12072b435fbf5664792d8af84784e1b2a66
 ---
 
 # Programacions
@@ -197,7 +197,7 @@ A partir de la 7.8.0, una programació temporitzada per un cron o una rrule pot 
 | **En una data** | A la data i l'hora triades: cap execució després |
 | **Després de** … **execucions** | Quan ha iniciat aquest nombre de tasques en total, les que mostra la seva pestanya **Execucions**; el camp diu quantes fins ara |
 
-**En acabar**, es desactiva (**Desactivar-la**, el valor per defecte) o se suprimeix (**Eliminar-la**). La tasca del sistema **Fi de les programacions**
+**En acabar**, es desactiva (**Desactivar-la**, el valor per defecte) o se suprimeix (**Eliminar-la**). La tasca del sistema **Acabar programacions vençudes**
 aplica els finals cada minut, i una programació que arriba al seu nombre d'execucions acaba just després de l'última. El `UNTIL` o el `COUNT`
 propis d'una rrule continuen aplicant-se; el final s'hi afegeix.
 

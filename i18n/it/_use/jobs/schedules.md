@@ -8,7 +8,7 @@ redirect_from:
   - /schedules/
   - /schedules/scheduling.html
   - /schedules/schedules-page.html
-translated_from: 57383a13d04c8157937b3c6caa33ad7af84c93b7
+translated_from: 0597d12072b435fbf5664792d8af84784e1b2a66
 ---
 
 # Pianificazioni
@@ -197,7 +197,7 @@ Dalla 7.8.0 una pianificazione temporizzata da un cron o da una rrule può termi
 | **In una data** | Alla data e all'ora scelte: nessuna esecuzione dopo |
 | **Dopo** … **esecuzioni** | Una volta avviati in tutto quel numero di job, quelli elencati nella sua scheda **Esecuzioni**; il campo dice quanti finora |
 
-**Quando termina**, viene disattivata (**Disattivala**, il valore predefinito) o eliminata (**Rimuovila**). L'attività di sistema **Fine delle pianificazioni**
+**Quando termina**, viene disattivata (**Disattivala**, il valore predefinito) o eliminata (**Rimuovila**). L'attività di sistema **Termina le pianificazioni concluse**
 applica le fini ogni minuto, e una pianificazione che raggiunge il suo numero di esecuzioni termina subito dopo l'ultima. L'`UNTIL` o il `COUNT`
 propri di una rrule valgono comunque; la fine si aggiunge a essi.
 

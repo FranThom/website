@@ -3,7 +3,7 @@ layout: default
 title: Neuladen und Start
 parent: Config-Seed
 nav_order: 3
-translated_from: 6cb646436cb2361c1ad2402e0d57b5b56c934630
+translated_from: ed01f6386f5df161bf171b8fa346e4aa5c8b13d7
 ---
 
 # Neuladen und Start
@@ -19,7 +19,7 @@ Die Datei ohne Neustart ändern, und was beim Start passiert
 
 ## Die Datei ohne Neustart ändern
 
-Der Seed wird von der Systemaufgabe **Config-Seed neu laden** neu gelesen, standardmäßig jede Minute,
+Der Seed wird von der Systemaufgabe **Config-Seed neu anwenden** neu gelesen, standardmäßig jede Minute,
 und erneut angewendet, wenn sich sein Inhalt geändert hat. Eine in Git committete Änderung erreicht daher
 eine laufende Instanz automatisch: Auf Kubernetes wird eine `ConfigMap` innerhalb von etwa einer Minute unter dem Pod neu
 eingehängt, und die nächste Prüfung übernimmt sie. Es gibt keinen Rollout und keinen Neustart, und kein

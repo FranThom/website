@@ -3,7 +3,7 @@ layout: default
 title: 重新加载与启动
 parent: 配置种子
 nav_order: 3
-translated_from: 6cb646436cb2361c1ad2402e0d57b5b56c934630
+translated_from: ed01f6386f5df161bf171b8fa346e4aa5c8b13d7
 ---
 
 # 重新加载与启动
@@ -19,7 +19,7 @@ translated_from: 6cb646436cb2361c1ad2402e0d57b5b56c934630
 
 ## 无需重启即可修改文件
 
-种子由系统任务 **配置种子重新加载** 重新读取，默认每分钟一次，
+种子由系统任务 **重新应用配置种子** 重新读取，默认每分钟一次，
 在其内容发生变化时重新应用。因此，提交到 git 的更改会自动到达
 正在运行的实例：在 Kubernetes 上，`ConfigMap` 会在大约一分钟内重新挂载到 pod 下，
 下一次检查就会读取到它。无需滚动发布，无需重启，也不需要

@@ -8,7 +8,7 @@ redirect_from:
   - /schedules/
   - /schedules/scheduling.html
   - /schedules/schedules-page.html
-translated_from: 57383a13d04c8157937b3c6caa33ad7af84c93b7
+translated_from: 0597d12072b435fbf5664792d8af84784e1b2a66
 ---
 
 # Planifications
@@ -197,7 +197,7 @@ Depuis la 7.8.0, une planification par cron ou par rrule peut prendre fin ; sous
 | **À une date** | À la date et à l'heure choisies : aucune exécution après |
 | **Après** … **exécutions** | Une fois qu'elle a démarré autant de jobs au total, ceux que liste son onglet **Exécutions** ; le champ indique combien jusqu'ici |
 
-**À la fin**, elle est désactivée (**La désactiver**, la valeur par défaut) ou supprimée (**La supprimer**). La tâche système **Fins de planification**
+**À la fin**, elle est désactivée (**La désactiver**, la valeur par défaut) ou supprimée (**La supprimer**). La tâche système **Terminer les planifications échues**
 applique les fins chaque minute, et une planification qui atteint son nombre d'exécutions se termine juste après la dernière. Le `UNTIL` ou le
 `COUNT` propre à une rrule s'applique toujours ; la fin s'y ajoute.
 

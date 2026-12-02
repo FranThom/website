@@ -8,7 +8,7 @@ redirect_from:
   - /schedules/
   - /schedules/scheduling.html
   - /schedules/schedules-page.html
-translated_from: 57383a13d04c8157937b3c6caa33ad7af84c93b7
+translated_from: 0597d12072b435fbf5664792d8af84784e1b2a66
 ---
 
 # 调度
@@ -197,7 +197,7 @@ DTSTART;TZID=America/New_York:20261101T073000 RRULE:FREQ=MONTHLY;INTERVAL=1;BYDA
 | **在某日期** | 所选的日期和时间：之后不再运行 |
 | **运行** … **次后** | 它总共启动了这么多作业时，即其**运行记录**选项卡列出的作业；该字段会显示目前已启动的数量 |
 
-**结束时**，它会被关闭（**禁用**，默认）或删除（**删除**）。**计划结束**系统任务每分钟
+**结束时**，它会被关闭（**禁用**，默认）或删除（**删除**）。**结束已到期的计划**系统任务每分钟
 应用一次结束条件，达到运行次数的调度会在最后一次运行之后立即结束。rrule 自身的
 `UNTIL` 或 `COUNT` 仍然有效；结束条件是在此之上额外生效的。
 

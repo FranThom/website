@@ -8,7 +8,7 @@ redirect_from:
   - /schedules/
   - /schedules/scheduling.html
   - /schedules/schedules-page.html
-translated_from: 57383a13d04c8157937b3c6caa33ad7af84c93b7
+translated_from: 0597d12072b435fbf5664792d8af84784e1b2a66
 ---
 
 # Programaciones
@@ -199,7 +199,7 @@ Desde 7.8.0 una programación temporizada por un cron o una rrule puede terminar
 | **Tras** … **ejecuciones** | Cuando ha iniciado ese número de trabajos en total, los que lista su pestaña **Ejecuciones**; el campo indica cuántos lleva |
 
 **Al terminar**, se desactiva (**Desactivarla**, el valor predeterminado) o se elimina (**Eliminarla**). La tarea del sistema
-**Fin de programaciones** aplica los fines cada minuto, y una programación que alcanza su número de ejecuciones termina justo después de la última. El
+**Terminar programaciones vencidas** aplica los fines cada minuto, y una programación que alcanza su número de ejecuciones termina justo después de la última. El
 propio `UNTIL` o `COUNT` de una rrule sigue aplicándose; el fin se añade a él.
 
 Una programación de una sola vez no tiene fin: termina con su ejecución. Su interruptor **Eliminar tras ejecutarse**, activado por defecto, la elimina tras

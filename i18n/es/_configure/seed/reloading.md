@@ -3,7 +3,7 @@ layout: default
 title: Recarga y arranque
 parent: Semilla de configuración
 nav_order: 3
-translated_from: 6cb646436cb2361c1ad2402e0d57b5b56c934630
+translated_from: ed01f6386f5df161bf171b8fa346e4aa5c8b13d7
 ---
 
 # Recarga y arranque
@@ -19,7 +19,7 @@ Cambia el archivo sin reiniciar, y qué pasa al arrancar
 
 ## Cambiar el archivo sin reiniciar
 
-La semilla la vuelve a leer la tarea del sistema **Recarga del config seed**, cada minuto por defecto, y
+La semilla la vuelve a leer la tarea del sistema **Reaplicar el config seed**, cada minuto por defecto, y
 se vuelve a aplicar cuando su contenido ha cambiado. Así, un cambio confirmado en git llega
 automáticamente a una instancia en marcha: en Kubernetes, un `ConfigMap` se vuelve a montar en el pod en
 cerca de un minuto, y la siguiente comprobación lo recoge. No hay despliegue ni reinicio, y ningún

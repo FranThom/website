@@ -3,7 +3,7 @@ layout: default
 title: Herladen en opstarten
 parent: Configuratie-seed
 nav_order: 3
-translated_from: 6cb646436cb2361c1ad2402e0d57b5b56c934630
+translated_from: ed01f6386f5df161bf171b8fa346e4aa5c8b13d7
 ---
 
 # Herladen en opstarten
@@ -19,7 +19,7 @@ Het bestand wijzigen zonder herstart, en wat er bij het opstarten gebeurt
 
 ## Het bestand wijzigen zonder herstart
 
-De seed wordt opnieuw gelezen door de systeemtaak **Config seed herladen**, standaard elke minuut, en
+De seed wordt opnieuw gelezen door de systeemtaak **Config seed opnieuw toepassen**, standaard elke minuut, en
 opnieuw toegepast als de inhoud is gewijzigd. Een wijziging die in git is gecommit, bereikt daardoor automatisch een
 draaiende instantie: op Kubernetes wordt een `ConfigMap` binnen ongeveer een minuut opnieuw onder de pod gekoppeld,
 en de volgende controle pikt hem op. Er is geen rollout en geen herstart, en geen

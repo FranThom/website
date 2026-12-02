@@ -8,7 +8,7 @@ redirect_from:
   - /schedules/
   - /schedules/scheduling.html
   - /schedules/schedules-page.html
-translated_from: 57383a13d04c8157937b3c6caa33ad7af84c93b7
+translated_from: 0597d12072b435fbf5664792d8af84784e1b2a66
 ---
 
 # Agendamentos
@@ -198,7 +198,7 @@ A partir da 7.8.0 um agendamento temporizado por um cron ou uma rrule pode termi
 | **Numa data** | Na data e hora escolhidas: nenhuma execução depois disso |
 | **Após** … **execuções** | Quando tiver iniciado esse número de tarefas no total, as que o seu separador **Execuções** lista; o campo diz quantas até agora |
 
-**Ao terminar**, é desligado (**Desativá-lo**, a predefinição) ou eliminado (**Removê-lo**). A tarefa de sistema **Fim dos agendamentos**
+**Ao terminar**, é desligado (**Desativá-lo**, a predefinição) ou eliminado (**Removê-lo**). A tarefa de sistema **Terminar agendamentos concluídos**
 aplica os fins a cada minuto, e um agendamento que atinge o seu número de execuções termina logo após a última. O `UNTIL` ou `COUNT`
 próprio de uma rrule continua a aplicar-se; o fim acrescenta-se a ele.
 

@@ -5,7 +5,7 @@ parent: Em produção
 nav_order: 2
 redirect_from:
   - /production/backups-and-logs.html
-translated_from: a99c80df6ec084f2a8ff58e454e8c7841def2f98
+translated_from: f8f96ea49cc43faf47364f9354c61c2b143e613d
 ---
 
 # Cópias de segurança
@@ -22,7 +22,7 @@ Cópias de segurança noturnas, o que contêm, restauros, e o que mais guardar
 ## Cópias de segurança noturnas
 
 O AnsibleForms faz uma cópia de segurança de si próprio todas as noites à meia-noite, no fuso horário de [`LOG_TZ`](../customization/logging.html#env_LOG_TZ)
-(UTC por predefinição). Desde a 7.8.0 é o processo do sistema **Cópia noturna**, cuja hora um administrador altera em **Tarefas > Sistema**
+(UTC por predefinição). Desde a 7.8.0 é o processo do sistema **Fazer cópia da base de dados**, cuja hora um administrador altera em **Tarefas > Sistema**
 ([`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON)); ver [Processos do sistema](../jobs/system-tasks.html).
 Estas definições controlam-na:
 

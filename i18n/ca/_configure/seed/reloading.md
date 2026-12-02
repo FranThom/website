@@ -3,7 +3,7 @@ layout: default
 title: Recàrrega i arrencada
 parent: Llavor de configuració
 nav_order: 3
-translated_from: 6cb646436cb2361c1ad2402e0d57b5b56c934630
+translated_from: ed01f6386f5df161bf171b8fa346e4aa5c8b13d7
 ---
 
 # Recàrrega i arrencada
@@ -19,7 +19,7 @@ Canviar el fitxer sense reiniciar, i què passa en arrencar
 
 ## Canviar el fitxer sense reiniciar
 
-La llavor la torna a llegir la tasca del sistema **Recàrrega del config seed**, cada minut per defecte,
+La llavor la torna a llegir la tasca del sistema **Tornar a aplicar el config seed**, cada minut per defecte,
 i es torna a aplicar quan el seu contingut ha canviat. Per tant, un canvi confirmat a git arriba
 automàticament a una instància en funcionament: a Kubernetes, un `ConfigMap` es torna a muntar sota el pod en
 aproximadament un minut, i la comprovació següent el detecta. No hi ha cap desplegament ni cap reinici, i cap

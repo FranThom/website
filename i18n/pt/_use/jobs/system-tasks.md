@@ -29,7 +29,7 @@ O servidor executa estes processos sozinho, cada um num cron no fuso horário do
 |---|---|---|
 | **Terminar tarefas abandonadas** | A cada hora | Termina as tarefas que correram um dia sem resultado e que nenhum runner assumiu (ver [Tarefas abandonadas](cleanup.html#abandoned-jobs)) |
 | **Libertar nós parados** | A cada minuto | Liberta as tarefas, as reservas e os runners detidos por nós do AnsibleForms e RTEs que deixaram de responder |
-| **Abortar tarefas em pausa vencidas** | A cada 5 minutos | Interrompe as tarefas [em pausa](pausing.html#the-pause-time-limit) há mais tempo do que `JOB_PAUSE_MAX_HOURS`, e remove os pontos de controlo dos playbooks terminados |
+| **Interromper pausas vencidas** | A cada 5 minutos | Interrompe as tarefas [em pausa](pausing.html#the-pause-time-limit) há mais tempo do que `JOB_PAUSE_MAX_HOURS`, e remove os pontos de controlo dos playbooks terminados |
 | **Terminar agendamentos concluídos** | A cada minuto | Desativa ou remove os [agendamentos](schedules.html) que chegaram ao seu fim |
 | **Sincronizar agendamentos** | A cada 5 minutos | Volta a ler da base de dados os agendamentos e as atualizações de repositórios, caso se tenha perdido um aviso de alteração |
 | **Remover tokens expirados** | Todos os dias às 03:00 | Remove os tokens de início de sessão expirados, as revogações de tokens e os tokens de API |
@@ -147,7 +147,7 @@ Cada processo e cada ciclo tem uma variável de ambiente para o seu horário, qu
 |---|---|---|
 | [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Terminar tarefas abandonadas |
 | [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Libertar nós parados |
-| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Abortar tarefas em pausa vencidas |
+| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Interromper pausas vencidas |
 | [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Terminar agendamentos concluídos |
 | [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Sincronizar agendamentos |
 | [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Remover tokens expirados |

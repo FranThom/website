@@ -3,7 +3,7 @@ layout: default
 title: Rechargement et démarrage
 parent: Seed de configuration
 nav_order: 3
-translated_from: 6cb646436cb2361c1ad2402e0d57b5b56c934630
+translated_from: ed01f6386f5df161bf171b8fa346e4aa5c8b13d7
 ---
 
 # Rechargement et démarrage
@@ -19,7 +19,7 @@ Modifier le fichier sans redémarrage, et ce qui se passe au démarrage
 
 ## Modifier le fichier sans redémarrer
 
-Le seed est relu par la tâche système **Rechargement du config seed**, toutes les minutes par défaut, et
+Le seed est relu par la tâche système **Réappliquer le config seed**, toutes les minutes par défaut, et
 réappliqué quand son contenu a changé. Une modification commitée dans git atteint donc
 automatiquement une instance en cours d'exécution : sur Kubernetes, une `ConfigMap` est remontée sous le pod en
 une minute environ, et la vérification suivante la prend en compte. Il n'y a ni rollout ni redémarrage, et aucun

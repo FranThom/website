@@ -196,7 +196,7 @@ Since 7.8.0 a schedule timed by a cron or a rrule may end; under **Ends** on its
 | **On a date** | At the date and time picked: no run after it |
 | **After** … **runs** | Once it has started that many jobs in all, the ones its **Runs** tab lists; the field says how many so far |
 
-**When it ends**, it is turned off (**Disable it**, the default) or deleted (**Remove it**). The **Schedule ends**
+**When it ends**, it is turned off (**Disable it**, the default) or deleted (**Remove it**). The **End finished schedules**
 system task applies the ends every minute, and a schedule that reaches its number of runs ends right after its last one. A
 rrule's own `UNTIL` or `COUNT` still applies; the end comes on top of it.
 

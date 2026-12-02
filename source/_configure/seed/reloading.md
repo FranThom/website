@@ -18,7 +18,7 @@ Change the file without a restart, and what happens at startup
 
 ## Changing the file without restarting
 
-The seed is re-read by the **Config seed reload** system task, every minute by default, and
+The seed is re-read by the **Reapply the config seed** system task, every minute by default, and
 re-applied when its content has changed. A change committed to git therefore reaches a
 running instance automatically: on Kubernetes, a `ConfigMap` is remounted under the pod within
 about a minute, and the next check picks it up. There is no rollout and no restart, and no

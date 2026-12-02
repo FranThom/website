@@ -8,7 +8,7 @@ redirect_from:
   - /schedules/
   - /schedules/scheduling.html
   - /schedules/schedules-page.html
-translated_from: 57383a13d04c8157937b3c6caa33ad7af84c93b7
+translated_from: 0597d12072b435fbf5664792d8af84784e1b2a66
 ---
 
 # Harmonogramy
@@ -198,7 +198,7 @@ Od wersji 7.8.0 harmonogram planowany cronem lub regułą rrule może się końc
 | **W dniu** | W wybranym dniu i o wybranej godzinie: po tej chwili nie ma już uruchomień |
 | **Po** … **uruchomieniach** | Gdy uruchomi łącznie tyle zadań, ile wymieniono, tych z jego karty **Uruchomienia**; pole pokazuje, ile było dotąd |
 
-**Po zakończeniu** jest wyłączany (**Wyłącz**, wartość domyślna) lub usuwany (**Usuń**). Zadanie systemowe **Koniec harmonogramów**
+**Po zakończeniu** jest wyłączany (**Wyłącz**, wartość domyślna) lub usuwany (**Usuń**). Zadanie systemowe **Zakończ wygasłe harmonogramy**
 stosuje końce co minutę, a harmonogram, który osiąga swoją liczbę uruchomień, kończy się zaraz po ostatnim z nich. Własne `UNTIL` lub `COUNT`
 reguły rrule nadal obowiązuje; koniec działa dodatkowo.
 

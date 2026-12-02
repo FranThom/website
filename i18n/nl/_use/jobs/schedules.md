@@ -8,7 +8,7 @@ redirect_from:
   - /schedules/
   - /schedules/scheduling.html
   - /schedules/schedules-page.html
-translated_from: 57383a13d04c8157937b3c6caa33ad7af84c93b7
+translated_from: 0597d12072b435fbf5664792d8af84784e1b2a66
 ---
 
 # Planningen
@@ -197,7 +197,7 @@ Vanaf 7.8.0 kan een planning die door een cron of een rrule getimed wordt, eindi
 | **Op een datum** | Op de gekozen datum en tijd: geen run daarna |
 | **Na** … **runs** | Zodra ze in totaal zoveel jobs heeft gestart, de jobs die haar tabblad **Runs** toont; het veld zegt hoeveel tot nu toe |
 
-**Bij het einde** wordt ze uitgezet (**Uitschakelen**, de standaard) of verwijderd (**Verwijderen**). De systeemtaak **Einde van planningen**
+**Bij het einde** wordt ze uitgezet (**Uitschakelen**, de standaard) of verwijderd (**Verwijderen**). De systeemtaak **Afgelopen planningen beëindigen**
 past de eindes elke minuut toe, en een planning die haar aantal runs bereikt, eindigt meteen na haar laatste. De eigen `UNTIL` of `COUNT`
 van een rrule geldt nog steeds; het einde komt daar bovenop.
 

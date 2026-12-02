@@ -3,7 +3,7 @@ layout: default
 title: Nettoyage
 parent: Jobs
 nav_order: 6
-translated_from: 3ccd056f3993f5aea914db2765e62d0d8f89d366
+translated_from: 0340ed8726296e4facc1720b0d050f9d29cb421c
 ---
 
 # Nettoyage
@@ -25,9 +25,9 @@ Un job en cours est suivi par le processus AnsibleForms qui l'a démarré. Quand
 * **Au démarrage**, les jobs que ce processus suivait avant de redémarrer, et les jobs d'avant la 7 qu'aucun processus
   ne suit, sont marqués abandonnés s'ils sont encore `running` ou en cours d'arrêt ; le journal affiche `Abandoned <n> jobs`. Un job qui
   s'exécute sur un RTE n'est pas touché : il continue sans le processus qui l'a démarré.
-* **Chaque minute**, la [tâche système](system-tasks.html) **Nœuds arrêtés** marque abandonnés les jobs suivis par un autre
+* **Chaque minute**, la [tâche système](system-tasks.html) **Libérer les nœuds arrêtés** marque abandonnés les jobs suivis par un autre
   processus AnsibleForms (ou un RTE) qui a cessé de répondre depuis 2 minutes ; le journal affiche `Abandoned <n> jobs followed by a node that stopped answering`.
-* **Chaque heure**, la tâche système **Jobs abandonnés** marque abandonnés les jobs démarrés il y a plus d'un jour, toujours
+* **Chaque heure**, la tâche système **Terminer les jobs abandonnés** marque abandonnés les jobs démarrés il y a plus d'un jour, toujours
   `running` et qui n'ont écrit aucune sortie depuis un jour. Un job qui s'exécute sur un RTE est laissé tranquille ici aussi : le RTE nettoie ses propres jobs quand il redémarre.
 
 Depuis la 7.3.0, un job de template sur AWX, AAP ou Ascender abandonné à cause d'un redémarrage ou d'un nœud arrêté est repris, s'il a démarré
@@ -43,7 +43,7 @@ Un playbook abandonné peut s'être exécuté en partie. Vérifiez les hôtes g�
 
 Les jobs terminés sont conservés pendant le nombre de jours que l'administrateur définit dans [`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS).
 
-La tâche système nocturne **Nettoyage des jobs** (à 2 h 30) supprime les jobs terminés, avec leur sortie et leurs étapes, qui se sont
+La tâche système nocturne **Supprimer les anciens jobs** (à 2 h 30) supprime les jobs terminés, avec leur sortie et leurs étapes, qui se sont
 terminés il y a plus de ce nombre de jours. Elle ne supprime que les jobs au statut `success`, `failed`, `warning`, `aborted`, `rejected`
 ou `abandoned` : les jobs en cours et les jobs en attente d'approbation sont conservés quel que soit leur âge. La valeur par défaut est
 `90` depuis la 7.6.0 (`0` avant), et `0` conserve tous les jobs.

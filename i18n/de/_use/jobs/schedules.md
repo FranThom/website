@@ -8,7 +8,7 @@ redirect_from:
   - /schedules/
   - /schedules/scheduling.html
   - /schedules/schedules-page.html
-translated_from: 57383a13d04c8157937b3c6caa33ad7af84c93b7
+translated_from: 0597d12072b435fbf5664792d8af84784e1b2a66
 ---
 
 # Zeitpläne
@@ -198,7 +198,7 @@ Ab 7.8.0 kann ein Zeitplan, der von einem Cron oder einer rrule gesteuert wird, 
 | **Nach** … **Läufen** | Sobald er insgesamt so viele Jobs gestartet hat, die sein Tab **Läufe** auflistet; das Feld zeigt, wie viele es bisher sind |
 
 **Wenn er endet**, wird er ausgeschaltet (**Deaktivieren**, der Standard) oder gelöscht (**Entfernen**). Die Systemaufgabe
-**Zeitplanenden** wendet die Enden jede Minute an, und ein Zeitplan, der seine Anzahl an Läufen erreicht, endet direkt nach seinem letzten. Das
+**Abgelaufene Zeitpläne beenden** wendet die Enden jede Minute an, und ein Zeitplan, der seine Anzahl an Läufen erreicht, endet direkt nach seinem letzten. Das
 eigene `UNTIL` oder `COUNT` einer rrule gilt weiterhin; das Ende kommt noch hinzu.
 
 Ein einmaliger Zeitplan hat kein Ende: Er endet mit seinem Lauf. Sein Schalter **Nach dem Lauf entfernen**, standardmäßig an, löscht ihn nach

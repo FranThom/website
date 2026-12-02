@@ -87,7 +87,7 @@ Un job resté trop longtemps en pause est arrêté : un playbook en pause garde 
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | Les heures qu'un job peut rester en pause ; `0` n'en arrête jamais |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Quand la vérification s'exécute |
 
-La [tâche système](system-tasks.html) **Abandonner les pauses expirées** vérifie les jobs en pause toutes les 5 minutes et arrête
+La [tâche système](system-tasks.html) **Interrompre les pauses expirées** vérifie les jobs en pause toutes les 5 minutes et arrête
 ceux au-delà de la limite. La limite se règle sous **Paramètres > Système > Général**, onglet **Jobs**.
 
 ---

@@ -3,7 +3,7 @@ layout: default
 title: Bereinigung
 parent: Jobs
 nav_order: 6
-translated_from: 3ccd056f3993f5aea914db2765e62d0d8f89d366
+translated_from: 0340ed8726296e4facc1720b0d050f9d29cb421c
 ---
 
 # Bereinigung
@@ -25,9 +25,9 @@ Ein laufender Job wird von dem AnsibleForms-Prozess verfolgt, der ihn gestartet 
 * **Beim Start** werden die Jobs, die dieser Prozess vor seinem Neustart verfolgt hat, und die Jobs aus der Zeit vor 7, die kein Prozess
   verfolgt, als verwaist markiert, wenn sie noch `running` sind oder abgebrochen werden; das Protokoll zeigt `Abandoned <n> jobs`. Ein Job, der
   auf einem RTE läuft, bleibt unberührt: Er läuft ohne den Prozess, der ihn gestartet hat, weiter.
-* **Jede Minute** markiert die [Systemaufgabe](system-tasks.html) **Gestoppte Knoten** die Jobs als verwaist, die ein anderer
+* **Jede Minute** markiert die [Systemaufgabe](system-tasks.html) **Gestoppte Knoten freigeben** die Jobs als verwaist, die ein anderer
   AnsibleForms-Prozess (oder ein RTE) verfolgt, der seit 2 Minuten nicht mehr antwortet; das Protokoll zeigt `Abandoned <n> jobs followed by a node that stopped answering`.
-* **Jede Stunde** markiert die Systemaufgabe **Verwaiste Jobs** die Jobs als verwaist, die vor mehr als einem Tag gestartet wurden,
+* **Jede Stunde** markiert die Systemaufgabe **Verwaiste Jobs beenden** die Jobs als verwaist, die vor mehr als einem Tag gestartet wurden,
   noch `running` sind und seit einem Tag keine Ausgabe geschrieben haben. Ein Job, der auf einem RTE läuft, bleibt auch hier unberührt: Das RTE räumt seine eigenen Jobs auf, wenn es neu startet.
 
 Ab 7.3.0 wird ein Vorlagen-Job auf AWX, AAP oder Ascender, den ein Neustart oder ein gestoppter Knoten verwaist hat, wieder aufgenommen, wenn er
@@ -43,7 +43,7 @@ Ein verwaistes Playbook ist möglicherweise teilweise gelaufen. Prüfen Sie die 
 
 Beendete Jobs werden so viele Tage aufbewahrt, wie der Administrator in [`JOB_RETENTION_DAYS`](../customization/retention.html#env_JOB_RETENTION_DAYS) setzt.
 
-Die nächtliche Systemaufgabe **Job-Bereinigung** (um 2:30) löscht die beendeten Jobs, mit ihrer Ausgabe und ihren Schritten, die vor
+Die nächtliche Systemaufgabe **Alte Jobs entfernen** (um 2:30) löscht die beendeten Jobs, mit ihrer Ausgabe und ihren Schritten, die vor
 mehr als so vielen Tagen geendet haben. Sie entfernt nur Jobs mit Status `success`, `failed`, `warning`, `aborted`, `rejected` oder
 `abandoned`, sodass laufende Jobs und Jobs, die auf eine Genehmigung warten, unabhängig von ihrem Alter erhalten bleiben. Der Standard
 ist `90` seit 7.6.0 (`0` davor), und `0` bewahrt jeden Job auf.

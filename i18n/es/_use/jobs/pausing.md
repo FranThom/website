@@ -87,7 +87,7 @@ Un trabajo en pausa demasiado tiempo se aborta: un playbook en pausa ocupa un hu
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | Las horas que un trabajo puede estar en pausa; `0` nunca aborta ninguno |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Cuándo se ejecuta la comprobación |
 
-La [tarea del sistema](system-tasks.html) **Abortar jobs en pausa vencidos** revisa los trabajos en pausa cada 5 minutos y aborta los que
+La [tarea del sistema](system-tasks.html) **Abortar trabajos en pausa vencidos** revisa los trabajos en pausa cada 5 minutos y aborta los que
 superan el límite, como dice su salida. El límite se ajusta en **Configuración > Sistema > General**, pestaña **Trabajos**.
 
 ---

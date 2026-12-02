@@ -29,7 +29,7 @@ Le serveur exécute ces tâches de lui-même, chacune selon un cron dans le fuse
 |---|---|---|
 | **Terminer les jobs abandonnés** | Toutes les heures | Termine les jobs qui ont tourné un jour sans sortie et qu'aucun runner n'a pris (voir [Jobs abandonnés](cleanup.html#abandoned-jobs)) |
 | **Libérer les nœuds arrêtés** | Toutes les minutes | Libère les jobs, les réservations et les runners tenus par les nœuds AnsibleForms et les RTE qui ont cessé de répondre |
-| **Abandonner les pauses expirées** | Toutes les 5 minutes | Arrête les jobs [en pause](pausing.html#the-pause-time-limit) depuis plus de `JOB_PAUSE_MAX_HOURS`, et supprime les points de reprise des playbooks terminés |
+| **Interrompre les pauses expirées** | Toutes les 5 minutes | Arrête les jobs [en pause](pausing.html#the-pause-time-limit) depuis plus de `JOB_PAUSE_MAX_HOURS`, et supprime les points de reprise des playbooks terminés |
 | **Terminer les planifications échues** | Toutes les minutes | Désactive ou supprime les [planifications](schedules.html) arrivées à leur fin |
 | **Synchroniser les planifications** | Toutes les 5 minutes | Relit dans la base de données les planifications et les pulls de dépôts, au cas où un avis de changement aurait été manqué |
 | **Supprimer les jetons expirés** | Chaque jour à 03:00 | Supprime les jetons de connexion expirés, les révocations de jetons et les jetons d'API expirés |
@@ -148,7 +148,7 @@ Chaque tâche et chaque boucle a une variable d'environnement pour son horaire, 
 |---|---|---|
 | [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Terminer les jobs abandonnés |
 | [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Libérer les nœuds arrêtés |
-| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Abandonner les pauses expirées |
+| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Interrompre les pauses expirées |
 | [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Terminer les planifications échues |
 | [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Synchroniser les planifications |
 | [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Supprimer les jetons expirés |

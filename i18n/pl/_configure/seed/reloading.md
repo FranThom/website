@@ -3,7 +3,7 @@ layout: default
 title: Przeładowanie i start
 parent: Config seed
 nav_order: 3
-translated_from: 6cb646436cb2361c1ad2402e0d57b5b56c934630
+translated_from: ed01f6386f5df161bf171b8fa346e4aa5c8b13d7
 ---
 
 # Przeładowanie i start
@@ -19,7 +19,7 @@ Zmiana pliku bez restartu i co się dzieje przy starcie
 
 ## Zmiana pliku bez restartu
 
-Seed jest ponownie odczytywany przez zadanie systemowe **Ponowne wczytanie config seed**, domyślnie co minutę,
+Seed jest ponownie odczytywany przez zadanie systemowe **Zastosuj ponownie config seed**, domyślnie co minutę,
 i ponownie stosowany, gdy jego zawartość się zmieniła. Zmiana zatwierdzona w gicie trafia więc
 automatycznie do działającej instancji: na Kubernetes `ConfigMap` jest ponownie montowany w podzie w ciągu
 około minuty, a następne sprawdzenie go wychwytuje. Nie ma rolloutu ani restartu i żaden

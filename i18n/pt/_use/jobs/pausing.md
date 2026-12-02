@@ -87,7 +87,7 @@ Uma tarefa em pausa demasiado tempo é interrompida: um playbook em pausa ocupa 
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | As horas que uma tarefa pode ficar em pausa; `0` nunca interrompe nenhuma |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Quando a verificação corre |
 
-O [processo do sistema](system-tasks.html) **Abortar tarefas em pausa vencidas** verifica as tarefas em pausa a cada 5 minutos e
+O [processo do sistema](system-tasks.html) **Interromper pausas vencidas** verifica as tarefas em pausa a cada 5 minutos e
 interrompe as que passam do limite, como diz a sua saída. O limite define-se em **Definições > Sistema > Geral**, separador **Tarefas**.
 
 ---
