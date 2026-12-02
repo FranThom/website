@@ -3,7 +3,7 @@ layout: default
 title: 示例
 parent: 配置种子
 nav_order: 1
-translated_from: a8de05b782774139ed2c6a867b0ee9ca47751d26
+translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
 ---
 
 # 示例
@@ -115,6 +115,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -339,6 +340,9 @@ ssh:
 
 仓库项包含 `name`、`uri`、可选的 `branch`（省略时为远程的默认分支）、`credential`、`rebase_on_start`、
 拉取计划 `cron`，以及每种用途类型的一个 `use_for_*` 标志：应用从该仓库读取的内容。
+
+从 7.10.0 起，可选的 `path` 把仓库的一个文件夹作为根目录读取，例如 `prod` 或 `envs/prod` ：多个实例可以共享一个仓库和一个分支，
+各自读取自己的文件夹。它是相对路径，不能含 `..` 、 `//` 或以 `/` 开头，否则种子会被拒绝。参见[一个文件夹作为根目录](../repositories/adding.html#one-folder-as-the-root)。
 
 自 7.8.0 起，每种用途类型都有自己的标志。`use_for_forms`、`use_for_playbooks`、`use_for_workflows` 和 `use_for_inventories`
 以前就有，其余都是新的：

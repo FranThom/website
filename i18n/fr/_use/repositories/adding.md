@@ -3,7 +3,7 @@ layout: default
 title: Ajouter un dépôt
 parent: Dépôts git
 nav_order: 1
-translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
+translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
 ---
 
 # Ajouter un dépôt
@@ -66,6 +66,7 @@ du pull**), et AnsibleForms lance le clonage en arrière-plan dès que vous enre
 |---|---|---|
 | **Nom** | oui | Le nom du dossier sous `REPO_PATH` ; lettres, chiffres, tiret, tiret bas et point |
 | **Branche** | oui | La branche à cloner, à puller et à pousser, par exemple `main` ; obligatoire depuis la 7.3.0. Seul un dépôt du config seed peut l'omettre, pour cloner la branche par défaut du dépôt distant |
+| **Dossier** | non | Depuis la 7.10.0, par exemple `prod`. Tout est lu à partir de ce dossier. Vide : tout le dépôt. Voir [Un dossier comme racine](#one-folder-as-the-root) |
 | **Identifiant** | non | Un identifiant de [Connexions > Identifiants](../credentials.html) avec le mot de passe ou le jeton qu'utilise git, l'utilisateur étant facultatif ; **Ajouter un identifiant** en crée un |
 | **URI** | oui | Le dépôt distant, `https://...` ou SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Activer le pull planifié** | non | Faire un pull du dépôt selon une planification |
@@ -77,6 +78,49 @@ du pull**), et AnsibleForms lance le clonage en arrière-plan dès que vous enre
 
 Renommer un dépôt déplace son arbre de travail vers le nouveau dossier, ainsi que sa planification de pull. Un dépôt d'avant
 la 7 qui a encore son propre utilisateur l'indique dans son onglet **Identifiants** : choisissez un identifiant pour le remplacer.
+
+---
+
+## Un dossier comme racine
+
+Depuis la 7.10.0, un dépôt peut lire l'un de ses dossiers comme s'il était le dépôt entier : son champ **Dossier** (`path` dans le seed).
+
+Plusieurs instances partagent ainsi un dépôt de configuration et une branche, chacune lisant son propre dossier. Par exemple une
+instance de dev et une de prod, chacune avec son runner, ses identifiants, son fournisseur SSO, son libellé et ses planifications :
+
+```
+dev/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the dev controller's URL
+  sso/entraid.yaml                # controller_sso: the dev app registration
+  labels/env.yaml                 # controller_labels: DEV
+  schedules/                      # empty: dev runs no schedules
+prod/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the prod controller's URL
+  sso/entraid.yaml                # controller_sso: the prod app registration
+  labels/env.yaml                 # controller_labels: PRODUCTION
+  schedules/patching.yaml         # controller_schedules: the recurring jobs
+```
+
+Le dépôt de l'instance de dev a le dossier `dev`, celui de l'instance de prod `prod`. Une promotion est alors une simple pull request
+qui copie une modification de `dev/` vers `prod/`, sans branche par environnement. Avec un dossier :
+
+| Quoi | Comment cela fonctionne |
+|---|---|
+| **Lecture** | Les formulaires, playbooks, inventaires, workflows, rôles, catégories, constantes et les objets de chaque type d'usage sont lus dans le dossier seulement ; les fichiers en dehors sont ignorés, deux dossiers peuvent donc contenir un objet du même nom |
+| **Écriture** | Ce que l'application réécrit va dans le dossier : les enregistrements du concepteur, les objets créés ou modifiés dans l'application, et les fichiers que montrent les [explorateurs du concepteur](designer.html), tous relatifs à lui |
+| **Push** | Indexe et committe le dossier seulement : l'application ne committe jamais un autre dossier du dépôt |
+| **Git** | Le clonage, le pull, la réinitialisation et l'historique d'un fichier travaillent toujours sur le dépôt entier, dont l'arbre de travail reste sous `REPO_PATH/<name>` |
+| **Dossier manquant** | Un pull d'une branche sans le dossier échoue, en le disant dans sa sortie ; rien n'est lu et les objets qu'il contient restent tels quels |
+| **Le changer** | Relit le dépôt depuis le nouveau dossier, comme une réinitialisation : un objet que le nouveau dossier donne est repris, un qui lui manque est délié et gardé dans l'application. Refusé tant que le dépôt a des modifications pas encore poussées |
+
+Le dossier est relatif au dépôt : `dev` ou `envs/prod`, lettres, chiffres, points, tirets et soulignés, sans `/` au début, ni `..`,
+ni `//`, ni dossier caché. Un `/` final est retiré. Comme l'**URI** et la **Branche**, seul un admin le change.
+
+Le dossier doit déjà exister dans la branche : l'app ne le crée pas, commitez-le donc d'abord dans git.
 
 ---
 
@@ -103,7 +147,7 @@ tant qu'il n'est pas activé.
 Le contenu d'un dépôt devient ce qu'AnsibleForms charge et exécute : depuis la 7.3.0, un utilisateur sans le rôle `admin` ne peut donc plus :
 
 - ajouter ou supprimer un dépôt ;
-- changer son **URI** ou sa **Branche** ;
+- changer son **URI**, sa **Branche** ou, depuis la 7.10.0, son **Dossier** ;
 - cocher ou décocher l'un de ses types d'usage.
 
 Il peut toujours changer sa description, sa planification de pull et son identifiant, et faire un pull, un push ou une réinitialisation. Un identifiant qu'utilise un runner,
@@ -135,6 +179,28 @@ Les champs sont ceux de la page, `credential` (un identifiant du seed ou de l'ap
 l'application**) et `cron` (la planification du pull) compris ; `user` et `password` sont toujours acceptés à la place d'un identifiant. Un
 dépôt issu du seed est en lecture seule dans l'interface, et il est cloné de nouveau au démarrage quand son arbre de travail est absent ; voir
 [Objets gérés](../seed/managed-objects.html).
+
+Depuis la 7.10.0, `path` est le **Dossier**. Avec un dossier, le seed est tout ce qu'une instance garde hors du dépôt. L'instance de
+prod de l'exemple ci-dessus déclare :
+
+```yaml
+repositories:
+  items:
+    - name: casc
+      uri: https://git.example.com/org/forms-config.git
+      branch: main
+      path: prod            # dev on the dev instance
+      credential: git
+      use_for_forms: true
+      use_for_roles: true
+      use_for_categories: true
+      use_for_constants: true
+      use_for_schedules: true
+      use_for_credentials: true
+      use_for_sso: true
+      use_for_labels: true
+      cron: "*/5 * * * *"
+```
 
 Un dépôt avec `enabled: false` est désactivé, et l'entrée `controller_repositories:` d'un dépôt l'écrit quand il est désactivé.
 Chaque type d'usage est un drapeau `use_for_<type>`, comme `use_for_credentials`. Depuis la 7.8.0, `use_for_config` est un alias déprécié de

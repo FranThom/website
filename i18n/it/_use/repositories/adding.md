@@ -3,7 +3,7 @@ layout: default
 title: Aggiungere un repository
 parent: Repository Git
 nav_order: 1
-translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
+translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
 ---
 
 # Aggiungere un repository
@@ -66,6 +66,7 @@ del pull**), e AnsibleForms avvia il clone in background appena salvi.
 |---|---|---|
 | **Nome** | sì | Il nome della cartella sotto `REPO_PATH`; lettere, cifre, trattino, trattino basso e punto |
 | **Branch** | sì | Il branch da clonare, da cui fare il pull e su cui fare il push, per esempio `main`; obbligatorio dalla 7.3.0. Solo un repository del config seed può ometterlo, per clonare il branch predefinito del remoto |
+| **Cartella** | no | Dalla 7.10.0, per esempio `prod`. Tutto viene letto da questa cartella in giù. Vuota: tutto il repository. Vedi [Una cartella come radice](#one-folder-as-the-root) |
 | **Credenziale** | no | Una credenziale di [Connessioni > Credenziali](../credentials.html) con la password o il token che usa git, l'utente facoltativo; **Aggiungi credenziale** ne crea una |
 | **URI** | sì | Il remoto, `https://...` o SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Attiva il pull pianificato** | no | Fa il pull del repository secondo una pianificazione |
@@ -77,6 +78,49 @@ del pull**), e AnsibleForms avvia il clone in background appena salvi.
 
 Rinominare un repository sposta la sua copia di lavoro nella nuova cartella e sposta con essa la sua pianificazione del pull. Un repository di
 prima della 7 che ha ancora un proprio utente lo segnala nella sua scheda **Credenziali**: scegli una credenziale per sostituirlo.
+
+---
+
+## Una cartella come radice
+
+Dalla 7.10.0 un repository può leggere una delle sue cartelle come se fosse l'intero repository: il suo campo **Cartella** (`path` nel seed).
+
+Così più istanze condividono un repository di configurazione e un branch, ognuna leggendo la propria cartella. Per esempio un'istanza
+di dev e una di prod, ognuna con il proprio runner, le proprie credenziali, il proprio provider SSO, la propria etichetta e le proprie pianificazioni:
+
+```
+dev/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the dev controller's URL
+  sso/entraid.yaml                # controller_sso: the dev app registration
+  labels/env.yaml                 # controller_labels: DEV
+  schedules/                      # empty: dev runs no schedules
+prod/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the prod controller's URL
+  sso/entraid.yaml                # controller_sso: the prod app registration
+  labels/env.yaml                 # controller_labels: PRODUCTION
+  schedules/patching.yaml         # controller_schedules: the recurring jobs
+```
+
+Il repository dell'istanza di dev ha la cartella `dev`, quello dell'istanza di prod `prod`. Una promozione è allora una semplice pull
+request che copia una modifica da `dev/` a `prod/`, senza un branch per ambiente. Con una cartella:
+
+| Cosa | Come funziona |
+|---|---|
+| **Lettura** | Moduli, playbook, inventari, workflow, ruoli, categorie, costanti e gli oggetti di ogni tipo di utilizzo sono letti solo dalla cartella; i file fuori sono ignorati, quindi due cartelle possono contenere un oggetto con lo stesso nome |
+| **Scrittura** | Ciò che l'app riscrive va nella cartella: i salvataggi del Designer, gli oggetti creati o modificati nell'app e i file che mostrano gli [explorer del Designer](designer.html), tutti relativi a essa |
+| **Push** | Mette in stage e fa il commit solo della cartella: l'app non fa mai il commit di un'altra cartella del repository |
+| **Git** | Clone, pull, reimpostazione e la cronologia di un file lavorano sempre sull'intero repository, la cui copia di lavoro resta sotto `REPO_PATH/<name>` |
+| **Cartella mancante** | Il pull di un branch senza la cartella fallisce, dicendolo nel suo output; non si legge nulla e gli oggetti che contiene restano come sono |
+| **Cambiarla** | Rilegge il repository dalla nuova cartella, come una reimpostazione: un oggetto che la nuova cartella dà viene ripreso, uno che le manca viene scollegato e tenuto nell'app. Rifiutato finché il repository ha modifiche non ancora inviate |
+
+La cartella è relativa al repository: `dev` o `envs/prod`, lettere, cifre, punti, trattini e trattini bassi, senza `/` iniziale, `..`,
+`//` né cartelle nascoste. Un `/` finale viene tolto. Come l'**URI** e il **Branch**, la cambia solo un admin.
+
+La cartella deve già esistere nel branch: l'app non la crea, quindi fatene prima il commit in git.
 
 ---
 
@@ -103,7 +147,7 @@ finché non viene attivato.
 Il contenuto di un repository diventa ciò che AnsibleForms carica ed esegue, quindi dalla 7.3.0 un utente senza il ruolo `admin` non può più:
 
 - aggiungere o eliminare un repository;
-- cambiarne l'**URI** o il **Branch**;
+- cambiarne l'**URI**, il **Branch** o, dalla 7.10.0, la **Cartella**;
 - spuntare o togliere la spunta a uno qualsiasi dei suoi tipi di utilizzo.
 
 Può comunque cambiarne la descrizione, la pianificazione del pull e la credenziale, e farne il pull, il push o il reset. Una credenziale usata da un runner,
@@ -135,6 +179,28 @@ I campi sono quelli della pagina, compresi `credential` (una credenziale del see
 dell'app**) e `cron` (la pianificazione del pull); `user` e `password` sono ancora accettati al posto di una credenziale. Un
 repository del seed è in sola lettura nell'interfaccia, e viene clonato di nuovo all'avvio quando manca la sua copia di lavoro; vedi
 [Oggetti gestiti](../seed/managed-objects.html).
+
+Dalla 7.10.0 `path` è la **Cartella**. Con una cartella, il seed è tutto ciò che un'istanza tiene fuori dal repository. L'istanza di
+prod dell'esempio sopra dichiara:
+
+```yaml
+repositories:
+  items:
+    - name: casc
+      uri: https://git.example.com/org/forms-config.git
+      branch: main
+      path: prod            # dev on the dev instance
+      credential: git
+      use_for_forms: true
+      use_for_roles: true
+      use_for_categories: true
+      use_for_constants: true
+      use_for_schedules: true
+      use_for_credentials: true
+      use_for_sso: true
+      use_for_labels: true
+      cron: "*/5 * * * *"
+```
 
 Un repository con `enabled: false` è disattivato, e la voce `controller_repositories:` di un repository lo scrive quando è disattivato.
 Ogni tipo di utilizzo è un flag `use_for_<type>`, come `use_for_credentials`. Dalla 7.8.0 `use_for_config` è un alias deprecato di

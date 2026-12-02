@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Llavor de configuració
 nav_order: 1
-translated_from: a8de05b782774139ed2c6a867b0ee9ca47751d26
+translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
 ---
 
 # Exemple
@@ -115,6 +115,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -339,6 +340,10 @@ proveïdor de cada tipus pot tenir `enable: true`.
 
 Un element de repositori té un `name`, una `uri`, una `branch` opcional (la branca predeterminada del remot si s'omet), una `credential`,
 `rebase_on_start`, la planificació de pull `cron`, i un indicador `use_for_*` per a cada tipus d'ús: què en llegeix l'aplicació.
+
+A partir de la 7.10.0 un `path` opcional llegeix una carpeta del repositori com la seva arrel, per exemple `prod` o `envs/prod`: diverses
+instàncies comparteixen llavors un repositori i una branca, cadascuna llegint la seva carpeta. És relatiu, sense `..`, `//` ni `/` inicial,
+i un seed amb un altre es rebutja. Vegeu [Una carpeta com a arrel](../repositories/adding.html#one-folder-as-the-root).
 
 Des de la 7.8.0 cada tipus d'ús té el seu indicador. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` i `use_for_inventories` ja
 existien; els altres són nous:

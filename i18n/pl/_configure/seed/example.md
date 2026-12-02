@@ -3,7 +3,7 @@ layout: default
 title: Przykład
 parent: Config seed
 nav_order: 1
-translated_from: a8de05b782774139ed2c6a867b0ee9ca47751d26
+translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
 ---
 
 # Przykład
@@ -115,6 +115,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -339,6 +340,10 @@ dostawca każdego rodzaju może mieć `enable: true`.
 
 Element repozytorium ma `name`, `uri`, opcjonalną `branch` (po pominięciu domyślną gałąź zdalnego repozytorium), `credential`, `rebase_on_start`,
 harmonogram pobierania `cron` i jedną flagę `use_for_*` dla każdego typu użycia: to, co aplikacja z niego odczytuje.
+
+Od wersji 7.10.0 opcjonalne `path` czyta jeden folder repozytorium jako jego katalog główny, np. `prod` lub `envs/prod`: kilka instancji
+współdzieli wtedy jedno repozytorium i jedną gałąź, a każda czyta swój folder. Jest względne, bez `..`, `//` i `/` na początku, a seed z
+innym jest odrzucany. Zobacz [Jeden folder jako katalog główny](../repositories/adding.html#one-folder-as-the-root).
 
 Od wersji 7.8.0 każdy typ użycia ma swoją flagę. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` i `use_for_inventories` istniały
 wcześniej; pozostałe są nowe:

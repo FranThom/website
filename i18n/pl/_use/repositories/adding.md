@@ -3,7 +3,7 @@ layout: default
 title: Dodawanie repozytorium
 parent: Repozytoria git
 nav_order: 1
-translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
+translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
 ---
 
 # Dodawanie repozytorium
@@ -66,6 +66,7 @@ pull**), a AnsibleForms rozpoczyna klonowanie w tle, gdy tylko zapiszesz.
 |---|---|---|
 | **Nazwa** | tak | Nazwa folderu w `REPO_PATH`; litery, cyfry, myślnik, podkreślenie i kropka |
 | **Gałąź** | tak | Gałąź do klonowania, pull i push, na przykład `main`; wymagana od wersji 7.3.0. Tylko repozytorium z config seed może ją pominąć, aby sklonować domyślną gałąź repozytorium zdalnego |
+| **Folder** | nie | Od wersji 7.10.0, np. `prod`. Wszystko jest czytane od tego folderu w dół. Pusty: całe repozytorium. Zobacz [Jeden folder jako katalog główny](#one-folder-as-the-root) |
 | **Poświadczenie** | nie | Poświadczenie z [Połączenia > Poświadczenia](../credentials.html) z hasłem lub tokenem, którego używa git, użytkownik opcjonalny; **Dodaj poświadczenie** tworzy nowe |
 | **Uri** | tak | Repozytorium zdalne, `https://...` lub SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Włącz zaplanowany pull** | nie | Wykonuje pull repozytorium według harmonogramu |
@@ -77,6 +78,49 @@ pull**), a AnsibleForms rozpoczyna klonowanie w tle, gdy tylko zapiszesz.
 
 Zmiana nazwy repozytorium przenosi jego kopię roboczą do nowego folderu, a razem z nią jego harmonogram pull. Repozytorium sprzed
 wersji 7, które nadal ma własnego użytkownika, informuje o tym na swojej karcie **Poświadczenia**: wybierz poświadczenie, które go zastąpi.
+
+---
+
+## Jeden folder jako katalog główny
+
+Od wersji 7.10.0 repozytorium może czytać jeden ze swoich folderów tak, jakby był całym repozytorium: jego pole **Folder** (`path` w seedzie).
+
+Dzięki temu kilka instancji współdzieli jedno repozytorium konfiguracji i jedną gałąź, a każda czyta swój folder. Na przykład instancja
+dev i prod, każda z własnym runnerem, poświadczeniami, dostawcą SSO, etykietą i harmonogramami:
+
+```
+dev/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the dev controller's URL
+  sso/entraid.yaml                # controller_sso: the dev app registration
+  labels/env.yaml                 # controller_labels: DEV
+  schedules/                      # empty: dev runs no schedules
+prod/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the prod controller's URL
+  sso/entraid.yaml                # controller_sso: the prod app registration
+  labels/env.yaml                 # controller_labels: PRODUCTION
+  schedules/patching.yaml         # controller_schedules: the recurring jobs
+```
+
+Repozytorium instancji dev ma folder `dev`, repozytorium instancji prod `prod`. Promocja to wtedy zwykły pull request, który kopiuje
+zmianę z `dev/` do `prod/`, bez gałęzi dla każdego środowiska. Z ustawionym folderem:
+
+| Co | Jak to działa |
+|---|---|
+| **Odczyt** | Formularze, playbooki, inwentarze, workflowy, role, kategorie, stałe i obiekty każdego typu użycia są czytane tylko z folderu; pliki poza nim są pomijane, więc dwa foldery mogą mieć obiekt o tej samej nazwie |
+| **Zapis** | To, co aplikacja zapisuje z powrotem, trafia do folderu: zapisy projektanta, obiekty utworzone lub edytowane w aplikacji i pliki pokazywane przez [eksploratory projektanta](designer.html), wszystkie względem niego |
+| **Push** | Dodaje do indeksu i commituje tylko folder: aplikacja nigdy nie commituje innego folderu repozytorium |
+| **Git** | Klonowanie, pull, reset i historia pliku nadal działają na całym repozytorium, którego kopia robocza zostaje w `REPO_PATH/<name>` |
+| **Brak folderu** | Pull gałęzi bez tego folderu kończy się błędem, opisanym w wyniku pull; nic nie jest czytane, a obiekty, które zawiera, zostają bez zmian |
+| **Zmiana folderu** | Czyta repozytorium ponownie z nowego folderu, jak reset: obiekt, który daje nowy folder, zostaje przejęty, a brakujący odłączony i zachowany w aplikacji. Odrzucana, dopóki repozytorium ma niewypchnięte zmiany |
+
+Folder jest względny wobec repozytorium: `dev` lub `envs/prod`, litery, cyfry, kropki, myślniki i podkreślenia, bez `/` na początku,
+`..`, `//` ani ukrytych folderów. Końcowy `/` jest usuwany. Tak jak **Uri** i **Gałąź**, zmienia go tylko admin.
+
+Folder musi już istnieć w gałęzi: aplikacja go nie tworzy, więc najpierw zrób jego commit w git.
 
 ---
 
@@ -103,7 +147,7 @@ dopóki go nie włączysz.
 Zawartość repozytorium staje się tym, co AnsibleForms ładuje i uruchamia, więc od wersji 7.3.0 użytkownik bez roli `admin` nie może już:
 
 - dodawać ani usuwać repozytorium;
-- zmieniać jego **Uri** ani **Gałąź**;
+- zmieniać jego **Uri**, **Gałąź** ani, od wersji 7.10.0, **Folder**;
 - zaznaczać ani odznaczać żadnego z jego typów zastosowania.
 
 Nadal może zmieniać jego opis, harmonogram pull i poświadczenie oraz wykonywać jego pull, push lub reset. Poświadczenia używanego przez runner,
@@ -135,6 +179,28 @@ Pola są takie same jak na stronie, łącznie z `credential` (poświadczenie z s
 aplikacji**) i `cron` (harmonogram pull); `user` i `password` są nadal akceptowane zamiast poświadczenia.
 Repozytorium z seed jest w interfejsie tylko do odczytu i jest ponownie klonowane przy starcie, gdy brakuje jego kopii roboczej; zobacz
 [Obiekty zarządzane](../seed/managed-objects.html).
+
+Od wersji 7.10.0 `path` to **Folder**. Z folderem seed jest wszystkim, co instancja trzyma poza repozytorium. Instancja prod z przykładu
+powyżej deklaruje:
+
+```yaml
+repositories:
+  items:
+    - name: casc
+      uri: https://git.example.com/org/forms-config.git
+      branch: main
+      path: prod            # dev on the dev instance
+      credential: git
+      use_for_forms: true
+      use_for_roles: true
+      use_for_categories: true
+      use_for_constants: true
+      use_for_schedules: true
+      use_for_credentials: true
+      use_for_sso: true
+      use_for_labels: true
+      cron: "*/5 * * * *"
+```
 
 Repozytorium z `enabled: false` jest wyłączone, a wpis `controller_repositories:` repozytorium zapisuje to, gdy jest wyłączone.
 Każdy typ zastosowania to flaga `use_for_<type>`, na przykład `use_for_credentials`. Od wersji 7.8.0 `use_for_config` jest przestarzałym aliasem

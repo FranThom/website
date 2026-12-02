@@ -3,7 +3,7 @@ layout: default
 title: Adicionar um repositório
 parent: Repositórios git
 nav_order: 1
-translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
+translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
 ---
 
 # Adicionar um repositório
@@ -66,6 +66,7 @@ do pull**), e o AnsibleForms inicia o clone em segundo plano assim que guardar.
 |---|---|---|
 | **Nome** | sim | O nome da pasta em `REPO_PATH`; letras, dígitos, hífen, underscore e ponto |
 | **Ramo** | sim | O ramo a clonar, a puxar e a enviar, por exemplo `main`; obrigatório a partir da 7.3.0. Só um repositório do config seed o pode omitir, para clonar o ramo predefinido do remoto |
+| **Pasta** | não | A partir da 7.10.0, por exemplo `prod`. Tudo é lido a partir desta pasta. Vazia: o repositório inteiro. Ver [Uma pasta como raiz](#one-folder-as-the-root) |
 | **Credencial** | não | Uma credencial de [Ligações > Credenciais](../credentials.html) com a palavra-passe ou o token que o git usa, com utilizador opcional; **Adicionar credencial** cria uma |
 | **Uri** | sim | O remoto, `https://...` ou SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Ativar o pull agendado** | não | Fazer pull do repositório segundo um agendamento |
@@ -77,6 +78,49 @@ do pull**), e o AnsibleForms inicia o clone em segundo plano assim que guardar.
 
 Mudar o nome de um repositório move a sua cópia de trabalho para a nova pasta e leva consigo o seu agendamento de pull. Um repositório de
 antes da 7 que ainda tenha o seu próprio utilizador indica-o no seu separador **Credenciais**: escolha uma credencial para o substituir.
+
+---
+
+## Uma pasta como raiz
+
+A partir da 7.10.0 um repositório pode ler uma das suas pastas como se fosse o repositório inteiro: o seu campo **Pasta** (`path` no seed).
+
+Assim várias instâncias partilham um repositório de configuração e um ramo, cada uma a ler a sua própria pasta. Por exemplo uma
+instância de dev e uma de prod, cada uma com o seu runner, as suas credenciais, o seu fornecedor SSO, a sua etiqueta e os seus agendamentos:
+
+```
+dev/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the dev controller's URL
+  sso/entraid.yaml                # controller_sso: the dev app registration
+  labels/env.yaml                 # controller_labels: DEV
+  schedules/                      # empty: dev runs no schedules
+prod/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the prod controller's URL
+  sso/entraid.yaml                # controller_sso: the prod app registration
+  labels/env.yaml                 # controller_labels: PRODUCTION
+  schedules/patching.yaml         # controller_schedules: the recurring jobs
+```
+
+O repositório da instância de dev tem a pasta `dev`, o da instância de prod `prod`. Uma promoção é então um simples pull request que
+copia uma alteração de `dev/` para `prod/`, sem um ramo por ambiente. Com uma pasta:
+
+| O quê | Como funciona |
+|---|---|
+| **Leitura** | Os formulários, playbooks, inventários, workflows, funções, categorias, constantes e os objetos de cada tipo de utilização são lidos só da pasta; os ficheiros de fora são ignorados, por isso duas pastas podem ter um objeto com o mesmo nome |
+| **Escrita** | O que a aplicação volta a escrever vai para a pasta: as gravações do Designer, os objetos criados ou editados na aplicação e os ficheiros que os [exploradores do Designer](designer.html) mostram, todos relativos a ela |
+| **Push** | Prepara e faz commit só da pasta: a aplicação nunca faz commit de outra pasta do repositório |
+| **Git** | O clone, o pull, a reposição e o histórico de um ficheiro continuam a trabalhar sobre o repositório inteiro, cuja cópia de trabalho fica em `REPO_PATH/<name>` |
+| **Pasta em falta** | Um pull de um ramo sem a pasta falha, dizendo-o na sua saída; nada é lido e os objetos que contém ficam como estavam |
+| **Alterá-la** | Volta a ler o repositório a partir da nova pasta, como uma reposição: um objeto que a nova pasta dá é retomado, um que lhe falta é desligado e mantido na aplicação. Recusado enquanto o repositório tiver alterações por enviar |
+
+A pasta é relativa ao repositório: `dev` ou `envs/prod`, letras, algarismos, pontos, hífenes e sublinhados, sem `/` inicial, `..`, `//`
+nem pastas ocultas. Uma `/` final é retirada. Tal como o **Uri** e o **Ramo**, só um admin a altera.
+
+A pasta já tem de existir no ramo: a app não a cria, por isso faça primeiro o seu commit no git.
 
 ---
 
@@ -103,7 +147,7 @@ até ser ligado.
 O conteúdo de um repositório passa a ser o que o AnsibleForms carrega e executa, por isso a partir da 7.3.0 um utilizador sem a função `admin` já não pode:
 
 - adicionar ou eliminar um repositório;
-- alterar o seu **Uri** ou o seu **Ramo**;
+- alterar o seu **Uri**, o seu **Ramo** ou, a partir da 7.10.0, a sua **Pasta**;
 - marcar ou desmarcar qualquer um dos seus tipos de utilização.
 
 Pode ainda alterar a sua descrição, o agendamento do pull e a credencial, e fazer pull, push ou repô-lo. Não pode escolher uma credencial que um runner,
@@ -135,6 +179,28 @@ Os campos são os da página, incluindo `credential` (uma credencial do seed ou 
 a aplicação**) e `cron` (o agendamento do pull); `user` e `password` continuam a ser aceites em vez de uma credencial. Um
 repositório do seed é só de leitura na interface, e é clonado de novo no arranque quando falta a sua cópia de trabalho; ver
 [Objetos geridos](../seed/managed-objects.html).
+
+A partir da 7.10.0 `path` é a **Pasta**. Com uma pasta, o seed é tudo o que uma instância guarda fora do repositório. A instância de
+prod do exemplo acima declara:
+
+```yaml
+repositories:
+  items:
+    - name: casc
+      uri: https://git.example.com/org/forms-config.git
+      branch: main
+      path: prod            # dev on the dev instance
+      credential: git
+      use_for_forms: true
+      use_for_roles: true
+      use_for_categories: true
+      use_for_constants: true
+      use_for_schedules: true
+      use_for_credentials: true
+      use_for_sso: true
+      use_for_labels: true
+      cron: "*/5 * * * *"
+```
 
 Um repositório com `enabled: false` está desligado, e a entrada `controller_repositories:` de um repositório escreve-o quando está desligado.
 Cada tipo de utilização é uma opção `use_for_<type>`, como `use_for_credentials`. Desde a 7.8.0, `use_for_config` é um alias obsoleto de

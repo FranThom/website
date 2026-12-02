@@ -3,7 +3,7 @@ layout: default
 title: リポジトリの追加
 parent: Git リポジトリ
 nav_order: 1
-translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
+translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
 ---
 
 # リポジトリの追加
@@ -66,6 +66,7 @@ translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
 |---|---|---|
 | **名前** | はい | `REPO_PATH` 配下のフォルダー名。英字、数字、ハイフン、アンダースコア、ドットが使えます |
 | **ブランチ** | はい | クローン、プル、プッシュするブランチ ( `main` など)。7.3.0 以降は必須です。省略できるのは設定シードのリポジトリだけで、その場合はリモートの既定のブランチがクローンされます |
+| **フォルダー** | いいえ | 7.10.0 以降。例: `prod` 。このフォルダー以下をすべて読みます。空ならリポジトリ全体。 [一つのフォルダーをルートにする](#one-folder-as-the-root) を参照してください |
 | **認証情報** | いいえ | git が使うパスワードまたはトークンを持つ（ユーザーは任意）、 [接続 > 認証情報](../credentials.html) の認証情報。 **認証情報を追加** で新しく作成できます |
 | **URI** | はい | リモート。 `https://...` または SSH ( `git@git.example.com:team/forms.git`、 `ssh://...` ) |
 | **定期プルを有効にする** | いいえ | スケジュールに従ってリポジトリをプルします |
@@ -77,6 +78,49 @@ translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
 
 リポジトリの名前を変更すると、作業ツリーが新しいフォルダーに移動し、プルのスケジュールも一緒に移ります。バージョン 7
 より前のリポジトリで独自のユーザーを持っているものは、 **認証情報** タブにその旨が表示されます。認証情報を選んで置き換えてください。
+
+---
+
+## 一つのフォルダーをルートにする
+
+7.10.0 以降、リポジトリは自分のフォルダーの一つを、リポジトリ全体であるかのように読めます。その **フォルダー** フィールド (シードでは `path` ) です。
+
+これにより、複数のインスタンスが一つの設定リポジトリと一つのブランチを共有し、それぞれが自分のフォルダーを読みます。たとえば dev と prod のインスタンスで、
+それぞれが独自のランナー、認証情報、SSO プロバイダー、ラベル、スケジュールを持つ場合です。
+
+```
+dev/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the dev controller's URL
+  sso/entraid.yaml                # controller_sso: the dev app registration
+  labels/env.yaml                 # controller_labels: DEV
+  schedules/                      # empty: dev runs no schedules
+prod/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the prod controller's URL
+  sso/entraid.yaml                # controller_sso: the prod app registration
+  labels/env.yaml                 # controller_labels: PRODUCTION
+  schedules/patching.yaml         # controller_schedules: the recurring jobs
+```
+
+dev インスタンスのリポジトリのフォルダーは `dev` 、prod インスタンスのものは `prod` です。昇格は `dev/` から `prod/` へ変更をコピーする
+普通のプルリクエストになり、環境ごとのブランチは要りません。フォルダーを設定すると、次のようになります。
+
+| 対象 | 動作 |
+|---|---|
+| **読み込み** | フォーム、playbook、インベントリ、ワークフロー、ロール、カテゴリ、定数、すべての用途の種類のオブジェクトはそのフォルダーからだけ読まれます。フォルダー外のファイルは無視されるので、二つのフォルダーに同じ名前のオブジェクトがあっても構いません |
+| **書き込み** | アプリが書き戻すものはそのフォルダーに入ります。デザイナーの保存、アプリで作成または編集したオブジェクト、 [デザイナーのエクスプローラー](designer.html) に表示されるファイルは、すべてフォルダーからの相対です |
+| **プッシュ** | そのフォルダーだけをステージしてコミットします。アプリがリポジトリの別のフォルダーをコミットすることはありません |
+| **Git** | クローン、プル、リセット、ファイルの履歴は引き続きリポジトリ全体で動作し、その作業ツリーは `REPO_PATH/<name>` にあります |
+| **フォルダーがない** | そのフォルダーのないブランチのプルは失敗し、プルの出力でその旨を示します。何も読まれず、リポジトリにあるオブジェクトはそのままです |
+| **変更する** | リセットと同様に、新しいフォルダーからリポジトリを読み直します。新しいフォルダーにあるオブジェクトは引き継がれ、ないオブジェクトはリンクを外されてアプリに残ります。リポジトリにまだプッシュしていない変更がある間は拒否されます |
+
+フォルダーはリポジトリからの相対パスです ( `dev` や `envs/prod` )。英字、数字、ドット、ハイフン、アンダースコアが使え、先頭の `/` 、 `..` 、 `//` 、
+隠しフォルダーは使えません。末尾の `/` は取り除かれます。 **URI** や **ブランチ** と同じく、変更できるのは管理者だけです。
+
+フォルダーはブランチに既に存在している必要があります。アプリは作成しないため、先に git へコミットしてください。
 
 ---
 
@@ -103,7 +147,7 @@ translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
 リポジトリの内容は AnsibleForms が読み込んで実行するものになるため、7.3.0 以降、 `admin` ロールを持たないユーザーは次の操作ができなくなりました。
 
 - リポジトリの追加または削除
-- **URI** または **ブランチ** の変更
+- **URI** 、 **ブランチ** 、または 7.10.0 以降の **フォルダー** の変更
 - 用途の種類のチェックのオンとオフの切り替え
 
 説明、プルのスケジュール、認証情報の変更や、プル、プッシュ、リセットは引き続き行えます。ランナー、
@@ -135,6 +179,28 @@ repositories:
 プル** )、 `cron` (プルのスケジュール) も含まれます。認証情報の代わりに `user` と `password` も引き続き使用できます。シードで
 作成したリポジトリはインターフェイス上では読み取り専用で、作業ツリーがない場合は起動時に再度クローンされます。
 [管理対象オブジェクト](../seed/managed-objects.html) を参照してください。
+
+7.10.0 以降、 `path` は **フォルダー** です。フォルダーを使うと、インスタンスがリポジトリの外に持つのはシードだけになります。上の例の prod
+インスタンスは次のように宣言します。
+
+```yaml
+repositories:
+  items:
+    - name: casc
+      uri: https://git.example.com/org/forms-config.git
+      branch: main
+      path: prod            # dev on the dev instance
+      credential: git
+      use_for_forms: true
+      use_for_roles: true
+      use_for_categories: true
+      use_for_constants: true
+      use_for_schedules: true
+      use_for_credentials: true
+      use_for_sso: true
+      use_for_labels: true
+      cron: "*/5 * * * *"
+```
 
 `enabled: false` のリポジトリはオフで、リポジトリの `controller_repositories:` の項目は、オフのときにそれを書き込みます。
 用途の種類はそれぞれ `use_for_credentials` のような `use_for_<type>` フラグです。7.8.0 以降、 `use_for_config` は `use_for_roles`、

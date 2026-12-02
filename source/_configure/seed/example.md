@@ -114,6 +114,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -339,6 +340,10 @@ provider of each kind may have `enable: true`.
 
 A repository item has a `name`, a `uri`, an optional `branch` (the remote's default when left out), a `credential`, `rebase_on_start`,
 the pull schedule `cron`, and one `use_for_*` flag for each usage type: what the app reads from it.
+
+From 7.10.0 an optional `path` reads one folder of the repository as its root, such as `prod` or `envs/prod`: several instances then
+share one repository and one branch, each reading its own folder. It is relative, without `..`, `//` nor a leading `/`, and a seed
+with another is refused. See [One folder as the root](../repositories/adding.html#one-folder-as-the-root).
 
 Since 7.8.0 every usage type has its flag. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` and `use_for_inventories` existed
 before; the others are new:

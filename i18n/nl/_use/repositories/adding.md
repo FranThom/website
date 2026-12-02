@@ -3,7 +3,7 @@ layout: default
 title: Een repository toevoegen
 parent: Git-repositories
 nav_order: 1
-translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
+translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
 ---
 
 # Een repository toevoegen
@@ -66,6 +66,7 @@ en AnsibleForms start de clone op de achtergrond zodra je opslaat.
 |---|---|---|
 | **Naam** | ja | De mapnaam onder `REPO_PATH`; letters, cijfers, streepje, underscore en punt |
 | **Branch** | ja | De branch om te klonen, te pullen en te pushen, bijvoorbeeld `main`; verplicht vanaf 7.3.0. Alleen een repository uit de config seed mag hem weglaten, om de standaardbranch van de remote te klonen |
+| **Map** | nee | Vanaf 7.10.0, bijvoorbeeld `prod`. Alles wordt vanaf deze map gelezen. Leeg: de hele repository. Zie [Eén map als root](#one-folder-as-the-root) |
 | **Referentie** | nee | Een referentie uit [Verbindingen > Inloggegevens](../credentials.html) met het wachtwoord of token dat git gebruikt, de gebruiker optioneel; **Referentie toevoegen** maakt er een aan |
 | **Uri** | ja | De remote, `https://...` of SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Geplande pull inschakelen** | nee | De repository volgens een schema pullen |
@@ -77,6 +78,49 @@ en AnsibleForms start de clone op de achtergrond zodra je opslaat.
 
 Een repository hernoemen verplaatst de working tree naar de nieuwe map en neemt het pull-schema mee. Een repository van
 vóór 7 die nog een eigen gebruiker heeft, meldt dat op het tabblad **Referenties**: kies een referentie om die te vervangen.
+
+---
+
+## Eén map als root
+
+Vanaf 7.10.0 kan een repository een van haar mappen lezen alsof die de hele repository is: haar veld **Map** (`path` in de seed).
+
+Zo delen meerdere instanties één configuratierepository en één branch, en leest elk haar eigen map. Bijvoorbeeld een dev- en een
+prod-instantie, elk met een eigen runner, eigen referenties, een eigen SSO-provider, een eigen label en eigen schema's:
+
+```
+dev/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the dev controller's URL
+  sso/entraid.yaml                # controller_sso: the dev app registration
+  labels/env.yaml                 # controller_labels: DEV
+  schedules/                      # empty: dev runs no schedules
+prod/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the prod controller's URL
+  sso/entraid.yaml                # controller_sso: the prod app registration
+  labels/env.yaml                 # controller_labels: PRODUCTION
+  schedules/patching.yaml         # controller_schedules: the recurring jobs
+```
+
+De repository van de dev-instantie heeft de map `dev`, die van de prod-instantie `prod`. Een promotie is dan een gewone pull request
+die een wijziging van `dev/` naar `prod/` kopieert, zonder een branch per omgeving. Met een map:
+
+| Wat | Hoe het werkt |
+|---|---|
+| **Lezen** | Formulieren, playbooks, inventarissen, workflows, rollen, categorieën, constanten en de objecten van elk gebruikstype worden alleen uit de map gelezen; bestanden erbuiten worden genegeerd, dus twee mappen mogen een object met dezelfde naam bevatten |
+| **Schrijven** | Wat de app terugschrijft, gaat in de map: de opslagen van de Designer, objecten die in de app zijn aangemaakt of bewerkt, en de bestanden die de [verkenners van de Designer](designer.html) tonen, allemaal relatief eraan |
+| **Push** | Staget en commit alleen de map: de app commit nooit een andere map van de repository |
+| **Git** | Clone, pull, resetten en de geschiedenis van een bestand werken nog steeds op de hele repository, waarvan de working tree onder `REPO_PATH/<name>` blijft |
+| **Ontbrekende map** | Een pull van een branch zonder de map mislukt en zegt dat in de pull-uitvoer; er wordt niets gelezen en de objecten die ze bevat blijven zoals ze zijn |
+| **Hem wijzigen** | Leest de repository opnieuw uit de nieuwe map, zoals een reset: een object dat de nieuwe map geeft, wordt overgenomen, een dat ontbreekt, wordt losgekoppeld en in de app gehouden. Geweigerd zolang de repository wijzigingen heeft die nog niet gepusht zijn |
+
+De map is relatief aan de repository: `dev` of `envs/prod`, letters, cijfers, punten, streepjes en underscores, zonder `/` vooraan, `..`,
+`//` of een verborgen map. Een `/` op het einde vervalt. Net als de **Uri** en de **Branch** wijzigt alleen een admin hem.
+
+De map moet al in de branch bestaan: de app maakt hem niet aan, commit hem dus eerst in git.
 
 ---
 
@@ -103,7 +147,7 @@ tot ze wordt ingeschakeld.
 De inhoud van een repository wordt wat AnsibleForms laadt en uitvoert, dus vanaf 7.3.0 kan een gebruiker zonder de rol `admin` niet langer:
 
 - een repository toevoegen of verwijderen;
-- de **Uri** of de **Branch** ervan wijzigen;
+- de **Uri**, de **Branch** of, vanaf 7.10.0, de **Map** ervan wijzigen;
 - een van de gebruikstypen aan- of uitvinken.
 
 Hij kan nog wel de beschrijving, het pull-schema en de referentie wijzigen, en de repository pullen, pushen of resetten. Een referentie die een runner,
@@ -135,6 +179,28 @@ De velden zijn die van de pagina, inclusief `credential` (een referentie uit de 
 van de app**) en `cron` (het pull-schema); `user` en `password` worden nog geaccepteerd in plaats van een referentie. Een
 repository uit de seed is in de interface alleen-lezen, en wordt bij het starten opnieuw gekloond als de working tree ontbreekt; zie
 [Beheerde objecten](../seed/managed-objects.html).
+
+Vanaf 7.10.0 is `path` de **Map**. Met een map is de seed alles wat een instantie buiten de repository houdt. De prod-instantie van het
+voorbeeld hierboven declareert:
+
+```yaml
+repositories:
+  items:
+    - name: casc
+      uri: https://git.example.com/org/forms-config.git
+      branch: main
+      path: prod            # dev on the dev instance
+      credential: git
+      use_for_forms: true
+      use_for_roles: true
+      use_for_categories: true
+      use_for_constants: true
+      use_for_schedules: true
+      use_for_credentials: true
+      use_for_sso: true
+      use_for_labels: true
+      cron: "*/5 * * * *"
+```
 
 Een repository met `enabled: false` is uitgeschakeld, en een `controller_repositories:`-item van een repository schrijft het als ze uit staat.
 Elk gebruikstype is een vlag `use_for_<type>`, zoals `use_for_credentials`. Sinds 7.8.0 is `use_for_config` een verouderde alias van

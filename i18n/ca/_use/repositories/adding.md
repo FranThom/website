@@ -3,7 +3,7 @@ layout: default
 title: Afegir un repositori
 parent: Repositoris Git
 nav_order: 1
-translated_from: 8ca8c4cfcf31ad82473adb945ea594e34326d99c
+translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
 ---
 
 # Afegir un repositori
@@ -66,6 +66,7 @@ del pull**), i AnsibleForms comença el clonatge en segon pla tan bon punt deses
 |---|---|---|
 | **Nom** | sí | El nom de la carpeta dins de `REPO_PATH`; lletres, dígits, guió, guió baix i punt |
 | **Branca** | sí | La branca que es clona, de la qual es fa pull i a la qual es fa push, per exemple `main`; obligatòria a partir de la 7.3.0. Només un repositori del config seed la pot ometre, per clonar la branca per defecte del remot |
+| **Carpeta** | no | A partir de la 7.10.0, per exemple `prod`. Tot es llegeix des d’aquesta carpeta cap avall. Buida: tot el repositori. Vegeu [Una carpeta com a arrel](#one-folder-as-the-root) |
 | **Credencial** | no | Una credencial de [Connexions > Credencials](../credentials.html) amb la contrasenya o el token que fa servir git, l'usuari opcional; **Afegeix una credencial** en crea una |
 | **URI** | sí | El remot, `https://...` o SSH (`git@git.example.com:team/forms.git`, `ssh://...`) |
 | **Activa el pull programat** | no | Fa pull del repositori segons una programació |
@@ -77,6 +78,49 @@ del pull**), i AnsibleForms comença el clonatge en segon pla tan bon punt deses
 
 Reanomenar un repositori mou la seva còpia de treball a la carpeta nova i també hi mou la seva programació de pull. Un repositori d'abans
 de la 7 que encara té el seu propi usuari ho indica a la seva pestanya **Credencials**: tria una credencial per substituir-lo.
+
+---
+
+## Una carpeta com a arrel
+
+A partir de la 7.10.0 un repositori pot llegir una de les seves carpetes com si fos tot el repositori: el seu camp **Carpeta** (`path` al seed).
+
+Així diverses instàncies comparteixen un repositori de configuració i una branca, i cadascuna llegeix la seva carpeta. Per exemple una
+instància de dev i una de prod, cadascuna amb el seu runner, les seves credencials, el seu proveïdor SSO, la seva etiqueta i les seves programacions:
+
+```
+dev/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the dev controller's URL
+  sso/entraid.yaml                # controller_sso: the dev app registration
+  labels/env.yaml                 # controller_labels: DEV
+  schedules/                      # empty: dev runs no schedules
+prod/
+  forms/…
+  roles/admin.yaml …
+  credentials/controller.yaml     # controller_credentials: the prod controller's URL
+  sso/entraid.yaml                # controller_sso: the prod app registration
+  labels/env.yaml                 # controller_labels: PRODUCTION
+  schedules/patching.yaml         # controller_schedules: the recurring jobs
+```
+
+El repositori de la instància de dev té la carpeta `dev`, el de la instància de prod `prod`. Una promoció és llavors una simple pull
+request que copia un canvi de `dev/` a `prod/`, sense una branca per entorn. Amb una carpeta:
+
+| Què | Com funciona |
+|---|---|
+| **Lectura** | Els formularis, playbooks, inventaris, workflows, rols, categories, constants i els objectes de cada tipus d'ús es llegeixen només de la carpeta; els fitxers de fora s'ignoren, així que dues carpetes poden tenir un objecte amb el mateix nom |
+| **Escriptura** | El que l'aplicació torna a escriure va a la carpeta: els desats del Dissenyador, els objectes creats o editats a l'aplicació i els fitxers que mostren els [exploradors del Dissenyador](designer.html), tots relatius a ella |
+| **Push** | Prepara i fa commit només de la carpeta: l'aplicació mai no fa commit d'una altra carpeta del repositori |
+| **Git** | El clonatge, el pull, el restabliment i l'historial d'un fitxer continuen treballant sobre tot el repositori, la còpia de treball del qual resta a `REPO_PATH/<name>` |
+| **Carpeta absent** | Un pull d'una branca sense la carpeta falla, i ho diu a la seva sortida; no es llegeix res i els objectes que conté queden com estaven |
+| **Canviar-la** | Torna a llegir el repositori des de la carpeta nova, com un restabliment: un objecte que dona la carpeta nova es reprèn, un que hi falta es desvincula i es conserva a l'aplicació. Es rebutja mentre el repositori tingui canvis sense enviar |
+
+La carpeta és relativa al repositori: `dev` o `envs/prod`, lletres, xifres, punts, guions i guions baixos, sense `/` inicial, `..`, `//`
+ni carpetes ocultes. Una `/` final es treu. Com l'**URI** i la **Branca**, només un admin la canvia.
+
+La carpeta ja ha d'existir a la branca: l'app no la crea, així que primer feu-ne commit a git.
 
 ---
 
@@ -103,7 +147,7 @@ fins que s'activa.
 El contingut d'un repositori es converteix en el que AnsibleForms carrega i executa, així que a partir de la 7.3.0 un usuari sense el rol `admin` ja no pot:
 
 - afegir o suprimir un repositori;
-- canviar-ne l'**URI** o la **Branca**;
+- canviar-ne l'**URI**, la **Branca** o, a partir de la 7.10.0, la **Carpeta**;
 - marcar o desmarcar cap dels seus tipus d'ús.
 
 Encara en pot canviar la descripció, la programació del pull i la credencial, i en pot fer pull, push o restablir-lo. Una credencial que fa servir un runner,
@@ -135,6 +179,28 @@ Els camps són els de la pàgina, inclosos `credential` (una credencial del seed
 l'aplicació**) i `cron` (la programació del pull); `user` i `password` encara s'accepten en lloc d'una credencial. Un
 repositori del seed és de només lectura a la interfície, i es torna a clonar en arrencar quan falta la seva còpia de treball; vegeu
 [Objectes gestionats](../seed/managed-objects.html).
+
+A partir de la 7.10.0 `path` és la **Carpeta**. Amb una carpeta, el seed és tot el que una instància guarda fora del repositori. La
+instància de prod de l'exemple de dalt declara:
+
+```yaml
+repositories:
+  items:
+    - name: casc
+      uri: https://git.example.com/org/forms-config.git
+      branch: main
+      path: prod            # dev on the dev instance
+      credential: git
+      use_for_forms: true
+      use_for_roles: true
+      use_for_categories: true
+      use_for_constants: true
+      use_for_schedules: true
+      use_for_credentials: true
+      use_for_sso: true
+      use_for_labels: true
+      cron: "*/5 * * * *"
+```
 
 Un repositori amb `enabled: false` és desactivat, i l'entrada `controller_repositories:` d'un repositori l'escriu quan és desactivat.
 Cada tipus d'ús és un indicador `use_for_<type>`, com ara `use_for_credentials`. Des de la 7.8.0 `use_for_config` és un àlies obsolet de

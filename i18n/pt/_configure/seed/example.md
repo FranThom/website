@@ -3,7 +3,7 @@ layout: default
 title: Exemplo
 parent: Config seed
 nav_order: 1
-translated_from: a8de05b782774139ed2c6a867b0ee9ca47751d26
+translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
 ---
 
 # Exemplo
@@ -115,6 +115,7 @@ repositories:
     - name: forms
       uri: https://git.example.com/forms.git
       branch: main
+      path: prod                 # from 7.10.0: the folder read as its root; none: the whole repository
       use_for_forms: true
       use_for_roles: true        # since 7.8.0, with use_for_categories and use_for_constants
       use_for_categories: true   # instead of use_for_config
@@ -339,6 +340,10 @@ fornecedor de cada tipo pode ter `enable: true`.
 
 Um item de repositório tem um `name`, um `uri`, um `branch` opcional (o predefinido do remoto quando omitido), uma `credential`, `rebase_on_start`,
 o horário de pull `cron`, e uma flag `use_for_*` para cada tipo de utilização: o que a aplicação lê dele.
+
+A partir da 7.10.0 um `path` opcional lê uma pasta do repositório como a sua raiz, por exemplo `prod` ou `envs/prod`: várias instâncias
+partilham então um repositório e um ramo, cada uma a ler a sua própria pasta. É relativo, sem `..`, `//` nem `/` inicial, e um seed com
+outro é recusado. Ver [Uma pasta como raiz](../repositories/adding.html#one-folder-as-the-root).
 
 Desde a 7.8.0, cada tipo de utilização tem a sua flag. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` e `use_for_inventories` já existiam
 antes; as outras são novas:
