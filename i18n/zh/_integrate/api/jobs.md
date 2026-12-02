@@ -3,7 +3,7 @@ layout: default
 title: 作业
 parent: REST API
 nav_order: 2
-translated_from: be9db62c02a3fc3a1c25cbc4fc3829fe17de48e4
+translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
 ---
 
 # 作业
@@ -92,7 +92,9 @@ curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
-作业运行时其 `status` 为 `running`，等待批准时为 `approve`。作业以下列状态之一结束：
+作业运行时其 `status` 为 `running`，等待批准时为 `approve`，[暂停](#pause-and-resume)时为 `paused`。
+
+作业以下列状态之一结束：
 
 | 状态 | 含义 |
 |---|---|
@@ -104,6 +106,19 @@ curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer 
 | `abandoned` | 跟踪该作业的进程停止了（重启、容器被替换），作业被放弃 |
 
 被放弃时正在运行器上运行的作业，如果该运行器最终完成了它，仍可能以其实际结果结束。
+
+从 7.10.0 起，作业还包含其暂停信息，作业页面会读取这些信息：
+
+| 字段 | 含义 |
+|---|---|
+| `pause_requested` | 已请求暂停但尚未到达时为 `1`，否则为 `0` |
+| `paused_by` | 请求暂停的用户，保留到作业恢复为止 |
+| `paused_at` | 作业到达暂停的时间，恢复后为 `null` |
+| `paused_seconds` | 之前各次暂停的秒数，作业的时长不计入这些时间 |
+| `ran_before_pause` | 作业在暂停前运行的秒数，`paused_at` 为 `null` 时也为 `null` |
+| `resume_refused` | 仅用于 `paused` 作业：它无法继续的原因（只剩中止），可以继续时为 `null` |
+
+作业列表中的记录也包含 `paused_at`、`paused_seconds` 和 `ran_before_pause`。
 
 ---
 
@@ -149,7 +164,9 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 
 | 调用 | 操作 |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | 中止正在运行的作业 |
+| `POST /api/v2/job/{id}/abort` | 中止正在运行或已暂停的作业 |
+| `POST /api/v2/job/{id}/pause` | 在当前步骤之后暂停正在运行的 Playbook 或工作流作业（参见[暂停和恢复](#pause-and-resume)） |
+| `POST /api/v2/job/{id}/resume` | 恢复已暂停的作业，或撤回尚未到达的暂停 |
 | `POST /api/v2/job/{id}/relaunch` | 重新运行作业，按原样或带修改（参见 [重新运行](../launch-validation/relaunching.html)） |
 | `POST /api/v2/job/{id}/approve` | 批准等待批准的作业；您自己的作业会返回 `403`，除非其批准设置了 `allowSelf: true` 或您是管理员 |
 | `POST /api/v2/job/{id}/reject` | 拒绝等待批准的作业 |
@@ -192,3 +209,33 @@ curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authoriz
 当作业不提供在失败主机上重新运行时（包括在所有主机上都失败的情况），`failedHosts` 为 `null`；对于可以从失败的节点再次运行的
 失败工作流作业，`fromFailedNode` 为 `true`。对于已结束的作业，`GET /api/v2/job/{id}` 以 `relaunchOptions` 包含同样的回答，
 对不能重新运行该作业的用户则为 `null`。
+
+### 暂停和恢复
+
+从 7.10.0 起，两个不带请求体的调用可以让作业停在两个步骤之间，然后再让它继续（参见[暂停作业](../jobs/pausing.html)）：
+
+```bash
+curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
+curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
+```
+
+暂停在请求后立即返回：作业会先完成当前任务（Playbook）或正在运行的节点（工作流），然后其 `status` 变为 `paused`。
+在此之前发送的恢复会撤回暂停，其回答会用 `withdrawn` 说明：
+
+```json
+{ "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
+```
+
+两者都需要与中止相同的权限：作业的所有者、管理员，或具有 `manageAllJobs` 的角色，仅有 `showAllJobLogs` 不够。
+
+它们以下列回答拒绝请求：
+
+| 回答 | 何时 |
+|---|---|
+| `403` | 作业属于其他用户，而您既不是管理员也没有 `manageAllJobs` |
+| `404` | 没有该 ID 的作业 |
+| 暂停时的 `409` | 作业不能暂停、不在运行，或已经请求了暂停或中止 |
+| 恢复时的 `409` | 作业未暂停，或无法继续：消息会说明原因，只剩中止 |
+
+只有 AnsibleForms 运行器上的 Playbook 和独立的工作流作业可以暂停。AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 的作业、
+多步骤作业以及嵌套在其他工作流中的工作流都会返回 `409`：请改为中止它们。

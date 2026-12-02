@@ -3,7 +3,7 @@ layout: default
 title: システム処理
 parent: ジョブ
 nav_order: 7
-translated_from: 3c7c5f9702fa19b6daa323c22d92feefd289dc54
+translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
 ---
 
 # システム処理
@@ -27,19 +27,22 @@ AnsibleForms が自動で実行するメンテナンス処理と、その実行�
 
 | 処理 | 既定の実行タイミング | 内容 |
 |---|---|---|
-| **放棄されたジョブ** | 1 時間ごと | 出力のないまま 1 日実行され、どのランナーも引き継がなかったジョブを終了します（ [放棄されたジョブ](cleanup.html#abandoned-jobs) を参照） |
-| **停止したノード** | 1 分ごと | 応答しなくなった AnsibleForms のノードと RTE が保持していたジョブ、クレーム、ランナーを解放します |
-| **スケジュールの終了** | 1 分ごと | 終了に達した [スケジュール](schedules.html) をオフにするか削除します |
-| **スケジュール再同期** | 5 分ごと | 変更通知を取りこぼした場合に備えて、スケジュールとリポジトリのプルをデータベースから読み直します |
-| **期限切れトークン** | 毎日 03:00 | 期限切れのサインイントークン、トークン失効情報、API トークンを削除します |
-| **監査ログの整理** | 毎日 03:30 | `AUDIT_RETENTION_DAYS` より古い監査エントリを削除します |
-| **ジョブの整理** | 毎日 02:30 | `JOB_RETENTION_DAYS` より古い終了済みのジョブを、その出力とともに削除します |
-| **夜間バックアップ** | 毎日午前 0 時 | データベースをバックアップし、 `NIGHTLY_BACKUP_RETENTION` を超える最も古い夜間バックアップを削除します |
-| **保存済みジョブの整理** | 毎日 04:00 | 有効期限を過ぎた、または `STORED_JOB_UNUSED_DAYS` のあいだ使われていない保存済みジョブを削除し、1 日いないノードを忘れます |
-| **構成シードの再読み込み** | 1 分ごと | ファイルが変わったときに [構成シード](../seed/reloading.html) を再適用します |
+| **放棄されたジョブを終了** | 1 時間ごと | 出力のないまま 1 日実行され、どのランナーも引き継がなかったジョブを終了します（ [放棄されたジョブ](cleanup.html#abandoned-jobs) を参照） |
+| **停止したノードを解放** | 1 分ごと | 応答しなくなった AnsibleForms のノードと RTE が保持していたジョブ、クレーム、ランナーを解放します |
+| **期限切れの一時停止ジョブを中止** | 5 分ごと | `JOB_PAUSE_MAX_HOURS` を超えて [一時停止](pausing.html#the-pause-time-limit) しているジョブを中止し、終了した Playbook のチェックポイントを削除します |
+| **終わったスケジュールを終了** | 1 分ごと | 終了に達した [スケジュール](schedules.html) をオフにするか削除します |
+| **スケジュールを同期** | 5 分ごと | 変更通知を取りこぼした場合に備えて、スケジュールとリポジトリのプルをデータベースから読み直します |
+| **期限切れトークンを削除** | 毎日 03:00 | 期限切れのサインイントークン、トークン失効情報、API トークンを削除します |
+| **古い監査エントリを削除** | 毎日 03:30 | `AUDIT_RETENTION_DAYS` より古い監査エントリを削除します |
+| **古いジョブを削除** | 毎日 02:30 | `JOB_RETENTION_DAYS` より古い終了済みのジョブを、その出力とともに削除します |
+| **データベースをバックアップ** | 毎日午前 0 時 | データベースをバックアップし、 `NIGHTLY_BACKUP_RETENTION` を超える最も古い夜間バックアップを削除します |
+| **未使用の保存済みジョブを削除** | 毎日 04:00 | 有効期限を過ぎた、または `STORED_JOB_UNUSED_DAYS` のあいだ使われていない保存済みジョブを削除し、1 日いないノードを忘れます |
+| **構成シードを再適用** | 1 分ごと | ファイルが変わったときに [構成シード](../seed/reloading.html) を再適用します |
 
 保持期間の設定は [バックアップと保持期間](../customization/retention.html) に、バックアップは [バックアップ](../production/backups.html)
-に説明があります。 **構成シードの再読み込み** は [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) がなければオフです。
+に説明があります。 **構成シードを再適用** は [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) がなければオフです。
+
+一時停止の制限時間 [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) は既定で 24 時間です。 `0` にすると、このタスクはどのジョブも中止しません。
 
 これらの処理は、バックグラウンド処理を行うノードで実行されます。 `AF_ROLE` のないプロセス、またはアプリが複数のノードに
 分かれている場合はワーカーロックを持つ `worker` です（ [スケーリング](../production/scaling.html#roles) を参照）。
@@ -52,9 +55,9 @@ AnsibleForms が自動で実行するメンテナンス処理と、その実行�
 
 | ループ | 既定の実行タイミング | 内容 |
 |---|---|---|
-| **ランナーへの配布** | 2 秒ごと | 待機中のジョブと中止をランナーに渡します。別のノードで起動されたものは次の回でランナーに届きます |
-| **インバウンド接続** | 10 秒ごと | このノードが保持できる [インバウンド](../rte/modes.html#inbound) ランナーに接続します。ソケットを失ったものにも再接続します |
-| **終了ジョブの整理** | 60 秒ごと | 別のノードで終了したジョブについて、このノードが保持していたものを手放します |
+| **ジョブをランナーへ送信** | 2 秒ごと | 待機中のジョブと中止をランナーに渡します。別のノードで起動されたものは次の回でランナーに届きます |
+| **インバウンドランナーへ接続** | 10 秒ごと | このノードが保持できる [インバウンド](../rte/modes.html#inbound) ランナーに接続します。ソケットを失ったものにも再接続します |
+| **古いランナージョブを整理** | 60 秒ごと | 別のノードで終了したジョブについて、このノードが保持していたものを手放します |
 
 ループは Web アプリを実行するすべてのノードで動くので、アプリノードが複数あればそれぞれが自分のループを持ちます。cron の最小単位である
 1 分はこれらには粗すぎるため、それぞれが指定した秒数ごとに実行されます。
@@ -142,19 +145,20 @@ AnsibleForms が自動で実行するメンテナンス処理と、その実行�
 
 | 変数 | 既定値 | 処理 |
 |---|---|---|
-| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | 放棄されたジョブ |
-| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | 停止したノード |
-| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | スケジュールの終了 |
-| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | スケジュール再同期 |
-| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | 期限切れトークン |
-| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | 監査ログの整理 |
-| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | ジョブの整理 |
-| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | 夜間バックアップ |
-| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | 保存済みジョブの整理 |
-| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | 構成シードの再読み込み |
-| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` （1 から 60） | ランナーへの配布 |
-| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` （2 から 300） | インバウンド接続 |
-| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` （10 から 3600） | 終了ジョブの整理 |
+| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | 放棄されたジョブを終了 |
+| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | 停止したノードを解放 |
+| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | 期限切れの一時停止ジョブを中止 |
+| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | 終わったスケジュールを終了 |
+| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | スケジュールを同期 |
+| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | 期限切れトークンを削除 |
+| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | 古い監査エントリを削除 |
+| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | 古いジョブを削除 |
+| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | データベースをバックアップ |
+| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | 未使用の保存済みジョブを削除 |
+| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | 構成シードを再適用 |
+| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` （1 から 60） | ジョブをランナーへ送信 |
+| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` （2 から 300） | インバウンドランナーへ接続 |
+| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` （10 から 3600） | 古いランナージョブを整理 |
 
 環境に手で設定された、有効な cron でない値や範囲外の秒数は無視され、既定値が使われます。
 

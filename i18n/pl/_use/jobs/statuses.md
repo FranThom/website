@@ -3,7 +3,7 @@ layout: default
 title: Stany i typy
 parent: Zadania
 nav_order: 1
-translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
+translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
 ---
 
 # Stany i typy
@@ -23,8 +23,9 @@ AnsibleForms ustawia na zadaniu następujące stany. Lista pokazuje każdy stan 
 
 | Stan | Znaczenie | Co możesz zrobić |
 |---|---|---|
-| `running` | Zadanie działa lub zatwierdzone zadanie zostało wznowione | Śledzić jego wynik, przerwać je |
+| `running` | Zadanie działa lub zatwierdzone albo wstrzymane zadanie zostało wznowione | Śledzić jego wynik, przerwać je, wstrzymać playbook lub workflow |
 | `approve` | Zadanie czeka w [punkcie zatwierdzenia](../forms/approval.html), zanim się uruchomi (lub zanim uruchomi się krok formularza wieloetapowego) | Zatwierdzić je lub odrzucić, jeśli jedna z twoich ról jest zatwierdzająca |
+| `paused` | Zadanie czeka między dwoma krokami: ktoś je [wstrzymał](pausing.html) albo jego runner zrestartował się w trakcie playbooka | Wznowić je, przerwać je. Wstrzymane dłużej niż [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (domyślnie 24 godziny) jest przerywane |
 | `success` | Playbook, szablon lub każdy krok zakończył się bez błędów | Wyświetlić wynik, uruchomić ponownie, usunąć |
 | `failed` | Zadanie zakończyło się błędem lub samo uruchomienie się nie powiodło | Wyświetlić wynik, aby sprawdzić przyczynę, uruchomić ponownie, usunąć |
 | `warning` | Playbook się zakończył, ale [wymaga uwagi](#a-job-that-needs-attention): ktoś musi się nim zająć. Albo formularz wieloetapowy się zakończył, ale krok z ustawionym `continue` zakończył się błędem | Przeczytać przyczynę na stronie zadania, zająć się nim, uruchomić ponownie, usunąć |
@@ -32,8 +33,8 @@ AnsibleForms ustawia na zadaniu następujące stany. Lista pokazuje każdy stan 
 | `rejected` | Zatwierdzający odrzucił zadanie; nigdy się nie uruchomiło | Wyświetlić wynik, uruchomić ponownie, usunąć |
 | `abandoned` | AnsibleForms przestał śledzić zadanie (zobacz [Porzucone zadania](cleanup.html#abandoned-jobs)) | Sprawdzić zarządzane hosty, uruchomić ponownie, usunąć |
 
-`running` jest niebieski, `success` zielony i brzmi **Zakończone powodzeniem**, a `failed` czerwony. `approve` jest pomarańczowy i brzmi **Oczekuje na zatwierdzenie**,
-więc zadanie czekające na człowieka odróżnia się od zatrzymanych; `warning` brzmi **Wymaga uwagi** i, podobnie jak `aborted` i `rejected`, jest bursztynowy. `abandoned` jest
+`running` jest niebieski, `success` zielony i brzmi **Zakończone powodzeniem**, a `failed` czerwony. `approve` brzmi **Oczekuje na zatwierdzenie**, a `paused`
+**Wstrzymane**, i oba są pomarańczowe, więc zadanie czekające na człowieka odróżnia się od zatrzymanych; `warning` brzmi **Wymaga uwagi** i, podobnie jak `aborted` i `rejected`, jest bursztynowy. `abandoned` jest
 szary: nikt go nie zatrzymał, ale to, co je uruchamiało, zniknęło.
 
 ---

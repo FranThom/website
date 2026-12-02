@@ -3,7 +3,7 @@ layout: default
 title: Status und Typen
 parent: Jobs
 nav_order: 1
-translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
+translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
 ---
 
 # Status und Typen
@@ -23,8 +23,9 @@ AnsibleForms setzt folgende Status auf einem Job. Die Liste zeigt jeden Status a
 
 | Status | Bedeutung | Was Sie tun können |
 |---|---|---|
-| `running` | Der Job läuft, oder ein genehmigter Job wurde fortgesetzt | Seine Ausgabe verfolgen, ihn abbrechen |
+| `running` | Der Job läuft, oder ein genehmigter oder pausierter Job wurde fortgesetzt | Seine Ausgabe verfolgen, ihn abbrechen, ein Playbook oder einen Workflow pausieren |
 | `approve` | Der Job wartet an einem [Genehmigungspunkt](../forms/approval.html), bevor er läuft (oder bevor ein Schritt eines Multistep läuft) | Ihn genehmigen oder ablehnen, wenn eine Ihrer Rollen ein Genehmiger ist |
+| `paused` | Der Job hält zwischen zwei Schritten: Jemand hat ihn [pausiert](pausing.html), oder sein Runner startete unter einem Playbook neu | Ihn fortsetzen, ihn abbrechen. Bleibt er länger als [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) pausiert (standardmäßig 24 Stunden), wird er abgebrochen |
 | `success` | Das Playbook, die Vorlage oder jeder Schritt wurde ohne Fehler beendet | Ausgabe ansehen, neu starten, löschen |
 | `failed` | Der Job endete mit einem Fehler, oder der Start selbst schlug fehl | Ausgabe ansehen, um den Grund zu sehen, neu starten, löschen |
 | `warning` | Das Playbook wurde beendet, [erfordert aber Aufmerksamkeit](#a-job-that-needs-attention): Jemand muss es nachverfolgen. Oder ein Multistep wurde beendet, aber ein Schritt mit gesetztem `continue` schlug fehl | Auf der Job-Seite lesen, warum, es nachverfolgen, neu starten, löschen |
@@ -32,8 +33,8 @@ AnsibleForms setzt folgende Status auf einem Job. Die Liste zeigt jeden Status a
 | `rejected` | Ein Genehmiger hat den Job abgelehnt; er lief nie | Ausgabe ansehen, neu starten, löschen |
 | `abandoned` | AnsibleForms hat aufgehört, den Job zu verfolgen (siehe [Verwaiste Jobs](cleanup.html#abandoned-jobs)) | Die verwalteten Hosts prüfen, neu starten, löschen |
 
-`running` ist blau, `success` grün und lautet **Erfolgreich**, und `failed` rot. `approve` ist orange und lautet **Wartet auf Genehmigung**,
-sodass sich ein Job, der auf eine Person wartet, von den gestoppten abhebt; `warning` lautet **Erfordert Aufmerksamkeit** und ist, wie `aborted` und `rejected`, bernsteinfarben. `abandoned` ist
+`running` ist blau, `success` grün und lautet **Erfolgreich**, und `failed` rot. `approve` lautet **Wartet auf Genehmigung**, und es und
+`paused` (**Pausiert**) sind orange, sodass sich ein Job, der auf eine Person wartet, von den gestoppten abhebt; `warning` lautet **Erfordert Aufmerksamkeit** und ist, wie `aborted` und `rejected`, bernsteinfarben. `abandoned` ist
 grau: Niemand hat ihn gestoppt, was ihn ausführte, ist weg.
 
 ---

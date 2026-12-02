@@ -26,19 +26,22 @@ The server runs these tasks on its own, each on a cron in the server's time zone
 
 | Task | Runs by default | What it does |
 |---|---|---|
-| **Abandoned jobs** | Every hour | Ends the jobs that ran a day without output and that no runner took (see [Abandoned jobs](cleanup.html#abandoned-jobs)) |
-| **Stopped nodes** | Every minute | Frees the jobs, claims and runners held by AnsibleForms nodes and RTEs that stopped answering |
-| **Schedule ends** | Every minute | Turns off or removes the [schedules](schedules.html) that reached their end |
-| **Schedule resync** | Every 5 minutes | Reads the schedules and the repository pulls from the database again, in case a change notice was missed |
-| **Expired tokens** | Every day at 03:00 | Removes the expired sign-in tokens, token revocations and API tokens |
-| **Audit log cleanup** | Every day at 03:30 | Removes the audit entries older than `AUDIT_RETENTION_DAYS` |
-| **Job cleanup** | Every day at 02:30 | Removes the finished jobs older than `JOB_RETENTION_DAYS`, with their output |
-| **Nightly backup** | Every day at midnight | Backs up the database and removes the oldest nightly backups beyond `NIGHTLY_BACKUP_RETENTION` |
-| **Stored jobs cleanup** | Every day at 04:00 | Removes the stored jobs past their expiry date or unused for `STORED_JOB_UNUSED_DAYS`, and forgets the nodes gone for a day |
-| **Config seed reload** | Every minute | Applies the [config seed](../seed/reloading.html) again when its file has changed |
+| **End abandoned jobs** | Every hour | Ends the jobs that ran a day without output and that no runner took (see [Abandoned jobs](cleanup.html#abandoned-jobs)) |
+| **Release stopped nodes** | Every minute | Frees the jobs, claims and runners held by AnsibleForms nodes and RTEs that stopped answering |
+| **Abort expired paused jobs** | Every 5 minutes | Aborts the jobs [paused](pausing.html#the-pause-time-limit) longer than `JOB_PAUSE_MAX_HOURS`, and removes the checkpoints of ended playbooks |
+| **End finished schedules** | Every minute | Turns off or removes the [schedules](schedules.html) that reached their end |
+| **Sync schedules** | Every 5 minutes | Reads the schedules and the repository pulls from the database again, in case a change notice was missed |
+| **Remove expired tokens** | Every day at 03:00 | Removes the expired sign-in tokens, token revocations and API tokens |
+| **Remove old audit entries** | Every day at 03:30 | Removes the audit entries older than `AUDIT_RETENTION_DAYS` |
+| **Remove old jobs** | Every day at 02:30 | Removes the finished jobs older than `JOB_RETENTION_DAYS`, with their output |
+| **Back up the database** | Every day at midnight | Backs up the database and removes the oldest nightly backups beyond `NIGHTLY_BACKUP_RETENTION` |
+| **Remove unused stored jobs** | Every day at 04:00 | Removes the stored jobs past their expiry date or unused for `STORED_JOB_UNUSED_DAYS`, and forgets the nodes gone for a day |
+| **Reapply the config seed** | Every minute | Applies the [config seed](../seed/reloading.html) again when its file has changed |
 
 The retention settings are described in [Backups and retention](../customization/retention.html), and the backups in
-[Backups](../production/backups.html). The **Config seed reload** is off without [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+[Backups](../production/backups.html). **Reapply the config seed** is off without [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+
+The pause time limit, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), is 24 hours by default; at `0` the task aborts no job.
 
 These tasks run on the node that does the background work: the process without `AF_ROLE`, or the `worker` that holds the worker lock
 when the app is split over several nodes (see [Scaling](../production/scaling.html#roles)).
@@ -51,9 +54,9 @@ The runner hub hands the jobs to the RTEs, and three loops of its own run every 
 
 | Loop | Runs by default | What it does |
 |---|---|---|
-| **Runner dispatch** | Every 2 seconds | Hands the waiting jobs and the cancels to their runners; one launched on another node reaches its runner at the next pass |
-| **Runner inbound dial** | Every 10 seconds | Dials the [inbound](../rte/modes.html#inbound) runners this node may hold, again for one that lost its socket |
-| **Runner ended jobs prune** | Every 60 seconds | Lets go what this node kept of jobs that ended on another node |
+| **Send jobs to runners** | Every 2 seconds | Hands the waiting jobs and the cancels to their runners; one launched on another node reaches its runner at the next pass |
+| **Dial inbound runners** | Every 10 seconds | Dials the [inbound](../rte/modes.html#inbound) runners this node may hold, again for one that lost its socket |
+| **Prune stale runner jobs** | Every 60 seconds | Lets go what this node kept of jobs that ended on another node |
 
 The loops run on every node that runs the web app, so with several app nodes each one has its own. A minute, the smallest step of a
 cron, is too coarse for them: each one runs every so many seconds.
@@ -141,19 +144,20 @@ Each task and loop has an environment variable for its timing, which its **Sched
 
 | Variable | Default | Task |
 |---|---|---|
-| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Abandoned jobs |
-| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Stopped nodes |
-| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Schedule ends |
-| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Schedule resync |
-| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Expired tokens |
-| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Audit log cleanup |
-| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Job cleanup |
-| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Nightly backup |
-| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Stored jobs cleanup |
-| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Config seed reload |
-| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (1 to 60) | Runner dispatch |
-| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (2 to 300) | Runner inbound dial |
-| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (10 to 3600) | Runner ended jobs prune |
+| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | End abandoned jobs |
+| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Release stopped nodes |
+| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Abort expired paused jobs |
+| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | End finished schedules |
+| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Sync schedules |
+| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Remove expired tokens |
+| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Remove old audit entries |
+| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Remove old jobs |
+| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Back up the database |
+| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Remove unused stored jobs |
+| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Reapply the config seed |
+| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (1 to 60) | Send jobs to runners |
+| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (2 to 300) | Dial inbound runners |
+| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (10 to 3600) | Prune stale runner jobs |
 
 A value that is not a valid cron, or seconds out of bounds, set by hand in the environment, is passed over for the default.
 

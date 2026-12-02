@@ -3,7 +3,7 @@ layout: default
 title: Procesy systemowe
 parent: Zadania
 nav_order: 7
-translated_from: 3c7c5f9702fa19b6daa323c22d92feefd289dc54
+translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
 ---
 
 # Procesy systemowe
@@ -27,19 +27,22 @@ Serwer uruchamia te procesy sam, każdy według crona w strefie czasowej serwera
 
 | Proces | Domyślnie działa | Co robi |
 |---|---|---|
-| **Porzucone zadania** | Co godzinę | Kończy zadania, które działały dobę bez wyniku i których nie przejął żaden runner (zobacz [Porzucone zadania](cleanup.html#abandoned-jobs)) |
-| **Zatrzymane węzły** | Co minutę | Zwalnia zadania, rezerwacje i runnery trzymane przez węzły AnsibleForms i RTE, które przestały odpowiadać |
-| **Koniec harmonogramów** | Co minutę | Wyłącza lub usuwa [harmonogramy](schedules.html), które dotarły do swojego końca |
-| **Resynchronizacja harmonogramów** | Co 5 minut | Ponownie odczytuje z bazy danych harmonogramy i pobrania repozytoriów, na wypadek pominiętego powiadomienia o zmianie |
-| **Wygasłe tokeny** | Codziennie o 03:00 | Usuwa wygasłe tokeny logowania, unieważnienia tokenów i tokeny API |
-| **Czyszczenie audytu** | Codziennie o 03:30 | Usuwa wpisy audytu starsze niż `AUDIT_RETENTION_DAYS` |
-| **Czyszczenie zadań** | Codziennie o 02:30 | Usuwa zakończone zadania starsze niż `JOB_RETENTION_DAYS`, wraz z ich wynikiem |
-| **Nocna kopia zapasowa** | Codziennie o północy | Wykonuje kopię zapasową bazy danych i usuwa najstarsze nocne kopie ponad `NIGHTLY_BACKUP_RETENTION` |
-| **Czyszczenie zapisanych zadań** | Codziennie o 04:00 | Usuwa zapisane zadania po dacie wygaśnięcia lub nieużywane przez `STORED_JOB_UNUSED_DAYS` i zapomina węzły nieobecne od doby |
-| **Ponowne wczytanie config seed** | Co minutę | Ponownie stosuje [config seed](../seed/reloading.html), gdy jego plik się zmienił |
+| **Zakończ porzucone zadania** | Co godzinę | Kończy zadania, które działały dobę bez wyniku i których nie przejął żaden runner (zobacz [Porzucone zadania](cleanup.html#abandoned-jobs)) |
+| **Zwolnij zatrzymane węzły** | Co minutę | Zwalnia zadania, rezerwacje i runnery trzymane przez węzły AnsibleForms i RTE, które przestały odpowiadać |
+| **Przerwij wygasłe pauzy zadań** | Co 5 minut | Przerywa zadania [wstrzymane](pausing.html#the-pause-time-limit) dłużej niż `JOB_PAUSE_MAX_HOURS` i usuwa punkty kontrolne zakończonych playbooków |
+| **Zakończ wygasłe harmonogramy** | Co minutę | Wyłącza lub usuwa [harmonogramy](schedules.html), które dotarły do swojego końca |
+| **Synchronizuj harmonogramy** | Co 5 minut | Ponownie odczytuje z bazy danych harmonogramy i pobrania repozytoriów, na wypadek pominiętego powiadomienia o zmianie |
+| **Usuń wygasłe tokeny** | Codziennie o 03:00 | Usuwa wygasłe tokeny logowania, unieważnienia tokenów i tokeny API |
+| **Usuń stare wpisy audytu** | Codziennie o 03:30 | Usuwa wpisy audytu starsze niż `AUDIT_RETENTION_DAYS` |
+| **Usuń stare zadania** | Codziennie o 02:30 | Usuwa zakończone zadania starsze niż `JOB_RETENTION_DAYS`, wraz z ich wynikiem |
+| **Utwórz kopię bazy danych** | Codziennie o północy | Wykonuje kopię zapasową bazy danych i usuwa najstarsze nocne kopie ponad `NIGHTLY_BACKUP_RETENTION` |
+| **Usuń nieużywane zapisane zadania** | Codziennie o 04:00 | Usuwa zapisane zadania po dacie wygaśnięcia lub nieużywane przez `STORED_JOB_UNUSED_DAYS` i zapomina węzły nieobecne od doby |
+| **Zastosuj ponownie config seed** | Co minutę | Ponownie stosuje [config seed](../seed/reloading.html), gdy jego plik się zmienił |
 
 Ustawienia przechowywania opisuje strona [Kopie zapasowe i retencja](../customization/retention.html), a kopie zapasowe strona
-[Kopie zapasowe](../production/backups.html). **Ponowne wczytanie config seed** jest wyłączone bez [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+[Kopie zapasowe](../production/backups.html). Zadanie **Zastosuj ponownie config seed** jest wyłączone bez [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+
+Limit czasu wstrzymania, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), domyślnie wynosi 24 godziny; przy `0` zadanie nie przerywa żadnego zadania.
 
 Te procesy działają na węźle, który wykonuje pracę w tle: na procesie bez `AF_ROLE` albo na `worker`, który trzyma blokadę workera,
 gdy aplikacja jest podzielona na kilka węzłów (zobacz [Skalowanie](../production/scaling.html#roles)).
@@ -52,9 +55,9 @@ Hub runnerów przekazuje zadania do RTE, a trzy jego własne pętle działają c
 
 | Pętla | Domyślnie działa | Co robi |
 |---|---|---|
-| **Przekazywanie do runnerów** | Co 2 sekundy | Przekazuje oczekujące zadania i anulowania ich runnerom; uruchomione na innym węźle dociera do runnera przy następnym przebiegu |
-| **Łączenie z runnerami inbound** | Co 10 sekund | Łączy się z runnerami [inbound](../rte/modes.html#inbound), które ten węzeł może trzymać, ponownie z takim, który stracił gniazdo |
-| **Czyszczenie zakończonych zadań** | Co 60 sekund | Zwalnia to, co ten węzeł przechowywał o zadaniach zakończonych na innym węźle |
+| **Wyślij zadania do runnerów** | Co 2 sekundy | Przekazuje oczekujące zadania i anulowania ich runnerom; uruchomione na innym węźle dociera do runnera przy następnym przebiegu |
+| **Połącz z runnerami inbound** | Co 10 sekund | Łączy się z runnerami [inbound](../rte/modes.html#inbound), które ten węzeł może trzymać, ponownie z takim, który stracił gniazdo |
+| **Wyczyść stare zadania runnerów** | Co 60 sekund | Zwalnia to, co ten węzeł przechowywał o zadaniach zakończonych na innym węźle |
 
 Pętle działają na każdym węźle, który uruchamia aplikację webową, więc przy kilku węzłach aplikacji każdy ma własne. Minuta, najmniejszy
 krok crona, jest dla nich zbyt duża: każda działa co określoną liczbę sekund.
@@ -142,19 +145,20 @@ Każdy proces i każda pętla ma zmienną środowiskową dla swojego czasu, któ
 
 | Zmienna | Domyślnie | Proces |
 |---|---|---|
-| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Porzucone zadania |
-| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Zatrzymane węzły |
-| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Koniec harmonogramów |
-| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Resynchronizacja harmonogramów |
-| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Wygasłe tokeny |
-| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Czyszczenie audytu |
-| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Czyszczenie zadań |
-| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Nocna kopia zapasowa |
-| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Czyszczenie zapisanych zadań |
-| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Ponowne wczytanie config seed |
-| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (od 1 do 60) | Przekazywanie do runnerów |
-| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (od 2 do 300) | Łączenie z runnerami inbound |
-| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (od 10 do 3600) | Czyszczenie zakończonych zadań |
+| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Zakończ porzucone zadania |
+| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Zwolnij zatrzymane węzły |
+| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Przerwij wygasłe pauzy zadań |
+| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Zakończ wygasłe harmonogramy |
+| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Synchronizuj harmonogramy |
+| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Usuń wygasłe tokeny |
+| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Usuń stare wpisy audytu |
+| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Usuń stare zadania |
+| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Utwórz kopię bazy danych |
+| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Usuń nieużywane zapisane zadania |
+| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Zastosuj ponownie config seed |
+| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (od 1 do 60) | Wyślij zadania do runnerów |
+| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (od 2 do 300) | Połącz z runnerami inbound |
+| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (od 10 do 3600) | Wyczyść stare zadania runnerów |
 
 Wartość, która nie jest poprawnym cronem, lub sekundy poza granicami, ustawione ręcznie w środowisku, są pomijane na rzecz wartości domyślnej.
 

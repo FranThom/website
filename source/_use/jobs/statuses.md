@@ -22,8 +22,9 @@ AnsibleForms sets the following statuses on a job. The list shows each status as
 
 | Status | Meaning | What you can do |
 |---|---|---|
-| `running` | The job is running, or an approved job has resumed | Follow its output, abort it |
+| `running` | The job is running, or an approved or paused job has resumed | Follow its output, abort it, pause a playbook or a workflow |
 | `approve` | The job waits at an [approval point](../forms/approval.html) before it runs (or before a step of a multistep runs) | Approve or reject it, if one of your roles is an approver |
+| `paused` | The job holds between two steps: someone [paused](pausing.html) it, or its runner restarted under a playbook | Resume it, abort it. Left paused longer than [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 hours by default), it is aborted |
 | `success` | The playbook, template or every step finished without errors | View the output, relaunch, delete |
 | `failed` | The job ended with an error, or the launch itself failed | View the output to see why, relaunch, delete |
 | `warning` | The playbook finished but [needs attention](#a-job-that-needs-attention): someone has to follow it up. Or a multistep finished, but a step that has `continue` set failed | Read why on the job's page, follow it up, relaunch, delete |
@@ -31,9 +32,9 @@ AnsibleForms sets the following statuses on a job. The list shows each status as
 | `rejected` | An approver rejected the job; it never ran | View the output, relaunch, delete |
 | `abandoned` | AnsibleForms stopped tracking the job (see [Abandoned jobs](cleanup.html#abandoned-jobs)) | Check the managed hosts, relaunch, delete |
 
-`running` is blue, `success` green and reads **Succeeded**, and `failed` red. `approve` is orange and reads **Waiting for approval**,
-so a job waiting for a person stands apart from the stopped ones; `warning` reads **Needs attention**, and it, `aborted` and
-`rejected` are amber. `abandoned` is grey: nobody stopped it, what ran it is gone.
+`running` is blue, `success` green and reads **Succeeded**, and `failed` red. `approve` reads **Waiting for approval**, and it and
+`paused` are orange, so a job waiting for a person stands apart from the stopped ones; `warning` reads **Needs attention**, and it,
+`aborted` and `rejected` are amber. `abandoned` is grey: nobody stopped it, what ran it is gone.
 
 ---
 

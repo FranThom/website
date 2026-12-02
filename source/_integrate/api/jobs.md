@@ -91,7 +91,9 @@ output is HTML with the colors of the job page; add `?text=true` for plain text,
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
-Its `status` is `running` while it runs, and `approve` while it waits for an approval. A job ends with one of these:
+Its `status` is `running` while it runs, `approve` while it waits for an approval, and `paused` while it is [paused](#pause-and-resume).
+
+A job ends with one of these:
 
 | Status | Meaning |
 |---|---|
@@ -103,6 +105,19 @@ Its `status` is `running` while it runs, and `approve` while it waits for an app
 | `abandoned` | The process that followed the job stopped (a restart, a container replaced) and the job was given up |
 
 A job running on a runner when it was abandoned may still end with its real outcome, if that runner finishes it after all.
+
+From 7.10.0 the job also holds its pause, which the job page reads:
+
+| Field | Meaning |
+|---|---|
+| `pause_requested` | `1` while a pause is asked and not reached yet, else `0` |
+| `paused_by` | The user who asked the pause, until the job resumes |
+| `paused_at` | When the job reached its pause, `null` once it resumed |
+| `paused_seconds` | The seconds of its earlier pauses, which its duration leaves out |
+| `ran_before_pause` | The seconds it ran up to its pause, `null` while `paused_at` is |
+| `resume_refused` | Only on a `paused` job: why it cannot go on (only an abort is left), or `null` when it can |
+
+A record of the job list holds `paused_at`, `paused_seconds` and `ran_before_pause` too.
 
 ---
 
@@ -148,7 +163,9 @@ These endpoints act on an existing job:
 
 | Call | Action |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Abort a running job |
+| `POST /api/v2/job/{id}/abort` | Abort a running or paused job |
+| `POST /api/v2/job/{id}/pause` | Pause a running playbook or workflow job after its current step (see [Pause and resume](#pause-and-resume)) |
+| `POST /api/v2/job/{id}/resume` | Resume a paused job, or take back a pause not reached yet |
 | `POST /api/v2/job/{id}/relaunch` | Relaunch a job, as it ran or with changes (see [Relaunching](../launch-validation/relaunching.html)) |
 | `POST /api/v2/job/{id}/approve` | Approve a job that waits for approval; your own job answers `403`, unless its approval sets `allowSelf: true` or you are an admin |
 | `POST /api/v2/job/{id}/reject` | Reject a job that waits for approval |
@@ -191,3 +208,33 @@ To know beforehand which flag a job accepts, `GET /api/v2/job/{id}/relaunch-opti
 `failedHosts` is `null` when the job offers no re-run on its failed hosts, also when it failed on every host, and `fromFailedNode` is
 `true` for a failed workflow job that can run again from its failed node. `GET /api/v2/job/{id}` holds the same answer as
 `relaunchOptions` for a job that has ended, `null` for a user who may not relaunch it.
+
+### Pause and resume
+
+From 7.10.0 two calls without a body hold a job between two steps and let it go on (see [Pausing jobs](../jobs/pausing.html)):
+
+```bash
+curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
+curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
+```
+
+A pause answers once it is asked: the job finishes its task (a playbook) or its running nodes (a workflow), then its `status`
+reads `paused`. A resume sent before then takes the pause back, and its answer says so with `withdrawn`:
+
+```json
+{ "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
+```
+
+Both take the same rights as an abort: the job's owner, an admin, or a role with `manageAllJobs`, not `showAllJobLogs` alone.
+
+They refuse with these answers:
+
+| Answer | When |
+|---|---|
+| `403` | The job is another user's, and you are no admin and have no `manageAllJobs` |
+| `404` | No job has this ID |
+| `409` on a pause | The job cannot pause, is not running, or a pause or an abort is asked already |
+| `409` on a resume | The job is not paused, or cannot go on: the message says why, and only an abort is left |
+
+Only a playbook on an AnsibleForms runner and a workflow job of its own can pause. A job of AWX, AAP, Ascender, Semaphore, Rundeck
+or Jenkins, a multistep and a workflow nested in another answer `409`: abort them instead.

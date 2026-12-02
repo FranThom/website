@@ -3,7 +3,7 @@ layout: default
 title: Estados e tipos
 parent: Tarefas
 nav_order: 1
-translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
+translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
 ---
 
 # Estados e tipos
@@ -23,8 +23,9 @@ O AnsibleForms define os seguintes estados numa tarefa. A lista mostra cada esta
 
 | Estado | Significado | O que pode fazer |
 |---|---|---|
-| `running` | A tarefa está em execução, ou uma tarefa aprovada foi retomada | Acompanhar o seu resultado, interrompê-la |
+| `running` | A tarefa está em execução, ou uma tarefa aprovada ou em pausa foi retomada | Acompanhar o seu resultado, interrompê-la, pausar um playbook ou um workflow |
 | `approve` | A tarefa espera num [ponto de aprovação](../forms/approval.html) antes de correr (ou antes de correr um passo de um multistep) | Aprová-la ou rejeitá-la, se uma das suas funções for aprovadora |
+| `paused` | A tarefa espera entre dois passos: alguém a [pausou](pausing.html), ou o seu runner reiniciou sob um playbook | Retomá-la, interrompê-la. Em pausa mais tempo do que [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 horas por predefinição), é interrompida |
 | `success` | O playbook, o template ou todos os passos terminaram sem erros | Ver o resultado, relançar, eliminar |
 | `failed` | A tarefa terminou com um erro, ou o próprio lançamento falhou | Ver o resultado para saber porquê, relançar, eliminar |
 | `warning` | O playbook terminou mas [requer atenção](#a-job-that-needs-attention): alguém tem de lhe dar seguimento. Ou um multistep terminou, mas falhou um passo que tem `continue` definido | Ler o motivo na página da tarefa, dar-lhe seguimento, relançar, eliminar |
@@ -32,8 +33,8 @@ O AnsibleForms define os seguintes estados numa tarefa. A lista mostra cada esta
 | `rejected` | Um aprovador rejeitou a tarefa; nunca chegou a correr | Ver o resultado, relançar, eliminar |
 | `abandoned` | O AnsibleForms deixou de seguir a tarefa (ver [Tarefas abandonadas](cleanup.html#abandoned-jobs)) | Verificar os hosts geridos, relançar, eliminar |
 
-`running` é azul, `success` verde e lê-se **Bem-sucedidas**, e `failed` vermelho. `approve` é laranja e lê-se **À espera de aprovação**,
-para que uma tarefa à espera de uma pessoa se distinga das paradas; `warning` lê-se **Requer atenção**, e tal como `aborted` e `rejected` é âmbar. `abandoned` é
+`running` é azul, `success` verde e lê-se **Bem-sucedidas**, e `failed` vermelho. `approve` lê-se **À espera de aprovação** e `paused`
+**Em pausa**, e ambos são laranja, para que uma tarefa à espera de uma pessoa se distinga das paradas; `warning` lê-se **Requer atenção**, e tal como `aborted` e `rejected` é âmbar. `abandoned` é
 cinzento: ninguém a parou, o que a executava desapareceu.
 
 ---

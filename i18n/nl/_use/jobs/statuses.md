@@ -3,7 +3,7 @@ layout: default
 title: Statussen en typen
 parent: Jobs
 nav_order: 1
-translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
+translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
 ---
 
 # Statussen en typen
@@ -23,8 +23,9 @@ AnsibleForms zet de volgende statussen op een job. De lijst toont elke status al
 
 | Status | Betekenis | Wat je kunt doen |
 |---|---|---|
-| `running` | De job draait, of een goedgekeurde job is hervat | De uitvoer volgen, hem afbreken |
+| `running` | De job draait, of een goedgekeurde of gepauzeerde job is hervat | De uitvoer volgen, hem afbreken, een playbook of workflow pauzeren |
 | `approve` | De job wacht bij een [goedkeuringspunt](../forms/approval.html) voordat hij draait (of voordat een stap van een multistep draait) | Hem goedkeuren of afwijzen, als een van je rollen goedkeurder is |
+| `paused` | De job wacht tussen twee stappen: iemand heeft hem [gepauzeerd](pausing.html), of zijn runner herstartte onder een playbook | Hem hervatten, hem afbreken. Blijft hij langer dan [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (standaard 24 uur) gepauzeerd, dan wordt hij afgebroken |
 | `success` | Het playbook, de sjabloon of elke stap is zonder fouten afgerond | De uitvoer bekijken, herstarten, verwijderen |
 | `failed` | De job is met een fout geëindigd, of het starten zelf is mislukt | De uitvoer bekijken om te zien waarom, herstarten, verwijderen |
 | `warning` | Het playbook is afgerond maar [vraagt aandacht](#a-job-that-needs-attention): iemand moet het opvolgen. Of een multistep is afgerond, maar een stap met `continue` is mislukt | Op de jobpagina lezen waarom, het opvolgen, herstarten, verwijderen |
@@ -32,8 +33,8 @@ AnsibleForms zet de volgende statussen op een job. De lijst toont elke status al
 | `rejected` | Een goedkeurder heeft de job afgewezen; hij heeft nooit gedraaid | De uitvoer bekijken, herstarten, verwijderen |
 | `abandoned` | AnsibleForms is gestopt met het volgen van de job (zie [Verlaten jobs](cleanup.html#abandoned-jobs)) | De beheerde hosts controleren, herstarten, verwijderen |
 
-`running` is blauw, `success` groen met de tekst **Geslaagd**, en `failed` rood. `approve` is oranje met de tekst **Wacht op goedkeuring**,
-zodat een job die op een persoon wacht zich onderscheidt van de gestopte jobs; `warning` heeft de tekst **Vraagt aandacht**, en het is net als `aborted` en `rejected` amber. `abandoned` is
+`running` is blauw, `success` groen met de tekst **Geslaagd**, en `failed` rood. `approve` heeft de tekst **Wacht op goedkeuring**, en `paused` **Gepauzeerd**;
+beide zijn oranje, zodat een job die op een persoon wacht zich onderscheidt van de gestopte jobs; `warning` heeft de tekst **Vraagt aandacht**, en het is net als `aborted` en `rejected` amber. `abandoned` is
 grijs: niemand heeft hem gestopt, wat hem uitvoerde is weg.
 
 ---

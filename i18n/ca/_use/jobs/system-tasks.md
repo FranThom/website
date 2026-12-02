@@ -3,7 +3,7 @@ layout: default
 title: Processos del sistema
 parent: Tasques
 nav_order: 7
-translated_from: 3c7c5f9702fa19b6daa323c22d92feefd289dc54
+translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
 ---
 
 # Processos del sistema
@@ -27,19 +27,22 @@ El servidor executa aquests processos sol, cadascun amb un cron a la zona horàr
 
 | Procés | S'executa per defecte | Què fa |
 |---|---|---|
-| **Tasques abandonades** | Cada hora | Acaba les tasques que han funcionat un dia sense sortida i que cap runner no ha agafat (vegeu [Tasques abandonades](cleanup.html#abandoned-jobs)) |
-| **Nodes aturats** | Cada minut | Allibera les tasques, les reserves i els runners que tenien els nodes d'AnsibleForms i els RTE que han deixat de respondre |
-| **Fi de les programacions** | Cada minut | Desactiva o elimina les [programacions](schedules.html) que han arribat al seu final |
-| **Resincronitzar programacions** | Cada 5 minuts | Torna a llegir de la base de dades les programacions i els pulls dels repositoris, per si s'ha perdut un avís de canvi |
-| **Tokens caducats** | Cada dia a les 03:00 | Elimina els tokens d'inici de sessió caducats, les revocacions de tokens i els tokens d'API |
-| **Neteja de l'auditoria** | Cada dia a les 03:30 | Elimina les entrades d'auditoria més antigues que `AUDIT_RETENTION_DAYS` |
-| **Neteja de tasques** | Cada dia a les 02:30 | Elimina les tasques acabades més antigues que `JOB_RETENTION_DAYS`, amb la seva sortida |
-| **Còpia nocturna** | Cada dia a mitjanit | Fa una còpia de seguretat de la base de dades i elimina les còpies nocturnes més antigues per sobre de `NIGHTLY_BACKUP_RETENTION` |
-| **Neteja de tasques desades** | Cada dia a les 04:00 | Elimina les tasques desades caducades o sense ús durant `STORED_JOB_UNUSED_DAYS`, i oblida els nodes absents des de fa un dia |
-| **Recàrrega del config seed** | Cada minut | Torna a aplicar la [llavor de configuració](../seed/reloading.html) quan el seu fitxer ha canviat |
+| **Acabar les tasques abandonades** | Cada hora | Acaba les tasques que han funcionat un dia sense sortida i que cap runner no ha agafat (vegeu [Tasques abandonades](cleanup.html#abandoned-jobs)) |
+| **Alliberar els nodes aturats** | Cada minut | Allibera les tasques, les reserves i els runners que tenien els nodes d'AnsibleForms i els RTE que han deixat de respondre |
+| **Avortar tasques en pausa vençudes** | Cada 5 minuts | Avorta les tasques [en pausa](pausing.html#the-pause-time-limit) més temps que `JOB_PAUSE_MAX_HOURS`, i elimina els punts de control dels playbooks acabats |
+| **Acabar programacions vençudes** | Cada minut | Desactiva o elimina les [programacions](schedules.html) que han arribat al seu final |
+| **Sincronitzar les programacions** | Cada 5 minuts | Torna a llegir de la base de dades les programacions i els pulls dels repositoris, per si s'ha perdut un avís de canvi |
+| **Eliminar els tokens caducats** | Cada dia a les 03:00 | Elimina els tokens d'inici de sessió caducats, les revocacions de tokens i els tokens d'API |
+| **Eliminar auditoria antiga** | Cada dia a les 03:30 | Elimina les entrades d'auditoria més antigues que `AUDIT_RETENTION_DAYS` |
+| **Eliminar les tasques antigues** | Cada dia a les 02:30 | Elimina les tasques acabades més antigues que `JOB_RETENTION_DAYS`, amb la seva sortida |
+| **Copiar la base de dades** | Cada dia a mitjanit | Fa una còpia de seguretat de la base de dades i elimina les còpies nocturnes més antigues per sobre de `NIGHTLY_BACKUP_RETENTION` |
+| **Netejar tasques desades** | Cada dia a les 04:00 | Elimina les tasques desades caducades o sense ús durant `STORED_JOB_UNUSED_DAYS`, i oblida els nodes absents des de fa un dia |
+| **Tornar a aplicar el config seed** | Cada minut | Torna a aplicar la [llavor de configuració](../seed/reloading.html) quan el seu fitxer ha canviat |
 
 Els ajustos de retenció es descriuen a [Còpies de seguretat i retenció](../customization/retention.html), i les còpies a
-[Còpies de seguretat](../production/backups.html). La **Recàrrega del config seed** està desactivada sense [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+[Còpies de seguretat](../production/backups.html). El procés **Tornar a aplicar el config seed** està desactivat sense [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+
+El límit de temps de la pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), és de 24 hores per defecte; amb `0` el procés no avorta cap tasca.
 
 Aquests processos s'executen al node que fa la feina de fons: el procés sense `AF_ROLE`, o el `worker` que té el bloqueig de worker
 quan l'app es reparteix en diversos nodes (vegeu [Escalat](../production/scaling.html#roles)).
@@ -52,9 +55,9 @@ El hub de runners lliura les tasques als RTE, i tres bucles propis s'executen ca
 
 | Bucle | S'executa per defecte | Què fa |
 |---|---|---|
-| **Enviament als runners** | Cada 2 segons | Lliura les tasques en espera i les cancel·lacions als seus runners; una llançada en un altre node arriba al seu runner a la passada següent |
-| **Trucada a runners entrants** | Cada 10 segons | Truca els runners [entrants](../rte/modes.html#inbound) que aquest node pot tenir, de nou per a un que ha perdut el sòcol |
-| **Neteja de jobs acabats** | Cada 60 segons | Deixa anar el que aquest node conservava de tasques que han acabat en un altre node |
+| **Enviar les tasques als runners** | Cada 2 segons | Lliura les tasques en espera i les cancel·lacions als seus runners; una llançada en un altre node arriba al seu runner a la passada següent |
+| **Trucar als runners entrants** | Cada 10 segons | Truca els runners [entrants](../rte/modes.html#inbound) que aquest node pot tenir, de nou per a un que ha perdut el sòcol |
+| **Purgar tasques de runner velles** | Cada 60 segons | Deixa anar el que aquest node conservava de tasques que han acabat en un altre node |
 
 Els bucles s'executen a cada node que executa l'app web, de manera que amb diversos nodes d'app cadascun té els seus. Un minut, el pas
 més petit d'un cron, és massa gruixut per a ells: cadascun s'executa cada tants segons.
@@ -143,19 +146,20 @@ Cada procés i bucle té una variable d'entorn per al seu horari, que escriu la 
 
 | Variable | Predeterminat | Procés |
 |---|---|---|
-| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Tasques abandonades |
-| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Nodes aturats |
-| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Fi de les programacions |
-| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Resincronitzar programacions |
-| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Tokens caducats |
-| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Neteja de l'auditoria |
-| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Neteja de tasques |
-| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Còpia nocturna |
-| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Neteja de tasques desades |
-| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Recàrrega del config seed |
-| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (d'1 a 60) | Enviament als runners |
-| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (de 2 a 300) | Trucada a runners entrants |
-| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (de 10 a 3600) | Neteja de jobs acabats |
+| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Acabar les tasques abandonades |
+| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Alliberar els nodes aturats |
+| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Avortar tasques en pausa vençudes |
+| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Acabar programacions vençudes |
+| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Sincronitzar les programacions |
+| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Eliminar els tokens caducats |
+| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Eliminar auditoria antiga |
+| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Eliminar les tasques antigues |
+| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Copiar la base de dades |
+| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Netejar tasques desades |
+| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Tornar a aplicar el config seed |
+| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (d'1 a 60) | Enviar les tasques als runners |
+| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (de 2 a 300) | Trucar als runners entrants |
+| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (de 10 a 3600) | Purgar tasques de runner velles |
 
 Un valor que no és un cron vàlid, o uns segons fora dels límits, definit a mà a l'entorn, s'ignora i s'aplica el predeterminat.
 

@@ -3,7 +3,7 @@ layout: default
 title: Trabajos
 parent: API REST
 nav_order: 2
-translated_from: be9db62c02a3fc3a1c25cbc4fc3829fe17de48e4
+translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
 ---
 
 # Trabajos
@@ -92,7 +92,9 @@ salida es HTML con los colores de la página del trabajo; añade `?text=true` pa
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
-Su `status` es `running` mientras se ejecuta, y `approve` mientras espera una aprobación. Un trabajo termina con uno de estos:
+Su `status` es `running` mientras se ejecuta, `approve` mientras espera una aprobación, y `paused` mientras está [en pausa](#pause-and-resume).
+
+Un trabajo termina con uno de estos:
 
 | Estado | Significado |
 |---|---|
@@ -104,6 +106,19 @@ Su `status` es `running` mientras se ejecuta, y `approve` mientras espera una ap
 | `abandoned` | El proceso que seguía el trabajo se detuvo (un reinicio, un contenedor sustituido) y el trabajo se dio por perdido |
 
 Un trabajo que se ejecutaba en un runner cuando se abandonó todavía puede terminar con su resultado real, si ese runner lo acaba al final.
+
+Desde 7.10.0 el trabajo también incluye su pausa, que lee la página del trabajo:
+
+| Campo | Significado |
+|---|---|
+| `pause_requested` | `1` mientras se pide una pausa que aún no se ha alcanzado, si no `0` |
+| `paused_by` | El usuario que pidió la pausa, hasta que el trabajo se reanuda |
+| `paused_at` | Cuándo alcanzó el trabajo su pausa, `null` una vez reanudado |
+| `paused_seconds` | Los segundos de sus pausas anteriores, que su duración no cuenta |
+| `ran_before_pause` | Los segundos que se ejecutó hasta su pausa, `null` mientras `paused_at` lo es |
+| `resume_refused` | Solo en un trabajo `paused`: por qué no puede continuar (solo queda abortarlo), o `null` si puede |
+
+Un registro de la lista de trabajos incluye también `paused_at`, `paused_seconds` y `ran_before_pause`.
 
 ---
 
@@ -149,7 +164,9 @@ Estos endpoints actúan sobre un trabajo existente:
 
 | Llamada | Acción |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Abortar un trabajo en ejecución |
+| `POST /api/v2/job/{id}/abort` | Abortar un trabajo en ejecución o en pausa |
+| `POST /api/v2/job/{id}/pause` | Pausar un trabajo de playbook o de workflow en ejecución tras su paso actual (consulta [Pausar y reanudar](#pause-and-resume)) |
+| `POST /api/v2/job/{id}/resume` | Reanudar un trabajo en pausa, o retirar una pausa que aún no se ha alcanzado |
 | `POST /api/v2/job/{id}/relaunch` | Relanzar un trabajo, tal como se ejecutó o con cambios (consulta [Relanzar](../launch-validation/relaunching.html)) |
 | `POST /api/v2/job/{id}/approve` | Aprobar un trabajo que espera aprobación; tu propio trabajo responde `403`, salvo que su aprobación tenga `allowSelf: true` o seas administrador |
 | `POST /api/v2/job/{id}/reject` | Rechazar un trabajo que espera aprobación |
@@ -192,3 +209,33 @@ Para saber de antemano qué indicador acepta un trabajo, `GET /api/v2/job/{id}/r
 `failedHosts` es `null` cuando el trabajo no ofrece una nueva ejecución en sus hosts fallidos, también cuando falló en todos los hosts, y
 `fromFailedNode` es `true` para un trabajo de workflow fallido que puede volver a ejecutarse desde su nodo fallido. `GET /api/v2/job/{id}`
 incluye la misma respuesta como `relaunchOptions` para un trabajo terminado, `null` para un usuario que no puede relanzarlo.
+
+### Pausar y reanudar
+
+Desde 7.10.0 dos llamadas sin cuerpo detienen un trabajo entre dos pasos y lo dejan continuar (consulta [Pausar trabajos](../jobs/pausing.html)):
+
+```bash
+curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
+curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
+```
+
+Una pausa responde en cuanto se pide: el trabajo termina su tarea (un playbook) o sus nodos en ejecución (un workflow), y después su
+`status` es `paused`. Una reanudación enviada antes retira la pausa, y su respuesta lo indica con `withdrawn`:
+
+```json
+{ "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
+```
+
+Ambas requieren los mismos permisos que abortar: el propietario del trabajo, un admin, o un rol con `manageAllJobs`, no `showAllJobLogs` solo.
+
+Se rechazan con estas respuestas:
+
+| Respuesta | Cuándo |
+|---|---|
+| `403` | El trabajo es de otro usuario, y no eres admin ni tienes `manageAllJobs` |
+| `404` | Ningún trabajo tiene este ID |
+| `409` en una pausa | El trabajo no puede pausarse, no está en ejecución, o ya se pidió una pausa o un aborto |
+| `409` en una reanudación | El trabajo no está en pausa, o no puede continuar: el mensaje dice por qué, y solo queda abortarlo |
+
+Solo un playbook en un runner de AnsibleForms y un trabajo de workflow propio pueden pausarse. Un trabajo de AWX, AAP, Ascender, Semaphore,
+Rundeck o Jenkins, un multistep y un workflow anidado en otro responden `409`: abórtalos en su lugar.

@@ -3,7 +3,7 @@ layout: default
 title: Zadania
 parent: API REST
 nav_order: 2
-translated_from: be9db62c02a3fc3a1c25cbc4fc3829fe17de48e4
+translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
 ---
 
 # Zadania
@@ -92,7 +92,9 @@ Wynik jest w HTML, z kolorami strony zadania; dodaj `?text=true`, aby uzyskać z
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
-Jego `status` to `running`, dopóki działa, i `approve`, gdy czeka na zatwierdzenie. Zadanie kończy się jednym z tych stanów:
+Jego `status` to `running`, dopóki działa, `approve`, gdy czeka na zatwierdzenie, i `paused`, gdy jest [wstrzymane](#pause-and-resume).
+
+Zadanie kończy się jednym z tych stanów:
 
 | Stan | Znaczenie |
 |---|---|
@@ -104,6 +106,19 @@ Jego `status` to `running`, dopóki działa, i `approve`, gdy czeka na zatwierdz
 | `abandoned` | Proces śledzący zadanie zatrzymał się (restart, wymiana kontenera) i zadanie zostało porzucone |
 
 Zadanie, które działało na runnerze w chwili porzucenia, może mimo to zakończyć się rzeczywistym wynikiem, jeśli ten runner je ostatecznie dokończy.
+
+Od 7.10.0 zadanie zawiera też swoje wstrzymanie, które odczytuje strona zadania:
+
+| Pole | Znaczenie |
+|---|---|
+| `pause_requested` | `1`, dopóki zażądano wstrzymania, a nie zostało osiągnięte, w przeciwnym razie `0` |
+| `paused_by` | Użytkownik, który zażądał wstrzymania, do wznowienia zadania |
+| `paused_at` | Kiedy zadanie osiągnęło wstrzymanie, `null` po wznowieniu |
+| `paused_seconds` | Sekundy wcześniejszych wstrzymań, których czas trwania zadania nie wlicza |
+| `ran_before_pause` | Sekundy działania do wstrzymania, `null`, gdy `paused_at` jest `null` |
+| `resume_refused` | Tylko dla zadania `paused`: dlaczego nie może działać dalej (zostaje tylko przerwanie), lub `null`, gdy może |
+
+Rekord listy zadań również zawiera `paused_at`, `paused_seconds` i `ran_before_pause`.
 
 ---
 
@@ -149,7 +164,9 @@ Te endpointy działają na istniejącym zadaniu:
 
 | Wywołanie | Akcja |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Przerwanie działającego zadania |
+| `POST /api/v2/job/{id}/abort` | Przerwanie działającego lub wstrzymanego zadania |
+| `POST /api/v2/job/{id}/pause` | Wstrzymanie działającego zadania playbooka lub workflow po bieżącym kroku (zobacz [Wstrzymywanie i wznawianie](#pause-and-resume)) |
+| `POST /api/v2/job/{id}/resume` | Wznowienie wstrzymanego zadania lub cofnięcie wstrzymania jeszcze nieosiągniętego |
 | `POST /api/v2/job/{id}/relaunch` | Ponowne uruchomienie zadania, tak jak działało lub ze zmianami (zobacz [Ponowne uruchamianie](../launch-validation/relaunching.html)) |
 | `POST /api/v2/job/{id}/approve` | Zatwierdzenie zadania czekającego na zatwierdzenie; Twoje własne zadanie odpowiada `403`, chyba że jego zatwierdzenie ustawia `allowSelf: true` lub jesteś administratorem |
 | `POST /api/v2/job/{id}/reject` | Odrzucenie zadania czekającego na zatwierdzenie |
@@ -192,3 +209,33 @@ Aby wcześniej wiedzieć, którą flagę zadanie przyjmie, `GET /api/v2/job/{id}
 `failedHosts` to `null`, gdy zadanie nie oferuje ponowienia na nieudanych hostach, także gdy nie powiodło się na każdym hoście, a
 `fromFailedNode` to `true` dla nieudanego zadania workflow, które można uruchomić ponownie od nieudanego węzła. `GET /api/v2/job/{id}`
 zawiera tę samą odpowiedź jako `relaunchOptions` dla zakończonego zadania, `null` dla użytkownika, który nie może go ponownie uruchomić.
+
+### Wstrzymywanie i wznawianie
+
+Od 7.10.0 dwa wywołania bez treści zatrzymują zadanie między dwoma krokami i pozwalają mu działać dalej (zobacz [Wstrzymywanie zadań](../jobs/pausing.html)):
+
+```bash
+curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
+curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
+```
+
+Wstrzymanie odpowiada od razu po żądaniu: zadanie kończy swój task (playbook) lub działające węzły (workflow), a potem jego `status`
+to `paused`. Wznowienie wysłane wcześniej cofa wstrzymanie, a odpowiedź mówi o tym przez `withdrawn`:
+
+```json
+{ "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
+```
+
+Oba wymagają tych samych uprawnień co przerwanie: właściciel zadania, administrator lub rola z `manageAllJobs`, nie samo `showAllJobLogs`.
+
+Odmawiają tymi odpowiedziami:
+
+| Odpowiedź | Kiedy |
+|---|---|
+| `403` | Zadanie należy do innego użytkownika, a Ty nie jesteś administratorem i nie masz `manageAllJobs` |
+| `404` | Żadne zadanie nie ma tego ID |
+| `409` przy wstrzymaniu | Zadania nie można wstrzymać, nie działa lub już zażądano wstrzymania albo przerwania |
+| `409` przy wznowieniu | Zadanie nie jest wstrzymane lub nie może działać dalej: komunikat mówi dlaczego, zostaje tylko przerwanie |
+
+Wstrzymać można tylko playbook na runnerze AnsibleForms i samodzielne zadanie workflow. Zadanie AWX, AAP, Ascender, Semaphore, Rundeck
+lub Jenkins, multistep i workflow zagnieżdżony w innym odpowiadają `409`: zamiast tego je przerwij.

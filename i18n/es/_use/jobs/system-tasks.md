@@ -3,7 +3,7 @@ layout: default
 title: Tareas del sistema
 parent: Trabajos
 nav_order: 7
-translated_from: 3c7c5f9702fa19b6daa323c22d92feefd289dc54
+translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
 ---
 
 # Tareas del sistema
@@ -27,19 +27,22 @@ El servidor ejecuta estas tareas por sí solo, cada una con un cron en la zona h
 
 | Tarea | Se ejecuta por defecto | Qué hace |
 |---|---|---|
-| **Jobs abandonados** | Cada hora | Termina los trabajos que llevan un día sin salida y que ningún runner tomó (consulta [Trabajos abandonados](cleanup.html#abandoned-jobs)) |
-| **Nodos detenidos** | Cada minuto | Libera los trabajos, las reclamaciones y los runners que tenían los nodos de AnsibleForms y los RTE que dejaron de responder |
-| **Fin de programaciones** | Cada minuto | Desactiva o elimina las [programaciones](schedules.html) que llegaron a su fin |
-| **Resincronizar programaciones** | Cada 5 minutos | Vuelve a leer de la base de datos las programaciones y los pulls de repositorios, por si se perdió un aviso de cambio |
-| **Tokens caducados** | Cada día a las 03:00 | Elimina los tokens de inicio de sesión caducados, las revocaciones de tokens y los tokens de API |
-| **Limpieza de auditoría** | Cada día a las 03:30 | Elimina las entradas de auditoría más antiguas que `AUDIT_RETENTION_DAYS` |
-| **Limpieza de jobs** | Cada día a las 02:30 | Elimina los trabajos terminados más antiguos que `JOB_RETENTION_DAYS`, con su salida |
-| **Copia nocturna** | Cada día a medianoche | Hace una copia de la base de datos y elimina las copias nocturnas más antiguas que superan `NIGHTLY_BACKUP_RETENTION` |
-| **Limpieza de jobs guardados** | Cada día a las 04:00 | Elimina los trabajos guardados caducados o sin usar durante `STORED_JOB_UNUSED_DAYS`, y olvida los nodos desaparecidos hace un día |
-| **Recarga del config seed** | Cada minuto | Vuelve a aplicar la [semilla de configuración](../seed/reloading.html) cuando su archivo ha cambiado |
+| **Terminar jobs abandonados** | Cada hora | Termina los trabajos que llevan un día sin salida y que ningún runner tomó (consulta [Trabajos abandonados](cleanup.html#abandoned-jobs)) |
+| **Liberar nodos detenidos** | Cada minuto | Libera los trabajos, las reclamaciones y los runners que tenían los nodos de AnsibleForms y los RTE que dejaron de responder |
+| **Abortar jobs en pausa vencidos** | Cada 5 minutos | Aborta los trabajos [en pausa](pausing.html#the-pause-time-limit) más tiempo que `JOB_PAUSE_MAX_HOURS`, y elimina los puntos de control de los playbooks terminados |
+| **Terminar programaciones vencidas** | Cada minuto | Desactiva o elimina las [programaciones](schedules.html) que llegaron a su fin |
+| **Sincronizar programaciones** | Cada 5 minutos | Vuelve a leer de la base de datos las programaciones y los pulls de repositorios, por si se perdió un aviso de cambio |
+| **Eliminar tokens caducados** | Cada día a las 03:00 | Elimina los tokens de inicio de sesión caducados, las revocaciones de tokens y los tokens de API |
+| **Eliminar auditoría antigua** | Cada día a las 03:30 | Elimina las entradas de auditoría más antiguas que `AUDIT_RETENTION_DAYS` |
+| **Eliminar jobs antiguos** | Cada día a las 02:30 | Elimina los trabajos terminados más antiguos que `JOB_RETENTION_DAYS`, con su salida |
+| **Copiar la base de datos** | Cada día a medianoche | Hace una copia de la base de datos y elimina las copias nocturnas más antiguas que superan `NIGHTLY_BACKUP_RETENTION` |
+| **Eliminar jobs guardados sin uso** | Cada día a las 04:00 | Elimina los trabajos guardados caducados o sin usar durante `STORED_JOB_UNUSED_DAYS`, y olvida los nodos desaparecidos hace un día |
+| **Reaplicar el config seed** | Cada minuto | Vuelve a aplicar la [semilla de configuración](../seed/reloading.html) cuando su archivo ha cambiado |
 
 Los ajustes de retención se describen en [Copias de seguridad y retención](../customization/retention.html), y las copias en
-[Copias de seguridad](../production/backups.html). La **Recarga del config seed** está desactivada sin [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+[Copias de seguridad](../production/backups.html). La tarea **Reaplicar el config seed** está desactivada sin [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+
+El límite de tiempo de pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), es de 24 horas por defecto; con `0` la tarea no aborta ningún trabajo.
 
 Estas tareas se ejecutan en el nodo que hace el trabajo de fondo: el proceso sin `AF_ROLE`, o el `worker` que tiene el bloqueo del worker
 cuando la aplicación se reparte en varios nodos (consulta [Escalado](../production/scaling.html#roles)).
@@ -52,9 +55,9 @@ El hub de runners entrega los trabajos a los RTE, y tres bucles propios se ejecu
 
 | Bucle | Se ejecuta por defecto | Qué hace |
 |---|---|---|
-| **Envío a runners** | Cada 2 segundos | Entrega los trabajos en espera y las cancelaciones a sus runners; uno lanzado en otro nodo llega a su runner en la siguiente pasada |
-| **Llamada a runners entrantes** | Cada 10 segundos | Llama a los runners [entrantes](../rte/modes.html#inbound) que este nodo puede tener, de nuevo para uno que perdió su socket |
-| **Limpieza de jobs terminados** | Cada 60 segundos | Suelta lo que este nodo guardaba de trabajos que terminaron en otro nodo |
+| **Enviar jobs a los runners** | Cada 2 segundos | Entrega los trabajos en espera y las cancelaciones a sus runners; uno lanzado en otro nodo llega a su runner en la siguiente pasada |
+| **Llamar a runners entrantes** | Cada 10 segundos | Llama a los runners [entrantes](../rte/modes.html#inbound) que este nodo puede tener, de nuevo para uno que perdió su socket |
+| **Purgar jobs de runner obsoletos** | Cada 60 segundos | Suelta lo que este nodo guardaba de trabajos que terminaron en otro nodo |
 
 Los bucles se ejecutan en cada nodo que ejecuta la aplicación web, así que con varios nodos de aplicación cada uno tiene los suyos. Un minuto,
 el paso más pequeño de un cron, es demasiado grueso para ellos: cada uno se ejecuta cada tantos segundos.
@@ -142,19 +145,20 @@ Cada tarea y cada bucle tiene una variable de entorno para su horario, que escri
 
 | Variable | Por defecto | Tarea |
 |---|---|---|
-| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Jobs abandonados |
-| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Nodos detenidos |
-| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Fin de programaciones |
-| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Resincronizar programaciones |
-| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Tokens caducados |
-| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Limpieza de auditoría |
-| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Limpieza de jobs |
-| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Copia nocturna |
-| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Limpieza de jobs guardados |
-| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Recarga del config seed |
-| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (de 1 a 60) | Envío a runners |
-| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (de 2 a 300) | Llamada a runners entrantes |
-| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (de 10 a 3600) | Limpieza de jobs terminados |
+| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Terminar jobs abandonados |
+| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Liberar nodos detenidos |
+| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Abortar jobs en pausa vencidos |
+| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Terminar programaciones vencidas |
+| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Sincronizar programaciones |
+| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Eliminar tokens caducados |
+| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Eliminar auditoría antigua |
+| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Eliminar jobs antiguos |
+| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Copiar la base de datos |
+| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Eliminar jobs guardados sin uso |
+| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Reaplicar el config seed |
+| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (de 1 a 60) | Enviar jobs a los runners |
+| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (de 2 a 300) | Llamar a runners entrantes |
+| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (de 10 a 3600) | Purgar jobs de runner obsoletos |
 
 Un valor que no es un cron válido, o unos segundos fuera de los límites, definidos a mano en el entorno, se ignoran en favor del valor por defecto.
 

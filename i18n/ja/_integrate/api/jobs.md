@@ -3,7 +3,7 @@ layout: default
 title: ジョブ
 parent: REST API
 nav_order: 2
-translated_from: be9db62c02a3fc3a1c25cbc4fc3829fe17de48e4
+translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
 ---
 
 # ジョブ
@@ -92,7 +92,9 @@ curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
-`status` は、実行中は `running` 、承認待ちの間は `approve` です。ジョブは次のいずれかで終了します。
+`status` は、実行中は `running` 、承認待ちの間は `approve` 、 [一時停止](#pause-and-resume) 中は `paused` です。
+
+ジョブは次のいずれかで終了します。
 
 | ステータス | 意味 |
 |---|---|
@@ -104,6 +106,19 @@ curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer 
 | `abandoned` | ジョブを追跡していたプロセスが停止し（再起動、コンテナーの置き換え）、ジョブが放棄されました |
 
 放棄されたときにランナー上で実行中だったジョブは、そのランナーが最後まで実行すれば、実際の結果で終了することがあります。
+
+7.10.0 以降、ジョブにはその一時停止の情報も含まれ、ジョブのページがそれを読み取ります。
+
+| フィールド | 意味 |
+|---|---|
+| `pause_requested` | 一時停止が要求され、まだそこに達していない間は `1` 、それ以外は `0` |
+| `paused_by` | 一時停止を要求したユーザー。ジョブが再開するまで保持されます |
+| `paused_at` | ジョブが一時停止に達した時刻。再開すると `null` |
+| `paused_seconds` | それまでの一時停止の秒数。ジョブの所要時間からは除かれます |
+| `ran_before_pause` | 一時停止までに実行した秒数。 `paused_at` が `null` の間は `null` |
+| `resume_refused` | `paused` のジョブのみ: 続行できない理由 (中止だけが残ります)。続行できる場合は `null` |
+
+ジョブ一覧のレコードにも `paused_at` 、 `paused_seconds` 、 `ran_before_pause` が含まれます。
 
 ---
 
@@ -149,7 +164,9 @@ extravars と出力を見るには、ジョブ自体を読み取ってくださ�
 
 | 呼び出し | 操作 |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | 実行中のジョブを中止します |
+| `POST /api/v2/job/{id}/abort` | 実行中または一時停止中のジョブを中止します |
+| `POST /api/v2/job/{id}/pause` | 実行中の Playbook またはワークフローのジョブを、現在のステップの後で一時停止します ( [一時停止と再開](#pause-and-resume) を参照) |
+| `POST /api/v2/job/{id}/resume` | 一時停止中のジョブを再開します。まだ達していない一時停止を取り消すこともできます |
 | `POST /api/v2/job/{id}/relaunch` | ジョブを、実行したとおりに、または変更を加えて再起動します（ [再起動](../launch-validation/relaunching.html) を参照） |
 | `POST /api/v2/job/{id}/approve` | 承認待ちのジョブを承認します。自分のジョブは、その承認で `allowSelf: true` が設定されているか管理者でない限り `403` を返します |
 | `POST /api/v2/job/{id}/reject` | 承認待ちのジョブを拒否します |
@@ -192,3 +209,33 @@ extravars と出力を見るには、ジョブ自体を読み取ってくださ�
 ジョブが失敗したホストでの再実行を提供しない場合 (すべてのホストで失敗した場合も含む)、 `failedHosts` は `null` です。 `fromFailedNode` は、
 失敗したノードからもう一度実行できる失敗したワークフロージョブで `true` になります。 `GET /api/v2/job/{id}` は、終了したジョブについて同じ答えを
 `relaunchOptions` として含み、ジョブを再起動できないユーザーには `null` です。
+
+### 一時停止と再開
+
+7.10.0 以降、本文のない 2 つの呼び出しで、ジョブを 2 つのステップの間で止め、続行させます ( [ジョブの一時停止](../jobs/pausing.html) を参照)。
+
+```bash
+curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
+curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
+```
+
+一時停止は要求した時点で応答します。ジョブは現在のタスク (Playbook) または実行中のノード (ワークフロー) を終えてから、 `status` が
+`paused` になります。それより前に送った再開は一時停止を取り消し、その応答は `withdrawn` でそれを示します。
+
+```json
+{ "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
+```
+
+どちらも中止と同じ権限が必要です。ジョブの所有者、管理者、または `manageAllJobs` を持つロールで、 `showAllJobLogs` だけでは足りません。
+
+拒否されると次の応答を返します。
+
+| 応答 | 条件 |
+|---|---|
+| `403` | ジョブがほかのユーザーのもので、管理者でも `manageAllJobs` も持っていない |
+| `404` | この ID のジョブがない |
+| 一時停止での `409` | ジョブが一時停止できない、実行中でない、または一時停止か中止がすでに要求されている |
+| 再開での `409` | ジョブが一時停止中でない、または続行できない。メッセージに理由が示され、中止だけが残ります |
+
+一時停止できるのは、AnsibleForms のランナー上の Playbook と、ほかに含まれない単独のワークフロージョブだけです。AWX、AAP、Ascender、
+Semaphore、Rundeck、Jenkins のジョブ、マルチステップ、ほかのワークフローに入れ子になったワークフローは `409` を返します。代わりに中止してください。

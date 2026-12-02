@@ -3,7 +3,7 @@ layout: default
 title: 系统任务
 parent: 作业
 nav_order: 7
-translated_from: 3c7c5f9702fa19b6daa323c22d92feefd289dc54
+translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
 ---
 
 # 系统任务
@@ -27,19 +27,22 @@ AnsibleForms 自动运行的维护任务，以及它们的运行时间
 
 | 任务 | 默认运行时间 | 作用 |
 |---|---|---|
-| **被放弃的作业** | 每小时 | 结束运行了一天却没有输出、且没有运行器接手的作业（参见[被放弃的作业](cleanup.html#abandoned-jobs)） |
-| **已停止的节点** | 每分钟 | 释放已停止响应的 AnsibleForms 节点和 RTE 所持有的作业、认领和运行器 |
-| **计划结束** | 每分钟 | 关闭或删除已到达结束条件的[计划](schedules.html) |
-| **计划重新同步** | 每 5 分钟 | 从数据库重新读取计划和仓库拉取，以防漏掉某个变更通知 |
-| **过期令牌** | 每天 03:00 | 删除过期的登录令牌、令牌撤销记录和 API 令牌 |
-| **审计日志清理** | 每天 03:30 | 删除早于 `AUDIT_RETENTION_DAYS` 的审计条目 |
-| **作业清理** | 每天 02:30 | 删除早于 `JOB_RETENTION_DAYS` 的已结束作业及其输出 |
-| **夜间备份** | 每天午夜 | 备份数据库，并删除超出 `NIGHTLY_BACKUP_RETENTION` 的最旧的夜间备份 |
-| **已保存作业清理** | 每天 04:00 | 删除已过期或在 `STORED_JOB_UNUSED_DAYS` 天内未使用的保存的作业，并遗忘已消失一天的节点 |
-| **配置种子重新加载** | 每分钟 | 当[配置种子](../seed/reloading.html)文件发生变化时重新应用它 |
+| **结束被放弃的作业** | 每小时 | 结束运行了一天却没有输出、且没有运行器接手的作业（参见[被放弃的作业](cleanup.html#abandoned-jobs)） |
+| **释放已停止的节点** | 每分钟 | 释放已停止响应的 AnsibleForms 节点和 RTE 所持有的作业、认领和运行器 |
+| **中止过期的暂停作业** | 每 5 分钟 | 中止[暂停](pausing.html#the-pause-time-limit)时间超过 `JOB_PAUSE_MAX_HOURS` 的作业，并删除已结束 Playbook 的检查点 |
+| **结束已到期的计划** | 每分钟 | 关闭或删除已到达结束条件的[计划](schedules.html) |
+| **同步计划** | 每 5 分钟 | 从数据库重新读取计划和仓库拉取，以防漏掉某个变更通知 |
+| **删除过期令牌** | 每天 03:00 | 删除过期的登录令牌、令牌撤销记录和 API 令牌 |
+| **删除旧的审计条目** | 每天 03:30 | 删除早于 `AUDIT_RETENTION_DAYS` 的审计条目 |
+| **删除旧作业** | 每天 02:30 | 删除早于 `JOB_RETENTION_DAYS` 的已结束作业及其输出 |
+| **备份数据库** | 每天午夜 | 备份数据库，并删除超出 `NIGHTLY_BACKUP_RETENTION` 的最旧的夜间备份 |
+| **删除未使用的已保存作业** | 每天 04:00 | 删除已过期或在 `STORED_JOB_UNUSED_DAYS` 天内未使用的保存的作业，并遗忘已消失一天的节点 |
+| **重新应用配置种子** | 每分钟 | 当[配置种子](../seed/reloading.html)文件发生变化时重新应用它 |
 
 保留设置见[备份与保留](../customization/retention.html)，备份见[备份](../production/backups.html)。
-没有 [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) 时，**配置种子重新加载**处于关闭状态。
+没有 [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) 时，**重新应用配置种子**处于关闭状态。
+
+暂停时间上限 [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) 默认为 24 小时；设为 `0` 时，该任务不会中止任何作业。
 
 这些任务在执行后台工作的节点上运行：没有 `AF_ROLE` 的进程，或在应用拆分到多个节点时持有 worker 锁的 `worker`
 （参见[扩展](../production/scaling.html#roles)）。
@@ -52,9 +55,9 @@ AnsibleForms 自动运行的维护任务，以及它们的运行时间
 
 | 循环 | 默认运行时间 | 作用 |
 |---|---|---|
-| **运行器分派** | 每 2 秒 | 把等待中的作业和取消操作交给对应的运行器；在另一个节点上发起的作业会在下一轮到达其运行器 |
-| **入站运行器连接** | 每 10 秒 | 连接本节点可以持有的[入站](../rte/modes.html#inbound)运行器，也会重新连接丢失了套接字的运行器 |
-| **已结束作业清理** | 每 60 秒 | 释放本节点为在其他节点上结束的作业所保留的内容 |
+| **将作业发送到运行器** | 每 2 秒 | 把等待中的作业和取消操作交给对应的运行器；在另一个节点上发起的作业会在下一轮到达其运行器 |
+| **连接入站运行器** | 每 10 秒 | 连接本节点可以持有的[入站](../rte/modes.html#inbound)运行器，也会重新连接丢失了套接字的运行器 |
+| **清理过时的运行器作业** | 每 60 秒 | 释放本节点为在其他节点上结束的作业所保留的内容 |
 
 这些循环在每个运行 Web 应用的节点上运行，因此有多个应用节点时，每个节点都有自己的循环。cron 的最小步长是一分钟，
 对它们来说太粗了：每个循环每隔若干秒运行一次。
@@ -142,19 +145,20 @@ AnsibleForms 自动运行的维护任务，以及它们的运行时间
 
 | 变量 | 默认值 | 任务 |
 |---|---|---|
-| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | 被放弃的作业 |
-| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | 已停止的节点 |
-| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | 计划结束 |
-| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | 计划重新同步 |
-| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | 过期令牌 |
-| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | 审计日志清理 |
-| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | 作业清理 |
-| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | 夜间备份 |
-| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | 已保存作业清理 |
-| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | 配置种子重新加载 |
-| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2`（1 到 60） | 运行器分派 |
-| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10`（2 到 300） | 入站运行器连接 |
-| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60`（10 到 3600） | 已结束作业清理 |
+| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | 结束被放弃的作业 |
+| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | 释放已停止的节点 |
+| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | 中止过期的暂停作业 |
+| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | 结束已到期的计划 |
+| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | 同步计划 |
+| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | 删除过期令牌 |
+| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | 删除旧的审计条目 |
+| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | 删除旧作业 |
+| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | 备份数据库 |
+| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | 删除未使用的已保存作业 |
+| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | 重新应用配置种子 |
+| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2`（1 到 60） | 将作业发送到运行器 |
+| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10`（2 到 300） | 连接入站运行器 |
+| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60`（10 到 3600） | 清理过时的运行器作业 |
 
 在环境中手动设置的无效 cron 或超出范围的秒数会被忽略，改用默认值。
 

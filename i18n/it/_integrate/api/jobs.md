@@ -3,7 +3,7 @@ layout: default
 title: Job
 parent: API REST
 nav_order: 2
-translated_from: be9db62c02a3fc3a1c25cbc4fc3829fe17de48e4
+translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
 ---
 
 # Job
@@ -92,7 +92,9 @@ Il job contiene il suo `status`, le sue `extravars` (anche come `payload`, lo st
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
-Il suo `status` è `running` mentre è in esecuzione, e `approve` mentre attende un'approvazione. Un job termina con uno di questi:
+Il suo `status` è `running` mentre è in esecuzione, `approve` mentre attende un'approvazione, e `paused` mentre è [in pausa](#pause-and-resume).
+
+Un job termina con uno di questi:
 
 | Stato | Significato |
 |---|---|
@@ -104,6 +106,19 @@ Il suo `status` è `running` mentre è in esecuzione, e `approve` mentre attende
 | `abandoned` | Il processo che seguiva il job si è fermato (un riavvio, un container sostituito) e il job è stato abbandonato |
 
 Un job in esecuzione su un runner quando è stato abbandonato può comunque terminare con il suo esito reale, se quel runner lo porta a termine.
+
+Dalla 7.10.0 il job contiene anche la sua pausa, che la pagina del job legge:
+
+| Campo | Significato |
+|---|---|
+| `pause_requested` | `1` mentre una pausa è richiesta e non ancora raggiunta, altrimenti `0` |
+| `paused_by` | L'utente che ha richiesto la pausa, finché il job non riprende |
+| `paused_at` | Quando il job ha raggiunto la pausa, `null` una volta ripreso |
+| `paused_seconds` | I secondi delle sue pause precedenti, che la sua durata non conta |
+| `ran_before_pause` | I secondi in cui ha girato fino alla pausa, `null` finché lo è `paused_at` |
+| `resume_refused` | Solo su un job `paused`: perché non può proseguire (resta solo l'interruzione), o `null` se può |
+
+Un record dell'elenco dei job contiene anche `paused_at`, `paused_seconds` e `ran_before_pause`.
 
 ---
 
@@ -149,7 +164,9 @@ Questi endpoint agiscono su un job esistente:
 
 | Chiamata | Azione |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Interrompe un job in esecuzione |
+| `POST /api/v2/job/{id}/abort` | Interrompe un job in esecuzione o in pausa |
+| `POST /api/v2/job/{id}/pause` | Mette in pausa un job di playbook o di workflow in esecuzione dopo il passo corrente (vedi [Mettere in pausa e riprendere](#pause-and-resume)) |
+| `POST /api/v2/job/{id}/resume` | Riprende un job in pausa, o annulla una pausa non ancora raggiunta |
 | `POST /api/v2/job/{id}/relaunch` | Rilancia un job, così come è stato eseguito o con modifiche (vedi [Rilancio](../launch-validation/relaunching.html)) |
 | `POST /api/v2/job/{id}/approve` | Approva un job che attende approvazione; un tuo job risponde `403`, a meno che la sua approvazione non imposti `allowSelf: true` o tu sia un admin |
 | `POST /api/v2/job/{id}/reject` | Rifiuta un job che attende approvazione |
@@ -192,3 +209,33 @@ Per sapere in anticipo quale flag accetta un job, `GET /api/v2/job/{id}/relaunch
 `failedHosts` è `null` quando il job non offre una riesecuzione sui suoi host falliti, anche quando è fallito su tutti gli host, e
 `fromFailedNode` è `true` per un job di workflow fallito che può essere eseguito di nuovo dal suo nodo fallito. `GET /api/v2/job/{id}`
 contiene la stessa risposta come `relaunchOptions` per un job terminato, `null` per un utente che non può rilanciarlo.
+
+### Mettere in pausa e riprendere
+
+Dalla 7.10.0 due chiamate senza body fermano un job tra due passi e lo lasciano proseguire (vedi [Mettere in pausa i job](../jobs/pausing.html)):
+
+```bash
+curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
+curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
+```
+
+Una pausa risponde appena è richiesta: il job finisce il suo task (un playbook) o i suoi nodi in esecuzione (un workflow), poi il
+suo `status` è `paused`. Una ripresa inviata prima annulla la pausa, e la sua risposta lo dice con `withdrawn`:
+
+```json
+{ "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
+```
+
+Entrambe richiedono gli stessi diritti di un'interruzione: il proprietario del job, un admin o un ruolo con `manageAllJobs`, non solo `showAllJobLogs`.
+
+Rifiutano con queste risposte:
+
+| Risposta | Quando |
+|---|---|
+| `403` | Il job è di un altro utente, e non sei admin e non hai `manageAllJobs` |
+| `404` | Nessun job ha questo ID |
+| `409` su una pausa | Il job non può andare in pausa, non è in esecuzione, o una pausa o un'interruzione è già richiesta |
+| `409` su una ripresa | Il job non è in pausa, o non può proseguire: il messaggio dice perché, e resta solo l'interruzione |
+
+Solo un playbook su un runner AnsibleForms e un job di workflow autonomo possono andare in pausa. Un job di AWX, AAP, Ascender,
+Semaphore, Rundeck o Jenkins, un multistep e un workflow annidato in un altro rispondono `409`: interrompili invece.

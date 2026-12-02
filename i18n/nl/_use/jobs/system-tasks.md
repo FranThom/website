@@ -3,7 +3,7 @@ layout: default
 title: Systeemtaken
 parent: Jobs
 nav_order: 7
-translated_from: 3c7c5f9702fa19b6daa323c22d92feefd289dc54
+translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
 ---
 
 # Systeemtaken
@@ -27,19 +27,22 @@ De server voert deze taken zelf uit, elk op een cron in de tijdzone van de serve
 
 | Taak | Draait standaard | Wat ze doet |
 |---|---|---|
-| **Verlaten jobs** | Elk uur | Beëindigt de jobs die een dag zonder uitvoer liepen en die geen runner oppakte (zie [Verlaten jobs](cleanup.html#abandoned-jobs)) |
-| **Gestopte nodes** | Elke minuut | Geeft de jobs, claims en runners vrij van AnsibleForms-nodes en RTE's die niet meer antwoorden |
-| **Einde van planningen** | Elke minuut | Schakelt de [planningen](schedules.html) die hun einde bereikten uit of verwijdert ze |
-| **Planningen hersynchroniseren** | Elke 5 minuten | Leest de planningen en de repository-pulls opnieuw uit de database, voor het geval een wijzigingsmelding werd gemist |
-| **Verlopen tokens** | Elke dag om 03:00 | Verwijdert de verlopen aanmeldtokens, tokenintrekkingen en API-tokens |
-| **Auditlog opschonen** | Elke dag om 03:30 | Verwijdert de auditregels die ouder zijn dan `AUDIT_RETENTION_DAYS` |
-| **Jobs opschonen** | Elke dag om 02:30 | Verwijdert de voltooide jobs die ouder zijn dan `JOB_RETENTION_DAYS`, met hun uitvoer |
-| **Nachtelijke back-up** | Elke dag om middernacht | Maakt een back-up van de database en verwijdert de oudste nachtelijke back-ups boven `NIGHTLY_BACKUP_RETENTION` |
-| **Opgeslagen jobs opschonen** | Elke dag om 04:00 | Verwijdert de opgeslagen jobs voorbij hun vervaldatum of `STORED_JOB_UNUSED_DAYS` ongebruikt, en vergeet de nodes die een dag weg zijn |
-| **Config seed herladen** | Elke minuut | Past de [configuratie-seed](../seed/reloading.html) opnieuw toe als het bestand is gewijzigd |
+| **Verlaten jobs beëindigen** | Elk uur | Beëindigt de jobs die een dag zonder uitvoer liepen en die geen runner oppakte (zie [Verlaten jobs](cleanup.html#abandoned-jobs)) |
+| **Gestopte nodes vrijgeven** | Elke minuut | Geeft de jobs, claims en runners vrij van AnsibleForms-nodes en RTE's die niet meer antwoorden |
+| **Verlopen gepauzeerde jobs afbreken** | Elke 5 minuten | Breekt de jobs af die langer dan `JOB_PAUSE_MAX_HOURS` [gepauzeerd](pausing.html#the-pause-time-limit) zijn, en verwijdert de checkpoints van beëindigde playbooks |
+| **Afgelopen planningen beëindigen** | Elke minuut | Schakelt de [planningen](schedules.html) die hun einde bereikten uit of verwijdert ze |
+| **Planningen synchroniseren** | Elke 5 minuten | Leest de planningen en de repository-pulls opnieuw uit de database, voor het geval een wijzigingsmelding werd gemist |
+| **Verlopen tokens verwijderen** | Elke dag om 03:00 | Verwijdert de verlopen aanmeldtokens, tokenintrekkingen en API-tokens |
+| **Oude auditregels verwijderen** | Elke dag om 03:30 | Verwijdert de auditregels die ouder zijn dan `AUDIT_RETENTION_DAYS` |
+| **Oude jobs verwijderen** | Elke dag om 02:30 | Verwijdert de voltooide jobs die ouder zijn dan `JOB_RETENTION_DAYS`, met hun uitvoer |
+| **Database back-uppen** | Elke dag om middernacht | Maakt een back-up van de database en verwijdert de oudste nachtelijke back-ups boven `NIGHTLY_BACKUP_RETENTION` |
+| **Opgeslagen jobs opruimen** | Elke dag om 04:00 | Verwijdert de opgeslagen jobs voorbij hun vervaldatum of `STORED_JOB_UNUSED_DAYS` ongebruikt, en vergeet de nodes die een dag weg zijn |
+| **Config seed opnieuw toepassen** | Elke minuut | Past de [configuratie-seed](../seed/reloading.html) opnieuw toe als het bestand is gewijzigd |
 
 De bewaarinstellingen staan in [Back-ups en bewaartermijn](../customization/retention.html), en de back-ups in
-[Back-ups](../production/backups.html). **Config seed herladen** staat uit zonder [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+[Back-ups](../production/backups.html). **Config seed opnieuw toepassen** staat uit zonder [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+
+De tijdslimiet van een pauze, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), is standaard 24 uur; bij `0` breekt de taak geen job af.
 
 Deze taken draaien op de node die het achtergrondwerk doet: het proces zonder `AF_ROLE`, of de `worker` die het worker-slot heeft
 wanneer de app over meerdere nodes is verdeeld (zie [Schalen](../production/scaling.html#roles)).
@@ -52,9 +55,9 @@ De runner-hub geeft de jobs aan de RTE's, en drie eigen lussen draaien om de paa
 
 | Lus | Draait standaard | Wat ze doet |
 |---|---|---|
-| **Runner-toewijzing** | Elke 2 seconden | Geeft de wachtende jobs en de annuleringen aan hun runners; een op een andere node gestarte bereikt zijn runner bij de volgende ronde |
-| **Inbound runners verbinden** | Elke 10 seconden | Belt de [inbound](../rte/modes.html#inbound) runners die deze node mag houden, opnieuw voor een die zijn socket verloor |
-| **Beëindigde jobs opruimen** | Elke 60 seconden | Laat los wat deze node bewaarde van jobs die op een andere node eindigden |
+| **Jobs naar runners sturen** | Elke 2 seconden | Geeft de wachtende jobs en de annuleringen aan hun runners; een op een andere node gestarte bereikt zijn runner bij de volgende ronde |
+| **Inbound runners bellen** | Elke 10 seconden | Belt de [inbound](../rte/modes.html#inbound) runners die deze node mag houden, opnieuw voor een die zijn socket verloor |
+| **Verouderde runner-jobs opruimen** | Elke 60 seconden | Laat los wat deze node bewaarde van jobs die op een andere node eindigden |
 
 De lussen draaien op elke node die de webapp draait, dus met meerdere app-nodes heeft elke node de zijne. Een minuut, de kleinste
 stap van een cron, is te grof voor ze: elke lus draait om de zoveel seconden.
@@ -142,19 +145,20 @@ Elke taak en lus heeft een omgevingsvariabele voor haar timing, die haar tabblad
 
 | Variabele | Standaard | Taak |
 |---|---|---|
-| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Verlaten jobs |
-| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Gestopte nodes |
-| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Einde van planningen |
-| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Planningen hersynchroniseren |
-| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Verlopen tokens |
-| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Auditlog opschonen |
-| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Jobs opschonen |
-| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Nachtelijke back-up |
-| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Opgeslagen jobs opschonen |
-| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Config seed herladen |
-| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (1 tot 60) | Runner-toewijzing |
-| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (2 tot 300) | Inbound runners verbinden |
-| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (10 tot 3600) | Beëindigde jobs opruimen |
+| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Verlaten jobs beëindigen |
+| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Gestopte nodes vrijgeven |
+| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Verlopen gepauzeerde jobs afbreken |
+| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Afgelopen planningen beëindigen |
+| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Planningen synchroniseren |
+| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Verlopen tokens verwijderen |
+| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Oude auditregels verwijderen |
+| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Oude jobs verwijderen |
+| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Database back-uppen |
+| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Opgeslagen jobs opruimen |
+| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Config seed opnieuw toepassen |
+| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (1 tot 60) | Jobs naar runners sturen |
+| [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (2 tot 300) | Inbound runners bellen |
+| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (10 tot 3600) | Verouderde runner-jobs opruimen |
 
 Een waarde die geen geldige cron is, of seconden buiten de grenzen, met de hand in de omgeving gezet, wordt genegeerd voor de standaard.
 

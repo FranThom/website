@@ -3,7 +3,7 @@ layout: default
 title: Tarefas
 parent: API REST
 nav_order: 2
-translated_from: be9db62c02a3fc3a1c25cbc4fc3829fe17de48e4
+translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
 ---
 
 # Tarefas
@@ -92,7 +92,9 @@ saída é HTML com as cores da página da tarefa; adicione `?text=true` para tex
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
-O seu `status` é `running` enquanto está em execução, e `approve` enquanto aguarda uma aprovação. Uma tarefa termina com um destes:
+O seu `status` é `running` enquanto está em execução, `approve` enquanto aguarda uma aprovação, e `paused` enquanto está [em pausa](#pause-and-resume).
+
+Uma tarefa termina com um destes:
 
 | Estado | Significado |
 |---|---|
@@ -104,6 +106,19 @@ O seu `status` é `running` enquanto está em execução, e `approve` enquanto a
 | `abandoned` | O processo que acompanhava a tarefa parou (um reinício, um contentor substituído) e a tarefa foi abandonada |
 
 Uma tarefa em execução num runner quando foi abandonada pode ainda terminar com o seu resultado real, se esse runner acabar por a concluir.
+
+A partir da 7.10.0 a tarefa contém também a sua pausa, que a página da tarefa lê:
+
+| Campo | Significado |
+|---|---|
+| `pause_requested` | `1` enquanto uma pausa foi pedida e ainda não alcançada, senão `0` |
+| `paused_by` | O utilizador que pediu a pausa, até a tarefa ser retomada |
+| `paused_at` | Quando a tarefa alcançou a sua pausa, `null` depois de retomada |
+| `paused_seconds` | Os segundos das suas pausas anteriores, que a sua duração deixa de fora |
+| `ran_before_pause` | Os segundos que correu até à sua pausa, `null` enquanto `paused_at` o for |
+| `resume_refused` | Só numa tarefa `paused`: porque não pode continuar (resta apenas abortar), ou `null` quando pode |
+
+Um registo da lista de tarefas contém também `paused_at`, `paused_seconds` e `ran_before_pause`.
 
 ---
 
@@ -149,7 +164,9 @@ Estes endpoints atuam sobre uma tarefa existente:
 
 | Chamada | Ação |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Abortar uma tarefa em execução |
+| `POST /api/v2/job/{id}/abort` | Abortar uma tarefa em execução ou em pausa |
+| `POST /api/v2/job/{id}/pause` | Pausar uma tarefa de playbook ou de workflow em execução após o seu passo atual (ver [Pausar e retomar](#pause-and-resume)) |
+| `POST /api/v2/job/{id}/resume` | Retomar uma tarefa em pausa, ou retirar uma pausa ainda não alcançada |
 | `POST /api/v2/job/{id}/relaunch` | Relançar uma tarefa, tal como foi executada ou com alterações (consulte [Relançar](../launch-validation/relaunching.html)) |
 | `POST /api/v2/job/{id}/approve` | Aprovar uma tarefa que aguarda aprovação; a sua própria tarefa responde `403`, a menos que a sua aprovação defina `allowSelf: true` ou que seja administrador |
 | `POST /api/v2/job/{id}/reject` | Rejeitar uma tarefa que aguarda aprovação |
@@ -192,3 +209,33 @@ Para saber de antemão que flag uma tarefa aceita, `GET /api/v2/job/{id}/relaunc
 `failedHosts` é `null` quando a tarefa não oferece nova execução nos hosts com falha, também quando falhou em todos os hosts, e
 `fromFailedNode` é `true` para uma tarefa de workflow que falhou e pode correr de novo a partir do seu nó com falha. `GET /api/v2/job/{id}`
 contém a mesma resposta como `relaunchOptions` para uma tarefa que terminou, `null` para um utilizador que não a pode relançar.
+
+### Pausar e retomar
+
+A partir da 7.10.0 duas chamadas sem corpo seguram uma tarefa entre dois passos e deixam-na continuar (ver [Pausar tarefas](../jobs/pausing.html)):
+
+```bash
+curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
+curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
+```
+
+Uma pausa responde assim que é pedida: a tarefa termina a sua tarefa Ansible (um playbook) ou os seus nós em execução (um workflow),
+e depois o seu `status` passa a `paused`. Um resume enviado antes disso retira a pausa, e a resposta indica-o com `withdrawn`:
+
+```json
+{ "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
+```
+
+Ambas exigem os mesmos direitos que abortar: o dono da tarefa, um administrador, ou uma função com `manageAllJobs`, não só `showAllJobLogs`.
+
+Recusam com estas respostas:
+
+| Resposta | Quando |
+|---|---|
+| `403` | A tarefa é de outro utilizador, e não é administrador nem tem `manageAllJobs` |
+| `404` | Nenhuma tarefa tem este ID |
+| `409` numa pausa | A tarefa não pode ser pausada, não está em execução, ou já foi pedida uma pausa ou um aborto |
+| `409` num resume | A tarefa não está em pausa, ou não pode continuar: a mensagem diz porquê, e resta apenas abortar |
+
+Só um playbook num runner do AnsibleForms e uma tarefa de workflow própria podem ser pausados. Uma tarefa de AWX, AAP, Ascender,
+Semaphore, Rundeck ou Jenkins, um multistep e um workflow aninhado noutro respondem `409`: aborte-os em vez disso.

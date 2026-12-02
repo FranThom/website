@@ -3,7 +3,7 @@ layout: default
 title: Tasques
 parent: API REST
 nav_order: 2
-translated_from: be9db62c02a3fc3a1c25cbc4fc3829fe17de48e4
+translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
 ---
 
 # Tasques
@@ -92,7 +92,9 @@ sortida és HTML amb els colors de la pàgina de la tasca; afegeix `?text=true` 
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
-El seu `status` és `running` mentre s'executa, i `approve` mentre espera una aprovació. Una tasca acaba amb un d'aquests:
+El seu `status` és `running` mentre s'executa, `approve` mentre espera una aprovació, i `paused` mentre és [en pausa](#pause-and-resume).
+
+Una tasca acaba amb un d'aquests:
 
 | Estat | Significat |
 |---|---|
@@ -104,6 +106,19 @@ El seu `status` és `running` mentre s'executa, i `approve` mentre espera una ap
 | `abandoned` | El procés que seguia la tasca s'ha aturat (un reinici, un contenidor substituït) i s'ha abandonat la tasca |
 
 Una tasca que s'executava en un runner quan es va abandonar encara pot acabar amb el seu resultat real, si al final aquell runner l'acaba.
+
+Des de 7.10.0 la tasca també inclou la seva pausa, que llegeix la pàgina de la tasca:
+
+| Camp | Significat |
+|---|---|
+| `pause_requested` | `1` mentre s'ha demanat una pausa que encara no s'ha assolit, si no `0` |
+| `paused_by` | L'usuari que ha demanat la pausa, fins que la tasca es reprèn |
+| `paused_at` | Quan la tasca ha arribat a la pausa, `null` un cop represa |
+| `paused_seconds` | Els segons de les seves pauses anteriors, que la durada no compta |
+| `ran_before_pause` | Els segons que s'ha executat fins a la pausa, `null` mentre `paused_at` ho és |
+| `resume_refused` | Només en una tasca `paused`: per què no pot continuar (només queda avortar-la), o `null` si pot |
+
+Un registre de la llista de tasques també inclou `paused_at`, `paused_seconds` i `ran_before_pause`.
 
 ---
 
@@ -149,7 +164,9 @@ Aquests endpoints actuen sobre una tasca existent:
 
 | Crida | Acció |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Avorta una tasca en execució |
+| `POST /api/v2/job/{id}/abort` | Avorta una tasca en execució o en pausa |
+| `POST /api/v2/job/{id}/pause` | Posa en pausa una tasca de playbook o de workflow en execució després del pas actual (vegeu [Posar en pausa i reprendre](#pause-and-resume)) |
+| `POST /api/v2/job/{id}/resume` | Reprèn una tasca en pausa, o retira una pausa que encara no s'ha assolit |
 | `POST /api/v2/job/{id}/relaunch` | Rellança una tasca, tal com es va executar o amb canvis (consulta [Rellançar](../launch-validation/relaunching.html)) |
 | `POST /api/v2/job/{id}/approve` | Aprova una tasca que espera aprovació; la teva pròpia tasca respon `403`, tret que la seva aprovació defineixi `allowSelf: true` o siguis administrador |
 | `POST /api/v2/job/{id}/reject` | Rebutja una tasca que espera aprovació |
@@ -192,3 +209,33 @@ Per saber per endavant quin indicador accepta una tasca, `GET /api/v2/job/{id}/r
 `failedHosts` és `null` quan la tasca no ofereix una nova execució en els seus hosts fallits, també quan ha fallat en tots els hosts, i
 `fromFailedNode` és `true` per a una tasca de workflow fallida que es pot tornar a executar des del seu node fallit. `GET /api/v2/job/{id}`
 inclou la mateixa resposta com a `relaunchOptions` per a una tasca acabada, `null` per a un usuari que no la pot rellançar.
+
+### Posar en pausa i reprendre
+
+Des de 7.10.0 dues crides sense cos aturen una tasca entre dos passos i la deixen continuar (vegeu [Posar tasques en pausa](../jobs/pausing.html)):
+
+```bash
+curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
+curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
+```
+
+Una pausa respon tan bon punt es demana: la tasca acaba la seva tasca Ansible (un playbook) o els nodes en execució (un workflow), i
+després el seu `status` és `paused`. Una represa enviada abans retira la pausa, i la resposta ho indica amb `withdrawn`:
+
+```json
+{ "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
+```
+
+Totes dues requereixen els mateixos permisos que avortar: el propietari de la tasca, un admin, o un rol amb `manageAllJobs`, no només `showAllJobLogs`.
+
+Es rebutgen amb aquestes respostes:
+
+| Resposta | Quan |
+|---|---|
+| `403` | La tasca és d'un altre usuari, i no ets admin ni tens `manageAllJobs` |
+| `404` | Cap tasca no té aquest ID |
+| `409` en una pausa | La tasca no es pot posar en pausa, no s'està executant, o ja s'ha demanat una pausa o un avortament |
+| `409` en una represa | La tasca no és en pausa, o no pot continuar: el missatge diu per què, i només queda avortar-la |
+
+Només un playbook en un runner d'AnsibleForms i una tasca de workflow pròpia es poden posar en pausa. Una tasca d'AWX, AAP, Ascender,
+Semaphore, Rundeck o Jenkins, un multistep i un workflow niat en un altre responen `409`: avorta-les en lloc d'això.

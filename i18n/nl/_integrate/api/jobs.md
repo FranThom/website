@@ -3,7 +3,7 @@ layout: default
 title: Jobs
 parent: REST API
 nav_order: 2
-translated_from: be9db62c02a3fc3a1c25cbc4fc3829fe17de48e4
+translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
 ---
 
 # Jobs
@@ -92,7 +92,9 @@ uitvoer is HTML met de kleuren van de jobpagina; voeg `?text=true` toe voor plat
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
 ```
 
-De `status` is `running` terwijl hij draait, en `approve` terwijl hij op goedkeuring wacht. Een job eindigt met een van deze:
+De `status` is `running` terwijl hij draait, `approve` terwijl hij op goedkeuring wacht, en `paused` terwijl hij [gepauzeerd](#pause-and-resume) is.
+
+Een job eindigt met een van deze:
 
 | Status | Betekenis |
 |---|---|
@@ -104,6 +106,19 @@ De `status` is `running` terwijl hij draait, en `approve` terwijl hij op goedkeu
 | `abandoned` | Het proces dat de job volgde is gestopt (een herstart, een vervangen container) en de job is opgegeven |
 
 Een job die op een runner draaide toen hij werd opgegeven, kan alsnog eindigen met zijn echte uitkomst, als die runner hem toch afmaakt.
+
+Vanaf 7.10.0 bevat de job ook zijn pauze, die de pagina van de job leest:
+
+| Veld | Betekenis |
+|---|---|
+| `pause_requested` | `1` zolang een pauze is gevraagd en nog niet bereikt, anders `0` |
+| `paused_by` | De gebruiker die de pauze vroeg, tot de job hervat wordt |
+| `paused_at` | Wanneer de job zijn pauze bereikte, `null` zodra hij hervat is |
+| `paused_seconds` | De seconden van zijn eerdere pauzes, die zijn duur weglaat |
+| `ran_before_pause` | De seconden dat hij draaide tot zijn pauze, `null` zolang `paused_at` dat is |
+| `resume_refused` | Alleen bij een `paused` job: waarom hij niet verder kan (alleen afbreken blijft over), of `null` als hij dat wel kan |
+
+Een record van de jobslijst bevat ook `paused_at`, `paused_seconds` en `ran_before_pause`.
 
 ---
 
@@ -149,7 +164,9 @@ Deze endpoints werken op een bestaande job:
 
 | Aanroep | Actie |
 |---|---|
-| `POST /api/v2/job/{id}/abort` | Een lopende job afbreken |
+| `POST /api/v2/job/{id}/abort` | Een lopende of gepauzeerde job afbreken |
+| `POST /api/v2/job/{id}/pause` | Een lopende playbook- of workflowjob pauzeren na zijn huidige stap (zie [Pauzeren en hervatten](#pause-and-resume)) |
+| `POST /api/v2/job/{id}/resume` | Een gepauzeerde job hervatten, of een nog niet bereikte pauze intrekken |
 | `POST /api/v2/job/{id}/relaunch` | Een job opnieuw starten, zoals hij draaide of met wijzigingen (zie [Opnieuw starten](../launch-validation/relaunching.html)) |
 | `POST /api/v2/job/{id}/approve` | Een job goedkeuren die op goedkeuring wacht; je eigen job antwoordt `403`, tenzij de goedkeuring ervan `allowSelf: true` zet of je beheerder bent |
 | `POST /api/v2/job/{id}/reject` | Een job afwijzen die op goedkeuring wacht |
@@ -192,3 +209,33 @@ Om vooraf te weten welke flag een job aanneemt, antwoordt `GET /api/v2/job/{id}/
 `failedHosts` is `null` als de job geen herstart op zijn mislukte hosts biedt, ook als hij op elke host mislukte, en `fromFailedNode` is `true` voor
 een mislukte workflowjob die opnieuw kan draaien vanaf zijn mislukte node. `GET /api/v2/job/{id}` bevat hetzelfde antwoord als `relaunchOptions` voor
 een geëindigde job, `null` voor een gebruiker die hem niet mag herstarten.
+
+### Pauzeren en hervatten
+
+Vanaf 7.10.0 houden twee aanroepen zonder body een job tussen twee stappen vast en laten hem verder gaan (zie [Jobs pauzeren](../jobs/pausing.html)):
+
+```bash
+curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Bearer <token>"
+curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
+```
+
+Een pauze antwoordt zodra ze is gevraagd: de job maakt zijn taak (een playbook) of zijn lopende knooppunten (een workflow) af, daarna
+is zijn `status` `paused`. Een hervatting die eerder komt, trekt de pauze in, en het antwoord meldt dat met `withdrawn`:
+
+```json
+{ "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
+```
+
+Beide vragen dezelfde rechten als afbreken: de eigenaar van de job, een admin, of een rol met `manageAllJobs`, niet `showAllJobLogs` alleen.
+
+Ze weigeren met deze antwoorden:
+
+| Antwoord | Wanneer |
+|---|---|
+| `403` | De job is van een andere gebruiker, en je bent geen admin en hebt geen `manageAllJobs` |
+| `404` | Geen job heeft dit ID |
+| `409` bij een pauze | De job kan niet pauzeren, draait niet, of er is al een pauze of afbreking gevraagd |
+| `409` bij een hervatting | De job is niet gepauzeerd, of kan niet verder: het bericht zegt waarom, en alleen afbreken blijft over |
+
+Alleen een playbook op een AnsibleForms-runner en een eigen workflowjob kunnen pauzeren. Een job van AWX, AAP, Ascender, Semaphore, Rundeck
+of Jenkins, een multistep en een workflow binnen een andere antwoorden `409`: breek ze in plaats daarvan af.

@@ -3,7 +3,7 @@ layout: default
 title: 状态和类型
 parent: 作业
 nav_order: 1
-translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
+translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
 ---
 
 # 状态和类型
@@ -23,8 +23,9 @@ AnsibleForms 会为作业设置以下状态。列表中每种状态都显示为�
 
 | 状态 | 含义 | 您可以做什么 |
 |---|---|---|
-| `running` | 作业正在运行，或者已批准的作业已恢复执行 | 跟踪其输出，中止它 |
+| `running` | 作业正在运行，或者已批准或已暂停的作业已恢复执行 | 跟踪其输出，中止它，暂停 Playbook 或工作流 |
 | `approve` | 作业在运行之前（或多步骤作业的某个步骤运行之前）停在[审批点](../forms/approval.html)等待 | 如果您的某个角色是审批人，可以批准或拒绝它 |
+| `paused` | 作业停在两个步骤之间：有人[暂停](pausing.html)了它，或者其运行器在运行 Playbook 时重启了 | 恢复它、中止它。暂停超过 [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS)（默认 24 小时）后，它会被中止 |
 | `success` | playbook、模板或每个步骤都已无错误地完成 | 查看输出、重新运行、删除 |
 | `failed` | 作业以错误结束，或者运行本身失败 | 查看输出了解原因、重新运行、删除 |
 | `warning` | playbook 已完成，但[需要关注](#a-job-that-needs-attention)：需要有人跟进处理。或者多步骤作业已完成，但某个设置了 `continue` 的步骤失败了 | 在作业页面查看原因、跟进处理、重新运行、删除 |
@@ -32,8 +33,8 @@ AnsibleForms 会为作业设置以下状态。列表中每种状态都显示为�
 | `rejected` | 审批人拒绝了该作业；它从未运行 | 查看输出、重新运行、删除 |
 | `abandoned` | AnsibleForms 停止跟踪该作业（参见[已放弃的作业](cleanup.html#abandoned-jobs)） | 检查受管主机、重新运行、删除 |
 
-`running` 为蓝色， `success` 为绿色并显示为**成功**， `failed` 为红色。 `approve` 为橙色并显示为**等待审批**，
-这样等待人工处理的作业就与已停止的作业区分开来； `warning` 显示为**需要关注**，它与 `aborted` 和 `rejected` 一样为琥珀色。 `abandoned` 为
+`running` 为蓝色， `success` 为绿色并显示为**成功**， `failed` 为红色。 `approve` 显示为**等待审批**， `paused` 显示为**已暂停**，
+两者都为橙色，这样等待人工处理的作业就与已停止的作业区分开来； `warning` 显示为**需要关注**，它与 `aborted` 和 `rejected` 一样为琥珀色。 `abandoned` 为
 灰色：没有人停止它，只是运行它的东西已经不在了。
 
 ---

@@ -3,7 +3,7 @@ layout: default
 title: Stati e tipi
 parent: Job
 nav_order: 1
-translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
+translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
 ---
 
 # Stati e tipi
@@ -23,8 +23,9 @@ AnsibleForms imposta su un job gli stati seguenti. L'elenco mostra ogni stato co
 
 | Stato | Significato | Cosa puoi fare |
 |---|---|---|
-| `running` | Il job è in esecuzione, oppure un job approvato è ripartito | Seguirne l'output, interromperlo |
+| `running` | Il job è in esecuzione, oppure un job approvato o in pausa è ripartito | Seguirne l'output, interromperlo, mettere in pausa un playbook o un workflow |
 | `approve` | Il job attende a un [punto di approvazione](../forms/approval.html) prima di girare (o prima che giri un passo di un multistep) | Approvarlo o rifiutarlo, se uno dei tuoi ruoli è approvatore |
+| `paused` | Il job è fermo tra due passi: qualcuno l'ha [messo in pausa](pausing.html), oppure il suo runner si è riavviato sotto un playbook | Riprenderlo, interromperlo. Se resta in pausa più di [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 ore per impostazione predefinita), viene interrotto |
 | `success` | Il playbook, il template o ogni passo è terminato senza errori | Vedere l'output, rilanciarlo, eliminarlo |
 | `failed` | Il job è terminato con un errore, oppure è fallito l'avvio stesso | Vedere l'output per capire perché, rilanciarlo, eliminarlo |
 | `warning` | Il playbook è terminato ma [richiede attenzione](#a-job-that-needs-attention): qualcuno deve darvi seguito. Oppure un multistep è terminato, ma un passo con `continue` impostato è fallito | Leggere il motivo nella pagina del job, darvi seguito, rilanciarlo, eliminarlo |
@@ -32,8 +33,8 @@ AnsibleForms imposta su un job gli stati seguenti. L'elenco mostra ogni stato co
 | `rejected` | Un approvatore ha rifiutato il job; non è mai stato eseguito | Vedere l'output, rilanciarlo, eliminarlo |
 | `abandoned` | AnsibleForms ha smesso di seguire il job (vedi [Job abbandonati](cleanup.html#abandoned-jobs)) | Controllare gli host gestiti, rilanciarlo, eliminarlo |
 
-`running` è blu, `success` verde e si legge **Riuscito**, e `failed` rosso. `approve` è arancione e si legge **In attesa di approvazione**,
-così un job che attende una persona si distingue da quelli fermi; `warning` si legge **Richiede attenzione**, e come `aborted` e `rejected` è ambra. `abandoned` è
+`running` è blu, `success` verde e si legge **Riuscito**, e `failed` rosso. `approve` si legge **In attesa di approvazione**, e lui e
+`paused` (**In pausa**) sono arancioni, così un job che attende una persona si distingue da quelli fermi; `warning` si legge **Richiede attenzione**, e come `aborted` e `rejected` è ambra. `abandoned` è
 grigio: nessuno l'ha fermato, ciò che lo eseguiva non c'è più.
 
 ---

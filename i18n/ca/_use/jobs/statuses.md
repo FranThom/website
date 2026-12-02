@@ -3,7 +3,7 @@ layout: default
 title: Estats i tipus
 parent: Tasques
 nav_order: 1
-translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
+translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
 ---
 
 # Estats i tipus
@@ -23,8 +23,9 @@ AnsibleForms assigna els estats següents a una tasca. La llista mostra cada est
 
 | Estat | Significat | Què pots fer |
 |---|---|---|
-| `running` | La tasca s'està executant, o una tasca aprovada s'ha reprès | Seguir-ne la sortida, avortar-la |
+| `running` | La tasca s'està executant, o una tasca aprovada o en pausa s'ha reprès | Seguir-ne la sortida, avortar-la, posar en pausa un playbook o un workflow |
 | `approve` | La tasca espera en un [punt d'aprovació](../forms/approval.html) abans d'executar-se (o abans d'un pas d'un multistep) | Aprovar-la o rebutjar-la, si un dels teus rols és aprovador |
+| `paused` | La tasca espera entre dos passos: algú l'ha [posada en pausa](pausing.html), o el seu runner s'ha reiniciat sota un playbook | Reprendre-la, avortar-la. Si continua en pausa més de [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 hores per defecte), s'avorta |
 | `success` | El playbook, la plantilla o tots els passos han acabat sense errors | Veure'n la sortida, rellançar-la, suprimir-la |
 | `failed` | La tasca ha acabat amb un error, o ha fallat el llançament mateix | Veure'n la sortida per saber per què, rellançar-la, suprimir-la |
 | `warning` | El playbook ha acabat però [cal atenció](#a-job-that-needs-attention): algú n'ha de fer el seguiment. O un multistep ha acabat, però ha fallat un pas que té `continue` definit | Llegir-ne el motiu a la pàgina de la tasca, fer-ne el seguiment, rellançar-la, suprimir-la |
@@ -32,8 +33,8 @@ AnsibleForms assigna els estats següents a una tasca. La llista mostra cada est
 | `rejected` | Un aprovador ha rebutjat la tasca; no s'ha executat mai | Veure'n la sortida, rellançar-la, suprimir-la |
 | `abandoned` | AnsibleForms ha deixat de seguir la tasca (vegeu [Tasques abandonades](cleanup.html#abandoned-jobs)) | Comprovar els hosts gestionats, rellançar-la, suprimir-la |
 
-`running` és blau, `success` és verd i diu **Correctes**, i `failed` és vermell. `approve` és taronja i diu **Esperant aprovació**,
-de manera que una tasca que espera una persona es distingeix de les aturades; `warning` diu **Cal atenció**, i tant aquest com `aborted` i `rejected` són ambre. `abandoned` és
+`running` és blau, `success` és verd i diu **Correctes**, i `failed` és vermell. `approve` diu **Esperant aprovació**, i `paused` **En pausa**;
+tots dos són taronja, de manera que una tasca que espera una persona es distingeix de les aturades; `warning` diu **Cal atenció**, i tant aquest com `aborted` i `rejected` són ambre. `abandoned` és
 gris: ningú no l'ha aturada, el que l'executava ha desaparegut.
 
 ---

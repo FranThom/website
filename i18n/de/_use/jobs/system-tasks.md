@@ -3,7 +3,7 @@ layout: default
 title: Systemaufgaben
 parent: Jobs
 nav_order: 7
-translated_from: 3c7c5f9702fa19b6daa323c22d92feefd289dc54
+translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
 ---
 
 # Systemaufgaben
@@ -27,19 +27,22 @@ Der Server führt diese Aufgaben selbst aus, jede nach einem Cron in der Zeitzon
 
 | Aufgabe | Läuft standardmäßig | Was sie tut |
 |---|---|---|
-| **Verwaiste Jobs** | Jede Stunde | Beendet die Jobs, die einen Tag ohne Ausgabe liefen und die kein Runner übernommen hat (siehe [Verwaiste Jobs](cleanup.html#abandoned-jobs)) |
-| **Gestoppte Knoten** | Jede Minute | Gibt die Jobs, Ansprüche und Runner frei, die AnsibleForms-Knoten und RTEs hielten, die nicht mehr antworten |
-| **Zeitplanenden** | Jede Minute | Schaltet die [Zeitpläne](schedules.html), die ihr Ende erreicht haben, ab oder entfernt sie |
-| **Zeitpläne neu abgleichen** | Alle 5 Minuten | Liest die Zeitpläne und die Repository-Pulls erneut aus der Datenbank, falls eine Änderungsmeldung verpasst wurde |
-| **Abgelaufene Tokens** | Täglich um 03:00 | Entfernt die abgelaufenen Anmelde-Tokens, Token-Sperren und API-Tokens |
-| **Audit-Log-Bereinigung** | Täglich um 03:30 | Entfernt die Audit-Einträge, die älter als `AUDIT_RETENTION_DAYS` sind |
-| **Job-Bereinigung** | Täglich um 02:30 | Entfernt die beendeten Jobs, die älter als `JOB_RETENTION_DAYS` sind, samt ihrer Ausgabe |
-| **Nächtliche Sicherung** | Täglich um Mitternacht | Sichert die Datenbank und entfernt die ältesten nächtlichen Backups über `NIGHTLY_BACKUP_RETENTION` hinaus |
-| **Bereinigung gespeicherter Jobs** | Täglich um 04:00 | Entfernt die gespeicherten Jobs, die abgelaufen oder `STORED_JOB_UNUSED_DAYS` lang unbenutzt sind, und vergisst Knoten, die seit einem Tag fehlen |
-| **Config-Seed neu laden** | Jede Minute | Wendet den [Config-Seed](../seed/reloading.html) erneut an, wenn sich seine Datei geändert hat |
+| **Verwaiste Jobs beenden** | Jede Stunde | Beendet die Jobs, die einen Tag ohne Ausgabe liefen und die kein Runner übernommen hat (siehe [Verwaiste Jobs](cleanup.html#abandoned-jobs)) |
+| **Gestoppte Knoten freigeben** | Jede Minute | Gibt die Jobs, Ansprüche und Runner frei, die AnsibleForms-Knoten und RTEs hielten, die nicht mehr antworten |
+| **Abgelaufene Pausen-Jobs abbrechen** | Alle 5 Minuten | Bricht die Jobs ab, die länger als `JOB_PAUSE_MAX_HOURS` [pausiert](pausing.html#the-pause-time-limit) sind, und entfernt die Checkpoints beendeter Playbooks |
+| **Abgelaufene Zeitpläne beenden** | Jede Minute | Schaltet die [Zeitpläne](schedules.html), die ihr Ende erreicht haben, ab oder entfernt sie |
+| **Zeitpläne abgleichen** | Alle 5 Minuten | Liest die Zeitpläne und die Repository-Pulls erneut aus der Datenbank, falls eine Änderungsmeldung verpasst wurde |
+| **Abgelaufene Tokens entfernen** | Täglich um 03:00 | Entfernt die abgelaufenen Anmelde-Tokens, Token-Sperren und API-Tokens |
+| **Alte Audit-Einträge entfernen** | Täglich um 03:30 | Entfernt die Audit-Einträge, die älter als `AUDIT_RETENTION_DAYS` sind |
+| **Alte Jobs entfernen** | Täglich um 02:30 | Entfernt die beendeten Jobs, die älter als `JOB_RETENTION_DAYS` sind, samt ihrer Ausgabe |
+| **Datenbank sichern** | Täglich um Mitternacht | Sichert die Datenbank und entfernt die ältesten nächtlichen Backups über `NIGHTLY_BACKUP_RETENTION` hinaus |
+| **Gespeicherte Jobs bereinigen** | Täglich um 04:00 | Entfernt die gespeicherten Jobs, die abgelaufen oder `STORED_JOB_UNUSED_DAYS` lang unbenutzt sind, und vergisst Knoten, die seit einem Tag fehlen |
+| **Config-Seed neu anwenden** | Jede Minute | Wendet den [Config-Seed](../seed/reloading.html) erneut an, wenn sich seine Datei geändert hat |
 
 Die Aufbewahrungseinstellungen sind in [Backups und Aufbewahrung](../customization/retention.html) beschrieben, die Backups in
-[Backups](../production/backups.html). **Config-Seed neu laden** ist ohne [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) aus.
+[Backups](../production/backups.html). **Config-Seed neu anwenden** ist ohne [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) aus.
+
+Das Zeitlimit der Pause, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), beträgt standardmäßig 24 Stunden; bei `0` bricht die Aufgabe keinen Job ab.
 
 Diese Aufgaben laufen auf dem Knoten, der die Hintergrundarbeit erledigt: dem Prozess ohne `AF_ROLE`, oder dem `worker`, der die Worker-Sperre
 hält, wenn die App auf mehrere Knoten verteilt ist (siehe [Skalierung](../production/scaling.html#roles)).
@@ -52,9 +55,9 @@ Der Runner-Hub übergibt die Jobs an die RTEs, und drei eigene Schleifen laufen 
 
 | Schleife | Läuft standardmäßig | Was sie tut |
 |---|---|---|
-| **Runner-Zuteilung** | Alle 2 Sekunden | Übergibt die wartenden Jobs und die Abbrüche an ihre Runner; einer, der auf einem anderen Knoten gestartet wurde, erreicht seinen Runner beim nächsten Durchlauf |
+| **Jobs an Runner senden** | Alle 2 Sekunden | Übergibt die wartenden Jobs und die Abbrüche an ihre Runner; einer, der auf einem anderen Knoten gestartet wurde, erreicht seinen Runner beim nächsten Durchlauf |
 | **Inbound-Runner anwählen** | Alle 10 Sekunden | Wählt die [Inbound](../rte/modes.html#inbound)-Runner an, die dieser Knoten halten darf, erneut für einen, der seinen Socket verlor |
-| **Beendete Jobs freigeben** | Alle 60 Sekunden | Gibt frei, was dieser Knoten von Jobs behielt, die auf einem anderen Knoten endeten |
+| **Veraltete Runner-Jobs bereinigen** | Alle 60 Sekunden | Gibt frei, was dieser Knoten von Jobs behielt, die auf einem anderen Knoten endeten |
 
 Die Schleifen laufen auf jedem Knoten, der die Web-App ausführt, sodass bei mehreren App-Knoten jeder seine eigenen hat. Eine Minute, der
 kleinste Schritt eines Cron, ist für sie zu grob: Jede läuft alle so und so viele Sekunden.
@@ -142,19 +145,20 @@ Jede Aufgabe und jede Schleife hat eine Umgebungsvariable für ihren Zeitplan, d
 
 | Variable | Standard | Aufgabe |
 |---|---|---|
-| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Verwaiste Jobs |
-| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Gestoppte Knoten |
-| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Zeitplanenden |
-| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Zeitpläne neu abgleichen |
-| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Abgelaufene Tokens |
-| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Audit-Log-Bereinigung |
-| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Job-Bereinigung |
-| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Nächtliche Sicherung |
-| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Bereinigung gespeicherter Jobs |
-| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Config-Seed neu laden |
-| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (1 bis 60) | Runner-Zuteilung |
+| [`ABANDONED_JOBS_CRON`](../customization/system-tasks.html#env_ABANDONED_JOBS_CRON) | `0 * * * *` | Verwaiste Jobs beenden |
+| [`DEAD_NODES_CRON`](../customization/system-tasks.html#env_DEAD_NODES_CRON) | `* * * * *` | Gestoppte Knoten freigeben |
+| [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Abgelaufene Pausen-Jobs abbrechen |
+| [`SCHEDULE_ENDS_CRON`](../customization/system-tasks.html#env_SCHEDULE_ENDS_CRON) | `* * * * *` | Abgelaufene Zeitpläne beenden |
+| [`SCHEDULE_RESYNC_CRON`](../customization/system-tasks.html#env_SCHEDULE_RESYNC_CRON) | `*/5 * * * *` | Zeitpläne abgleichen |
+| [`TOKEN_CLEANUP_CRON`](../customization/system-tasks.html#env_TOKEN_CLEANUP_CRON) | `0 3 * * *` | Abgelaufene Tokens entfernen |
+| [`AUDIT_CLEANUP_CRON`](../customization/system-tasks.html#env_AUDIT_CLEANUP_CRON) | `30 3 * * *` | Alte Audit-Einträge entfernen |
+| [`JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_JOB_CLEANUP_CRON) | `30 2 * * *` | Alte Jobs entfernen |
+| [`NIGHTLY_BACKUP_CRON`](../customization/system-tasks.html#env_NIGHTLY_BACKUP_CRON) | `0 0 * * *` | Datenbank sichern |
+| [`STORED_JOB_CLEANUP_CRON`](../customization/system-tasks.html#env_STORED_JOB_CLEANUP_CRON) | `0 4 * * *` | Gespeicherte Jobs bereinigen |
+| [`CONFIG_SEED_RELOAD_CRON`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_CRON) | `* * * * *` | Config-Seed neu anwenden |
+| [`RUNNER_DISPATCH_SECONDS`](../customization/system-tasks.html#env_RUNNER_DISPATCH_SECONDS) | `2` (1 bis 60) | Jobs an Runner senden |
 | [`RUNNER_DIAL_SECONDS`](../customization/system-tasks.html#env_RUNNER_DIAL_SECONDS) | `10` (2 bis 300) | Inbound-Runner anwählen |
-| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (10 bis 3600) | Beendete Jobs freigeben |
+| [`RUNNER_PRUNE_SECONDS`](../customization/system-tasks.html#env_RUNNER_PRUNE_SECONDS) | `60` (10 bis 3600) | Veraltete Runner-Jobs bereinigen |
 
 Ein Wert, der kein gültiger Cron ist, oder Sekunden außerhalb der Grenzen, von Hand in der Umgebung gesetzt, werden zugunsten des Standards übergangen.
 

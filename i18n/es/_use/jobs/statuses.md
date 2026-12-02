@@ -3,7 +3,7 @@ layout: default
 title: Estados y tipos
 parent: Trabajos
 nav_order: 1
-translated_from: 2392e6a7ed0b06aa149a6513327ef21f470cf849
+translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
 ---
 
 # Estados y tipos
@@ -23,8 +23,9 @@ AnsibleForms asigna los siguientes estados a un trabajo. La lista muestra cada e
 
 | Estado | Significado | Qué puedes hacer |
 |---|---|---|
-| `running` | El trabajo se está ejecutando, o un trabajo aprobado se ha reanudado | Seguir su salida, abortarlo |
+| `running` | El trabajo se está ejecutando, o un trabajo aprobado o en pausa se ha reanudado | Seguir su salida, abortarlo, pausar un playbook o un workflow |
 | `approve` | El trabajo espera en un [punto de aprobación](../forms/approval.html) antes de ejecutarse (o antes de que se ejecute un paso de un multistep) | Aprobarlo o rechazarlo, si uno de tus roles es aprobador |
+| `paused` | El trabajo espera entre dos pasos: alguien lo [pausó](pausing.html), o su runner se reinició bajo un playbook | Reanudarlo, abortarlo. Si sigue en pausa más de [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) (24 horas por defecto), se aborta |
 | `success` | El playbook, la plantilla o todos los pasos terminaron sin errores | Ver la salida, relanzar, eliminar |
 | `failed` | El trabajo terminó con un error, o falló el propio lanzamiento | Ver la salida para saber por qué, relanzar, eliminar |
 | `warning` | El playbook terminó pero [requiere atención](#a-job-that-needs-attention): alguien tiene que darle seguimiento. O un multistep terminó, pero falló un paso que tiene `continue` activado | Leer el motivo en la página del trabajo, darle seguimiento, relanzar, eliminar |
@@ -32,8 +33,8 @@ AnsibleForms asigna los siguientes estados a un trabajo. La lista muestra cada e
 | `rejected` | Un aprobador rechazó el trabajo; nunca se ejecutó | Ver la salida, relanzar, eliminar |
 | `abandoned` | AnsibleForms dejó de seguir el trabajo (consulta [Trabajos abandonados](cleanup.html#abandoned-jobs)) | Revisar los hosts gestionados, relanzar, eliminar |
 
-`running` es azul, `success` es verde y se lee **Correcto**, y `failed` es rojo. `approve` es naranja y se lee **Esperando aprobación**,
-para que un trabajo que espera a una persona se distinga de los detenidos; `warning` se lee **Requiere atención**, y tanto él como `aborted` y `rejected` son ámbar. `abandoned` es
+`running` es azul, `success` es verde y se lee **Correcto**, y `failed` es rojo. `approve` se lee **Esperando aprobación**, y `paused` **En pausa**;
+los dos son naranjas, para que un trabajo que espera a una persona se distinga de los detenidos; `warning` se lee **Requiere atención**, y tanto él como `aborted` y `rejected` son ámbar. `abandoned` es
 gris: nadie lo detuvo, lo que lo ejecutaba ya no está.
 
 ---
