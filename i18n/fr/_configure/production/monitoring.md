@@ -95,7 +95,7 @@ Chaque vérification est verte (sain), orange (attention requise) ou rouge (un p
 | Schéma de base de données | Chaque table, colonne et index de cette version existe, et quel patch a échoué sinon |
 | Planificateur | Un worker exécute les tâches système, et aucune d'elles n'a cessé d'être planifiée |
 | Nœuds | Les processus dans la base de données, orange quand ils exécutent des versions différentes |
-| Tâches | Les jobs en cours et les jobs en attente d'approbation, orange quand un job tourne depuis plus de 24 heures |
+| Jobs | Les jobs en cours et les jobs en attente d'approbation, orange quand un job tourne depuis plus de 24 heures |
 | Outils de sauvegarde | La commande de dump de [`MYSQLDUMP_COMMAND`](../customization/retention.html#env_MYSQLDUMP_COMMAND) existe, et sa version |
 | Dernière sauvegarde | Orange quand il n'y en a aucune ou que la plus récente a plus de deux jours, rouge quand elle n'a pas de dump utilisable |
 | Verrou du designer | Qui détient le verrou du concepteur, orange quand il est détenu depuis plus de 8 heures |
@@ -106,7 +106,7 @@ Chaque vérification est verte (sain), orange (attention requise) ou rouge (un p
 | Expressions serveur | Orange quand [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) vaut `legacy` |
 | Secrets | Orange quand `ENCRYPTION_SECRET` est la valeur publique par défaut ou que `ACCESS_TOKEN_SECRET` n'est pas défini |
 | LDAP | Le serveur LDAP est joignable et son certificat TLS est valide, sans s'y connecter |
-| Stockage des tâches | La taille des tables de jobs, orange au-delà de 1 Go quand aucune conservation des jobs n'est définie |
+| Stockage des jobs | La taille des tables de jobs, orange au-delà de 1 Go quand aucune conservation des jobs n'est définie |
 | Dossiers accessibles en écriture | Chaque dossier configuré est accessible en écriture |
 | Espace disque | Le disque qui contient les sauvegardes, orange à partir de 85 % d'occupation et rouge à partir de 95 % |
 

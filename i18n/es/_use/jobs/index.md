@@ -51,7 +51,7 @@ El menú de la izquierda ordena los trabajos en el tiempo, con el número de tra
 |---|---|---|
 | **Pasado** | **Correcto** | Trabajos con estado `success` |
 | | **Fallido** | Trabajos con estado `failed` |
-| | **Cancelado** | Trabajos con estado `aborted` |
+| | **Abortado** | Trabajos con estado `aborted` |
 | | **Rechazado** | Trabajos con estado `rejected` |
 | | **Abandonado** | Trabajos con estado `abandoned` |
 | **Presente** | **En ejecución** | Trabajos con estado `running` |

@@ -40,7 +40,7 @@ Dezelfde jobs kun je ook starten, volgen en beheren via de [REST API](../api/job
 
 ## De pagina Jobs
 
-De link **Taken** in de kopbalk opent de lijst van alle jobs, de nieuwste eerst (`/jobs/all`). De pagina en de link worden getoond aan gebruikers
+De link **Jobs** in de kopbalk opent de lijst van alle jobs, de nieuwste eerst (`/jobs/all`). De pagina en de link worden getoond aan gebruikers
 van wie de rol de [roloptie](../config/roles.html#role-options) `showJobs` instelt.
 
 ![De lijst met jobs](../assets/screenshots/job-log.jpg)
@@ -61,7 +61,7 @@ Het linkermenu ordent de jobs in de tijd, met het aantal jobs bij elk item; een 
 | | **Opgeslagen** | De pagina [Opgeslagen invoer](stored-jobs.html) (roloptie `allowStoredJobs`) |
 | | **Systeem** | De pagina [Systeemtaken](system-tasks.html), vanaf 7.8.0 (roloptie `showSettings`, beheerders) |
 
-Het menu heeft geen item voor alle jobs: de link **Taken** in de kopbalk toont ze allemaal, `warning`-jobs inbegrepen.
+Het menu heeft geen item voor alle jobs: de link **Jobs** in de kopbalk toont ze allemaal, `warning`-jobs inbegrepen.
 
 Boven de tabel, op de titelregel:
 

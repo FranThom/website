@@ -32,7 +32,7 @@ aangevinkt kan worden.
 | Kopje | Gebruikstypen (vlag) |
 |---|---|
 | **Ontwerper** | **Categorieën** (`use_for_categories`), **Constanten** (`use_for_constants`), **Formulieren** (`use_for_forms`), **Inventarissen** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Runtime-omgevingen** (`use_for_rte`, vanaf 7.9.0) |
-| **Taken** | **Planners** (`use_for_schedules`) |
+| **Jobs** | **Planners** (`use_for_schedules`) |
 | **Systeem** | **Algemeen** (`use_for_general`) |
 | **Uiterlijk** | **Standaardwaarden** (`use_for_defaults`), **Logo** (`use_for_logo`), **Pictogram** (`use_for_icon`), **Naam** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Aankondigingen** (`use_for_announcements`) |
 | **Toegang** | **Disclaimer** (`use_for_disclaimer`), **Gebruikers** (`use_for_users`), **Groepen** (`use_for_groups`), **Rollen** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |

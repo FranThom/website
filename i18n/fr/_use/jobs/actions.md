@@ -193,7 +193,7 @@ affiche **relance de #N** avec *nœud en échec* à côté. Quand un workflow An
 https://af.example.com/form?form=New%20Virtual%20Machine&prefillJobId=61
 ```
 
-Le formulaire charge les valeurs de champ stockées avec le job `61` et affiche `Formulaire prérempli avec les données de la tâche précédente #61`.
+Le formulaire charge les valeurs de champ stockées avec le job `61` et affiche `Formulaire prérempli avec les données du job précédent #61`.
 Le soumettre démarre un nouveau job, vérifié comme tout autre lancement. Le pré-remplissage suit les mêmes règles qu'une relance :
 
 * **Les champs mot de passe ne sont jamais stockés**, ils ne sont donc jamais pré-remplis : saisissez-les de nouveau. Les constantes ne sont pas stockées non plus.

@@ -351,7 +351,7 @@ al; de andere zijn nieuw:
 | Categorie | Vlaggen |
 |---|---|
 | Ontwerper | `use_for_categories`, `use_for_constants`, `use_for_forms`, `use_for_inventories`, `use_for_playbooks`, `use_for_workflows`, `use_for_rte` (vanaf 7.9.0) |
-| Taken | `use_for_schedules` |
+| Jobs | `use_for_schedules` |
 | Systeem | `use_for_general` |
 | Uiterlijk | `use_for_defaults`, `use_for_logo`, `use_for_icon`, `use_for_name`, `use_for_links`, `use_for_labels`, `use_for_announcements` |
 | Toegang | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |

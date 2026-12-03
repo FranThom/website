@@ -26,7 +26,7 @@ en de volgende controle pikt hem op. Er is geen rollout en geen herstart, en gee
 hook hoeft iets aan te roepen.
 
 Sinds 7.8.0 is het tijdstip een cron van 5 velden in `CONFIG_SEED_RELOAD_CRON` (standaard `* * * * *`), in te stellen op de eigen pagina
-van de taak onder **Taken > Systeem** (zie [Jobs](../jobs/)) of in de omgeving. Zonder `CONFIG_SEED_PATH` staat de taak uit.
+van de taak onder **Jobs > Systeem** (zie [Jobs](../jobs/)) of in de omgeving. Zonder `CONFIG_SEED_PATH` staat de taak uit.
 
 `CONFIG_SEED_RELOAD_SECONDS`, de instelling van voorheen, is sinds 7.8.0 verouderd en wordt in 8 verwijderd. Ze wordt nog gelezen zolang
 `CONFIG_SEED_RELOAD_CRON` niet is ingesteld, met een waarschuwing in het log bij het opstarten: `60` geldt als `* * * * *`, een veelvoud

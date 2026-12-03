@@ -73,7 +73,7 @@ La línea de título de la página del trabajo ofrece también **Pausar trabajo*
 
 El menú **Trabajos** los lista bajo **Presente**, como **En pausa** (`/jobs/paused`), con el contador naranja si hay alguno.
 
-Los trabajos marcados se reanudan juntos con **Reanudar**, o se cancelan juntos con **Cancelar**, que pregunta antes. El menú de la
+Los trabajos marcados se reanudan juntos con **Reanudar**, o se abortan juntos con **Abortar**, que pregunta antes. El menú de la
 fila (⋮) de un trabajo en pausa ofrece también **Reanudar** y **Abortar**, y un clic en la fila abre su página.
 
 ---

@@ -204,7 +204,7 @@ De waarschuwing over de impliciete localhost is normaal zonder inventory; een ec
 
 ## 6. Vind het terug in de jobgeschiedenis
 
-Elke start wordt bewaard als job. Klik op **Taken** in het bovenste menu: de nieuwe job staat bovenaan in **Alle jobs**.
+Elke start wordt bewaard als job. Klik op **Jobs** in het bovenste menu: de nieuwe job staat bovenaan in **Alle jobs**.
 
 Klik op de job om de uitvoer opnieuw te zien, en op **Toon extravars** om te zien wat er verstuurd is. Met de pictogrammen vóór elke job
 start je hem opnieuw of verwijder je hem:

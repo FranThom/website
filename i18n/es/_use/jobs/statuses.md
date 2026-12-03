@@ -76,7 +76,7 @@ AnsibleForms pasa el id del trabajo en las extravars (`__ansibleforms__.job.id`)
 un playbook hace ambas cosas.
 
 * Solo un playbook que **terminó correctamente** puede terminar como Requiere atención: un trabajo fallido sigue `failed` y uno
-  cancelado `aborted`, diga lo que diga el archivo
+  abortado `aborted`, diga lo que diga el archivo
 * Un archivo que no es válido (sin mensaje, otro estado, YAML roto) se ignora: el trabajo sigue siendo correcto, y su salida dice
   por qué en una línea `[WARNING]`
 * El mensaje se muestra en la página del trabajo en un recuadro ámbar, con el detalle plegado debajo como YAML, como tooltip del

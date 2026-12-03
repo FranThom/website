@@ -26,7 +26,7 @@ Voor beheerders die formulieren, playbooks en de configuratie van de app in git 
 
 Een repository is een git-remote die AnsibleForms kloont en bijwerkt, en haar gebruikstypen zeggen wat de app eruit haalt.
 
-Sinds 7.8.0 toont de stap **Gebruik** van een repository de gebruikstypen onder zes kopjes: **Ontwerper**, **Taken**, **Systeem**,
+Sinds 7.8.0 toont de stap **Gebruik** van een repository de gebruikstypen onder zes kopjes: **Ontwerper**, **Jobs**, **Systeem**,
 **Uiterlijk**, **Toegang** en **Verbindingen**. De typen onder **Ontwerper** zijn bestanden die de app leest zoals ze zijn:
 
 | Gebruikstype | Wat AnsibleForms eruit leest | Waar in de repository |

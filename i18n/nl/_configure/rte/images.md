@@ -63,7 +63,7 @@ Vanaf 7.9.0 beschrijf je een runtime-omgeving in de Designer; een [builder](buil
 
 1. Geef een repository het gebruik **Runtime-omgevingen** (Instellingen > Repositories); het bevat de definities.
 2. Open in de Designer **Runtime-omgevingen** en klik op **Nieuw**: vul het in op het tabblad **Visueel**, of schrijf het op het tabblad **YAML**.
-3. **Opslaan**, dan **Push** om het in de repository te committen, en **Bouwen**: de build is een job op de pagina **Taken**, met zijn log live.
+3. **Opslaan**, dan **Push** om het in de repository te committen, en **Bouwen**: de build is een job op de pagina **Jobs**, met zijn log live.
 
 Elke runtime-omgeving is een eigen map in de repository, naar haar genoemd, die alleen haar definitie bevat:
 
