@@ -351,9 +351,10 @@ body::before {
 
   // an open group's entries : a little room under the last one, so the next heading is as far
   // from it as the group's heading is from its first entry (measured between the letters : the
-  // capitals of a heading have nothing below their line, an entry's q, g or p reaches down)
+  // capitals of a heading have nothing below their line, an entry's q, g or p reaches down).
+  // Padding, not a margin : a margin there collapses into the next heading's own margin above it
   > .nav-list-item > .nav-list {
-    margin-bottom: 0.2rem;
+    padding-bottom: 0.2rem;
   }
 }
 
