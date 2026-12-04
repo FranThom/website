@@ -349,6 +349,25 @@ body::before {
   }
 }
 
+// a group's entries closer together on a wide screen : rows of 1.6rem (the theme's 2rem left
+// room between them), their arrows as tall so the chevron stays centred (its 1rem kept). Its
+// heading keeps as much room above it as under it (.nav-category), so the space from the last
+// entry to the next heading stays the space from the heading to its first entry. A phone keeps
+// the theme's taller rows, for the finger
+@media (min-width: 50rem) {
+  .site-nav .nav-list.nav-category-list > .nav-list-item .nav-list .nav-list-item {
+    > .nav-list-link {
+      min-height: 1.6rem;
+      line-height: calc(1.6rem - 0.5rem);
+    }
+    > .nav-list-expander {
+      height: 1.6rem;
+      padding-top: 0.3rem;
+      padding-bottom: 0.3rem;
+    }
+  }
+}
+
 // a group heading toggles its group (assets/js/nav-groups.js). Its arrow is the theme's
 // expander button, pinned to the top of the row and taller than the heading, which left the
 // arrow below the heading's middle (most on a phone, where the button is taller). A fixed
