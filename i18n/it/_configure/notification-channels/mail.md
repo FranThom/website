@@ -3,7 +3,7 @@ layout: default
 title: Mail
 parent: Canali di notifica
 nav_order: 1
-translated_from: 46b46a0152b0e7ba76d3b141e9dedb08c6d97afe
+translated_from: 56d79a55f1abebeba7d50f7fa477355cb5b8dbfb
 ---
 
 # Mail
@@ -19,8 +19,7 @@ I server mail, quello predefinito, e come accedono
 
 ## Il canale mail
 
-Un canale mail è il server tramite cui l'app invia le sue mail: un server SMTP, o Microsoft 365 dalla 7.6.0. Puoi tenerne più di uno;
-quello contrassegnato come **Predefinito** è il server con cui l'app invia le sue mail quando un modulo non indica nessun canale mail:
+Un canale mail è il server tramite cui l'app invia le sue mail: un server SMTP, o Microsoft 365 dalla 7.6.0. Puoi tenerne più di uno; quello contrassegnato come **Predefinito** è il server con cui l'app invia le sue mail quando un modulo non indica nessun canale mail:
 
 | Passaggio | Campo | Significato |
 |---|---|---|
@@ -38,19 +37,12 @@ Un server mail che accetta mail senza accesso (un relay) si può usare in due mo
 - **Una credenziale smtp con Nessun accesso** (dalla 7.6.0): contiene solo **Server mail**, **Porta mail** e **Usa TLS**, né utente né password.
 - **Nessuna credenziale**: un canale senza (di prima, o il relay dell'aggiornamento, vedi sotto) mantiene nella sua pagina **Server mail**, **Porta mail** e **Usa TLS** propri.
 
-Anche un canale la cui credenziale smtp non ha server (di prima che le credenziali ne avessero uno) mantiene nella sua pagina server,
-porta e TLS propri, dove accede la credenziale. Un canale con una credenziale che ha il suo server dimentica quello digitato prima.
+Anche un canale la cui credenziale smtp non ha server (di prima che le credenziali ne avessero uno) mantiene nella sua pagina server, porta e TLS propri, dove accede la credenziale. Un canale con una credenziale che ha il suo server dimentica quello digitato prima.
 
 ---
 
 ## Il canale predefinito
 
-Il primo canale mail diventa il predefinito, e **Imposta come predefinito** nel menu della riga lo sposta su un altro. L'interruttore
-**Predefinito** nella scheda **Dettagli** della pagina di un canale mail fa lo stesso.
+Il primo canale mail diventa il predefinito, e **Imposta come predefinito** nel menu della riga lo sposta su un altro. L'interruttore **Predefinito** nella scheda **Dettagli** della pagina di un canale mail fa lo stesso.
 
-Dalla 7.6.0, l'app non invia nessuna mail finché nessun canale mail è il predefinito, o finché quello predefinito è disattivato. Prima,
-ricadeva sulle impostazioni mail della pagina delle impostazioni o del config seed. L'aggiornamento alla 7.6.0 trasforma quelle impostazioni
-nel canale mail predefinito `default` quando nessun canale mail era ancora attivo: con un accesso, indica una nuova credenziale smtp
-`mail-login`; per un relay, ha il proprio server e nessuna credenziale. Nel [config seed](../seed/), dichiara un canale mail sotto
-`notifications:` (`notification_channels:` prima della 7.8.0, ancora letto ma deprecato; vedi [Esempio](../seed/example.html)): le vecchie chiavi
-`mail_*` sotto `settings:` funzionano ancora ma sono anch'esse deprecate.
+Dalla 7.6.0, l'app non invia nessuna mail finché nessun canale mail è il predefinito, o finché quello predefinito è disattivato. Prima, ricadeva sulle impostazioni mail della pagina delle impostazioni o del config seed. L'aggiornamento alla 7.6.0 trasforma quelle impostazioni nel canale mail predefinito `default` quando nessun canale mail era ancora attivo: con un accesso, indica una nuova credenziale smtp `mail-login`; per un relay, ha il proprio server e nessuna credenziale. Nel [config seed](../seed/), dichiara un canale mail sotto `notifications:` (`notification_channels:` prima della 7.8.0, ancora letto ma deprecato; vedi [Esempio](../seed/example.html)): le vecchie chiavi `mail_*` sotto `settings:` funzionano ancora ma sono anch'esse deprecate.

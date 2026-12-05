@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Semaphore 表单
-parent: 表单
+parent: "表单类型"
 nav_order: 3.1
-translated_from: 34f55c2309cb70bf641b642cafc27b0e703c89e6
+translated_from: 5d6dffdf53ee9b45e1723c78182701cfb18a92aa
 ---
 
 # Semaphore 表单

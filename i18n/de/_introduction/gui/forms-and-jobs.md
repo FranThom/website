@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 951f0d014ee94f1c1c52883277a003d7eb67a6ec
+translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
 ---
 
 # Formulare und Jobs
@@ -85,8 +85,7 @@ Alle Jobs mit ihrem Status und ihren Zeiten, über das linke Menü nach Status g
 
 ## Multistep
 
-Ein Multistep-Job, mit der Ausgabe jedes Schritts unter dem Hauptjob. Multistep-Formulare sind seit 7 veraltet: ein
-[Workflow](../workflows/) verkettet stattdessen Playbooks, Vorlagen und Genehmigungen.
+Ein Multistep-Job, mit der Ausgabe jedes Schritts unter dem Hauptjob. Multistep-Formulare sind seit 7 veraltet: ein [Workflow](../workflows/) verkettet stattdessen Playbooks, Vorlagen und Genehmigungen.
 
 ![Multistep-Formular](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ Ein Multistep-Job, mit der Ausgabe jedes Schritts unter dem Hauptjob. Multistep-
 
 ## Zeitpläne
 
-Planen Sie Formulare zu bestimmten Zeiten oder in Intervallen ein. Die [Cron-Beispiele](../faq.html#which-cron-expressions-can-i-use) listen gängige
-Ausdrücke auf und erklären, in welcher Zeitzone ein Zeitplan läuft.
+Planen Sie Formulare zu bestimmten Zeiten oder in Intervallen ein. Die [Cron-Beispiele](../faq.html#which-cron-expressions-can-i-use) listen gängige Ausdrücke auf und erklären, in welcher Zeitzone ein Zeitplan läuft.
 
 ![Zeitpläne](../assets/screenshots/schedules.jpg)

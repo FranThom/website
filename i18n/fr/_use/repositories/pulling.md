@@ -3,7 +3,7 @@ layout: default
 title: Récupérer les modifications
 parent: Dépôts git
 nav_order: 3
-translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
+translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 ---
 
 # Récupérer les modifications
@@ -19,8 +19,7 @@ Pulls planifiés, manuels et via l'API, et modifications locales
 
 ## Récupérer les modifications
 
-Un pull d'un dépôt se fait selon sa planification, au démarrage, depuis la page ou via l'API ; il n'existe pas de point de terminaison webhook. Depuis la 7.9.0, un
-dépôt désactivé n'est pullé par aucun d'eux (voir [Désactiver un dépôt](adding.html#turning-a-repository-off)).
+Un pull d'un dépôt se fait selon sa planification, au démarrage, depuis la page ou via l'API ; il n'existe pas de point de terminaison webhook. Depuis la 7.9.0, un dépôt désactivé n'est pullé par aucun d'eux (voir [Désactiver un dépôt](adding.html#turning-a-repository-off)).
 
 | Déclencheur | Comment |
 |---|---|
@@ -38,17 +37,13 @@ AnsibleForms n'a pas de récepteur de webhook dédié, mais un job de CI ou un w
 curl -X POST -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/repository/forms/pull
 ```
 
-Créez le jeton comme décrit dans [Jetons d'API](../profile/api-token.html), pour un utilisateur dont le rôle a `showSettings` ou
-`showConnectionsSettings`. `/api/v2/forms-repos/pull/<name>` nécessite plutôt `showDesigner` et `allowFormDesign`, avec le concepteur
-activé ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` renvoie le
-`head`, le `status` et l'`output`, pour qu'un pipeline puisse vérifier quel commit l'instance exécute après un pull.
+Créez le jeton comme décrit dans [Jetons d'API](../profile/api-token.html), pour un utilisateur dont le rôle a `showSettings` ou `showConnectionsSettings`. `/api/v2/forms-repos/pull/<name>` nécessite plutôt `showDesigner` et `allowFormDesign`, avec le concepteur activé ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` renvoie le `head`, le `status` et l'`output`, pour qu'un pipeline puisse vérifier quel commit l'instance exécute après un pull.
 
 ### Modifications locales
 
 Un pull n'écrase jamais un travail qui n'est pas encore poussé : un pull planifié vérifie donc l'arbre de travail avant de s'exécuter.
 
-Un pull planifié est ignoré tant que l'arbre de travail a des modifications non commitées ou des commits non poussés, et tant qu'un concepteur
-détient le verrou du concepteur. Un pull manuel d'un arbre de travail avec des modifications en conflit échoue avec :
+Un pull planifié est ignoré tant que l'arbre de travail a des modifications non commitées ou des commits non poussés, et tant qu'un concepteur détient le verrou du concepteur. Un pull manuel d'un arbre de travail avec des modifications en conflit échoue avec :
 
 ```
 Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.

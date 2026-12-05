@@ -3,7 +3,7 @@ layout: default
 title: Datei-Uploads
 parent: Start-Validierung
 nav_order: 4
-translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
+translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
 ---
 
 # Datei-Uploads
@@ -17,8 +17,7 @@ Wie Dateifelder validiert werden
 
 ---
 
-Ein Dateifeld vertraut nie dem, was die Startanfrage über eine Datei sagt. Die Start-Validierung prüft die Datei selbst, auf der
-Festplatte des Servers.
+Ein Dateifeld vertraut nie dem, was die Startanfrage über eine Datei sagt. Die Start-Validierung prüft die Datei selbst, auf der Festplatte des Servers.
 
 ---
 
@@ -59,5 +58,4 @@ Die Regeln eines Dateifelds werden gegen den echten Upload geprüft, mit Größe
     description: Upload a .bin firmware image
 ```
 
-`minSize` und `maxSize` vergleichen die echte Größe der Datei, und `regex` ihren Dateinamen. Unabhängig von jedem Formular
-begrenzt `UPLOAD_MAX_GB` die Größe eines einzelnen Uploads (standardmäßig 10 GB).
+`minSize` und `maxSize` vergleichen die echte Größe der Datei, und `regex` ihren Dateinamen. Unabhängig von jedem Formular begrenzt `UPLOAD_MAX_GB` die Größe eines einzelnen Uploads (standardmäßig 10 GB).

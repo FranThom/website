@@ -3,7 +3,7 @@ layout: default
 title: Expresiones remotas
 parent: Expresiones
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Expresiones remotas
@@ -20,8 +20,7 @@ Funciones del lado del servidor para fechas, redes, archivos, SSH y nombres nume
 Los siguientes ejemplos se ejecutan con la propiedad de campo `runLocal: false` (por defecto).  
 Se evalúan en el lado del servidor.
 
-Como evaluar código en el servidor es un riesgo de seguridad, la expresión se sanea y se limita a las funciones que
-incluye AnsibleForms y a las [funciones que añadas tú](#your-own-functions).  
+Como evaluar código en el servidor es un riesgo de seguridad, la expresión se sanea y se limita a las funciones que incluye AnsibleForms y a las [funciones que añadas tú](#your-own-functions).  
 Las expresiones del lado del servidor sirven para obtener información de fuentes de datos como archivos, APIs REST y comandos SSH.
 
 {: .important }
@@ -93,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Listar los archivos de un directorio
 
-Lista los archivos de un directorio del servidor de AnsibleForms, opcionalmente de forma recursiva y filtrada:
+Lista los archivos de un directorio del controlador, opcionalmente de forma recursiva y filtrada:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-La página se obtiene sujeta a [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) y
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), como las funciones REST. A diferencia de ellas, ignora
-`REST_IGNORE_CERTS` y `REST_TIMEOUT_SECONDS`: siempre comprueba el certificado y espera como máximo 30 segundos.
+La página se obtiene sujeta a [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) y [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), como las funciones REST. A diferencia de ellas, ignora `REST_IGNORE_CERTS` y `REST_TIMEOUT_SECONDS`: siempre comprueba el certificado y espera como máximo 30 segundos.
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-En el servidor, `fn.fnGetNumberedName` falla con un error cuando el primer argumento no es un array. La expresión local
-(sin `fn.`) devuelve en cambio el valor por defecto.
+En el servidor, `fn.fnGetNumberedName` falla con un error cuando el primer argumento no es un array. La expresión local (sin `fn.`) devuelve en cambio el valor por defecto.
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-Del mismo modo, `jq.custom.definitions` contiene definiciones jq propias. Se anteponen a cada consulta jq que ejecuta el
-servidor, de modo que las [consultas jq](jq.html) de todas las funciones pueden usarlas.
+Del mismo modo, `jq.custom.definitions` contiene definiciones jq propias. Se anteponen a cada consulta jq que ejecuta el servidor, de modo que las [consultas jq](jq.html) de todas las funciones pueden usarlas.
 
 En un contenedor, monta ambos archivos sobre los de la imagen y reinicia; se leen al arrancar el servidor:
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> Una función personalizada se ejecuta dentro del proceso del servidor, con sus permisos, cada vez que una expresión la llama. El
-> [saneador](index.html#security-concerns) comprueba que la expresión solo llama a funciones `fn.` y `fnc.`; lo que una
-> función haga con sus argumentos es cosa tuya.
+> Una función personalizada se ejecuta dentro del proceso del servidor, con sus permisos, cada vez que una expresión la llama. El [saneador](index.html#security-concerns) comprueba que la expresión solo llama a funciones `fn.` y `fnc.`; lo que una función haga con sus argumentos es cosa tuya.

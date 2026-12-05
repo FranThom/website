@@ -3,7 +3,7 @@ layout: default
 title: Funcions
 parent: Variables d'entorn
 nav_order: 4
-translated_from: dbd2d865ae9b177e389409777bdfffc8f199f9da
+translated_from: f45db27cac5c52d03ccfb4ecafbf0341cdc1241e
 ---
 
 # Funcions
@@ -30,11 +30,9 @@ ENABLE_MCP=1
 LAUNCH_VALIDATION=enforce
 ```
 
-`ENABLE_MCP` i `ENABLE_CHAT` s'apliquen sense reiniciar: es llegeixen a cada petició, així que les pots activar a la
-pàgina de configuració. Mentre una està desactivada, el seu endpoint (`/api/v2/mcp` o `/api/v2/chat`) respon `404`.
+`ENABLE_MCP` i `ENABLE_CHAT` s'apliquen sense reiniciar: es llegeixen a cada petició, així que les pots activar a la pàgina de configuració. Mentre una està desactivada, el seu endpoint (`/api/v2/mcp` o `/api/v2/chat`) respon `404`.
 
-Executa primer `LAUNCH_VALIDATION=log` durant un temps: registra el que `enforce` rebutjaria, sense rebutjar-ho. Vegeu [MCP](../mcp/)
-i [Registrar i imposar](../launch-validation/log-and-enforce.html).
+Executa primer `LAUNCH_VALIDATION=log` durant un temps: registra el que `enforce` rebutjaria, sense rebutjar-ho. Vegeu [MCP](../mcp/) i [Registrar i imposar](../launch-validation/log-and-enforce.html).
 
 ---
 

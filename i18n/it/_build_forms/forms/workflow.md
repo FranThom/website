@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Moduli workflow
-parent: Moduli
+parent: "Tipi di modulo"
 nav_order: 6
-translated_from: 84ff9fbe71945ce4437cf82034f80a6bfa8b3691
+translated_from: 0d3dd9cc2928910d50f82f5171e20d880c6d676b
 ---
 
 # Moduli workflow
@@ -35,8 +35,7 @@ Moduli che eseguono uno dei workflow del designer
 
 ## Proprietà
 
-Proprietà specifiche di `type: workflow`, in aggiunta alle [proprietà comuni dei moduli](common.html). La sezione
-[Workflow](../workflows/) descrive i file di workflow veri e propri.
+Proprietà specifiche di `type: workflow`, in aggiunta alle [proprietà comuni dei moduli](common.html). La sezione [Workflow](../workflows/) descrive i file di workflow veri e propri.
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

@@ -5,7 +5,7 @@ nav_order: 16
 has_children: true
 has_toc: false
 permalink: /users-and-groups.html
-translated_from: 07178b6b66a60d91e5a8ff3c417da3771730bc5e
+translated_from: f7e735877d5a474e4bc33ab626a0aeb205991587
 ---
 
 # Usuarios y grupos
@@ -42,9 +42,7 @@ El admin integrado, el orden de inicio de sesión y la asignación de roles de l
 
 Las listas **Usuarios** y **Grupos** muestran los usuarios y grupos locales y, junto a ellos, los de LDAP y de inicio de sesión único.
 
-Un usuario o grupo de LDAP, Entra ID u OIDC aparece en la lista cuando ha iniciado sesión (o se ha visto en un inicio de sesión), o cuando un rol lo nombra.
-La columna **Origen** indica de dónde viene cada uno: Local, LDAP, Microsoft Entra ID u OIDC. Desde la 7.3.0 la lista **Usuarios** también
-tiene una columna **Último inicio de sesión**, que indica cuándo inició sesión cada usuario por última vez.
+Un usuario o grupo de LDAP, Entra ID u OIDC aparece en la lista cuando ha iniciado sesión (o se ha visto en un inicio de sesión), o cuando un rol lo nombra. La columna **Origen** indica de dónde viene cada uno: Local, LDAP, Microsoft Entra ID u OIDC. Desde la 7.3.0 la lista **Usuarios** también tiene una columna **Último inicio de sesión**, que indica cuándo inició sesión cada usuario por última vez.
 
 Una fila abre la página de su usuario o grupo. **Agregar usuario** y **Agregar grupo** crean uno local.
 
@@ -52,10 +50,5 @@ Una fila abre la página de su usuario o grupo. **Agregar usuario** y **Agregar 
 
 ## Cuentas que otorgan admin
 
-El rol admin de config.yaml nombra grupos y usuarios locales, así que solo un admin puede cambiar las cuentas y los grupos que nombra.
-
-Un usuario con `showSettings` pero sin el rol admin no puede cambiar, bloquear, cambiar de grupo, poner la contraseña ni eliminar una
-cuenta local que el rol admin nombra (directamente o a través de uno de sus grupos). Tampoco puede crear, renombrar ni eliminar un grupo
-que el rol admin nombra, ni meter a un usuario en uno. Lo mismo vale para un usuario LDAP o SSO que se asigna al rol admin: bloquearlo,
-cerrar sus sesiones, olvidarlo y revocar sus tokens de API son cosa de un admin. El servidor responde a una petición así con `403`.
+El [rol admin](repositories/roles.html#the-admin-and-default-roles) nombra grupos y usuarios locales, así que solo un admin puede cambiar las cuentas y los grupos que nombra. Un usuario con `showSettings` pero sin el rol admin no puede cambiar, bloquear, cambiar de grupo, poner la contraseña ni eliminar una cuenta local que el rol admin nombra (directamente o a través de uno de sus grupos). Tampoco puede crear, renombrar ni eliminar un grupo que el rol admin nombra, ni meter a un usuario en uno. Lo mismo vale para un usuario LDAP o SSO que se asigna al rol admin: bloquearlo, cerrar sus sesiones, olvidarlo y revocar sus tokens de API son cosa de un admin. El servidor responde a una petición así con `403`.
 

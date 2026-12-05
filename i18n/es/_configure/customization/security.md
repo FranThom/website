@@ -3,7 +3,7 @@ layout: default
 title: Variables de seguridad
 parent: Variables de entorno
 nav_order: 6
-translated_from: af00832e0e69ea667004fbe5ebe635dd70ff3684
+translated_from: d35feae37a071b17f992cdc7e3f332153bc63cbc
 ---
 
 # Variables de seguridad
@@ -32,16 +32,13 @@ REST_ALLOWED_HOSTS=api.example.com,10.20.0.0/16
 MASK_EXTRAVARS_REGEX=password|secret|token|apikey
 ```
 
-Define `ENCRYPTION_SECRET` antes de guardar la primera credencial. Desde la 7.3.0, definirla o cambiarla vuelve a cifrar todos los secretos
-guardados en el siguiente arranque, con `ENCRYPTION_SECRET_PREVIOUS` indicando la clave antigua cuando era tuya, consulta
-[Cambiar el secreto de cifrado](../security/secrets.html#changing-the-encryption-secret).
+Define `ENCRYPTION_SECRET` antes de guardar la primera credencial. Desde la 7.3.0, definirla o cambiarla vuelve a cifrar todos los secretos guardados en el siguiente arranque, con `ENCRYPTION_SECRET_PREVIOUS` indicando la clave antigua cuando era tuya, consulta [Cambiar el secreto de cifrado](../security/secrets.html#changing-the-encryption-secret).
 
 ---
 
 ## Llamadas REST y jq
 
-Desde la 7.3.0 las funciones auxiliares REST (`fn.fnRestBasic`, `fn.fnRestAdvanced`, `fn.fnRestJwt`, `fn.fnRestJwtSecure`) comprueban el
-certificado del endpoint al que llaman, como cualquier otra conexión; hasta la 7.2.0 no lo hacían nunca. Se les aplican tres ajustes:
+Desde la 7.3.0 las funciones auxiliares REST (`fn.fnRestBasic`, `fn.fnRestAdvanced`, `fn.fnRestJwt`, `fn.fnRestJwtSecure`) comprueban el certificado del endpoint al que llaman, como cualquier otra conexión; hasta la 7.2.0 no lo hacían nunca. Se les aplican tres ajustes:
 
 | Variable | Predeterminado | Efecto |
 |---|---|---|
@@ -49,8 +46,7 @@ certificado del endpoint al que llaman, como cualquier otra conexión; hasta la 
 | [`REST_TIMEOUT_SECONDS`](#env_REST_TIMEOUT_SECONDS) | `60` | Cuánto espera una llamada REST una respuesta antes de fallar por tiempo de espera |
 | [`JQ_TIMEOUT_SECONDS`](#env_JQ_TIMEOUT_SECONDS) | `30` | Cuánto puede ejecutarse un filtro jq antes de detenerse; la salida de jq también está limitada a 64 MB |
 
-Las tres se aplican al guardarlas, sin reiniciar. Para un endpoint cuyo certificado está firmado por una CA privada, mantén la comprobación activada
-y dale esa CA a Node.js: define `NODE_EXTRA_CA_CERTS` con un archivo PEM que la contenga en el entorno de la aplicación y reinicia la aplicación.
+Las tres se aplican al guardarlas, sin reiniciar. Para un endpoint cuyo certificado está firmado por una CA privada, mantén la comprobación activada y dale esa CA a Node.js: define `NODE_EXTRA_CA_CERTS` con un archivo PEM que la contenga en el entorno de la aplicación y reinicia la aplicación.
 
 ---
 

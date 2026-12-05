@@ -3,7 +3,7 @@ layout: default
 title: Relancer
 parent: Validation au lancement
 nav_order: 6
-translated_from: d804c76a45c5bf42e5155f93911ab982faea9433
+translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
 ---
 
 # Relancer
@@ -17,8 +17,7 @@ Comment un job relancé est validé
 
 ---
 
-Un job peut être relancé de deux façons. La manière dont la relance est vérifiée dépend de celle utilisée, et du mode de
-validation au lancement.
+Un job peut être relancé de deux façons. La manière dont la relance est vérifiée dépend de celle utilisée, et du mode de validation au lancement.
 
 ---
 
@@ -26,8 +25,7 @@ validation au lancement.
 
 Les deux types diffèrent selon que l'appelant envoie ou non de nouvelles valeurs :
 
-* **À l'identique** : le bouton Relancer, `POST /api/v2/job/{id}/relaunch` sans corps, ou `relaunch_job` sans
-  `values`.
+* **À l'identique** : le bouton Relancer, `POST /api/v2/job/{id}/relaunch` sans corps, ou `relaunch_job` sans `values`.
 * **Avec des modifications** : les mêmes appels avec de nouvelles valeurs, superposées aux valeurs de champ stockées du job :
 
 ```bash
@@ -47,14 +45,11 @@ Le mode de validation au lancement décide si une relance est rejouée ou vérif
 | **À l'identique** | rejoue les extravars stockées du job, mots de passe compris | la vérification complète, à partir des valeurs de champ stockées |
 | **Avec des modifications** | la vérification complète, sur les valeurs stockées avec les modifications superposées | la vérification complète, de la même façon |
 
-Une exception avec `enforce` : un job lancé par une planification de niveau admin n'a pas de valeurs de champ propres ; le relancer à l'identique
-rejoue donc les extravars stockées de la planification, pour un admin ou un utilisateur disposant de l'option de rôle `allowScheduledJobs`.
+Une exception avec `enforce` : un job lancé par une planification de niveau admin n'a pas de valeurs de champ propres ; le relancer à l'identique rejoue donc les extravars stockées de la planification, pour un admin ou un utilisateur disposant de l'option de rôle `allowScheduledJobs`.
 
 Une relance vérifiée (voir [Log et enforce](log-and-enforce.html)) démarre un nouveau job au nom de l'appelant.
 
-Depuis la 7.7.0, une relance [sur les hôtes en échec](../jobs/actions.html#relaunch-on-the-failed-hosts) ou
-[depuis le nœud en échec](../jobs/actions.html#relaunch-from-the-failed-node) est vérifiée selon son type, à l'identique ou avec des
-modifications. Le serveur ajoute les hôtes, ou les nœuds à reprendre, après la vérification.
+Depuis la 7.7.0, une relance [sur les hôtes en échec](../jobs/actions.html#relaunch-on-the-failed-hosts) ou [depuis le nœud en échec](../jobs/actions.html#relaunch-from-the-failed-node) est vérifiée selon son type, à l'identique ou avec des modifications. Le serveur ajoute les hôtes, ou les nœuds à reprendre, après la vérification.
 
 ---
 
@@ -78,5 +73,4 @@ Les deux types de relance exigent :
 * l'option de rôle `allowJobRelaunch` ;
 * que l'utilisateur soit **le propriétaire du job**, un admin, ou un utilisateur disposant de l'option de rôle `manageAllJobs`.
 
-Voir tous les jobs (`showAllJobLogs`) ne suffit pas pour relancer le job d'un autre utilisateur. Les approbateurs peuvent voir un job qui attend leur
-approbation, mais ne peuvent pas non plus le relancer.
+Voir tous les jobs (`showAllJobLogs`) ne suffit pas pour relancer le job d'un autre utilisateur. Les approbateurs peuvent voir un job qui attend leur approbation, mais ne peuvent pas non plus le relancer.

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 0312d064ef52498600338c2db720a4c928aed953
+translated_from: c1d6a3808c3505b06818cb3777840370f5e45811
 ---
 
 # Mise à niveau
@@ -34,10 +34,6 @@ La procédure de mise à niveau dépend de la façon dont vous avez installé An
 | [Kubernetes](kubernetes.html) | Rafraîchir le dépôt du chart et lancer `helm upgrade` avec vos valeurs |
 
 {: .note }
-> **Sauvegardez d'abord** Faites une sauvegarde avant la mise à niveau (**Paramètres → Sauvegardes**). Le schéma de la base de données est mis à niveau au premier
-> démarrage de la nouvelle version, la sauvegarde est donc votre point de retour si quelque chose se passe mal. Depuis la 7.3.0, le worker en fait
-> aussi une lui-même avant de mettre à niveau depuis une version plus ancienne, nommée d'après la version, sauf si
-> [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) vaut `0`.
+> **Sauvegardez d'abord** Faites une sauvegarde avant la mise à niveau (**Paramètres → Sauvegardes**). Le schéma de la base de données est mis à niveau au premier démarrage de la nouvelle version, la sauvegarde est donc votre point de retour si quelque chose se passe mal. Depuis la 7.3.0, le worker en fait aussi une lui-même avant de mettre à niveau depuis une version plus ancienne, nommée d'après la version, sauf si [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) vaut `0`.
 
-La version que vous recevez dépend du tag d'image que vous utilisez : `latest` suit la version majeure la plus récente, tandis qu'un tag comme `7`
-reste sur cette version majeure. Tous les tags sont listés sous [Tags d'image](../installation/#image-tags).
+La version que vous recevez dépend du tag d'image que vous utilisez : `latest` suit la version majeure la plus récente, tandis qu'un tag comme `7` reste sur cette version majeure. Tous les tags sont listés sous [Tags d'image](../installation/#image-tags).

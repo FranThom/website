@@ -3,7 +3,7 @@ layout: default
 title: jq 查询
 parent: 表达式
 nav_order: 6
-translated_from: b34dbbec6c5d115f9bb41450962c3fce9606035f
+translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
 ---
 
 # jq 查询
@@ -32,9 +32,7 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-从 7.3.0 起，jq 过滤器最多运行 [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS)（默认 30）秒，
-超时即被终止，其输出上限为 64 MB。这适用于 `fn.fnJq` ，也适用于 REST、文件、
-凭据和数据库查询函数中的 jq 表达式。
+从 7.3.0 起，jq 过滤器最多运行 [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS)（默认 30）秒，超时即被终止，其输出上限为 64 MB。这适用于 `fn.fnJq` ，也适用于 REST、文件、凭据和数据库查询函数中的 jq 表达式。
 
 ---
 

@@ -22,8 +22,7 @@ Change these to adjust how much is logged, where the log files go, or show times
 
 ## Example
 
-Log more in the files than on the console, and show log and job timestamps in Amsterdam time.
-In the compose project's `.env`:
+Log more in the files than on the console, and show log and job timestamps in Amsterdam time. In the compose project's `.env`:
 
 ```bash
 LOG_LEVEL=info
@@ -35,9 +34,7 @@ LOG_TZ=Europe/Amsterdam
 
 ## Syslog
 
-Syslog servers are no longer configured here: add them under **Settings > Connections > Syslog**, see [Logs](../production/logs.html#syslog).
-The `LOG_SYSLOG_*` variables below are deprecated since 7. The first start that finds `LOG_SYSLOG_HOST` set imports them
-once as the syslog server `syslog`, which receives the server log, and ignores them from then on.
+Syslog servers are no longer configured here: add them under **Settings > Connections > Syslog**, see [Logs](../production/logs.html#syslog). The `LOG_SYSLOG_*` variables below are deprecated since 7. The first start that finds `LOG_SYSLOG_HOST` set imports them once as the syslog server `syslog`, which receives the server log, and ignores them from then on.
 
 ---
 

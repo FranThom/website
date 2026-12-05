@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
+translated_from: 226fdb40f75153172a129a32001366a25c5e1a5a
 ---
 
 # Coffres de secrets
@@ -25,16 +25,12 @@ Pour les administrateurs : connecter un gestionnaire de secrets, pour que les id
 
 ## Fonctionnement
 
-Un **coffre de secrets** est une connexion vers un gestionnaire de secrets, ajoutée dans
-**Connexions > Coffres de secrets**. Un **identifiant** peut alors nommer un coffre et un emplacement dans celui-ci
-(la *référence du secret*). Quand un formulaire, un playbook ou une expression utilise cet identifiant :
+Un **coffre de secrets** est une connexion vers un gestionnaire de secrets, ajoutée dans **Connexions > Coffres de secrets**. Un **identifiant** peut alors nommer un coffre et un emplacement dans celui-ci (la *référence du secret*). Quand un formulaire, un playbook ou une expression utilise cet identifiant :
 
 - **l'utilisateur** et **le mot de passe** sont lus depuis le coffre, à chaque fois (dans la limite de la durée de cache du coffre) ;
-- **l'hôte**, **le port** et **la base de données** restent ceux de la ligne de l'identifiant. Quand la ligne laisse
-  l'un d'eux vide et que le secret le contient, la valeur du secret est utilisée.
+- **l'hôte**, **le port** et **la base de données** restent ceux de la ligne de l'identifiant. Quand la ligne laisse l'un d'eux vide et que le secret le contient, la valeur du secret est utilisée.
 
-Les formulaires continuent de faire référence à l'identifiant par son nom, si bien que déplacer un mot de passe dans un coffre ne change
-rien à vos formulaires.
+Les formulaires continuent de faire référence à l'identifiant par son nom, si bien que déplacer un mot de passe dans un coffre ne change rien à vos formulaires.
 
 | Type de coffre | Statut |
 |---|---|
@@ -59,11 +55,9 @@ Depuis la 7.3.0, seul un admin peut ajouter, modifier ou supprimer un coffre, ca
 | Options supplémentaires (JSON) | Des options propres au type, sous forme d'objet JSON. |
 | Activé | Depuis la 7.9.0, activé par défaut : désactivé, le coffre n'est plus interrogé, voir [Désactiver un coffre](#turning-a-store-off). |
 
-Jusqu'à la 7.2.0, l'adresse, le jeton et les paramètres TLS étaient des champs du coffre. La mise à jour vers la 7.3.0 les déplace dans son
-identifiant, nommé `<store>-token` (ou `<store>-appid` pour CyberArk), voir [Adresses dans les identifiants](../credentials/types.html#addresses-in-credentials).
+Jusqu'à la 7.2.0, l'adresse, le jeton et les paramètres TLS étaient des champs du coffre. La mise à jour vers la 7.3.0 les déplace dans son identifiant, nommé `<store>-token` (ou `<store>-appid` pour CyberArk), voir [Adresses dans les identifiants](../credentials/types.html#addresses-in-credentials).
 
-**Tester la connexion** vérifie l'accès sans lire de secret. La page **Statut** vérifie chaque coffre, et avertit 7 jours
-avant l'expiration d'un jeton Vault.
+**Tester la connexion** vérifie l'accès sans lire de secret. La page **Statut** vérifie chaque coffre, et avertit 7 jours avant l'expiration d'un jeton Vault.
 
 Chaque gestionnaire de secrets a sa propre page :
 
@@ -78,10 +72,7 @@ Chaque gestionnaire de secrets a sa propre page :
 
 Depuis la 7.9.0, un coffre désactivé est conservé avec ses paramètres, mais n'est plus interrogé tant qu'il n'est pas réactivé.
 
-Désactivez-le avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin des **Détails** de sa page, écrit par
-**Enregistrer**. Tant qu'il est désactivé, les identifiants qu'il garde ne se résolvent plus : chaque usage de l'un d'eux est refusé, avec
-`The secret store '<name>' is disabled`, de même que le **Tester la connexion** du coffre. Le [seed de configuration](../seed/) et les entrées
-`controller_secret_stores:` d'un dépôt acceptent `enabled: false` pour un coffre désactivé.
+Désactivez-le avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin des **Détails** de sa page, écrit par **Enregistrer**. Tant qu'il est désactivé, les identifiants qu'il garde ne se résolvent plus : chaque usage de l'un d'eux est refusé, avec `The secret store '<name>' is disabled`, de même que le **Tester la connexion** du coffre. Le [seed de configuration](../seed/) et les entrées `controller_secret_stores:` d'un dépôt acceptent `enabled: false` pour un coffre désactivé.
 
 ---
 
@@ -89,13 +80,11 @@ Désactivez-le avec **Désactiver** dans le menu de sa ligne, à l'instant, ou a
 
 ### Dans un identifiant
 
-Sous **Connexions > Identifiants**, à l'étape **Stockage** de l'identifiant, choisissez **Coffre de secrets** et **Pointer vers une clé**, puis
-choisissez le **Coffre de secrets** et remplissez la **Référence**. L'utilisateur et le mot de passe sont alors lus dans le coffre, pas saisis.
+Sous **Connexions > Identifiants**, à l'étape **Stockage** de l'identifiant, choisissez **Coffre de secrets** et **Pointer vers une clé**, puis choisissez le **Coffre de secrets** et remplissez la **Référence**. L'utilisateur et le mot de passe sont alors lus dans le coffre, pas saisis.
 
 ### En ligne, sans ligne d'identifiant
 
-Partout où un nom d'identifiant est accepté, vous pouvez à la place référencer directement un coffre (`fnCredentials`, `fnRestBasic`,
-les `credentials:` d'un formulaire, le `dbConfig` d'une requête).
+Partout où un nom d'identifiant est accepté, vous pouvez à la place référencer directement un coffre (`fnCredentials`, `fnRestBasic`, les `credentials:` d'un formulaire, le `dbConfig` d'une requête).
 
 ```javascript
 fn.fnCredentials('secret:vault:secret/myapp/prod')   // secret:<store>:<reference>
@@ -109,8 +98,7 @@ fn.fnCredentials('vault:secret/myapp/prod')          // the store named `vault`
   dbConfig: secret:vault:secret/cmdb/db
 ```
 
-Depuis la 7.5.0, un `dbConfig` nomme d'abord une [base de données](../databases.html) ; une référence comme celle-ci n'est pas une base de données, elle
-est donc toujours lue depuis le coffre. Une base de données peut aussi lire son accès depuis un coffre, via un identifiant de type base de données qui en utilise un.
+Depuis la 7.5.0, un `dbConfig` nomme d'abord une [base de données](../databases.html) ; une référence comme celle-ci n'est pas une base de données, elle est donc toujours lue depuis le coffre. Une base de données peut aussi lire son accès depuis un coffre, via un identifiant de type base de données qui en utilise un.
 
 Sans ligne d'identifiant, un secret de base de données nécessite au moins un `db_type` et un hôte, par exemple :
 
@@ -134,11 +122,9 @@ Un secret est associé à un identifiant avec ces alias. Les autres clés sont t
 | `db_name` | `db_name`, `database` |
 | `db_type`, `secure` | même nom (secrets en ligne uniquement) |
 
-Pour une ligne d'identifiant, l'hôte, le port et le nom de la base de données issus du secret ne sont utilisés que là où la
-ligne les laisse vides.
+Pour une ligne d'identifiant, l'hôte, le port et le nom de la base de données issus du secret ne sont utilisés que là où la ligne les laisse vides.
 
-Un secret d'une autre structure peut être remodelé avec une expression `jq`, passée en troisième argument de
-`fnCredentials` :
+Un secret d'une autre structure peut être remodelé avec une expression `jq`, passée en troisième argument de `fnCredentials` :
 
 ```javascript
 // secret: { "creds": { "u": "admin", "p": "Netapp12" } }
@@ -151,8 +137,7 @@ fn.fnCredentials('vault:secret/weird', '', '.creds | { user: .u, password: .p }'
 
 Depuis 7.6.0, l'utilisateur et le mot de passe d'un identifiant peuvent être écrits dans un coffre à l'enregistrement, sans devoir les y placer d'abord.
 
-À l'étape **Stockage** de l'identifiant, choisissez **Coffre de secrets** et **Écrire dans une clé**, choisissez le coffre et remplissez la **Référence**.
-L'étape **Connexion** demande alors l'utilisateur et le mot de passe, et **Enregistrer** les écrit dans le coffre ; AnsibleForms ne garde que le coffre et la référence.
+À l'étape **Stockage** de l'identifiant, choisissez **Coffre de secrets** et **Écrire dans une clé**, choisissez le coffre et remplissez la **Référence**. L'étape **Connexion** demande alors l'utilisateur et le mot de passe, et **Enregistrer** les écrit dans le coffre ; AnsibleForms ne garde que le coffre et la référence.
 
 - Seul un coffre dont **Autoriser l'écriture** est activé dans ses **Options** est proposé, et il n'écrit que là où ses options le permettent.
 - Une clé qui contient déjà un secret n'est remplacée que si **Écraser un secret déjà présent** est coché ; sinon rien n'est écrit ni enregistré.
@@ -193,17 +178,13 @@ credentials:
       is_database: true
 ```
 
-Le coffre se connecte avec son identifiant : un identifiant `vault` contient l'adresse du Vault dans `url` et le jeton comme mot de passe, un identifiant `cyberark`
-l'AppID et l'adresse du CCP. Sans identifiant, ce sont le `url` et le `token` propres au coffre qui sont utilisés.
-Un coffre qui autorise l'écriture définit `write_enabled: true` et `write_prefix` (pour CyberArk, ses coffres), et un CyberArk aussi `pvwa_url`,
-`pvwa_credential`, `pvwa_auth` et `platform_id`. Pour les détails, voir [Seed de configuration](../seed).
+Le coffre se connecte avec son identifiant : un identifiant `vault` contient l'adresse du Vault dans `url` et le jeton comme mot de passe, un identifiant `cyberark` l'AppID et l'adresse du CCP. Sans identifiant, ce sont le `url` et le `token` propres au coffre qui sont utilisés. Un coffre qui autorise l'écriture définit `write_enabled: true` et `write_prefix` (pour CyberArk, ses coffres), et un CyberArk aussi `pvwa_url`, `pvwa_credential`, `pvwa_auth` et `platform_id`. Pour les détails, voir [Seed de configuration](../seed).
 
 ---
 
 ## Mise à jour depuis les variables VAULT_*
 
-Avant la 7, le seul coffre était un HashiCorp Vault configuré avec des variables d'environnement `VAULT_*`,
-et un identifiant pointait vers lui avec **Vault path**.
+Avant la 7, le seul coffre était un HashiCorp Vault configuré avec des variables d'environnement `VAULT_*`, et un identifiant pointait vers lui avec **Vault path**.
 
 - **Les variables sont importées une fois** comme un coffre nommé `vault` ; retirez-les ensuite.
 - **Les identifiants avec un `vault_path`** utilisent désormais ce coffre ; `vault_path` disparaîtra dans la 8.

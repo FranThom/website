@@ -3,7 +3,7 @@ layout: default
 title: Blokowanie logowania
 parent: Użytkownicy i grupy
 nav_order: 5
-translated_from: cef313768e48582a8da62114bf837af3e5735b73
+translated_from: 7676f875eb5c0da1a528952234709bf8a5d5e997
 ---
 
 # Blokowanie logowania
@@ -14,7 +14,6 @@ Zezwól na logowanie: blokowanie użytkownika bez usuwania czegokolwiek
 
 Przełącznik **Zezwól na logowanie** blokuje użytkownika, lokalnego lub z katalogu, bez usuwania czegokolwiek.
 
-Po wyłączeniu, i po potwierdzeniu, sesje użytkownika kończą się natychmiast, a każde logowanie jest odrzucane, dopóki ponownie go nie włączysz.
-Lista użytkowników ma w menu każdego wiersza **Zablokuj logowanie** i **Zezwól na logowanie**, które robią to samo.
+Po wyłączeniu, i po potwierdzeniu, sesje użytkownika kończą się natychmiast, a każde logowanie jest odrzucane, dopóki ponownie go nie włączysz. Lista użytkowników ma w menu każdego wiersza **Zablokuj logowanie** i **Zezwól na logowanie**, które robią to samo.
 
 Nie możesz zablokować użytkownika `admin` ani własnego logowania.

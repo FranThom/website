@@ -3,7 +3,7 @@ layout: default
 title: Kilka grup
 parent: Użytkownicy i grupy
 nav_order: 2
-translated_from: 5326b69fb4cc585072d068da8d17a0038eeab4d1
+translated_from: b4750017604983544873e17bf74c7a785076ab63
 ---
 
 # Kilka grup
@@ -14,5 +14,4 @@ Użytkownik lokalny w kilku grupach i jego role
 
 Użytkownik lokalny może należeć do kilku grup i dostaje role każdej z nich: role wskazują grupę jako `local/<group>`.
 
-Na karcie **Grupy** **Dodaj grupę** dodaje użytkownika do kolejnej grupy, a menu wiersza lub pola wyboru go z niej usuwają.
-Użytkownik zachowuje co najmniej jedną grupę. Lista użytkowników ma w menu każdego wiersza **Dodaj do grupy**, które robi to samo.
+Na karcie **Grupy** **Dodaj grupę** dodaje użytkownika do kolejnej grupy, a menu wiersza lub pola wyboru go z niej usuwają. Użytkownik zachowuje co najmniej jedną grupę. Lista użytkowników ma w menu każdego wiersza **Dodaj do grupy**, które robi to samo.

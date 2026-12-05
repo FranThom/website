@@ -2,7 +2,7 @@
 layout: default
 title: Sviluppo sicuro
 nav_order: 3
-translated_from: b3e00e95a21f3110307eb7eb680fa2186ea1cab6
+translated_from: 6c2b86b3d4bc18593222ffd256f28e8150cf4ca4
 ---
 
 # Sviluppo sicuro
@@ -57,13 +57,9 @@ Altri due girano su ogni pull request e ne riportano l'esito:
 
 Il codice e ciò da cui dipende vengono controllati di nuovo dopo l'integrazione:
 
-* **CodeQL** analizza anche ogni push su `main` e sui branch di release, e l'intero codice ogni settimana:
-  così una nuova regola di CodeQL controlla anche il codice integrato prima di essa.
-* **Dependabot** apre una pull request per ogni nuova versione di una dipendenza: i pacchetti npm del server e
-  dell'interfaccia, i pacchetti Python dell'ambiente di esecuzione e le GitHub Actions delle pipeline ogni settimana, e
-  le immagini base dei container ogni giorno.
-* Le immagini base sono fissate per digest (`node:26-trixie-slim@sha256:...`), così una build usa esattamente l'immagine revisionata.
-  Dependabot aggiorna il digest quando l'immagine viene ricostruita a monte.
+* **CodeQL** analizza anche ogni push su `main` e sui branch di release, e l'intero codice ogni settimana: così una nuova regola di CodeQL controlla anche il codice integrato prima di essa.
+* **Dependabot** apre una pull request per ogni nuova versione di una dipendenza: i pacchetti npm del server e dell'interfaccia, i pacchetti Python dell'ambiente di esecuzione e le GitHub Actions delle pipeline ogni settimana, e le immagini base dei container ogni giorno.
+* Le immagini base sono fissate per digest (`node:26-trixie-slim@sha256:...`), così una build usa esattamente l'immagine revisionata. Dependabot aggiorna il digest quando l'immagine viene ricostruita a monte.
 
 ---
 
@@ -72,9 +68,7 @@ Il codice e ciò da cui dipende vengono controllati di nuovo dopo l'integrazione
 Una release viene costruita e pubblicata solo da GitHub Actions, mai dal computer di uno sviluppatore:
 
 * Una release viene creata da `main` (o da `release/6.x`), con un changelog costruito dalle sue pull request.
-* Le immagini vengono costruite dal [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml)
-  e inviate al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, con accanto [le immagini dell'ambiente
-  di esecuzione](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). Il workflow e i suoi log sono pubblici, così chiunque può vedere cosa è entrato in un'immagine.
+* Le immagini vengono costruite dal [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) e inviate al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, con accanto [le immagini dell'ambiente di esecuzione](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). Il workflow e i suoi log sono pubblici, così chiunque può vedere cosa è entrato in un'immagine.
 * Le immagini dell'applicazione e dell'ambiente di esecuzione girano con l'utente non privilegiato `node` (uid 1000), mai come root.
 
 ---

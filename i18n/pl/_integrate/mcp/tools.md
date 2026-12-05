@@ -3,7 +3,7 @@ layout: default
 title: Narzędzia
 parent: Serwer MCP
 nav_order: 2
-translated_from: d8e8b6b60817bf2226db9a7b87c548b2278fece4
+translated_from: ede985c116078e770153ddcdd251d405c9df4530
 ---
 
 # Narzędzia
@@ -17,8 +17,7 @@ Narzędzia, których agent używa do wypełniania, zatwierdzania i ponownego uru
 
 ---
 
-Serwer MCP oferuje do 15 narzędzi. Sześć jest oferowanych każdemu użytkownikowi; pozostałe zależą od opcji ról użytkownika, więc użytkownik
-bez danej opcji w ogóle nie dostaje jej narzędzi:
+Serwer MCP oferuje do 15 narzędzi. Sześć jest oferowanych każdemu użytkownikowi; pozostałe zależą od opcji ról użytkownika, więc użytkownik bez danej opcji w ogóle nie dostaje jej narzędzi:
 
 | Narzędzie | Co robi | Oferowane przy |
 |---|---|---|
@@ -38,13 +37,9 @@ bez danej opcji w ogóle nie dostaje jej narzędzi:
 | `store_job` | Zapisuje wartości formularza pod nazwą, tak jak robi to **Zapisz** w formularzu. | `allowStoredJobs` |
 | `delete_stored_job` | Usuwa zapisane zadanie, które użytkownik może widzieć. | `allowStoredJobs` |
 
-`launch_job`, `relaunch_job` i `plan_job` przyjmują `verbose: true`, aby uruchomić zadanie w trybie szczegółowym, co wymaga
-opcji roli `allowVerboseMode`. Przy [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) narzędzia, które uruchamiają, planują lub
-zmieniają (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` i `delete_stored_job`),
-nie są oferowane.
+`launch_job`, `relaunch_job` i `plan_job` przyjmują `verbose: true`, aby uruchomić zadanie w trybie szczegółowym, co wymaga opcji roli `allowVerboseMode`. Przy [`MCP_READ_ONLY`](setup.html#limiting-what-agents-can-do) narzędzia, które uruchamiają, planują lub zmieniają (`launch_job`, `relaunch_job`, `plan_job`, `create_schedule`, `delete_schedule`, `store_job` i `delete_stored_job`), nie są oferowane.
 
-Nie ma narzędzia do uruchamiania dowolnego wyrażenia, zapytania, playbooka ani extravars. Wyrażenia
-i zapytania działają zawsze tylko tak, jak definiuje je formularz.
+Nie ma narzędzia do uruchamiania dowolnego wyrażenia, zapytania, playbooka ani extravars. Wyrażenia i zapytania działają zawsze tylko tak, jak definiuje je formularz.
 
 [Asystent czatu](../chat) również korzysta z tych narzędzi, z przyciskiem **Uruchom** zamiast `launch_job`.
 
@@ -52,8 +47,7 @@ i zapytania działają zawsze tylko tak, jak definiuje je formularz.
 
 ## Wypełnianie formularza
 
-Wywołaj `resolve_field` z nazwą formularza i dotychczasowymi wartościami, a potem ponownie po każdej odpowiedzi. Przechodzi ono przez
-pola w kolejności zależności i dla każdego podaje:
+Wywołaj `resolve_field` z nazwą formularza i dotychczasowymi wartościami, a potem ponownie po każdej odpowiedzi. Przechodzi ono przez pola w kolejności zależności i dla każdego podaje:
 
 - `status`: `resolved`, `waiting` (z `waitingFor`), `hidden` lub `error` (pole wraca do swojej wartości domyślnej);
 - `value`, `default` oraz, dla pól wyboru, `options` (najwyżej `maxOptions`, domyślnie 200);
@@ -62,25 +56,15 @@ pola w kolejności zależności i dla każdego podaje:
 
 Dla całego formularza `missing` i `invalid` wymieniają, co jeszcze trzeba poprawić; `launch_job` go odrzuca, dopóki `complete` nie ma wartości true.
 
-Walidacja to własny kod przeglądarki, wspólny z [walidacją przy uruchomieniu](../launch-validation). Pola ukryte nie są
-walidowane, a puste pole opcjonalne jest prawidłowe.
+Walidacja to własny kod przeglądarki, wspólny z [walidacją przy uruchomieniu](../launch-validation). Pola ukryte nie są walidowane, a puste pole opcjonalne jest prawidłowe.
 
 ---
 
 ## Harmonogramy i zaplanowane uruchomienia
 
-`plan_job` przyjmuje te same `form`, `values` i `expectedPayloadHash` co `launch_job`, wraz z `name` dla uruchomienia i `run_at`, czyli
-czasem ISO 8601 z przesunięciem lub `Z` (`2026-10-15T22:00:00+02:00`); czas bez strefy jest odrzucany. Wartości są rozwiązywane
-i walidowane od razu, a następnie sprawdzane ponownie w chwili uruchomienia, tak jak w przypadku [zaplanowanego uruchomienia](../jobs/schedules.html#planned-runs) w
-przeglądarce. Odpowiedź podaje czas uruchomienia w UTC i według zegara aplikacji.
+`plan_job` przyjmuje te same `form`, `values` i `expectedPayloadHash` co `launch_job`, wraz z `name` dla uruchomienia i `run_at`, czyli czasem ISO 8601 z przesunięciem lub `Z` (`2026-10-15T22:00:00+02:00`); czas bez strefy jest odrzucany. Wartości są rozwiązywane i walidowane od razu, a następnie sprawdzane ponownie w chwili uruchomienia, tak jak w przypadku [zaplanowanego uruchomienia](../jobs/schedules.html#planned-runs) w przeglądarce. Odpowiedź podaje czas uruchomienia w UTC i według zegara aplikacji.
 
-`create_schedule` przyjmuje `form`, `name`, dokładnie jeden sposób planowania oraz `extraVars`, które otrzyma zadanie. Sposób planowania to `cron` (pięć
-pól, na przykład `0 22 * * 1-5`), `rrule` ([reguła powtarzania](../jobs/schedules.html#recurrence-rules) w jednym wierszu) albo
-`one_time_run` (chwila jedynego uruchomienia, czas ISO 8601 z przesunięciem lub `Z`); `run_at`, jego nazwa sprzed wersji 7.8.0, jest
-przestarzałe i zostanie usunięte w wersji 8. Od wersji 7.8.0 przyjmuje też [koniec](../jobs/schedules.html#the-end-of-a-schedule) harmonogramu:
-`ends` (`never`, `date` lub `count`), `end_at`, `end_count` i `end_action` (`disable` lub `remove`) albo `remove_after_run`
-dla harmonogramu jednorazowego. Taki harmonogram działa jako `Schedule Service`, bez walidacji formularza; aby uruchomić formularz raz jako
-użytkownik, użyj `plan_job`. Nazwy harmonogramów są unikalne.
+`create_schedule` przyjmuje `form`, `name`, dokładnie jeden sposób planowania oraz `extraVars`, które otrzyma zadanie. Sposób planowania to `cron` (pięć pól, na przykład `0 22 * * 1-5`), `rrule` ([reguła powtarzania](../jobs/schedules.html#recurrence-rules) w jednym wierszu) albo `one_time_run` (chwila jedynego uruchomienia, czas ISO 8601 z przesunięciem lub `Z`); `run_at`, jego nazwa sprzed wersji 7.8.0, jest przestarzałe i zostanie usunięte w wersji 8. Od wersji 7.8.0 przyjmuje też [koniec](../jobs/schedules.html#the-end-of-a-schedule) harmonogramu: `ends` (`never`, `date` lub `count`), `end_at`, `end_count` i `end_action` (`disable` lub `remove`) albo `remove_after_run` dla harmonogramu jednorazowego. Taki harmonogram działa jako `Schedule Service`, bez walidacji formularza; aby uruchomić formularz raz jako użytkownik, użyj `plan_job`. Nazwy harmonogramów są unikalne.
 
 ---
 
@@ -88,27 +72,17 @@ użytkownik, użyj `plan_job`. Nazwy harmonogramów są unikalne.
 
 Zapisane zadanie to wartości formularza zapisane pod nazwą; narzędzia działają na tych samych zapisanych zadaniach co przeglądarka.
 
-`list_stored_jobs` wyświetla własne zapisane zadania użytkownika albo zadania wszystkich dla użytkownika z `showSettings`, z ich nazwą, opisem,
-formularzem, datą utworzenia i wygaśnięcia, a od wersji 7.7.0 także ostatnim użyciem (`lastUsedAt`) i liczbą dni bez użycia przed usunięciem. Zadanie oznaczone jako `usable` (własne zadanie użytkownika, z formularza, który może on uruchomić) można przekazać jako `storedJob`
-(`{ "id": 7 }` lub `{ "name": "..." }` spośród własnych zadań użytkownika z tego formularza) do `resolve_field`, `launch_job` lub `plan_job`: jego
-wartości są punktem wyjścia, a `values` są nakładane na nie. Pola haseł nie są zapisywane, więc podaj je w `values`.
-`launch_job` i `plan_job` z zapisanego zadania wymagają `expectedPayloadHash`, który zwróciło dla niego `resolve_field`, a
-`resolve_field` odrzuca `storedJob` razem z `subform`.
+`list_stored_jobs` wyświetla własne zapisane zadania użytkownika albo zadania wszystkich dla użytkownika z `showSettings`, z ich nazwą, opisem, formularzem, datą utworzenia i wygaśnięcia, a od wersji 7.7.0 także ostatnim użyciem (`lastUsedAt`) i liczbą dni bez użycia przed usunięciem. Zadanie oznaczone jako `usable` (własne zadanie użytkownika, z formularza, który może on uruchomić) można przekazać jako `storedJob` (`{ "id": 7 }` lub `{ "name": "..." }` spośród własnych zadań użytkownika z tego formularza) do `resolve_field`, `launch_job` lub `plan_job`: jego wartości są punktem wyjścia, a `values` są nakładane na nie. Pola haseł nie są zapisywane, więc podaj je w `values`. `launch_job` i `plan_job` z zapisanego zadania wymagają `expectedPayloadHash`, który zwróciło dla niego `resolve_field`, a `resolve_field` odrzuca `storedJob` razem z `subform`.
 
-`store_job` przyjmuje `form`, `name` unikalną wśród zapisanych zadań użytkownika z tego formularza, `values` oraz opcjonalnie
-`description`, `expires_at` (ISO 8601 z przesunięciem lub `Z`) i, od wersji 7.7.0, `unused_days` (najwyżej
-`STORED_JOB_UNUSED_DAYS`, gdy jest ustawiona). Odpowiedź mówi, które pola haseł zostały pominięte. `launch_job` lub `plan_job`
-z zapisanym zadaniem liczy się jako jego [użycie](../jobs/stored-jobs.html#last-used-and-runs).
+`store_job` przyjmuje `form`, `name` unikalną wśród zapisanych zadań użytkownika z tego formularza, `values` oraz opcjonalnie `description`, `expires_at` (ISO 8601 z przesunięciem lub `Z`) i, od wersji 7.7.0, `unused_days` (najwyżej `STORED_JOB_UNUSED_DAYS`, gdy jest ustawiona). Odpowiedź mówi, które pola haseł zostały pominięte. `launch_job` lub `plan_job` z zapisanym zadaniem liczy się jako jego [użycie](../jobs/stored-jobs.html#last-used-and-runs).
 
 ---
 
 ## Przekazywanie wartości
 
-Przekaż `field`, aby rozwiązać tylko to pole i to, od czego zależy. Dla wiersza listy lub kroku kreatora przekaż `subform` (i
-opcjonalnie `parent`, wartości formularza nadrzędnego).
+Przekaż `field`, aby rozwiązać tylko to pole i to, od czego zależy. Dla wiersza listy lub kroku kreatora przekaż `subform` (i opcjonalnie `parent`, wartości formularza nadrzędnego).
 
-Wysyłaj wartości tak, jak przechowuje je przeglądarka. Pole wyboru przyjmuje też częściowy rekord lub jego wartość `valueColumn`
-(`"vol1"`), a tablicę, gdy jest `multiple`. Pola obliczane ignorują wysłane wartości, chyba że są `editable`.
+Wysyłaj wartości tak, jak przechowuje je przeglądarka. Pole wyboru przyjmuje też częściowy rekord lub jego wartość `valueColumn` (`"vol1"`), a tablicę, gdy jest `multiple`. Pola obliczane ignorują wysłane wartości, chyba że są `editable`.
 
 ---
 
@@ -116,50 +90,27 @@ Wysyłaj wartości tak, jak przechowuje je przeglądarka. Pole wyboru przyjmuje 
 
 Gdy formularz jest kompletny, `resolve_field` zwraca też to, co wyśle `launch_job`:
 
-- `modeledExtravars`: extravars po zastosowaniu `model`, `valueColumn` i `output`,
-  z zamaskowanymi polami haseł;
+- `modeledExtravars`: extravars po zastosowaniu `model`, `valueColumn` i `output`, z zamaskowanymi polami haseł;
 - `credentials`: poświadczenia AnsibleForms, których użyje zadanie (nazwy, nie sekrety);
 - `payloadHash`: skrót SHA-256 nazwy formularza, rzeczywistych extravars i poświadczeń.
 
-Pokaż `modeledExtravars` operatorowi i przekaż zatwierdzony przez niego `payloadHash` do
-`launch_job` jako `expectedPayloadHash`. Uruchomienie ponownie rozwiązuje formularz i jest odrzucane,
-gdy ładunek się różni, na przykład dlatego, że zapytanie odpowiada teraz inaczej.
-`ansibleforms_user`, `__jobid__` i `__verbose__` są dodawane przy uruchomieniu i nie wchodzą do skrótu.
+Pokaż `modeledExtravars` operatorowi i przekaż zatwierdzony przez niego `payloadHash` do `launch_job` jako `expectedPayloadHash`. Uruchomienie ponownie rozwiązuje formularz i jest odrzucane, gdy ładunek się różni, na przykład dlatego, że zapytanie odpowiada teraz inaczej. `ansibleforms_user`, `__jobid__` i `__verbose__` są dodawane przy uruchomieniu i nie wchodzą do skrótu.
 
-`launch_job` sprawdza tylko ładunek. Edycja formularza, która nie zmienia ładunku, nie powoduje odrzucenia uruchomienia.
-Każda odpowiedź `resolve_field` zawiera też `formFingerprint`, skrót SHA-256 definicji formularza: aby odrzucić
-uruchomienie po jakiejkolwiek edycji formularza, porównaj go samodzielnie przed wywołaniem `launch_job`, tak jak robi to przycisk
-**Uruchom** asystenta czatu.
+`launch_job` sprawdza tylko ładunek. Edycja formularza, która nie zmienia ładunku, nie powoduje odrzucenia uruchomienia. Każda odpowiedź `resolve_field` zawiera też `formFingerprint`, skrót SHA-256 definicji formularza: aby odrzucić uruchomienie po jakiejkolwiek edycji formularza, porównaj go samodzielnie przed wywołaniem `launch_job`, tak jak robi to przycisk **Uruchom** asystenta czatu.
 
 ---
 
 ## Ponowne uruchamianie ze zmianami
 
-`relaunch_job` przyjmuje `id` zadania i `values`: tylko pola do zmiany, jako surowe wartości.
-`values` jest nakładane na wartości, z którymi zadanie zostało pierwotnie uruchomione, a wynik jest
-rozwiązywany i walidowany dokładnie tak jak przez `launch_job`, łącznie z wierszami list, a następnie uruchamiany jako
-nowe zadanie przez Ciebie (`ansibleforms_user` to Ty, a nie pierwotny zgłaszający). Pliki przesłane w
-pierwotnym zadaniu są używane ponownie.
+`relaunch_job` przyjmuje `id` zadania i `values`: tylko pola do zmiany, jako surowe wartości. `values` jest nakładane na wartości, z którymi zadanie zostało pierwotnie uruchomione, a wynik jest rozwiązywany i walidowany dokładnie tak jak przez `launch_job`, łącznie z wierszami list, a następnie uruchamiany jako nowe zadanie przez Ciebie (`ansibleforms_user` to Ty, a nie pierwotny zgłaszający). Pliki przesłane w pierwotnym zadaniu są używane ponownie.
 
-Bez `values` jest to ponowne uruchomienie **tak, jak zadanie działało**: jego zapisane extravars są odtwarzane na
-serwerze, łącznie z hasłami (podgląd je maskuje). Jeśli jednak formularz podlega walidacji przy uruchomieniu
-`enforce`, ponowne uruchomienie przechodzi tę samą kontrolę co ponowne uruchomienie ze
-zmianami.
+Bez `values` jest to ponowne uruchomienie **tak, jak zadanie działało**: jego zapisane extravars są odtwarzane na serwerze, łącznie z hasłami (podgląd je maskuje). Jeśli jednak formularz podlega walidacji przy uruchomieniu `enforce`, ponowne uruchomienie przechodzi tę samą kontrolę co ponowne uruchomienie ze zmianami.
 
-**Hasła nigdy nie są zapisywane razem z wartościami pól**, więc ponowne uruchomienie, które przechodzi
-kontrolę, jest odrzucane, gdy formularz pokazuje pole hasła, na najwyższym poziomie lub w wierszu listy
-(`unsupported`, z `passwordFields`). Pole hasła ukryte przez swoje zależności nie
-blokuje ponownego uruchomienia. Zobacz [Walidacja przy uruchomieniu](../launch-validation).
+**Hasła nigdy nie są zapisywane razem z wartościami pól**, więc ponowne uruchomienie, które przechodzi kontrolę, jest odrzucane, gdy formularz pokazuje pole hasła, na najwyższym poziomie lub w wierszu listy (`unsupported`, z `passwordFields`). Pole hasła ukryte przez swoje zależności nie blokuje ponownego uruchomienia. Zobacz [Walidacja przy uruchomieniu](../launch-validation).
 
-Najpierw wywołaj je z `preview: true`: zwraca `modeledExtravars` (z zamaskowanymi hasłami),
-`credentials` i `payloadHash` bez uruchamiania. Potwierdź je z użytkownikiem, a potem wywołaj
-ponownie z `expectedPayloadHash`. Obowiązują te same uprawnienia co przy ponownym uruchomieniu w przeglądarce:
-formularz musi pozwalać na ponowne uruchomienie, a Twoje role potrzebują opcji `allowJobRelaunch`.
-Zadania bez zapisanych danych formularza (uruchomionego, zanim istniało ponowne uruchamianie) ani formularza typu kreator nie można
-uruchomić ponownie ze zmianami.
+Najpierw wywołaj je z `preview: true`: zwraca `modeledExtravars` (z zamaskowanymi hasłami), `credentials` i `payloadHash` bez uruchamiania. Potwierdź je z użytkownikiem, a potem wywołaj ponownie z `expectedPayloadHash`. Obowiązują te same uprawnienia co przy ponownym uruchomieniu w przeglądarce: formularz musi pozwalać na ponowne uruchomienie, a Twoje role potrzebują opcji `allowJobRelaunch`. Zadania bez zapisanych danych formularza (uruchomionego, zanim istniało ponowne uruchamianie) ani formularza typu kreator nie można uruchomić ponownie ze zmianami.
 
-API REST oferuje to samo przez `POST /api/v2/job/{id}/relaunch` z treścią
-`{ "values": { ... } }`; bez treści odtwarza zadanie tak, jak działało.
+API REST oferuje to samo przez `POST /api/v2/job/{id}/relaunch` z treścią `{ "values": { ... } }`; bez treści odtwarza zadanie tak, jak działało.
 
 ---
 

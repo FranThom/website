@@ -1,7 +1,7 @@
 ---
 layout: default
 title: AWX forms
-parent: Forms
+parent: "Form types"
 nav_order: 3
 ---
 

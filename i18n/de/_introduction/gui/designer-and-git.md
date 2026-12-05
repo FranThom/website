@@ -7,7 +7,7 @@ redirect_from:
   - /gui/builtin-designer.html
   - /gui/git-repositories.html
   - /gui/git-repository-editor.html
-translated_from: cac87e4a1cca1fbbaa06fb153104a3964d578f25
+translated_from: 76d8ae301ce83f5f267051544ae9eee629d83e21
 ---
 
 # Designer und Git
@@ -23,8 +23,7 @@ Formulare bearbeiten und in Git aufbewahren
 
 ## Eingebauter Designer
 
-Bearbeiten Sie Formulare, Kategorien, Konstanten, Vars-Dateien, Playbooks, Inventare und Workflows, jeweils als YAML, mit Feldern (Visuell)
-und als Vorschau. Die Seiten zum [Designer](../designer/) beschreiben jeden Bereich.
+Bearbeiten Sie Formulare, Kategorien, Konstanten, Vars-Dateien, Playbooks, Inventare und Workflows, jeweils als YAML, mit Feldern (Visuell) und als Vorschau. Die Seiten zum [Designer](../designer/) beschreiben jeden Bereich.
 
 ![Eingebauter Designer](../assets/screenshots/designer.jpg)
 

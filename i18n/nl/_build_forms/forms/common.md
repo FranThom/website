@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Gemeenschappelijke eigenschappen
-parent: Formulieren
+parent: "Formuliertypen"
 nav_order: 1
-translated_from: ce05875209a1cab9ae70d0168723f3aa615e6635
+translated_from: 90e55ac72a709df82ae5568f5134874effdcda17
 ---
 
 # Gemeenschappelijke eigenschappen van formulieren
@@ -14,8 +14,7 @@ Eigenschappen die elk formuliertype deelt
 
 ---
 
-Deze eigenschappen gelden voor **alle formuliertypen**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`,
-`workflow`, `multistep` (verouderd) en `subform`.
+Deze eigenschappen gelden voor **alle formuliertypen**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `workflow`, `multistep` (verouderd) en `subform`.
 
 Alle andere eigenschappen zijn specifiek per type en staan beschreven op de pagina van het betreffende formuliertype.
 

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Moduli Ansible
-parent: Moduli
+parent: "Tipi di modulo"
 nav_order: 2
-translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
+translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
 ---
 
 # Moduli Ansible
@@ -35,29 +35,17 @@ Moduli che eseguono un playbook Ansible locale
 
 ## Il repository da cui gira un playbook
 
-Dalla 7.8.0 un modulo può indicare il repository da cui gira il suo playbook, con `playbookRepository`.
+Dalla 7.8.0 un modulo può indicare il repository da cui gira il suo playbook, con `playbookRepository`. Senza, il playbook gira dal primo repository usato per i playbook, dalla sua cartella `playbooks` (altrimenti dalla radice), come prima. Con esso, il playbook gira dalla radice del repository indicato, quindi l'`ansible.cfg`, i `roles/` e i percorsi di inventario relativi di quel repository si applicano, e `playbook` si indica dalla radice (`playbooks/site.yml`). La struttura e un esempio completo sono in [Un repository nella struttura propria di Ansible](../repositories/ansible-layout.html).
 
-Senza, il playbook gira dal primo repository usato per i playbook, dalla sua cartella `playbooks` (altrimenti dalla radice),
-come prima. Con esso, il playbook gira dalla radice del repository indicato, quindi l'`ansible.cfg`, i `roles/` e i percorsi
-di inventario relativi di quel repository si applicano, e `playbook` si indica dalla radice (`playbooks/site.yml`). La
-struttura e un esempio completo sono in [Un repository nella struttura propria di Ansible](../repositories/ansible-layout.html).
+`playbookRepository: __self__` indica il repository da cui viene letto il modulo stesso, così un modulo tenuto insieme al suo playbook non indica mai il suo repository. Un modulo che non si trova in nessun repository (la cartella locale dei moduli) non può usarlo: il suo avvio viene rifiutato. Vedi [Il repository in cui si trova il modulo](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-`playbookRepository: __self__` indica il repository da cui viene letto il modulo stesso, così un modulo tenuto insieme al suo
-playbook non indica mai il suo repository. Un modulo che non si trova in nessun repository (la cartella locale dei moduli) non
-può usarlo: il suo avvio viene rifiutato. Vedi [Il repository in cui si trova il modulo](../repositories/ansible-layout.html#the-repository-the-form-is-in).
-
-Dalla 7.9.0 il playbook riceve il nome del modulo che lo ha avviato come `__ansibleforms__.form.name`, così un playbook
-condiviso da più moduli può sapere da quale è stato lanciato. Vedi
-[Informazioni su AnsibleForms](../faq.html#ansibleforms-info) per cos'altro contiene `__ansibleforms__`. È riservato:
-nessun campo di un modulo può avere questo nome.
+Dalla 7.9.0 il playbook riceve il nome del modulo che lo ha avviato come `__ansibleforms__.form.name`, così un playbook condiviso da più moduli può sapere da quale è stato lanciato. Vedi [Informazioni su AnsibleForms](../faq.html#ansibleforms-info) per cos'altro contiene `__ansibleforms__`. È riservato: nessun campo di un modulo può avere questo nome.
 
 ---
 
 ## Il suo ambiente di esecuzione
 
-Dalla 7.9.0 un modulo ansible può indicare l'immagine in cui girano i suoi job, con `executionEnvironment` (**Ambiente di esecuzione** nel Designer).
-
-Accetta uno di questi nomi, che il menu a discesa del Designer offre:
+Dalla 7.9.0 un modulo ansible può indicare l'immagine in cui girano i suoi job, con `executionEnvironment` (**Ambiente di esecuzione** nel Designer). Accetta uno di questi nomi, che il menu a discesa del Designer offre:
 
 | Nome | L'immagine |
 |---|---|
@@ -72,14 +60,9 @@ runner: zone-a
 executionEnvironment: rte-netapp
 ```
 
-Richiede un runner che esegue ogni job in un container a sé, il [Runner RTE](../rte/runner/) scritto in Go. Un RTE Node esegue ogni
-job nella propria immagine: un job che indica un'immagine lì fallisce, dicendolo, e sotto il campo il Designer avverte
-`Runner <name> runs every job in its own image: name a runner written in Go.` Anche un nome che non è un'immagine in cui un job può girare, come un
-ambiente di esecuzione mai costruito, fa fallire il job.
+Richiede un runner che esegue ogni job in un container a sé, il [Runner](../rte/runner/) scritto in Go. Il [runner Node](../rte/run.html) esegue ogni job nella propria immagine: un job che indica un'immagine lì fallisce, dicendolo, e sotto il campo il Designer avverte `Runner <name> runs every job in its own image: name a runner written in Go.` Anche un nome che non è un'immagine in cui un job può girare, come un ambiente di esecuzione mai costruito, fa fallire il job.
 
-Senza, il job gira nell'**Immagine predefinita** del runner, impostata nella scheda RTE della [sua pagina](../runners/runner-page.html#an-rtes-settings),
-altrimenti nell'`RTE_IMAGE` del Runner stesso. La pagina del job mostra l'immagine in cui è girato, come **Immagine**. Un campo chiamato
-`__executionEnvironment__` la imposta all'avvio, e un passo ansible di un [modulo a più passi](multistep.html) può indicare la propria.
+Senza, il job gira nell'**Immagine predefinita** del runner, impostata nella scheda Impostazioni della [sua pagina](../runners/runner-page.html#the-settings-tab), altrimenti nell'`RTE_IMAGE` del Runner stesso. La pagina del job mostra l'immagine in cui è girato, come **Immagine**. Un campo chiamato `__executionEnvironment__` la imposta all'avvio, e un passo ansible di un [modulo a più passi](multistep.html) può indicare la propria.
 
 ---
 

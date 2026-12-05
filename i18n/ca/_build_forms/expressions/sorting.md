@@ -3,7 +3,7 @@ layout: default
 title: Ordenació
 parent: Expressions
 nav_order: 5
-translated_from: 56b0801754aa08a0a6c4941b373bb43d10982b98
+translated_from: 0194441d064058d6a4d9d607d1dd54bc279ecfd6
 ---
 
 # Ordenació
@@ -35,8 +35,7 @@ fn.fnSort(['a','b','z','q','c'],{'':{direction:'asc'}})
 
 ## L'objecte d'ordenació
 
-Les funcions REST (`fn.fnRestBasic`, `fn.fnRestAdvanced`, `fn.fnRestJwt`, `fn.fnRestJwtSecure`) accepten aquest objecte d'ordenació
-com a argument. Per a qualsevol altre resultat, com ara `fn.fnJq` o la lectura d'un fitxer, embolcalla'l amb `fn.fnSort`.
+Les funcions REST (`fn.fnRestBasic`, `fn.fnRestAdvanced`, `fn.fnRestJwt`, `fn.fnRestJwtSecure`) accepten aquest objecte d'ordenació com a argument. Per a qualsevol altre resultat, com ara `fn.fnJq` o la lectura d'un fitxer, embolcalla'l amb `fn.fnSort`.
 
 ```javascript
 // The sorting object can have multiple forms, for example :

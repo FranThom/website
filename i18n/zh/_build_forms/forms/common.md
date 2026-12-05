@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 通用属性
-parent: 表单
+parent: "表单类型"
 nav_order: 1
-translated_from: ce05875209a1cab9ae70d0168723f3aa615e6635
+translated_from: 90e55ac72a709df82ae5568f5134874effdcda17
 ---
 
 # 通用表单属性
@@ -14,8 +14,7 @@ translated_from: ce05875209a1cab9ae70d0168723f3aa615e6635
 
 ---
 
-这些属性适用于**所有表单类型**： `ansible` 、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、
-`workflow` 、 `multistep` （已弃用）和 `subform` 。
+这些属性适用于**所有表单类型**： `ansible` 、 `awx` 、 `aap` 、 `ascender` 、 `semaphore` 、 `rundeck` 、 `jenkins` 、 `workflow` 、 `multistep` （已弃用）和 `subform` 。
 
 其他所有属性都是特定于类型的，记录在相应表单类型的页面中。
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 52d74e32540fba4dfa5078c8976147b39a2ad2cf
+translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
 ---
 
 # Expresiones
@@ -30,9 +30,7 @@ El atributo `expression` está disponible en varios tipos de campo:
 - campo `html`: para construir su contenido HTML
 - campos `yaml` y `list`: para rellenar sus datos
 
-Las expresiones JavaScript se evalúan en el **lado del servidor** (por defecto) o en el **lado del cliente**, según la propiedad `runLocal` del campo.
-Un campo `html`, y los tipos de campo `local`, `local_out` y `credential`, siempre ejecutan su expresión en el navegador, diga lo que diga
-`runLocal`.
+Las expresiones JavaScript se evalúan en el **lado del servidor** (por defecto) o en el **lado del cliente**, según la propiedad `runLocal` del campo. Un campo `html`, y los tipos de campo `local`, `local_out` y `credential`, siempre ejecutan su expresión en el navegador, diga lo que diga `runLocal`.
 
 - **En el lado del servidor** (`runLocal: false`, el valor por defecto): funciones predefinidas que obtienen datos de APIs, archivos y bases de datos.
 - **En el lado del cliente** (`runLocal: true`): el código aprovecha todo el motor JavaScript en el sandbox del navegador para cálculos, transformaciones y manipulaciones.
@@ -43,12 +41,10 @@ Un campo `html`, y los tipos de campo `local`, `local_out` y `credential`, siemp
 
 Como las expresiones se evalúan con la función `eval` de JavaScript, la inyección de código es un riesgo potencial:
 
-- **Las expresiones del lado del servidor** pasan antes por un saneador: cada llamada debe ser una función `fn.` o `fnc.`, y se rechazan las líneas múltiples,
-  `;`, los template literals, `process.env` y las formas de escapar de `eval` (`import`, `require`, `constructor`, ...).
+- **Las expresiones del lado del servidor** pasan antes por un saneador: cada llamada debe ser una función `fn.` o `fnc.`, y se rechazan las líneas múltiples, `;`, los template literals, `process.env` y las formas de escapar de `eval` (`import`, `require`, `constructor`, ...).
 - **Las expresiones del lado del cliente** se evalúan en el sandbox del navegador y se pueden considerar seguras.
 
-El grado de rigor del saneador depende de
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
+El grado de rigor del saneador depende de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
 
 | Valor | Expresiones del lado del servidor |
 |---|---|

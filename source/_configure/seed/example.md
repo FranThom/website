@@ -18,8 +18,7 @@ A complete seed file, section by section
 
 ## The file
 
-The following seed file declares every section except the deprecated `awx`. Secrets come from environment variables such as
-`${SEED_AWX_TOKEN}`, and the sections use their names of 7.8.0 (see [Renamed sections](./#renamed-sections)):
+The following seed file declares every section except the deprecated `awx`. Secrets come from environment variables such as `${SEED_AWX_TOKEN}`, and the sections use their names of 7.8.0 (see [Renamed sections](./#renamed-sections)):
 
 ```yaml
 version: 1
@@ -27,8 +26,8 @@ version: 1
 runners:
   items:
     - name: rte01
-      type: rte                  # rte, awx, semaphore, rundeck or jenkins
-      rte_mode: inbound          # an RTE's RTE_MODE: outbound, inbound or database (deprecated, the default)
+      type: rte                  # rte (AnsibleForms), awx, semaphore, rundeck or jenkins
+      rte_mode: inbound          # an AnsibleForms runner's RTE_MODE: outbound, inbound or database (deprecated, the default)
       credential: rte01          # a credential of the credentials section, of the runner's type
       is_default: true           # playbook forms that name no runner run here
     - name: tower
@@ -50,9 +49,9 @@ credentials:
       url: https://vault.example.com:8200
       password: ${SEED_VAULT_TOKEN}   # the Vault token
     - name: rte01
-      credential_type: rte       # an RTE's token, and its address unless it is outbound
+      credential_type: rte       # an AnsibleForms runner's token, and its address unless it is outbound
       url: http://rte01.example.com:8000
-      password: ${SEED_RTE_TOKEN}   # the RTE_TOKEN of that RTE
+      password: ${SEED_RTE_TOKEN}   # the RTE_TOKEN of that runner
     - name: tower
       credential_type: awx       # also aap, ascender, semaphore, rundeck, jenkins
       url: https://tower.example.com
@@ -285,19 +284,14 @@ The sections below explain the parts that need more than a comment.
 
 ## Runners
 
-Since 7.3.0 a runner signs in with a credential of its type, which holds its server's address in `url`. A runner with its own `token`,
-or `username` and `password`, still works: the seed logs a warning and turns them into such a credential, named after the runner. A
-runner that names an `api` or `userpass` credential still works too, with a warning: give that credential the runner's type instead.
-Both are deprecated since 7.3.0 and removed in 8.0.0. An RTE runner without `rte_mode` is in database mode, deprecated (see
-[Modes](../rte/modes.html)). A runner with `enabled: false` gets no job, its type's default included (see
-[Default and Enabled](../runners/list.html#default-and-enabled)); without `enabled`, the seed leaves it as it is.
+Since 7.3.0 a runner signs in with a credential of its type, which holds its server's address in `url`. A runner with its own `token`, or `username` and `password`, still works: the seed logs a warning and turns them into such a credential, named after the runner. A runner that names an `api` or `userpass` credential still works too, with a warning: give that credential the runner's type instead. Both are deprecated since 7.3.0 and removed in 8.0.0. An AnsibleForms runner without `rte_mode` is in database mode, deprecated (see [Modes](../rte/modes.html)). A runner with `enabled: false` gets no job, its type's default included (see [Default and Enabled](../runners/list.html#default-and-enabled)); without `enabled`, the seed leaves it as it is.
 
 A runner item takes these keys besides `name`, `type`, `description`, `credential`, `is_default` and `enabled`:
 
 | Key | What it sets |
 |---|---|
-| `rte_mode` | An RTE's mode: `outbound`, `inbound` or `database` (deprecated, the default) |
-| `rte_max_jobs` | A socket-mode RTE's **Max concurrent jobs**, `0` to `10000` (`0`: no limit) |
+| `rte_mode` | An AnsibleForms runner's mode: `outbound`, `inbound` or `database` (deprecated, the default) |
+| `rte_max_jobs` | A socket-mode runner's **Max concurrent jobs**, `0` to `10000` (`0`: no limit) |
 | `rte_cache_mb` | Its **Job files cache** in MB, `0` to `1048576` (`0` keeps none) |
 | `rte_files` | Its **Job files**: `transfer` or `local` |
 | `rte_drain_seconds` | Its **Drain time on stop** in seconds, `0` to `86400` |
@@ -305,48 +299,29 @@ A runner item takes these keys besides `name`, `type`, `description`, `credentia
 | `project` | A Semaphore runner's project id, a Rundeck runner's project name, a Jenkins runner's folder |
 | `uri`, `ignore_certs`, `ca_bundle` | The runner's own address and TLS, from before 7.3.0: used only while its credential holds no `url` |
 
-The four `rte_*` settings are those of the runner page's RTE tab (see [An RTE's settings](../runners/runner-page.html#an-rtes-settings)):
-they win over the same variables set on the RTE, and an RTE in database mode ignores them. A value out of its range fails the seed's
-validation.
+The four `rte_*` settings are those of the runner page's Settings tab (see [The Settings tab](../runners/runner-page.html#the-settings-tab)): they win over the same variables set on the runner, and a runner in database mode ignores them. A value out of its range fails the seed's validation.
 
-An RTE in database mode may register itself before the seed is applied. A seeded RTE runner whose `uri` is the address such an RTE
-registered at **adopts** that row: it takes the declared name and fields, and the worker no longer removes it when the RTE stops
-answering, instead of a second runner for the same RTE.
+A [Node runner](../rte/run.html) in database mode may register itself before the seed is applied. A seeded AnsibleForms runner whose `uri` is the address such a runner registered at **adopts** that row: it takes the declared name and fields, and the worker no longer removes it when the runner stops answering, instead of a second entry for the same runner.
 
-From 7.5.0 the `databases` section declares the [databases](../databases.html) forms query. An item has a `name`, a `credential` of
-type database and an optional `description`; the seed applies it after the credentials, and refuses a credential of another type.
+From 7.5.0 the `databases` section declares the [databases](../databases.html) forms query. An item has a `name`, a `credential` of type database and an optional `description`; the seed applies it after the credentials, and refuses a credential of another type.
 
-From 7.9.0 the `registries` section declares the [registries](../registries.html) the runtime environments are pushed to. An item
-has a `name` and a `url`, and an optional `description`, `credential` of type registry and `tls_verify` (on unless said); the seed
-applies it after the credentials, and refuses a credential of another type.
+From 7.9.0 the `registries` section declares the [registries](../registries.html) the runtime environments are pushed to. An item has a `name` and a `url`, and an optional `description`, `credential` of type registry and `tls_verify` (on unless said); the seed applies it after the credentials, and refuses a credential of another type.
 
-From 7.9.0 a repository, a credential, a secret store, a database and a registry take `enabled: false` to be turned off: kept, but
-not used (see [Turning a repository off](../repositories/adding.html#turning-a-repository-off)). A new one without `enabled` is on.
+From 7.9.0 a repository, a credential, a secret store, a database and a registry take `enabled: false` to be turned off: kept, but not used (see [Turning a repository off](../repositories/adding.html#turning-a-repository-off)). A new one without `enabled` is on.
 
 ---
 
 ## SSO
 
-The `sso` section (`oauth2` before 7.8.0) declares the [SSO providers](../authentication/), each with its client: a `client_id` and
-`client_secret`, or a `credential` of the credentials section.
-
-Since 7.8.0 Microsoft Entra ID is `provider: entraid`, as the repositories write it. `provider: azuread`, its name before, is still
-read the same, deprecated since 7.8.0 and removed in 8, with a warning in the server log. The other provider is `oidc`, and only one
-provider of each kind may have `enable: true`.
+The `sso` section (`oauth2` before 7.8.0) declares the [SSO providers](../authentication/), each with its client: a `client_id` and `client_secret`, or a `credential` of the credentials section. Since 7.8.0 Microsoft Entra ID is `provider: entraid`, as the repositories write it. `provider: azuread`, its name before, is still read the same, deprecated since 7.8.0 and removed in 8, with a warning in the server log. The other provider is `oidc`, and only one provider of each kind may have `enable: true`.
 
 ---
 
 ## Repositories
 
-A repository item has a `name`, a `uri`, an optional `branch` (the remote's default when left out), a `credential`, `rebase_on_start`,
-the pull schedule `cron`, and one `use_for_*` flag for each usage type: what the app reads from it.
+A repository item has a `name`, a `uri`, an optional `branch` (the remote's default when left out), a `credential`, `rebase_on_start`, the pull schedule `cron`, and one `use_for_*` flag for each usage type: what the app reads from it. From 7.10.0 an optional `path` reads one folder of the repository as its root, such as `prod` or `envs/prod`: several instances then share one repository and one branch, each reading its own folder. It is relative, without `..`, `//` nor a leading `/`, and a seed with another is refused. See [One folder as the root](../repositories/adding.html#one-folder-as-the-root).
 
-From 7.10.0 an optional `path` reads one folder of the repository as its root, such as `prod` or `envs/prod`: several instances then
-share one repository and one branch, each reading its own folder. It is relative, without `..`, `//` nor a leading `/`, and a seed
-with another is refused. See [One folder as the root](../repositories/adding.html#one-folder-as-the-root).
-
-Since 7.8.0 every usage type has its flag. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` and `use_for_inventories` existed
-before; the others are new:
+Since 7.8.0 every usage type has its flag. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` and `use_for_inventories` existed before; the others are new:
 
 | Category | Flags |
 |---|---|
@@ -357,23 +332,15 @@ before; the others are new:
 | Access | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
 | Connections | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (from 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
-Several repositories may hold forms, workflows and inventories. Every other type is held by one repository at most: a seed that
-sets the same one of those flags on two repositories is refused. What each type keeps in git is described in
-[Git repositories](../repositories/).
+Several repositories may hold forms, workflows and inventories. Every other type is held by one repository at most: a seed that sets the same one of those flags on two repositories is refused. What each type keeps in git is described in [Git repositories](../repositories/).
 
-`use_for_config` is deprecated since 7.8.0 and removed in 8. It is still read, as `use_for_roles`, `use_for_categories` and
-`use_for_constants`, with a warning in the server log. When several repositories declare it, the one that holds those three already
-keeps them (else the first one in the file), and the others get none. Declare the three flags instead.
+`use_for_config` is deprecated since 7.8.0 and removed in 8. It is still read, as `use_for_roles`, `use_for_categories` and `use_for_constants`, with a warning in the server log. When several repositories declare it, the one that holds those three already keeps them (else the first one in the file), and the others get none. Declare the three flags instead.
 
 ---
 
 ## Mail
 
-Mail goes through the mail channels of `notifications:` (see [Mail](../notification-channels/mail.html)). The keys
-`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password` and `mail_from` under `settings:` are deprecated
-since 7.6.0 and removed in 8.0.0. They still work and log a warning once: the seed makes them a mail channel named `default`,
-with an smtp credential `mail-login` when there is a `mail_username`, or its own server for a relay. Declare the mail channel and
-its credential yourself instead, as `mail` and `smtp-login` in the file above.
+Mail goes through the mail channels of `notifications:` (see [Mail](../notification-channels/mail.html)). The keys `mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password` and `mail_from` under `settings:` are deprecated since 7.6.0 and removed in 8.0.0. They still work and log a warning once: the seed makes them a mail channel named `default`, with an smtp credential `mail-login` when there is a `mail_username`, or its own server for a relay. Declare the mail channel and its credential yourself instead, as `mail` and `smtp-login` in the file above.
 
 ---
 
@@ -393,22 +360,15 @@ The `chat_assistant` section (`chat` before 7.8.0) sets the chat assistant's mod
 * `ollama`
 * `custom` : any other OpenAI-compatible endpoint
 
-Like `ldap`, the `chat_assistant` section is a single row, so every field is required except the optional
-ones; an optional field that is omitted is left unchanged.
+Like `ldap`, the `chat_assistant` section is a single row, so every field is required except the optional ones; an optional field that is omitted is left unchanged.
 
-Since 7.8.0 it also takes `credential`, an api credential of the credentials section whose password is the key, instead of the
-`api_key` (declare `api_key: ""` then). The chat assistant also needs `ENABLE_CHAT=1`, which the seed does not set; see the
-[Chat assistant](../chat/) page.
+Since 7.8.0 it also takes `credential`, an api credential of the credentials section whose password is the key, instead of the `api_key` (declare `api_key: ""` then). The chat assistant also needs `ENABLE_CHAT=1`, which the seed does not set; see the [Chat assistant](../chat/) page.
 
 ---
 
 ## Users and groups
 
-Since 7.8.0 the `groups` and `users` sections declare local groups and users. They are made or changed at each apply, never deleted,
-and they stay editable in the app (see [Users and groups](../users-and-groups.html)).
-
-A group item has a `name`, an optional `description` and its members in `users`: the usernames of local users. A user's item says
-nothing of its groups, so a group lists its members in one place. The seed applies the groups before the users.
+Since 7.8.0 the `groups` and `users` sections declare local groups and users. They are made or changed at each apply, never deleted, and they stay editable in the app (see [Users and groups](../users-and-groups.html)). A group item has a `name`, an optional `description` and its members in `users`: the usernames of local users. A user's item says nothing of its groups, so a group lists its members in one place. The seed applies the groups before the users.
 
 A user item has a `username` and a `type`:
 
@@ -417,9 +377,7 @@ A user item has a `username` and a `type`:
 | `local` (the default) | `email`, `description`, `blocked`, and `password` as an `${ENV}` reference, as every secret of the seed |
 | `ldap`, `entraid`, `oidc` | Only `description` and `blocked`: the rest comes from its directory at each sign-in |
 
-A new local user takes the groups of the seed that list it, so give it at least one. Without a `password` it cannot sign in until an
-admin sets one in the app. A directory user is made before it ever signs in, so a leaver is blocked before they try. The built-in
-admin is never declared: it stays the way back in.
+A new local user takes the groups of the seed that list it, so give it at least one. Without a `password` it cannot sign in until an admin sets one in the app. A directory user is made before it ever signs in, so a leaver is blocked before they try. The built-in admin is never declared: it stays the way back in.
 
 ---
 
@@ -438,16 +396,12 @@ Since 7.8.0 the seed also declares settings the app has one of, each section in 
 | `announcements` | **Settings > Appearance > Announcements** | Items with `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Settings > Access > Disclaimer** | Items with `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 
-Every key is optional: what a section leaves out stays as the app has it. The logo and the icon are checked as an upload is (an image,
-at most 900 KB for the logo and 256 KB for the icon).
+Every key is optional: what a section leaves out stays as the app has it. The logo and the icon are checked as an upload is (an image, at most 900 KB for the logo and 256 KB for the icon).
 
-The keys of `mcp` are the environment variables of the [MCP server](../mcp/) in lower case. A variable that the real environment
-sets keeps the environment's value: the server log says so, and the start goes on.
+The keys of `mcp` are the environment variables of the [MCP server](../mcp/) in lower case. A variable that the real environment sets keeps the environment's value: the server log says so, and the start goes on.
 
-`ssh` holds the app's private key, as an `${ENV}` reference (its public key is made from it), and the servers the app trusts, one
-known_hosts line each (the hosts, the key type and the key). It is applied at each start.
+`ssh` holds the app's private key, as an `${ENV}` reference (its public key is made from it), and the servers the app trusts, one known_hosts line each (the hosts, the key type and the key). It is applied at each start.
 
-An announcement whose `end_at` is past is left out. A disclaimer `version` is a number, one at most is `enabled`, and a changed text
-corrects that version; with `ask_again: true` everyone who accepted it is asked again.
+An announcement whose `end_at` is past is left out. A disclaimer `version` is a number, one at most is `enabled`, and a changed text corrects that version; with `ask_again: true` everyone who accepted it is asked again.
 
 How far the seed owns each of these is on [Managed objects](managed-objects.html#settings-the-seed-declares).

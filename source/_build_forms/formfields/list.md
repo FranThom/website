@@ -243,9 +243,7 @@ From 7.6.0 a list names the subform fields that rows it already holds keep as th
     - city
 ```
 
-Editing an existing row shows those fields with a lock, disabled, and the row keeps their values; a new row fills them in like any
-other field, and validation still applies. The property sits on the list, not on the subform, so one subform can be read only in one
-list and editable in another. It replaces the `readonlyColumns` of the old `table` field.
+Editing an existing row shows those fields with a lock, disabled, and the row keeps their values; a new row fills them in like any other field, and validation still applies. The property sits on the list, not on the subform, so one subform can be read only in one list and editable in another. It replaces the `readonlyColumns` of the old `table` field.
 
 ### Pre-populating rows
 
@@ -303,8 +301,7 @@ Rows loaded from a database query:
   query: SELECT hostname, role FROM servers WHERE active = 1
 ```
 
-`dbConfig` names a [database](../databases.html) of **Connections > Databases** (from 7.5.0), or else a credential of type database,
-as before (see [Databases in forms](../databases/in-forms.html)).
+`dbConfig` names a [database](../databases.html) of **Connections > Databases** (from 7.5.0), or else a credential of type database, as before (see [Databases in forms](../databases/in-forms.html)).
 
 #### From a local expression (`runLocal`)
 

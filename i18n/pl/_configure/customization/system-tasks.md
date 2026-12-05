@@ -3,7 +3,7 @@ layout: default
 title: Procesy systemowe
 parent: Zmienne środowiskowe
 nav_order: 8
-translated_from: d1175bbf1e4ddf30ab78994ed53cc74fc975c2e8
+translated_from: a20f463f5518c7d02d9662d9b4aea81a032756b5
 ---
 
 # Procesy systemowe
@@ -31,10 +31,7 @@ JOB_CLEANUP_CRON="30 1 * * *"
 RUNNER_DISPATCH_SECONDS=5
 ```
 
-Zmienna `_CRON` przyjmuje cron z 5 polami (minuta, godzina, dzień, miesiąc i dzień tygodnia) w strefie czasowej serwera,
-[`LOG_TZ`](logging.html#env_LOG_TZ). Karta **Harmonogram** każdego procesu, w **Zadania > System**, zapisuje jego zmienną i od razu
-stosuje ją na każdym węźle, bez restartu. Ponowne wczytanie config seed ma własną,
-[`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), razem ze zmiennymi config seed.
+Zmienna `_CRON` przyjmuje cron z 5 polami (minuta, godzina, dzień, miesiąc i dzień tygodnia) w strefie czasowej serwera, [`LOG_TZ`](logging.html#env_LOG_TZ). Karta **Harmonogram** każdego procesu, w **Zadania > System**, zapisuje jego zmienną i od razu stosuje ją na każdym węźle, bez restartu. Ponowne wczytanie config seed ma własną, [`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), razem ze zmiennymi config seed.
 
 ---
 

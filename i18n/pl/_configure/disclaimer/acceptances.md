@@ -3,7 +3,7 @@ layout: default
 title: Akceptacje
 parent: Zastrzeżenie
 nav_order: 3
-translated_from: 952000db809a111ac98ba2850a5eb8b31e7a96f5
+translated_from: bc92a57370ab6a0f50e770b852d6f61eca6a0725
 ---
 
 # Akceptacje
@@ -35,7 +35,6 @@ Każda akceptacja jest zapisywana dla użytkownika i wersji, a karta **Akceptacj
 
 Od wersji 7.3.0 wybranych użytkowników można poprosić o ponowną akceptację wersji, bez pytania wszystkich.
 
-**Poproś ponownie** w menu wiersza albo na wierszach zaznaczonych na liście usuwa te akceptacje po potwierdzeniu: ci użytkownicy dostają
-zastrzeżenie ponownie przy następnym żądaniu, bez ponownego logowania. Listę można też wyeksportować, jak każdą tabelę.
+**Poproś ponownie** w menu wiersza albo na wierszach zaznaczonych na liście usuwa te akceptacje po potwierdzeniu: ci użytkownicy dostają zastrzeżenie ponownie przy następnym żądaniu, bez ponownego logowania. Listę można też wyeksportować, jak każdą tabelę.
 
 [Dziennik audytu](../production/logs.html#audit-trail) zapisuje też każdą akceptację, każde odrzucenie i każdą zmianę zastrzeżenia.

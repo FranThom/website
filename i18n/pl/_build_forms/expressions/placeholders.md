@@ -3,7 +3,7 @@ layout: default
 title: Symbole zastępcze
 parent: Wyrażenia
 nav_order: 0.5
-translated_from: 5544c0ca0fe71364116c2f176fa945cced931f96
+translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
 ---
 
 # Symbole zastępcze
@@ -21,9 +21,7 @@ Odwołanie do innego pola, stałej lub bieżącego użytkownika przez `$(...)`
 
 Symbol zastępczy to odwołanie zapisane jako `$(reference)`. Zanim tekst, który go zawiera, zostanie użyty, symbol jest zastępowany wartością.
 
-Symbole zastępcze działają we właściwościach pola `expression`, `query` i `default` (obliczanej przy `evalDefault`), a także w `label`,
-`help` i `placeholder`. Pole, które zawiera symbol zastępczy, zależy od pola, które ten symbol wskazuje: czeka, aż tamto pole będzie miało
-wartość, i jest obliczane ponownie przy każdej zmianie tej wartości. W ten sposób buduje się kaskadowe listy rozwijane.
+Symbole zastępcze działają we właściwościach pola `expression`, `query` i `default` (obliczanej przy `evalDefault`), a także w `label`, `help` i `placeholder`. Pole, które zawiera symbol zastępczy, zależy od pola, które ten symbol wskazuje: czeka, aż tamto pole będzie miało wartość, i jest obliczane ponownie przy każdej zmianie tej wartości. W ten sposób buduje się kaskadowe listy rozwijane.
 
 ```yaml
 - name: city
@@ -44,7 +42,7 @@ Symbol zastępczy wskazuje pole formularza albo jedną z poniższych wartości, 
 | Odwołanie | Co zawiera |
 |---|---|
 | `$(field)` | wartość innego pola formularza |
-| `$(name)`, stała | [stała](../config/constants.html) z `config.yaml` albo wartość z `varsFiles` formularza |
+| `$(name)`, stała | [stała](../repositories/constants.html) albo wartość z `varsFiles` formularza |
 | `$(__user__)` | zalogowany użytkownik: `username`, `type`, `groups`, `roles` |
 | `$(__repository__)` | repozytorium, z którego formularz jest czytany (od 7.8.0): jego `name` oraz `path`, jego folder na serwerze |
 | `$(__parent__.field)` | w [podformularzu](../forms/subform.html) (wiersz listy, krok kreatora) wartość formularza nadrzędnego |
@@ -55,10 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Dzięki `__repository__` formularz czyta plik trzymany w swoim repozytorium bez podawania repozytorium ani jego folderu. Jego
-[podformularze](../forms/subform.html) (wiersze listy, kroki wizarda) czytają wartość formularza, a formularz spoza repozytoriów
-(z lokalnego folderu formularzy) czyta puste `name` i `path`. Wyrażenie po stronie serwera bierze ją z formularza wczytanego przez
-serwer, nigdy z przeglądarki. `__user__` i `__repository__` są zarezerwowane: żadne pole formularza nie może mieć takiej nazwy.
+Dzięki `__repository__` formularz czyta plik trzymany w swoim repozytorium bez podawania repozytorium ani jego folderu. Jego [podformularze](../forms/subform.html) (wiersze listy, kroki wizarda) czytają wartość formularza, a formularz spoza repozytoriów (z lokalnego folderu formularzy) czyta puste `name` i `path`. Wyrażenie po stronie serwera bierze ją z formularza wczytanego przez serwer, nigdy z przeglądarki. `__user__` i `__repository__` są zarezerwowane: żadne pole formularza nie może mieć takiej nazwy.
 
 ---
 
@@ -107,17 +102,13 @@ Sposób wstawienia wartości do tekstu zależy od miejsca, w którym stoi symbol
 | w wyrażeniu, wewnątrz dłuższego ciągu | `'$(dir)/vars'` | tekstem, poddanym escapowaniu dla tego ciągu |
 | w zapytaniu, etykiecie, tekście pomocy | `where city='$(city)'` | tekstem |
 
-Pole, którego symboli zastępczych nie da się jeszcze wszystkich rozwiązać, nie jest obliczane; przy `ignoreIncomplete: true` brakująca wartość
-jest wstawiana jako `undefined`.
+Pole, którego symboli zastępczych nie da się jeszcze wszystkich rozwiązać, nie jest obliczane; przy `ignoreIncomplete: true` brakująca wartość jest wstawiana jako `undefined`.
 
 ### Grawisy i `${` w wartości
 
-Od wersji 7.3.0 wartość pola nie może zostać wykonana jako kod, gdy serwer wstawia ją do wyrażenia (wyrażenia zdalne, weryfikacja
-uruchomienia, MCP i czat). Grawis lub `${` w wartości jest zapisywany jako sekwencja unicode (`\u0060`, `\u0024{`), więc pozostaje
-tekstem nawet wewnątrz literału szablonowego. Wyrażenia po stronie serwera w ogóle odrzucają literały szablonowe; do nich używaj `runLocal`.
+Od wersji 7.3.0 wartość pola nie może zostać wykonana jako kod, gdy serwer wstawia ją do wyrażenia (wyrażenia zdalne, weryfikacja uruchomienia, MCP i czat). Grawis lub `${` w wartości jest zapisywany jako sekwencja unicode (`\u0060`, `\u0024{`), więc pozostaje tekstem nawet wewnątrz literału szablonowego. Wyrażenia po stronie serwera w ogóle odrzucają literały szablonowe; do nich używaj `runLocal`.
 
-Wyrażenie `runLocal` obliczane w przeglądarce wstawia wartość tak, jak mówi powyższa tabela, bez tego escapowania, więc nie umieszczaj tam
-symbolu zastępczego wewnątrz literału szablonowego.
+Wyrażenie `runLocal` obliczane w przeglądarce wstawia wartość tak, jak mówi powyższa tabela, bez tego escapowania, więc nie umieszczaj tam symbolu zastępczego wewnątrz literału szablonowego.
 
 ---
 

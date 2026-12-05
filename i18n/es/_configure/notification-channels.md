@@ -5,7 +5,7 @@ nav_order: 10
 has_children: true
 has_toc: false
 permalink: /notification-channels.html
-translated_from: 2ba98629fd821adaae42643b8cc9f3f3293b3172
+translated_from: 86e9b0335b4b828bed2e2841738c4c9f93717a40
 ---
 
 # Canales de notificación
@@ -40,8 +40,7 @@ Para administradores: añade los servidores de correo y los canales de chat a lo
 
 ## Cómo funciona
 
-Un **canal de notificación** es un destino de las notificaciones, que se añade en **Conexiones > Notificaciones**. Cada canal es
-de uno de estos tipos:
+Un **canal de notificación** es un destino de las notificaciones, que se añade en **Conexiones > Notificaciones**. Cada canal es de uno de estos tipos:
 
 | Tipo | Qué envía |
 |---|---|
@@ -51,8 +50,7 @@ de uno de estos tipos:
 | Telegram | Un mensaje de un bot en un chat de Telegram, con un enlace al trabajo. |
 | Webhook | Una petición JSON a cualquier endpoint HTTP, construida a partir de una plantilla. |
 
-Un formulario nombra sus canales en sus [notificaciones](forms/notifications.html) y en su [aprobación](forms/approval.html),
-con `channels:`. Una notificación que no se puede enviar se escribe en el log; nunca hace fallar el trabajo ni la aprobación.
+Un formulario nombra sus canales en sus [notificaciones](forms/notifications.html) y en su [aprobación](forms/approval.html), con `channels:`. Una notificación que no se puede enviar se escribe en el log; nunca hace fallar el trabajo ni la aprobación.
 
 ---
 
@@ -67,18 +65,11 @@ La página de **Conexiones > Notificaciones** lista todos los canales con estas 
 | Tipo | Correo, Slack, Microsoft Teams, Telegram o Webhook. El canal de correo predeterminado muestra una etiqueta **Predeterminado** tras su tipo. |
 | Descripción | Para qué sirve el canal. |
 
-**Añadir canal de notificación** abre un diálogo: **Canal** (nombre y descripción), **Tipo** y después los pasos del tipo
-elegido. El tipo se fija al crear el canal y ya no cambia. Una fila abre la página del canal, con los mismos pasos como
-pestañas tras **Detalles**, y **Enviar prueba**, **Eliminar** y **Guardar** arriba a la derecha. El menú de la fila ofrece
-**Editar**, **Activar** o **Desactivar** (según corresponda), **Usar como predeterminado** (correo), **Enviar prueba** y **Eliminar**.
+**Añadir canal de notificación** abre un diálogo: **Canal** (nombre y descripción), **Tipo** y después los pasos del tipo elegido. El tipo se fija al crear el canal y ya no cambia. Una fila abre la página del canal, con los mismos pasos como pestañas tras **Detalles**, y **Enviar prueba**, **Eliminar** y **Guardar** arriba a la derecha. El menú de la fila ofrece **Editar**, **Activar** o **Desactivar** (según corresponda), **Usar como predeterminado** (correo), **Enviar prueba** y **Eliminar**.
 
-La pestaña **Detalles** de la página de un canal contiene el interruptor **Activado**, que se guarda al momento, y para el correo el interruptor
-**Predeterminado**, que se guarda con **Guardar**.
+La pestaña **Detalles** de la página de un canal contiene el interruptor **Activado**, que se guarda al momento, y para el correo el interruptor **Predeterminado**, que se guarda con **Guardar**.
 
-Un usuario que abre estas páginas con `showConnectionsSettings` pero sin el rol de administrador no puede elegir una credencial que solo
-un administrador puede nombrar, consulta [Quién puede cambiar una credencial](credentials.html#who-may-change-a-credential). Cuando ese usuario cambia
-adónde envía un canal (la url de un webhook o su comprobación del certificado, la dirección de la Bot API de Telegram), el canal pierde la
-credencial que nombraba, salvo que elija una en el mismo cambio.
+Un usuario que abre estas páginas con `showConnectionsSettings` pero sin el rol de administrador no puede elegir una credencial que solo un administrador puede nombrar, consulta [Quién puede cambiar una credencial](credentials.html#who-may-change-a-credential). Cuando ese usuario cambia adónde envía un canal (la url de un webhook o su comprobación del certificado, la dirección de la Bot API de Telegram), el canal pierde la credencial que nombraba, salvo que elija una en el mismo cambio.
 
 Un canal declarado en la [semilla de configuración](seed/) es de solo lectura en esta página, y aun así se puede probar.
 

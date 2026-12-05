@@ -3,7 +3,7 @@ layout: default
 title: Ontwerper en push
 parent: Git-repositories
 nav_order: 4
-translated_from: 7e9abc4fa3458fb142134a1ecbd5b01572b4d4dc
+translated_from: 13e22a4a1089dcf2c81788749b175343b8c4b932
 ---
 
 # Ontwerper en push
@@ -23,22 +23,15 @@ Met een repository die voor formulieren wordt gebruikt, bewerkt de ontwerper de 
 
 | Knop | Wat ze doet |
 |---|---|
-| **Opslaan (lokaal)** | Schrijft de formulieren en `config.yaml` naar de working trees, zonder te committen |
+| **Opslaan (lokaal)** | Schrijft de formulieren, de categorieën en de constanten naar de working trees, zonder te committen |
 | **Opslaan (repository)** | Commit en pusht de opgeslagen wijzigingen; beschikbaar zodra er wijzigingen zijn die nog niet zijn gepusht |
 | **Laden (repository)** | Pullt de formulierenrepositories en laadt de ontwerper opnieuw, na een bevestiging als er niet-opgeslagen wijzigingen zijn |
 
-Formulieren blijven in hun repository; nieuwe wachten, al bruikbaar, in [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) tot je pusht.
-Een formulier dat in een submap is opgeslagen, houdt zijn relatieve pad: `team/deploy.yaml` wordt gepusht naar `team/deploy.yaml` onder de formulierenmap
-van de repository. Een nieuw formulier waarvan het pad daar al bestaat, wordt niet overschreven; het blijft in staging, dus geef het een andere naam.
-Met meerdere formulierenrepositories vragen **Opslaan (repository)** en **Laden (repository)** welke, met als standaard die met `config.yaml`;
-vanaf 7.9.0 vraagt de push het in het dialoogvenster van [Lokale inhoud pushen](#pushing-local-content), met **Alles pushen** naast **Push**.
+Formulieren blijven in hun repository; nieuwe wachten, al bruikbaar, in [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) tot je pusht. Een formulier dat in een submap is opgeslagen, houdt zijn relatieve pad: `team/deploy.yaml` wordt gepusht naar `team/deploy.yaml` onder de formulierenmap van de repository. Een nieuw formulier waarvan het pad daar al bestaat, wordt niet overschreven; het blijft in staging, dus geef het een andere naam. Met meerdere formulierenrepositories vragen **Opslaan (repository)** en **Laden (repository)** welke, met als standaard die met het gecombineerde configuratiebestand van vroeger, anders de eerste; vanaf 7.9.0 vraagt de push het in het dialoogvenster van [Lokale inhoud pushen](#pushing-local-content), met **Alles pushen** naast **Push**.
 
-Een push zet alle wijzigingen klaar, commit ze als `AnsibleForms` met het bericht `Forms sync by <user>`, en doet daarna een fetch, een rebase op
-de remote en een push, met tot vijf nieuwe pogingen. Een rebaseconflict wordt afgebroken en de bestanden met een conflict worden opgesomd;
-los ze op in de remote, of gebruik **Resetten** op de pagina Repositories. **Push** op de pagina Repositories doet hetzelfde.
+Een push zet alle wijzigingen klaar, commit ze als `AnsibleForms` met het bericht `Forms sync by <user>`, en doet daarna een fetch, een rebase op de remote en een push, met tot vijf nieuwe pogingen. Een rebaseconflict wordt afgebroken en de bestanden met een conflict worden opgesomd; los ze op in de remote, of gebruik **Resetten** op de pagina Repositories. **Push** op de pagina Repositories doet hetzelfde.
 
-Wordt één enkele formulierenrepository leeg gekloond, dan kopieert AnsibleForms de lokale `config.yaml` en formulieren naar haar working
-tree, zodat een push (**Opslaan (repository)**, of **Push** op de pagina Repositories) ze publiceert. Meer over de ontwerper staat in [Ontwerper en git](../gui/designer-and-git.html).
+Wordt één enkele formulierenrepository leeg gekloond, dan kopieert AnsibleForms de basisconfiguratie en de formulieren naar haar working tree, zodat een push (**Opslaan (repository)**, of **Push** op de pagina Repositories) ze publiceert. Meer over de ontwerper staat in [Ontwerper en git](../gui/designer-and-git.html).
 
 ---
 
@@ -46,11 +39,7 @@ tree, zodat een push (**Opslaan (repository)**, of **Push** op de pagina Reposit
 
 Vanaf 7.9.0 heeft inhoud die in nog geen repository staat ook een **Push**, die vraagt waar ze heen moet, in hetzelfde dialoogvenster in elke sectie.
 
-Lokale inhoud is een formulier in lokale modus (geen formulierenrepository), de categorieën of de constanten die geen repository bevat, een playbook,
-variabelenbestand of workflowbestand van de lokale mappen, en een [lokale inventaris](../designer/#local-inventories). Eenmaal opgeslagen wordt haar **Push**,
-met de titel **Naar een repository pushen**, oranje. Het opent één dialoogvenster: de repositories van de sectie in een dropdownmenu, en **Nieuwe repository**
-op een eigen regel eronder, dat het dialoogvenster **Nieuw** van de repositories opent met het gebruik van de sectie aangevinkt en de nieuwe kiest zodra ze
-is gekloond. **Pushen** verplaatst de inhoud dan naar de gekozen repository en pusht haar:
+Lokale inhoud is een formulier in lokale modus (geen formulierenrepository), de categorieën of de constanten die geen repository bevat, een playbook, variabelenbestand of workflowbestand van de lokale mappen, en een [lokale inventaris](../designer/#local-inventories). Eenmaal opgeslagen wordt haar **Push**, met de titel **Naar een repository pushen**, oranje. Het opent één dialoogvenster: de repositories van de sectie in een dropdownmenu, en **Nieuwe repository** op een eigen regel eronder, dat het dialoogvenster **Nieuw** van de repositories opent met het gebruik van de sectie aangevinkt en de nieuwe kiest zodra ze is gekloond. **Pushen** verplaatst de inhoud dan naar de gekozen repository en pusht haar:
 
 | Sectie | Wat Push doet |
 |---|---|
@@ -62,6 +51,4 @@ is gekloond. **Pushen** verplaatst de inhoud dan naar de gekozen repository en p
 
 Een bestand houdt zijn pad in de repository. Heeft de repository al een bestand op een pad dat wordt verplaatst, dan wordt de verplaatsing geweigerd en verhuist er niets.
 
-**Nieuwe repository** vraagt toegang tot **Instellingen > Repositories**; zonder die toegang biedt het dropdownmenu de bestaande repositories, en
-als er geen zijn, zegt het dialoogvenster `No repository yet: an admin adds one in Settings > Repositories.` Inhoud die al in een repository staat, houdt haar
-**Push** met één klik, die niets vraagt.
+**Nieuwe repository** vraagt toegang tot **Instellingen > Repositories**; zonder die toegang biedt het dropdownmenu de bestaande repositories, en als er geen zijn, zegt het dialoogvenster `No repository yet: an admin adds one in Settings > Repositories.` Inhoud die al in een repository staat, houdt haar **Push** met één klik, die niets vraagt.

@@ -16,8 +16,7 @@ Upgrade an installation made with the Helm chart
 
 ---
 
-Each chart version deploys one AnsibleForms release. An upgrade installs a newer chart version with your existing values;
-the data on the persistent volumes is preserved. An upgrade that changes nothing leaves the pods untouched.
+Each chart version deploys one AnsibleForms release. An upgrade installs a newer chart version with your existing values; the data on the persistent volumes is preserved. An upgrade that changes nothing leaves the pods untouched.
 
 ---
 
@@ -30,43 +29,34 @@ Prepare the upgrade so that you can go back if something goes wrong:
 * **Moving to a new major version?** Follow [Upgrading to v7](../upgrade-7.html) first.
 * **Read the chart's [changelog](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md)** for changes to the values.
 * **With generated credentials** (`secrets.generate`), back up the `<release>-secrets` Secret: `ENCRYPTION_SECRET` cannot be recovered.
-* **Coming from 7.2?** The RTE in the server pod changes mode: see [From 7.2 to 7.3](#from-72-to-73).
-* **Coming from 7.8?** The RTE runs each job in a pod of its own: see [From 7.8 to 7.9](#from-78-to-79).
+* **Coming from 7.2?** The runner in the server pod changes mode: see [From 7.2 to 7.3](#from-72-to-73).
+* **Coming from 7.8?** The runner runs each job in a pod of its own: see [From 7.8 to 7.9](#from-78-to-79).
 
 ---
 
 ## From 7.2 to 7.3
 
-Chart 7.3.0 moves the RTE next to the app out of database mode, deprecated in 7.3.0 and removed in 8.0.0. The app dials it on
-`127.0.0.1` and keeps one WebSocket open (`RTE_MODE=inbound`, see [Modes](../rte/modes.html)):
+Chart 7.3.0 moves the runner next to the app, the Node runner until chart 7.9.0, out of database mode, deprecated in 7.3.0 and removed in 8.0.0. The app dials it on `127.0.0.1` and keeps one WebSocket open (`RTE_MODE=inbound`, see [Modes](../rte/modes.html)):
 
-* The RTE container no longer gets `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` or `RTE_URL`, and takes the job's files from
-  the shared volume (`RTE_FILES=local`)
-* The chart's config seed declares an RTE credential with the token and the address, and the runner, `rte_mode: inbound`, that signs
-  in with it. With the chart's seed, nothing is to do
-* With `containers.rte.seedRunner: false`, or a config seed of your own (`CONFIG_SEED_PATH`), the RTE no longer adds itself as a runner.
-  Declare it yourself, in your seed or under **Connections → Runners**: an RTE credential with `http://127.0.0.1:<port>` and the token,
-  and a runner of type RTE with `rte_mode: inbound` that names it. The notes Helm prints after the upgrade show how
+* The `rte` container no longer gets `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` or `RTE_URL`, and takes the job's files from the shared volume (`RTE_FILES=local`)
+* The chart's config seed declares an AnsibleForms credential with the token and the address, and the runner, `rte_mode: inbound`, that signs in with it. With the chart's seed, nothing is to do
+* With `containers.rte.seedRunner: false`, or a config seed of your own (`CONFIG_SEED_PATH`), the runner no longer adds itself. Declare it yourself, in your seed or under **Connections → Runners**: an AnsibleForms credential with `http://127.0.0.1:<port>` and the token, and a runner of type AnsibleForms with `rte_mode: inbound` that names it. The notes Helm prints after the upgrade show how
 
-The chart also installs a Runner on its own since 7.3.0, with `runner.enabled` (see
-[A Runner on Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
+The chart also installs a runner on its own since 7.3.0, with `runner.enabled` (see [A Runner on Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
 
 ---
 
 ## From 7.8 to 7.9
 
-Chart 7.9.0 runs the RTE as the [RTE Runner](../rte/runner/) in Go, each job in a pod of its own (see
-[Choose the RTE image](../installation/kubernetes.html#4-choose-the-rte-image)):
+Chart 7.9.0 runs the [Runner](../rte/runner/) in Go in place of the Node runner, each job in a pod of its own (see [Choose the RTE image](../installation/kubernetes.html#4-choose-the-rte-image)):
 
 * A playbook's files on the shared volume go in its repository or in `containers.rte.podPerJob.mounts`
-* `containers.rte.podPerJob.enabled: false` keeps the Node RTE, every job in its container as before
+* `containers.rte.podPerJob.enabled: false` keeps the Node runner, every job in its container as before
 * `keepOnUninstall` keeps the volumes and the keys on `helm uninstall`, see [Uninstalling](../installation/kubernetes.html#uninstalling)
 
 ### Playbooks that use roles or collections from the volume
 
-On Docker every job gets the volume's shared roles and collections, at `/etc/ansible/roles` and `/etc/ansible/collections`. On
-Kubernetes a job's pod mounts only what [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image)
-lists, so a playbook using them fails.
+On Docker every job gets the volume's shared roles and collections, at `/etc/ansible/roles` and `/etc/ansible/collections`. On Kubernetes a job's pod mounts only what [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image) lists, so a playbook using them fails.
 
 Mount both into every job's pod, read-only, in your values file:
 
@@ -75,7 +65,7 @@ containers:
   rte:
     podPerJob:
       mounts:
-        - path: /app/dist/persistent/ansible/roles          # in the RTE container
+        - path: /app/dist/persistent/ansible/roles          # in the rte container
           mountPath: /etc/ansible/roles                     # in each job's pod
         - path: /app/dist/persistent/ansible/collections
           mountPath: /etc/ansible/collections
@@ -120,8 +110,7 @@ kubectl -n ansibleforms get pods -w
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-In AnsibleForms, **Help → About** shows the version that is running, and **Settings → Status** shows the health of the
-database, the schema and the other systems AnsibleForms depends on.
+In AnsibleForms, **Help → About** shows the version that is running, and **Settings → Status** shows the health of the database, the schema and the other systems AnsibleForms depends on.
 
 ---
 

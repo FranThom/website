@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
+translated_from: 106ffba0b5b344a65d3db65b4441679e372d310e
 ---
 
 # Trabajos
@@ -24,9 +24,7 @@ Para todos los que lanzan formularios: qué es un trabajo, dónde encontrarlo y 
 
 ## Qué es un trabajo
 
-Un trabajo es una ejecución de un formulario: AnsibleForms lo registra con su estado, sus extravars y su salida en cuanto se envía el formulario.
-
-Cada trabajo guarda:
+Un trabajo es una ejecución de un formulario: AnsibleForms lo registra con su estado, sus extravars y su salida en cuanto se envía el formulario. Cada trabajo guarda:
 
 * el **formulario** que ejecutó y el **usuario** que lo lanzó (con el tipo de usuario, como `local` o `ldap`);
 * su **tipo de trabajo** y su **estado**, y su **hora de inicio** y **hora de finalización**;
@@ -40,8 +38,7 @@ Los mismos trabajos se pueden lanzar, seguir y gestionar a través de la [API RE
 
 ## La página Trabajos
 
-El enlace **Trabajos** de la cabecera abre la lista de todos los trabajos, los más recientes primero (`/jobs/all`). La página y su enlace se muestran a los usuarios
-cuyo rol activa la [opción de rol](../config/roles.html#role-options) `showJobs`.
+El enlace **Trabajos** de la cabecera abre la lista de todos los trabajos, los más recientes primero (`/jobs/all`). La página y su enlace se muestran a los usuarios cuyo rol activa la [opción de rol](../repositories/roles.html#role-options) `showJobs`.
 
 ![La lista de trabajos](../assets/screenshots/job-log.jpg)
 
@@ -65,23 +62,16 @@ El menú no tiene una entrada para todos los trabajos: el enlace **Trabajos** de
 
 Encima de la tabla, en la línea del título:
 
-* el **cuadro de búsqueda** conserva los trabajos cuyas columnas visibles contienen el texto (sin distinguir mayúsculas), o alguno de cuyos pasos lo tiene como id
-  o destino;
+* el **cuadro de búsqueda** conserva los trabajos cuyas columnas visibles contienen el texto (sin distinguir mayúsculas), o alguno de cuyos pasos lo tiene como id o destino;
 * **Eliminar** (con el número de trabajos marcados) elimina a la vez los trabajos marcados en la primera columna;
-* **Columnas** muestra u oculta las columnas `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` y `user`;
-  la duración de un trabajo en ejecución va aumentando;
+* **Columnas** muestra u oculta las columnas `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` y `user`; la duración de un trabajo en ejecución va aumentando;
 * **Actualizar** recarga la lista.
 
-La lista carga los trabajos más recientes, tantos como indique el ajuste [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE)
-(**Configuración > Sistema > General**, pestaña **Trabajos**, `1000` por defecto); sus páginas, la búsqueda y los filtros abarcan esos trabajos.
+La lista carga los trabajos más recientes, tantos como indique el ajuste [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Configuración > Sistema > General**, pestaña **Trabajos**, `1000` por defecto); sus páginas, la búsqueda y los filtros abarcan esos trabajos.
 
-Cada columna se puede ordenar y tiene su propio campo de filtro. Un trabajo multistep tiene una flecha justo antes de su `form` que despliega
-sus pasos; un clic en el resto de la fila abre el trabajo.
+Cada columna se puede ordenar y tiene su propio campo de filtro. Un trabajo multistep tiene una flecha justo antes de su `form` que despliega sus pasos; un clic en el resto de la fila abre el trabajo.
 
-La campana de la cabecera cuenta los trabajos que esperan tu aprobación y abre la lista en **Esperando aprobación**. Para los usuarios que pueden ver
-los runners, cuenta también los [runners pendientes de aprobación](../runners/registration.html#approving-an-rte), RTE que pidieron unirse,
-y abre **Conexiones > Runners** cuando solo esperan runners. Si esperan ambos, abre un menú, **Trabajos pendientes de aprobación** y
-**Runners pendientes de aprobación**, cada uno con su contador.
+La campana de la cabecera cuenta los trabajos que esperan tu aprobación y abre la lista en **Esperando aprobación**. Para los usuarios que pueden ver los runners, cuenta también los [runners pendientes de aprobación](../runners/list.html#approving-a-runner), runners que pidieron unirse, y abre **Conexiones > Runners** cuando solo esperan runners. Si esperan ambos, abre un menú, **Trabajos pendientes de aprobación** y **Runners pendientes de aprobación**, cada uno con su contador.
 
 ---
 
@@ -96,9 +86,7 @@ Los trabajos que ve un usuario dependen de sus roles:
 | Opción de rol `manageAllJobs` (desde 7.3.0) | Todos los trabajos, y puede abortarlos, eliminarlos y relanzarlos |
 | Cualquier otro usuario | Sus propios trabajos, y los trabajos que esperan una aprobación que nombra uno de sus roles |
 
-Hasta 7.2, cualquier usuario podía abrir cualquier trabajo pendiente de aprobación, incluidas sus extravars y su salida; desde 7.3.0 solo pueden su propietario y sus
-aprobadores. Ver un trabajo no da todas las acciones sobre él: abortar, eliminar y relanzar el trabajo de otro usuario requiere ser administrador o tener
-`manageAllJobs`, y `showAllJobLogs` solo muestra los trabajos. Eliminar también requiere `allowJobDeletion`, y relanzar `allowJobRelaunch`.
+Hasta 7.2, cualquier usuario podía abrir cualquier trabajo pendiente de aprobación, incluidas sus extravars y su salida; desde 7.3.0 solo pueden su propietario y sus aprobadores. Ver un trabajo no da todas las acciones sobre él: abortar, eliminar y relanzar el trabajo de otro usuario requiere ser administrador o tener `manageAllJobs`, y `showAllJobLogs` solo muestra los trabajos. Eliminar también requiere `allowJobDeletion`, y relanzar `allowJobRelaunch`.
 
 ---
 

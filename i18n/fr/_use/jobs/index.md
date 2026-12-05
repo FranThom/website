@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
+translated_from: 106ffba0b5b344a65d3db65b4441679e372d310e
 ---
 
 # Jobs
@@ -24,9 +24,7 @@ Pour tous ceux qui lancent des formulaires : ce qu'est un job, où le trouver, e
 
 ## Qu'est-ce qu'un job
 
-Un job est une exécution d'un formulaire : AnsibleForms l'enregistre avec son statut, ses extravars et sa sortie dès que le formulaire est soumis.
-
-Chaque job conserve :
+Un job est une exécution d'un formulaire : AnsibleForms l'enregistre avec son statut, ses extravars et sa sortie dès que le formulaire est soumis. Chaque job conserve :
 
 * le **formulaire** qu'il a exécuté et l'**utilisateur** qui l'a lancé (avec le type d'utilisateur, comme `local` ou `ldap`) ;
 * son **type de job** et son **statut**, ainsi que son **heure de début** et son **heure de fin** ;
@@ -40,8 +38,7 @@ Les mêmes jobs peuvent être lancés, suivis et gérés via l'[API REST](../api
 
 ## La page Jobs
 
-Le lien **Jobs** de l'en-tête ouvre la liste de tous les jobs, du plus récent au plus ancien (`/jobs/all`). La page et son lien sont affichés aux utilisateurs
-dont le rôle définit l'[option de rôle](../config/roles.html#role-options) `showJobs`.
+Le lien **Jobs** de l'en-tête ouvre la liste de tous les jobs, du plus récent au plus ancien (`/jobs/all`). La page et son lien sont affichés aux utilisateurs dont le rôle définit l'[option de rôle](../repositories/roles.html#role-options) `showJobs`.
 
 ![La liste des jobs](../assets/screenshots/job-log.jpg)
 
@@ -65,23 +62,16 @@ Le menu n'a pas d'entrée pour tous les jobs : le lien **Jobs** de l'en-tête le
 
 Au-dessus du tableau, sur la ligne de titre :
 
-* la **zone de recherche** garde les jobs dont les colonnes affichées contiennent le texte (sans tenir compte de la casse), ou dont l'une des étapes l'a comme id
-  ou comme cible ;
+* la **zone de recherche** garde les jobs dont les colonnes affichées contiennent le texte (sans tenir compte de la casse), ou dont l'une des étapes l'a comme id ou comme cible ;
 * **Supprimer** (avec le nombre de jobs cochés) supprime ensemble les jobs cochés dans la première colonne ;
-* **Colonnes** affiche ou masque les colonnes `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` et `user` ;
-  la durée d'un job en cours s'incrémente ;
+* **Colonnes** affiche ou masque les colonnes `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` et `user` ; la durée d'un job en cours s'incrémente ;
 * **Actualiser** recharge la liste.
 
-La liste charge les jobs les plus récents, autant que l'indique le réglage [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE)
-(**Paramètres > Système > Général**, onglet **Jobs**, `1000` par défaut) ; ses pages, sa recherche et ses filtres portent sur ces jobs.
+La liste charge les jobs les plus récents, autant que l'indique le réglage [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Paramètres > Système > Général**, onglet **Jobs**, `1000` par défaut) ; ses pages, sa recherche et ses filtres portent sur ces jobs.
 
-Chaque colonne peut être triée et a son propre champ de filtre. Un job multistep a une flèche juste avant son `form` qui déplie
-ses étapes ; un clic sur le reste d'une ligne ouvre le job.
+Chaque colonne peut être triée et a son propre champ de filtre. Un job multistep a une flèche juste avant son `form` qui déplie ses étapes ; un clic sur le reste d'une ligne ouvre le job.
 
-La cloche de l'en-tête compte les jobs qui attendent votre approbation et ouvre la liste sur **En attente d'approbation**. Pour les utilisateurs qui peuvent voir
-les runners, elle compte aussi les [runners en attente d'approbation](../runners/registration.html#approving-an-rte), des RTE qui ont demandé à rejoindre l'instance,
-et ouvre **Connexions > Runners** quand seuls des runners attendent. Quand les deux attendent, elle ouvre un menu, **Jobs en attente d'approbation** et
-**Runners en attente d'approbation**, chacun avec son compteur.
+La cloche de l'en-tête compte les jobs qui attendent votre approbation et ouvre la liste sur **En attente d'approbation**. Pour les utilisateurs qui peuvent voir les runners, elle compte aussi les [runners en attente d'approbation](../runners/list.html#approving-a-runner), des runners qui ont demandé à rejoindre l'instance, et ouvre **Connexions > Runners** quand seuls des runners attendent. Quand les deux attendent, elle ouvre un menu, **Jobs en attente d'approbation** et **Runners en attente d'approbation**, chacun avec son compteur.
 
 ---
 
@@ -96,9 +86,7 @@ Les jobs qu'un utilisateur voit dépendent de ses rôles :
 | Option de rôle `manageAllJobs` (depuis la 7.3.0) | Tous les jobs, et peut les arrêter, les supprimer et les relancer |
 | Tout autre utilisateur | Ses propres jobs, et les jobs en attente d'une approbation qui nomme l'un de ses rôles |
 
-Jusqu'à la 7.2, tout utilisateur pouvait ouvrir n'importe quel job en attente d'approbation, extravars et sortie comprises ; depuis la 7.3.0, seuls son propriétaire et ses
-approbateurs le peuvent. Voir un job ne donne pas droit à toutes les actions sur lui : arrêter, supprimer et relancer le job d'un autre utilisateur demande d'être admin ou
-d'avoir `manageAllJobs`, et `showAllJobLogs` ne fait qu'afficher les jobs. Supprimer demande aussi `allowJobDeletion`, et relancer `allowJobRelaunch`.
+Jusqu'à la 7.2, tout utilisateur pouvait ouvrir n'importe quel job en attente d'approbation, extravars et sortie comprises ; depuis la 7.3.0, seuls son propriétaire et ses approbateurs le peuvent. Voir un job ne donne pas droit à toutes les actions sur lui : arrêter, supprimer et relancer le job d'un autre utilisateur demande d'être admin ou d'avoir `manageAllJobs`, et `showAllJobLogs` ne fait qu'afficher les jobs. Supprimer demande aussi `allowJobDeletion`, et relancer `allowJobRelaunch`.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: HashiCorp Vault
 parent: Magatzems de secrets
 nav_order: 1
-translated_from: 1134189481b234cb2b18edbabd74427e37d2f43c
+translated_from: a50a6b9ec3736013b63a88cdc8523555c39c6d98
 ---
 
 # HashiCorp Vault
@@ -28,8 +28,7 @@ A més dels [camps que té tot magatzem](./#adding-a-store), un magatzem HashiCo
 | Versió de KV | `2` (predeterminat) o `1`. |
 | Punt de muntatge predeterminat | Es fa servir per a una referència sense barra, p. ex. `myapp` passa a ser `secret/data/myapp`. |
 
-La referència del secret és el camí, p. ex. `secret/myapp/prod`. Per a KV v2 el segment `/data/`
-s'insereix quan no el poses.
+La referència del secret és el camí, p. ex. `secret/myapp/prod`. Per a KV v2 el segment `/data/` s'insereix quan no el poses.
 
 ---
 
@@ -44,8 +43,7 @@ Activa **Permet l'escriptura** a les **Opcions** del magatzem, i indica on pot e
 | Permet l'escriptura | Permet que una credencial escrigui el seu usuari i contrasenya en aquest magatzem en **Desar**. Desactivat per defecte. |
 | Prefix d'escriptura | El camí on, o sota el qual, s'escriuen les credencials, p. ex. `secret/ansibleforms`. Un muntatge sol, p. ex. `secret`, permet tot el muntatge. Obligatori amb l'escriptura activada. |
 
-El secret s'escriu com a `username` i `password`, a KV v2 o v1 segons la **Versió KV** del magatzem. El testimoni necessita les capacitats
-read, create i update sota el prefix; read comprova si ja hi ha un secret. Per a KV v2 i el prefix `secret/ansibleforms`:
+El secret s'escriu com a `username` i `password`, a KV v2 o v1 segons la **Versió KV** del magatzem. El testimoni necessita les capacitats read, create i update sota el prefix; read comprova si ja hi ha un secret. Per a KV v2 i el prefix `secret/ansibleforms`:
 
 ```hcl
 path "secret/data/ansibleforms/*" {
@@ -59,9 +57,7 @@ El camí d'un motor de secrets dinàmics, p. ex. `database/creds/readonly`, no s
 
 ## Credencials dinàmiques de base de dades
 
-Una referència de la forma `<mount>/creds/<role>`, p. ex. `database/creds/readonly`, llegeix d'un
-motor de secrets dinàmics com el motor de bases de dades de Vault. Vault crea llavors un compte de base de dades
-nou per a cada lectura, vàlid durant el lease.
+Una referència de la forma `<mount>/creds/<role>`, p. ex. `database/creds/readonly`, llegeix d'un motor de secrets dinàmics com el motor de bases de dades de Vault. Vault crea llavors un compte de base de dades nou per a cada lectura, vàlid durant el lease.
 
 - Un compte es reutilitza durant el 80% del seu lease, no durant el temps de memòria cau; amb memòria cau `0`, cada consulta en llegeix un de nou.
 - Vault només retorna un usuari i una contrasenya: posa la resta de la connexió a la fila de la credencial.

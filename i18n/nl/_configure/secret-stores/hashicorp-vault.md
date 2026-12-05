@@ -3,7 +3,7 @@ layout: default
 title: HashiCorp Vault
 parent: Secret stores
 nav_order: 1
-translated_from: 1134189481b234cb2b18edbabd74427e37d2f43c
+translated_from: a50a6b9ec3736013b63a88cdc8523555c39c6d98
 ---
 
 # HashiCorp Vault
@@ -28,8 +28,7 @@ Naast de [velden die elke store heeft](./#adding-a-store) heeft een HashiCorp Va
 | KV versie | `2` (standaard) of `1`. |
 | Standaard mount | Gebruikt voor een verwijzing zonder slash, bijv. `myapp` wordt `secret/data/myapp`. |
 
-De secret reference is het pad, bijv. `secret/myapp/prod`. Voor KV v2 wordt het segment `/data/`
-ingevoegd als je het weglaat.
+De secret reference is het pad, bijv. `secret/myapp/prod`. Voor KV v2 wordt het segment `/data/` ingevoegd als je het weglaat.
 
 ---
 
@@ -44,8 +43,7 @@ Zet **Schrijven toestaan** aan in de **Opties** van de kluis, en geef aan waar z
 | Schrijven toestaan | Laat een referentie bij **Opslaan** haar gebruiker en wachtwoord naar deze kluis schrijven. Standaard uit. |
 | Schrijfprefix | Het pad waarop of waaronder referenties worden geschreven, bv. `secret/ansibleforms`. Alleen een mount, bv. `secret`, staat de hele mount toe. Verplicht als schrijven aan staat. |
 
-Het geheim wordt geschreven als `username` en `password`, in KV v2 of v1 zoals de **KV-versie** van de kluis aangeeft. Het token heeft de rechten
-read, create en update onder het prefix nodig; read controleert of er al een geheim staat. Voor KV v2 en het prefix `secret/ansibleforms`:
+Het geheim wordt geschreven als `username` en `password`, in KV v2 of v1 zoals de **KV-versie** van de kluis aangeeft. Het token heeft de rechten read, create en update onder het prefix nodig; read controleert of er al een geheim staat. Voor KV v2 en het prefix `secret/ansibleforms`:
 
 ```hcl
 path "secret/data/ansibleforms/*" {
@@ -59,9 +57,7 @@ Het pad van een engine voor dynamische geheimen, bv. `database/creds/readonly`, 
 
 ## Dynamische databasereferenties
 
-Een verwijzing van de vorm `<mount>/creds/<role>`, bijv. `database/creds/readonly`, leest uit een
-dynamische secrets engine zoals de database engine van Vault. Vault maakt dan bij elke leesactie een nieuw
-databaseaccount aan, geldig zolang de lease duurt.
+Een verwijzing van de vorm `<mount>/creds/<role>`, bijv. `database/creds/readonly`, leest uit een dynamische secrets engine zoals de database engine van Vault. Vault maakt dan bij elke leesactie een nieuw databaseaccount aan, geldig zolang de lease duurt.
 
 - Een account wordt hergebruikt gedurende 80% van zijn lease, niet de cachetijd; met cache `0` leest elke query een nieuw account.
 - Vault geeft alleen een gebruiker en wachtwoord terug: zet de rest van de verbinding in de referentierij.

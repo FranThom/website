@@ -2,7 +2,7 @@
 layout: default
 title: Zgłaszanie podatności
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 0ca41296736e956670a0c3e5fbdc536141f44c3f
 ---
 
 # Zgłaszanie podatności
@@ -21,9 +21,7 @@ Jak prywatnie zgłosić problem z bezpieczeństwem i co dzieje się potem
 AnsibleForms przechowuje poświadczenia i tokeny vault, więc nigdy nie zgłaszaj problemu z bezpieczeństwem w publicznym issue:
 
 1. Otwórz **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: prywatny biuletyn widoczny tylko dla maintainerów.
-2. Jeśli ta strona nie jest dla ciebie dostępna, otwórz zwykłe issue, w którym napiszesz tylko, że masz zgłoszenie dotyczące bezpieczeństwa, i poprosisz
-   o prywatny kanał: bez szczegółów, bez sposobu odtworzenia, bez numerów wersji. Maintainer otworzy prywatny biuletyn i
-   zaprosi cię do niego.
+2. Jeśli ta strona nie jest dla ciebie dostępna, otwórz zwykłe issue, w którym napiszesz tylko, że masz zgłoszenie dotyczące bezpieczeństwa, i poprosisz o prywatny kanał: bez szczegółów, bez sposobu odtworzenia, bez numerów wersji. Maintainer otworzy prywatny biuletyn i zaprosi cię do niego.
 
 Pełna polityka to [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) repozytorium.
 
@@ -36,7 +34,7 @@ Im więcej z tych informacji zawiera zgłoszenie, tym szybciej problem zostanie 
 * Co zyskuje atakujący: dane innego użytkownika, playbook, którego nie może uruchamiać, hosta lub uprawnienia administratora.
 * Wersję i sposób wdrożenia: Docker, Kubernetes lub instalacja natywna.
 * Sposób odtworzenia lub żądanie, które wywołuje problem.
-* Czy wymaga zalogowanego użytkownika i z jakimi [opcjami ról](../config/roles.html).
+* Czy wymaga zalogowanego użytkownika i z jakimi [opcjami ról](../repositories/roles.html).
 
 ---
 

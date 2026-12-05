@@ -3,7 +3,7 @@ layout: default
 title: Logo
 parent: Aspetto
 nav_order: 3
-translated_from: 758fef67f2f704714e58065380b77f000000317f
+translated_from: 8628cf063f31188cd96373a324e3e55323e02fa5
 ---
 
 # Logo
@@ -20,5 +20,4 @@ Il tuo logo nell'intestazione
 | File più grande | 900 KB |
 | Dimensione nell'intestazione | Al massimo 200 × 33 px, mantenendo le proporzioni |
 
-Scegli un file in **Nuovo logo** per vederne l'anteprima, poi fai clic su **Carica**. **Logo attuale** mostra il logo in uso e la dimensione
-con cui lo mostra l'intestazione. **Rimuovi logo personalizzato** ripristina il logo predefinito, che segue il tema.
+Scegli un file in **Nuovo logo** per vederne l'anteprima, poi fai clic su **Carica**. **Logo attuale** mostra il logo in uso e la dimensione con cui lo mostra l'intestazione. **Rimuovi logo personalizzato** ripristina il logo predefinito, che segue il tema.

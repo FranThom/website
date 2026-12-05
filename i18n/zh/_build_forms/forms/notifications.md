@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 通知
-parent: 表单
+parent: "表单类型"
 nav_order: 9
-translated_from: cdd8855e144abc9154af9c3a32871667ed30fe5d
+translated_from: 67dce06ee363bad38c9438ad736529d2167b5e6a
 ---
 
 # 通知
@@ -16,11 +16,8 @@ translated_from: cdd8855e144abc9154af9c3a32871667ed30fe5d
 
 表单的 `notifications` 规定了谁会收到其作业的消息，以及何时收到：
 
-- **谁**： `recipients` ，即邮件地址；以及 `channels` ，即
-  [通知通道](../notification-channels.html)的名称（邮件、Slack、Microsoft Teams、Telegram、webhook）。两者
-  至少需要其一。
-- **何时**： `onStatus` ，在作业结束时（ `success` 、 `failed` 、 `aborted` 、 `warning` （即[需要关注](../jobs/statuses.html#a-job-that-needs-attention)的作业）或 `any` ）；以及 `onEvent` ，在
-  作业发生某些事情时（ `launch` 、 `relaunch` 、 `delete` 、 `approve` 、 `reject` 或 `any` ）。
+- **谁**： `recipients` ，即邮件地址；以及 `channels` ，即 [通知通道](../notification-channels.html)的名称（邮件、Slack、Microsoft Teams、Telegram、webhook）。两者至少需要其一。
+- **何时**： `onStatus` ，在作业结束时（ `success` 、 `failed` 、 `aborted` 、 `warning` （即[需要关注](../jobs/statuses.html#a-job-that-needs-attention)的作业）或 `any` ）；以及 `onEvent` ，在作业发生某些事情时（ `launch` 、 `relaunch` 、 `delete` 、 `approve` 、 `reject` 或 `any` ）。
 
 ```yaml
 notifications:

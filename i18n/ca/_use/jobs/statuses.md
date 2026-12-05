@@ -3,7 +3,7 @@ layout: default
 title: Estats i tipus
 parent: Tasques
 nav_order: 1
-translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
+translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
 ---
 
 # Estats i tipus
@@ -33,22 +33,16 @@ AnsibleForms assigna els estats següents a una tasca. La llista mostra cada est
 | `rejected` | Un aprovador ha rebutjat la tasca; no s'ha executat mai | Veure'n la sortida, rellançar-la, suprimir-la |
 | `abandoned` | AnsibleForms ha deixat de seguir la tasca (vegeu [Tasques abandonades](cleanup.html#abandoned-jobs)) | Comprovar els hosts gestionats, rellançar-la, suprimir-la |
 
-`running` és blau, `success` és verd i diu **Correctes**, i `failed` és vermell. `approve` diu **Esperant aprovació**, i `paused` **En pausa**;
-tots dos són taronja, de manera que una tasca que espera una persona es distingeix de les aturades; `warning` diu **Cal atenció**, i tant aquest com `aborted` i `rejected` són ambre. `abandoned` és
-gris: ningú no l'ha aturada, el que l'executava ha desaparegut.
+`running` és blau, `success` és verd i diu **Correctes**, i `failed` és vermell. `approve` diu **Esperant aprovació**, i `paused` **En pausa**; tots dos són taronja, de manera que una tasca que espera una persona es distingeix de les aturades; `warning` diu **Cal atenció**, i tant aquest com `aborted` i `rejected` són ambre. `abandoned` és gris: ningú no l'ha aturada, el que l'executava ha desaparegut.
 
 ---
 
 ## Una tasca que requereix atenció
 
-Des de la 7.8.0, un playbook que ha acabat tal com estava previst, però que deixa feina per a un operador (una aprovació en un
-altre lloc, un pas manual, una aplicació parcial), pot acabar la seva tasca com a **Cal atenció** (`warning`) amb un missatge, en lloc
-d'un `failed` que sembla una automatització trencada o d'un `success` que amaga el que queda per fer. El playbook ho indica d'una de
-dues maneres:
+Des de la 7.8.0, un playbook que ha acabat tal com estava previst, però que deixa feina per a un operador (una aprovació en un altre lloc, un pas manual, una aplicació parcial), pot acabar la seva tasca com a **Cal atenció** (`warning`) amb un missatge, en lloc d'un `failed` que sembla una automatització trencada o d'un `success` que amaga el que queda per fer. El playbook ho indica d'una de dues maneres:
 
-* un **fitxer d'estat** al costat del playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (o `.yaml`), en un RTE. L'RTE
-  el llegeix quan el playbook acaba i després l'elimina
-* **`set_stats`** amb la clau `af_job_status`, en un RTE i en AWX, AAP o Ascender
+* un **fitxer d'estat** al costat del playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (o `.yaml`), en un runner d'AnsibleForms, que el llegeix quan el playbook acaba i després l'elimina
+* **`set_stats`** amb la clau `af_job_status`, en un runner d'AnsibleForms i en AWX, AAP o Ascender
 
 {% raw %}
 ```yaml
@@ -72,19 +66,13 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms passa l'id de la tasca a les extravars (`__ansibleforms__.job.id`), perquè el playbook pugui construir el camí del fitxer. El fitxer guanya quan un
-playbook fa totes dues coses.
+AnsibleForms passa l'id de la tasca a les extravars (`__ansibleforms__.job.id`), perquè el playbook pugui construir el camí del fitxer. El fitxer guanya quan un playbook fa totes dues coses.
 
-* Només un playbook que ha **acabat correctament** pot acabar com a Cal atenció: una tasca fallida es queda `failed` i una avortada
-  `aborted`, digui el que digui el fitxer
-* Un fitxer que no és vàlid (sense missatge, un altre estat, YAML trencat) s'ignora: la tasca continua sent correcta, i la seva
-  sortida n'explica el motiu en una línia `[WARNING]`
-* El missatge es mostra a la pàgina de la tasca en un quadre ambre, amb el detall plegat a sota com a YAML, com a tooltip de l'estat
-  a la llista, i a l'última línia de sortida de la tasca. **Cal atenció** a **Passat** al menú de tasques llista aquestes tasques
-* Les [notificacions](../forms/notifications.html) amb `onStatus: [warning]` s'envien per a aquestes tasques; el correu i els canals
-  porten el missatge, un webhook com a [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
-* En un multistep, un pas que requereix atenció es dona per superat i s'executa el pas següent; aleshores el multistep també
-  requereix atenció. En un [workflow](../workflows/), la tasca compta com a correcta per al node següent
+* Només un playbook que ha **acabat correctament** pot acabar com a Cal atenció: una tasca fallida es queda `failed` i una avortada `aborted`, digui el que digui el fitxer
+* Un fitxer que no és vàlid (sense missatge, un altre estat, YAML trencat) s'ignora: la tasca continua sent correcta, i la seva sortida n'explica el motiu en una línia `[WARNING]`
+* El missatge es mostra a la pàgina de la tasca en un quadre ambre, amb el detall plegat a sota com a YAML, com a tooltip de l'estat a la llista, i a l'última línia de sortida de la tasca. **Cal atenció** a **Passat** al menú de tasques llista aquestes tasques
+* Les [notificacions](../forms/notifications.html) amb `onStatus: [warning]` s'envien per a aquestes tasques; el correu i els canals porten el missatge, un webhook com a [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* En un multistep, un pas que requereix atenció es dona per superat i s'executa el pas següent; aleshores el multistep també requereix atenció. En un [workflow](../workflows/), la tasca compta com a correcta per al node següent
 
 Les tasques de Semaphore, Rundeck i Jenkins no poden acabar com a Cal atenció.
 
@@ -96,15 +84,13 @@ El tipus de tasca segueix el `type` del formulari que ha iniciat la tasca, tal c
 
 | Tipus que es mostra | Què s'executa |
 |---|---|
-| `ansible` | Un playbook d'Ansible, executat en un RTE |
+| `ansible` | Un playbook d'Ansible, executat en un runner d'AnsibleForms |
 | `awx`, `aap`, `ascender` | Una plantilla de job o una plantilla de workflow a AWX, AAP o Ascender |
 | `semaphore` | Una plantilla a Semaphore UI |
 | `rundeck`, `jenkins` | Un job a Rundeck o Jenkins |
 | `workflow` | Un [workflow](../workflows/), els nodes de playbook del qual s'executen com a tasques pròpies a sota |
 | `multistep` | Obsolet, fes servir `workflow`: una seqüència de passos, cadascun registrat com a tasca pròpia sota la tasca principal |
 
-Una tasca de plantilla es desa com una tasca `awx` (també a l'API REST) i es mostra amb el tipus de runner on s'ha executat, digui el que digui
-el formulari: un formulari de tipus `awx` que s'executa en un runner d'AAP mostra `aap`.
+Una tasca de plantilla es desa com una tasca `awx` (també a l'API REST) i es mostra amb el tipus de runner on s'ha executat, digui el que digui el formulari: un formulari de tipus `awx` que s'executa en un runner d'AAP mostra `aap`.
 
-Consulta [Formularis d'Ansible](../forms/ansible.html), [Formularis d'AWX](../forms/awx.html), [Formularis de workflow](../forms/workflow.html) i
-[Formularis multipas](../forms/multistep.html) per a la part del formulari.
+Consulta [Formularis d'Ansible](../forms/ansible.html), [Formularis d'AWX](../forms/awx.html), [Formularis de workflow](../forms/workflow.html) i [Formularis multipas](../forms/multistep.html) per a la part del formulari.

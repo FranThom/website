@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Ansible-formulieren
-parent: Formulieren
+parent: "Formuliertypen"
 nav_order: 2
-translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
+translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
 ---
 
 # Ansible-formulieren
@@ -35,29 +35,17 @@ Formulieren die een lokaal Ansible-playbook uitvoeren
 
 ## De repository waaruit een playbook draait
 
-Sinds 7.8.0 kan een formulier met `playbookRepository` de repository noemen waaruit zijn playbook draait.
+Sinds 7.8.0 kan een formulier met `playbookRepository` de repository noemen waaruit zijn playbook draait. Zonder deze sleutel draait het playbook zoals voorheen uit de eerste repository die voor playbooks wordt gebruikt, uit de map `playbooks` daarvan (anders uit de root). Met deze sleutel draait het playbook uit de root van de genoemde repository, zodat de `ansible.cfg`, `roles/` en relatieve inventarispaden van die repository gelden, en `playbook` geef je vanaf de root op (`playbooks/site.yml`). De indeling en een volledig voorbeeld staan in [Een repository in de eigen indeling van Ansible](../repositories/ansible-layout.html).
 
-Zonder deze sleutel draait het playbook zoals voorheen uit de eerste repository die voor playbooks wordt gebruikt, uit de map
-`playbooks` daarvan (anders uit de root). Met deze sleutel draait het playbook uit de root van de genoemde repository, zodat de
-`ansible.cfg`, `roles/` en relatieve inventarispaden van die repository gelden, en `playbook` geef je vanaf de root op
-(`playbooks/site.yml`). De indeling en een volledig voorbeeld staan in [Een repository in de eigen indeling van Ansible](../repositories/ansible-layout.html).
+`playbookRepository: __self__` noemt de repository waaruit het formulier zelf wordt gelezen, zodat een formulier dat bij zijn playbook staat zijn repository nooit noemt. Een formulier in geen enkele repository (de lokale formulierenmap) kan het niet gebruiken: zijn start wordt geweigerd. Zie [De repository waarin het formulier staat](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-`playbookRepository: __self__` noemt de repository waaruit het formulier zelf wordt gelezen, zodat een formulier dat bij zijn
-playbook staat zijn repository nooit noemt. Een formulier in geen enkele repository (de lokale formulierenmap) kan het niet
-gebruiken: zijn start wordt geweigerd. Zie [De repository waarin het formulier staat](../repositories/ansible-layout.html#the-repository-the-form-is-in).
-
-Sinds 7.9.0 ontvangt het playbook de naam van het formulier dat het startte als `__ansibleforms__.form.name`, zodat een
-playbook dat door meerdere formulieren wordt gedeeld kan zien vanuit welk formulier het is gestart. Zie
-[AnsibleForms-informatie](../faq.html#ansibleforms-info) voor wat `__ansibleforms__` nog meer bevat. De naam is gereserveerd:
-geen veld van een formulier mag zo heten.
+Sinds 7.9.0 ontvangt het playbook de naam van het formulier dat het startte als `__ansibleforms__.form.name`, zodat een playbook dat door meerdere formulieren wordt gedeeld kan zien vanuit welk formulier het is gestart. Zie [AnsibleForms-informatie](../faq.html#ansibleforms-info) voor wat `__ansibleforms__` nog meer bevat. De naam is gereserveerd: geen veld van een formulier mag zo heten.
 
 ---
 
 ## Zijn runtime-omgeving
 
-Sinds 7.9.0 mag een ansible-formulier met `executionEnvironment` (**Runtime-omgeving** in de Designer) het image noemen waarin zijn jobs draaien.
-
-Het neemt een van deze namen, die het dropdownmenu van de Designer aanbiedt:
+Sinds 7.9.0 mag een ansible-formulier met `executionEnvironment` (**Runtime-omgeving** in de Designer) het image noemen waarin zijn jobs draaien. Het neemt een van deze namen, die het dropdownmenu van de Designer aanbiedt:
 
 | Naam | Het image |
 |---|---|
@@ -72,14 +60,9 @@ runner: zone-a
 executionEnvironment: rte-netapp
 ```
 
-Het vraagt een runner die elke job in een eigen container draait, de [RTE Runner](../rte/runner/) in Go. Een Node-RTE draait elke
-job in zijn eigen image: een job die daar een image noemt mislukt en zegt dat, en onder het veld waarschuwt de Designer
-`Runner <name> runs every job in its own image: name a runner written in Go.` Een naam die geen image is waarin een job mag draaien, zoals een
-runtime-omgeving die nooit is gebouwd, laat de job ook mislukken.
+Het vraagt een runner die elke job in een eigen container draait, de [Runner](../rte/runner/) in Go. De [Node-runner](../rte/run.html) draait elke job in zijn eigen image: een job die daar een image noemt mislukt en zegt dat, en onder het veld waarschuwt de Designer `Runner <name> runs every job in its own image: name a runner written in Go.` Een naam die geen image is waarin een job mag draaien, zoals een runtime-omgeving die nooit is gebouwd, laat de job ook mislukken.
 
-Zonder deze sleutel draait de job in het **Standaardimage** van de runner, ingesteld op het RTE-tabblad van [zijn pagina](../runners/runner-page.html#an-rtes-settings),
-anders in de eigen `RTE_IMAGE` van de Runner. De pagina van de job toont het image waarin hij draaide, als **Image**. Een veld met de naam
-`__executionEnvironment__` stelt het in bij het starten, en een ansible-stap van een [multistep-formulier](multistep.html) mag zijn eigen noemen.
+Zonder deze sleutel draait de job in het **Standaardimage** van de runner, ingesteld op het tabblad Instellingen van [zijn pagina](../runners/runner-page.html#the-settings-tab), anders in de eigen `RTE_IMAGE` van de Runner. De pagina van de job toont het image waarin hij draaide, als **Image**. Een veld met de naam `__executionEnvironment__` stelt het in bij het starten, en een ansible-stap van een [multistep-formulier](multistep.html) mag zijn eigen noemen.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: PMF
 nav_order: 2
-translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
+translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
 ---
 
 # Preguntes més freqüents
@@ -20,32 +20,23 @@ Preguntes i respostes habituals sobre AnsibleForms
 
 ### Topologia del desplegament: un contenidor o diversos nodes
 
-Per defecte, un contenidor d'AnsibleForms executa l'aplicació web i la feina en segon pla en un sol procés, al costat d'un contenidor d'RTE que
-executa els playbooks. Executa'l amb una política de reinici (per exemple `restart: unless-stopped` a Docker), i fes còpia de seguretat tant de la base de dades com
-del volum persistent.
+Per defecte, un contenidor d'AnsibleForms executa l'aplicació web i la feina en segon pla en un sol procés, al costat d'un [runner d'AnsibleForms](rte/runner/) que executa cada playbook en un contenidor propi. Executa'l amb una política de reinici (per exemple `restart: unless-stopped` a Docker), i fes còpia de seguretat tant de la base de dades com del volum persistent.
 
 Per executar diverses rèpliques darrere d'un balancejador de càrrega, divideix el procés amb `AF_ROLE`:
 
 - els nodes `controller` (`app` abans de la 7.8.0, encara llegit fins a la 8.0) serveixen la interfície web i l'API: executa'n tants com vulguis, cadascun amb el mateix `ACCESS_TOKEN_SECRET`
-- un `worker` executa la feina en segon pla: l'esquema i les seves actualitzacions, el config seed, les programacions, la còpia de seguretat nocturna, les
-  sincronitzacions de repositoris i les neteges. Només treballa un worker alhora, amb un bloqueig a la base de dades; un segon espera i pren el relleu quan el primer s'atura
-- els contenidors `rte` executen els playbooks: executa'n més per executar més playbooks alhora
+- un `worker` executa la feina en segon pla: l'esquema i les seves actualitzacions, el config seed, les programacions, la còpia de seguretat nocturna, les sincronitzacions de repositoris i les neteges. Només treballa un worker alhora, amb un bloqueig a la base de dades; un segon espera i pren el relleu quan el primer s'atura
+- `rte` inicia el [runner de Node](rte/run.html), obsolet; el [runner d'AnsibleForms](rte/runner/) és una imatge pròpia
 
-Els nodes del controlador i el worker comparteixen la base de dades, el volum persistent i `ENCRYPTION_SECRET`. Un RTE en un mode de socket (outbound o
-inbound, consulta [Modes](rte/modes.html)) no necessita ni la base de dades ni `ENCRYPTION_SECRET`. L'assistent de xat necessita sessions persistents (sticky sessions), i
-cada node manté el seu propi registre. Consulta [Escalat](production/scaling.html) i la configuració
-[scale](https://github.com/ansibleforms/docker/tree/main/scale).
+Els nodes del controlador i el worker comparteixen la base de dades, el volum persistent i `ENCRYPTION_SECRET`. Un runner en un mode de socket (outbound o inbound, consulta [Modes](rte/modes.html)) no necessita ni la base de dades ni `ENCRYPTION_SECRET`. L'assistent de xat necessita sessions persistents (sticky sessions), i cada node manté el seu propi registre. Consulta [Escalat](production/scaling.html) i la configuració [scale](https://github.com/ansibleforms/docker/tree/main/scale).
 
 ### Gestió de formularis en diversos repositoris
 
-Els formularis de tots els repositoris git amb el tipus d'ús **Formularis** es fusionen automàticament; si hi ha noms de formulari duplicats, guanya
-el primer i es registra un avís. Els rols, les categories i les constants venen cadascun d'un sol repositori, el que té aquest
-tipus d'ús. Consulta [Repositoris git](repositories/).
+Els formularis de tots els repositoris git amb el tipus d'ús **Formularis** es fusionen automàticament; si hi ha noms de formulari duplicats, guanya el primer i es registra un avís. Els rols, les categories i les constants venen cadascun d'un sol repositori, el que té aquest tipus d'ús. Consulta [Repositoris git](repositories/).
 
 ### Sobre els repositoris
 
-AnsibleForms clona i fa pull dels repositoris git sota la ruta de repositoris (`REPO_PATH`), que es gestionen a **Configuració > Repositoris**.
-Els seus tipus d'ús defineixen què conté: formularis, playbooks, rols, credencials i qualsevol altre ajust guardat a git. Consulta [Repositoris git](repositories/).
+AnsibleForms clona i fa pull dels repositoris git sota la ruta de repositoris (`REPO_PATH`), que es gestionen a **Configuració > Repositoris**. Els seus tipus d'ús defineixen què conté: formularis, playbooks, rols, credencials i qualsevol altre ajust guardat a git. Consulta [Repositoris git](repositories/).
 
 ### Validació a VS Code dels fitxers de formulari
 
@@ -79,8 +70,7 @@ VS Code ressalta les propietats desconegudes, els camps obligatoris que falten i
 
 ### Rellançar una tasca amb les dades emplenades
 
-El botó de rellançar obre el formulari emplenat amb els valors de la tasca anterior; els camps de contrasenya mai es desen.
-Necessita l'opció de rol `allowJobRelaunch`, i un formulari el pot desactivar amb `allowRelaunch: false`. Consulta [Rellançar una tasca](jobs/actions.html#relaunch-a-job).
+El botó de rellançar obre el formulari emplenat amb els valors de la tasca anterior; els camps de contrasenya mai es desen. Necessita l'opció de rol `allowJobRelaunch`, i un formulari el pot desactivar amb `allowRelaunch: false`. Consulta [Rellançar una tasca](jobs/actions.html#relaunch-a-job).
 
 ### Fitxer de registre de la tasca
 
@@ -89,12 +79,11 @@ Segueix el progrés mitjançant un fitxer de registre propi de la tasca (v6.1.2)
 AnsibleForms pot mostrar un **fitxer de registre propi de la tasca** al costat de la sortida d'Ansible. Això et permet seguir el progrés de mòduls personalitzats de llarga durada que altrament no donarien cap senyal visible durant l'execució.
 
 {: .note }
-> Aquesta funció només funciona per als playbooks que s'executen en un RTE. Les plantilles i els jobs a AWX, AAP, Ascender, Semaphore, Rundeck o
-> Jenkins no tenen fitxer de registre.
+> Aquesta funció només funciona per als playbooks que s'executen en un runner d'AnsibleForms. Les plantilles i els jobs a AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins no tenen fitxer de registre.
 
 **Com funciona:**
-- Durant l'execució d'una tasca, l'RTE vigila un fitxer de registre en una ruta coneguda dins de la carpeta del playbook
-- Cada dos segons, quan el fitxer ha canviat, l'RTE en copia el contingut a la tasca, i una vegada més quan el playbook acaba
+- Durant l'execució d'una tasca, el runner vigila un fitxer de registre en una ruta coneguda dins de la carpeta del playbook
+- Cada dos segons, quan el fitxer ha canviat, el runner en copia el contingut a la tasca, i una vegada més quan el playbook acaba
 - El fitxer de registre es mostra en una secció **Fitxer de registre** de la sortida de la tasca, numerada com les línies de la sortida : la marca de temps i el nivell (ERROR, WARNING, INFO, DEBUG) d'una línia del registre es llegeixen i s'acoloreixen com els de la sortida, i s'admeten els colors ANSI
 
 **Convenció de la ruta del fitxer de registre:**
@@ -119,7 +108,7 @@ Passa aquesta variable a qualsevol rol o mòdul personalitzat que hagi d'escriur
 - **Crear** el fitxer de registre (i el seu directori `.joblogs/`) a l'inici de l'operació
 - **Escriure** missatges de progrés útils a mesura que avança l'operació
 
-L'RTE suprimeix el fitxer un cop el playbook acaba i el darrer contingut s'ha desat a la tasca.
+El runner suprimeix el fitxer un cop el playbook acaba i el darrer contingut s'ha desat a la tasca.
 
 **S'admeten els codis de color ANSI.**  
 Els codis d'escapament ANSI estàndard (per exemple, `\033[92m` per al verd i `\033[91m` per al vermell) dels teus missatges de registre es mostren com a colors a la interfície, així que els estats d'èxit, avís i error es distingeixen d'un cop d'ull.
@@ -131,8 +120,7 @@ Un mòdul d'Ansible personalitzat en Python que fa una llarga seqüència de cri
 
 El que AnsibleForms diu al playbook sobre la tasca.
 
-Des de la 7.9.0 cada tasca rep `__ansibleforms__` a les seves extravars; no cal cap configuració. El servidor sempre el construeix
-ell mateix: un valor amb aquest nom al formulari, a la petició o a les extra vars d'una programació es substitueix.
+Des de la 7.9.0 cada tasca rep `__ansibleforms__` a les seves extravars; no cal cap configuració. El servidor sempre el construeix ell mateix: un valor amb aquest nom al formulari, a la petició o a les extra vars d'una programació es substitueix.
 
 {% raw %}
 ```yaml
@@ -157,9 +145,7 @@ __ansibleforms__:
 ```
 {% endraw %}
 
-`job.launch` indica com s'ha iniciat la tasca: `form` (llançada des del formulari), `stored` (des d'una tasca desada), `schedule`,
-`relaunch`, `mcp` (per un assistent d'IA a través del servidor MCP) o `step` (un pas d'un multistep o d'un workflow, que rep
-el formulari i l'usuari del seu pare).
+`job.launch` indica com s'ha iniciat la tasca: `form` (llançada des del formulari), `stored` (des d'una tasca desada), `schedule`, `relaunch`, `mcp` (per un assistent d'IA a través del servidor MCP) o `step` (un pas d'un multistep o d'un workflow, que rep el formulari i l'usuari del seu pare).
 
 ### Jobid
 
@@ -174,15 +160,12 @@ AnsibleForms envia automàticament l'ID de la tasca actual a les extravars com a
 
 Passar l'usuari actual.
 
-AnsibleForms envia automàticament la informació de l'usuari a les extravars com a `__ansibleforms__.user`; no cal cap configuració.
-Un rellançament conserva l'usuari que va enviar la tasca.
+AnsibleForms envia automàticament la informació de l'usuari a les extravars com a `__ansibleforms__.user`; no cal cap configuració. Un rellançament conserva l'usuari que va enviar la tasca.
 
 {: .note }
 > `ansibleforms_user` encara s'envia i està obsolet: llegeix `__ansibleforms__.user`.
 
-Pots triar quanta s'envia. `EXTRAVARS_USER_FIELDS` accepta una llista de claus de primer nivell separades per comes
-(`username,email,type`), o `none` per no enviar res; un formulari la pot substituir amb la seva pròpia propietat `userExtravars`.
-El valor predeterminat és l'objecte complet, com abans. El `__user__` del costat del formulari que es descriu a continuació ve del token d'inici de sessió i mai no es veu afectat.
+Pots triar quanta s'envia. `EXTRAVARS_USER_FIELDS` accepta una llista de claus de primer nivell separades per comes (`username,email,type`), o `none` per no enviar res; un formulari la pot substituir amb la seva pròpia propietat `userExtravars`. El valor predeterminat és l'objecte complet, com abans. El `__user__` del costat del formulari que es descriu a continuació ve del token d'inici de sessió i mai no es veu afectat.
 
 ### Informació de l'usuari al formulari
 
@@ -435,14 +418,12 @@ Un **wizard** i un **workflow** tots dos es presenten en passos, però actuen en
 **Idea clau:** un workflow tracta de *què s'executa i en quin ordre*; `wizard` tracta de *com emplena el formulari l'usuari*.
 
 {: .note }
-> El tipus de formulari `multistep`, amb els seus `steps`, feia la part d'execució abans de la 7. És obsolet des de la 7 i s'elimina a la
-> 8: un workflow fa tot el que fa un multistep, consulta [Formularis de diversos passos](forms/multistep.html).
+> El tipus de formulari `multistep`, amb els seus `steps`, feia la part d'execució abans de la 7. És obsolet des de la 7 i s'elimina a la 8: un workflow fa tot el que fa un multistep, consulta [Formularis de diversos passos](forms/multistep.html).
 
 #### Només workflow
 {: .no_toc }
 
-Un formulari `type: workflow` executa un dels workflows del dissenyador. L'usuari emplena una sola pàgina de camps i prem Envia,
-i el workflow executa els seus nodes, cadascun amb els valors del formulari com a extra vars:
+Un formulari `type: workflow` executa un dels workflows del dissenyador. L'usuari emplena una sola pàgina de camps i prem Envia, i el workflow executa els seus nodes, cadascun amb els valors del formulari com a extra vars:
 
 ```yaml
 - name: Provision host
@@ -492,9 +473,7 @@ S'afegeix automàticament una pàgina de revisió de només lectura com a darrer
 #### Combinats (wizard sobre un workflow)
 {: .no_toc }
 
-Un wizard es pot posar a sobre d'un formulari de workflow. L'usuari emplena les pàgines del wizard i prem Envia, i **aleshores**
-s'inicia el workflow. Fent coincidir el `defaultModel` d'un pas del wizard amb l'
-[`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) d'un node, pots encaminar **una pàgina del wizard a un node**:
+Un wizard es pot posar a sobre d'un formulari de workflow. L'usuari emplena les pàgines del wizard i prem Envia, i **aleshores** s'inicia el workflow. Fent coincidir el `defaultModel` d'un pas del wizard amb l' [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) d'un node, pots encaminar **una pàgina del wizard a un node**:
 
 ```yaml
 - name: Provision and verify host
@@ -514,7 +493,7 @@ s'inicia el workflow. Fent coincidir el `defaultModel` d'un pas del wizard amb l
 I el workflow `provision-host`, en un fitxer de workflow del dissenyador:
 
 ```yaml
-workflow_job_templates:
+controller_workflows:
   - name: provision-host
     related:
       workflow_nodes:
@@ -733,21 +712,15 @@ REST_DENIED_HOSTS=169.254.169.254,127.0.0.0/8,internal-admin.example
 ```
 
 {: .warning }
-> **Aquesta protecció només protegeix el procés Node.js d'AnsibleForms.** Un cop s'executa un playbook, el mateix Ansible pot arribar a qualsevol cosa des de l'host, fora del control d'AnsibleForms. Fes servir aquestes llistes per evitar que els autors de formularis converteixin les expressions en un proxy cap a serveis de metadades o interfícies internes; no t'hi refiïs com a tallafoc de xarxa.
+> **Aquesta protecció només protegeix el procés Node.js d'AnsibleForms.** Un cop s'executa un playbook, el mateix Ansible pot arribar a qualsevol cosa a què arribi el contenidor de la seva tasca, fora del control d'AnsibleForms. Fes servir aquestes llistes per evitar que els autors de formularis converteixin les expressions en un proxy cap a serveis de metadades o interfícies internes; no t'hi refiïs com a tallafoc de xarxa.
 
-Des de la 7.3.0 els helpers REST comproven el certificat TLS de l'endpoint, com fan totes les altres connexions, i desisteixen després de
-[`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) (`60` per defecte). Confia en una CA privada amb
-`NODE_EXTRA_CA_CERTS`, o posa [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) a `1` només per a endpoints amb un
-certificat autosignat.
+Des de la 7.3.0 els helpers REST comproven el certificat TLS de l'endpoint, com fan totes les altres connexions, i desisteixen després de [`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) (`60` per defecte). Confia en una CA privada amb `NODE_EXTRA_CA_CERTS`, o posa [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) a `1` només per a endpoints amb un certificat autosignat.
 
 ### Integració amb HashiCorp Vault
 
-Les credencials poden llegir el seu usuari i contrasenya de HashiCorp Vault, configurat com a
-**magatzem de secrets**. Consulta [Magatzems de secrets](secret-stores). Les variables d'entorn `VAULT_*`
-de versions anteriors s'importen una vegada com el magatzem `vault` en el primer inici de la 7.x.
+Les credencials poden llegir el seu usuari i contrasenya de HashiCorp Vault, configurat com a **magatzem de secrets**. Consulta [Magatzems de secrets](secret-stores). Les variables d'entorn `VAULT_*` de versions anteriors s'importen una vegada com el magatzem `vault` en el primer inici de la 7.x.
 
-Per a secrets que només es fan servir dins d'un playbook, també pots fer servir el plugin de lookup `community.hashi_vault`,
-que llegeix directament de Vault i passa per alt AnsibleForms.
+Per a secrets que només es fan servir dins d'un playbook, també pots fer servir el plugin de lookup `community.hashi_vault`, que llegeix directament de Vault i passa per alt AnsibleForms.
 
 ---
 
@@ -757,9 +730,7 @@ que llegeix directament de Vault i passa per alt AnsibleForms.
 
 Consultar informació d'AWX o d'Ansible Automation Platform.
 
-Per emplenar desplegables amb dades d'AWX o Tower, fes servir `fn.fnRestBasic` o `fn.fnRestJwtSecure`. Des de la 7.3.0 aquests helpers comproven
-el certificat de l'adreça d'AWX: amb un d'autosignat, confia en la seva CA amb `NODE_EXTRA_CA_CERTS`, o posa
-[`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) a `1`.
+Per emplenar desplegables amb dades d'AWX o Tower, fes servir `fn.fnRestBasic` o `fn.fnRestJwtSecure`. Des de la 7.3.0 aquests helpers comproven el certificat de l'adreça d'AWX: amb un d'autosignat, confia en la seva CA amb `NODE_EXTRA_CA_CERTS`, o posa [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) a `1`.
 
 ```yaml
 name: Query awx
@@ -859,8 +830,7 @@ Per a més informació sobre ytt, consulta https://carvel.dev/ytt/.
 > Aquesta funció no s'ha provat a fons, i no s'ha rebut cap comentari des que es va afegir com a millora.  
 > Quan facis servir ytt, has de desactivar el dissenyador: el dissenyador converteix els fitxers YAML a JSON intermedi i elimina la sintaxi de ytt (que consisteix en comentaris YAML).
 
-Ha d'existir un directori `lib` al directori arrel; s'inclou automàticament a la crida de ytt.
-Es poden proporcionar dades globalment definint variables d'entorn amb prefix:  
+Ha d'existir un directori `lib` al directori arrel; s'inclou automàticament a la crida de ytt. Es poden proporcionar dades globalment definint variables d'entorn amb prefix:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -891,7 +861,7 @@ demo: {}
 Aleshores es poden fer servir les dades carregades:
 
 ```yaml
-# config.yaml
+# la configuració base (CONFIG_PATH)
 #@ load("@ytt:data", "data")
 #@ load("@ytt:library", "library")
 #@ demo = library.get("demo")
@@ -914,8 +884,7 @@ constants:
 
 ### Com restringeixo el que poden fer els usuaris (opcions de rol)?
 
-A més de restringir quins formularis pot veure un rol, les `options` d'un rol activen o desactiven funcions de la interfície per als seus membres.
-Consulta [Opcions de rol](config/roles.html#role-options) per a cada opció, el seu valor predeterminat i com es combinen les opcions entre rols.
+A més de restringir quins formularis pot veure un rol, les `options` d'un rol activen o desactiven funcions de la interfície per als seus membres. Consulta [Opcions de rol](repositories/roles.html#role-options) per a cada opció, el seu valor predeterminat i com es combinen les opcions entre rols.
 
 ### Com implemento una lògica RBAC pròpia als meus playbooks o formularis?
 
@@ -972,11 +941,7 @@ La identitat de l'usuari admet patrons com els següents:
 - **Autorització al costat del playbook**: comprova que `__ansibleforms__.user.groups` conté un grup obligatori abans que el playbook continuï, com a comprovació de defensa en profunditat independent de la llista `roles` del formulari
 
 {: .note }
-> L'objecte anterior és el que s'envia per defecte. Si la instància defineix `EXTRAVARS_USER_FIELDS`,
-> o el formulari defineix `userExtravars`, només s'envien les claus que s'hi indiquen, així que un playbook que
-> comprova `__ansibleforms__.user.groups` necessita que `groups` en sigui una. Abans de la 7.9.0 l'objecte és `ansibleforms_user`, que encara s'envia i està obsolet.
-> El camp `__user__`
-> del frontend ve del token d'inici de sessió i cap d'aquests paràmetres no el retalla mai.
+> L'objecte anterior és el que s'envia per defecte. Si la instància defineix `EXTRAVARS_USER_FIELDS`, o el formulari defineix `userExtravars`, només s'envien les claus que s'hi indiquen, així que un playbook que comprova `__ansibleforms__.user.groups` necessita que `groups` en sigui una. Abans de la 7.9.0 l'objecte és `ansibleforms_user`, que encara s'envia i està obsolet. El camp `__user__` del frontend ve del token d'inici de sessió i cap d'aquests paràmetres no el retalla mai.
 
 ---
 
@@ -984,8 +949,7 @@ La identitat de l'usuari admet patrons com els següents:
 
 ### Com programo un formulari perquè s'executi automàticament?
 
-Obre el desplegable que hi ha al costat d'**Envia** i tria **Programa (recurrent)** o **Executa més tard (una vegada)**; necessiten les opcions de rol
-`allowScheduledJobs` (de nivell d'administrador) i `allowPlannedJobs`. Consulta [Programacions](jobs/schedules.html).
+Obre el desplegable que hi ha al costat d'**Envia** i tria **Programa (recurrent)** o **Executa més tard (una vegada)**; necessiten les opcions de rol `allowScheduledJobs` (de nivell d'administrador) i `allowPlannedJobs`. Consulta [Programacions](jobs/schedules.html).
 
 ### Quines expressions cron puc fer servir?
 
@@ -1004,17 +968,12 @@ Una programació recurrent accepta una expressió cron estàndard de 5 camps (mi
 | `0 6 * * 1#1` | A les 06:00 el primer dilluns de cada mes |
 | `*/30 * * * * *` | Cada 30 segons (un sisè camp opcional al davant són els segons) |
 
-Quan es defineixen tant el dia del mes com el dia de la setmana, la programació s'executa quan coincideix qualsevol dels dos: `0 0 13 * 5` s'executa
-el dia 13 i cada divendres. El servidor rebutja una expressió que no pot executar, o una que no es pot donar mai (`0 0 30 2 *`).
+Quan es defineixen tant el dia del mes com el dia de la setmana, la programació s'executa quan coincideix qualsevol dels dos: `0 0 13 * 5` s'executa el dia 13 i cada divendres. El servidor rebutja una expressió que no pot executar, o una que no es pot donar mai (`0 0 30 2 *`).
 
-A la pàgina **Programacions**, l'editor de cron descriu l'expressió i en previsualitza les properes execucions. No accepta àlies
-com ara `@daily`, el comodí `?` ni el modificador `W` (dia laborable més proper), així que limita't a les formes de la taula.
+A la pàgina **Programacions**, l'editor de cron descriu l'expressió i en previsualitza les properes execucions. No accepta àlies com ara `@daily`, el comodí `?` ni el modificador `W` (dia laborable més proper), així que limita't a les formes de la taula.
 
 {: .note }
-> **Zona horària** Les programacions cron s'executen a la zona horària del servidor, definida amb [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (per defecte `UTC`), no a la zona horària del teu perfil o del teu navegador. `0 2 * * *` amb `LOG_TZ=Europe/Madrid` s'executa a les 02:00
-> hora de Madrid tot l'any, seguint l'horari d'estiu. L'editor de cron previsualitza les properes execucions en aquesta mateixa zona. Les programacions de pull
-> dels repositoris fan servir la mateixa zona.
+> **Zona horària** Les programacions cron s'executen a la zona horària del servidor, definida amb [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (per defecte `UTC`), no a la zona horària del teu perfil o del teu navegador. `0 2 * * *` amb `LOG_TZ=Europe/Madrid` s'executa a les 02:00 hora de Madrid tot l'any, seguint l'horari d'estiu. L'editor de cron previsualitza les properes execucions en aquesta mateixa zona. Les programacions de pull dels repositoris fan servir la mateixa zona.
 
 ---
 
@@ -1022,8 +981,7 @@ com ara `@daily`, el comodí `?` ni el modificador `W` (dia laborable més prope
 
 ### Com deso i torno a carregar les dades d'un formulari sense executar cap tasca?
 
-Tria **Desa** al desplegable que hi ha al costat d'**Envia** per desar els valors dels camps, i després **Carrega des de les desades** per restaurar-los més endavant.
-Els camps de contrasenya mai es desen. Necessita l'opció de rol `allowStoredJobs`. Consulta [Tasques desades](jobs/stored-jobs.html).
+Tria **Desa** al desplegable que hi ha al costat d'**Envia** per desar els valors dels camps, i després **Carrega des de les desades** per restaurar-los més endavant. Els camps de contrasenya mai es desen. Necessita l'opció de rol `allowStoredJobs`. Consulta [Tasques desades](jobs/stored-jobs.html).
 
 ---
 

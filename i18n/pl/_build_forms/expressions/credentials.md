@@ -3,7 +3,7 @@ layout: default
 title: Poświadczenia
 parent: Wyrażenia
 nav_order: 4
-translated_from: e599378365aae2598c5e3ec20f8808b995863764
+translated_from: a200b151122a935be2e1df9ebf60f8e669f92102
 ---
 
 # Poświadczenia
@@ -30,25 +30,20 @@ Od wersji 7.6.0 poświadczenie typu Użytkownik i hasło lub API może mieć te�
 
 #### Ograniczenie przez rolę
 
-Gdy jedna z ról użytkownika ma listę `credentials` w `config.yaml`, `fn.fnCredentials` zwraca tylko poświadczenie, na które taka rola
-pozwala: wzorce roli są porównywane z nazwą znalezionego poświadczenia (po nazwie, wyrażeniu regularnym lub wartości zapasowej),
-a każde inne jest odrzucane. Role bez tej listy go nie ograniczają, a administrator nigdy nie jest ograniczony.
+Gdy jedna z [ról](../repositories/roles.html#role-fields) użytkownika ma listę `credentials`, `fn.fnCredentials` zwraca tylko poświadczenie, na które taka rola pozwala: wzorce roli są porównywane z nazwą znalezionego poświadczenia (po nazwie, wyrażeniu regularnym lub wartości zapasowej), a każde inne jest odrzucane. Role bez tej listy go nie ograniczają, a administrator nigdy nie jest ograniczony.
 
 #### Poświadczenia z magazynu sekretów
 
-Poświadczenie, które wskazuje [magazyn sekretów](../secret-stores), pobiera swoje `user` i `password`
-z tego magazynu w czasie działania. `fn.fnCredentials('myapp')` działa dalej bez zmian.
+Poświadczenie, które wskazuje [magazyn sekretów](../secret-stores), pobiera swoje `user` i `password` z tego magazynu w czasie działania. `fn.fnCredentials('myapp')` działa dalej bez zmian.
 
-Sekret można też odczytać bez wiersza poświadczenia, wszędzie tam, gdzie przyjmowana jest nazwa poświadczenia
-(w tym w `fnRestBasic`, `fnRestJwtSecure` i podstawieniach nagłówków w `fnRestAdvanced`):
+Sekret można też odczytać bez wiersza poświadczenia, wszędzie tam, gdzie przyjmowana jest nazwa poświadczenia (w tym w `fnRestBasic`, `fnRestJwtSecure` i podstawieniach nagłówków w `fnRestAdvanced`):
 
 ```javascript
 fn.fnCredentials('secret:vault:secret/ontap')   // secret:<store>:<reference>
 fn.fnCredentials('vault:secret/ontap')          // the store named `vault`
 ```
 
-Klucze sekretu są mapowane tak, jak opisano w [Nazwy kluczy](../secret-stores#key-names).
-Sekret o innym kształcie przekształca się wyrażeniem `jq` podanym jako trzeci argument:
+Klucze sekretu są mapowane tak, jak opisano w [Nazwy kluczy](../secret-stores#key-names). Sekret o innym kształcie przekształca się wyrażeniem `jq` podanym jako trzeci argument:
 
 ```javascript
 // secret: { "creds": { "u": "admin", "p": "Netapp12" } }

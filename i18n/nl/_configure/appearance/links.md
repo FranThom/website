@@ -3,7 +3,7 @@ layout: default
 title: Links
 parent: Uiterlijk
 nav_order: 5
-translated_from: b17adbc1210baac2cf6786f7b0cef5e18fea8ae1
+translated_from: cb8c972295917b29887ceaa9172954bfd376fb5c
 ---
 
 # Links
@@ -14,8 +14,7 @@ De links in de kopbalk, ingebouwd en eigen
 
 **Links** stelt de links in de kopbalk in, voor elke aangemelde gebruiker, in twee tabbladen.
 
-**Ingebouwd** heeft de schakelaar **Designer**, bewaard in [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER) en toegepast
-zonder herstart. Uitgeschakeld is de designer voor iedereen verdwenen: de link, de pagina en de API.
+**Ingebouwd** heeft de schakelaar **Designer**, bewaard in [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER) en toegepast zonder herstart. Uitgeschakeld is de designer voor iedereen verdwenen: de link, de pagina en de API.
 
 **Eigen** bevat je eigen links, zoals een wiki, een runbook of een supportportaal. **Link toevoegen** voegt een rij toe met deze velden:
 
@@ -26,8 +25,6 @@ zonder herstart. Uitgeschakeld is de designer voor iedereen verdwenen: de link, 
 | **Adres** | Een site (`https://…`) of een pagina van de app (`/forms/all`) |
 | **Nieuw tabblad** | Opent de link in een nieuw browsertabblad |
 
-De knoppen van een rij verplaatsen hem: **→** zet de link in de link erboven, die dan als menu in de kopbalk opent,
-**←** haalt hem er weer uit naar de kopbalk, en de pijlen omhoog en omlaag verplaatsen hem (een menu met de links erin).
-Een menu heeft geen eigen adres nodig.
+De knoppen van een rij verplaatsen hem: **→** zet de link in de link erboven, die dan als menu in de kopbalk opent, **←** haalt hem er weer uit naar de kopbalk, en de pijlen omhoog en omlaag verplaatsen hem (een menu met de links erin). Een menu heeft geen eigen adres nodig.
 
 De kopbalk bevat maximaal 5 van je links na de ingebouwde, en maximaal 10 in elk menu.

@@ -3,7 +3,7 @@ layout: default
 title: 安全变量
 parent: 环境变量
 nav_order: 6
-translated_from: af00832e0e69ea667004fbe5ebe635dd70ff3684
+translated_from: d35feae37a071b17f992cdc7e3f332153bc63cbc
 ---
 
 # 安全变量
@@ -32,16 +32,13 @@ REST_ALLOWED_HOSTS=api.example.com,10.20.0.0/16
 MASK_EXTRAVARS_REGEX=password|secret|token|apikey
 ```
 
-请在保存第一个凭据之前设置 `ENCRYPTION_SECRET`。从 7.3.0 起，设置或修改它会在下次启动时重新加密所有已保存的
-密钥；如果旧密钥是您自己设置的，则用 `ENCRYPTION_SECRET_PREVIOUS` 指定旧密钥，参见
-[更改加密密钥](../security/secrets.html#changing-the-encryption-secret)。
+请在保存第一个凭据之前设置 `ENCRYPTION_SECRET`。从 7.3.0 起，设置或修改它会在下次启动时重新加密所有已保存的密钥；如果旧密钥是您自己设置的，则用 `ENCRYPTION_SECRET_PREVIOUS` 指定旧密钥，参见 [更改加密密钥](../security/secrets.html#changing-the-encryption-secret)。
 
 ---
 
 ## REST 调用和 jq
 
-从 7.3.0 起，REST 辅助函数（`fn.fnRestBasic`、`fn.fnRestAdvanced`、`fn.fnRestJwt`、`fn.fnRestJwtSecure`）会像其他所有连接一样
-检查所调用端点的证书；在 7.2.0 及更早版本中，它们从不检查。有三项设置适用于它们：
+从 7.3.0 起，REST 辅助函数（`fn.fnRestBasic`、`fn.fnRestAdvanced`、`fn.fnRestJwt`、`fn.fnRestJwtSecure`）会像其他所有连接一样检查所调用端点的证书；在 7.2.0 及更早版本中，它们从不检查。有三项设置适用于它们：
 
 | 变量 | 默认值 | 作用 |
 |---|---|---|
@@ -49,8 +46,7 @@ MASK_EXTRAVARS_REGEX=password|secret|token|apikey
 | [`REST_TIMEOUT_SECONDS`](#env_REST_TIMEOUT_SECONDS) | `60` | REST 调用在因超时失败之前等待应答的时长 |
 | [`JQ_TIMEOUT_SECONDS`](#env_JQ_TIMEOUT_SECONDS) | `30` | jq 过滤器在被停止之前可以运行的时长；jq 输出的上限也为 64 MB |
 
-这三项保存后即生效，无需重启。对于证书由私有 CA 签发的端点，请保持检查开启，
-改为让 Node.js 信任该 CA：在应用的环境中将 `NODE_EXTRA_CA_CERTS` 设为包含该 CA 的 PEM 文件，然后重启应用。
+这三项保存后即生效，无需重启。对于证书由私有 CA 签发的端点，请保持检查开启，改为让 Node.js 信任该 CA：在应用的环境中将 `NODE_EXTRA_CA_CERTS` 设为包含该 CA 的 PEM 文件，然后重启应用。
 
 ---
 

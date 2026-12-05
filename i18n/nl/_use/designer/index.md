@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 15ee9e7ed707905ec0b9c4004cd241952e1afcb9
+translated_from: 2afc79947b8f048419489d12a4fdcdc73ea3eea8
 ---
 
 # Ontwerper
@@ -21,14 +21,7 @@ Bewerk formulieren, playbooks, inventarissen en workflows in de browser
 
 Voor formulierauteurs: de secties van de ontwerper, en wat elk van hun tabbladen toont.
 
-De ontwerper vereist de [roloptie](../config/roles.html#role-options) `showDesigner`. Hij bewerkt één item tegelijk, een
-formulier, een playbook of een workflowbestand, met zijn secties in het linkermenu. Elk soort bestand vereist ook een eigen optie, die allemaal
-standaard aanstaan: `allowPlaybookDesign` voor de **Playbooks**, `allowWorkflowDesign` voor de **Workflows**,
-`allowInventoryDesign` voor de **Inventarissen** en `allowVarsFileDesign` voor de **Variabelenbestanden**. Zonder die optie is de sectie
-alleen-lezen en weigert de server de bestanden op te slaan, aan te maken, te verwijderen of te pushen; formulieren en workflows kunnen ze nog wel kiezen. De
-**Formulieren**, **Categorieën** en **Constanten** vereisen op dezelfde manier `allowFormDesign`: zonder die optie zijn ze alleen-lezen, en weigert de server
-ze op te slaan, te pullen of te pushen. Er bewerkt maar één persoon tegelijk: zie [De vergrendeling van de ontwerper](lock.html).
-Een rol kan ook de formulieren, playbooks en workflows van andere teams verbergen: zie [Beperkte ontwerpers](#limited-designers).
+De ontwerper vereist de [roloptie](../repositories/roles.html#role-options) `showDesigner`. Hij bewerkt één item tegelijk, een formulier, een playbook of een workflowbestand, met zijn secties in het linkermenu. Elk soort bestand vereist ook een eigen optie, die allemaal standaard aanstaan: `allowPlaybookDesign` voor de **Playbooks**, `allowWorkflowDesign` voor de **Workflows**, `allowInventoryDesign` voor de **Inventarissen** en `allowVarsFileDesign` voor de **Variabelenbestanden**. Zonder die optie is de sectie alleen-lezen en weigert de server de bestanden op te slaan, aan te maken, te verwijderen of te pushen; formulieren en workflows kunnen ze nog wel kiezen. De **Formulieren**, **Categorieën** en **Constanten** vereisen op dezelfde manier `allowFormDesign`: zonder die optie zijn ze alleen-lezen, en weigert de server ze op te slaan, te pullen of te pushen. Er bewerkt maar één persoon tegelijk: zie [De vergrendeling van de ontwerper](lock.html). Een rol kan ook de formulieren, playbooks en workflows van andere teams verbergen: zie [Beperkte ontwerpers](#limited-designers).
 
 ---
 
@@ -45,7 +38,7 @@ Elke sectie bewerkt één soort bestand, lokaal bewaard of in een [repository](.
 | **Playbooks** | De playbooks die formulieren en workflows uitvoeren: die van de eerste playbookrepository, daarna elke andere in een map met haar naam |
 | **Inventarissen** | De inventarissen: `inventory.yaml`, `group_vars` en `host_vars` |
 | **Workflows** | De [workflow](../workflows/)bestanden |
-| **Runtime-omgevingen** | De [runtime-omgevingen](../rte/images.html#build-it-in-the-designer) die een builder bouwt, vanaf 7.9.0 |
+| **Runtime-omgevingen** | De [runtime-omgevingen](../rte/designer.html#build-it-in-the-designer) die een builder bouwt, vanaf 7.9.0 |
 
 Elke sectie toont haar bestanden in een bestandsverkenner naast haar editor en opent het eerste; een sectie die nog geen bestanden heeft, zegt dat.
 
@@ -62,12 +55,9 @@ Vanaf 7.9.0 werkt de bestandsverkenner van elke sectie op dezelfde manier, met d
 | **Zoeken** | Het vergrootglas opent een vak dat de bestanden op naam filtert |
 | **Nieuwe map**, **Nieuw bestand** | Een map of een bestand op het pad dat je typt. In Formulieren, Categorieën, Constanten, Playbooks, Variabelenbestanden en Workflows |
 
-Het bestand waarop je klikt, opent in de editor, en een bestand wordt verwijderd met de rode **×** op zijn rij, na een vraag met zijn naam. Een
-map blijft bestaan zodra er een bestand in is opgeslagen. Inventarissen toont elke inventaris met zijn bestanden in `group_vars` en `host_vars`, en
-Runtime-omgevingen elke definitie, met **Nieuwe runtime-omgeving** in de kop.
+Het bestand waarop je klikt, opent in de editor, en een bestand wordt verwijderd met de rode **×** op zijn rij, na een vraag met zijn naam. Een map blijft bestaan zodra er een bestand in is opgeslagen. Inventarissen toont elke inventaris met zijn bestanden in `group_vars` en `host_vars`, en Runtime-omgevingen elke definitie, met **Nieuwe runtime-omgeving** in de kop.
 
-Het zoekvak op de titelregel vindt een tekst in de YAML die open is: het markeert elke plek waar die voorkomt. Het werkt op het
-tabblad **YAML**, zodra de vergrendeling van de ontwerper van jou is.
+Het zoekvak op de titelregel vindt een tekst in de YAML die open is: het markeert elke plek waar die voorkomt. Het werkt op het tabblad **YAML**, zodra de vergrendeling van de ontwerper van jou is.
 
 ---
 
@@ -113,8 +103,7 @@ Een knop die een sectie heeft, wordt altijd getoond, en grijs zolang hij niets k
 | **Opnieuw laden** | Eén in elke sectie. Formulieren, Categorieën en Constanten pullen eerst hun repositories als die er zijn (**Laden (repository)**), anders worden ze opnieuw gelezen; de andere secties lezen hun bestanden opnieuw |
 | **Terugzetten** | Terug naar het bestand zoals het het laatst is opgeslagen |
 
-Het tabblad YAML voegt in elke sectie de knoppen van de teksteditor toe, ook in Runtime-omgevingen: ongedaan maken, opnieuw, knippen, kopiëren, plakken,
-opmaken, zoeken en vervangen, de wijzigingen sinds de laatste opslag, en **YAML downloaden**.
+Het tabblad YAML voegt in elke sectie de knoppen van de teksteditor toe, ook in Runtime-omgevingen: ongedaan maken, opnieuw, knippen, kopiëren, plakken, opmaken, zoeken en vervangen, de wijzigingen sinds de laatste opslag, en **YAML downloaden**.
 
 ---
 
@@ -141,10 +130,7 @@ Vanaf 7.9.0 kan elke sectie in één dialoogvenster een eerdere versie terugzett
 | **Runtime-omgevingen** | De git-geschiedenis van het bestand met de definitie, elke versie met het item van die definitie |
 | **Formulieren**, **Categorieën**, **Constanten** | De configuratiebackups, zoals voorheen (alleen zonder formulierenrepository, of met de configuratie in de database) |
 
-**Eerdere versie terugzetten** toont de versies, nieuwste eerst. Een gekozen versie toont hoe ze verschilt van de open tekst, onder
-**Wat Terugzetten wijzigt**; **Terugzetten** zet haar in de editor, niet opgeslagen, dus **Opslaan** bewaart haar en **Terugzetten** (naar de opgeslagen staat) laat haar vallen. Een versie van het bestand
-van een runtime-omgeving zonder haar item toont het hele bestand, en kan niet worden teruggezet. De lokale snapshots staan in een
-verborgen map van [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Eerdere versie terugzetten** toont de versies, nieuwste eerst. Een gekozen versie toont hoe ze verschilt van de open tekst, onder **Wat Terugzetten wijzigt**; **Terugzetten** zet haar in de editor, niet opgeslagen, dus **Opslaan** bewaart haar en **Terugzetten** (naar de opgeslagen staat) laat haar vallen. Een versie van het bestand van een runtime-omgeving zonder haar item toont het hele bestand, en kan niet worden teruggezet. De lokale snapshots staan in een verborgen map van [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
@@ -152,21 +138,15 @@ verborgen map van [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BA
 
 Vanaf 7.9.0 maakt **Nieuwe inventaris** de inventaris eerst in de map met lokale inventarissen, zodat er geen repository nodig is om er een te beginnen.
 
-Het vraagt eerst de naam van de inventaris, gecontroleerd terwijl je typt: letters, cijfers, punten, streepjes en underscores, en nog geen inventaris met die
-naam. De inventaris is dan een map van [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) met haar
-`inventory.yaml` en `group_vars/all.yaml`, en een formulier noemt haar met `inventory:` zoals elke andere.
+Het vraagt eerst de naam van de inventaris, gecontroleerd terwijl je typt: letters, cijfers, punten, streepjes en underscores, en nog geen inventaris met die naam. De inventaris is dan een map van [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) met haar `inventory.yaml` en `group_vars/all.yaml`, en een formulier noemt haar met `inventory:` zoals elke andere.
 
-Zijn **Push**, oranje zodra ze is opgeslagen, bewaart haar in git: elke inventarissenrepository is één inventaris, dus ze gaat altijd in een nieuwe
-repository. Het dialoogvenster **Nieuw** van de repositories opent, met de naam van de inventaris en het gebruik **Inventarissen** aangevinkt; zodra de
-repository is gekloond, verhuist de inventaris erheen en wordt gepusht. Dit vraagt `allowInventoryDesign` en toegang tot
-**Instellingen > Repositories**.
+Zijn **Push**, oranje zodra ze is opgeslagen, bewaart haar in git: elke inventarissenrepository is één inventaris, dus ze gaat altijd in een nieuwe repository. Het dialoogvenster **Nieuw** van de repositories opent, met de naam van de inventaris en het gebruik **Inventarissen** aangevinkt; zodra de repository is gekloond, verhuist de inventaris erheen en wordt gepusht. Dit vraagt `allowInventoryDesign` en toegang tot **Instellingen > Repositories**.
 
 ---
 
 ## Beperkte ontwerpers
 
-Vanaf 7.5.0 beperken drie rolopties welke formulieren, playbooks en workflows de ontwerper toont, zodat elk team zijn eigen ontwerpt.
-Alle drie staan standaard aan en altijd aan voor admins:
+Vanaf 7.5.0 beperken drie rolopties welke formulieren, playbooks en workflows de ontwerper toont, zodat elk team zijn eigen ontwerpt. Alle drie staan standaard aan en altijd aan voor admins:
 
 | Optie | Uitgeschakeld toont de ontwerper alleen |
 |---|---|
@@ -174,23 +154,13 @@ Alle drie staan standaard aan en altijd aan voor admins:
 | `designAllPlaybooks` (**Alle playbooks bewerken**) | De playbooks die de formulieren van de gebruiker uitvoeren, en die nog geen formulier gebruikt |
 | `designAllWorkflows` (**Alle workflows bewerken**) | De workflowbestanden die de formulieren van de gebruiker uitvoeren, geneste inbegrepen, en die nog geen formulier gebruikt |
 
-Een formulier voert een playbook uit via zijn `playbook`, zijn ansible-stappen en de workflows die het uitvoert, geteld met de
-repository die het noemt (`playbookRepository`, sinds 7.8.0, waarbij `__self__` die is waarin het formulier staat): `playbooks/site.yml` van de ene repository is niet `site.yml` van
-een andere. Zie [Een repository in de eigen indeling van Ansible](../repositories/ansible-layout.html). Wat een beperkte ontwerper niet kan:
+Een formulier voert een playbook uit via zijn `playbook`, zijn ansible-stappen en de workflows die het uitvoert, geteld met de repository die het noemt (`playbookRepository`, sinds 7.8.0, waarbij `__self__` die is waarin het formulier staat): `playbooks/site.yml` van de ene repository is niet `site.yml` van een andere. Zie [Een repository in de eigen indeling van Ansible](../repositories/ansible-layout.html). Wat een beperkte ontwerper niet kan:
 
-- **Een verborgen bestand zien.** Het wordt nooit getoond of genoemd: wie er een opent, krijgt het antwoord van een ontbrekend bestand, en een
-  nieuw bestand met zijn naam dat van een bestand dat er al is.
-- **Ernaar verwijzen.** Een formulier dat een verborgen formulier als subformulier noemt, toont er niets van, en een formulier of workflowbestand
-  dat een verborgen playbook of workflow noemt, wordt geweigerd.
-- **Een gedeeld subformulier wijzigen.** Een subformulier dat ook een verborgen formulier gebruikt, is alleen-lezen, en een opgeslagen formulier
-  moet een van de rollen van de gebruiker houden.
-- **De verborgen formulieren van een bestand aanraken.** Een bestand met meerdere formulieren houdt de verborgen formulieren bij het opslaan zoals
-  ze zijn, en het terugzetten van een back-up van de formulieren wordt geweigerd.
-- **Code toevoegen die de server uitvoert.** Een opgeslagen formulier mag er geen expressie of query bij krijgen die de server uitvoert, en de
-  voorvertoning van een nog niet opgeslagen formulier voert geen eigen expressie uit.
+- **Een verborgen bestand zien.** Het wordt nooit getoond of genoemd: wie er een opent, krijgt het antwoord van een ontbrekend bestand, en een nieuw bestand met zijn naam dat van een bestand dat er al is.
+- **Ernaar verwijzen.** Een formulier dat een verborgen formulier als subformulier noemt, toont er niets van, en een formulier of workflowbestand dat een verborgen playbook of workflow noemt, wordt geweigerd.
+- **Een gedeeld subformulier wijzigen.** Een subformulier dat ook een verborgen formulier gebruikt, is alleen-lezen, en een opgeslagen formulier moet een van de rollen van de gebruiker houden.
+- **De verborgen formulieren van een bestand aanraken.** Een bestand met meerdere formulieren houdt de verborgen formulieren bij het opslaan zoals ze zijn, en het terugzetten van een back-up van de formulieren wordt geweigerd.
+- **Code toevoegen die de server uitvoert.** Een opgeslagen formulier mag er geen expressie of query bij krijgen die de server uitvoert, en de voorvertoning van een nog niet opgeslagen formulier voert geen eigen expressie uit.
 - **Bestandsnamen lezen in de uitvoer van git.** De uitvoer van een pull of een push laat de regels weg die bestanden noemen.
 
-`allowFormDesign`, `allowPlaybookDesign` en `allowWorkflowDesign` bepalen nog steeds of de getoonde bestanden gewijzigd kunnen worden.
-Inventarissen, variabelenbestanden, categorieën en constanten blijven zichtbaar voor elke ontwerper. Een gebruiker met maar een deel van de
-instellingen ziet op de tabbladen **Formulieren** van de instellingenpagina's en op het tabblad **Gebruikt door** van een referentie alleen zijn
-eigen formulieren en workflowbestanden.
+`allowFormDesign`, `allowPlaybookDesign` en `allowWorkflowDesign` bepalen nog steeds of de getoonde bestanden gewijzigd kunnen worden. Inventarissen, variabelenbestanden, categorieën en constanten blijven zichtbaar voor elke ontwerper. Een gebruiker met maar een deel van de instellingen ziet op de tabbladen **Formulieren** van de instellingenpagina's en op het tabblad **Gebruikt door** van een referentie alleen zijn eigen formulieren en workflowbestanden.

@@ -3,7 +3,7 @@ layout: default
 title: Antwoorden en fouten
 parent: REST API
 nav_order: 3
-translated_from: 2687f844abe74f8c0e76c8685a1bd57151edc933
+translated_from: 70457075ade5df9fce61c3eceb61374057042d92
 ---
 
 # Antwoorden en fouten
@@ -53,8 +53,7 @@ De statuscode vertelt wat er misging:
 | `429` | Te veel verzoeken naar de endpoints voor aanmelden en tokens, of te veel mislukte aanmeldingen (zie [Authenticatie](authentication.html)) |
 | `500` | De server is mislukt; het serverlog bevat de reden |
 
-Bij een job betekent een `409` dat hij in de verkeerde toestand is voor de actie: een job afbreken die niet draait (of waarvan het afbreken al gevraagd is),
-een job opnieuw starten die nog draait, of een job goedkeuren of afwijzen die niet meer op goedkeuring wacht.
+Bij een job betekent een `409` dat hij in de verkeerde toestand is voor de actie: een job afbreken die niet draait (of waarvan het afbreken al gevraagd is), een job opnieuw starten die nog draait, of een job goedkeuren of afwijzen die niet meer op goedkeuring wacht.
 
 ---
 

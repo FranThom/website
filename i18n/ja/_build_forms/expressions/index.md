@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 52d74e32540fba4dfa5078c8976147b39a2ad2cf
+translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
 ---
 
 # 式
@@ -30,9 +30,7 @@ translated_from: 52d74e32540fba4dfa5078c8976147b39a2ad2cf
 - `html` フィールド: HTML コンテンツを作成する
 - `yaml` フィールドと `list` フィールド: データを入れる
 
-JavaScript の式は、フィールドのプロパティ `runLocal` の設定に応じて、 **サーバー側** (既定) または **クライアント側** で評価されます。
-`html` フィールドと、フィールドの種類 `local`、 `local_out`、 `credential` は、 `runLocal` の設定にかかわらず、
-常にブラウザーで式を実行します。
+JavaScript の式は、フィールドのプロパティ `runLocal` の設定に応じて、 **サーバー側** (既定) または **クライアント側** で評価されます。 `html` フィールドと、フィールドの種類 `local`、 `local_out`、 `credential` は、 `runLocal` の設定にかかわらず、常にブラウザーで式を実行します。
 
 - **サーバー側** ( `runLocal: false`、既定): API、ファイル、データベースからデータを取得する定義済みの関数です。
 - **クライアント側** ( `runLocal: true` ): ブラウザーのサンドボックス内の完全な JavaScript エンジンを使って、計算、変換、操作を行うコードです。
@@ -43,12 +41,10 @@ JavaScript の式は、フィールドのプロパティ `runLocal` の設定に
 
 式は JavaScript の `eval` 関数で評価されるため、コードインジェクションが懸念されます。
 
-- **サーバー側の式** は、まずサニタイザーを通ります。すべての呼び出しは `fn.` または `fnc.` の関数である必要があり、複数行、
-  `;`、テンプレートリテラル、 `process.env`、 `eval` から抜け出す手段 ( `import`、 `require`、 `constructor` など) は拒否されます。
+- **サーバー側の式** は、まずサニタイザーを通ります。すべての呼び出しは `fn.` または `fnc.` の関数である必要があり、複数行、 `;`、テンプレートリテラル、 `process.env`、 `eval` から抜け出す手段 ( `import`、 `require`、 `constructor` など) は拒否されます。
 - **クライアント側の式** はブラウザーのサンドボックスで評価されるため、安全とみなせます。
 
-サニタイザーの厳しさは
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) で決まります。
+サニタイザーの厳しさは [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) で決まります。
 
 | 値 | サーバー側の式 |
 |---|---|

@@ -2,7 +2,7 @@
 layout: default
 title: Hulp krijgen
 nav_order: 3
-translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
+translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
 ---
 
 # Hulp krijgen
@@ -50,8 +50,7 @@ Een melding die kan worden gereproduceerd, wordt het snelst opgelost. Het sjablo
 * **Stappen om te reproduceren** : wat je deed, wat je verwachtte, en wat er in plaats daarvan gebeurde
 * **Bewijs** : de relevante regels uit het serverlog, en een schermafbeelding als het probleem zichtbaar is
 
-Voeg bij een probleem met een formulier een minimale formulierdefinitie toe die het laat zien. Verwijder wachtwoorden, tokens, hostnamen en alle
-andere privégegevens uit logs en formulieren voordat je ze plaatst: issues en discussies zijn openbaar.
+Voeg bij een probleem met een formulier een minimale formulierdefinitie toe die het laat zien. Verwijder wachtwoorden, tokens, hostnamen en alle andere privégegevens uit logs en formulieren voordat je ze plaatst: issues en discussies zijn openbaar.
 
 ---
 
@@ -59,5 +58,4 @@ andere privégegevens uit logs en formulieren voordat je ze plaatst: issues en d
 
 **Open er nooit een openbaar issue voor:** gebruik [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new), dat alleen de maintainers zien.
 
-Het [beveiligingsbeleid](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) noemt de ondersteunde versies en
-wat er gebeurt nadat je een melding hebt gedaan.
+Het [beveiligingsbeleid](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) noemt de ondersteunde versies en wat er gebeurt nadat je een melding hebt gedaan.

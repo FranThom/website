@@ -3,7 +3,7 @@ layout: default
 title: ジョブ
 parent: REST API
 nav_order: 2
-translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
+translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
 ---
 
 # ジョブ
@@ -51,8 +51,7 @@ curl -X POST https://af.example.com/api/v2/job \
 { "id": 42 }
 ```
 
-ジョブを詳細モードで実行するには、extravars に `"__verbose__": true` を追加します。これにはロールのオプション `allowVerboseMode` が必要で、
-ない場合は起動が `403` を返します。
+ジョブを詳細モードで実行するには、extravars に `"__verbose__": true` を追加します。これにはロールのオプション `allowVerboseMode` が必要で、ない場合は起動が `403` を返します。
 
 ---
 
@@ -72,8 +71,7 @@ curl -X POST https://af.example.com/api/v2/job/upload \
   "destination": "<UPLOAD_PATH>", "filename": "3f9c...", "path": "<UPLOAD_PATH>/3f9c...", "size": 1048576 }
 ```
 
-これを変更せずに、起動の `files` にファイルフィールドの名前で渡します。 `"files": { "firmware": { ... } }` のようにします。サーバーは
-それを自分のディスクと照合してチェックします（ [ファイルのアップロード](../launch-validation/file-uploads.html) を参照）。
+これを変更せずに、起動の `files` にファイルフィールドの名前で渡します。 `"files": { "firmware": { ... } }` のようにします。サーバーはそれを自分のディスクと照合してチェックします（ [ファイルのアップロード](../launch-validation/file-uploads.html) を参照）。
 
 ---
 
@@ -85,8 +83,7 @@ ID でジョブを読み取ります。
 curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 ```
 
-ジョブには `status` 、 `extravars` （同じオブジェクトが `payload` としても入ります）、 `subjobs` 、 `output` が含まれます。
-出力はジョブページの色付きの HTML です。スクリプトやログに向いたプレーンテキストにするには `?text=true` を追加します。
+ジョブには `status` 、 `extravars` （同じオブジェクトが `payload` としても入ります）、 `subjobs` 、 `output` が含まれます。出力はジョブページの色付きの HTML です。スクリプトやログに向いたプレーンテキストにするには `?text=true` を追加します。
 
 ```bash
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
@@ -136,9 +133,7 @@ curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer 
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-ユーザーに見えるのは、自分のジョブと、自分のロールのいずれかで承認できる承認待ちのジョブです。管理者、または
-`showAllJobLogs` か `manageAllJobs` のオプションを持つロールには、すべてのジョブが見えます。レコードにはジョブの概要（ `id` 、 `form` 、 `status` 、 `start` 、 `end` 、 `user` 、 `runner` など）が含まれます。
-extravars と出力を見るには、ジョブ自体を読み取ってください。
+ユーザーに見えるのは、自分のジョブと、自分のロールのいずれかで承認できる承認待ちのジョブです。管理者、または `showAllJobLogs` か `manageAllJobs` のオプションを持つロールには、すべてのジョブが見えます。レコードにはジョブの概要（ `id` 、 `form` 、 `status` 、 `start` 、 `end` 、 `user` 、 `runner` など）が含まれます。extravars と出力を見るには、ジョブ自体を読み取ってください。
 
 `GET /api/v2/job/approvals` は数値を返します。ユーザーが承認できる、承認待ちのジョブの数です。
 
@@ -151,7 +146,7 @@ extravars と出力を見るには、ジョブ自体を読み取ってくださ�
 | 呼び出し | 返すもの |
 |---|---|
 | `GET /api/v2/job/{id}/rawformdata` | ジョブを起動したときのフィールドの値。フォームが保持していたとおりのものです。再起動と同じ権限が必要です。自分のジョブ（管理者や `manageAllJobs` を持つロールならすべてのジョブ）であること、再起動を許可するフォームであること、ロールのオプション `allowJobRelaunch` があることです。 |
-| `GET /api/v2/job/{id}/events` | プレイブックのジョブの構造化されたイベント（7.3.0 以降、7.3.0 以降の RTE 上のプレイブックの場合）。各プレイ、タスク、ホストの結果、まとめを、 `order` 、 `type` 、 `play` 、 `task` 、 `host` 、 `duration` 、 `time` とともに返します |
+| `GET /api/v2/job/{id}/events` | プレイブックのジョブの構造化されたイベント（7.3.0 以降、7.3.0 以降の AnsibleForms ランナー上のプレイブックの場合）。各プレイ、タスク、ホストの結果、まとめを、 `order` 、 `type` 、 `play` 、 `task` 、 `host` 、 `duration` 、 `time` とともに返します |
 | `GET /api/v2/job/{id}/events/{order}` | それらのイベントの 1 つを、 **タスクの結果** ダイアログと同じく `result` 全体とともに返します。 `order` が整数でない場合は `400` 、そのイベントがジョブにない場合は `404` です |
 | `GET /api/v2/job/{id}/node/{nodeId}` | ワークフローのジョブの 1 つのノード。 `{ "node", "job", "extravars", "artifacts" }` を返します。 `job` はノード自身のジョブの ID で、ノードが実行されなかった場合は `null` です。 |
 | `GET /api/v2/job/{id}/relaunch-options` | 7.7.0 以降、完全な再起動以外に可能な再起動: `{ "failedHosts", "fromFailedNode" }` (下記参照)。ジョブを再起動できないユーザーには `403` |
@@ -179,8 +174,7 @@ extravars と出力を見るには、ジョブ自体を読み取ってくださ�
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-再起動に `?verbose=true` を追加すると、ロールのオプション `allowVerboseMode` がある場合、新しいジョブを詳細モードで実行します。操作に対して
-ジョブの状態が正しくない場合、たとえばすでに終了したジョブを中止しようとした場合は、 `409` が返されます。
+再起動に `?verbose=true` を追加すると、ロールのオプション `allowVerboseMode` がある場合、新しいジョブを詳細モードで実行します。操作に対してジョブの状態が正しくない場合、たとえばすでに終了したジョブを中止しようとした場合は、 `409` が返されます。
 
 ### ジョブの一部を再起動する
 
@@ -197,8 +191,7 @@ extravars と出力を見るには、ジョブ自体を読み取ってくださ�
 { "message": "Job 44 re-runs the 2 failed host(s)", "id": 44, "failedHosts": ["web07", "web19"] }
 ```
 
-再実行する失敗したホストのないジョブや、失敗したノードから再起動できないジョブは、理由とともに `400` を返します。2 つのフラグを
-同時に指定した場合も `400` を返します。
+再実行する失敗したホストのないジョブや、失敗したノードから再起動できないジョブは、理由とともに `400` を返します。2 つのフラグを同時に指定した場合も `400` を返します。
 
 ジョブがどのフラグを受け付けるかを事前に知るには、 `GET /api/v2/job/{id}/relaunch-options` が、ジョブのページが読むのと同じ形で答えます。
 
@@ -206,9 +199,7 @@ extravars と出力を見るには、ジョブ自体を読み取ってくださ�
 { "failedHosts": ["web07", "web19"], "fromFailedNode": false }
 ```
 
-ジョブが失敗したホストでの再実行を提供しない場合 (すべてのホストで失敗した場合も含む)、 `failedHosts` は `null` です。 `fromFailedNode` は、
-失敗したノードからもう一度実行できる失敗したワークフロージョブで `true` になります。 `GET /api/v2/job/{id}` は、終了したジョブについて同じ答えを
-`relaunchOptions` として含み、ジョブを再起動できないユーザーには `null` です。
+ジョブが失敗したホストでの再実行を提供しない場合 (すべてのホストで失敗した場合も含む)、 `failedHosts` は `null` です。 `fromFailedNode` は、失敗したノードからもう一度実行できる失敗したワークフロージョブで `true` になります。 `GET /api/v2/job/{id}` は、終了したジョブについて同じ答えを `relaunchOptions` として含み、ジョブを再起動できないユーザーには `null` です。
 
 ### 一時停止と再開
 
@@ -219,8 +210,7 @@ curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Beare
 curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
 ```
 
-一時停止は要求した時点で応答します。ジョブは現在のタスク (Playbook) または実行中のノード (ワークフロー) を終えてから、 `status` が
-`paused` になります。それより前に送った再開は一時停止を取り消し、その応答は `withdrawn` でそれを示します。
+一時停止は要求した時点で応答します。ジョブは現在のタスク (Playbook) または実行中のノード (ワークフロー) を終えてから、 `status` が `paused` になります。それより前に送った再開は一時停止を取り消し、その応答は `withdrawn` でそれを示します。
 
 ```json
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
@@ -237,5 +227,4 @@ curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bear
 | 一時停止での `409` | ジョブが一時停止できない、実行中でない、または一時停止か中止がすでに要求されている |
 | 再開での `409` | ジョブが一時停止中でない、または続行できない。メッセージに理由が示され、中止だけが残ります |
 
-一時停止できるのは、AnsibleForms のランナー上の Playbook と、ほかに含まれない単独のワークフロージョブだけです。AWX、AAP、Ascender、
-Semaphore、Rundeck、Jenkins のジョブ、マルチステップ、ほかのワークフローに入れ子になったワークフローは `409` を返します。代わりに中止してください。
+一時停止できるのは、AnsibleForms のランナー上の Playbook と、ほかに含まれない単独のワークフロージョブだけです。AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins のジョブ、マルチステップ、ほかのワークフローに入れ子になったワークフローは `409` を返します。代わりに中止してください。

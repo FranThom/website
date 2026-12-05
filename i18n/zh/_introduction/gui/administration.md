@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
+translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
 ---
 
 # 管理
@@ -27,10 +27,7 @@ translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 
 ## 设置菜单
 
-页眉中的 **设置** 会打开管理页面，这些页面在左侧菜单中分组为 **系统**、**外观**、
-**访问**、**连接** 和 **日志**。每个条目只对拥有其页面所需角色选项的用户显示：
-**备份** 需要 `allowBackupOps`，**服务器日志** 需要 `showLogs`，其他所有页面需要 `showSettings`。
-从 7.3.0 起，有三个选项可以只打开其中一部分页面：
+页眉中的 **设置** 会打开管理页面，这些页面在左侧菜单中分组为 **系统**、**外观**、 **访问**、**连接** 和 **日志**。每个条目只对拥有其页面所需角色选项的用户显示： **备份** 需要 `allowBackupOps`，**服务器日志** 需要 `showLogs`，其他所有页面需要 `showSettings`。从 7.3.0 起，有三个选项可以只打开其中一部分页面：
 
 | 角色选项 | 打开的页面 |
 |---|---|
@@ -38,7 +35,7 @@ translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 | `showConnectionsSettings` | **连接** 页面，**Syslog** 除外；仓库、密钥库和受保护的凭据仍只能由管理员修改 |
 | `showAuditLog` | **审计日志** |
 
-关于角色选项，参见 [角色](../config/roles.html#role-options)。
+关于角色选项，参见 [角色](../repositories/roles.html#role-options)。
 
 ---
 
@@ -54,8 +51,7 @@ translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 | 复选框 | 只有在勾选行后可以执行某些操作时，行才带有复选框，行菜单（⋮）也提供相同的操作 |
 | 行菜单 | 简短的标签，例如 **编辑** 和 **删除**。带有 **已启用** 列的列表会把它放在第一列，并在每个行菜单中根据情况提供 **启用** 或 **禁用** |
 
-带有 **已启用** 列的列表包括 SSO 提供方、LDAP 目录、运行器、调度、通知
-通道、syslog 服务器、公告、标签以及免责声明的版本，自 7.9.0 起还有仓库、镜像仓库、凭据、密钥库和数据库。
+带有 **已启用** 列的列表包括 SSO 提供方、LDAP 目录、运行器、调度、通知通道、syslog 服务器、公告、标签以及免责声明的版本，自 7.9.0 起还有仓库、镜像仓库、凭据、密钥库和数据库。
 
 ---
 
@@ -67,7 +63,7 @@ translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 |---|---|
 | **常规** | 环境变量，分布在从配置到日志的各个选项卡中。参见 [环境变量](../customization/)。 |
 | **状态** | 实例及其所依赖系统的健康状况，分为检查项和信息两个选项卡。参见 [监控](../production/monitoring.html)。 |
-| **备份** | 创建、还原和删除数据库、config.yaml 和表单的备份。参见 [备份](../production/backups.html)。 |
+| **备份** | 创建、还原和删除数据库、基础配置和表单的备份。参见 [备份](../production/backups.html)。 |
 
 ![设置 > 常规，配置选项卡](../assets/screenshots/settings.jpg)
 
@@ -110,7 +106,7 @@ translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
 | **免责声明** | 每个用户需接受一次的条款，以及谁接受了哪个版本。参见 [免责声明](../disclaimer.html)。 |
 | **用户** | 本地用户，以及 LDAP 和单点登录用户。参见 [用户和组](../users-and-groups.html)。 |
 | **组** | 本地组，以及 LDAP 和单点登录组。参见 [用户和组](../users-and-groups/local-group.html)。 |
-| **角色** | config.yaml 中的角色：谁拥有它们以及它们允许做什么。参见 [角色](../config/roles.html)。 |
+| **角色** | 角色：谁拥有它们以及它们允许做什么。参见 [角色](../repositories/roles.html)。 |
 | **LDAP** | 使用 LDAP 目录或 Active Directory 登录。参见 [LDAP](../authentication/ldap.html)。 |
 | **SSO** | 使用 Entra ID 或 OpenID Connect 提供方进行单点登录。参见 [身份验证](../authentication/)。 |
 
@@ -129,7 +125,7 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 | **凭据** | 表单、playbook 和连接所使用的账户和密钥。参见 [凭据](../credentials.html)。 |
 | **密钥库** | 可以从中读取凭据的 HashiCorp Vault 和 CyberArk。参见 [密钥库](../secret-stores/)。 |
 | **数据库** | 表单查询的数据库，各自带有其凭据。参见[数据库](../databases.html)。 |
-| **运行器** | 作业运行的地方：用于 playbook 的 RTE 容器，以及用于模板的 AWX 等。参见 [运行器](../runners.html)。 |
+| **运行器** | 作业运行的地方：用于 playbook 的 AnsibleForms 运行器，以及用于模板的 AWX 等。参见 [运行器](../runners.html)。 |
 | **构建器** | 构建运行时环境镜像的构建器，自 7.9.0 起。参见 [RTE 构建器](../rte/builder.html)。 |
 | **SSH** | 应用连接 git 时所用的密钥对，以及已知主机。参见 [SSH](../repositories/authentication.html#ssh-with-the-generated-key)。 |
 | **通知** | SMTP 服务器、Slack、Microsoft Teams、Telegram 和 webhook。参见 [通知通道](../notification-channels.html)。 |
@@ -152,8 +148,7 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 
 ### 服务器日志
 
-日志的最后几行，最新的在底部，并随写入实时跟踪。搜索框可以筛选它们（正则
-表达式），**清空** 清空的是视图而不是日志，**下载** 保存完整的日志。
+日志的最后几行，最新的在底部，并随写入实时跟踪。搜索框可以筛选它们（正则表达式），**清空** 清空的是视图而不是日志，**下载** 保存完整的日志。
 
 ![日志 > 服务器日志](../assets/screenshots/logs.jpg)
 
@@ -161,7 +156,6 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 
 ## API 文档
 
-帮助菜单（页眉中的问号）中的 **API 文档** 链接到 REST API 的 Swagger UI，地址为 `/api/v2/docs`。
-参见 [API](../api/)。
+帮助菜单（页眉中的问号）中的 **API 文档** 链接到 REST API 的 Swagger UI，地址为 `/api/v2/docs`。参见 [API](../api/)。
 
 ![Swagger 界面](../assets/screenshots/swagger.jpg)

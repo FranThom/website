@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 共通プロパティ
-parent: フォーム
+parent: "フォームの種類"
 nav_order: 1
-translated_from: ce05875209a1cab9ae70d0168723f3aa615e6635
+translated_from: 90e55ac72a709df82ae5568f5134874effdcda17
 ---
 
 # フォームの共通プロパティ
@@ -14,8 +14,7 @@ translated_from: ce05875209a1cab9ae70d0168723f3aa615e6635
 
 ---
 
-これらのプロパティは **すべてのフォームの種類** に適用されます: `ansible`、 `awx`、 `aap`、 `ascender`、 `semaphore`、 `rundeck`、 `jenkins`、
-`workflow`、 `multistep` (非推奨)、 `subform` です。
+これらのプロパティは **すべてのフォームの種類** に適用されます: `ansible`、 `awx`、 `aap`、 `ascender`、 `semaphore`、 `rundeck`、 `jenkins`、 `workflow`、 `multistep` (非推奨)、 `subform` です。
 
 それ以外のプロパティは種類ごとに固有のもので、それぞれのフォームの種類のページで説明しています。
 

@@ -3,7 +3,7 @@ layout: default
 title: APIs REST
 parent: Expressões
 nav_order: 3
-translated_from: e4ceac62125b53a88d479bf7f2a0e7230edce2b2
+translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
 ---
 
 # APIs REST
@@ -144,15 +144,11 @@ fn.fnRestAdvanced(
 
 ## Certificados e tempos limite
 
-A partir da 7.3.0, todas as funções auxiliares REST (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) verificam o certificado TLS
-do endpoint e deixam de esperar ao fim de um tempo definido:
+A partir da 7.3.0, todas as funções auxiliares REST (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) verificam o certificado TLS do endpoint e deixam de esperar ao fim de um tempo definido:
 
 | Definição | O que altera |
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` salta a verificação do certificado. Até à 7.2.0 nunca era verificado; mantenha-o a `0` e, em vez disso, confie numa CA privada com `NODE_EXTRA_CA_CERTS` |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | Quanto tempo uma chamada espera por uma resposta, 60 segundos por predefinição; um endpoint que nunca responde faz então falhar o campo em vez de o reter |
 
-A partir da 7.3.0, um campo cujo endpoint tenha um certificado autoassinado falha com um erro de certificado até que uma das duas esteja definida.
-[Chamadas REST e jq](../customization/security.html#rest-calls-and-jq) descreve ambas, e como confiar numa CA privada para todas as chamadas REST de uma só vez.
-[`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) não é uma função auxiliar REST: ignora ambas as definições, verifica sempre o
-certificado e espera no máximo 30 segundos.
+A partir da 7.3.0, um campo cujo endpoint tenha um certificado autoassinado falha com um erro de certificado até que uma das duas esteja definida. [Chamadas REST e jq](../customization/security.html#rest-calls-and-jq) descreve ambas, e como confiar numa CA privada para todas as chamadas REST de uma só vez. [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) não é uma função auxiliar REST: ignora ambas as definições, verifica sempre o certificado e espera no máximo 30 segundos.

@@ -3,7 +3,7 @@ layout: default
 title: Microsoft 365
 parent: Canals de notificació
 nav_order: 1.5
-translated_from: 5f9f8cf37412e6aa852e9fc1d20d7acc9e14df77
+translated_from: d0ab64ee2318d7fb7c4b6f714ec8081edf599ac6
 ---
 
 # Microsoft 365
@@ -21,8 +21,7 @@ Envia correu a través de Microsoft 365 amb OAuth2 en lloc d'una contrasenya
 
 Microsoft desactiva per defecte l'SMTP AUTH amb usuari i contrasenya (autenticació bàsica) a Exchange Online a finals de desembre de 2026.
 
-Des de la 7.6.0 un canal de correu pot enviar a través de Microsoft 365 amb un registre d'aplicació. Nomena una credencial
-**Microsoft Entra ID** en lloc d'una smtp, i **Envia a través de** indica com envia:
+Des de la 7.6.0 un canal de correu pot enviar a través de Microsoft 365 amb un registre d'aplicació. Nomena una credencial **Microsoft Entra ID** en lloc d'una smtp, i **Envia a través de** indica com envia:
 
 | Envia a través de | Com envia | Què necessita Microsoft 365 |
 |---|---|---|
@@ -39,13 +38,10 @@ Totes dues maneres comencen amb un registre d'aplicació al Microsoft Entra admi
 
 1. **App registrations > New registration**, d'un sol tenant. Anota'n l'**Application (client) ID** i el **Directory (tenant) ID**.
 2. **Certificates & secrets**: un secret de client nou (copia'n el *Value*, no l'ID), o un certificat, vegeu [Un certificat en lloc d'un secret](#a-certificate-instead-of-a-secret).
-3. A AnsibleForms, a **Connexions > Credencials**, una credencial de tipus **Microsoft Entra ID** amb l'**ID del tenant** i
-   l'**ID del client**, i **Inicia la sessió amb** a **Secret** (i llavors el valor del secret com a **Secret del client**) o a **Certificat**.
+3. A AnsibleForms, a **Connexions > Credencials**, una credencial de tipus **Microsoft Entra ID** amb l'**ID del tenant** i l'**ID del client**, i **Inicia la sessió amb** a **Secret** (i llavors el valor del secret com a **Secret del client**) o a **Certificat**.
 4. Al canal de correu, tria aquesta credencial i l'opció **Envia a través de**.
 
-El token es conserva fins a cinc minuts abans que caduqui; un secret o un certificat canviat n'obté un de nou. Un núvol nacional
-defineix [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) per al token i
-[`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) per a Graph.
+El token es conserva fins a cinc minuts abans que caduqui; un secret o un certificat canviat n'obté un de nou. Un núvol nacional defineix [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) per al token i [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) per a Graph.
 
 ---
 
@@ -54,8 +50,7 @@ defineix [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHOR
 Graph envia amb el permís d'aplicació `Mail.Send`, que permet a l'aplicació enviar com qualsevol bústia tret que Exchange ho limiti:
 
 1. **API permissions > Add a permission > Microsoft Graph > Application permissions > Mail.Send**, i després **Grant admin consent**.
-2. Per limitar l'aplicació a la bústia que envia, dona-li el permís mitjançant Exchange RBAC for Applications: treu
-   `Mail.Send` del registre d'aplicació i, a Exchange Online PowerShell:
+2. Per limitar l'aplicació a la bústia que envia, dona-li el permís mitjançant Exchange RBAC for Applications: treu `Mail.Send` del registre d'aplicació i, a Exchange Online PowerShell:
 
 ```powershell
 # the ObjectId is the one of the Enterprise application (service principal), not of the app registration
@@ -72,8 +67,7 @@ Test-ServicePrincipalAuthorization -Identity <client-id> -Resource noreply@conto
 
 L'SMTP amb OAuth2 necessita un permís d'Exchange, l'aplicació registrada a Exchange i l'SMTP AUTH activat per a la bústia que envia:
 
-1. Al registre d'aplicació, **API permissions > Add a permission > APIs my organization uses > Office 365 Exchange Online >
-   Application permissions > SMTP.SendAsApp**, i després **Grant admin consent**: l'SMTP no necessita cap permís de Graph.
+1. Al registre d'aplicació, **API permissions > Add a permission > APIs my organization uses > Office 365 Exchange Online > Application permissions > SMTP.SendAsApp**, i després **Grant admin consent**: l'SMTP no necessita cap permís de Graph.
 2. A Exchange Online PowerShell, registra l'aplicació a Exchange, dona-li la bústia i activa l'SMTP AUTH per a aquesta bústia:
 
 ```powershell
@@ -95,13 +89,9 @@ Una credencial Entra ID pot iniciar sessió amb un certificat en lloc del seu se
    ```
 
 2. Puja el certificat (`ansibleforms-mail.pem`) al registre d'aplicació, a **Certificates & secrets > Certificates**.
-3. A la credencial, posa **Inicia la sessió amb** a **Certificat** i enganxa el **Certificat** i la seva clau privada, la **Clau del client** (PEM, RSA, sense
-   frase de pas). Tots dos es comproven en fer **Desa**; la clau es desa xifrada i no es torna a mostrar mai.
+3. A la credencial, posa **Inicia la sessió amb** a **Certificat** i enganxa el **Certificat** i la seva clau privada, la **Clau del client** (PEM, RSA, sense frase de pas). Tots dos es comproven en fer **Desa**; la clau es desa xifrada i no es torna a mostrar mai.
 
-L'inici de sessió SSO sempre fa servir el secret de client: amb **Certificat** triat, la credencial mostra un **Secret del client**
-opcional per a això, així que una mateixa credencial pot servir per a l'inici de sessió i per al correu. A la [llavor de
-configuració](../seed/), una credencial `entraid` porta el certificat a `client_cert` i la seva clau a `client_key`, i el canal de
-correu pren `send_through: graph` o `send_through: smtp`.
+L'inici de sessió SSO sempre fa servir el secret de client: amb **Certificat** triat, la credencial mostra un **Secret del client** opcional per a això, així que una mateixa credencial pot servir per a l'inici de sessió i per al correu. A la [llavor de configuració](../seed/), una credencial `entraid` porta el certificat a `client_cert` i la seva clau a `client_key`, i el canal de correu pren `send_through: graph` o `send_through: smtp`.
 
 ---
 

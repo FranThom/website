@@ -3,7 +3,7 @@ layout: default
 title: Ponowne uruchamianie
 parent: Weryfikacja uruchomienia
 nav_order: 6
-translated_from: d804c76a45c5bf42e5155f93911ab982faea9433
+translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
 ---
 
 # Ponowne uruchamianie
@@ -17,8 +17,7 @@ Jak weryfikowane jest ponownie uruchomione zadanie
 
 ---
 
-Zadanie można uruchomić ponownie na dwa sposoby. Sposób sprawdzenia ponownego uruchomienia zależy od tego, który z nich wybrano, i od trybu
-weryfikacji uruchomienia.
+Zadanie można uruchomić ponownie na dwa sposoby. Sposób sprawdzenia ponownego uruchomienia zależy od tego, który z nich wybrano, i od trybu weryfikacji uruchomienia.
 
 ---
 
@@ -26,8 +25,7 @@ weryfikacji uruchomienia.
 
 Oba rodzaje różnią się tym, czy wywołujący wysyła nowe wartości:
 
-* **W pierwotnej postaci**: przycisk Uruchom ponownie, `POST /api/v2/job/{id}/relaunch` bez treści lub `relaunch_job` bez
-  `values`.
+* **W pierwotnej postaci**: przycisk Uruchom ponownie, `POST /api/v2/job/{id}/relaunch` bez treści lub `relaunch_job` bez `values`.
 * **Ze zmianami**: te same wywołania z nowymi wartościami, nałożonymi na zapisane wartości pól zadania:
 
 ```bash
@@ -47,14 +45,11 @@ Tryb weryfikacji uruchomienia decyduje, czy ponowne uruchomienie jest odtwarzane
 | **W pierwotnej postaci** | odtwarza zapisane extravars zadania, łącznie z hasłami | pełne sprawdzenie na podstawie zapisanych wartości pól |
 | **Ze zmianami** | pełne sprawdzenie na zapisanych wartościach z nałożonymi zmianami | pełne sprawdzenie, w ten sam sposób |
 
-Jeden wyjątek w trybie `enforce`: zadanie uruchomione przez harmonogram na poziomie administratora nie ma własnych wartości pól, więc ponowne uruchomienie go w pierwotnej postaci
-odtwarza zapisane extravars harmonogramu, dla administratora lub użytkownika z opcją roli `allowScheduledJobs`.
+Jeden wyjątek w trybie `enforce`: zadanie uruchomione przez harmonogram na poziomie administratora nie ma własnych wartości pól, więc ponowne uruchomienie go w pierwotnej postaci odtwarza zapisane extravars harmonogramu, dla administratora lub użytkownika z opcją roli `allowScheduledJobs`.
 
 Sprawdzone ponowne uruchomienie (zobacz [Log i enforce](log-and-enforce.html)) rozpoczyna nowe zadanie w imieniu wywołującego.
 
-Od wersji 7.7.0 ponowne uruchomienie [na nieudanych hostach](../jobs/actions.html#relaunch-on-the-failed-hosts) lub
-[od nieudanego węzła](../jobs/actions.html#relaunch-from-the-failed-node) jest sprawdzane jak rodzaj, którym jest: tak, jak działało, lub
-ze zmianami. Serwer dodaje hosty albo węzły do przeniesienia po sprawdzeniu.
+Od wersji 7.7.0 ponowne uruchomienie [na nieudanych hostach](../jobs/actions.html#relaunch-on-the-failed-hosts) lub [od nieudanego węzła](../jobs/actions.html#relaunch-from-the-failed-node) jest sprawdzane jak rodzaj, którym jest: tak, jak działało, lub ze zmianami. Serwer dodaje hosty albo węzły do przeniesienia po sprawdzeniu.
 
 ---
 
@@ -78,5 +73,4 @@ Oba rodzaje ponownego uruchomienia wymagają:
 * opcji roli `allowJobRelaunch`;
 * aby użytkownik był **właścicielem zadania**, administratorem lub użytkownikiem z opcją roli `manageAllJobs`.
 
-Widzenie wszystkich zadań (`showAllJobLogs`) nie wystarcza, aby uruchomić ponownie zadanie innego użytkownika. Zatwierdzający widzą zadanie, które czeka na ich
-zatwierdzenie, ale też nie mogą go uruchomić ponownie.
+Widzenie wszystkich zadań (`showAllJobLogs`) nie wystarcza, aby uruchomić ponownie zadanie innego użytkownika. Zatwierdzający widzą zadanie, które czeka na ich zatwierdzenie, ale też nie mogą go uruchomić ponownie.

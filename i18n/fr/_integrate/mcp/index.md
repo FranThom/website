@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /mcp/
-translated_from: a5acf44b528914d81ce5c387c685d4fd41a0fdd6
+translated_from: 28ffbdd080642ca10d613936583fbb8918685269
 ---
 
 # Serveur MCP
@@ -21,23 +21,15 @@ Laisser les agents d'IA utiliser vos formulaires via le Model Context Protocol
 
 Pour les administrateurs et les intégrateurs : laisser les clients MCP lister, remplir et lancer des formulaires en tant que l'utilisateur dont ils détiennent le jeton.
 
-AnsibleForms peut servir un
-serveur [Model Context Protocol](https://modelcontextprotocol.io), pour qu'un client MCP, comme
-un backend de chat ou un assistant d'IDE, puisse lister les formulaires qu'un utilisateur peut utiliser, déterminer leurs champs,
-lancer des jobs et suivre leur progression.
+AnsibleForms peut servir un serveur [Model Context Protocol](https://modelcontextprotocol.io), pour qu'un client MCP, comme un backend de chat ou un assistant d'IDE, puisse lister les formulaires qu'un utilisateur peut utiliser, déterminer leurs champs, lancer des jobs et suivre leur progression.
 
 ---
 
 ## Ce que c'est, et ce que ce n'est pas
 
-Le serveur MCP est une interface technique vers le même parcours de formulaire que celui du navigateur. Il s'exécute
-**en tant que l'utilisateur dont il reçoit le jeton** : les mêmes rôles de formulaire, la même visibilité des jobs, les
-mêmes vérifications des extravars réservées qu'une soumission depuis le navigateur.
+Le serveur MCP est une interface technique vers le même parcours de formulaire que celui du navigateur. Il s'exécute **en tant que l'utilisateur dont il reçoit le jeton** : les mêmes rôles de formulaire, la même visibilité des jobs, les mêmes vérifications des extravars réservées qu'une soumission depuis le navigateur.
 
-Il n'ajoute aucune politique d'IA à lui. C'est au client MCP de décider si un agent doit demander une confirmation avant un lancement,
-quels formulaires il peut utiliser, ou combien de requêtes il peut faire. L'outil de
-lancement est marqué comme destructif, un client bien conçu demande donc d'abord une confirmation,
-mais le serveur ne l'impose pas.
+Il n'ajoute aucune politique d'IA à lui. C'est au client MCP de décider si un agent doit demander une confirmation avant un lancement, quels formulaires il peut utiliser, ou combien de requêtes il peut faire. L'outil de lancement est marqué comme destructif, un client bien conçu demande donc d'abord une confirmation, mais le serveur ne l'impose pas.
 
 ---
 

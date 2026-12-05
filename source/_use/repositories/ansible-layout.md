@@ -2,7 +2,7 @@
 layout: default
 title: Ansible's own layout
 parent: Git repositories
-nav_order: 6
+nav_order: 9
 ---
 
 # A repository in Ansible's own layout
@@ -40,16 +40,14 @@ infra/
     └── webserver/
 ```
 
-The playbooks sit in `playbooks/` and the roles in `roles/`, so Ansible finds the roles through the `ansible.cfg` at the
-root, which it reads only when `ansible-playbook` starts in that folder:
+The playbooks sit in `playbooks/` and the roles in `roles/`, so Ansible finds the roles through the `ansible.cfg` at the root, which it reads only when `ansible-playbook` starts in that folder:
 
 ```ini
 [defaults]
 roles_path = ./roles
 ```
 
-Relative paths in `ansible.cfg` are read from the folder that holds it, so `collections_path = ./collections` works the
-same way. AWX runs a project's playbooks from the project's root, and since 7.8.0 a form can do the same.
+Relative paths in `ansible.cfg` are read from the folder that holds it, so `collections_path = ./collections` works the same way. AWX runs a project's playbooks from the project's root, and since 7.8.0 a form can do the same.
 
 ---
 
@@ -76,12 +74,9 @@ The job then runs from the root of `infra`, whatever folder the playbooks are in
 | A relative `inventory` or `__inventory__` | The root: `inventories/production/hosts.yaml` |
 | `playbookSubPath` | Still moves the run folder, now from the root |
 
-An inventory named by its name (`inventory: production`) is still one of the designer's
-[inventories](../designer/), as before. The repository must have the **Playbooks** usage type: a name that is not a
-repository used for playbooks fails the job with `playbookRepository '<name>' is not a repository used for playbooks`.
+An inventory named by its name (`inventory: production`) is still one of the designer's [inventories](../designer/), as before. The repository must have the **Playbooks** usage type: a name that is not a repository used for playbooks fails the job with `playbookRepository '<name>' is not a repository used for playbooks`.
 
-An `ansible` step of a [multistep form](../forms/multistep.html) names its own `playbookRepository`, and a playbook node of a
-[workflow](../workflows/file.html#ansibleforms-own-keys) names it as `playbook_repository`.
+An `ansible` step of a [multistep form](../forms/multistep.html) names its own `playbookRepository`, and a playbook node of a [workflow](../workflows/file.html#ansibleforms-own-keys) names it as `playbook_repository`.
 
 ---
 
@@ -97,12 +92,9 @@ playbook: playbooks/site.yml
 inventory: inventories/production/hosts.yaml
 ```
 
-`__self__` is the repository the form is read from, and it must have the **Playbooks** usage type, as any repository a form
-names. On a playbook node of a workflow, `playbook_repository: __self__` is the repository the workflow file is in.
+`__self__` is the repository the form is read from, and it must have the **Playbooks** usage type, as any repository a form names. On a playbook node of a workflow, `playbook_repository: __self__` is the repository the workflow file is in.
 
-A form in the local forms folder is in no repository, so its `__self__` names none. The form then gets a load error naming
-it, `Form '<name>': playbookRepository __self__ names the repository the form is in, and the form is in none`, and its
-launch is refused, saying why. A workflow node's `__self__` in a file of the local workflows folder fails the node's job.
+A form in the local forms folder is in no repository, so its `__self__` names none. The form then gets a load error naming it, `Form '<name>': playbookRepository __self__ names the repository the form is in, and the form is in none`, and its launch is refused, saying why. A workflow node's `__self__` in a file of the local workflows folder fails the node's job.
 
 ---
 
@@ -115,8 +107,7 @@ Since 7.8.0 several repositories may have the **Playbooks** usage type; before, 
 | Without `playbookRepository` | The first repository used for playbooks, in the order they were added: its `playbooks` folder, else its root, exactly as before 7.8.0 |
 | With `playbookRepository: <name>` | The root of that repository, the first one included |
 
-A form that names the first repository therefore runs from its root, and gives its `playbook` from there
-(`playbooks/site.yml`). The forms that do not name one keep running as they always did.
+A form that names the first repository therefore runs from its root, and gives its `playbook` from there (`playbooks/site.yml`). The forms that do not name one keep running as they always did.
 
 ---
 
@@ -131,21 +122,27 @@ The designer offers the repository and the playbooks that go with it, on a form 
 | A workflow's playbook node | The same **Repository** field, on its **How it runs** tab, with **This workflow's repository (name)** for `__self__`, and the playbooks of that repository on **What it runs** |
 | The **Playbooks** section | The first repository's playbooks, from its `playbooks` folder (else its root), then every other repository whole, in a folder named after it |
 
-The [**Edit all playbooks**](../designer/#limited-designers) role option counts a playbook by its repository and its path: a
-form that runs `playbooks/site.yml` of `infra` uses that file, not a `site.yml` of the first repository.
+The [**Edit all playbooks**](../designer/#limited-designers) role option counts a playbook by its repository and its path: a form that runs `playbooks/site.yml` of `infra` uses that file, not a `site.yml` of the first repository.
 
 ---
 
-## On an RTE runner
+## On an AnsibleForms runner
 
-An [RTE](../rte/) receives the repository the job names, in either of its [files modes](../rte/modes.html).
+An [AnsibleForms runner](../rte/runner/) receives the repository the job names, in either of its [files modes](../rte/modes.html).
 
-- With `RTE_FILES=transfer`, the default, the app sends the whole repository the form names, packed, instead of the first
-  repository's `playbooks` folder.
-- With `RTE_FILES=local`, the RTE runs from its own clone of that repository, under `REPO_PATH`.
+- With `RTE_FILES=transfer`, the default, the app sends the whole repository the form names, packed, instead of the first repository's `playbooks` folder.
+- With `RTE_FILES=local`, the runner takes it from its own clone of that repository, under `REPO_PATH`.
 
-The RTE must be 7.8.0 or later to run a form that names its repository. AWX, Semaphore, Rundeck and Jenkins runners run
-their own templates and jobs: `playbookRepository` is not a key of their forms, and a workflow node on such a runner has none.
+The runner must be 7.8.0 or later to run a form that names its repository. AWX, Semaphore, Rundeck and Jenkins runners run their own templates and jobs: `playbookRepository` is not a key of their forms, and a workflow node on such a runner has none.
+
+The collections, roles and `ansible.cfg` the repository does not hold come from where the playbook runs:
+
+| Runner | Where they come from |
+|---|---|
+| The [Runner](../rte/runner/), in Go | The job's image, a [runtime environment](../runtime-environments.html), and the files [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) gives each job |
+| The [Node runner](../rte/run.html) | Its own container: its image, and what is mounted at `/etc/ansible/collections`, `/etc/ansible/roles` and `/etc/ansible/ansible.cfg` |
+
+The [Docker Compose](../installation/docker-compose.html) project gives each job the app's `ansible.cfg`, roles and collections in `/etc/ansible`, through `RTE_JOB_MOUNTS`. Ansible reads one `ansible.cfg` only, the first it finds: an `ansible.cfg` at the repository's root wins over the one in `/etc/ansible`.
 
 ---
 
@@ -177,8 +174,7 @@ fields:
     hide: true
 ```
 
-The `__inventory__` field gives the inventory `inventories/production/hosts.yaml` for **production**, read from the root of
-`infra`, with the `group_vars` beside it. The roles of `site.yml` come from `roles/`, through `roles_path` in `ansible.cfg`.
+The `__inventory__` field gives the inventory `inventories/production/hosts.yaml` for **production**, read from the root of `infra`, with the `group_vars` beside it. The roles of `site.yml` come from `roles/`, through `roles_path` in `ansible.cfg`.
 
 ---
 
@@ -212,8 +208,6 @@ It runs from the root too, with these limits, which `playbookRepository` removes
 
 - Only the first repository used for playbooks could be reached, so the Ansible layout had to be that one.
 - The designer's playbook list showed `site.yml`, from the `playbooks` folder, so `playbooks/site.yml` was typed by hand.
-- With `RTE_FILES=transfer`, the default, the RTE received only the `playbooks` folder, so `../` did not reach the
-  `ansible.cfg`, the roles and the inventories: it worked only with `RTE_FILES=local`.
+- With `RTE_FILES=transfer`, the default, the runner received only the `playbooks` folder, so `../` did not reach the `ansible.cfg`, the roles and the inventories: it worked only with `RTE_FILES=local`.
 
-Moving such a form to 7.8.0 means replacing `playbookSubPath: ../` with `playbookRepository: <name>`; `playbook` and
-`__inventory__` stay as they are.
+Moving such a form to 7.8.0 means replacing `playbookSubPath: ../` with `playbookRepository: <name>`; `playbook` and `__inventory__` stay as they are.

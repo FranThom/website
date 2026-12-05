@@ -3,7 +3,7 @@ layout: default
 title: Logotip
 parent: Aparença
 nav_order: 3
-translated_from: 758fef67f2f704714e58065380b77f000000317f
+translated_from: 8628cf063f31188cd96373a324e3e55323e02fa5
 ---
 
 # Logotip
@@ -20,5 +20,4 @@ El teu propi logotip a la capçalera
 | Mida màxima | 900 KB |
 | Mida a la capçalera | Com a màxim 200 × 33 px, mantenint-ne les proporcions |
 
-Tria un fitxer a **Logotip nou** per previsualitzar-lo i després fes clic a **Puja**. **Logotip actual** mostra el logotip en ús i la mida
-amb què el mostra la capçalera. **Elimina el logotip personalitzat** recupera el logotip predeterminat, que segueix el tema.
+Tria un fitxer a **Logotip nou** per previsualitzar-lo i després fes clic a **Puja**. **Logotip actual** mostra el logotip en ús i la mida amb què el mostra la capçalera. **Elimina el logotip personalitzat** recupera el logotip predeterminat, que segueix el tema.

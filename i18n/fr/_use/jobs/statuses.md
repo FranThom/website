@@ -3,7 +3,7 @@ layout: default
 title: Statuts et types
 parent: Jobs
 nav_order: 1
-translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
+translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
 ---
 
 # Statuts et types
@@ -33,22 +33,16 @@ AnsibleForms attribue les statuts suivants à un job. La liste affiche chaque st
 | `rejected` | Un approbateur a rejeté le job ; il ne s'est jamais exécuté | Voir la sortie, relancer, supprimer |
 | `abandoned` | AnsibleForms a cessé de suivre le job (voir [Jobs abandonnés](cleanup.html#abandoned-jobs)) | Vérifier les hôtes gérés, relancer, supprimer |
 
-`running` est bleu, `success` vert et s'affiche **Réussi**, et `failed` rouge. `approve` s'affiche **En attente d'approbation**, et lui et
-`paused` (**En pause**) sont orange : un job qui attend une personne se distingue ainsi des jobs arrêtés ; `warning` s'affiche **Requiert une attention**, et lui, `aborted` et `rejected` sont ambre. `abandoned` est
-gris : personne ne l'a arrêté, ce qui l'exécutait a disparu.
+`running` est bleu, `success` vert et s'affiche **Réussi**, et `failed` rouge. `approve` s'affiche **En attente d'approbation**, et lui et `paused` (**En pause**) sont orange : un job qui attend une personne se distingue ainsi des jobs arrêtés ; `warning` s'affiche **Requiert une attention**, et lui, `aborted` et `rejected` sont ambre. `abandoned` est gris : personne ne l'a arrêté, ce qui l'exécutait a disparu.
 
 ---
 
 ## Un job qui requiert une attention
 
-Depuis la 7.8.0, un playbook qui s'est terminé comme prévu, mais qui laisse du travail à un opérateur (une approbation ailleurs,
-une étape manuelle, une application partielle), peut terminer son job en **Requiert une attention** (`warning`) avec un message, au
-lieu d'un `failed` qui ressemble à une automatisation cassée ou d'un `success` qui cache ce qui reste à faire. Le playbook le signale
-de l'une de deux façons :
+Depuis la 7.8.0, un playbook qui s'est terminé comme prévu, mais qui laisse du travail à un opérateur (une approbation ailleurs, une étape manuelle, une application partielle), peut terminer son job en **Requiert une attention** (`warning`) avec un message, au lieu d'un `failed` qui ressemble à une automatisation cassée ou d'un `success` qui cache ce qui reste à faire. Le playbook le signale de l'une de deux façons :
 
-* un **fichier de statut** à côté du playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (ou `.yaml`), sur un RTE. Le RTE
-  le lit dès que le playbook se termine, puis le supprime
-* **`set_stats`** avec la clé `af_job_status`, sur un RTE et sur AWX, AAP ou Ascender
+* un **fichier de statut** à côté du playbook, `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (ou `.yaml`), sur un runner AnsibleForms, qui le lit dès que le playbook se termine, puis le supprime
+* **`set_stats`** avec la clé `af_job_status`, sur un runner AnsibleForms et sur AWX, AAP ou Ascender
 
 {% raw %}
 ```yaml
@@ -72,20 +66,13 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms passe l'id du job dans les extravars (`__ansibleforms__.job.id`), pour que le playbook puisse construire le chemin du fichier. Le fichier
-l'emporte quand un playbook fait les deux.
+AnsibleForms passe l'id du job dans les extravars (`__ansibleforms__.job.id`), pour que le playbook puisse construire le chemin du fichier. Le fichier l'emporte quand un playbook fait les deux.
 
-* Seul un playbook qui a **réussi** peut se terminer en Requiert une attention : un job échoué reste `failed` et un job annulé
-  `aborted`, quoi que dise le fichier
-* Un fichier non valide (pas de message, un autre statut, du YAML cassé) est ignoré : le job reste un succès, et sa sortie en
-  donne la raison dans une ligne `[WARNING]`
-* Le message s'affiche sur la page du job dans un encadré ambre, avec le détail replié en dessous en YAML, comme info-bulle du
-  statut dans la liste, et dans la dernière ligne de sortie du job. **Requiert une attention** sous **Passé** dans le menu des jobs
-  liste ces jobs
-* Les [notifications](../forms/notifications.html) avec `onStatus: [warning]` sont envoyées pour ces jobs ; le mail et les canaux
-  portent le message, un webhook sous la forme [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
-* Dans un multistep, une étape qui requiert une attention passe et l'étape suivante s'exécute ; le multistep requiert alors lui
-  aussi une attention. Dans un [workflow](../workflows/), le job compte comme réussi pour le nœud suivant
+* Seul un playbook qui a **réussi** peut se terminer en Requiert une attention : un job échoué reste `failed` et un job annulé `aborted`, quoi que dise le fichier
+* Un fichier non valide (pas de message, un autre statut, du YAML cassé) est ignoré : le job reste un succès, et sa sortie en donne la raison dans une ligne `[WARNING]`
+* Le message s'affiche sur la page du job dans un encadré ambre, avec le détail replié en dessous en YAML, comme info-bulle du statut dans la liste, et dans la dernière ligne de sortie du job. **Requiert une attention** sous **Passé** dans le menu des jobs liste ces jobs
+* Les [notifications](../forms/notifications.html) avec `onStatus: [warning]` sont envoyées pour ces jobs ; le mail et les canaux portent le message, un webhook sous la forme [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html)
+* Dans un multistep, une étape qui requiert une attention passe et l'étape suivante s'exécute ; le multistep requiert alors lui aussi une attention. Dans un [workflow](../workflows/), le job compte comme réussi pour le nœud suivant
 
 Les jobs Semaphore, Rundeck et Jenkins ne peuvent pas se terminer en Requiert une attention.
 
@@ -97,15 +84,13 @@ Le type de job suit le `type` du formulaire qui a démarré le job, tel que la l
 
 | Type affiché | Ce qui s'exécute |
 |---|---|
-| `ansible` | Un playbook Ansible, exécuté sur un RTE |
+| `ansible` | Un playbook Ansible, exécuté sur un runner AnsibleForms |
 | `awx`, `aap`, `ascender` | Un job template ou un workflow template sur AWX, AAP ou Ascender |
 | `semaphore` | Un template sur Semaphore UI |
 | `rundeck`, `jenkins` | Un job sur Rundeck ou Jenkins |
 | `workflow` | Un [workflow](../workflows/), dont les nœuds playbook s'exécutent comme des jobs à part entière sous lui |
 | `multistep` | Obsolète, utilisez `workflow` : une suite d'étapes, chacune enregistrée comme un job à part entière sous le job principal |
 
-Un job de template est stocké comme un job `awx` (dans l'API REST aussi) et affiché avec le type de runner sur lequel il s'est exécuté, quel que soit
-le nom que le formulaire lui donne : un formulaire de type `awx` qui s'exécute sur un runner AAP affiche `aap`.
+Un job de template est stocké comme un job `awx` (dans l'API REST aussi) et affiché avec le type de runner sur lequel il s'est exécuté, quel que soit le nom que le formulaire lui donne : un formulaire de type `awx` qui s'exécute sur un runner AAP affiche `aap`.
 
-Voir [Formulaires Ansible](../forms/ansible.html), [Formulaires AWX](../forms/awx.html), [Formulaires workflow](../forms/workflow.html) et
-[Formulaires multistep](../forms/multistep.html) pour le côté formulaire.
+Voir [Formulaires Ansible](../forms/ansible.html), [Formulaires AWX](../forms/awx.html), [Formulaires workflow](../forms/workflow.html) et [Formulaires multistep](../forms/multistep.html) pour le côté formulaire.

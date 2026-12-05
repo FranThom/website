@@ -3,7 +3,7 @@ layout: default
 title: 列表
 parent: 公告
 nav_order: 2
-translated_from: 3bbe4ccb28f9305a450ac85b7d99531ce28a84cd
+translated_from: 89cfd4a6ebb4c097c780cafef243ff855cebe8f1
 ---
 
 # 列表
@@ -40,5 +40,4 @@ translated_from: 3bbe4ccb28f9305a450ac85b7d99531ce28a84cd
 
 从 7.3.0 起，每条公告都在自己的页面 `/settings/announcements/<id>` 中打开，页面只有一个选项卡：**详情**。
 
-页面包含消息、类型、开始和结束日期，以及会立即保存的 **已启用** 开关；其他字段通过 **保存** 保存，
-**删除** 则删除该公告。页面标题以消息的前几个字符来命名该公告。
+页面包含消息、类型、开始和结束日期，以及会立即保存的 **已启用** 开关；其他字段通过 **保存** 保存， **删除** 则删除该公告。页面标题以消息的前几个字符来命名该公告。

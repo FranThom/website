@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
+translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
 ---
 
 # Administration
@@ -27,10 +27,7 @@ Das Menü Einstellungen: das System, sein Erscheinungsbild, Zugriff, Verbindunge
 
 ## Das Menü Einstellungen
 
-**Einstellungen** in der Kopfzeile öffnet die Administrationsseiten, im linken Menü gruppiert unter **System**, **Erscheinungsbild**,
-**Zugriff**, **Verbindungen** und **Protokolle**. Jeder Eintrag erscheint nur für einen Benutzer mit der Rollenoption, die seine Seite braucht:
-`allowBackupOps` für **Backups**, `showLogs` für **Serverprotokoll** und `showSettings` für jede andere Seite.
-Ab 7.3.0 öffnen drei Optionen einen Teil davon ohne den Rest:
+**Einstellungen** in der Kopfzeile öffnet die Administrationsseiten, im linken Menü gruppiert unter **System**, **Erscheinungsbild**, **Zugriff**, **Verbindungen** und **Protokolle**. Jeder Eintrag erscheint nur für einen Benutzer mit der Rollenoption, die seine Seite braucht: `allowBackupOps` für **Backups**, `showLogs` für **Serverprotokoll** und `showSettings` für jede andere Seite. Ab 7.3.0 öffnen drei Optionen einen Teil davon ohne den Rest:
 
 | Rollenoption | Öffnet |
 |---|---|
@@ -38,7 +35,7 @@ Ab 7.3.0 öffnen drei Optionen einen Teil davon ohne den Rest:
 | `showConnectionsSettings` | Die Seiten unter **Verbindungen**, außer **Syslog**; Repositories, Secret Stores und geschützte Anmeldedaten zu ändern bleibt Sache eines Admins |
 | `showAuditLog` | Das **Audit-Protokoll** |
 
-Siehe [Rollen](../config/roles.html#role-options) für die Rollenoptionen.
+Siehe [Rollen](../repositories/roles.html#role-options) für die Rollenoptionen.
 
 ---
 
@@ -54,9 +51,7 @@ Ab 7.3.0 teilen sich die Einstellungslisten und Datensatzseiten ein Layout, mit 
 | Kontrollkästchen | Zeilen haben sie nur dort, wo sich mit den angehakten Zeilen etwas tun lässt, und das Zeilenmenü (⋮) bietet dieselbe Aktion an |
 | Zeilenmenü | Kurze Beschriftungen, etwa **Bearbeiten** und **Löschen**. Eine Liste mit einer Spalte **Aktiviert** hat sie an erster Stelle und bietet in jedem Zeilenmenü **Aktivieren** oder **Deaktivieren** an, je nachdem, was zutrifft |
 
-Die Listen mit einer Spalte **Aktiviert** sind die SSO-Anbieter, die LDAP-Verzeichnisse, die Runner, die Zeitpläne, die Benachrichtigungskanäle,
-die Syslog-Server, die Ankündigungen, die Labels und die Versionen des Haftungsausschlusses und ab 7.9.0 die Repositories, die
-Registries, die Anmeldedaten, die Secret Stores und die Datenbanken.
+Die Listen mit einer Spalte **Aktiviert** sind die SSO-Anbieter, die LDAP-Verzeichnisse, die Runner, die Zeitpläne, die Benachrichtigungskanäle, die Syslog-Server, die Ankündigungen, die Labels und die Versionen des Haftungsausschlusses und ab 7.9.0 die Repositories, die Registries, die Anmeldedaten, die Secret Stores und die Datenbanken.
 
 ---
 
@@ -68,7 +63,7 @@ Die Instanz selbst: ihre Einstellungen, ihr Zustand und ihre Backups.
 |---|---|
 | **Allgemein** | Die Umgebungsvariablen, in Reitern von Konfiguration bis Protokollierung. Siehe [Umgebungsvariablen](../customization/). |
 | **Status** | Der Zustand der Instanz und der Systeme, von denen sie abhängt, in den Reitern Prüfungen und Informationen. Siehe [Monitoring](../production/monitoring.html). |
-| **Backups** | Backups der Datenbank, der config.yaml und der Formulare erstellen, wiederherstellen und löschen. Siehe [Backups](../production/backups.html). |
+| **Backups** | Backups der Datenbank, der Basiskonfiguration und der Formulare erstellen, wiederherstellen und löschen. Siehe [Backups](../production/backups.html). |
 
 ![Einstellungen > Allgemein, der Reiter Konfiguration](../assets/screenshots/settings.jpg)
 
@@ -111,7 +106,7 @@ Wer sich anmelden darf und was er danach tun darf.
 | **Haftungsausschluss** | Bedingungen, die jeder Benutzer einmal akzeptiert, und wer welche Version akzeptiert hat. Siehe [Haftungsausschluss](../disclaimer.html). |
 | **Benutzer** | Die lokalen Benutzer sowie die aus LDAP und Single Sign-On. Siehe [Benutzer und Gruppen](../users-and-groups.html). |
 | **Gruppen** | Die lokalen Gruppen sowie die aus LDAP und Single Sign-On. Siehe [Benutzer und Gruppen](../users-and-groups/local-group.html). |
-| **Rollen** | Die Rollen der config.yaml: wer sie hat und was sie erlauben. Siehe [Rollen](../config/roles.html). |
+| **Rollen** | Die Rollen: wer sie hat und was sie erlauben. Siehe [Rollen](../repositories/roles.html). |
 | **LDAP** | Anmeldung mit einem LDAP-Verzeichnis oder Active Directory. Siehe [LDAP](../authentication/ldap.html). |
 | **SSO** | Single Sign-On mit Entra ID oder OpenID-Connect-Anbietern. Siehe [Authentifizierung](../authentication/). |
 
@@ -130,7 +125,7 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 | **Anmeldedaten** | Die Konten und Secrets, die Formulare, Playbooks und Verbindungen verwenden. Siehe [Anmeldedaten](../credentials.html). |
 | **Secret Stores** | HashiCorp Vault und CyberArk, aus denen sich Anmeldedaten lesen lassen. Siehe [Secret Stores](../secret-stores/). |
 | **Datenbanken** | Die Datenbanken, die Formulare abfragen, jede mit ihren Anmeldedaten. Siehe [Datenbanken](../databases.html). |
-| **Runner** | Wo Jobs laufen: RTE-Container für Playbooks und AWX und Ähnliches für Vorlagen. Siehe [Runner](../runners.html). |
+| **Runner** | Wo Jobs laufen: AnsibleForms-Runner für Playbooks und AWX und Ähnliches für Vorlagen. Siehe [Runner](../runners.html). |
 | **Builder** | Die Builder, die die Images der Laufzeitumgebungen bauen, ab 7.9.0. Siehe [Der RTE-Builder](../rte/builder.html). |
 | **SSH** | Das Schlüsselpaar, mit dem sich die App mit Git verbindet, und die bekannten Hosts. Siehe [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Benachrichtigungen** | SMTP-Server, Slack, Microsoft Teams, Telegram und Webhooks. Siehe [Benachrichtigungskanäle](../notification-channels.html). |
@@ -153,8 +148,7 @@ Was auf der Instanz passiert ist.
 
 ### Serverprotokoll
 
-Die letzten Zeilen des Protokolls, die neueste unten, laufend verfolgt, während sie geschrieben werden. Das Suchfeld filtert sie (ein regulärer
-Ausdruck), **Leeren** leert die Ansicht, nicht das Protokoll, und **Herunterladen** speichert das ganze Protokoll.
+Die letzten Zeilen des Protokolls, die neueste unten, laufend verfolgt, während sie geschrieben werden. Das Suchfeld filtert sie (ein regulärer Ausdruck), **Leeren** leert die Ansicht, nicht das Protokoll, und **Herunterladen** speichert das ganze Protokoll.
 
 ![Protokolle > Serverprotokoll](../assets/screenshots/logs.jpg)
 
@@ -162,7 +156,6 @@ Ausdruck), **Leeren** leert die Ansicht, nicht das Protokoll, und **Herunterlade
 
 ## API-Dokumentation
 
-**API-Dokumentation** im Hilfemenü (das Fragezeichen in der Kopfzeile) verlinkt auf die Swagger UI der REST-API unter `/api/v2/docs`.
-Siehe [API](../api/).
+**API-Dokumentation** im Hilfemenü (das Fragezeichen in der Kopfzeile) verlinkt auf die Swagger UI der REST-API unter `/api/v2/docs`. Siehe [API](../api/).
 
 ![Swagger-Oberfläche](../assets/screenshots/swagger.jpg)

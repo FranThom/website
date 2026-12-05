@@ -52,8 +52,7 @@ The status code tells what went wrong:
 | `429` | Too many requests to the login and token endpoints, or too many failed logins (see [Authentication](authentication.html)) |
 | `500` | The server failed; the server log has the reason |
 
-For a job, a `409` means it is in the wrong state for the action: aborting a job that is not running (or whose abort was already asked),
-relaunching a job that is still running, or approving or rejecting a job that no longer waits for an approval.
+For a job, a `409` means it is in the wrong state for the action: aborting a job that is not running (or whose abort was already asked), relaunching a job that is still running, or approving or rejecting a job that no longer waits for an approval.
 
 ---
 

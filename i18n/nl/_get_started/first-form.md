@@ -2,7 +2,7 @@
 layout: default
 title: Je eerste formulier
 nav_order: 2
-translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # Je eerste formulier
@@ -30,7 +30,7 @@ Het standaardaccount is `admin` / `AnsibleForms!123` (of je eigen [`ADMIN_*`](cu
 
 ---
 
-## 2. Schrijf het playbook
+## 2. Schrijf het Ansible-playbook
 
 Een `ansible`-formulier voert een playbook uit de map met playbooks uit, dus het playbook komt eerst. Sla dit op als `hello.yaml`:
 
@@ -48,8 +48,7 @@ Een `ansible`-formulier voert een playbook uit de map met playbooks uit, dus het
 
 Het playbook leest vier variabelen. Het formulier dat je hierna bouwt stuurt ze mee als extravars, één per veld.
 
-Zet het bestand in de map `playbooks` van de persistente map
-([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); maak de map aan als die nog niet bestaat:
+Zet het bestand in de map `playbooks` van de persistente map ([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); maak de map aan als die nog niet bestaat:
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -101,8 +100,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Als bij een git-repository **Gebruiken voor playbooks** aan staat, worden playbooks in plaats daarvan uit die repository uitgevoerd:
-> commit `hello.yaml` daar. Zie [Designer en git](gui/designer-and-git.html).
+> Als bij een git-repository **Gebruiken voor playbooks** aan staat, worden playbooks in plaats daarvan uit die repository uitgevoerd: commit `hello.yaml` daar. Zie [Designer en git](gui/designer-and-git.html).
 
 ---
 
@@ -111,10 +109,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Formulieren zijn YAML-bestanden in de map met formulieren. De Designer bewerkt ze in de browser en controleert ze voordat hij ze opslaat.
 
 1. Klik op **Ontwerper** in het bovenste menu en daarna op **Formulieren** in het linkermenu.
-2. Klik op de schakelaar rechtsboven (**Start designer**). Die vergrendelt de configuratie zodat niemand anders haar tegelijk
-   bewerkt, en toont daarna **Vergrendeld door mij**.
-3. Klik op **Nieuw bestand**, de eerste knop van de werkbalk, en geef de bestandsnaam `hello-world.yaml` op. De Designer voegt er
-   een formulier met de naam `New Form` aan toe.
+2. Klik op de schakelaar rechtsboven (**Start designer**). Die vergrendelt de configuratie zodat niemand anders haar tegelijk bewerkt, en toont daarna **Vergrendeld door mij**.
+3. Klik op **Nieuw bestand**, de eerste knop van de werkbalk, en geef de bestandsnaam `hello-world.yaml` op. De Designer voegt er een formulier met de naam `New Form` aan toe.
 4. Vervang de YAML in de editor door dit formulier:
 
 ```yaml
@@ -171,8 +167,7 @@ Het formulier gebruikt vier veldtypen:
 
 `vm_size` toont beide kolommen, `size` en `cpus`, en verstuurt `size`, de eerste; met `valueColumn` kies je een andere.
 
-Met `roles: [default]` mag elke aangemelde gebruiker het formulier uitvoeren, en `categories: [Default]` zet het in de categorie die de standaard-
-`config.yaml` definieert.
+Met `roles: [default]` mag elke aangemelde gebruiker het formulier uitvoeren, en `categories: [Default]` zet het in de [categorie `Default`](repositories/categories.html#category-fields), die er altijd is.
 
 {: .note }
 > Je kunt `hello-world.yaml` ook naar [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) kopiëren en [het in VS Code valideren](faq.html#vs-code-validation-for-form-files).
@@ -183,8 +178,7 @@ Met `roles: [default]` mag elke aangemelde gebruiker het formulier uitvoeren, en
 
 Open het formulier vanaf de pagina **Formulieren**: klik op **Formulieren** in het bovenste menu en kies **Hello world** in de categorie **Default**.
 
-Vul je naam in en pas de andere velden aan als je wilt. Klik op **Toon extravars** om te zien wat het playbook
-ontvangt, en klik daarna op **Verzenden**:
+Vul je naam in en pas de andere velden aan als je wilt. Klik op **Toon extravars** om te zien wat het playbook ontvangt, en klik daarna op **Verzenden**:
 
 ![Een formulier](assets/screenshots/form.jpg)
 
@@ -206,8 +200,7 @@ De waarschuwing over de impliciete localhost is normaal zonder inventory; een ec
 
 Elke start wordt bewaard als job. Klik op **Jobs** in het bovenste menu: de nieuwe job staat bovenaan in **Alle jobs**.
 
-Klik op de job om de uitvoer opnieuw te zien, en op **Toon extravars** om te zien wat er verstuurd is. Met de pictogrammen vóór elke job
-start je hem opnieuw of verwijder je hem:
+Klik op de job om de uitvoer opnieuw te zien, en op **Toon extravars** om te zien wat er verstuurd is. Met de pictogrammen vóór elke job start je hem opnieuw of verwijder je hem:
 
 ![De jobgeschiedenis](assets/screenshots/job-output.jpg)
 
@@ -220,5 +213,5 @@ Bouw verder op dit formulier met de referentiepagina's:
 * **[Formulieren](forms/)** : elke eigenschap van een formulier, templates op runners, workflowformulieren, goedkeuringspunten en meldingen
 * **[Formuliervelden](formfields/)** : alle veldtypen, met validatie, afhankelijkheden en opmaak
 * **[Expressies](expressions/)** : vul velden vanuit REST API's, databases en bestanden
-* **[Rollen](config/roles.html)** en **[categorieën](config/categories.html)** in `config.yaml` : bepaal wie welk formulier ziet
+* **[Rollen](repositories/roles.html)** en **[categorieën](repositories/categories.html)** : bepaal wie welk formulier ziet, en waar
 * **[Hoe het werkt](how-it-works.html)** : wat er achter een start gebeurt, en waar alles wordt opgeslagen

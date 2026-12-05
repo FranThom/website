@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Multistep-formulieren
-parent: Formulieren
+parent: "Formuliertypen"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 ---
 
 # Multistep-formulieren
@@ -15,8 +15,7 @@ Voer vanuit één formulier meerdere playbooks of sjablonen na elkaar uit
 ---
 
 {: .warning }
-> `multistep` is verouderd sinds 7 en verdwijnt in 8: gebruik in plaats daarvan een [workflow](workflow.html). Een workflow doet alles wat een
-> multistep doet, met voorwaarden, eigen waarden per knooppunt, goedkeuringsknooppunten en takken die naast elkaar draaien.
+> `multistep` is verouderd sinds 7 en verdwijnt in 8: gebruik in plaats daarvan een [workflow](workflow.html). Een workflow doet alles wat een multistep doet, met voorwaarden, eigen waarden per knooppunt, goedkeuringsknooppunten en takken die naast elkaar draaien.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

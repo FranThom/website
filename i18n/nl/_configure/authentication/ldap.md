@@ -3,7 +3,7 @@ layout: default
 title: LDAP
 parent: Authenticatie
 nav_order: 2
-translated_from: a4089d681ad976e31e7ddefb29588bd3ca334dab
+translated_from: 26dd399624a7238b86bcc50b5a664ae27d63f4a2
 ---
 
 # LDAP
@@ -19,17 +19,14 @@ Laat directorygebruikers zich aanmelden met hun eigen wachtwoord, en geef ze rol
 
 ## Hoe het werkt
 
-AnsibleForms maakt verbinding met de directory via een bindaccount, zoekt de gebruiker op en bindt daarna als die gebruiker om
-het wachtwoord te controleren:
+AnsibleForms maakt verbinding met de directory via een bindaccount, zoekt de gebruiker op en bindt daarna als die gebruiker om het wachtwoord te controleren:
 
 1. De gebruiker meldt zich aan met gebruikersnaam en wachtwoord. Als geen enkele **lokale** gebruiker die naam heeft, wordt LDAP geprobeerd.
-2. AnsibleForms bindt met het bindaccount van de referentie van de directory, en doorzoekt de **Zoekbasis** naar een item waarvan het
-   **Gebruikersnaam attribuut** gelijk is aan de gebruikersnaam.
+2. AnsibleForms bindt met het bindaccount van de referentie van de directory, en doorzoekt de **Zoekbasis** naar een item waarvan het **Gebruikersnaam attribuut** gelijk is aan de gebruikersnaam.
 3. Het bindt als het gevonden item, met het getypte wachtwoord.
 4. De groepen worden uit het item gelezen (of uit een groepszoekopdracht), gefilterd, en krijgen het voorvoegsel `ldap/`.
 
-Een gebruikersnaam in UPN-vorm (`jdoe@example.com`) die geen gebruiker vindt, wordt één keer opnieuw geprobeerd met het deel vóór de `@`, zodat gebruikers
-zich met beide vormen kunnen aanmelden, ook als het Gebruikersnaam attribuut de korte naam bevat. Een verkeerd wachtwoord wordt nooit opnieuw geprobeerd.
+Een gebruikersnaam in UPN-vorm (`jdoe@example.com`) die geen gebruiker vindt, wordt één keer opnieuw geprobeerd met het deel vóór de `@`, zodat gebruikers zich met beide vormen kunnen aanmelden, ook als het Gebruikersnaam attribuut de korte naam bevat. Een verkeerd wachtwoord wordt nooit opnieuw geprobeerd.
 
 Eén set instellingen dient voor Active Directory, OpenLDAP en andere; vanaf 7.3.0 kunnen er [meerdere directory's](#several-directories) zijn.
 
@@ -80,9 +77,7 @@ De `ldap`-referentie bepaalt hoe de directory wordt bereikt en als wie er wordt 
 | Bind gebruiker DN | De DN van het serviceaccount dat de directory doorzoekt |
 | Bind gebruiker wachtwoord | Het wachtwoord ervan, versleuteld opgeslagen of gelezen uit een [secret store](../secret-stores/) |
 
-Alleen een admin kan een `ldap`-referentie toevoegen of wijzigen, zie [Wie een referentie mag wijzigen](../credentials.html#who-may-change-a-credential).
-Tot en met 7.2.0 waren de servers, TLS en het bindaccount velden van de LDAP-instellingen. De upgrade naar 7.3.0 verplaatst ze naar een referentie,
-zie [Adressen in referenties](../credentials/types.html#addresses-in-credentials):
+Alleen een admin kan een `ldap`-referentie toevoegen of wijzigen, zie [Wie een referentie mag wijzigen](../credentials.html#who-may-change-a-credential). Tot en met 7.2.0 waren de servers, TLS en het bindaccount velden van de LDAP-instellingen. De upgrade naar 7.3.0 verplaatst ze naar een referentie, zie [Adressen in referenties](../credentials/types.html#addresses-in-credentials):
 
 | De directory vóór de upgrade | Waar de servers naartoe gaan |
 |---|---|
@@ -98,18 +93,13 @@ Een naam die al bezet is, krijgt `-2`, `-3` enzovoort. Een directory uit de conf
 
 De groepen komen van een van twee plaatsen, en het **Groepen attribuut** bepaalt welke wordt gebruikt:
 
-- **Een attribuut van het gebruikersitem**, meestal `memberOf`. Dit is de gebruikelijke opzet voor Active Directory, en voor
-  OpenLDAP met de overlay `memberof`.
-- **Een groepszoekopdracht**, voor directory's zonder `memberOf`. Die draait alleen als **Groepen zoekbasis** en **Groep klasse**
-  allebei zijn ingesteld: AnsibleForms zoekt dan naar groepen van die klasse waarvan het **Groepslid attribuut** het
-  **Groepslid gebruiker attribuut** van de gebruiker bevat, en slaat het resultaat op in het attribuut `groups`. Zet **Groepen attribuut** op `groups`
-  om het te gebruiken.
+- **Een attribuut van het gebruikersitem**, meestal `memberOf`. Dit is de gebruikelijke opzet voor Active Directory, en voor OpenLDAP met de overlay `memberof`.
+- **Een groepszoekopdracht**, voor directory's zonder `memberOf`. Die draait alleen als **Groepen zoekbasis** en **Groep klasse** allebei zijn ingesteld: AnsibleForms zoekt dan naar groepen van die klasse waarvan het **Groepslid attribuut** het **Groepslid gebruiker attribuut** van de gebruiker bevat, en slaat het resultaat op in het attribuut `groups`. Zet **Groepen attribuut** op `groups` om het te gebruiken.
 
 {: .note }
 > Met **Groepen attribuut** `memberOf` draait een geconfigureerde groepszoekopdracht wel, maar wordt het resultaat niet voor de rollen gebruikt.
 
-Elke groep is een DN, en AnsibleForms houdt de eerste CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` wordt `AF-Admins`.
-Het **Groepfilter** wordt dan op die naam toegepast, en de overgebleven groepen krijgen het voorvoegsel `ldap/`: `ldap/AF-Admins`.
+Elke groep is een DN, en AnsibleForms houdt de eerste CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` wordt `AF-Admins`. Het **Groepfilter** wordt dan op die naam toegepast, en de overgebleven groepen krijgen het voorvoegsel `ldap/`: `ldap/AF-Admins`.
 
 In grote directory's houdt het filter tokens en jobs klein; een ongeldige reguliere expressie houdt alle groepen en wordt gelogd.
 
@@ -117,10 +107,10 @@ In grote directory's houdt het filter tokens en jobs klein; een ongeldige reguli
 
 ## Koppelen aan rollen
 
-In config.yaml is een LDAP-groep `ldap/<group CN>` en een LDAP-gebruiker `ldap/<username>`, beide hoofdlettergevoelig:
+In een [rol](../repositories/roles.html) is een LDAP-groep `ldap/<group CN>` en een LDAP-gebruiker `ldap/<username>`, beide hoofdlettergevoelig:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -132,8 +122,7 @@ roles:
       - ldap/jdoe
 ```
 
-De gebruikersnaam is de waarde van het **Gebruikersnaam attribuut** zoals de directory die teruggeeft, niet zoals de gebruiker hem typte.
-Zie [Rollen](../config/roles.html) voor de rolinstellingen.
+De gebruikersnaam is de waarde van het **Gebruikersnaam attribuut** zoals de directory die teruggeeft, niet zoals de gebruiker hem typte. Zie [Rollen](../repositories/roles.html) voor de rolinstellingen.
 
 ---
 
@@ -146,26 +135,19 @@ Vanaf 7.3.0 kunnen er meerdere directory's zijn, elk met eigen servers, gebruike
 | `main` | `jdoe` | `ldap/AF-Admins` | `ldap/jdoe`, `ldap/AF-Admins` |
 | Elke andere, zoals `corp` | `corp/jdoe` | `ldap/corp/AF-Admins` | `ldap/corp/jdoe`, `ldap/corp/AF-Admins` |
 
-Een gebruiker noemt de directory bij het aanmelden als `corp\jdoe` of `corp/jdoe`, of meldt zich aan met een adres van een domein dat de directory
-bezit. Een kale gebruikersnaam wordt in elke ingeschakelde directory geprobeerd, in hun volgorde, en dat geldt ook voor een naam zoals `other\jdoe` als er geen
-directory `other` heet: die wordt dan opgezocht zoals getypt.
+Een gebruiker noemt de directory bij het aanmelden als `corp\jdoe` of `corp/jdoe`, of meldt zich aan met een adres van een domein dat de directory bezit. Een kale gebruikersnaam wordt in elke ingeschakelde directory geprobeerd, in hun volgorde, en dat geldt ook voor een naam zoals `other\jdoe` als er geen directory `other` heet: die wordt dan opgezocht zoals getypt.
 
-De eerste directory die de gebruiker kent, beslist: een verkeerd wachtwoord daar is het antwoord, en de volgende directory wordt niet
-geprobeerd, omdat die iemand anders met dezelfde naam kan bevatten. Een directory die onbereikbaar is, wordt overgeslagen.
+De eerste directory die de gebruiker kent, beslist: een verkeerd wachtwoord daar is het antwoord, en de volgende directory wordt niet geprobeerd, omdat die iemand anders met dezelfde naam kan bevatten. Een directory die onbereikbaar is, wordt overgeslagen.
 
-De directory die tot en met 7.2.0 `default` heette, heet vanaf 7.3.0 `main`: de upgrade hernoemt hem, en een nieuwe installatie begint
-met `main`. De leden behouden hun korte namen, dus de rollen die ze noemen hoeven niet te worden gewijzigd. De directory `main` kan niet
-worden hernoemd, en een directorynaam bevat alleen letters, cijfers, `-` en `_`.
+De directory die tot en met 7.2.0 `default` heette, heet vanaf 7.3.0 `main`: de upgrade hernoemt hem, en een nieuwe installatie begint met `main`. De leden behouden hun korte namen, dus de rollen die ze noemen hoeven niet te worden gewijzigd. De directory `main` kan niet worden hernoemd, en een directorynaam bevat alleen letters, cijfers, `-` en `_`.
 
 ---
 
 ## De verbinding testen
 
-**Verbinding testen** vraagt om een testgebruikersnaam en -wachtwoord, en probeert een aanmelding met de instellingen op het scherm, opgeslagen of niet.
-Bij succes toont het het directory-item van de gebruiker, dat je de exacte attribuutnamen en groeps-DN's laat zien die je moet gebruiken.
+**Verbinding testen** vraagt om een testgebruikersnaam en -wachtwoord, en probeert een aanmelding met de instellingen op het scherm, opgeslagen of niet. Bij succes toont het het directory-item van de gebruiker, dat je de exacte attribuutnamen en groeps-DN's laat zien die je moet gebruiken.
 
-Een testgebruiker die niet bestaat, meldt toch succes: de verbinding en het bindaccount werken, alleen de gebruiker wordt niet
-gevonden. Typische fouten:
+Een testgebruiker die niet bestaat, meldt toch succes: de verbinding en het bindaccount werken, alleen de gebruiker wordt niet gevonden. Typische fouten:
 
 | Bericht | Oorzaak |
 |---|---|
@@ -216,8 +198,7 @@ Dit voorbeeld gebruikt een groepszoekopdracht op items van het type `groupOfName
 | Groepslid attribuut | `member` |
 | Groepslid gebruiker attribuut | `dn` |
 
-Een gebruiker die in `cn=af-admins,ou=groups,dc=example,dc=com` staat, krijgt de groep `ldap/af-admins`. Gebruik voor groepen van het type `posixGroup`
-**Groepslid attribuut** `memberUid` en **Groepslid gebruiker attribuut** `uid`.
+Een gebruiker die in `cn=af-admins,ou=groups,dc=example,dc=com` staat, krijgt de groep `ldap/af-admins`. Gebruik voor groepen van het type `posixGroup` **Groepslid attribuut** `memberUid` en **Groepslid gebruiker attribuut** `uid`.
 
 Laat met de overlay `memberof` de velden van de groepszoekopdracht leeg en zet **Groepen attribuut** op `memberOf`.
 
@@ -230,11 +211,8 @@ De meeste LDAP-problemen komen neer op een van deze:
 - **Een lokale gebruiker met dezelfde naam.** Lokale gebruikers worden eerst gecontroleerd, dus de directory wordt nooit naar die naam gevraagd.
 - **Geen groepen, of de verkeerde.** Het Groepen attribuut moet bestaan (`groups` met een groepszoekopdracht); `memberOf` slaat nesting over.
 - **Groepsnamen die niet overeenkomen.** Gebruik `ldap/<CN>` met dezelfde hoofdletters, en controleer of het Groepfilter de groep behoudt.
-- **Groeps-DN's die niet met een CN beginnen.** Alleen de eerste waarde `CN=` wordt als groepsnaam gebruikt, dus elke groeps-DN
-  moet met `CN=` (of `cn=`) beginnen.
+- **Groeps-DN's die niet met een CN beginnen.** Alleen de eerste waarde `CN=` wordt als groepsnaam gebruikt, dus elke groeps-DN moet met `CN=` (of `cn=`) beginnen.
 - **Certificaten.** TLS heeft beide certificaatvelden van de referentie nodig en een overeenkomende servernaam; Certificaten negeren is alleen om te testen.
-- **Instellingen die niet kunnen worden opgeslagen.** Als een directory uit de [configuratie-seed](../seed/managed-objects.html) komt, is de pagina ervan
-  alleen-lezen: wijzig dan het seedbestand.
+- **Instellingen die niet kunnen worden opgeslagen.** Als een directory uit de [configuratie-seed](../seed/managed-objects.html) komt, is de pagina ervan alleen-lezen: wijzig dan het seedbestand.
 
-Een mislukte aanmelding toont een algemeen bericht. De reden wordt door de server gelogd en in het auditlogboek bewaard, en voor Active
-Directory wordt ze vertaald vanuit de code van de directory, bijv. `Wrong password`, `Account locked` of `Password expired`.
+Een mislukte aanmelding toont een algemeen bericht. De reden wordt door de server gelogd en in het auditlogboek bewaard, en voor Active Directory wordt ze vertaald vanuit de code van de directory, bijv. `Wrong password`, `Account locked` of `Password expired`.

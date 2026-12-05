@@ -3,7 +3,7 @@ layout: default
 title: Job
 parent: API REST
 nav_order: 2
-translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
+translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
 ---
 
 # Job
@@ -51,8 +51,7 @@ La risposta contiene l'ID del nuovo job:
 { "id": 42 }
 ```
 
-Per eseguire il job in modalità verbose, aggiungi `"__verbose__": true` alle extravars. Richiede l'opzione di ruolo `allowVerboseMode`,
-altrimenti l'avvio risponde `403`.
+Per eseguire il job in modalità verbose, aggiungi `"__verbose__": true` alle extravars. Richiede l'opzione di ruolo `allowVerboseMode`, altrimenti l'avvio risponde `403`.
 
 ---
 
@@ -72,8 +71,7 @@ La risposta descrive l'upload salvato:
   "destination": "<UPLOAD_PATH>", "filename": "3f9c...", "path": "<UPLOAD_PATH>/3f9c...", "size": 1048576 }
 ```
 
-Passalo invariato nei `files` dell'avvio, sotto il nome del campo file: `"files": { "firmware": { ... } }`. Il server
-lo verifica sul proprio disco (vedi [Upload di file](../launch-validation/file-uploads.html)).
+Passalo invariato nei `files` dell'avvio, sotto il nome del campo file: `"files": { "firmware": { ... } }`. Il server lo verifica sul proprio disco (vedi [Upload di file](../launch-validation/file-uploads.html)).
 
 ---
 
@@ -85,8 +83,7 @@ Leggi il job tramite il suo ID:
 curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 ```
 
-Il job contiene il suo `status`, le sue `extravars` (anche come `payload`, lo stesso oggetto), i suoi `subjobs` e il suo `output`. L'output
-è HTML con i colori della pagina del job; aggiungi `?text=true` per il testo semplice, adatto a uno script o a un log:
+Il job contiene il suo `status`, le sue `extravars` (anche come `payload`, lo stesso oggetto), i suoi `subjobs` e il suo `output`. L'output è HTML con i colori della pagina del job; aggiungi `?text=true` per il testo semplice, adatto a uno script o a un log:
 
 ```bash
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
@@ -136,9 +133,7 @@ Un record dell'elenco dei job contiene anche `paused_at`, `paused_seconds` e `ra
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Un utente vede i propri job e i job che attendono un'approvazione che uno dei suoi ruoli può dare. Un admin, o un ruolo con l'opzione
-`showAllJobLogs` o `manageAllJobs`, vede tutti i job. Un record contiene il riepilogo del job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); leggi
-il job stesso per le sue extravars e il suo output.
+Un utente vede i propri job e i job che attendono un'approvazione che uno dei suoi ruoli può dare. Un admin, o un ruolo con l'opzione `showAllJobLogs` o `manageAllJobs`, vede tutti i job. Un record contiene il riepilogo del job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); leggi il job stesso per le sue extravars e il suo output.
 
 `GET /api/v2/job/approvals` risponde con un numero: quanti job attendono un'approvazione che l'utente può dare.
 
@@ -151,7 +146,7 @@ Questi endpoint leggono altre informazioni su un job:
 | Chiamata | Cosa restituisce |
 |---|---|
 | `GET /api/v2/job/{id}/rawformdata` | I valori dei campi con cui il job è stato avviato, come li conteneva il modulo. Valgono gli stessi permessi di un rilancio: un tuo job (o qualsiasi job per un admin o un ruolo con `manageAllJobs`), un modulo che consente il rilancio, e l'opzione di ruolo `allowJobRelaunch`. |
-| `GET /api/v2/job/{id}/events` | Gli eventi strutturati di un job playbook (dalla 7.3.0, per un playbook su un RTE 7.3.0 o successivo): ogni play, task, risultato per host e il recap, con il loro `order`, `type`, `play`, `task`, `host`, `duration` e `time` |
+| `GET /api/v2/job/{id}/events` | Gli eventi strutturati di un job playbook (dalla 7.3.0, per un playbook su un runner AnsibleForms 7.3.0 o successivo): ogni play, task, risultato per host e il recap, con il loro `order`, `type`, `play`, `task`, `host`, `duration` e `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Uno di questi eventi con il suo `result` completo, come lo mostra la finestra **Risultato del task**; `400` quando `order` non è un numero intero, `404` quando il job non ha un evento del genere |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Un nodo di un job workflow: `{ "node", "job", "extravars", "artifacts" }`, dove `job` è l'ID del job del nodo, o `null` quando il nodo non è stato eseguito. |
 | `GET /api/v2/job/{id}/relaunch-options` | Dalla 7.7.0, ciò che un rilancio può essere oltre a quello completo: `{ "failedHosts", "fromFailedNode" }` (vedi sotto); `403` per un utente che non può rilanciare il job |
@@ -179,8 +174,7 @@ Interruzione, approvazione, rifiuto ed eliminazione rispondono con un messaggio,
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Aggiungi `?verbose=true` a un rilancio per eseguire il nuovo job in modalità verbose, con l'opzione di ruolo `allowVerboseMode`. Un job che
-è nello stato sbagliato per l'azione, per esempio l'interruzione di un job già terminato, risponde `409`.
+Aggiungi `?verbose=true` a un rilancio per eseguire il nuovo job in modalità verbose, con l'opzione di ruolo `allowVerboseMode`. Un job che è nello stato sbagliato per l'azione, per esempio l'interruzione di un job già terminato, risponde `409`.
 
 ### Rilanciare una parte di un job
 
@@ -197,8 +191,7 @@ Ciascun flag va con o senza `values`. Una riesecuzione sugli host falliti rispon
 { "message": "Job 44 re-runs the 2 failed host(s)", "id": 44, "failedHosts": ["web07", "web19"] }
 ```
 
-Un job senza host falliti da rieseguire, o che non può essere rilanciato dal suo nodo fallito, risponde `400` con il motivo. Anche i due
-flag insieme rispondono `400`.
+Un job senza host falliti da rieseguire, o che non può essere rilanciato dal suo nodo fallito, risponde `400` con il motivo. Anche i due flag insieme rispondono `400`.
 
 Per sapere in anticipo quale flag accetta un job, `GET /api/v2/job/{id}/relaunch-options` risponde come lo legge la pagina del job:
 
@@ -206,9 +199,7 @@ Per sapere in anticipo quale flag accetta un job, `GET /api/v2/job/{id}/relaunch
 { "failedHosts": ["web07", "web19"], "fromFailedNode": false }
 ```
 
-`failedHosts` è `null` quando il job non offre una riesecuzione sui suoi host falliti, anche quando è fallito su tutti gli host, e
-`fromFailedNode` è `true` per un job di workflow fallito che può essere eseguito di nuovo dal suo nodo fallito. `GET /api/v2/job/{id}`
-contiene la stessa risposta come `relaunchOptions` per un job terminato, `null` per un utente che non può rilanciarlo.
+`failedHosts` è `null` quando il job non offre una riesecuzione sui suoi host falliti, anche quando è fallito su tutti gli host, e `fromFailedNode` è `true` per un job di workflow fallito che può essere eseguito di nuovo dal suo nodo fallito. `GET /api/v2/job/{id}` contiene la stessa risposta come `relaunchOptions` per un job terminato, `null` per un utente che non può rilanciarlo.
 
 ### Mettere in pausa e riprendere
 
@@ -219,8 +210,7 @@ curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Beare
 curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
 ```
 
-Una pausa risponde appena è richiesta: il job finisce il suo task (un playbook) o i suoi nodi in esecuzione (un workflow), poi il
-suo `status` è `paused`. Una ripresa inviata prima annulla la pausa, e la sua risposta lo dice con `withdrawn`:
+Una pausa risponde appena è richiesta: il job finisce il suo task (un playbook) o i suoi nodi in esecuzione (un workflow), poi il suo `status` è `paused`. Una ripresa inviata prima annulla la pausa, e la sua risposta lo dice con `withdrawn`:
 
 ```json
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
@@ -237,5 +227,4 @@ Rifiutano con queste risposte:
 | `409` su una pausa | Il job non può andare in pausa, non è in esecuzione, o una pausa o un'interruzione è già richiesta |
 | `409` su una ripresa | Il job non è in pausa, o non può proseguire: il messaggio dice perché, e resta solo l'interruzione |
 
-Solo un playbook su un runner AnsibleForms e un job di workflow autonomo possono andare in pausa. Un job di AWX, AAP, Ascender,
-Semaphore, Rundeck o Jenkins, un multistep e un workflow annidato in un altro rispondono `409`: interrompili invece.
+Solo un playbook su un runner AnsibleForms e un job di workflow autonomo possono andare in pausa. Un job di AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins, un multistep e un workflow annidato in un altro rispondono `409`: interrompili invece.

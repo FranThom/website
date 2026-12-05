@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 2b822a743098b34a076163694c0b025e02ba166e
+translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
 ---
 
 # 配置种子
@@ -25,12 +25,11 @@ translated_from: 2b822a743098b34a076163694c0b025e02ba166e
 
 ## 涵盖的内容
 
-将 `CONFIG_SEED_PATH` 设为一个 YAML 文件，AnsibleForms 会在启动时应用它。该文件
-声明那些否则只存在于数据库中的对象和设置：
+将 `CONFIG_SEED_PATH` 设为一个 YAML 文件，AnsibleForms 会在启动时应用它。该文件声明那些否则只存在于数据库中的对象和设置：
 
 | 部分               | 声明的内容                                                                        |
 |--------------------|-----------------------------------------------------------------------------------|
-| `runners`          | 作业的运行位置：RTE、AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins            |
+| `runners`          | 作业的运行位置：AnsibleForms、AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins            |
 | `secret_stores`    | 密钥库（HashiCorp Vault 等）                                                      |
 | `credentials`      | 凭据                                                                              |
 | `registries`       | 运行时环境的容器镜像仓库，从 7.9.0 起                                               |
@@ -55,24 +54,19 @@ translated_from: 2b822a743098b34a076163694c0b025e02ba166e
 | `ssh`              | 应用的 SSH 私钥及其已知主机，自 7.8.0 起                                            |
 | `awx`              | 自 7 起已弃用，将在 8 中移除：请使用 `type: awx` 的 `runners`                      |
 
-[示例](example.html) 展示了每个部分，[托管对象](managed-objects.html) 说明种子在多大程度上拥有每个部分所声明的内容：
-大多数部分会使其对象在应用中变为只读，少数部分只创建或修改它们。
+[示例](example.html) 展示了每个部分，[托管对象](managed-objects.html) 说明种子在多大程度上拥有每个部分所声明的内容：大多数部分会使其对象在应用中变为只读，少数部分只创建或修改它们。
 
-7 之前编写的种子仍然有效：其 `awx` 部分的每一项都会作为类型为 `awx` 的运行器应用，日志
-会在每次应用时发出警告。在升级到 8 之前，请将这些项移到 `runners` 下并设置 `type: awx`。
+7 之前编写的种子仍然有效：其 `awx` 部分的每一项都会作为类型为 `awx` 的运行器应用，日志会在每次应用时发出警告。在升级到 8 之前，请将这些项移到 `runners` 下并设置 `type: awx`。
 
-种子与 `config.yaml`（`CONFIG_PATH`）**不同**，后者是类别、角色和常量的基础配置。仓库也可以改为保存这些内容，
-而该仓库是种子所声明的对象之一，因此种子不能放在该仓库中。
+种子**不**保存角色、类别和常量：它们由仓库作为[配置即代码](../repositories/config-as-code.html)保存，否则由基础配置（`CONFIG_PATH`）及其本地文件夹保存。该仓库是种子所声明的对象之一，因此种子不能放在该仓库中。
 
-第一个管理员仍然来自 `ADMIN_USERNAME` / `ADMIN_PASSWORD`，LDAP 或 SSO 的用户则在登录时来自其目录。
-自 7.8.0 起，`users` 和 `groups` 部分可以添加本地用户和组，并在目录用户登录之前就将其阻止。
+第一个管理员仍然来自 `ADMIN_USERNAME` / `ADMIN_PASSWORD`，LDAP 或 SSO 的用户则在登录时来自其目录。自 7.8.0 起，`users` 和 `groups` 部分可以添加本地用户和组，并在目录用户登录之前就将其阻止。
 
 ---
 
 ## 已重命名的部分
 
-自 7.8.0 起，有四个部分以 [git 仓库](../repositories/) 保存相同对象时所用的键命名，只是去掉了
-`controller_`（`controller_sso:` 对应 `sso:`）：
+自 7.8.0 起，有四个部分以 [git 仓库](../repositories/) 保存相同对象时所用的键命名，只是去掉了 `controller_`（`controller_sso:` 对应 `sso:`）：
 
 | 7.8.0 之前                | 自 7.8.0 起        |
 |---------------------------|--------------------|
@@ -81,8 +75,7 @@ translated_from: 2b822a743098b34a076163694c0b025e02ba166e
 | `notification_channels:`  | `notifications:`   |
 | `chat:`                   | `chat_assistant:`  |
 
-它们的项保持不变。旧名称仍然可以读取，但自 7.8.0 起弃用，并将在 8 中移除：每次以旧名称应用时，都会在服务器日志中
-记录一条警告，并给出新名称。以两个名称同时给出同一部分的种子会被拒绝。请在升级到 8 之前，在文件中改用新名称。
+它们的项保持不变。旧名称仍然可以读取，但自 7.8.0 起弃用，并将在 8 中移除：每次以旧名称应用时，都会在服务器日志中记录一条警告，并给出新名称。以两个名称同时给出同一部分的种子会被拒绝。请在升级到 8 之前，在文件中改用新名称。
 
 ---
 

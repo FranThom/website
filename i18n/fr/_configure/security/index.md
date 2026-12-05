@@ -5,7 +5,7 @@ nav_order: 15
 has_children: true
 has_toc: false
 permalink: /security/
-translated_from: e299ab0a4ffb1c12441a3b3fec6eaaef4a19de79
+translated_from: f1b1d90a4c6a6e733e2f0de4e40104954adf4e68
 ---
 
 # Sécurité
@@ -30,5 +30,4 @@ Chaque thème a sa propre page :
 | [HTTPS](https.html) | Où se termine TLS, servir HTTPS depuis l'application, et remplacer le certificat d'exemple |
 | [Secrets et chiffrement](secrets.html) | `ENCRYPTION_SECRET`, `ACCESS_TOKEN_SECRET`, et la durée de vie des jetons |
 
-Pages liées : [Authentification](../authentication/) pour les méthodes de connexion, [Validation au lancement](../launch-validation/) pour
-les vérifications côté serveur de chaque lancement, et les [Variables de sécurité](../customization/security.html).
+Pages liées : [Authentification](../authentication/) pour les méthodes de connexion, [Validation au lancement](../launch-validation/) pour les vérifications côté serveur de chaque lancement, et les [Variables de sécurité](../customization/security.html).

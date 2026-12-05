@@ -49,8 +49,7 @@ A report that can be reproduced gets fixed fastest. The bug report template asks
 * **Steps to reproduce** : what you did, what you expected, and what happened instead
 * **Evidence** : the relevant lines of the server log, and a screenshot when the problem is visible
 
-For a problem with a form, include a minimal form definition that shows it. Remove passwords, tokens, host names and any
-other private data from logs and forms before you post them: issues and discussions are public.
+For a problem with a form, include a minimal form definition that shows it. Remove passwords, tokens, host names and any other private data from logs and forms before you post them: issues and discussions are public.
 
 ---
 
@@ -58,5 +57,4 @@ other private data from logs and forms before you post them: issues and discussi
 
 **Never open a public issue for it:** use [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new), which only the maintainers see.
 
-The [security policy](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) lists the supported versions and
-what happens after you report.
+The [security policy](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) lists the supported versions and what happens after you report.

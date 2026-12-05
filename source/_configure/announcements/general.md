@@ -20,8 +20,7 @@ Each announcement's Enabled switch, which replaced the switch for all of them
 
 From 7.3.0 each announcement is turned on or off on its own, with its **Enabled** switch.
 
-A new announcement is enabled. **Disable** in its row menu, or the **Enabled** switch on its page, hides it under the header and keeps
-it in the list, and **Enable** shows it again from its start date until its end date. The switch is saved at once.
+A new announcement is enabled. **Disable** in its row menu, or the **Enabled** switch on its page, hides it under the header and keeps it in the list, and **Enable** shows it again from its start date until its end date. The switch is saved at once.
 
 ---
 

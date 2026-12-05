@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Seed de configuration
 nav_order: 1
-translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
+translated_from: 67093429697d3bd562fa86bb9b87aa8ad9554be7
 ---
 
 # Exemple
@@ -19,8 +19,7 @@ Un fichier seed complet, section par section
 
 ## Le fichier
 
-Le fichier seed suivant déclare toutes les sections sauf l'`awx` déprécié. Les secrets viennent de variables d'environnement comme
-`${SEED_AWX_TOKEN}`, et les sections portent leurs noms de la 7.8.0 (voir [Sections renommées](./#renamed-sections)) :
+Le fichier seed suivant déclare toutes les sections sauf l'`awx` déprécié. Les secrets viennent de variables d'environnement comme `${SEED_AWX_TOKEN}`, et les sections portent leurs noms de la 7.8.0 (voir [Sections renommées](./#renamed-sections)) :
 
 ```yaml
 version: 1
@@ -28,8 +27,8 @@ version: 1
 runners:
   items:
     - name: rte01
-      type: rte                  # rte, awx, semaphore, rundeck or jenkins
-      rte_mode: inbound          # an RTE's RTE_MODE: outbound, inbound or database (deprecated, the default)
+      type: rte                  # rte (AnsibleForms), awx, semaphore, rundeck or jenkins
+      rte_mode: inbound          # an AnsibleForms runner's RTE_MODE: outbound, inbound or database (deprecated, the default)
       credential: rte01          # a credential of the credentials section, of the runner's type
       is_default: true           # playbook forms that name no runner run here
     - name: tower
@@ -51,9 +50,9 @@ credentials:
       url: https://vault.example.com:8200
       password: ${SEED_VAULT_TOKEN}   # the Vault token
     - name: rte01
-      credential_type: rte       # an RTE's token, and its address unless it is outbound
+      credential_type: rte       # an AnsibleForms runner's token, and its address unless it is outbound
       url: http://rte01.example.com:8000
-      password: ${SEED_RTE_TOKEN}   # the RTE_TOKEN of that RTE
+      password: ${SEED_RTE_TOKEN}   # the RTE_TOKEN of that runner
     - name: tower
       credential_type: awx       # also aap, ascender, semaphore, rundeck, jenkins
       url: https://tower.example.com
@@ -286,19 +285,14 @@ Les sections ci-dessous expliquent les parties qui demandent plus qu'un commenta
 
 ## Runners
 
-Depuis la 7.3.0, un runner se connecte avec un identifiant de son type, qui contient l'adresse de son serveur dans `url`. Un runner avec son propre `token`,
-ou `username` et `password`, fonctionne toujours : le seed journalise un avertissement et les transforme en un tel identifiant, nommé d'après le runner. Un
-runner qui nomme un identifiant `api` ou `userpass` fonctionne aussi, avec un avertissement : donnez plutôt à cet identifiant le type du runner.
-Les deux sont dépréciés depuis la 7.3.0 et seront supprimés dans la 8.0.0. Un runner RTE sans `rte_mode` est en mode base de données, déprécié (voir
-[Modes](../rte/modes.html)). Un runner avec `enabled: false` ne reçoit aucun job, y compris comme runner par défaut de son type (voir
-[Par défaut et Activé](../runners/list.html#default-and-enabled)) ; sans `enabled`, le seed le laisse tel quel.
+Depuis la 7.3.0, un runner se connecte avec un identifiant de son type, qui contient l'adresse de son serveur dans `url`. Un runner avec son propre `token`, ou `username` et `password`, fonctionne toujours : le seed journalise un avertissement et les transforme en un tel identifiant, nommé d'après le runner. Un runner qui nomme un identifiant `api` ou `userpass` fonctionne aussi, avec un avertissement : donnez plutôt à cet identifiant le type du runner. Les deux sont dépréciés depuis la 7.3.0 et seront supprimés dans la 8.0.0. Un runner AnsibleForms sans `rte_mode` est en mode base de données, déprécié (voir [Modes](../rte/modes.html)). Un runner avec `enabled: false` ne reçoit aucun job, y compris comme runner par défaut de son type (voir [Par défaut et Activé](../runners/list.html#default-and-enabled)) ; sans `enabled`, le seed le laisse tel quel.
 
 Un élément de runner accepte ces clés en plus de `name`, `type`, `description`, `credential`, `is_default` et `enabled` :
 
 | Clé | Ce qu'elle définit |
 |---|---|
-| `rte_mode` | Le mode d'un RTE : `outbound`, `inbound` ou `database` (obsolète, par défaut) |
-| `rte_max_jobs` | Les **Jobs simultanés max.** d'un RTE en mode socket, de `0` à `10000` (`0` : aucune limite) |
+| `rte_mode` | Le mode d'un runner AnsibleForms : `outbound`, `inbound` ou `database` (obsolète, par défaut) |
+| `rte_max_jobs` | Les **Jobs simultanés max.** d'un runner en mode socket, de `0` à `10000` (`0` : aucune limite) |
 | `rte_cache_mb` | Son **Cache des fichiers** en Mo, de `0` à `1048576` (`0` n'en garde aucun) |
 | `rte_files` | Ses **Fichiers de job** : `transfer` ou `local` |
 | `rte_drain_seconds` | Son **Délai d'arrêt** en secondes, de `0` à `86400` |
@@ -306,48 +300,29 @@ Un élément de runner accepte ces clés en plus de `name`, `type`, `description
 | `project` | L'id de projet d'un runner Semaphore, le nom de projet d'un runner Rundeck, le dossier d'un runner Jenkins |
 | `uri`, `ignore_certs`, `ca_bundle` | L'adresse et le TLS propres au runner, d'avant la 7.3.0 : utilisés uniquement tant que son identifiant ne contient pas de `url` |
 
-Les quatre paramètres `rte_*` sont ceux de l'onglet RTE de la page du runner (voir [Les paramètres d'un RTE](../runners/runner-page.html#an-rtes-settings)) :
-ils l'emportent sur les mêmes variables définies sur le RTE, et un RTE en mode base de données les ignore. Une valeur hors de sa plage fait échouer la
-validation du seed.
+Les quatre paramètres `rte_*` sont ceux de l'onglet Paramètres de la page du runner (voir [L'onglet Paramètres](../runners/runner-page.html#the-settings-tab)) : ils l'emportent sur les mêmes variables définies sur le runner, et un runner en mode base de données les ignore. Une valeur hors de sa plage fait échouer la validation du seed.
 
-Un RTE en mode base de données peut s'enregistrer lui-même avant que le seed soit appliqué. Un runner RTE du seed dont le `uri` est l'adresse à laquelle un tel RTE
-s'est enregistré **adopte** cette ligne : il prend le nom et les champs déclarés, et le worker ne le supprime plus quand le RTE cesse de
-répondre, au lieu d'avoir un second runner pour le même RTE.
+Un [runner Node](../rte/run.html) en mode base de données peut s'enregistrer lui-même avant que le seed soit appliqué. Un runner AnsibleForms du seed dont le `uri` est l'adresse à laquelle un tel runner s'est enregistré **adopte** cette ligne : il prend le nom et les champs déclarés, et le worker ne le supprime plus quand le runner cesse de répondre, au lieu d'avoir une seconde entrée pour le même runner.
 
-Depuis la 7.5.0, la section `databases` déclare les [bases de données](../databases.html) que les formulaires interrogent. Un élément a un `name`, un
-`credential` de type base de données et une `description` facultative ; le seed l'applique après les identifiants, et refuse un identifiant d'un autre type.
+Depuis la 7.5.0, la section `databases` déclare les [bases de données](../databases.html) que les formulaires interrogent. Un élément a un `name`, un `credential` de type base de données et une `description` facultative ; le seed l'applique après les identifiants, et refuse un identifiant d'un autre type.
 
-Depuis la 7.9.0, la section `registries` déclare les [registres](../registries.html) où les environnements d'exécution sont poussés. Un élément
-a un `name` et une `url`, et une `description`, un `credential` de type registry et un `tls_verify` facultatifs (activé sauf indication contraire) ; le seed
-l'applique après les identifiants, et refuse un identifiant d'un autre type.
+Depuis la 7.9.0, la section `registries` déclare les [registres](../registries.html) où les environnements d'exécution sont poussés. Un élément a un `name` et une `url`, et une `description`, un `credential` de type registry et un `tls_verify` facultatifs (activé sauf indication contraire) ; le seed l'applique après les identifiants, et refuse un identifiant d'un autre type.
 
-Depuis la 7.9.0, un dépôt, un identifiant, un coffre de secrets, une base de données et un registre acceptent `enabled: false` pour être désactivés : conservés, mais
-non utilisés (voir [Désactiver un dépôt](../repositories/adding.html#turning-a-repository-off)). Un nouvel objet sans `enabled` est activé.
+Depuis la 7.9.0, un dépôt, un identifiant, un coffre de secrets, une base de données et un registre acceptent `enabled: false` pour être désactivés : conservés, mais non utilisés (voir [Désactiver un dépôt](../repositories/adding.html#turning-a-repository-off)). Un nouvel objet sans `enabled` est activé.
 
 ---
 
 ## SSO
 
-La section `sso` (`oauth2` avant la 7.8.0) déclare les [fournisseurs SSO](../authentication/), chacun avec son client : un `client_id` et
-un `client_secret`, ou un `credential` de la section credentials.
-
-Depuis la 7.8.0, Microsoft Entra ID s'écrit `provider: entraid`, comme l'écrivent les dépôts. `provider: azuread`, son nom d'avant, est
-toujours lu de la même façon, déprécié depuis la 7.8.0 et supprimé dans la 8, avec un avertissement dans le journal du serveur. L'autre
-fournisseur est `oidc`, et un seul fournisseur de chaque type peut avoir `enable: true`.
+La section `sso` (`oauth2` avant la 7.8.0) déclare les [fournisseurs SSO](../authentication/), chacun avec son client : un `client_id` et un `client_secret`, ou un `credential` de la section credentials. Depuis la 7.8.0, Microsoft Entra ID s'écrit `provider: entraid`, comme l'écrivent les dépôts. `provider: azuread`, son nom d'avant, est toujours lu de la même façon, déprécié depuis la 7.8.0 et supprimé dans la 8, avec un avertissement dans le journal du serveur. L'autre fournisseur est `oidc`, et un seul fournisseur de chaque type peut avoir `enable: true`.
 
 ---
 
 ## Dépôts
 
-Un élément de dépôt a un `name`, un `uri`, une `branch` facultative (celle par défaut du distant quand elle est omise), un `credential`,
-`rebase_on_start`, la planification de pull `cron`, et un indicateur `use_for_*` par type d'usage : ce que l'application y lit.
+Un élément de dépôt a un `name`, un `uri`, une `branch` facultative (celle par défaut du distant quand elle est omise), un `credential`, `rebase_on_start`, la planification de pull `cron`, et un indicateur `use_for_*` par type d'usage : ce que l'application y lit. Depuis la 7.10.0, un `path` facultatif lit un dossier du dépôt comme sa racine, par exemple `prod` ou `envs/prod` : plusieurs instances partagent alors un dépôt et une branche, chacune lisant son propre dossier. Il est relatif, sans `..`, `//` ni `/` au début, et un seed qui en donne un autre est refusé. Voir [Un dossier comme racine](../repositories/adding.html#one-folder-as-the-root).
 
-Depuis la 7.10.0, un `path` facultatif lit un dossier du dépôt comme sa racine, par exemple `prod` ou `envs/prod` : plusieurs instances
-partagent alors un dépôt et une branche, chacune lisant son propre dossier. Il est relatif, sans `..`, `//` ni `/` au début, et un seed
-qui en donne un autre est refusé. Voir [Un dossier comme racine](../repositories/adding.html#one-folder-as-the-root).
-
-Depuis la 7.8.0, chaque type d'usage a son indicateur. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` et `use_for_inventories`
-existaient déjà ; les autres sont nouveaux :
+Depuis la 7.8.0, chaque type d'usage a son indicateur. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` et `use_for_inventories` existaient déjà ; les autres sont nouveaux :
 
 | Catégorie | Indicateurs |
 |---|---|
@@ -358,23 +333,15 @@ existaient déjà ; les autres sont nouveaux :
 | Accès | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
 | Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (depuis la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
-Plusieurs dépôts peuvent contenir des formulaires, des workflows et des inventaires. Chaque autre type est contenu par un dépôt au plus :
-un seed qui pose le même de ces indicateurs sur deux dépôts est refusé. Ce que chaque type garde dans git est décrit dans
-[Dépôts Git](../repositories/).
+Plusieurs dépôts peuvent contenir des formulaires, des workflows et des inventaires. Chaque autre type est contenu par un dépôt au plus : un seed qui pose le même de ces indicateurs sur deux dépôts est refusé. Ce que chaque type garde dans git est décrit dans [Dépôts Git](../repositories/).
 
-`use_for_config` est déprécié depuis la 7.8.0 et supprimé dans la 8. Il est encore lu, comme `use_for_roles`, `use_for_categories` et
-`use_for_constants`, avec un avertissement dans le journal du serveur. Quand plusieurs dépôts le déclarent, celui qui détient déjà ces
-trois indicateurs les garde (sinon le premier du fichier), et les autres n'en reçoivent aucun. Déclarez plutôt les trois indicateurs.
+`use_for_config` est déprécié depuis la 7.8.0 et supprimé dans la 8. Il est encore lu, comme `use_for_roles`, `use_for_categories` et `use_for_constants`, avec un avertissement dans le journal du serveur. Quand plusieurs dépôts le déclarent, celui qui détient déjà ces trois indicateurs les garde (sinon le premier du fichier), et les autres n'en reçoivent aucun. Déclarez plutôt les trois indicateurs.
 
 ---
 
 ## Mail
 
-Le mail passe par les canaux mail de `notifications:` (voir [Mail](../notification-channels/mail.html)). Les clés
-`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password` et `mail_from` sous `settings:` sont dépréciées
-depuis la 7.6.0 et seront supprimées dans la 8.0.0. Elles fonctionnent toujours et journalisent un avertissement une fois : le seed en fait un canal
-mail nommé `default`, avec un identifiant smtp `mail-login` quand il y a un `mail_username`, ou son propre serveur pour un relais. Déclarez
-plutôt vous-même le canal mail et son identifiant, comme `mail` et `smtp-login` dans le fichier ci-dessus.
+Le mail passe par les canaux mail de `notifications:` (voir [Mail](../notification-channels/mail.html)). Les clés `mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password` et `mail_from` sous `settings:` sont dépréciées depuis la 7.6.0 et seront supprimées dans la 8.0.0. Elles fonctionnent toujours et journalisent un avertissement une fois : le seed en fait un canal mail nommé `default`, avec un identifiant smtp `mail-login` quand il y a un `mail_username`, ou son propre serveur pour un relais. Déclarez plutôt vous-même le canal mail et son identifiant, comme `mail` et `smtp-login` dans le fichier ci-dessus.
 
 ---
 
@@ -394,22 +361,15 @@ La section `chat_assistant` (`chat` avant la 7.8.0) définit le fournisseur de m
 * `ollama`
 * `custom` : tout autre endpoint compatible OpenAI
 
-Comme `ldap`, la section `chat_assistant` est une seule ligne, si bien que chaque champ est obligatoire sauf les champs
-facultatifs ; un champ facultatif omis est laissé inchangé.
+Comme `ldap`, la section `chat_assistant` est une seule ligne, si bien que chaque champ est obligatoire sauf les champs facultatifs ; un champ facultatif omis est laissé inchangé.
 
-Depuis la 7.8.0, elle accepte aussi `credential`, un identifiant api de la section credentials dont le mot de passe est la clé, à la place
-de `api_key` (déclarez alors `api_key: ""`). L'assistant de chat nécessite aussi `ENABLE_CHAT=1`, que le seed ne définit pas ; voir la
-page [Assistant de chat](../chat/).
+Depuis la 7.8.0, elle accepte aussi `credential`, un identifiant api de la section credentials dont le mot de passe est la clé, à la place de `api_key` (déclarez alors `api_key: ""`). L'assistant de chat nécessite aussi `ENABLE_CHAT=1`, que le seed ne définit pas ; voir la page [Assistant de chat](../chat/).
 
 ---
 
 ## Utilisateurs et groupes
 
-Depuis la 7.8.0, les sections `groups` et `users` déclarent des groupes et des utilisateurs locaux. Ils sont créés ou modifiés à chaque
-application, jamais supprimés, et restent modifiables dans l'application (voir [Utilisateurs et groupes](../users-and-groups.html)).
-
-Un élément de groupe a un `name`, une `description` facultative et ses membres dans `users` : les noms d'utilisateurs locaux. L'élément
-d'un utilisateur ne dit rien de ses groupes, si bien qu'un groupe liste ses membres en un seul endroit. Le seed applique les groupes avant les utilisateurs.
+Depuis la 7.8.0, les sections `groups` et `users` déclarent des groupes et des utilisateurs locaux. Ils sont créés ou modifiés à chaque application, jamais supprimés, et restent modifiables dans l'application (voir [Utilisateurs et groupes](../users-and-groups.html)). Un élément de groupe a un `name`, une `description` facultative et ses membres dans `users` : les noms d'utilisateurs locaux. L'élément d'un utilisateur ne dit rien de ses groupes, si bien qu'un groupe liste ses membres en un seul endroit. Le seed applique les groupes avant les utilisateurs.
 
 Un élément d'utilisateur a un `username` et un `type` :
 
@@ -418,9 +378,7 @@ Un élément d'utilisateur a un `username` et un `type` :
 | `local` (par défaut) | `email`, `description`, `blocked`, et `password` comme référence `${ENV}`, comme chaque secret du seed |
 | `ldap`, `entraid`, `oidc` | Seulement `description` et `blocked` : le reste vient de son annuaire à chaque connexion |
 
-Un nouvel utilisateur local prend les groupes du seed qui le listent, donnez-lui donc au moins un groupe. Sans `password`, il ne peut pas
-se connecter tant qu'un admin n'en a pas défini un dans l'application. Un utilisateur d'annuaire est créé avant même sa première connexion,
-si bien qu'une personne partie est bloquée avant d'essayer. L'admin intégré n'est jamais déclaré : il reste le moyen de revenir.
+Un nouvel utilisateur local prend les groupes du seed qui le listent, donnez-lui donc au moins un groupe. Sans `password`, il ne peut pas se connecter tant qu'un admin n'en a pas défini un dans l'application. Un utilisateur d'annuaire est créé avant même sa première connexion, si bien qu'une personne partie est bloquée avant d'essayer. L'admin intégré n'est jamais déclaré : il reste le moyen de revenir.
 
 ---
 
@@ -439,16 +397,12 @@ Depuis la 7.8.0, le seed déclare aussi des paramètres dont l'application n'a q
 | `announcements` | **Paramètres > Apparence > Annonces** | Des éléments avec `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Paramètres > Accès > Avertissement** | Des éléments avec `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 
-Chaque clé est facultative : ce qu'une section omet reste tel que l'application l'a. Le logo et l'icône sont vérifiés comme un
-téléversement (une image, au plus 900 Ko pour le logo et 256 Ko pour l'icône).
+Chaque clé est facultative : ce qu'une section omet reste tel que l'application l'a. Le logo et l'icône sont vérifiés comme un téléversement (une image, au plus 900 Ko pour le logo et 256 Ko pour l'icône).
 
-Les clés de `mcp` sont les variables d'environnement du [serveur MCP](../mcp/) en minuscules. Une variable que l'environnement réel définit
-garde la valeur de l'environnement : le journal du serveur le signale, et le démarrage continue.
+Les clés de `mcp` sont les variables d'environnement du [serveur MCP](../mcp/) en minuscules. Une variable que l'environnement réel définit garde la valeur de l'environnement : le journal du serveur le signale, et le démarrage continue.
 
-`ssh` contient la clé privée de l'application, comme référence `${ENV}` (sa clé publique en est dérivée), et les serveurs auxquels
-l'application fait confiance, une ligne known_hosts chacun (les hôtes, le type de clé et la clé). Elle est appliquée à chaque démarrage.
+`ssh` contient la clé privée de l'application, comme référence `${ENV}` (sa clé publique en est dérivée), et les serveurs auxquels l'application fait confiance, une ligne known_hosts chacun (les hôtes, le type de clé et la clé). Elle est appliquée à chaque démarrage.
 
-Une annonce dont le `end_at` est passé est laissée de côté. Une `version` de l'avertissement est un nombre, une au plus est `enabled`, et
-un texte modifié corrige cette version ; avec `ask_again: true`, tous ceux qui l'ont acceptée doivent l'accepter à nouveau.
+Une annonce dont le `end_at` est passé est laissée de côté. Une `version` de l'avertissement est un nombre, une au plus est `enabled`, et un texte modifié corrige cette version ; avec `ask_again: true`, tous ceux qui l'ont acceptée doivent l'accepter à nouveau.
 
 Jusqu'où le seed possède chacune de ces sections est décrit dans [Objets gérés](managed-objects.html#settings-the-seed-declares).

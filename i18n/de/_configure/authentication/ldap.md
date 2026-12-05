@@ -3,7 +3,7 @@ layout: default
 title: LDAP
 parent: Authentifizierung
 nav_order: 2
-translated_from: a4089d681ad976e31e7ddefb29588bd3ca334dab
+translated_from: 26dd399624a7238b86bcc50b5a664ae27d63f4a2
 ---
 
 # LDAP
@@ -19,17 +19,14 @@ Lassen Sie Verzeichnisbenutzer sich mit ihrem eigenen Passwort anmelden, und geb
 
 ## Funktionsweise
 
-AnsibleForms verbindet sich mit einem Bind-Konto mit dem Verzeichnis, sucht den Benutzer und bindet sich dann als dieser Benutzer, um
-das Passwort zu prüfen:
+AnsibleForms verbindet sich mit einem Bind-Konto mit dem Verzeichnis, sucht den Benutzer und bindet sich dann als dieser Benutzer, um das Passwort zu prüfen:
 
 1. Der Benutzer meldet sich mit Benutzername und Passwort an. Hat kein **lokaler** Benutzer diesen Namen, wird LDAP versucht.
-2. AnsibleForms bindet sich mit dem Bind-Konto aus den Anmeldedaten des Verzeichnisses und durchsucht **Search Base** nach einem Eintrag, dessen
-   **Benutzername-Attribut** dem Benutzernamen entspricht.
+2. AnsibleForms bindet sich mit dem Bind-Konto aus den Anmeldedaten des Verzeichnisses und durchsucht **Search Base** nach einem Eintrag, dessen **Benutzername-Attribut** dem Benutzernamen entspricht.
 3. Es bindet sich als der gefundene Eintrag, mit dem eingegebenen Passwort.
 4. Die Gruppen werden aus dem Eintrag (oder aus einer Gruppensuche) gelesen, gefiltert und mit dem Präfix `ldap/` versehen.
 
-Ein Benutzername in UPN-Form (`jdoe@example.com`), der keinen Benutzer findet, wird einmal mit dem Teil vor dem `@` erneut versucht, sodass sich Benutzer
-in beiden Formen anmelden können, auch wenn das Benutzername-Attribut den Kurznamen enthält. Ein falsches Passwort wird nie erneut versucht.
+Ein Benutzername in UPN-Form (`jdoe@example.com`), der keinen Benutzer findet, wird einmal mit dem Teil vor dem `@` erneut versucht, sodass sich Benutzer in beiden Formen anmelden können, auch wenn das Benutzername-Attribut den Kurznamen enthält. Ein falsches Passwort wird nie erneut versucht.
 
 Ein und dieselbe Gruppe von Einstellungen dient Active Directory, OpenLDAP und anderen; ab 7.3.0 kann es [mehrere Verzeichnisse](#several-directories) geben.
 
@@ -80,9 +77,7 @@ Die `ldap`-Anmeldedaten enthalten, wie das Verzeichnis erreicht wird und als wer
 | Bind-User-DN | Der DN des Dienstkontos, das das Verzeichnis durchsucht |
 | Bind-User-Passwort | Sein Passwort, verschlüsselt gespeichert oder aus einem [Secret Store](../secret-stores/) gelesen |
 
-Nur ein Admin kann `ldap`-Anmeldedaten hinzufügen oder ändern, siehe [Wer Anmeldedaten ändern darf](../credentials.html#who-may-change-a-credential).
-Bis 7.2.0 waren die Server, TLS und das Bind-Konto Felder der LDAP-Einstellungen. Das Upgrade auf 7.3.0 verschiebt sie in einen Anmeldedaten-Eintrag,
-siehe [Adressen in Anmeldedaten](../credentials/types.html#addresses-in-credentials):
+Nur ein Admin kann `ldap`-Anmeldedaten hinzufügen oder ändern, siehe [Wer Anmeldedaten ändern darf](../credentials.html#who-may-change-a-credential). Bis 7.2.0 waren die Server, TLS und das Bind-Konto Felder der LDAP-Einstellungen. Das Upgrade auf 7.3.0 verschiebt sie in einen Anmeldedaten-Eintrag, siehe [Adressen in Anmeldedaten](../credentials/types.html#addresses-in-credentials):
 
 | Das Verzeichnis vor dem Upgrade | Wohin seine Server gehen |
 |---|---|
@@ -98,18 +93,13 @@ Ein bereits vergebener Name erhält `-2`, `-3` und so weiter. Ein Verzeichnis au
 
 Die Gruppen kommen aus einer von zwei Quellen, und das **Gruppen-Attribut** entscheidet, welche verwendet wird:
 
-- **Ein Attribut des Benutzereintrags**, meist `memberOf`. Das ist die übliche Einrichtung für Active Directory und für
-  OpenLDAP mit dem Overlay `memberof`.
-- **Eine Gruppensuche**, für Verzeichnisse ohne `memberOf`. Sie läuft nur, wenn **Gruppen-Search-Base** und **Gruppenklasse**
-  beide gesetzt sind: AnsibleForms sucht dann nach Gruppen dieser Klasse, deren **Gruppenmitglied-Attribut** das
-  **Benutzerattribut für Gruppenmitglied** des Benutzers enthält, und speichert das Ergebnis im Attribut `groups`. Setzen Sie **Gruppen-Attribut** auf `groups`,
-  um es zu verwenden.
+- **Ein Attribut des Benutzereintrags**, meist `memberOf`. Das ist die übliche Einrichtung für Active Directory und für OpenLDAP mit dem Overlay `memberof`.
+- **Eine Gruppensuche**, für Verzeichnisse ohne `memberOf`. Sie läuft nur, wenn **Gruppen-Search-Base** und **Gruppenklasse** beide gesetzt sind: AnsibleForms sucht dann nach Gruppen dieser Klasse, deren **Gruppenmitglied-Attribut** das **Benutzerattribut für Gruppenmitglied** des Benutzers enthält, und speichert das Ergebnis im Attribut `groups`. Setzen Sie **Gruppen-Attribut** auf `groups`, um es zu verwenden.
 
 {: .note }
 > Mit dem **Gruppen-Attribut** `memberOf` läuft eine konfigurierte Gruppensuche zwar, ihr Ergebnis wird aber nicht für die Rollen verwendet.
 
-Jede Gruppe ist ein DN, und AnsibleForms behält ihren ersten CN: Aus `CN=AF-Admins,OU=Groups,DC=example,DC=com` wird `AF-Admins`.
-Auf diesen Namen wird dann der **Gruppenfilter** angewendet, und die verbleibenden Gruppen erhalten das Präfix `ldap/`: `ldap/AF-Admins`.
+Jede Gruppe ist ein DN, und AnsibleForms behält ihren ersten CN: Aus `CN=AF-Admins,OU=Groups,DC=example,DC=com` wird `AF-Admins`. Auf diesen Namen wird dann der **Gruppenfilter** angewendet, und die verbleibenden Gruppen erhalten das Präfix `ldap/`: `ldap/AF-Admins`.
 
 In großen Verzeichnissen hält der Filter Token und Jobs klein; ein ungültiger regulärer Ausdruck behält alle Gruppen und wird protokolliert.
 
@@ -117,10 +107,10 @@ In großen Verzeichnissen hält der Filter Token und Jobs klein; ein ungültiger
 
 ## Zuordnung zu Rollen
 
-In config.yaml ist eine LDAP-Gruppe `ldap/<group CN>` und ein LDAP-Benutzer `ldap/<username>`, beide mit Beachtung der Groß- und Kleinschreibung:
+In einer [Rolle](../repositories/roles.html) ist eine LDAP-Gruppe `ldap/<group CN>` und ein LDAP-Benutzer `ldap/<username>`, beide mit Beachtung der Groß- und Kleinschreibung:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -132,8 +122,7 @@ roles:
       - ldap/jdoe
 ```
 
-Der Benutzername ist der Wert des **Benutzername-Attributs**, wie das Verzeichnis ihn zurückgibt, nicht wie der Benutzer ihn eingegeben hat.
-Siehe [Rollen](../config/roles.html) für die Rollenoptionen.
+Der Benutzername ist der Wert des **Benutzername-Attributs**, wie das Verzeichnis ihn zurückgibt, nicht wie der Benutzer ihn eingegeben hat. Siehe [Rollen](../repositories/roles.html) für die Rollenoptionen.
 
 ---
 
@@ -146,26 +135,19 @@ Ab 7.3.0 kann es mehrere Verzeichnisse geben, jedes mit eigenen Servern, Benutze
 | `main` | `jdoe` | `ldap/AF-Admins` | `ldap/jdoe`, `ldap/AF-Admins` |
 | Jedes andere, etwa `corp` | `corp/jdoe` | `ldap/corp/AF-Admins` | `ldap/corp/jdoe`, `ldap/corp/AF-Admins` |
 
-Ein Benutzer nennt das Verzeichnis bei der Anmeldung als `corp\jdoe` oder `corp/jdoe`, oder er meldet sich mit einer Adresse einer Domäne an, die dem Verzeichnis
-gehört. Ein einfacher Benutzername wird in jedem aktivierten Verzeichnis versucht, in ihrer Reihenfolge, und ebenso ein Name wie `other\jdoe`, wenn kein
-Verzeichnis `other` heißt: Er wird dann so gesucht, wie er eingegeben wurde.
+Ein Benutzer nennt das Verzeichnis bei der Anmeldung als `corp\jdoe` oder `corp/jdoe`, oder er meldet sich mit einer Adresse einer Domäne an, die dem Verzeichnis gehört. Ein einfacher Benutzername wird in jedem aktivierten Verzeichnis versucht, in ihrer Reihenfolge, und ebenso ein Name wie `other\jdoe`, wenn kein Verzeichnis `other` heißt: Er wird dann so gesucht, wie er eingegeben wurde.
 
-Das erste Verzeichnis, das den Benutzer kennt, entscheidet: Ein falsches Passwort dort ist die Antwort, und das nächste Verzeichnis wird nicht
-versucht, da es jemand anderen mit diesem Namen enthalten könnte. Ein nicht erreichbares Verzeichnis wird übersprungen.
+Das erste Verzeichnis, das den Benutzer kennt, entscheidet: Ein falsches Passwort dort ist die Antwort, und das nächste Verzeichnis wird nicht versucht, da es jemand anderen mit diesem Namen enthalten könnte. Ein nicht erreichbares Verzeichnis wird übersprungen.
 
-Das Verzeichnis, das bis 7.2.0 `default` hieß, heißt ab 7.3.0 `main`: Das Upgrade benennt es um, und eine neue Installation beginnt
-mit `main`. Seine Mitglieder behalten ihre Kurznamen, sodass die Rollen, die sie nennen, nicht geändert werden müssen. Das Verzeichnis `main` lässt sich nicht
-umbenennen, und ein Verzeichnisname enthält nur Buchstaben, Ziffern, `-` und `_`.
+Das Verzeichnis, das bis 7.2.0 `default` hieß, heißt ab 7.3.0 `main`: Das Upgrade benennt es um, und eine neue Installation beginnt mit `main`. Seine Mitglieder behalten ihre Kurznamen, sodass die Rollen, die sie nennen, nicht geändert werden müssen. Das Verzeichnis `main` lässt sich nicht umbenennen, und ein Verzeichnisname enthält nur Buchstaben, Ziffern, `-` und `_`.
 
 ---
 
 ## Die Verbindung testen
 
-**Verbindung testen** fragt nach einem Test-Benutzernamen und -Passwort und versucht eine Anmeldung mit den Einstellungen auf dem Bildschirm, gespeichert oder nicht.
-Bei Erfolg zeigt es den Verzeichniseintrag des Benutzers, der Ihnen die genauen Attributnamen und Gruppen-DNs nennt, die Sie verwenden müssen.
+**Verbindung testen** fragt nach einem Test-Benutzernamen und -Passwort und versucht eine Anmeldung mit den Einstellungen auf dem Bildschirm, gespeichert oder nicht. Bei Erfolg zeigt es den Verzeichniseintrag des Benutzers, der Ihnen die genauen Attributnamen und Gruppen-DNs nennt, die Sie verwenden müssen.
 
-Ein Testbenutzer, der nicht existiert, meldet trotzdem Erfolg: Die Verbindung und das Bind-Konto funktionieren, nur der Benutzer wird nicht
-gefunden. Typische Fehler:
+Ein Testbenutzer, der nicht existiert, meldet trotzdem Erfolg: Die Verbindung und das Bind-Konto funktionieren, nur der Benutzer wird nicht gefunden. Typische Fehler:
 
 | Meldung | Ursache |
 |---|---|
@@ -216,8 +198,7 @@ Dieses Beispiel verwendet eine Gruppensuche auf Einträgen vom Typ `groupOfNames
 | Gruppenmitglied-Attribut | `member` |
 | Benutzerattribut für Gruppenmitglied | `dn` |
 
-Ein Benutzer, der in `cn=af-admins,ou=groups,dc=example,dc=com` aufgeführt ist, erhält die Gruppe `ldap/af-admins`. Für Gruppen vom Typ `posixGroup`
-verwenden Sie das **Gruppenmitglied-Attribut** `memberUid` und das **Benutzerattribut für Gruppenmitglied** `uid`.
+Ein Benutzer, der in `cn=af-admins,ou=groups,dc=example,dc=com` aufgeführt ist, erhält die Gruppe `ldap/af-admins`. Für Gruppen vom Typ `posixGroup` verwenden Sie das **Gruppenmitglied-Attribut** `memberUid` und das **Benutzerattribut für Gruppenmitglied** `uid`.
 
 Mit dem Overlay `memberof` lassen Sie die Felder der Gruppensuche leer und setzen das **Gruppen-Attribut** auf `memberOf`.
 
@@ -230,11 +211,8 @@ Die meisten LDAP-Probleme lassen sich auf eine dieser Ursachen zurückführen:
 - **Ein lokaler Benutzer mit demselben Namen.** Lokale Benutzer werden zuerst geprüft, daher wird das Verzeichnis für diesen Namen nie gefragt.
 - **Keine Gruppen oder die falschen.** Das Gruppen-Attribut muss existieren (`groups` mit einer Gruppensuche); `memberOf` überspringt Verschachtelungen.
 - **Gruppennamen, die nicht passen.** Verwenden Sie `ldap/<CN>` in derselben Schreibweise, und prüfen Sie, dass der Gruppenfilter die Gruppe behält.
-- **Gruppen-DNs, die nicht mit einem CN beginnen.** Nur der erste Wert `CN=` wird als Gruppenname verwendet, daher muss jeder Gruppen-DN
-  mit `CN=` (oder `cn=`) beginnen.
+- **Gruppen-DNs, die nicht mit einem CN beginnen.** Nur der erste Wert `CN=` wird als Gruppenname verwendet, daher muss jeder Gruppen-DN mit `CN=` (oder `cn=`) beginnen.
 - **Zertifikate.** TLS braucht beide Zertifikatsfelder der Anmeldedaten und einen passenden Servernamen; Zertifikate ignorieren ist nur zum Testen gedacht.
-- **Einstellungen, die sich nicht speichern lassen.** Stammt ein Verzeichnis aus dem [Config-Seed](../seed/managed-objects.html), ist seine Seite
-  schreibgeschützt: Ändern Sie stattdessen die Seed-Datei.
+- **Einstellungen, die sich nicht speichern lassen.** Stammt ein Verzeichnis aus dem [Config-Seed](../seed/managed-objects.html), ist seine Seite schreibgeschützt: Ändern Sie stattdessen die Seed-Datei.
 
-Eine fehlgeschlagene Anmeldung zeigt eine allgemeine Meldung. Der Grund wird vom Server protokolliert und im Audit-Protokoll festgehalten, und bei Active
-Directory wird er aus dem Code des Verzeichnisses übersetzt, z. B. `Wrong password`, `Account locked` oder `Password expired`.
+Eine fehlgeschlagene Anmeldung zeigt eine allgemeine Meldung. Der Grund wird vom Server protokolliert und im Audit-Protokoll festgehalten, und bei Active Directory wird er aus dem Code des Verzeichnisses übersetzt, z. B. `Wrong password`, `Account locked` oder `Password expired`.

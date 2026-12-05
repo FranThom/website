@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Mehrstufige Formulare
-parent: Formulare
+parent: "Formulartypen"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 ---
 
 # Mehrstufige Formulare
@@ -15,8 +15,7 @@ Mehrere Playbooks oder Vorlagen nacheinander aus einem Formular ausführen
 ---
 
 {: .warning }
-> `multistep` ist seit 7 veraltet und wird in 8 entfernt: Verwenden Sie stattdessen einen [Workflow](workflow.html). Ein Workflow kann alles, was ein
-> Multistep kann, dazu Bedingungen, eigene Werte pro Knoten, Genehmigungsknoten und Zweige, die parallel laufen.
+> `multistep` ist seit 7 veraltet und wird in 8 entfernt: Verwenden Sie stattdessen einen [Workflow](workflow.html). Ein Workflow kann alles, was ein Multistep kann, dazu Bedingungen, eigene Werte pro Knoten, Genehmigungsknoten und Zweige, die parallel laufen.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Formulários
+title: "Tipos de formulário"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
-# Formulários
+# Tipos de formulário
 {: .no_toc }
 
 Definir os formulários que os seus utilizadores preenchem
@@ -18,9 +18,7 @@ Definir os formulários que os seus utilizadores preenchem
 
 Para autores de formulários: como se escrevem os formulários em YAML, de onde são carregados e as propriedades de cada tipo de formulário.
 
-Os formulários são o núcleo do AnsibleForms. Cada formulário é uma interface web que recolhe dados do utilizador e, com esses dados, executa um
-playbook de Ansible, um template de AWX, AAP ou Ascender, um template de Semaphore, um job de Rundeck ou Jenkins, ou um
-[workflow](../workflows/).
+Os formulários são o núcleo do AnsibleForms. Cada formulário é uma interface web que recolhe dados do utilizador e, com esses dados, executa um playbook de Ansible, um template de AWX, AAP ou Ascender, um template de Semaphore, um job de Rundeck ou Jenkins, ou um [workflow](../workflows/).
 
 Os formulários são definidos em ficheiros YAML na pasta de formulários. Cada ficheiro YAML contém um único formulário ou uma lista de formulários, e podem usar-se subpastas para os organizar.
 
@@ -42,11 +40,9 @@ O AnsibleForms carrega os formulários a partir das seguintes localizações:
    - Os formulários de todos os repositórios ativados são juntados automaticamente.
    - Em cada repositório procura-se primeiro uma subpasta `forms/`.
    - Se não existir nenhuma subpasta `forms/`, usa-se a raiz do repositório.
-   - Os formulários criados no designer e ainda não enviados (push) são mantidos numa pasta de preparação
-     ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) e carregados juntamente com eles.
+   - Os formulários criados no designer e ainda não enviados (push) são mantidos numa pasta de preparação ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) e carregados juntamente com eles.
 
-2. **A PARTIR DA PASTA LOCAL** : a pasta local `forms/`
-   ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quando nenhum repositório tem "Usar para formulários" ativado
+2. **A PARTIR DA PASTA LOCAL** : a pasta local `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), quando nenhum repositório tem "Usar para formulários" ativado
 
 {: .warning }
 > **Nota:** Quando "Usar para formulários" está ativado em vários repositórios, todos os seus formulários são juntados. Os nomes dos formulários têm de ser únicos entre repositórios para evitar conflitos.
@@ -94,14 +90,11 @@ O Designer mostra cada cópia, com o seu intervalo junto ao nome. Uma cópia que
 
 ## Onde um formulário é executado
 
-O tipo de um formulário decide o tipo de [runner](../runners.html) em que a sua tarefa é executada: um RTE para `ansible`, um runner AWX para `awx`,
-`aap` e `ascender`, e um runner do seu próprio tipo para `semaphore`, `rundeck` e `jenkins`.
+O tipo de um formulário decide o tipo de [runner](../runners.html) em que a sua tarefa é executada: um runner AnsibleForms para `ansible`, um runner AWX para `awx`, `aap` e `ascender`, e um runner do seu próprio tipo para `semaphore`, `rundeck` e `jenkins`.
 
 - `runner: <name>` no formulário escolhe um runner desse tipo pelo nome; sem ele, a tarefa é executada no runner predefinido do tipo.
-- Um runner desativado em **Ligações > Runners** faz falhar a tarefa, quer o formulário o indique, quer seja o predefinido. A tarefa
-  nunca recorre a outro runner.
-- Quando uma das funções do utilizador enumera `runners` no `config.yaml`, a tarefa só pode ser executada num runner que essa função enumere, caso contrário é
-  recusada. As funções sem essa lista não a limitam, e um administrador nunca é limitado.
+- Um runner desativado em **Ligações > Runners** faz falhar a tarefa, quer o formulário o indique, quer seja o predefinido. A tarefa nunca recorre a outro runner.
+- Quando uma das [funções](../repositories/roles.html#role-fields) do utilizador enumera `runners`, a tarefa só pode ser executada num runner que essa função enumere, caso contrário é recusada. As funções sem essa lista não a limitam, e um administrador nunca é limitado.
 
 ---
 

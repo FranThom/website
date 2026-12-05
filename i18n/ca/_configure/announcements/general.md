@@ -3,7 +3,7 @@ layout: default
 title: General
 parent: Anuncis
 nav_order: 1
-translated_from: e5c14d608eacfef0f3aa1a322d0ac0275b55f91e
+translated_from: 50047c135c66bdc550e4ce42d9274c64afff09a9
 ---
 
 # General
@@ -21,8 +21,7 @@ L'interruptor Activat de cada anunci, que va substituir l'interruptor de tots al
 
 Des de la 7.3.0, cada anunci s'activa o es desactiva per separat, amb el seu interruptor **Activat**.
 
-Un anunci nou està activat. **Desactiva** al menú de la seva fila, o l'interruptor **Activat** de la seva pàgina, l'amaga de sota la capçalera i el conserva
-a la llista, i **Activa** el torna a mostrar des de la seva data d'inici fins a la seva data de final. L'interruptor es desa a l'instant.
+Un anunci nou està activat. **Desactiva** al menú de la seva fila, o l'interruptor **Activat** de la seva pàgina, l'amaga de sota la capçalera i el conserva a la llista, i **Activa** el torna a mostrar des de la seva data d'inici fins a la seva data de final. L'interruptor es desa a l'instant.
 
 ---
 

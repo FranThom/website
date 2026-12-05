@@ -3,7 +3,7 @@ layout: default
 title: Exemple
 parent: Llavor de configuració
 nav_order: 1
-translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
+translated_from: 67093429697d3bd562fa86bb9b87aa8ad9554be7
 ---
 
 # Exemple
@@ -19,8 +19,7 @@ Un fitxer de llavor complet, secció per secció
 
 ## El fitxer
 
-El fitxer de llavor següent declara totes les seccions excepte l'obsolet `awx`. Els secrets vénen de variables d'entorn com ara
-`${SEED_AWX_TOKEN}`, i les seccions fan servir els seus noms de la 7.8.0 (vegeu [Seccions reanomenades](./#renamed-sections)):
+El fitxer de llavor següent declara totes les seccions excepte l'obsolet `awx`. Els secrets vénen de variables d'entorn com ara `${SEED_AWX_TOKEN}`, i les seccions fan servir els seus noms de la 7.8.0 (vegeu [Seccions reanomenades](./#renamed-sections)):
 
 ```yaml
 version: 1
@@ -28,8 +27,8 @@ version: 1
 runners:
   items:
     - name: rte01
-      type: rte                  # rte, awx, semaphore, rundeck or jenkins
-      rte_mode: inbound          # an RTE's RTE_MODE: outbound, inbound or database (deprecated, the default)
+      type: rte                  # rte (AnsibleForms), awx, semaphore, rundeck or jenkins
+      rte_mode: inbound          # an AnsibleForms runner's RTE_MODE: outbound, inbound or database (deprecated, the default)
       credential: rte01          # a credential of the credentials section, of the runner's type
       is_default: true           # playbook forms that name no runner run here
     - name: tower
@@ -51,9 +50,9 @@ credentials:
       url: https://vault.example.com:8200
       password: ${SEED_VAULT_TOKEN}   # the Vault token
     - name: rte01
-      credential_type: rte       # an RTE's token, and its address unless it is outbound
+      credential_type: rte       # an AnsibleForms runner's token, and its address unless it is outbound
       url: http://rte01.example.com:8000
-      password: ${SEED_RTE_TOKEN}   # the RTE_TOKEN of that RTE
+      password: ${SEED_RTE_TOKEN}   # the RTE_TOKEN of that runner
     - name: tower
       credential_type: awx       # also aap, ascender, semaphore, rundeck, jenkins
       url: https://tower.example.com
@@ -279,25 +278,21 @@ ssh:
   known_hosts:               # one known_hosts line each ; [] clears them
     - git.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
 ```
+
 Les seccions següents expliquen les parts que necessiten més que un comentari.
 
 ---
 
 ## Runners
 
-Des de la 7.3.0 un runner inicia sessió amb una credencial del seu tipus, que conté l'adreça del seu servidor a `url`. Un runner amb el seu propi `token`,
-o `username` i `password`, encara funciona: la llavor registra un avís i els converteix en una credencial d'aquest tipus, amb el nom del runner. Un
-runner que nomena una credencial `api` o `userpass` també funciona encara, amb un avís: dona a aquesta credencial el tipus del runner.
-Totes dues coses són obsoletes des de la 7.3.0 i s'eliminen a la 8.0.0. Un runner RTE sense `rte_mode` és en mode base de dades, obsolet (vegeu
-[Modes](../rte/modes.html)). Un runner amb `enabled: false` no rep cap tasca, tampoc com a predeterminat del seu tipus (vegeu
-[Predeterminat i Activat](../runners/list.html#default-and-enabled)); sense `enabled`, la llavor el deixa tal com està.
+Des de la 7.3.0 un runner inicia sessió amb una credencial del seu tipus, que conté l'adreça del seu servidor a `url`. Un runner amb el seu propi `token`, o `username` i `password`, encara funciona: la llavor registra un avís i els converteix en una credencial d'aquest tipus, amb el nom del runner. Un runner que nomena una credencial `api` o `userpass` també funciona encara, amb un avís: dona a aquesta credencial el tipus del runner. Totes dues coses són obsoletes des de la 7.3.0 i s'eliminen a la 8.0.0. Un runner d'AnsibleForms sense `rte_mode` és en mode base de dades, obsolet (vegeu [Modes](../rte/modes.html)). Un runner amb `enabled: false` no rep cap tasca, tampoc com a predeterminat del seu tipus (vegeu [Predeterminat i Activat](../runners/list.html#default-and-enabled)); sense `enabled`, la llavor el deixa tal com està.
 
 Un element de runner accepta aquestes claus a més de `name`, `type`, `description`, `credential`, `is_default` i `enabled`:
 
 | Clau | Què defineix |
 |---|---|
-| `rte_mode` | El mode d'un RTE: `outbound`, `inbound` o `database` (obsolet, el predeterminat) |
-| `rte_max_jobs` | El **Màxim de treballs simultanis** d'un RTE en mode de sòcol, de `0` a `10000` (`0`: sense límit) |
+| `rte_mode` | El mode d'un runner d'AnsibleForms: `outbound`, `inbound` o `database` (obsolet, el predeterminat) |
+| `rte_max_jobs` | El **Màxim de treballs simultanis** d'un runner en mode de sòcol, de `0` a `10000` (`0`: sense límit) |
 | `rte_cache_mb` | La seva **Memòria cau de fitxers** en MB, de `0` a `1048576` (`0` no en conserva cap) |
 | `rte_files` | Els seus **Fitxers de treball**: `transfer` o `local` |
 | `rte_drain_seconds` | El seu **Temps d'espera en aturar** en segons, de `0` a `86400` |
@@ -305,48 +300,29 @@ Un element de runner accepta aquestes claus a més de `name`, `type`, `descripti
 | `project` | L'id de projecte d'un runner Semaphore, el nom de projecte d'un runner Rundeck, la carpeta d'un runner Jenkins |
 | `uri`, `ignore_certs`, `ca_bundle` | L'adreça i el TLS propis del runner, d'abans de la 7.3.0: només es fan servir mentre la seva credencial no conté cap `url` |
 
-Els quatre ajustos `rte_*` són els de la pestanya RTE de la pàgina del runner (vegeu [La configuració d'un RTE](../runners/runner-page.html#an-rtes-settings)):
-guanyen a les mateixes variables definides a l'RTE, i un RTE en mode base de dades els ignora. Un valor fora del seu rang fa fallar la
-validació de la llavor.
+Els quatre ajustos `rte_*` són els de la pestanya Configuració de la pàgina del runner (vegeu [La pestanya Configuració](../runners/runner-page.html#the-settings-tab)): guanyen a les mateixes variables definides al runner, i un runner en mode base de dades els ignora. Un valor fora del seu rang fa fallar la validació de la llavor.
 
-Un RTE en mode base de dades es pot registrar ell mateix abans que s'apliqui la llavor. Un runner RTE de la llavor l'`uri` del qual és l'adreça on s'ha
-registrat un RTE d'aquests **adopta** aquella fila: en pren el nom i els camps declarats, i el worker ja no l'elimina quan l'RTE deixa de
-respondre, en lloc de crear un segon runner per al mateix RTE.
+Un [runner de Node](../rte/run.html) en mode base de dades es pot registrar ell mateix abans que s'apliqui la llavor. Un runner d'AnsibleForms de la llavor l'`uri` del qual és l'adreça on s'ha registrat un runner d'aquests **adopta** aquella fila: en pren el nom i els camps declarats, i el worker ja no l'elimina quan el runner deixa de respondre, en lloc de crear una segona entrada per al mateix runner.
 
-Des de la 7.5.0 la secció `databases` declara les [bases de dades](../databases.html) que consulten els formularis. Un element té un `name`, una
-`credential` de tipus base de dades i una `description` opcional; la llavor l'aplica després de les credencials, i rebutja una credencial d'un altre tipus.
+Des de la 7.5.0 la secció `databases` declara les [bases de dades](../databases.html) que consulten els formularis. Un element té un `name`, una `credential` de tipus base de dades i una `description` opcional; la llavor l'aplica després de les credencials, i rebutja una credencial d'un altre tipus.
 
-Des de la 7.9.0 la secció `registries` declara els [registres](../registries.html) als quals es pugen els entorns d'execució. Un element
-té un `name` i una `url`, i una `description`, una `credential` de tipus registre i un `tls_verify` opcionals (activat si no es diu el contrari); la llavor
-l'aplica després de les credencials, i rebutja una credencial d'un altre tipus.
+Des de la 7.9.0 la secció `registries` declara els [registres](../registries.html) als quals es pugen els entorns d'execució. Un element té un `name` i una `url`, i una `description`, una `credential` de tipus registre i un `tls_verify` opcionals (activat si no es diu el contrari); la llavor l'aplica després de les credencials, i rebutja una credencial d'un altre tipus.
 
-Des de la 7.9.0 un repositori, una credencial, un magatzem de secrets, una base de dades i un registre accepten `enabled: false` per desactivar-se: es conserven, però
-no s'utilitzen (vegeu [Desactivar un repositori](../repositories/adding.html#turning-a-repository-off)). Un de nou sense `enabled` és activat.
+Des de la 7.9.0 un repositori, una credencial, un magatzem de secrets, una base de dades i un registre accepten `enabled: false` per desactivar-se: es conserven, però no s'utilitzen (vegeu [Desactivar un repositori](../repositories/adding.html#turning-a-repository-off)). Un de nou sense `enabled` és activat.
 
 ---
 
 ## SSO
 
-La secció `sso` (`oauth2` abans de la 7.8.0) declara els [proveïdors SSO](../authentication/), cadascun amb el seu client: un `client_id` i un
-`client_secret`, o una `credential` de la secció credentials.
-
-Des de la 7.8.0 Microsoft Entra ID és `provider: entraid`, com l'escriuen els repositoris. `provider: azuread`, el seu nom d'abans, encara es
-llegeix igual, obsolet des de la 7.8.0 i eliminat a la 8, amb un avís al registre del servidor. L'altre proveïdor és `oidc`, i només un
-proveïdor de cada tipus pot tenir `enable: true`.
+La secció `sso` (`oauth2` abans de la 7.8.0) declara els [proveïdors SSO](../authentication/), cadascun amb el seu client: un `client_id` i un `client_secret`, o una `credential` de la secció credentials. Des de la 7.8.0 Microsoft Entra ID és `provider: entraid`, com l'escriuen els repositoris. `provider: azuread`, el seu nom d'abans, encara es llegeix igual, obsolet des de la 7.8.0 i eliminat a la 8, amb un avís al registre del servidor. L'altre proveïdor és `oidc`, i només un proveïdor de cada tipus pot tenir `enable: true`.
 
 ---
 
 ## Repositoris
 
-Un element de repositori té un `name`, una `uri`, una `branch` opcional (la branca predeterminada del remot si s'omet), una `credential`,
-`rebase_on_start`, la planificació de pull `cron`, i un indicador `use_for_*` per a cada tipus d'ús: què en llegeix l'aplicació.
+Un element de repositori té un `name`, una `uri`, una `branch` opcional (la branca predeterminada del remot si s'omet), una `credential`, `rebase_on_start`, la planificació de pull `cron`, i un indicador `use_for_*` per a cada tipus d'ús: què en llegeix l'aplicació. A partir de la 7.10.0 un `path` opcional llegeix una carpeta del repositori com la seva arrel, per exemple `prod` o `envs/prod`: diverses instàncies comparteixen llavors un repositori i una branca, cadascuna llegint la seva carpeta. És relatiu, sense `..`, `//` ni `/` inicial, i un seed amb un altre es rebutja. Vegeu [Una carpeta com a arrel](../repositories/adding.html#one-folder-as-the-root).
 
-A partir de la 7.10.0 un `path` opcional llegeix una carpeta del repositori com la seva arrel, per exemple `prod` o `envs/prod`: diverses
-instàncies comparteixen llavors un repositori i una branca, cadascuna llegint la seva carpeta. És relatiu, sense `..`, `//` ni `/` inicial,
-i un seed amb un altre es rebutja. Vegeu [Una carpeta com a arrel](../repositories/adding.html#one-folder-as-the-root).
-
-Des de la 7.8.0 cada tipus d'ús té el seu indicador. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` i `use_for_inventories` ja
-existien; els altres són nous:
+Des de la 7.8.0 cada tipus d'ús té el seu indicador. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` i `use_for_inventories` ja existien; els altres són nous:
 
 | Categoria | Indicadors |
 |---|---|
@@ -357,23 +333,15 @@ existien; els altres són nous:
 | Accés | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
 | Connexions | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (des de la 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
-Diversos repositoris poden contenir formularis, workflows i inventaris. Cada altre tipus el conté com a màxim un repositori: una llavor que
-posa un mateix d'aquests indicadors a dos repositoris es rebutja. El que cada tipus desa a git es descriu a
-[Repositoris Git](../repositories/).
+Diversos repositoris poden contenir formularis, workflows i inventaris. Cada altre tipus el conté com a màxim un repositori: una llavor que posa un mateix d'aquests indicadors a dos repositoris es rebutja. El que cada tipus desa a git es descriu a [Repositoris Git](../repositories/).
 
-`use_for_config` és obsolet des de la 7.8.0 i s'elimina a la 8. Encara es llegeix, com a `use_for_roles`, `use_for_categories` i
-`use_for_constants`, amb un avís al registre del servidor. Quan diversos repositoris el declaren, el que ja té aquests tres els conserva
-(si no, el primer del fitxer), i els altres no en reben cap. Declara els tres indicadors en lloc seu.
+`use_for_config` és obsolet des de la 7.8.0 i s'elimina a la 8. Encara es llegeix, com a `use_for_roles`, `use_for_categories` i `use_for_constants`, amb un avís al registre del servidor. Quan diversos repositoris el declaren, el que ja té aquests tres els conserva (si no, el primer del fitxer), i els altres no en reben cap. Declara els tres indicadors en lloc seu.
 
 ---
 
 ## Correu
 
-El correu passa pels canals de correu de `notifications:` (vegeu [Correu](../notification-channels/mail.html)). Les claus
-`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password` i `mail_from` de `settings:` són obsoletes
-des de la 7.6.0 i s'eliminen a la 8.0.0. Encara funcionen i registren un avís una sola vegada: la llavor les converteix en un canal de
-correu anomenat `default`, amb una credencial smtp `mail-login` quan hi ha un `mail_username`, o amb el seu propi servidor per a un relay.
-Declara tu mateix el canal de correu i la seva credencial, com `mail` i `smtp-login` al fitxer de dalt.
+El correu passa pels canals de correu de `notifications:` (vegeu [Correu](../notification-channels/mail.html)). Les claus `mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password` i `mail_from` de `settings:` són obsoletes des de la 7.6.0 i s'eliminen a la 8.0.0. Encara funcionen i registren un avís una sola vegada: la llavor les converteix en un canal de correu anomenat `default`, amb una credencial smtp `mail-login` quan hi ha un `mail_username`, o amb el seu propi servidor per a un relay. Declara tu mateix el canal de correu i la seva credencial, com `mail` i `smtp-login` al fitxer de dalt.
 
 ---
 
@@ -393,22 +361,15 @@ La secció `chat_assistant` (`chat` abans de la 7.8.0) defineix el proveïdor de
 * `ollama`
 * `custom` : qualsevol altre endpoint compatible amb OpenAI
 
-Com `ldap`, la secció `chat_assistant` és una sola fila, de manera que tots els camps són obligatoris excepte els
-opcionals; un camp opcional que s'omet es deixa sense canvis.
+Com `ldap`, la secció `chat_assistant` és una sola fila, de manera que tots els camps són obligatoris excepte els opcionals; un camp opcional que s'omet es deixa sense canvis.
 
-Des de la 7.8.0 també accepta `credential`, una credencial api de la secció credentials la contrasenya de la qual és la clau, en lloc de
-l'`api_key` (declara llavors `api_key: ""`). L'assistent de xat també necessita `ENABLE_CHAT=1`, que la llavor no defineix; vegeu la pàgina
-[Assistent de xat](../chat/).
+Des de la 7.8.0 també accepta `credential`, una credencial api de la secció credentials la contrasenya de la qual és la clau, en lloc de l'`api_key` (declara llavors `api_key: ""`). L'assistent de xat també necessita `ENABLE_CHAT=1`, que la llavor no defineix; vegeu la pàgina [Assistent de xat](../chat/).
 
 ---
 
 ## Usuaris i grups
 
-Des de la 7.8.0 les seccions `groups` i `users` declaren grups i usuaris locals. Es creen o es canvien a cada aplicació, mai no se suprimeixen,
-i continuen sent editables a l'aplicació (vegeu [Usuaris i grups](../users-and-groups.html)).
-
-Un element de grup té un `name`, una `description` opcional i els seus membres a `users`: els noms d'usuari d'usuaris locals. L'element d'un
-usuari no diu res dels seus grups, de manera que un grup enumera els seus membres en un sol lloc. La llavor aplica els grups abans que els usuaris.
+Des de la 7.8.0 les seccions `groups` i `users` declaren grups i usuaris locals. Es creen o es canvien a cada aplicació, mai no se suprimeixen, i continuen sent editables a l'aplicació (vegeu [Usuaris i grups](../users-and-groups.html)). Un element de grup té un `name`, una `description` opcional i els seus membres a `users`: els noms d'usuari d'usuaris locals. L'element d'un usuari no diu res dels seus grups, de manera que un grup enumera els seus membres en un sol lloc. La llavor aplica els grups abans que els usuaris.
 
 Un element d'usuari té un `username` i un `type`:
 
@@ -417,9 +378,7 @@ Un element d'usuari té un `username` i un `type`:
 | `local` (el predeterminat) | `email`, `description`, `blocked`, i `password` com a referència `${ENV}`, com tots els secrets de la llavor |
 | `ldap`, `entraid`, `oidc` | Només `description` i `blocked`: la resta ve del seu directori a cada inici de sessió |
 
-Un usuari local nou rep els grups de la llavor que l'enumeren, així que dona-li'n almenys un. Sense `password` no pot iniciar sessió fins que
-un admin n'hi defineixi una a l'aplicació. Un usuari d'un directori es crea abans que iniciï mai sessió, de manera que algú que se'n va queda
-bloquejat abans d'intentar-ho. L'admin integrat no es declara mai: continua sent el camí de tornada.
+Un usuari local nou rep els grups de la llavor que l'enumeren, així que dona-li'n almenys un. Sense `password` no pot iniciar sessió fins que un admin n'hi defineixi una a l'aplicació. Un usuari d'un directori es crea abans que iniciï mai sessió, de manera que algú que se'n va queda bloquejat abans d'intentar-ho. L'admin integrat no es declara mai: continua sent el camí de tornada.
 
 ---
 
@@ -438,16 +397,12 @@ Des de la 7.8.0 la llavor també declara ajustos dels quals l'aplicació en té 
 | `announcements` | **Configuració > Aparença > Anuncis** | Elements amb `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Configuració > Accés > Avís legal** | Elements amb `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 
-Totes les claus són opcionals: el que una secció omet es queda tal com ho té l'aplicació. El logotip i la icona es comproven com una pujada
-(una imatge, com a màxim 900 KB per al logotip i 256 KB per a la icona).
+Totes les claus són opcionals: el que una secció omet es queda tal com ho té l'aplicació. El logotip i la icona es comproven com una pujada (una imatge, com a màxim 900 KB per al logotip i 256 KB per a la icona).
 
-Les claus de `mcp` són les variables d'entorn del [servidor MCP](../mcp/) en minúscules. Una variable que defineix l'entorn real
-conserva el valor de l'entorn: el registre del servidor ho diu, i l'arrencada continua.
+Les claus de `mcp` són les variables d'entorn del [servidor MCP](../mcp/) en minúscules. Una variable que defineix l'entorn real conserva el valor de l'entorn: el registre del servidor ho diu, i l'arrencada continua.
 
-`ssh` conté la clau privada de l'aplicació, com a referència `${ENV}` (se'n fa la clau pública), i els servidors en què confia l'aplicació,
-una línia de known_hosts cadascun (els amfitrions, el tipus de clau i la clau). S'aplica a cada arrencada.
+`ssh` conté la clau privada de l'aplicació, com a referència `${ENV}` (se'n fa la clau pública), i els servidors en què confia l'aplicació, una línia de known_hosts cadascun (els amfitrions, el tipus de clau i la clau). S'aplica a cada arrencada.
 
-Un anunci el `end_at` del qual ja ha passat es deixa fora. Una `version` de l'avís legal és un número, com a màxim una és `enabled`, i un text
-canviat corregeix aquella versió; amb `ask_again: true` es torna a preguntar a tothom que l'havia acceptada.
+Un anunci el `end_at` del qual ja ha passat es deixa fora. Una `version` de l'avís legal és un número, com a màxim una és `enabled`, i un text canviat corregeix aquella versió; amb `ask_again: true` es torna a preguntar a tothom que l'havia acceptada.
 
 Fins on és propietària la llavor de cadascun d'aquests ajustos es troba a [Objectes gestionats](managed-objects.html#settings-the-seed-declares).

@@ -3,7 +3,7 @@ layout: default
 title: ステータスと種類
 parent: ジョブ
 nav_order: 1
-translated_from: 44bd0b122779661cb312d779eab3ac1a696784d0
+translated_from: ba4fc59ca3f1d28ea0360f2a58f5f6beb7c1f639
 ---
 
 # ステータスと種類
@@ -33,21 +33,16 @@ AnsibleForms はジョブに次のステータスを設定します。一覧で�
 | `rejected` | 承認者がジョブを却下したため、一度も実行されなかった | 出力を表示する、再起動する、削除する |
 | `abandoned` | AnsibleForms がジョブの追跡を停止した ( [放棄されたジョブ](cleanup.html#abandoned-jobs) を参照) | 管理対象ホストを確認する、再起動する、削除する |
 
-`running` は青、 `success` は緑で **成功** と表示され、 `failed` は赤です。 `approve` は **承認待ち** 、 `paused` は **一時停止中** と表示され、
-どちらもオレンジのため、人の対応を待っているジョブは停止したジョブと区別できます。 `warning` は **要対応** と表示され、 `aborted`、 `rejected` と同じく琥珀色です。 `abandoned` は
-グレーです。誰かが停止したのではなく、実行していたものがなくなったことを示します。
+`running` は青、 `success` は緑で **成功** と表示され、 `failed` は赤です。 `approve` は **承認待ち** 、 `paused` は **一時停止中** と表示され、どちらもオレンジのため、人の対応を待っているジョブは停止したジョブと区別できます。 `warning` は **要対応** と表示され、 `aborted`、 `rejected` と同じく琥珀色です。 `abandoned` はグレーです。誰かが停止したのではなく、実行していたものがなくなったことを示します。
 
 ---
 
 ## 対応が必要なジョブ
 
-7.8.0 から、設計どおりに終了したもののオペレーターに作業を残す playbook (別の場所での承認、手動の手順、部分的な適用など) は、
-壊れた自動化に見える `failed` や、残りの作業を隠してしまう `success` の代わりに、メッセージ付きの **要対応** (`warning`) として
-ジョブを終了できます。playbook は次の 2 つのいずれかの方法でそれを伝えます。
+7.8.0 から、設計どおりに終了したもののオペレーターに作業を残す playbook (別の場所での承認、手動の手順、部分的な適用など) は、壊れた自動化に見える `failed` や、残りの作業を隠してしまう `success` の代わりに、メッセージ付きの **要対応** (`warning`) としてジョブを終了できます。playbook は次の 2 つのいずれかの方法でそれを伝えます。
 
-* RTE では、playbook の隣に置く **ステータスファイル** `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (または `.yaml`)。
-  RTE は playbook の終了時にこれを読み取り、その後削除します
-* RTE と AWX、AAP、Ascender では、キー `af_job_status` を指定した **`set_stats`**
+* AnsibleForms ランナーでは、playbook の隣に置く **ステータスファイル** `<playbook_dir>/.joblogs/job_status_<jobid>.yml` (または `.yaml`)。ランナーは playbook の終了時にこれを読み取り、その後削除します
+* AnsibleForms ランナーと AWX、AAP、Ascender では、キー `af_job_status` を指定した **`set_stats`**
 
 {% raw %}
 ```yaml
@@ -71,19 +66,13 @@ detail:                  # optional : anything
 ```
 {% endraw %}
 
-AnsibleForms は extravars でジョブ ID (`__ansibleforms__.job.id`) を渡すため、playbook はファイルのパスを組み立てられます。playbook が両方を行った場合は
-ファイルが優先されます。
+AnsibleForms は extravars でジョブ ID (`__ansibleforms__.job.id`) を渡すため、playbook はファイルのパスを組み立てられます。playbook が両方を行った場合はファイルが優先されます。
 
-* **成功した** playbook だけが要対応で終了できます。失敗したジョブは `failed` のまま、中止したジョブは `aborted` のままで、
-  ファイルの内容は関係ありません
-* 有効でないファイル (メッセージがない、別のステータス、壊れた YAML) は無視されます。ジョブは成功のままで、その出力の
-  `[WARNING]` 行に理由が示されます
-* メッセージは、ジョブのページの琥珀色のボックス (詳細はその下に YAML として折りたたまれます)、一覧のステータスのツールチップ、
-  ジョブの出力の最終行に表示されます。ジョブメニューの **過去** の下の **要対応** に、これらのジョブが一覧表示されます
-* `onStatus: [warning]` を指定した [通知](../forms/notifications.html) がこれらのジョブについて送信されます。メールとチャネルには
-  メッセージが含まれ、webhook では [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html) として渡されます
-* マルチステップでは、対応が必要なステップは合格として扱われ、次のステップが実行されます。その後、マルチステップ自体も要対応に
-  なります。[ワークフロー](../workflows/) では、そのジョブは次のノードにとって成功として扱われます
+* **成功した** playbook だけが要対応で終了できます。失敗したジョブは `failed` のまま、中止したジョブは `aborted` のままで、ファイルの内容は関係ありません
+* 有効でないファイル (メッセージがない、別のステータス、壊れた YAML) は無視されます。ジョブは成功のままで、その出力の `[WARNING]` 行に理由が示されます
+* メッセージは、ジョブのページの琥珀色のボックス (詳細はその下に YAML として折りたたまれます)、一覧のステータスのツールチップ、ジョブの出力の最終行に表示されます。ジョブメニューの **過去** の下の **要対応** に、これらのジョブが一覧表示されます
+* `onStatus: [warning]` を指定した [通知](../forms/notifications.html) がこれらのジョブについて送信されます。メールとチャネルにはメッセージが含まれ、webhook では [{% raw %}`{{statusMessage}}`{% endraw %}](../notification-channels/webhook.html) として渡されます
+* マルチステップでは、対応が必要なステップは合格として扱われ、次のステップが実行されます。その後、マルチステップ自体も要対応になります。[ワークフロー](../workflows/) では、そのジョブは次のノードにとって成功として扱われます
 
 Semaphore、Rundeck、Jenkins のジョブは要対応で終了できません。
 
@@ -95,15 +84,13 @@ Semaphore、Rundeck、Jenkins のジョブは要対応で終了できません�
 
 | 表示される種類 | 実行されるもの |
 |---|---|
-| `ansible` | RTE で実行される Ansible の playbook |
+| `ansible` | AnsibleForms ランナーで実行される Ansible の playbook |
 | `awx`、 `aap`、 `ascender` | AWX、AAP、Ascender のジョブテンプレートまたはワークフローテンプレート |
 | `semaphore` | Semaphore UI のテンプレート |
 | `rundeck`、 `jenkins` | Rundeck または Jenkins のジョブ |
 | `workflow` | [ワークフロー](../workflows/)。playbook ノードはその下で個別のジョブとして実行されます |
 | `multistep` | 非推奨です。 `workflow` を使ってください。一連のステップで、各ステップはメインジョブの下に個別のジョブとして記録されます |
 
-テンプレートのジョブは `awx` ジョブとして (REST API でも) 保存され、フォームでの呼び方にかかわらず、実行されたランナーの種類で
-表示されます。たとえば、AAP ランナーで実行される `awx` タイプのフォームは `aap` と表示されます。
+テンプレートのジョブは `awx` ジョブとして (REST API でも) 保存され、フォームでの呼び方にかかわらず、実行されたランナーの種類で表示されます。たとえば、AAP ランナーで実行される `awx` タイプのフォームは `aap` と表示されます。
 
-フォーム側については、 [Ansible フォーム](../forms/ansible.html)、 [AWX フォーム](../forms/awx.html)、 [ワークフローフォーム](../forms/workflow.html)、
-[マルチステップフォーム](../forms/multistep.html) を参照してください。
+フォーム側については、 [Ansible フォーム](../forms/ansible.html)、 [AWX フォーム](../forms/awx.html)、 [ワークフローフォーム](../forms/workflow.html)、[マルチステップフォーム](../forms/multistep.html) を参照してください。

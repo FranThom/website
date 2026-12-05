@@ -3,7 +3,7 @@ layout: default
 title: Logo
 parent: Wygląd
 nav_order: 3
-translated_from: 758fef67f2f704714e58065380b77f000000317f
+translated_from: 8628cf063f31188cd96373a324e3e55323e02fa5
 ---
 
 # Logo
@@ -20,5 +20,4 @@ Własne logo w nagłówku
 | Największy plik | 900 KB |
 | Rozmiar w nagłówku | Najwyżej 200 × 33 px, z zachowaniem proporcji |
 
-Wybierz plik w **Nowe logo**, aby zobaczyć podgląd, a potem kliknij **Prześlij**. **Bieżące logo** pokazuje używane logo i rozmiar,
-w jakim wyświetla je nagłówek. **Usuń własne logo** przywraca logo domyślne, które dopasowuje się do motywu.
+Wybierz plik w **Nowe logo**, aby zobaczyć podgląd, a potem kliknij **Prześlij**. **Bieżące logo** pokazuje używane logo i rozmiar, w jakim wyświetla je nagłówek. **Usuń własne logo** przywraca logo domyślne, które dopasowuje się do motywu.

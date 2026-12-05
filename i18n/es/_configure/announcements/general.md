@@ -3,7 +3,7 @@ layout: default
 title: General
 parent: Anuncios
 nav_order: 1
-translated_from: e5c14d608eacfef0f3aa1a322d0ac0275b55f91e
+translated_from: 50047c135c66bdc550e4ce42d9274c64afff09a9
 ---
 
 # General
@@ -21,8 +21,7 @@ El interruptor Habilitado de cada anuncio, que sustituyó al interruptor de todo
 
 Desde la 7.3.0, cada anuncio se activa o desactiva por separado, con su interruptor **Habilitado**.
 
-Un anuncio nuevo está habilitado. **Deshabilitar** en el menú de su fila, o el interruptor **Habilitado** de su página, lo oculta bajo la cabecera y lo mantiene
-en la lista, y **Habilitar** lo vuelve a mostrar desde su fecha de inicio hasta su fecha de fin. El interruptor se guarda al instante.
+Un anuncio nuevo está habilitado. **Deshabilitar** en el menú de su fila, o el interruptor **Habilitado** de su página, lo oculta bajo la cabecera y lo mantiene en la lista, y **Habilitar** lo vuelve a mostrar desde su fecha de inicio hasta su fecha de fin. El interruptor se guarda al instante.
 
 ---
 

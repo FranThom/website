@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Notificações
-parent: Formulários
+parent: "Tipos de formulário"
 nav_order: 9
-translated_from: cdd8855e144abc9154af9c3a32871667ed30fe5d
+translated_from: 67dce06ee363bad38c9438ad736529d2167b5e6a
 ---
 
 # Notificações
@@ -16,12 +16,8 @@ Enviar um email ou uma mensagem para um canal quando uma tarefa termina ou quand
 
 As `notifications` de um formulário dizem quem fica a saber das suas tarefas, e quando:
 
-- **Quem**: `recipients`, endereços de email, e `channels`, os nomes de
-  [canais de notificação](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, um webhook). É obrigatório
-  pelo menos um dos dois.
-- **Quando**: `onStatus`, quando uma tarefa termina (`success`, `failed`, `aborted`, `warning` - uma tarefa que
-  [requer atenção](../jobs/statuses.html#a-job-that-needs-attention) - ou `any`), e `onEvent`, quando
-  acontece algo a uma tarefa (`launch`, `relaunch`, `delete`, `approve`, `reject` ou `any`).
+- **Quem**: `recipients`, endereços de email, e `channels`, os nomes de [canais de notificação](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, um webhook). É obrigatório pelo menos um dos dois.
+- **Quando**: `onStatus`, quando uma tarefa termina (`success`, `failed`, `aborted`, `warning` - uma tarefa que [requer atenção](../jobs/statuses.html#a-job-that-needs-attention) - ou `any`), e `onEvent`, quando acontece algo a uma tarefa (`launch`, `relaunch`, `delete`, `approve`, `reject` ou `any`).
 
 ```yaml
 notifications:

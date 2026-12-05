@@ -20,8 +20,7 @@ Messages under the header for everyone, such as a maintenance window, each from 
 
 For administrators: tell every user about a maintenance window or an incident, under **Settings > Appearance > Announcements**.
 
-The page needs the `showSettings` or the `showAppearanceSettings` role option. From 7.3.0 it is one list, and each announcement
-has its own page and Enabled switch.
+The page needs the `showSettings` or the `showAppearanceSettings` role option. From 7.3.0 it is one list, and each announcement has its own page and Enabled switch.
 
 ---
 
@@ -42,7 +41,5 @@ Announcements show as a line under the header of every page, for every signed-in
 
 Several enabled ones can show at once, the latest first. The sign-in page and a form embedded in another site show none.
 
-Each one has a close button. A closed announcement stays closed in that browser tab until the tab is closed, or
-until its message or its end date changes. A saved announcement reaches every open browser at once; one that
-reaches its start or its end date shows or hides there within a minute.
+Each one has a close button. A closed announcement stays closed in that browser tab until the tab is closed, or until its message or its end date changes. A saved announcement reaches every open browser at once; one that reaches its start or its end date shows or hides there within a minute.
 

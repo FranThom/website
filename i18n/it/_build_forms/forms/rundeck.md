@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Moduli Rundeck
-parent: Moduli
+parent: "Tipi di modulo"
 nav_order: 3.2
-translated_from: 2ea4d32ab60fa14c631358d16bc118485437ecb1
+translated_from: ae6299446d10766a5de191773413648d760bee93
 ---
 
 # Moduli Rundeck

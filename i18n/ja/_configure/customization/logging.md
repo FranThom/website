@@ -3,7 +3,7 @@ layout: default
 title: ログ
 parent: 環境変数
 nav_order: 7
-translated_from: 81439c2c8adc69d31191b0a07cd9e444ff5fb2be
+translated_from: 568601a5cad931c0e8eb2f68e95c0fdb8b971720
 ---
 
 # ログ
@@ -23,8 +23,7 @@ translated_from: 81439c2c8adc69d31191b0a07cd9e444ff5fb2be
 
 ## 例
 
-コンソールよりファイルに多くのログを記録し、ログとジョブのタイムスタンプをアムステルダム時間で表示します。
-compose プロジェクトの `.env` では次のようにします。
+コンソールよりファイルに多くのログを記録し、ログとジョブのタイムスタンプをアムステルダム時間で表示します。compose プロジェクトの `.env` では次のようにします。
 
 ```bash
 LOG_LEVEL=info
@@ -36,9 +35,7 @@ LOG_TZ=Europe/Amsterdam
 
 ## Syslog
 
-Syslog サーバーはここでは設定しなくなりました。 **設定 > 接続 > Syslog** で追加してください。 [ログ](../production/logs.html#syslog) を参照してください。
-下の `LOG_SYSLOG_*` 変数はバージョン 7 から非推奨です。 `LOG_SYSLOG_HOST` が設定されていることを検出した最初の起動で、それらは一度だけ
-サーバーログを受け取る syslog サーバー `syslog` としてインポートされ、以降は無視されます。
+Syslog サーバーはここでは設定しなくなりました。 **設定 > 接続 > Syslog** で追加してください。 [ログ](../production/logs.html#syslog) を参照してください。下の `LOG_SYSLOG_*` 変数はバージョン 7 から非推奨です。 `LOG_SYSLOG_HOST` が設定されていることを検出した最初の起動で、それらは一度だけサーバーログを受け取る syslog サーバー `syslog` としてインポートされ、以降は無視されます。
 
 ---
 

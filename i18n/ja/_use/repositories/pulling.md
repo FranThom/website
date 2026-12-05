@@ -3,7 +3,7 @@ layout: default
 title: 変更のプル
 parent: Git リポジトリ
 nav_order: 3
-translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
+translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 ---
 
 # 変更のプル
@@ -19,8 +19,7 @@ translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
 
 ## 変更のプル
 
-リポジトリは、スケジュールに従って、起動時に、ページから、または API を通じてプルされます。Webhook のエンドポイントはありません。7.9.0 以降、オフにしたリポジトリはどの方法でもプルされません
-（ [リポジトリをオフにする](adding.html#turning-a-repository-off) を参照）。
+リポジトリは、スケジュールに従って、起動時に、ページから、または API を通じてプルされます。Webhook のエンドポイントはありません。7.9.0 以降、オフにしたリポジトリはどの方法でもプルされません（ [リポジトリをオフにする](adding.html#turning-a-repository-off) を参照）。
 
 | トリガー | 方法 |
 |---|---|
@@ -38,17 +37,13 @@ AnsibleForms には専用の Webhook 受信機能はありませんが、CI ジ�
 curl -X POST -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/repository/forms/pull
 ```
 
-トークンは [API トークン](../profile/api-token.html) の説明に従い、ロールに `showSettings` または
-`showConnectionsSettings` を持つユーザーで作成します。 `/api/v2/forms-repos/pull/<name>` には代わりに `showDesigner` と `allowFormDesign` が必要で、デザイナーが
-有効になっている必要があります ( [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER) )。 `GET /api/v2/repository/<name>` は
-`head`、 `status`、 `output` を返すため、パイプラインはプルの後にインスタンスがどのコミットで動いているかを確認できます。
+トークンは [API トークン](../profile/api-token.html) の説明に従い、ロールに `showSettings` または `showConnectionsSettings` を持つユーザーで作成します。 `/api/v2/forms-repos/pull/<name>` には代わりに `showDesigner` と `allowFormDesign` が必要で、デザイナーが有効になっている必要があります ( [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER) )。 `GET /api/v2/repository/<name>` は `head`、 `status`、 `output` を返すため、パイプラインはプルの後にインスタンスがどのコミットで動いているかを確認できます。
 
 ### ローカルの変更
 
 プルによって、まだプッシュされていない作業が上書きされることはありません。そのため、定期プルは実行前に作業ツリーを確認します。
 
-作業ツリーに未コミットの変更や未プッシュのコミットがある間、またはデザイナーが
-デザイナーのロックを保持している間は、定期プルはスキップされます。競合する変更がある作業ツリーを手動でプルすると、次のエラーで失敗します。
+作業ツリーに未コミットの変更や未プッシュのコミットがある間、またはデザイナーがデザイナーのロックを保持している間は、定期プルはスキップされます。競合する変更がある作業ツリーを手動でプルすると、次のエラーで失敗します。
 
 ```
 Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.

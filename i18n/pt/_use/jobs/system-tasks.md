@@ -3,7 +3,7 @@ layout: default
 title: Processos do sistema
 parent: Tarefas
 nav_order: 7
-translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
+translated_from: 1131958f4beac4eb0f93abb51d84d8523fe4b4ca
 ---
 
 # Processos do sistema
@@ -28,7 +28,7 @@ O servidor executa estes processos sozinho, cada um num cron no fuso horário do
 | Processo | Corre por predefinição | O que faz |
 |---|---|---|
 | **Terminar tarefas abandonadas** | A cada hora | Termina as tarefas que correram um dia sem resultado e que nenhum runner assumiu (ver [Tarefas abandonadas](cleanup.html#abandoned-jobs)) |
-| **Libertar nós parados** | A cada minuto | Liberta as tarefas, as reservas e os runners detidos por nós do AnsibleForms e RTEs que deixaram de responder |
+| **Libertar nós parados** | A cada minuto | Liberta as tarefas, as reservas e os runners detidos por nós que deixaram de responder: processos do AnsibleForms ou runners |
 | **Interromper pausas vencidas** | A cada 5 minutos | Interrompe as tarefas [em pausa](pausing.html#the-pause-time-limit) há mais tempo do que `JOB_PAUSE_MAX_HOURS`, e remove os pontos de controlo dos playbooks terminados |
 | **Terminar agendamentos concluídos** | A cada minuto | Desativa ou remove os [agendamentos](schedules.html) que chegaram ao seu fim |
 | **Sincronizar agendamentos** | A cada 5 minutos | Volta a ler da base de dados os agendamentos e as atualizações de repositórios, caso se tenha perdido um aviso de alteração |
@@ -39,19 +39,17 @@ O servidor executa estes processos sozinho, cada um num cron no fuso horário do
 | **Remover tarefas guardadas sem uso** | Todos os dias às 04:00 | Remove as tarefas guardadas expiradas ou sem uso há `STORED_JOB_UNUSED_DAYS`, e esquece os nós ausentes há um dia |
 | **Reaplicar o config seed** | A cada minuto | Volta a aplicar o [config seed](../seed/reloading.html) quando o seu ficheiro mudou |
 
-As definições de retenção estão descritas em [Cópias de segurança e retenção](../customization/retention.html), e as cópias de segurança em
-[Cópias de segurança](../production/backups.html). A tarefa **Reaplicar o config seed** fica desativada sem [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+As definições de retenção estão descritas em [Cópias de segurança e retenção](../customization/retention.html), e as cópias de segurança em [Cópias de segurança](../production/backups.html). A tarefa **Reaplicar o config seed** fica desativada sem [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
 O limite de tempo da pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), é de 24 horas por predefinição; com `0` a tarefa não interrompe nenhuma tarefa.
 
-Estes processos correm no nó que faz o trabalho de fundo: o processo sem `AF_ROLE`, ou o `worker` que detém o bloqueio de worker
-quando a app está dividida por vários nós (ver [Escalabilidade](../production/scaling.html#roles)).
+Estes processos correm no nó que faz o trabalho de fundo: o processo sem `AF_ROLE`, ou o `worker` que detém o bloqueio de worker quando a app está dividida por vários nós (ver [Escalabilidade](../production/scaling.html#roles)).
 
 ---
 
 ## Os ciclos do hub de runners
 
-O hub de runners entrega as tarefas aos RTEs, e três ciclos próprios correm a cada poucos segundos em vez de num cron:
+O hub de runners entrega as tarefas aos runners AnsibleForms, e três ciclos próprios correm a cada poucos segundos em vez de num cron:
 
 | Ciclo | Corre por predefinição | O que faz |
 |---|---|---|
@@ -59,16 +57,13 @@ O hub de runners entrega as tarefas aos RTEs, e três ciclos próprios correm a 
 | **Ligar a runners de entrada** | A cada 10 segundos | Liga aos runners [de entrada](../rte/modes.html#inbound) que este nó pode deter, de novo para um que perdeu o socket |
 | **Limpar tarefas de runner obsoletas** | A cada 60 segundos | Liberta o que este nó guardava de tarefas que terminaram noutro nó |
 
-Os ciclos correm em cada nó que executa a aplicação web, pelo que, com vários nós de app, cada um tem os seus. Um minuto, o passo
-mais pequeno de um cron, é demasiado grosseiro para eles: cada um corre a cada tantos segundos.
+Os ciclos correm em cada nó que executa a aplicação web, pelo que, com vários nós de app, cada um tem os seus. Um minuto, o passo mais pequeno de um cron, é demasiado grosseiro para eles: cada um corre a cada tantos segundos.
 
 ---
 
 ## A lista Sistema
 
-A página [Tarefas](./) lista os processos em **Futuro**, como **Sistema**, com o número de processos, para os administradores (opção de função `showSettings`).
-
-A lista tem uma linha por processo e por ciclo, e é lida de novo a cada minuto:
+A página [Tarefas](./) lista os processos em **Futuro**, como **Sistema**, com o número de processos, para os administradores (opção de função `showSettings`). A lista tem uma linha por processo e por ciclo, e é lida de novo a cada minuto:
 
 | Coluna | Mostra |
 |---|---|
@@ -78,8 +73,7 @@ A lista tem uma linha por processo e por ciclo, e é lida de novo a cada minuto:
 | **Próxima execução** | Quando corre a seguir |
 | **Estado** | Como correu a última execução: `success` ou `failed` |
 
-**Colunas** também oferece **Descrição**, o que cada processo faz. Um clique numa linha abre a página do processo. Os processos são da
-própria app: não se podem adicionar nem eliminar.
+**Colunas** também oferece **Descrição**, o que cada processo faz. Um clique numa linha abre a página do processo. Os processos são da própria app: não se podem adicionar nem eliminar.
 
 ---
 
@@ -93,19 +87,14 @@ A página de um processo tem três separadores, com **Executar agora** e **Guard
 | **Agendamento** | Quando corre: um cron para um processo, um **Intervalo** em segundos para um ciclo |
 | **Execuções** | Cada execução registada, a mais recente primeiro |
 
-**Definição aplicada** indica a variável e o seu valor, como `JOB_RETENTION_DAYS` 90, com **Alterar nas Definições** para abrir
-o separador de definições que a altera. Um processo sem essa definição mostra um traço.
+**Definição aplicada** indica a variável e o seu valor, como `JOB_RETENTION_DAYS` 90, com **Alterar nas Definições** para abrir o separador de definições que a altera. Um processo sem essa definição mostra um traço.
 
 ### O separador Agendamento
 {: .no_toc }
 
-O cron de um processo edita-se no mesmo editor que o de um agendamento: predefinições, a expressão por palavras e as três próximas
-execuções, no fuso horário do servidor. Aceita 5 campos (minuto, hora, dia, mês e dia da semana) e tem de voltar a correr. Um ciclo
-aceita um número inteiro de segundos, dentro dos seus limites, que a linha por baixo do campo indica.
+O cron de um processo edita-se no mesmo editor que o de um agendamento: predefinições, a expressão por palavras e as três próximas execuções, no fuso horário do servidor. Aceita 5 campos (minuto, hora, dia, mês e dia da semana) e tem de voltar a correr. Um ciclo aceita um número inteiro de segundos, dentro dos seus limites, que a linha por baixo do campo indica.
 
-**Guardar** escreve o valor no ficheiro de definições gerido, como fazem as páginas de definições, e aplica-o de imediato em todos os
-nós, sem reiniciar. Um valor definido no ambiente do processo, ou qualquer valor com [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`,
-aparece só de leitura, com a linha *Definido pela variável de ambiente* e o seu nome.
+**Guardar** escreve o valor no ficheiro de definições gerido, como fazem as páginas de definições, e aplica-o de imediato em todos os nós, sem reiniciar. Um valor definido no ambiente do processo, ou qualquer valor com [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, aparece só de leitura, com a linha *Definido pela variável de ambiente* e o seu nome.
 
 ### O separador Execuções
 {: .no_toc }
@@ -131,11 +120,9 @@ Um ciclo corre demasiadas vezes para uma linha por passagem. O seu separador **E
 ### Executar agora
 {: .no_toc }
 
-**Executar agora** executa o processo de imediato, no nó que executa os processos, e regista a execução com o seu nome. Fica desativado
-enquanto decorre uma execução do processo, e para um processo **Desativado**. Uma execução longa, como a cópia noturna, continua depois de a página responder.
+**Executar agora** executa o processo de imediato, no nó que executa os processos, e regista a execução com o seu nome. Fica desativado enquanto decorre uma execução do processo, e para um processo **Desativado**. Uma execução longa, como a cópia noturna, continua depois de a página responder.
 
-O **Executar agora** de um ciclo executa uma passagem no nó que serve a página, e é recusado onde o hub de runners não corre. Cada
-**Executar agora** fica escrito no registo de auditoria como `system.task.run`.
+O **Executar agora** de um ciclo executa uma passagem no nó que serve a página, e é recusado onde o hub de runners não corre. Cada **Executar agora** fica escrito no registo de auditoria como `system.task.run`.
 
 ---
 
@@ -165,9 +152,7 @@ Um valor que não seja um cron válido, ou segundos fora dos limites, definido �
 ### CONFIG_SEED_RELOAD_SECONDS
 {: .no_toc }
 
-Antes da 7.8.0 o config seed era verificado a cada [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS).
-Essa variável está obsoleta desde a 7.8.0, em favor de `CONFIG_SEED_RELOAD_CRON`, e será removida na 8.0. Enquanto
-`CONFIG_SEED_RELOAD_CRON` não estiver definida, continua a ser lida como um cron, com um aviso no registo no arranque:
+Antes da 7.8.0 o config seed era verificado a cada [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS). Essa variável está obsoleta desde a 7.8.0, em favor de `CONFIG_SEED_RELOAD_CRON`, e será removida na 8.0. Enquanto `CONFIG_SEED_RELOAD_CRON` não estiver definida, continua a ser lida como um cron, com um aviso no registo no arranque:
 
 | `CONFIG_SEED_RELOAD_SECONDS` | Lê-se como |
 |---|---|
@@ -177,5 +162,4 @@ Essa variável está obsoleta desde a 7.8.0, em favor de `CONFIG_SEED_RELOAD_CRO
 | `0` | A recarga fica desativada |
 | Qualquer outro número | O mais próximo destes, que o registo indica |
 
-O separador **Agendamento** do processo mostra esse cron com a linha *Da variável obsoleta CONFIG_SEED_RELOAD_SECONDS; um cron guardado
-aqui substitui-a.* **Guardar** escreve `CONFIG_SEED_RELOAD_CRON`, que prevalece sobre a variável antiga a partir daí.
+O separador **Agendamento** do processo mostra esse cron com a linha *Da variável obsoleta CONFIG_SEED_RELOAD_SECONDS; um cron guardado aqui substitui-a.* **Guardar** escreve `CONFIG_SEED_RELOAD_CRON`, que prevalece sobre a variável antiga a partir daí.

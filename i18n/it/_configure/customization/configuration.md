@@ -3,7 +3,7 @@ layout: default
 title: Configurazione
 parent: Variabili d'ambiente
 nav_order: 5
-translated_from: c15df1be69f79cf42094233023cb5766d2f56452
+translated_from: c5ae24cac00f4315479027bdbce09e17316219ea
 ---
 
 # Configurazione
@@ -23,7 +23,7 @@ Modificale per decidere da dove arriva la configurazione: un config seed, il dat
 
 ## Esempio
 
-Applica un config seed montato, controllalo ogni cinque minuti, e tieni `config.yaml` nel database. In `docker-compose.yml`:
+Applica un config seed montato, controllalo ogni cinque minuti, e tieni la configurazione di base nel database. In `docker-compose.yml`:
 
 ```yaml
     environment:
@@ -39,25 +39,19 @@ Un seed non valido impedisce l'avvio del server. Vedi [Config seed](../seed/) pe
 
 ---
 
-## Da dove si legge config.yaml
+## Da dove si legge la configurazione di base
 
-Le categorie, i ruoli e le costanti arrivano da `config.yaml` su disco o dalla sua copia nel database, scelti in questo ordine:
+I ruoli che nessun repository contiene arrivano dalla configurazione di base, il file in [`CONFIG_PATH`](paths.html#env_CONFIG_PATH) o la sua copia nel database, scelta in questo ordine:
 
-1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quando è impostata, nell'ambiente o nella scheda
-   **Configurazione** della pagina delle impostazioni: `1` legge il database, `0` legge il file.
-2. Altrimenti, l'origine della configurazione salvata nel database (`file` o `database`), che le istanze configurate
-   prima della 6.3.0 sceglievano nella pagina delle impostazioni.
+1. [`ENABLE_CONFIG_IN_DATABASE`](#env_ENABLE_CONFIG_IN_DATABASE), quando è impostata, nell'ambiente o nella scheda **Configurazione** della pagina delle impostazioni: `1` legge il database, `0` legge il file.
+2. Altrimenti, l'origine della configurazione salvata nel database (`file` o `database`), che le istanze configurate prima della 6.3.0 sceglievano nella pagina delle impostazioni.
 3. Altrimenti, il file in [`CONFIG_PATH`](paths.html#env_CONFIG_PATH).
 
-Dalla 7.8.0 una chiave contenuta in un repository si sovrappone a questa base: il repository con il tipo di utilizzo **Ruoli**, **Categorie** o
-**Costanti** dà quella chiave dal suo file che dà `controller_roles:`, `controller_categories:` o `controller_constants:`, altrimenti dal suo
-`config.yaml` (deprecato). Vedi [Configurazione in git](../repositories/config-as-code.html#roles-categories-and-constants).
+Dalla 7.8.0 una chiave contenuta in un repository si sovrappone a questa base: il repository con il tipo di utilizzo **Ruoli**, **Categorie** o **Costanti** dà quella chiave dal suo file che dà `controller_roles:`, `controller_categories:` o `controller_constants:`, altrimenti dal file combinato di prima alla sua radice (deprecato). Dalla 7.9.0 le categorie e le costanti che nessun repository contiene sono file di [`CATEGORIES_PATH`](./#env_CATEGORIES_PATH) e [`CONSTANTS_PATH`](./#env_CONSTANTS_PATH), dove quelle della base vengono spostate all'avvio. Vedi [Configurazione in git](../repositories/config-as-code.html#roles-categories-and-constants), [Ruoli](../repositories/roles.html), [Categorie](../repositories/categories.html) e [Costanti](../repositories/constants.html).
 
-Una `ENABLE_CONFIG_IN_DATABASE` impostata esplicitamente vince sempre, anche `0` su un `database` salvato. Viene letta ogni volta che
-la configurazione si carica, quindi una modifica si applica senza riavvio. La pagina **Stato** mostra l'origine in uso nella sua scheda **Informazioni**.
+Una `ENABLE_CONFIG_IN_DATABASE` impostata esplicitamente vince sempre, anche `0` su un `database` salvato. Viene letta ogni volta che la configurazione si carica, quindi una modifica si applica senza riavvio. La pagina **Stato** mostra l'origine in uso nella sua scheda **Informazioni**.
 
-La copia nel database è la colonna `config_yaml` della tabella `settings`, chiamata `forms_yaml` prima della 7.6.0: l'aggiornamento la
-rinomina e ne mantiene il contenuto. `GET /api/v2/settings/config` la restituisce come `config_yaml`, e anche come `forms_yaml`, deprecata.
+La copia nel database è la colonna `config_yaml` della tabella `settings`, chiamata `forms_yaml` prima della 7.6.0: l'aggiornamento la rinomina e ne mantiene il contenuto. `GET /api/v2/settings/config` la restituisce come `config_yaml`, e anche come `forms_yaml`, deprecata.
 
 ---
 

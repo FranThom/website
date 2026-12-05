@@ -2,7 +2,7 @@
 layout: default
 title: セキュアな開発
 nav_order: 3
-translated_from: b3e00e95a21f3110307eb7eb680fa2186ea1cab6
+translated_from: 6c2b86b3d4bc18593222ffd256f28e8150cf4ca4
 ---
 
 # セキュアな開発
@@ -57,13 +57,9 @@ AnsibleForms はオープンソースなので、このページの内容はす�
 
 コードとその依存関係は、マージ後にも再度チェックされます。
 
-* **CodeQL** は、 `main` とリリースブランチへのすべてのプッシュも分析し、毎週コードベース全体も分析します。
-  そのため、新しい CodeQL のルールは、それ以前にマージされたコードもチェックします。
-* **Dependabot** は、依存関係の新しいバージョンごとにプルリクエストを作成します。サーバーとインターフェイスの npm パッケージ、
-  ランタイム環境の Python パッケージ、パイプラインの GitHub Actions は毎週、
-  コンテナーのベースイメージは毎日です。
-* ベースイメージはダイジェストで固定されている ( `node:26-trixie-slim@sha256:...` ) ため、ビルドではレビュー済みのイメージがそのまま使われます。
-  アップストリームでイメージが再ビルドされると、Dependabot がダイジェストを更新します。
+* **CodeQL** は、 `main` とリリースブランチへのすべてのプッシュも分析し、毎週コードベース全体も分析します。そのため、新しい CodeQL のルールは、それ以前にマージされたコードもチェックします。
+* **Dependabot** は、依存関係の新しいバージョンごとにプルリクエストを作成します。サーバーとインターフェイスの npm パッケージ、ランタイム環境の Python パッケージ、パイプラインの GitHub Actions は毎週、コンテナーのベースイメージは毎日です。
+* ベースイメージはダイジェストで固定されている ( `node:26-trixie-slim@sha256:...` ) ため、ビルドではレビュー済みのイメージがそのまま使われます。アップストリームでイメージが再ビルドされると、Dependabot がダイジェストを更新します。
 
 ---
 
@@ -72,9 +68,7 @@ AnsibleForms はオープンソースなので、このページの内容はす�
 リリースのビルドと公開は GitHub Actions だけで行われ、開発者のマシンから行われることはありません。
 
 * リリースは `main` (または `release/6.x` ) から作成され、変更履歴はそのプルリクエストから生成されます。
-* イメージは [Publish ワークフロー](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) でビルドされ、
-  GitHub Container Registry の `ghcr.io/ansibleforms/ansibleforms` に、[ランタイム環境のイメージ](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml)とともに
-  プッシュされます。ワークフローとそのログは公開されているため、誰でもイメージに何が含まれたかを確認できます。
+* イメージは [Publish ワークフロー](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) でビルドされ、GitHub Container Registry の `ghcr.io/ansibleforms/ansibleforms` に、[ランタイム環境のイメージ](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml)とともにプッシュされます。ワークフローとそのログは公開されているため、誰でもイメージに何が含まれたかを確認できます。
 * アプリケーションとランタイム環境のイメージは、root ではなく、特権を持たない `node` ユーザー (uid 1000) として実行されます。
 
 ---

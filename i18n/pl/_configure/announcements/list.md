@@ -3,7 +3,7 @@ layout: default
 title: Lista
 parent: Ogłoszenia
 nav_order: 2
-translated_from: 3bbe4ccb28f9305a450ac85b7d99531ce28a84cd
+translated_from: 89cfd4a6ebb4c097c780cafef243ff855cebe8f1
 ---
 
 # Lista
@@ -40,5 +40,4 @@ Po upływie daty zakończenia ogłoszenie jest usuwane: na liście zostają tylk
 
 Od wersji 7.3.0 każde ogłoszenie otwiera się na własnej stronie, pod adresem `/settings/announcements/<id>`, z jedną kartą, **Szczegóły**.
 
-Zawiera treść, typ, daty rozpoczęcia i zakończenia oraz przełącznik **Włączone**, który zapisuje się od razu; pozostałe pola zapisuje się
-przyciskiem **Zapisz**, a **Usuń** usuwa ogłoszenie. Tytuł strony nazywa je pierwszymi znakami jego treści.
+Zawiera treść, typ, daty rozpoczęcia i zakończenia oraz przełącznik **Włączone**, który zapisuje się od razu; pozostałe pola zapisuje się przyciskiem **Zapisz**, a **Usuń** usuwa ogłoszenie. Tytuł strony nazywa je pierwszymi znakami jego treści.

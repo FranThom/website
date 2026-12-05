@@ -4,7 +4,7 @@ title: Inici
 nav_order: 1
 description: "AnsibleForms: crea formularis dinàmics basats en dades per a l'automatització amb Ansible"
 permalink: /
-translated_from: 99aee5157823eac7674a411d032a7a133bb0ba5e
+translated_from: 96c08d39f1703adaa5ec223a372d51c1cbac6ea9
 ---
 
 <div class="af-hero">
@@ -35,7 +35,7 @@ Què aporta AnsibleForms a la teva instal·lació d'Ansible, i què pot fer un s
     <ul class="af-feature-list">
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Plataformes d'automatització</strong><span>Playbooks en RTE, plantilles a Ascender, Semaphore i més</span></span>
+        <span class="af-feature-text"><strong>Plataformes d'automatització</strong><span>Playbooks en contenidors, plantilles a Ascender, Semaphore i més</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>

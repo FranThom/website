@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 2f29dfbe28566b05acf7706ee6ce39d3e2f75dab
+translated_from: 13c9af83ae6fa40d093d365f29f8d474e61c0632
 ---
 
 # Instalación
@@ -34,8 +34,7 @@ AnsibleForms admite varios métodos de instalación, cada uno descrito en su pro
 | [Kubernetes](kubernetes.html) | Instala el chart de Helm y usa Kubernetes para arrancar AnsibleForms y su base de datos MySQL |
 
 {: .note }
-> **Recomendación** El instalador, desde la 7.3.0, es la forma más rápida de tener una instancia funcionando: monta el proyecto de Docker Compose en
-> Docker o Podman, o uno de los otros métodos, a partir de unas pocas preguntas. Las imágenes de Docker incluyen todas las dependencias.
+> **Recomendación** El instalador, desde la 7.3.0, es la forma más rápida de tener una instancia funcionando: monta el proyecto de Docker Compose en Docker o Podman, o uno de los otros métodos, a partir de unas pocas preguntas. Las imágenes de Docker incluyen todas las dependencias.
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sh
@@ -43,34 +42,26 @@ curl -fsSL https://ansibleforms.com/install | sh
 
 Para pasar una instalación existente a una versión más reciente, consulta [Actualizar](../upgrading/).
 
-Todos los métodos ejecutan un RTE junto a la aplicación, el contenedor (o servicio) que ejecuta los playbooks. Para añadir otro, en otro host o en otro
-centro de datos, instala un Runner con el [instalador](installer.html#a-runner): se conecta a AnsibleForms por un único WebSocket (saliente, consulta
-[Modos](../rte/modes.html)) y no guarda credenciales de base de datos. Consulta también [Entornos de ejecución](../rte/) y su guía
-[Un RTE en otro centro de datos](../rte/another-datacenter.html).
+Todos los métodos ejecutan un runner junto a la aplicación, que ejecuta los trabajos (consulta [Cómo se ejecuta un trabajo](../run/)). Con Docker, Docker Compose y Kubernetes es el [runner de AnsibleForms](../rte/runner/), que arranca cada trabajo en un contenedor o pod propio; en nativo y desde el código fuente es el [runner de Node](../rte/run.html), que ejecuta cada playbook como un proceso hijo propio. Para añadir otro, en otro host o en otro centro de datos, instala un Runner con el [instalador](installer.html#a-runner): se conecta a AnsibleForms por un único WebSocket (saliente, consulta [Modos](../rte/modes.html)) y no guarda credenciales de base de datos. Consulta también la guía [Otro centro de datos](../rte/another-datacenter.html).
 
 ---
 
 ## Etiquetas de imagen
 
-La imagen se publica como `ghcr.io/ansibleforms/ansibleforms` en el GitHub Container Registry, que pertenece al
-proyecto y no limita las descargas anónimas. Todas las versiones desde la 7.0.0 se publican solo allí, y las versiones 6.x
-también están.
+La imagen se publica como `ghcr.io/ansibleforms/ansibleforms` en el GitHub Container Registry, que pertenece al proyecto y no limita las descargas anónimas. Todas las versiones desde la 7.0.0 se publican solo allí, y las versiones 6.x también están.
 
-Desde la 7, los playbooks se ejecutan en un RTE, publicado en tres capas junto a la aplicación (consulta [Las imágenes del RTE](../rte/images.html)):
+Desde la 7, los playbooks se ejecutan en un entorno de ejecución, una imagen publicada en tres capas junto a la aplicación (consulta [Las imágenes del RTE](../rte/images.html)):
 
 | Imagen | Qué es |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms` | La aplicación web y la API, sin python ni ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | El RTE sin python ni ansible: la base para el tuyo propio |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | El entorno de ejecución sin python ni ansible: la base para el tuyo propio |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | La base con python, ansible-core y unas pocas librerías: la que usar para añadir tus colecciones |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full` | La core con el paquete `ansible`, sus colecciones y librerías: el RTE predeterminado |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full` | La core con el paquete `ansible`, sus colecciones y librerías: el entorno de ejecución predeterminado |
 
-Las cuatro imágenes se construyen en la misma ejecución y llevan las mismas etiquetas, así que la etiqueta de un RTE siempre coincide con la de la aplicación. Desde la 7.6.0 cada
-etiqueta contiene una imagen para `linux/amd64` y otra para `linux/arm64`, y Docker, Podman y Kubernetes descargan por sí solos la del host.
+Las cuatro imágenes se construyen en la misma ejecución y llevan las mismas etiquetas, así que la etiqueta de una imagen RTE siempre coincide con la de la aplicación. Desde la 7.6.0 cada etiqueta contiene una imagen para `linux/amd64` y otra para `linux/arm64`, y Docker, Podman y Kubernetes descargan por sí solos la del host. La imagen del [runner de AnsibleForms](../rte/runner/), `ghcr.io/ansibleforms/ansibleforms-rte-runner`, viene de un repositorio propio, y sus versiones siguen las de la aplicación desde la 7.8.0.
 
-El antiguo repositorio de Docker Hub, `ansibleguy/ansibleforms`, ya no se actualiza. Conserva sus
-versiones existentes pero no recibe versiones nuevas de ninguna de las dos líneas. Si descargas de él, cambia
-a `ghcr.io/ansibleforms/ansibleforms` con la misma etiqueta para seguir recibiendo actualizaciones.
+El antiguo repositorio de Docker Hub, `ansibleguy/ansibleforms`, ya no se actualiza. Conserva sus versiones existentes pero no recibe versiones nuevas de ninguna de las dos líneas. Si descargas de él, cambia a `ghcr.io/ansibleforms/ansibleforms` con la misma etiqueta para seguir recibiendo actualizaciones.
 
 Las siguientes etiquetas están disponibles en cada imagen; las imágenes del RTE empiezan en la 7.0.0, así que no tienen etiquetas 6.x:
 
@@ -82,7 +73,6 @@ Las siguientes etiquetas están disponibles en cada imagen; las imágenes del RT
 | `7.0.0`, `6.5.5` | exactamente esa versión |
 | `latest-rc` | la release candidate más reciente, o la versión más reciente cuando es más nueva; cada candidata tiene también su propia etiqueta |
 
-`latest` solo avanza: un parche de una versión mayor anterior (por ejemplo una 6.5.x publicada
-después de la 7.0.0) mueve `6` y `6.5`, pero nunca `latest`.
+`latest` solo avanza: un parche de una versión mayor anterior (por ejemplo una 6.5.x publicada después de la 7.0.0) mueve `6` y `6.5`, pero nunca `latest`.
 
 Para quedarte en una versión mayor, usa su número (`6`) en lugar de `latest`.

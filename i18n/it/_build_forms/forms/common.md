@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Proprietà comuni
-parent: Moduli
+parent: "Tipi di modulo"
 nav_order: 1
-translated_from: ce05875209a1cab9ae70d0168723f3aa615e6635
+translated_from: 90e55ac72a709df82ae5568f5134874effdcda17
 ---
 
 # Proprietà comuni dei moduli
@@ -14,8 +14,7 @@ Proprietà condivise da tutti i tipi di modulo
 
 ---
 
-Queste proprietà valgono per **tutti i tipi di modulo**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`,
-`workflow`, `multistep` (deprecato) e `subform`.
+Queste proprietà valgono per **tutti i tipi di modulo**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `workflow`, `multistep` (deprecato) e `subform`.
 
 Tutte le altre proprietà sono specifiche del tipo e sono documentate nella pagina del rispettivo tipo di modulo.
 

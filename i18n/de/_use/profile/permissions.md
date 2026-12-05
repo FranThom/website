@@ -3,7 +3,7 @@ layout: default
 title: Berechtigungen
 parent: Ihr Profil
 nav_order: 4
-translated_from: 08770187a1159539d1d450cf7dddf80c6943cfed
+translated_from: 4b4c3615347ecd60a833486e25a20b81cae729d8
 ---
 
 # Berechtigungen
@@ -24,9 +24,6 @@ Die Rollenoptionen sind in Tabs gruppiert, jeder mit der Anzahl seiner Optionen,
 | **Einstellungen** | Die Einstellungsseiten, die Protokolle, das Audit-Protokoll und Backups |
 | **Sonstiges** | Eine von Hand in einer Rolle gesetzte Option, die in keinem anderen Tab steht; immer der letzte Tab |
 
-Die anderen Tabs stehen in alphabetischer Reihenfolge. Jeder Tab ist eine Tabelle mit den Spalten **Einstellung** (die Option), **Beschreibung**
-(was sie bewirkt) und **Ihr Zugriff**: **Erlaubt** oder **Nicht erlaubt**. Eine Option, die wegen einer anderen gilt, sagt das
-unter ihrer Beschreibung: **In** einer Option **enthalten**, die Sie haben, schaltet sie ein, und **Benötigt** eine Option, die Ihnen fehlt, hält sie aus.
+Die anderen Tabs stehen in alphabetischer Reihenfolge. Jeder Tab ist eine Tabelle mit den Spalten **Einstellung** (die Option), **Beschreibung** (was sie bewirkt) und **Ihr Zugriff**: **Erlaubt** oder **Nicht erlaubt**. Eine Option, die wegen einer anderen gilt, sagt das unter ihrer Beschreibung: **In** einer Option **enthalten**, die Sie haben, schaltet sie ein, und **Benötigt** eine Option, die Ihnen fehlt, hält sie aus.
 
-Optionen kommen aus den `options` Ihrer Rollen in `config.yaml`; die Seite [Rollen](../config/roles.html) erklärt, wie
-sie sich kombinieren.
+Optionen kommen aus den `options` Ihrer Rollen; die Seite [Rollen](../repositories/roles.html#role-options) erklärt, wie sie sich kombinieren.

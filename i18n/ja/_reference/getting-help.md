@@ -2,7 +2,7 @@
 layout: default
 title: ヘルプを得る
 nav_order: 3
-translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
+translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
 ---
 
 # ヘルプを得る
@@ -50,8 +50,7 @@ translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
 * **再現手順** : 何をしたか、何を期待したか、そして実際に何が起きたか
 * **証拠** : サーバーログの関連する行と、問題が目に見える場合はスクリーンショット
 
-フォームの問題の場合は、それを再現する最小限のフォーム定義を含めてください。投稿する前に、ログやフォームからパスワード、トークン、ホスト名、その他の
-非公開のデータを取り除いてください。issue とディスカッションは公開されています。
+フォームの問題の場合は、それを再現する最小限のフォーム定義を含めてください。投稿する前に、ログやフォームからパスワード、トークン、ホスト名、その他の非公開のデータを取り除いてください。issue とディスカッションは公開されています。
 
 ---
 
@@ -59,5 +58,4 @@ translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
 
 **公開の issue は決して作成しないでください。** メンテナーだけが見られる [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new) を使ってください。
 
-[セキュリティポリシー](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) に、サポート対象のバージョンと
-報告後の流れが記載されています。
+[セキュリティポリシー](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) に、サポート対象のバージョンと報告後の流れが記載されています。

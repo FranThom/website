@@ -3,7 +3,7 @@ layout: default
 title: Permisos
 parent: Tu perfil
 nav_order: 4
-translated_from: 08770187a1159539d1d450cf7dddf80c6943cfed
+translated_from: 4b4c3615347ecd60a833486e25a20b81cae729d8
 ---
 
 # Permisos
@@ -24,9 +24,6 @@ Las opciones de rol se agrupan en pestañas, cada una con cuántas de sus opcion
 | **Configuración** | Las páginas de configuración, los logs, el registro de auditoría y las copias de seguridad |
 | **Otros** | Una opción definida a mano en un rol que no está en ninguna otra pestaña; siempre la última pestaña |
 
-Las demás pestañas van en orden alfabético. Cada pestaña es una tabla con las columnas **Ajuste** (la opción), **Descripción**
-(qué hace) y **Tu acceso**: **Permitido** o **No permitido**. Una opción que se aplica por otra lo indica
-bajo su descripción: **Incluido en** una opción que tienes la activa, y **Necesita** una opción que no tienes la mantiene desactivada.
+Las demás pestañas van en orden alfabético. Cada pestaña es una tabla con las columnas **Ajuste** (la opción), **Descripción** (qué hace) y **Tu acceso**: **Permitido** o **No permitido**. Una opción que se aplica por otra lo indica bajo su descripción: **Incluido en** una opción que tienes la activa, y **Necesita** una opción que no tienes la mantiene desactivada.
 
-Las opciones vienen de las `options` de tus roles en `config.yaml`; la página [Roles](../config/roles.html) explica cómo
-se combinan.
+Las opciones vienen de las `options` de tus roles; la página [Roles](../repositories/roles.html#role-options) explica cómo se combinan.

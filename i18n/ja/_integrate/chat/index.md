@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 7c15de43a5f69fd80751b38b0fd379f282ffd84c
+translated_from: b20fbea8dba5299dc2c80c91ee097066062969ed
 ---
 
 # チャットアシスタント
@@ -21,8 +21,7 @@ translated_from: 7c15de43a5f69fd80751b38b0fd379f282ffd84c
 
 これを有効にする管理者と、これとチャットするユーザー向けです。会話を通じてフォームを入力し、起動します。
 
-すべてのページにあるチャットボタンでアシスタントが開きます。アシスタントは適切なフォームを見つけ、足りない情報を尋ね、フォーム自身の
-選択肢をボタンとして示し、 **起動** ボタン付きの概要を表示します。ジョブが開始されるのは、ユーザーがそのボタンをクリックしたときだけです。
+すべてのページにあるチャットボタンでアシスタントが開きます。アシスタントは適切なフォームを見つけ、足りない情報を尋ね、フォーム自身の選択肢をボタンとして示し、 **起動** ボタン付きの概要を表示します。ジョブが開始されるのは、ユーザーがそのボタンをクリックしたときだけです。
 
 ---
 
@@ -31,7 +30,7 @@ translated_from: 7c15de43a5f69fd80751b38b0fd379f282ffd84c
 アシスタントはサーバーを介して AI モデルと通信し、サーバーはブラウザーと同じフォームエンジンを使ってモデルの要求に応えます。
 
 ```text
-the user types           -> AnsibleForms server -> the AI model (Anthropic, OpenAI, ...)
+the user types           ->     controller      -> the AI model (Anthropic, OpenAI, ...)
                                    |                  asks for a tool
                                    v
                          catalog | resolve | relaunch preview | job status
@@ -42,8 +41,7 @@ the page shows the reply, the choices, and a summary card with a Launch button
 the user clicks Launch   -> AnsibleForms resolves the form again and launches exactly that payload, once
 ```
 
-- **モデルの呼び出しはサーバーから行われます。** ブラウザーからは行われないため、API キーはサーバーに留まります
-  （ [プロバイダー](providers.html) を参照）。
+- **モデルの呼び出しはサーバーから行われます。** ブラウザーからは行われないため、API キーはサーバーに留まります（ [プロバイダー](providers.html) を参照）。
 - **モデルは何も起動できません。** モデルが用意するのは 1 回限りの概要で、起動の前に再チェックされます。
 - **対象を選ぶのはユーザーです。** 選択肢や必須の名前はユーザーから来るもので、モデルから来ることはありません。
 - **「yes」や「launch」と入力しても何も起きません。** ジョブを起動するのはボタンだけです。

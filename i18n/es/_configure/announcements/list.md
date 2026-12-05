@@ -3,7 +3,7 @@ layout: default
 title: Lista
 parent: Anuncios
 nav_order: 2
-translated_from: 3bbe4ccb28f9305a450ac85b7d99531ce28a84cd
+translated_from: 89cfd4a6ebb4c097c780cafef243ff855cebe8f1
 ---
 
 # Lista
@@ -40,5 +40,4 @@ Cuando pasa su fecha de fin, un anuncio se elimina: la lista solo conserva los q
 
 Desde la 7.3.0, cada anuncio se abre en su propia página, en `/settings/announcements/<id>`, con una pestaña, **Detalles**.
 
-Contiene el mensaje, el tipo, las fechas de inicio y de fin y el interruptor **Habilitado**, que se guarda al instante; los demás campos se guardan
-con **Guardar**, y **Eliminar** borra el anuncio. El título de la página lo nombra por los primeros caracteres de su mensaje.
+Contiene el mensaje, el tipo, las fechas de inicio y de fin y el interruptor **Habilitado**, que se guarda al instante; los demás campos se guardan con **Guardar**, y **Eliminar** borra el anuncio. El título de la página lo nombra por los primeros caracteres de su mensaje.

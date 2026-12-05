@@ -3,7 +3,7 @@ layout: default
 title: Tri
 parent: Expressions
 nav_order: 5
-translated_from: 56b0801754aa08a0a6c4941b373bb43d10982b98
+translated_from: 0194441d064058d6a4d9d607d1dd54bc279ecfd6
 ---
 
 # Tri
@@ -35,8 +35,7 @@ fn.fnSort(['a','b','z','q','c'],{'':{direction:'asc'}})
 
 ## L'objet de tri
 
-Les fonctions REST (`fn.fnRestBasic`, `fn.fnRestAdvanced`, `fn.fnRestJwt`, `fn.fnRestJwtSecure`) prennent cet objet de tri
-en argument. Pour tout autre résultat, comme `fn.fnJq` ou la lecture d'un fichier, enveloppez-le dans `fn.fnSort`.
+Les fonctions REST (`fn.fnRestBasic`, `fn.fnRestAdvanced`, `fn.fnRestJwt`, `fn.fnRestJwtSecure`) prennent cet objet de tri en argument. Pour tout autre résultat, comme `fn.fnJq` ou la lecture d'un fichier, enveloppez-le dans `fn.fnSort`.
 
 ```javascript
 // The sorting object can have multiple forms, for example :

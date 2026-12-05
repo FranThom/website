@@ -3,7 +3,7 @@ layout: default
 title: Geral
 parent: Aviso legal
 nav_order: 1
-translated_from: 5545e95acf978130082fcb459c917894e7a5286a
+translated_from: ab7bc6d869dd3c2ee188d3ffa9e5e4173f6be133
 ---
 
 # Geral
@@ -50,9 +50,6 @@ Os três são obrigatórios. A versão ativada até então continua a ser a que 
 
 ## Ativar uma versão
 
-**Ativar** no menu de uma linha, ou o interruptor **Ativada** na página da versão, faz dessa versão a que os utilizadores aceitam e desliga as
-outras.
+**Ativar** no menu de uma linha, ou o interruptor **Ativada** na página da versão, faz dessa versão a que os utilizadores aceitam e desliga as outras.
 
-Os utilizadores que já aceitaram essa versão não voltam a ser solicitados, por isso uma versão anterior pode ser ativada de novo sem pedir a todos.
-**Desativar** na versão ativada desliga o aviso legal até uma versão ser ativada de novo; as versões e as aceitações mantêm-se.
-Eliminar uma versão elimina também as suas aceitações, e eliminar a ativada desliga o aviso legal.
+Os utilizadores que já aceitaram essa versão não voltam a ser solicitados, por isso uma versão anterior pode ser ativada de novo sem pedir a todos. **Desativar** na versão ativada desliga o aviso legal até uma versão ser ativada de novo; as versões e as aceitações mantêm-se. Eliminar uma versão elimina também as suas aceitações, e eliminar a ativada desliga o aviso legal.

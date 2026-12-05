@@ -3,7 +3,7 @@ layout: default
 title: Webhook
 parent: Meldingskanalen
 nav_order: 4
-translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
+translated_from: 20b9fa8d101e7c1b031925b9853855490f687884
 ---
 
 # Webhook
@@ -12,8 +12,7 @@ translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
 Een JSON-verzoek naar een willekeurig HTTP-endpoint
 {: .fs-6 .fw-300 }
 
-Een webhookkanaal stuurt een JSON-verzoek naar een willekeurig HTTP-endpoint. De stap **Endpoint** zegt waarheen en hoe, en de stap
-**Referenties** bevat het **Bearer-token**:
+Een webhookkanaal stuurt een JSON-verzoek naar een willekeurig HTTP-endpoint. De stap **Endpoint** zegt waarheen en hoe, en de stap **Referenties** bevat het **Bearer-token**:
 
 | Veld | Betekenis |
 |---|---|
@@ -23,8 +22,7 @@ Een webhookkanaal stuurt een JSON-verzoek naar een willekeurig HTTP-endpoint. De
 | Het TLS-certificaat controleren | Standaard aan; schakel het alleen uit voor een endpoint met een zelfondertekend certificaat. |
 
 {% raw %}
-De stap **Inhoud** bevat **Headers**, extra headers als JSON-object zoals `{ "X-Source": "ansibleforms" }`, en de
-**Inhoud**, de JSON-template van de body. Deze placeholders worden ingevuld:
+De stap **Inhoud** bevat **Headers**, extra headers als JSON-object zoals `{ "X-Source": "ansibleforms" }`, en de **Inhoud**, de JSON-template van de body. Deze placeholders worden ingevuld:
 
 | Placeholder | Waarde |
 |---|---|
@@ -38,8 +36,7 @@ De stap **Inhoud** bevat **Headers**, extra headers als JSON-object zoals `{ "X-
 | `{{user}}` | De gebruiker die de job startte |
 | `{{link}}` | De link naar de job |
 
-Een placeholder die een hele JSON-string is (`"{{text}}"`) wordt vervangen door de waarde als JSON; binnen een langere string wordt de
-tekst ervan voor JSON ge-escapet. Een onbekende placeholder blijft staan zoals hij geschreven is. Een lege inhoud verstuurt deze template:
+Een placeholder die een hele JSON-string is (`"{{text}}"`) wordt vervangen door de waarde als JSON; binnen een langere string wordt de tekst ervan voor JSON ge-escapet. Een onbekende placeholder blijft staan zoals hij geschreven is. Een lege inhoud verstuurt deze template:
 
 ```json
 {

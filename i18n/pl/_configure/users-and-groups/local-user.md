@@ -3,7 +3,7 @@ layout: default
 title: Użytkownik lokalny
 parent: Użytkownicy i grupy
 nav_order: 1
-translated_from: 830382a6160c7dd5632ad0f8d89b7ad520d7ae52
+translated_from: 4684da9195f3659af8ecaa57753b90ef4e8397b8
 ---
 
 # Użytkownik lokalny
@@ -21,8 +21,7 @@ Dodawanie użytkownika lokalnego i karty jego strony
 | **Grupa** | Grupa lokalna, do której należy użytkownik i która daje mu role grupy |
 | **Role** | Role nadane samemu użytkownikowi, każda wybrana przez **Dodaj rolę**; żadna nie jest wymagana |
 
-Etap **Role** i hasło wpisywane dwa razy są nowe w wersji 7.8.0. **Zapisz** na ostatnim etapie tworzy użytkownika, a potem nadaje mu
-wybrane role: rola, której nie udało się nadać, jest wymieniona w komunikacie, a użytkownik i tak zostaje utworzony.
+Etap **Role** i hasło wpisywane dwa razy są nowe w wersji 7.8.0. **Zapisz** na ostatnim etapie tworzy użytkownika, a potem nadaje mu wybrane role: rola, której nie udało się nadać, jest wymieniona w komunikacie, a użytkownik i tak zostaje utworzony.
 
 Strona użytkownika, `/settings/users/<id>`, ma te karty:
 
@@ -38,8 +37,6 @@ Strona użytkownika, `/settings/users/<id>`, ma te karty:
 | **Aktywność** | Co dziennik audytu zapisał o działaniach użytkownika |
 | **Tokeny API** | Tokeny API użytkownika, z datą utworzenia, wygaśnięcia i ostatniego użycia każdego; **Unieważnij** od razu kończy jeden z nich |
 
-Od wersji 7.3.0 logowania użytkownika lokalnego są zapisywane, tak jak już wcześniej logowania użytkownika LDAP lub SSO: **Ostatnie logowanie** pokazuje najnowsze, a
-lista użytkowników ma sortowalną kolumnę **Ostatnie logowanie** dla każdego źródła, więc konto, którego nikt nie używa, rzuca się w oczy. Odrzucone logowanie nie jest
-zapisywane, a lokalny użytkownik, który nie logował się od aktualizacji, pokazuje `–`.
+Od wersji 7.3.0 logowania użytkownika lokalnego są zapisywane, tak jak już wcześniej logowania użytkownika LDAP lub SSO: **Ostatnie logowanie** pokazuje najnowsze, a lista użytkowników ma sortowalną kolumnę **Ostatnie logowanie** dla każdego źródła, więc konto, którego nikt nie używa, rzuca się w oczy. Odrzucone logowanie nie jest zapisywane, a lokalny użytkownik, który nie logował się od aktualizacji, pokazuje `–`.
 
 **Zmień hasło** i **Usuń** są w prawym górnym rogu. Użytkownika `admin` nigdy nie można usunąć ani zmienić jego nazwy.

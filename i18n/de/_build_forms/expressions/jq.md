@@ -3,7 +3,7 @@ layout: default
 title: jq-Abfragen
 parent: Ausdrücke
 nav_order: 6
-translated_from: b34dbbec6c5d115f9bb41450962c3fce9606035f
+translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
 ---
 
 # jq-Abfragen
@@ -32,9 +32,7 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-Ab 7.3.0 läuft ein jq-Filter höchstens [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (standardmäßig 30),
-bevor er gestoppt wird, und seine Ausgabe ist auf 64 MB begrenzt. Das gilt für `fn.fnJq` und für den jq-Ausdruck der Funktionen für REST, Dateien,
-Anmeldedaten und Datenbankabfragen.
+Ab 7.3.0 läuft ein jq-Filter höchstens [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (standardmäßig 30), bevor er gestoppt wird, und seine Ausgabe ist auf 64 MB begrenzt. Das gilt für `fn.fnJq` und für den jq-Ausdruck der Funktionen für REST, Dateien, Anmeldedaten und Datenbankabfragen.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Zadania
 parent: API REST
 nav_order: 2
-translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
+translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
 ---
 
 # Zadania
@@ -51,8 +51,7 @@ Odpowiedź zawiera ID nowego zadania:
 { "id": 42 }
 ```
 
-Aby uruchomić zadanie w trybie szczegółowym (verbose), dodaj `"__verbose__": true` do extravars. Wymaga to opcji roli `allowVerboseMode`,
-w przeciwnym razie uruchomienie odpowiada `403`.
+Aby uruchomić zadanie w trybie szczegółowym (verbose), dodaj `"__verbose__": true` do extravars. Wymaga to opcji roli `allowVerboseMode`, w przeciwnym razie uruchomienie odpowiada `403`.
 
 ---
 
@@ -72,8 +71,7 @@ Odpowiedź opisuje zapisany plik:
   "destination": "<UPLOAD_PATH>", "filename": "3f9c...", "path": "<UPLOAD_PATH>/3f9c...", "size": 1048576 }
 ```
 
-Przekaż ją bez zmian w `files` uruchomienia, pod nazwą pola pliku: `"files": { "firmware": { ... } }`. Serwer
-sprawdza ją względem własnego dysku (zobacz [Przesyłanie plików](../launch-validation/file-uploads.html)).
+Przekaż ją bez zmian w `files` uruchomienia, pod nazwą pola pliku: `"files": { "firmware": { ... } }`. Serwer sprawdza ją względem własnego dysku (zobacz [Przesyłanie plików](../launch-validation/file-uploads.html)).
 
 ---
 
@@ -85,8 +83,7 @@ Odczytaj zadanie po jego ID:
 curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 ```
 
-Zadanie zawiera swój `status`, swoje `extravars` (także jako `payload`, ten sam obiekt), swoje `subjobs` i swój `output`.
-Wynik jest w HTML, z kolorami strony zadania; dodaj `?text=true`, aby uzyskać zwykły tekst, który lepiej pasuje do skryptu lub dziennika:
+Zadanie zawiera swój `status`, swoje `extravars` (także jako `payload`, ten sam obiekt), swoje `subjobs` i swój `output`. Wynik jest w HTML, z kolorami strony zadania; dodaj `?text=true`, aby uzyskać zwykły tekst, który lepiej pasuje do skryptu lub dziennika:
 
 ```bash
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
@@ -136,9 +133,7 @@ Rekord listy zadań również zawiera `paused_at`, `paused_seconds` i `ran_befor
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Użytkownik widzi własne zadania oraz zadania czekające na zatwierdzenie, którego może udzielić jedna z jego ról. Administrator lub rola z
-opcją `showAllJobLogs` albo `manageAllJobs` widzi wszystkie zadania. Rekord zawiera podsumowanie zadania (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); aby poznać
-jego extravars i wynik, odczytaj samo zadanie.
+Użytkownik widzi własne zadania oraz zadania czekające na zatwierdzenie, którego może udzielić jedna z jego ról. Administrator lub rola z opcją `showAllJobLogs` albo `manageAllJobs` widzi wszystkie zadania. Rekord zawiera podsumowanie zadania (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); aby poznać jego extravars i wynik, odczytaj samo zadanie.
 
 `GET /api/v2/job/approvals` odpowiada liczbą: ile zadań czeka na zatwierdzenie, którego użytkownik może udzielić.
 
@@ -151,7 +146,7 @@ Te endpointy odczytują więcej informacji o jednym zadaniu:
 | Wywołanie | Co zwraca |
 |---|---|
 | `GET /api/v2/job/{id}/rawformdata` | Wartości pól, z którymi zadanie zostało uruchomione, tak jak przechowywał je formularz. Obowiązują te same uprawnienia co przy ponownym uruchomieniu: Twoje własne zadanie (albo każde zadanie dla administratora lub roli z `manageAllJobs`), formularz, który pozwala na ponowne uruchomienie, oraz opcja roli `allowJobRelaunch`. |
-| `GET /api/v2/job/{id}/events` | Ustrukturyzowane zdarzenia zadania playbooka (od wersji 7.3.0, dla playbooka na RTE w wersji 7.3.0 lub nowszej): każdy play, task, wynik hosta i podsumowanie (recap), z ich `order`, `type`, `play`, `task`, `host`, `duration` i `time` |
+| `GET /api/v2/job/{id}/events` | Ustrukturyzowane zdarzenia zadania playbooka (od wersji 7.3.0, dla playbooka na runnerze AnsibleForms w wersji 7.3.0 lub nowszej): każdy play, task, wynik hosta i podsumowanie (recap), z ich `order`, `type`, `play`, `task`, `host`, `duration` i `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Jedno z tych zdarzeń z całym jego `result`, tak jak pokazuje je okno **Wynik zadania**; `400`, gdy `order` nie jest liczbą całkowitą, `404`, gdy zadanie nie ma takiego zdarzenia |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Jeden węzeł zadania workflow: `{ "node", "job", "extravars", "artifacts" }`, gdzie `job` to ID własnego zadania węzła albo `null`, gdy węzeł się nie uruchomił. |
 | `GET /api/v2/job/{id}/relaunch-options` | Od wersji 7.7.0: czym może być ponowne uruchomienie poza pełnym: `{ "failedHosts", "fromFailedNode" }` (zobacz niżej); `403` dla użytkownika, który nie może ponownie uruchomić zadania |
@@ -179,8 +174,7 @@ Przerwanie, zatwierdzenie, odrzucenie i usunięcie odpowiadają komunikatem, a p
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Dodaj `?verbose=true` do ponownego uruchomienia, aby nowe zadanie działało w trybie szczegółowym, z opcją roli `allowVerboseMode`. Zadanie, które
-jest w niewłaściwym stanie dla danej akcji, na przykład przerwanie zadania, które już się zakończyło, odpowiada `409`.
+Dodaj `?verbose=true` do ponownego uruchomienia, aby nowe zadanie działało w trybie szczegółowym, z opcją roli `allowVerboseMode`. Zadanie, które jest w niewłaściwym stanie dla danej akcji, na przykład przerwanie zadania, które już się zakończyło, odpowiada `409`.
 
 ### Ponowne uruchomienie części zadania
 
@@ -197,8 +191,7 @@ Każda z flag działa z `values` lub bez. Ponowienie na nieudanych hostach odpow
 { "message": "Job 44 re-runs the 2 failed host(s)", "id": 44, "failedHosts": ["web07", "web19"] }
 ```
 
-Zadanie bez nieudanych hostów do ponowienia albo takie, którego nie można uruchomić ponownie od nieudanego węzła, odpowiada `400` z powodem.
-Obie flagi naraz także odpowiadają `400`.
+Zadanie bez nieudanych hostów do ponowienia albo takie, którego nie można uruchomić ponownie od nieudanego węzła, odpowiada `400` z powodem. Obie flagi naraz także odpowiadają `400`.
 
 Aby wcześniej wiedzieć, którą flagę zadanie przyjmie, `GET /api/v2/job/{id}/relaunch-options` odpowiada tak, jak czyta to strona zadania:
 
@@ -206,9 +199,7 @@ Aby wcześniej wiedzieć, którą flagę zadanie przyjmie, `GET /api/v2/job/{id}
 { "failedHosts": ["web07", "web19"], "fromFailedNode": false }
 ```
 
-`failedHosts` to `null`, gdy zadanie nie oferuje ponowienia na nieudanych hostach, także gdy nie powiodło się na każdym hoście, a
-`fromFailedNode` to `true` dla nieudanego zadania workflow, które można uruchomić ponownie od nieudanego węzła. `GET /api/v2/job/{id}`
-zawiera tę samą odpowiedź jako `relaunchOptions` dla zakończonego zadania, `null` dla użytkownika, który nie może go ponownie uruchomić.
+`failedHosts` to `null`, gdy zadanie nie oferuje ponowienia na nieudanych hostach, także gdy nie powiodło się na każdym hoście, a `fromFailedNode` to `true` dla nieudanego zadania workflow, które można uruchomić ponownie od nieudanego węzła. `GET /api/v2/job/{id}` zawiera tę samą odpowiedź jako `relaunchOptions` dla zakończonego zadania, `null` dla użytkownika, który nie może go ponownie uruchomić.
 
 ### Wstrzymywanie i wznawianie
 
@@ -219,8 +210,7 @@ curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Beare
 curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
 ```
 
-Wstrzymanie odpowiada od razu po żądaniu: zadanie kończy swój task (playbook) lub działające węzły (workflow), a potem jego `status`
-to `paused`. Wznowienie wysłane wcześniej cofa wstrzymanie, a odpowiedź mówi o tym przez `withdrawn`:
+Wstrzymanie odpowiada od razu po żądaniu: zadanie kończy swój task (playbook) lub działające węzły (workflow), a potem jego `status` to `paused`. Wznowienie wysłane wcześniej cofa wstrzymanie, a odpowiedź mówi o tym przez `withdrawn`:
 
 ```json
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
@@ -237,5 +227,4 @@ Odmawiają tymi odpowiedziami:
 | `409` przy wstrzymaniu | Zadania nie można wstrzymać, nie działa lub już zażądano wstrzymania albo przerwania |
 | `409` przy wznowieniu | Zadanie nie jest wstrzymane lub nie może działać dalej: komunikat mówi dlaczego, zostaje tylko przerwanie |
 
-Wstrzymać można tylko playbook na runnerze AnsibleForms i samodzielne zadanie workflow. Zadanie AWX, AAP, Ascender, Semaphore, Rundeck
-lub Jenkins, multistep i workflow zagnieżdżony w innym odpowiadają `409`: zamiast tego je przerwij.
+Wstrzymać można tylko playbook na runnerze AnsibleForms i samodzielne zadanie workflow. Zadanie AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins, multistep i workflow zagnieżdżony w innym odpowiadają `409`: zamiast tego je przerwij.

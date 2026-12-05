@@ -3,7 +3,7 @@ layout: default
 title: アカウント
 parent: プロフィール
 nav_order: 1
-translated_from: 35964a289ed9b27e456ace0ed3fb2f930c55f533
+translated_from: 4f966037abe9d00b655f1cd33383ce237d5e3254
 ---
 
 # アカウント
@@ -18,5 +18,4 @@ translated_from: 35964a289ed9b27e456ace0ed3fb2f930c55f533
 
 - **ユーザー名** と **ログインの種類**: ローカルアカウント、LDAP、Microsoft Entra ID、OpenID Connect のいずれかです。
 - **グループ**: ログインに付随するグループです。たとえば `local/admins` や `ldap/Domain Admins` などです。
-- **ロール**: `config.yaml` のロールのうち、これらのグループとユーザーに一致するものです。ロールによって、
-  表示されるフォームと使用できるオプションが決まります。
+- **ロール**: これらのグループとユーザーに一致する [ロール](../repositories/roles.html) です。ロールによって、表示されるフォームと使用できるオプションが決まります。

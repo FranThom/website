@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 工作流表单
-parent: 表单
+parent: "表单类型"
 nav_order: 6
-translated_from: 84ff9fbe71945ce4437cf82034f80a6bfa8b3691
+translated_from: 0d3dd9cc2928910d50f82f5171e20d880c6d676b
 ---
 
 # 工作流表单
@@ -35,8 +35,7 @@ translated_from: 84ff9fbe71945ce4437cf82034f80a6bfa8b3691
 
 ## 属性
 
-`type: workflow` 特有的属性，是对[通用表单属性](common.html)的补充。
-[工作流](../workflows/)一节介绍工作流文件本身。
+`type: workflow` 特有的属性，是对[通用表单属性](common.html)的补充。 [工作流](../workflows/)一节介绍工作流文件本身。
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

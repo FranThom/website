@@ -3,7 +3,7 @@ layout: default
 title: General
 parent: Aviso legal
 nav_order: 1
-translated_from: 5545e95acf978130082fcb459c917894e7a5286a
+translated_from: ab7bc6d869dd3c2ee188d3ffa9e5e4173f6be133
 ---
 
 # General
@@ -50,9 +50,6 @@ Los tres son obligatorios. La versión habilitada hasta entonces sigue siendo la
 
 ## Habilitar una versión
 
-**Activar** en el menú de una fila, o el interruptor **Habilitado** en la página de la versión, convierte esa versión en la que aceptan
-los usuarios y deshabilita las demás.
+**Activar** en el menú de una fila, o el interruptor **Habilitado** en la página de la versión, convierte esa versión en la que aceptan los usuarios y deshabilita las demás.
 
-A los usuarios que ya aceptaron esa versión no se les vuelve a pedir, así que puedes volver a habilitar una versión anterior sin pedírsela a todos.
-**Desactivar** en la versión habilitada desactiva el aviso legal hasta que se habilite otra versión; las versiones y las aceptaciones se conservan.
-Eliminar una versión elimina también sus aceptaciones, y eliminar la habilitada desactiva el aviso legal.
+A los usuarios que ya aceptaron esa versión no se les vuelve a pedir, así que puedes volver a habilitar una versión anterior sin pedírsela a todos. **Desactivar** en la versión habilitada desactiva el aviso legal hasta que se habilite otra versión; las versiones y las aceptaciones se conservan. Eliminar una versión elimina también sus aceptaciones, y eliminar la habilitada desactiva el aviso legal.

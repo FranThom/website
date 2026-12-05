@@ -3,7 +3,7 @@ layout: default
 title: Systemaufgaben
 parent: Jobs
 nav_order: 7
-translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
+translated_from: 1131958f4beac4eb0f93abb51d84d8523fe4b4ca
 ---
 
 # Systemaufgaben
@@ -28,7 +28,7 @@ Der Server führt diese Aufgaben selbst aus, jede nach einem Cron in der Zeitzon
 | Aufgabe | Läuft standardmäßig | Was sie tut |
 |---|---|---|
 | **Verwaiste Jobs beenden** | Jede Stunde | Beendet die Jobs, die einen Tag ohne Ausgabe liefen und die kein Runner übernommen hat (siehe [Verwaiste Jobs](cleanup.html#abandoned-jobs)) |
-| **Gestoppte Knoten freigeben** | Jede Minute | Gibt die Jobs, Ansprüche und Runner frei, die AnsibleForms-Knoten und RTEs hielten, die nicht mehr antworten |
+| **Gestoppte Knoten freigeben** | Jede Minute | Gibt die Jobs, Ansprüche und Runner frei, die Knoten hielten, die nicht mehr antworten: AnsibleForms-Prozesse oder Runner |
 | **Abgelaufene Pausen-Jobs abbrechen** | Alle 5 Minuten | Bricht die Jobs ab, die länger als `JOB_PAUSE_MAX_HOURS` [pausiert](pausing.html#the-pause-time-limit) sind, und entfernt die Checkpoints beendeter Playbooks |
 | **Abgelaufene Zeitpläne beenden** | Jede Minute | Schaltet die [Zeitpläne](schedules.html), die ihr Ende erreicht haben, ab oder entfernt sie |
 | **Zeitpläne abgleichen** | Alle 5 Minuten | Liest die Zeitpläne und die Repository-Pulls erneut aus der Datenbank, falls eine Änderungsmeldung verpasst wurde |
@@ -39,19 +39,17 @@ Der Server führt diese Aufgaben selbst aus, jede nach einem Cron in der Zeitzon
 | **Gespeicherte Jobs bereinigen** | Täglich um 04:00 | Entfernt die gespeicherten Jobs, die abgelaufen oder `STORED_JOB_UNUSED_DAYS` lang unbenutzt sind, und vergisst Knoten, die seit einem Tag fehlen |
 | **Config-Seed neu anwenden** | Jede Minute | Wendet den [Config-Seed](../seed/reloading.html) erneut an, wenn sich seine Datei geändert hat |
 
-Die Aufbewahrungseinstellungen sind in [Backups und Aufbewahrung](../customization/retention.html) beschrieben, die Backups in
-[Backups](../production/backups.html). **Config-Seed neu anwenden** ist ohne [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) aus.
+Die Aufbewahrungseinstellungen sind in [Backups und Aufbewahrung](../customization/retention.html) beschrieben, die Backups in [Backups](../production/backups.html). **Config-Seed neu anwenden** ist ohne [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH) aus.
 
 Das Zeitlimit der Pause, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), beträgt standardmäßig 24 Stunden; bei `0` bricht die Aufgabe keinen Job ab.
 
-Diese Aufgaben laufen auf dem Knoten, der die Hintergrundarbeit erledigt: dem Prozess ohne `AF_ROLE`, oder dem `worker`, der die Worker-Sperre
-hält, wenn die App auf mehrere Knoten verteilt ist (siehe [Skalierung](../production/scaling.html#roles)).
+Diese Aufgaben laufen auf dem Knoten, der die Hintergrundarbeit erledigt: dem Prozess ohne `AF_ROLE`, oder dem `worker`, der die Worker-Sperre hält, wenn die App auf mehrere Knoten verteilt ist (siehe [Skalierung](../production/scaling.html#roles)).
 
 ---
 
 ## Die Schleifen des Runner-Hubs
 
-Der Runner-Hub übergibt die Jobs an die RTEs, und drei eigene Schleifen laufen alle paar Sekunden statt nach einem Cron:
+Der Runner-Hub übergibt die Jobs an die AnsibleForms-Runner, und drei eigene Schleifen laufen alle paar Sekunden statt nach einem Cron:
 
 | Schleife | Läuft standardmäßig | Was sie tut |
 |---|---|---|
@@ -59,16 +57,13 @@ Der Runner-Hub übergibt die Jobs an die RTEs, und drei eigene Schleifen laufen 
 | **Inbound-Runner anwählen** | Alle 10 Sekunden | Wählt die [Inbound](../rte/modes.html#inbound)-Runner an, die dieser Knoten halten darf, erneut für einen, der seinen Socket verlor |
 | **Veraltete Runner-Jobs bereinigen** | Alle 60 Sekunden | Gibt frei, was dieser Knoten von Jobs behielt, die auf einem anderen Knoten endeten |
 
-Die Schleifen laufen auf jedem Knoten, der die Web-App ausführt, sodass bei mehreren App-Knoten jeder seine eigenen hat. Eine Minute, der
-kleinste Schritt eines Cron, ist für sie zu grob: Jede läuft alle so und so viele Sekunden.
+Die Schleifen laufen auf jedem Knoten, der die Web-App ausführt, sodass bei mehreren App-Knoten jeder seine eigenen hat. Eine Minute, der kleinste Schritt eines Cron, ist für sie zu grob: Jede läuft alle so und so viele Sekunden.
 
 ---
 
 ## Die Liste System
 
-Die Seite [Jobs](./) listet die Aufgaben unter **Zukunft** als **System**, mit der Anzahl der Aufgaben, für Administratoren (Rollenoption `showSettings`).
-
-Die Liste hat eine Zeile pro Aufgabe und Schleife und wird jede Minute neu gelesen:
+Die Seite [Jobs](./) listet die Aufgaben unter **Zukunft** als **System**, mit der Anzahl der Aufgaben, für Administratoren (Rollenoption `showSettings`). Die Liste hat eine Zeile pro Aufgabe und Schleife und wird jede Minute neu gelesen:
 
 | Spalte | Zeigt |
 |---|---|
@@ -78,8 +73,7 @@ Die Liste hat eine Zeile pro Aufgabe und Schleife und wird jede Minute neu geles
 | **Nächster Lauf** | Wann sie als Nächstes läuft |
 | **Status** | Wie der letzte Lauf ausging: `success` oder `failed` |
 
-**Spalten** bietet außerdem **Beschreibung**, was jede Aufgabe tut. Ein Klick auf eine Zeile öffnet die Seite der Aufgabe. Die Aufgaben
-gehören der App selbst: Sie können weder hinzugefügt noch gelöscht werden.
+**Spalten** bietet außerdem **Beschreibung**, was jede Aufgabe tut. Ein Klick auf eine Zeile öffnet die Seite der Aufgabe. Die Aufgaben gehören der App selbst: Sie können weder hinzugefügt noch gelöscht werden.
 
 ---
 
@@ -93,19 +87,14 @@ Die Seite einer Aufgabe hat drei Tabs, darüber **Jetzt ausführen** und **Speic
 | **Zeitplan** | Wann sie läuft: ein Cron für eine Aufgabe, ein **Intervall** in Sekunden für eine Schleife |
 | **Läufe** | Jeden aufgezeichneten Lauf, den neuesten zuerst |
 
-**Angewandte Einstellung** nennt die Variable und ihren Wert, etwa `JOB_RETENTION_DAYS` 90, mit **In den Einstellungen ändern**, um
-den Einstellungs-Tab zu öffnen, der sie ändert. Eine Aufgabe ohne eine solche Einstellung zeigt einen Strich.
+**Angewandte Einstellung** nennt die Variable und ihren Wert, etwa `JOB_RETENTION_DAYS` 90, mit **In den Einstellungen ändern**, um den Einstellungs-Tab zu öffnen, der sie ändert. Eine Aufgabe ohne eine solche Einstellung zeigt einen Strich.
 
 ### Der Tab Zeitplan
 {: .no_toc }
 
-Der Cron einer Aufgabe wird im selben Editor bearbeitet wie der eines Zeitplans: Vorlagen, der Ausdruck in Worten und die nächsten drei
-Läufe, in der Zeitzone des Servers. Er nimmt 5 Felder (Minute, Stunde, Tag, Monat und Wochentag) und muss wieder laufen. Eine Schleife
-nimmt eine ganze Zahl von Sekunden innerhalb ihrer Grenzen, die die Zeile unter dem Feld nennt.
+Der Cron einer Aufgabe wird im selben Editor bearbeitet wie der eines Zeitplans: Vorlagen, der Ausdruck in Worten und die nächsten drei Läufe, in der Zeitzone des Servers. Er nimmt 5 Felder (Minute, Stunde, Tag, Monat und Wochentag) und muss wieder laufen. Eine Schleife nimmt eine ganze Zahl von Sekunden innerhalb ihrer Grenzen, die die Zeile unter dem Feld nennt.
 
-**Speichern** schreibt den Wert in die verwaltete Einstellungsdatei, wie es die Einstellungsseiten tun, und wendet ihn sofort auf allen Knoten
-an, ohne Neustart. Ein in der Prozessumgebung gesetzter Wert, oder jeder Wert mit [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`,
-erscheint schreibgeschützt, mit der Zeile *Durch die Umgebungsvariable … festgelegt* und ihrem Namen.
+**Speichern** schreibt den Wert in die verwaltete Einstellungsdatei, wie es die Einstellungsseiten tun, und wendet ihn sofort auf allen Knoten an, ohne Neustart. Ein in der Prozessumgebung gesetzter Wert, oder jeder Wert mit [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, erscheint schreibgeschützt, mit der Zeile *Durch die Umgebungsvariable … festgelegt* und ihrem Namen.
 
 ### Der Tab Läufe
 {: .no_toc }
@@ -131,11 +120,9 @@ Eine Schleife läuft viel zu oft für eine Zeile pro Durchlauf. Ihr Tab **Läufe
 ### Jetzt ausführen
 {: .no_toc }
 
-**Jetzt ausführen** führt die Aufgabe sofort aus, auf dem Knoten, der die Aufgaben ausführt, und zeichnet den Lauf mit Ihrem Namen auf. Es ist
-deaktiviert, solange ein Lauf der Aufgabe läuft, und für eine Aufgabe, die **Aus** ist. Ein langer Lauf, etwa die nächtliche Sicherung, läuft weiter, nachdem die Seite antwortet.
+**Jetzt ausführen** führt die Aufgabe sofort aus, auf dem Knoten, der die Aufgaben ausführt, und zeichnet den Lauf mit Ihrem Namen auf. Es ist deaktiviert, solange ein Lauf der Aufgabe läuft, und für eine Aufgabe, die **Aus** ist. Ein langer Lauf, etwa die nächtliche Sicherung, läuft weiter, nachdem die Seite antwortet.
 
-**Jetzt ausführen** einer Schleife führt einen Durchlauf auf dem Knoten aus, der die Seite liefert, und wird abgelehnt, wo der Runner-Hub nicht
-läuft. Jedes **Jetzt ausführen** wird im Audit-Log als `system.task.run` geschrieben.
+**Jetzt ausführen** einer Schleife führt einen Durchlauf auf dem Knoten aus, der die Seite liefert, und wird abgelehnt, wo der Runner-Hub nicht läuft. Jedes **Jetzt ausführen** wird im Audit-Log als `system.task.run` geschrieben.
 
 ---
 
@@ -165,9 +152,7 @@ Ein Wert, der kein gültiger Cron ist, oder Sekunden außerhalb der Grenzen, von
 ### CONFIG_SEED_RELOAD_SECONDS
 {: .no_toc }
 
-Vor 7.8.0 wurde der Config-Seed alle [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS) geprüft.
-Diese Variable ist seit 7.8.0 veraltet, zugunsten von `CONFIG_SEED_RELOAD_CRON`, und wird in 8.0 entfernt. Solange
-`CONFIG_SEED_RELOAD_CRON` nicht gesetzt ist, wird sie weiterhin als Cron gelesen, mit einer Warnung im Protokoll beim Start:
+Vor 7.8.0 wurde der Config-Seed alle [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS) geprüft. Diese Variable ist seit 7.8.0 veraltet, zugunsten von `CONFIG_SEED_RELOAD_CRON`, und wird in 8.0 entfernt. Solange `CONFIG_SEED_RELOAD_CRON` nicht gesetzt ist, wird sie weiterhin als Cron gelesen, mit einer Warnung im Protokoll beim Start:
 
 | `CONFIG_SEED_RELOAD_SECONDS` | Wird gelesen als |
 |---|---|
@@ -177,5 +162,4 @@ Diese Variable ist seit 7.8.0 veraltet, zugunsten von `CONFIG_SEED_RELOAD_CRON`,
 | `0` | Das Neuladen ist aus |
 | Jede andere Zahl | Die nächstliegende davon, die das Protokoll nennt |
 
-Der Tab **Zeitplan** der Aufgabe zeigt diesen Cron mit der Zeile *Aus der veralteten CONFIG_SEED_RELOAD_SECONDS; ein hier gespeicherter Cron
-ersetzt sie.* **Speichern** schreibt `CONFIG_SEED_RELOAD_CRON`, das von da an Vorrang vor der alten Variable hat.
+Der Tab **Zeitplan** der Aufgabe zeigt diesen Cron mit der Zeile *Aus der veralteten CONFIG_SEED_RELOAD_SECONDS; ein hier gespeicherter Cron ersetzt sie.* **Speichern** schreibt `CONFIG_SEED_RELOAD_CRON`, das von da an Vorrang vor der alten Variable hat.

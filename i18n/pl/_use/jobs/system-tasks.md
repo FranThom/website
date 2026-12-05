@@ -3,7 +3,7 @@ layout: default
 title: Procesy systemowe
 parent: Zadania
 nav_order: 7
-translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
+translated_from: 1131958f4beac4eb0f93abb51d84d8523fe4b4ca
 ---
 
 # Procesy systemowe
@@ -28,7 +28,7 @@ Serwer uruchamia te procesy sam, każdy według crona w strefie czasowej serwera
 | Proces | Domyślnie działa | Co robi |
 |---|---|---|
 | **Zakończ porzucone zadania** | Co godzinę | Kończy zadania, które działały dobę bez wyniku i których nie przejął żaden runner (zobacz [Porzucone zadania](cleanup.html#abandoned-jobs)) |
-| **Zwolnij zatrzymane węzły** | Co minutę | Zwalnia zadania, rezerwacje i runnery trzymane przez węzły AnsibleForms i RTE, które przestały odpowiadać |
+| **Zwolnij zatrzymane węzły** | Co minutę | Zwalnia zadania, rezerwacje i runnery trzymane przez węzły, które przestały odpowiadać: procesy AnsibleForms lub runnery |
 | **Przerwij wygasłe pauzy zadań** | Co 5 minut | Przerywa zadania [wstrzymane](pausing.html#the-pause-time-limit) dłużej niż `JOB_PAUSE_MAX_HOURS` i usuwa punkty kontrolne zakończonych playbooków |
 | **Zakończ wygasłe harmonogramy** | Co minutę | Wyłącza lub usuwa [harmonogramy](schedules.html), które dotarły do swojego końca |
 | **Synchronizuj harmonogramy** | Co 5 minut | Ponownie odczytuje z bazy danych harmonogramy i pobrania repozytoriów, na wypadek pominiętego powiadomienia o zmianie |
@@ -39,19 +39,17 @@ Serwer uruchamia te procesy sam, każdy według crona w strefie czasowej serwera
 | **Usuń nieużywane zapisane zadania** | Codziennie o 04:00 | Usuwa zapisane zadania po dacie wygaśnięcia lub nieużywane przez `STORED_JOB_UNUSED_DAYS` i zapomina węzły nieobecne od doby |
 | **Zastosuj ponownie config seed** | Co minutę | Ponownie stosuje [config seed](../seed/reloading.html), gdy jego plik się zmienił |
 
-Ustawienia przechowywania opisuje strona [Kopie zapasowe i retencja](../customization/retention.html), a kopie zapasowe strona
-[Kopie zapasowe](../production/backups.html). Zadanie **Zastosuj ponownie config seed** jest wyłączone bez [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+Ustawienia przechowywania opisuje strona [Kopie zapasowe i retencja](../customization/retention.html), a kopie zapasowe strona [Kopie zapasowe](../production/backups.html). Zadanie **Zastosuj ponownie config seed** jest wyłączone bez [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
 Limit czasu wstrzymania, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), domyślnie wynosi 24 godziny; przy `0` zadanie nie przerywa żadnego zadania.
 
-Te procesy działają na węźle, który wykonuje pracę w tle: na procesie bez `AF_ROLE` albo na `worker`, który trzyma blokadę workera,
-gdy aplikacja jest podzielona na kilka węzłów (zobacz [Skalowanie](../production/scaling.html#roles)).
+Te procesy działają na węźle, który wykonuje pracę w tle: na procesie bez `AF_ROLE` albo na `worker`, który trzyma blokadę workera, gdy aplikacja jest podzielona na kilka węzłów (zobacz [Skalowanie](../production/scaling.html#roles)).
 
 ---
 
 ## Pętle huba runnerów
 
-Hub runnerów przekazuje zadania do RTE, a trzy jego własne pętle działają co kilka sekund zamiast według crona:
+Hub runnerów przekazuje zadania do runnerów AnsibleForms, a trzy jego własne pętle działają co kilka sekund zamiast według crona:
 
 | Pętla | Domyślnie działa | Co robi |
 |---|---|---|
@@ -59,16 +57,13 @@ Hub runnerów przekazuje zadania do RTE, a trzy jego własne pętle działają c
 | **Połącz z runnerami inbound** | Co 10 sekund | Łączy się z runnerami [inbound](../rte/modes.html#inbound), które ten węzeł może trzymać, ponownie z takim, który stracił gniazdo |
 | **Wyczyść stare zadania runnerów** | Co 60 sekund | Zwalnia to, co ten węzeł przechowywał o zadaniach zakończonych na innym węźle |
 
-Pętle działają na każdym węźle, który uruchamia aplikację webową, więc przy kilku węzłach aplikacji każdy ma własne. Minuta, najmniejszy
-krok crona, jest dla nich zbyt duża: każda działa co określoną liczbę sekund.
+Pętle działają na każdym węźle, który uruchamia aplikację webową, więc przy kilku węzłach aplikacji każdy ma własne. Minuta, najmniejszy krok crona, jest dla nich zbyt duża: każda działa co określoną liczbę sekund.
 
 ---
 
 ## Lista System
 
-Strona [Zadania](./) wymienia procesy w sekcji **Przyszłe**, jako **System**, z liczbą procesów, dla administratorów (opcja roli `showSettings`).
-
-Lista ma jeden wiersz na proces i pętlę i jest odczytywana ponownie co minutę:
+Strona [Zadania](./) wymienia procesy w sekcji **Przyszłe**, jako **System**, z liczbą procesów, dla administratorów (opcja roli `showSettings`). Lista ma jeden wiersz na proces i pętlę i jest odczytywana ponownie co minutę:
 
 | Kolumna | Pokazuje |
 |---|---|
@@ -78,8 +73,7 @@ Lista ma jeden wiersz na proces i pętlę i jest odczytywana ponownie co minutę
 | **Następne uruchomienie** | Kiedy działa następnym razem |
 | **Stan** | Jak poszło ostatnie uruchomienie: `success` lub `failed` |
 
-**Kolumny** oferują też **Opis**, czyli co robi każdy proces. Kliknięcie wiersza otwiera stronę procesu. Procesy należą do samej
-aplikacji: nie można ich dodawać ani usuwać.
+**Kolumny** oferują też **Opis**, czyli co robi każdy proces. Kliknięcie wiersza otwiera stronę procesu. Procesy należą do samej aplikacji: nie można ich dodawać ani usuwać.
 
 ---
 
@@ -93,19 +87,14 @@ Strona procesu ma trzy karty, nad nimi **Uruchom teraz** i **Zapisz**, oraz pole
 | **Harmonogram** | Kiedy działa: cron dla procesu, **Interwał** w sekundach dla pętli |
 | **Uruchomienia** | Każde zapisane uruchomienie, najnowsze najpierw |
 
-**Stosowane ustawienie** podaje zmienną i jej wartość, na przykład `JOB_RETENTION_DAYS` 90, z łączem **Zmień w Ustawieniach**, które
-otwiera kartę ustawień, gdzie się ją zmienia. Proces bez takiego ustawienia pokazuje kreskę.
+**Stosowane ustawienie** podaje zmienną i jej wartość, na przykład `JOB_RETENTION_DAYS` 90, z łączem **Zmień w Ustawieniach**, które otwiera kartę ustawień, gdzie się ją zmienia. Proces bez takiego ustawienia pokazuje kreskę.
 
 ### Karta Harmonogram
 {: .no_toc }
 
-Cron procesu edytuje się w tym samym edytorze co cron harmonogramu: gotowe ustawienia, wyrażenie słowami i trzy następne uruchomienia,
-w strefie czasowej serwera. Przyjmuje 5 pól (minuta, godzina, dzień, miesiąc i dzień tygodnia) i musi uruchamiać się ponownie. Pętla
-przyjmuje całkowitą liczbę sekund w swoich granicach, które podaje wiersz pod polem.
+Cron procesu edytuje się w tym samym edytorze co cron harmonogramu: gotowe ustawienia, wyrażenie słowami i trzy następne uruchomienia, w strefie czasowej serwera. Przyjmuje 5 pól (minuta, godzina, dzień, miesiąc i dzień tygodnia) i musi uruchamiać się ponownie. Pętla przyjmuje całkowitą liczbę sekund w swoich granicach, które podaje wiersz pod polem.
 
-**Zapisz** zapisuje wartość w zarządzanym pliku ustawień, tak jak strony ustawień, i od razu stosuje ją na każdym węźle, bez
-restartu. Wartość ustawiona w środowisku procesu, lub każda wartość przy [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`,
-jest tylko do odczytu, z wierszem *Ustawione przez zmienną środowiskową* i jej nazwą.
+**Zapisz** zapisuje wartość w zarządzanym pliku ustawień, tak jak strony ustawień, i od razu stosuje ją na każdym węźle, bez restartu. Wartość ustawiona w środowisku procesu, lub każda wartość przy [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, jest tylko do odczytu, z wierszem *Ustawione przez zmienną środowiskową* i jej nazwą.
 
 ### Karta Uruchomienia
 {: .no_toc }
@@ -131,11 +120,9 @@ Pętla działa zbyt często, by mieć wiersz na każdy przebieg. Jej karta **Uru
 ### Uruchom teraz
 {: .no_toc }
 
-**Uruchom teraz** od razu uruchamia proces na węźle, który wykonuje procesy, i zapisuje uruchomienie z Twoją nazwą. Jest wyłączone,
-gdy trwa uruchomienie procesu, oraz dla procesu **Wyłączony**. Długie uruchomienie, jak nocna kopia zapasowa, trwa dalej po odpowiedzi strony.
+**Uruchom teraz** od razu uruchamia proces na węźle, który wykonuje procesy, i zapisuje uruchomienie z Twoją nazwą. Jest wyłączone, gdy trwa uruchomienie procesu, oraz dla procesu **Wyłączony**. Długie uruchomienie, jak nocna kopia zapasowa, trwa dalej po odpowiedzi strony.
 
-**Uruchom teraz** pętli wykonuje jeden przebieg na węźle, który obsługuje stronę, i jest odrzucane tam, gdzie hub runnerów nie działa.
-Każde **Uruchom teraz** jest zapisywane w dzienniku audytu jako `system.task.run`.
+**Uruchom teraz** pętli wykonuje jeden przebieg na węźle, który obsługuje stronę, i jest odrzucane tam, gdzie hub runnerów nie działa. Każde **Uruchom teraz** jest zapisywane w dzienniku audytu jako `system.task.run`.
 
 ---
 
@@ -165,9 +152,7 @@ Wartość, która nie jest poprawnym cronem, lub sekundy poza granicami, ustawio
 ### CONFIG_SEED_RELOAD_SECONDS
 {: .no_toc }
 
-Przed wersją 7.8.0 config seed był sprawdzany co [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS).
-Ta zmienna jest przestarzała od wersji 7.8.0 na rzecz `CONFIG_SEED_RELOAD_CRON` i zostanie usunięta w wersji 8.0. Dopóki
-`CONFIG_SEED_RELOAD_CRON` nie jest ustawiona, jest nadal odczytywana jako cron, z ostrzeżeniem w logu przy starcie:
+Przed wersją 7.8.0 config seed był sprawdzany co [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS). Ta zmienna jest przestarzała od wersji 7.8.0 na rzecz `CONFIG_SEED_RELOAD_CRON` i zostanie usunięta w wersji 8.0. Dopóki `CONFIG_SEED_RELOAD_CRON` nie jest ustawiona, jest nadal odczytywana jako cron, z ostrzeżeniem w logu przy starcie:
 
 | `CONFIG_SEED_RELOAD_SECONDS` | Odczytywana jako |
 |---|---|
@@ -177,5 +162,4 @@ Ta zmienna jest przestarzała od wersji 7.8.0 na rzecz `CONFIG_SEED_RELOAD_CRON`
 | `0` | Ponowne wczytanie jest wyłączone |
 | Każda inna liczba | Najbliższa z powyższych, co podaje log |
 
-Karta **Harmonogram** procesu pokazuje ten cron z wierszem *Z przestarzałej zmiennej CONFIG_SEED_RELOAD_SECONDS; cron zapisany tutaj
-ją zastąpi.* **Zapisz** zapisuje `CONFIG_SEED_RELOAD_CRON`, która od tej pory ma pierwszeństwo przed starą zmienną.
+Karta **Harmonogram** procesu pokazuje ten cron z wierszem *Z przestarzałej zmiennej CONFIG_SEED_RELOAD_SECONDS; cron zapisany tutaj ją zastąpi.* **Zapisz** zapisuje `CONFIG_SEED_RELOAD_CRON`, która od tej pory ma pierwszeństwo przed starą zmienną.

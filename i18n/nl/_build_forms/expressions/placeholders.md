@@ -3,7 +3,7 @@ layout: default
 title: Placeholders
 parent: Expressies
 nav_order: 0.5
-translated_from: 5544c0ca0fe71364116c2f176fa945cced931f96
+translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
 ---
 
 # Placeholders
@@ -21,9 +21,7 @@ Verwijs naar een ander veld, een constante of de huidige gebruiker met `$(...)`
 
 Een placeholder is een verwijzing in de vorm `$(reference)`. Die wordt door een waarde vervangen voordat de tekst waarin hij staat wordt gebruikt.
 
-Placeholders werken in `expression`, `query` en `default` van een veld (geëvalueerd met `evalDefault`), en in `label`,
-`help` en `placeholder`. Een veld met een placeholder hangt af van het veld dat de placeholder noemt: het wacht tot dat veld een
-waarde heeft, en wordt opnieuw geëvalueerd telkens als die waarde verandert. Zo bouw je trapsgewijze keuzelijsten.
+Placeholders werken in `expression`, `query` en `default` van een veld (geëvalueerd met `evalDefault`), en in `label`, `help` en `placeholder`. Een veld met een placeholder hangt af van het veld dat de placeholder noemt: het wacht tot dat veld een waarde heeft, en wordt opnieuw geëvalueerd telkens als die waarde verandert. Zo bouw je trapsgewijze keuzelijsten.
 
 ```yaml
 - name: city
@@ -44,7 +42,7 @@ Een placeholder noemt een veld van het formulier, of een van deze, die elk formu
 | Verwijzing | Wat erin zit |
 |---|---|
 | `$(field)` | de waarde van een ander veld van het formulier |
-| `$(name)`, een constante | een [constante](../config/constants.html) uit `config.yaml`, of een waarde uit de `varsFiles` van het formulier |
+| `$(name)`, een constante | een [constante](../repositories/constants.html), of een waarde uit de `varsFiles` van het formulier |
 | `$(__user__)` | de aangemelde gebruiker: `username`, `type`, `groups`, `roles` |
 | `$(__repository__)` | de repository waaruit het formulier wordt gelezen (sinds 7.8.0): haar `name`, en haar `path`, haar map op de server |
 | `$(__parent__.field)` | in een [subformulier](../forms/subform.html) (een rij van een lijst, een stap van een wizard), een waarde van het bovenliggende formulier |
@@ -55,10 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Met `__repository__` leest een formulier een bestand uit zijn repository zonder de repository of haar map te noemen. Zijn
-[subformulieren](../forms/subform.html) (lijstrijen, wizardstappen) lezen die van het formulier, en een formulier in geen enkele
-repository (de lokale formulierenmap) leest `name` en `path` leeg. Een serverexpressie neemt hem uit het formulier dat de server
-heeft geladen, nooit van de browser. `__user__` en `__repository__` zijn gereserveerd: geen veld van een formulier mag zo heten.
+Met `__repository__` leest een formulier een bestand uit zijn repository zonder de repository of haar map te noemen. Zijn [subformulieren](../forms/subform.html) (lijstrijen, wizardstappen) lezen die van het formulier, en een formulier in geen enkele repository (de lokale formulierenmap) leest `name` en `path` leeg. Een serverexpressie neemt hem uit het formulier dat de server heeft geladen, nooit van de browser. `__user__` en `__repository__` zijn gereserveerd: geen veld van een formulier mag zo heten.
 
 ---
 
@@ -107,17 +102,13 @@ Hoe een waarde in de tekst wordt ingevoegd, hangt af van waar de placeholder sta
 | een expressie, binnen een langere string | `'$(dir)/vars'` | de tekst, ge-escaped voor die string |
 | een query, een label, een helptekst | `where city='$(city)'` | de tekst |
 
-Een veld waarvan nog niet alle placeholders kunnen worden opgelost, wordt niet geëvalueerd; met `ignoreIncomplete: true` wordt een ontbrekende waarde
-in plaats daarvan als `undefined` ingevoegd.
+Een veld waarvan nog niet alle placeholders kunnen worden opgelost, wordt niet geëvalueerd; met `ignoreIncomplete: true` wordt een ontbrekende waarde in plaats daarvan als `undefined` ingevoegd.
 
 ### Backticks en `${` in een waarde
 
-Vanaf 7.3.0 kan een veldwaarde niet als code draaien wanneer de server haar in een expressie invoegt (remote expressies, launch-validatie,
-MCP en chat). Een backtick of `${` in de waarde wordt als unicode-escape geschreven (```, `${`), zodat het
-tekst blijft, zelfs binnen een template literal. Expressies aan de serverkant weigeren template literals helemaal; gebruik daarvoor `runLocal`.
+Vanaf 7.3.0 kan een veldwaarde niet als code draaien wanneer de server haar in een expressie invoegt (remote expressies, launch-validatie, MCP en chat). Een backtick of `${` in de waarde wordt als unicode-escape geschreven (```, `${`), zodat het tekst blijft, zelfs binnen een template literal. Expressies aan de serverkant weigeren template literals helemaal; gebruik daarvoor `runLocal`.
 
-Een `runLocal`-expressie die in de browser wordt geëvalueerd, voegt de waarde in zoals de tabel hierboven zegt, zonder die escape, dus zet daar
-geen placeholder binnen een template literal.
+Een `runLocal`-expressie die in de browser wordt geëvalueerd, voegt de waarde in zoals de tabel hierboven zegt, zonder die escape, dus zet daar geen placeholder binnen een template literal.
 
 ---
 

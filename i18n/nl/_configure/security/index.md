@@ -5,7 +5,7 @@ nav_order: 15
 has_children: true
 has_toc: false
 permalink: /security/
-translated_from: e299ab0a4ffb1c12441a3b3fec6eaaef4a19de79
+translated_from: f1b1d90a4c6a6e733e2f0de4e40104954adf4e68
 ---
 
 # Beveiliging
@@ -30,5 +30,4 @@ Elk onderwerp heeft een eigen pagina:
 | [HTTPS](https.html) | Waar TLS eindigt, HTTPS vanuit de applicatie bedienen, en het voorbeeldcertificaat vervangen |
 | [Geheimen en versleuteling](secrets.html) | `ENCRYPTION_SECRET`, `ACCESS_TOKEN_SECRET`, en de levensduur van tokens |
 
-Gerelateerde pagina's: [Authenticatie](../authentication/) voor aanmeldmethoden, [Validatie bij het starten](../launch-validation/) voor
-controles aan de serverkant van elke start, en de [Beveiligingsvariabelen](../customization/security.html).
+Gerelateerde pagina's: [Authenticatie](../authentication/) voor aanmeldmethoden, [Validatie bij het starten](../launch-validation/) voor controles aan de serverkant van elke start, en de [Beveiligingsvariabelen](../customization/security.html).

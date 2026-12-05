@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wizard
-parent: Forms
+parent: "Form types"
 nav_order: 7
 ---
 

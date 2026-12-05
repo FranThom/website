@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 2b822a743098b34a076163694c0b025e02ba166e
+translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
 ---
 
 # Configuratie-seed
@@ -25,12 +25,11 @@ Voor beheerders die vanuit git uitrollen: declareer de beheerobjecten in een bes
 
 ## Wat het dekt
 
-Stel `CONFIG_SEED_PATH` in op een YAML-bestand, en AnsibleForms past het bij het opstarten toe. Het bestand declareert objecten en
-instellingen die anders alleen in de database bestaan:
+Stel `CONFIG_SEED_PATH` in op een YAML-bestand, en AnsibleForms past het bij het opstarten toe. Het bestand declareert objecten en instellingen die anders alleen in de database bestaan:
 
 | Sectie             | Wat ze declareert                                                                 |
 |--------------------|-----------------------------------------------------------------------------------|
-| `runners`          | Waar jobs draaien: RTE's, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins       |
+| `runners`          | Waar jobs draaien: AnsibleForms, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins |
 | `secret_stores`    | Secret stores (HashiCorp Vault, ...)                                              |
 | `credentials`      | Referenties                                                                       |
 | `registries`       | De containerregistries van de runtime-omgevingen, vanaf 7.9.0                     |
@@ -55,24 +54,19 @@ instellingen die anders alleen in de database bestaan:
 | `ssh`              | De private SSH-sleutel van de app en zijn known hosts, sinds 7.8.0                |
 | `awx`              | Verouderd sinds 7, verwijderd in 8: gebruik `runners` met `type: awx`             |
 
-Het [Voorbeeld](example.html) toont elke sectie, en [Beheerde objecten](managed-objects.html) hoe ver de seed eigenaar is van wat elke
-sectie declareert: de meeste secties maken hun objecten alleen-lezen in de app, een paar maken of wijzigen ze alleen.
+Het [Voorbeeld](example.html) toont elke sectie, en [Beheerde objecten](managed-objects.html) hoe ver de seed eigenaar is van wat elke sectie declareert: de meeste secties maken hun objecten alleen-lezen in de app, een paar maken of wijzigen ze alleen.
 
-Een seed die vóór 7 is geschreven, blijft werken: elk item van de sectie `awx` wordt toegepast als runner van het type `awx`, en het log
-waarschuwt bij elke toepassing. Verplaats die items naar `runners` met `type: awx` voordat je naar 8 upgradet.
+Een seed die vóór 7 is geschreven, blijft werken: elk item van de sectie `awx` wordt toegepast als runner van het type `awx`, en het log waarschuwt bij elke toepassing. Verplaats die items naar `runners` met `type: awx` voordat je naar 8 upgradet.
 
-De seed is **niet** hetzelfde als `config.yaml` (`CONFIG_PATH`), de basisconfiguratie van de categorieën, rollen en constanten. Een
-repository kan die in plaats daarvan bevatten, en die repository is een van de objecten die de seed declareert, dus de seed kan er niet in staan.
+De seed bevat **niet** de rollen, de categorieën of de constanten: een repository bevat ze als [configuratie als code](../repositories/config-as-code.html), anders de basisconfiguratie (`CONFIG_PATH`) en haar lokale mappen. Die repository is een van de objecten die de seed declareert, dus de seed kan er niet in staan.
 
-De eerste admin komt nog steeds uit `ADMIN_USERNAME` / `ADMIN_PASSWORD`, en de gebruikers van LDAP of SSO bij het aanmelden uit hun directory.
-Sinds 7.8.0 kunnen de secties `users` en `groups` lokale gebruikers en groepen toevoegen, en een directorygebruiker blokkeren voordat hij zich aanmeldt.
+De eerste admin komt nog steeds uit `ADMIN_USERNAME` / `ADMIN_PASSWORD`, en de gebruikers van LDAP of SSO bij het aanmelden uit hun directory. Sinds 7.8.0 kunnen de secties `users` en `groups` lokale gebruikers en groepen toevoegen, en een directorygebruiker blokkeren voordat hij zich aanmeldt.
 
 ---
 
 ## Hernoemde secties
 
-Sinds 7.8.0 hebben vier secties de naam van de sleutels waaronder een [git-repository](../repositories/) dezelfde objecten bewaart, zonder
-`controller_` (`sso:` voor `controller_sso:`):
+Sinds 7.8.0 hebben vier secties de naam van de sleutels waaronder een [git-repository](../repositories/) dezelfde objecten bewaart, zonder `controller_` (`sso:` voor `controller_sso:`):
 
 | Vóór 7.8.0                | Sinds 7.8.0        |
 |---------------------------|--------------------|
@@ -81,9 +75,7 @@ Sinds 7.8.0 hebben vier secties de naam van de sleutels waaronder een [git-repos
 | `notification_channels:`  | `notifications:`   |
 | `chat:`                   | `chat_assistant:`  |
 
-Hun items zijn ongewijzigd. De oude namen worden nog gelezen, verouderd sinds 7.8.0 en verwijderd in 8: elke oude naam die wordt toegepast,
-logt een waarschuwing in het serverlog met de nieuwe naam. Een seed die één sectie onder beide namen geeft, wordt geweigerd. Hernoem ze in het
-bestand voordat je naar 8 upgradet.
+Hun items zijn ongewijzigd. De oude namen worden nog gelezen, verouderd sinds 7.8.0 en verwijderd in 8: elke oude naam die wordt toegepast, logt een waarschuwing in het serverlog met de nieuwe naam. Een seed die één sectie onder beide namen geeft, wordt geweigerd. Hernoem ze in het bestand voordat je naar 8 upgradet.
 
 ---
 

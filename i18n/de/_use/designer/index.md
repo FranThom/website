@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 15ee9e7ed707905ec0b9c4004cd241952e1afcb9
+translated_from: 2afc79947b8f048419489d12a4fdcdc73ea3eea8
 ---
 
 # Designer
@@ -21,14 +21,7 @@ Formulare, Playbooks, Inventare und Workflows im Browser bearbeiten
 
 Für Formularautoren: die Bereiche des Designers und was jeder ihrer Tabs zeigt.
 
-Der Designer braucht die [Rollenoption](../config/roles.html#role-options) `showDesigner`. Er bearbeitet jeweils ein Element, ein
-Formular, ein Playbook oder eine Workflow-Datei, mit seinen Bereichen im linken Menü. Jede Dateiart braucht außerdem eine eigene Option, alle
-standardmäßig eingeschaltet: `allowPlaybookDesign` für die **Playbooks**, `allowWorkflowDesign` für die **Workflows**,
-`allowInventoryDesign` für die **Inventare** und `allowVarsFileDesign` für die **Variablendateien**. Fehlt eine, ist ihr Bereich
-schreibgeschützt, und der Server verweigert das Speichern, Erstellen, Entfernen und Pushen ihrer Dateien; Formulare und Workflows können sie trotzdem auswählen. Die
-**Formulare**, **Kategorien** und **Konstanten** brauchen auf dieselbe Weise `allowFormDesign`: Ohne diese Option sind sie schreibgeschützt, und der Server
-verweigert das Speichern, Pullen und Pushen. Es bearbeitet immer nur eine Person gleichzeitig: siehe [Die Designer-Sperre](lock.html).
-Eine Rolle kann außerdem die Formulare, Playbooks und Workflows anderer Teams ausblenden: siehe [Eingeschränkte Designer](#limited-designers).
+Der Designer braucht die [Rollenoption](../repositories/roles.html#role-options) `showDesigner`. Er bearbeitet jeweils ein Element, ein Formular, ein Playbook oder eine Workflow-Datei, mit seinen Bereichen im linken Menü. Jede Dateiart braucht außerdem eine eigene Option, alle standardmäßig eingeschaltet: `allowPlaybookDesign` für die **Playbooks**, `allowWorkflowDesign` für die **Workflows**, `allowInventoryDesign` für die **Inventare** und `allowVarsFileDesign` für die **Variablendateien**. Fehlt eine, ist ihr Bereich schreibgeschützt, und der Server verweigert das Speichern, Erstellen, Entfernen und Pushen ihrer Dateien; Formulare und Workflows können sie trotzdem auswählen. Die **Formulare**, **Kategorien** und **Konstanten** brauchen auf dieselbe Weise `allowFormDesign`: Ohne diese Option sind sie schreibgeschützt, und der Server verweigert das Speichern, Pullen und Pushen. Eine Rolle kann außerdem die Formulare, Playbooks und Workflows anderer Teams ausblenden: siehe [Eingeschränkte Designer](#limited-designers). Es bearbeitet immer nur eine Person gleichzeitig: siehe [Die Designer-Sperre](lock.html).
 
 ---
 
@@ -45,7 +38,7 @@ Jeder Bereich bearbeitet eine Dateiart, lokal oder in einem [Repository](../repo
 | **Playbooks** | Die Playbooks, die Formulare und Workflows ausführen: die des ersten Playbook-Repositorys, dann jedes weitere in einem Ordner mit seinem Namen |
 | **Inventare** | Die Inventare: `inventory.yaml`, `group_vars` und `host_vars` |
 | **Workflows** | Die [Workflow](../workflows/)-Dateien |
-| **Laufzeitumgebungen** | Die [Laufzeitumgebungen](../rte/images.html#build-it-in-the-designer), die ein Builder baut, ab 7.9.0 |
+| **Laufzeitumgebungen** | Die [Laufzeitumgebungen](../rte/designer.html#build-it-in-the-designer), die ein Builder baut, ab 7.9.0 |
 
 Jeder Bereich listet seine Dateien in einem Datei-Explorer neben seinem Editor auf und öffnet die erste; ein Bereich ohne Dateien sagt das.
 
@@ -62,12 +55,9 @@ Ab 7.9.0 funktioniert der Datei-Explorer jedes Bereichs gleich, mit denselben Sc
 | **Suchen** | Die Lupe öffnet ein Feld, das die Dateien nach Namen filtert |
 | **Neuer Ordner**, **Neue Datei** | Ein Ordner oder eine Datei unter dem Pfad, den Sie eingeben. In Formulare, Kategorien, Konstanten, Playbooks, Variablendateien und Workflows |
 
-Die angeklickte Datei öffnet der Editor, und eine Datei wird mit dem roten **×** in ihrer Zeile gelöscht, nach einer Frage, die sie nennt. Ein
-Ordner bleibt bestehen, sobald eine Datei darin gespeichert ist. Die Inventare listen jedes Inventar mit seinen Dateien `group_vars` und `host_vars` auf, und die
-Laufzeitumgebungen jede Definition, mit **Neue Laufzeitumgebung** in der Kopfzeile.
+Die angeklickte Datei öffnet der Editor, und eine Datei wird mit dem roten **×** in ihrer Zeile gelöscht, nach einer Frage, die sie nennt. Ein Ordner bleibt bestehen, sobald eine Datei darin gespeichert ist. Die Inventare listen jedes Inventar mit seinen Dateien `group_vars` und `host_vars` auf, und die Laufzeitumgebungen jede Definition, mit **Neue Laufzeitumgebung** in der Kopfzeile.
 
-Das Suchfeld in der Titelzeile findet einen Text im geöffneten YAML: Es markiert jede Stelle, an der er vorkommt. Es funktioniert im
-Tab **YAML**, sobald Sie die Designer-Sperre haben.
+Das Suchfeld in der Titelzeile findet einen Text im geöffneten YAML: Es markiert jede Stelle, an der er vorkommt. Es funktioniert im Tab **YAML**, sobald Sie die Designer-Sperre haben.
 
 ---
 
@@ -97,9 +87,7 @@ Wenn das YAML nicht gelesen werden kann, sagen die Tabs Visuell und Vorschau, wa
 
 ## Die Werkzeugleiste
 
-Ab 7.9.0 hat jeder Bereich dieselbe Werkzeugleiste: Dieselbe Aktion hat in jedem Bereich dasselbe Symbol an derselben Stelle.
-
-Eine Schaltfläche, die ein Bereich hat, wird immer angezeigt und ausgegraut, solange sie nichts tun kann, etwa **Push**, bevor es etwas zu pushen gibt.
+Ab 7.9.0 hat jeder Bereich dieselbe Werkzeugleiste: Dieselbe Aktion hat in jedem Bereich dasselbe Symbol an derselben Stelle. Eine Schaltfläche, die ein Bereich hat, wird immer angezeigt und ausgegraut, solange sie nichts tun kann, etwa **Push**, bevor es etwas zu pushen gibt.
 
 | Schaltfläche | Was sie tut |
 |---|---|
@@ -113,8 +101,7 @@ Eine Schaltfläche, die ein Bereich hat, wird immer angezeigt und ausgegraut, so
 | **Neu laden** | Einer in jedem Bereich. Formulare, Kategorien und Konstanten pullen zuerst ihre Repositories, wenn es welche gibt (**Laden (Repository)**), sonst werden sie neu gelesen; die anderen Bereiche lesen ihre Dateien neu |
 | **Zurücksetzen** | Zurück zur Datei, wie sie zuletzt gespeichert wurde |
 
-Der Tab YAML ergänzt in jedem Bereich, auch in den Laufzeitumgebungen, die Schaltflächen des Texteditors: Rückgängig, Wiederholen, Ausschneiden, Kopieren, Einfügen,
-Formatieren, Suchen und Ersetzen, die Änderungen seit dem letzten Speichern und **YAML herunterladen**.
+Der Tab YAML ergänzt in jedem Bereich, auch in den Laufzeitumgebungen, die Schaltflächen des Texteditors: Rückgängig, Wiederholen, Ausschneiden, Kopieren, Einfügen, Formatieren, Suchen und Ersetzen, die Änderungen seit dem letzten Speichern und **YAML herunterladen**.
 
 ---
 
@@ -141,32 +128,21 @@ Ab 7.9.0 kann jeder Bereich in einem Dialog eine frühere Version dessen zurück
 | **Laufzeitumgebungen** | Die Git-Historie der Datei mit der Definition, jede Version zeigt den Eintrag dieser Definition |
 | **Formulare**, **Kategorien**, **Konstanten** | Die Konfigurationssicherungen, wie bisher (nur ohne Formular-Repository oder mit der Konfiguration in der Datenbank) |
 
-**Frühere Version wiederherstellen** listet die Versionen auf, die neueste zuerst. Eine gewählte Version zeigt unter
-**Was Wiederherstellen ändert**, wie sie sich vom geöffneten Text unterscheidet; **Wiederherstellen** legt sie ungespeichert in den Editor, sodass **Speichern** sie behält und **Zurücksetzen** sie verwirft. Eine Version der Datei
-einer Laufzeitumgebung ohne ihren Eintrag zeigt die ganze Datei und lässt sich nicht wiederherstellen. Die lokalen Snapshots liegen in einem
-versteckten Ordner von [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Frühere Version wiederherstellen** listet die Versionen auf, die neueste zuerst. Eine gewählte Version zeigt unter **Was Wiederherstellen ändert**, wie sie sich vom geöffneten Text unterscheidet; **Wiederherstellen** legt sie ungespeichert in den Editor, sodass **Speichern** sie behält und **Zurücksetzen** sie verwirft. Eine Version der Datei einer Laufzeitumgebung ohne ihren Eintrag zeigt die ganze Datei und lässt sich nicht wiederherstellen. Die lokalen Snapshots liegen in einem versteckten Ordner von [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
 ## Lokale Inventare
 
-Ab 7.9.0 legt **Neues Inventar** das Inventar zuerst im Ordner der lokalen Inventare an, sodass kein Repository nötig ist, um eines zu beginnen.
+Ab 7.9.0 legt **Neues Inventar** das Inventar zuerst im Ordner der lokalen Inventare an, sodass kein Repository nötig ist, um eines zu beginnen. Es fragt zuerst den Namen des Inventars, bei der Eingabe geprüft: Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche, und noch kein Inventar dieses Namens. Das Inventar ist dann ein Ordner von [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) mit seinem `inventory.yaml` und `group_vars/all.yaml`, und ein Formular nennt es mit `inventory:` wie jedes andere.
 
-Es fragt zuerst den Namen des Inventars, bei der Eingabe geprüft: Buchstaben, Ziffern, Punkte, Bindestriche und Unterstriche, und noch kein Inventar dieses
-Namens. Das Inventar ist dann ein Ordner von [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) mit seinem
-`inventory.yaml` und `group_vars/all.yaml`, und ein Formular nennt es mit `inventory:` wie jedes andere.
-
-Sein **Push**, orange sobald es gespeichert ist, sichert es in Git: Jedes Inventar-Repository ist ein Inventar, daher geht es immer in ein neues
-Repository. Der Dialog **Neu** der Repositories öffnet sich, nach dem Inventar benannt und mit der Verwendung **Inventare** angehakt; sobald das
-Repository geklont ist, zieht das Inventar dorthin um und wird gepusht. Das braucht `allowInventoryDesign` und Zugriff auf
-**Einstellungen > Repositories**.
+Sein **Push**, orange sobald es gespeichert ist, sichert es in Git: Jedes Inventar-Repository ist ein Inventar, daher geht es immer in ein neues Repository. Der Dialog **Neu** der Repositories öffnet sich, nach dem Inventar benannt und mit der Verwendung **Inventare** angehakt; sobald das Repository geklont ist, zieht das Inventar dorthin um und wird gepusht. Das braucht `allowInventoryDesign` und Zugriff auf **Einstellungen > Repositories**.
 
 ---
 
 ## Eingeschränkte Designer
 
-Ab 7.5.0 begrenzen drei Rollenoptionen, welche Formulare, Playbooks und Workflows der Designer zeigt, damit jedes Team seine eigenen gestaltet.
-Alle drei sind standardmäßig eingeschaltet und für Admins immer eingeschaltet:
+Ab 7.5.0 begrenzen drei Rollenoptionen, welche Formulare, Playbooks und Workflows der Designer zeigt, damit jedes Team seine eigenen gestaltet. Alle drei sind standardmäßig eingeschaltet und für Admins immer eingeschaltet:
 
 | Option | Ausgeschaltet zeigt der Designer nur |
 |---|---|
@@ -174,23 +150,12 @@ Alle drei sind standardmäßig eingeschaltet und für Admins immer eingeschaltet
 | `designAllPlaybooks` (**Alle Playbooks bearbeiten**) | Die Playbooks, die die Formulare des Benutzers ausführen, und die, die noch kein Formular verwendet |
 | `designAllWorkflows` (**Alle Workflows bearbeiten**) | Die Workflow-Dateien, die die Formulare des Benutzers ausführen, verschachtelte eingeschlossen, und die, die noch kein Formular verwendet |
 
-Ein Formular führt ein Playbook über sein `playbook`, seine Ansible-Schritte und die Workflows aus, die es ausführt, gezählt
-mit dem Repository, das es nennt (`playbookRepository`, seit 7.8.0, wobei `__self__` das ist, in dem das Formular liegt): `playbooks/site.yml` eines Repositorys ist nicht `site.yml`
-eines anderen. Siehe [Ein Repository im Aufbau von Ansible](../repositories/ansible-layout.html). Was ein eingeschränkter Designer nicht kann:
-
-- **Eine ausgeblendete Datei sehen.** Sie wird nie aufgelistet oder genannt: Wer eine öffnet, erhält die Antwort einer fehlenden Datei, und eine
-  neue Datei mit ihrem Namen die Antwort einer Datei, die es schon gibt.
-- **Auf eine verweisen.** Ein Formular, das ein ausgeblendetes Formular als Unterformular nennt, zeigt nichts davon, und ein Formular oder eine
-  Workflow-Datei, die ein ausgeblendetes Playbook oder einen ausgeblendeten Workflow nennt, wird abgelehnt.
-- **Ein geteiltes Unterformular ändern.** Ein Unterformular, das auch ein ausgeblendetes Formular verwendet, ist schreibgeschützt, und ein
-  gespeichertes Formular muss eine der Rollen des Benutzers behalten.
-- **Die ausgeblendeten Formulare einer Datei anfassen.** Eine Datei mit mehreren Formularen behält die ausgeblendeten beim Speichern unverändert,
-  und das Wiederherstellen einer Sicherung der Formulare wird abgelehnt.
-- **Code hinzufügen, den der Server ausführt.** Ein gespeichertes Formular darf keinen Ausdruck und keine Abfrage hinzugewinnen, die der Server
-  ausführt, und die Vorschau eines noch nicht gespeicherten Formulars führt keinen eigenen Ausdruck aus.
+Ein Formular führt ein Playbook über sein `playbook`, seine Ansible-Schritte und die Workflows aus, die es ausführt, gezählt mit dem Repository, das es nennt (`playbookRepository`, seit 7.8.0, wobei `__self__` das ist, in dem das Formular liegt): `playbooks/site.yml` eines Repositorys ist nicht `site.yml` eines anderen. Siehe [Ein Repository im Aufbau von Ansible](../repositories/ansible-layout.html). Was ein eingeschränkter Designer nicht kann:
+- **Eine ausgeblendete Datei sehen.** Sie wird nie aufgelistet oder genannt: Wer eine öffnet, erhält die Antwort einer fehlenden Datei, und eine neue Datei mit ihrem Namen die Antwort einer Datei, die es schon gibt.
+- **Auf eine verweisen.** Ein Formular, das ein ausgeblendetes Formular als Unterformular nennt, zeigt nichts davon, und ein Formular oder eine Workflow-Datei, die ein ausgeblendetes Playbook oder einen ausgeblendeten Workflow nennt, wird abgelehnt.
+- **Ein geteiltes Unterformular ändern.** Ein Unterformular, das auch ein ausgeblendetes Formular verwendet, ist schreibgeschützt, und ein gespeichertes Formular muss eine der Rollen des Benutzers behalten.
+- **Die ausgeblendeten Formulare einer Datei anfassen.** Eine Datei mit mehreren Formularen behält die ausgeblendeten beim Speichern unverändert, und das Wiederherstellen einer Sicherung der Formulare wird abgelehnt.
+- **Code hinzufügen, den der Server ausführt.** Ein gespeichertes Formular darf keinen Ausdruck und keine Abfrage hinzugewinnen, die der Server ausführt, und die Vorschau eines noch nicht gespeicherten Formulars führt keinen eigenen Ausdruck aus.
 - **Dateinamen in der Git-Ausgabe lesen.** Die Ausgabe eines Pulls oder Pushs lässt die Zeilen weg, die Dateien nennen.
 
-`allowFormDesign`, `allowPlaybookDesign` und `allowWorkflowDesign` entscheiden weiterhin, ob die gezeigten Dateien geändert werden können.
-Inventare, Variablendateien, Kategorien und Konstanten bleiben für jeden Designer sichtbar. Ein Benutzer mit nur einem Teil der Einstellungen
-sieht auf den Tabs **Formulare** der Einstellungsseiten und auf dem Tab **Verwendet von** einer Anmeldeinformation nur seine eigenen Formulare
-und Workflow-Dateien.
+`allowFormDesign`, `allowPlaybookDesign` und `allowWorkflowDesign` entscheiden weiterhin, ob die gezeigten Dateien geändert werden können. Inventare, Variablendateien, Kategorien und Konstanten bleiben für jeden Designer sichtbar. Ein Benutzer mit nur einem Teil der Einstellungen sieht auf den Tabs **Formulare** der Einstellungsseiten und auf dem Tab **Verwendet von** einer Anmeldeinformation nur seine eigenen Formulare und Workflow-Dateien.

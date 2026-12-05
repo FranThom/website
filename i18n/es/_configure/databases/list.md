@@ -3,7 +3,7 @@ layout: default
 title: La página de bases de datos
 parent: Bases de datos
 nav_order: 1
-translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
+translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
 ---
 
 # La página de bases de datos
@@ -29,11 +29,9 @@ La página de **Conexiones > Bases de datos** lista todas las bases de datos con
 | Descripción | Para qué sirve |
 | Base de datos | La base de datos que abre su credencial |
 
-**Columnas** añade dos más, ocultas por defecto: **Host**, dónde se conecta su credencial, con su puerto cuando lo tiene, y **Usado por**,
-cuántos formularios la consultan, por su nombre o por el de su credencial (consulta [Usado por](database-page.html#used-by)).
+**Columnas** añade dos más, ocultas por defecto: **Host**, dónde se conecta su credencial, con su puerto cuando lo tiene, y **Usado por**, cuántos formularios la consultan, por su nombre o por el de su credencial (consulta [Usado por](database-page.html#used-by)).
 
-El tipo de base de datos, la base de datos y el host se leen de la credencial: cámbialos en la credencial, en
-**Conexiones > Credenciales**. Ninguna columna muestra un usuario ni una contraseña.
+El tipo de base de datos, la base de datos y el host se leen de la credencial: cámbialos en la credencial, en **Conexiones > Credenciales**. Ninguna columna muestra un usuario ni una contraseña.
 
 ---
 
@@ -46,8 +44,7 @@ El tipo de base de datos, la base de datos y el host se leen de la credencial: c
 | Base de datos | **Nombre** y **Descripción**. El nombre es obligatorio y único |
 | Credenciales | **Credencial**, obligatoria: una credencial de tipo **Base de datos**. Solo se ofrecen esas |
 
-En el paso **Credenciales**, **Añadir credencial** abre el diálogo de una credencial nueva de tipo **Base de datos** (consulta
-[La página de credenciales](../credentials/list.html)) y la elige una vez guardada, así que una base de datos y su acceso se pueden añadir de una vez.
+En el paso **Credenciales**, **Añadir credencial** abre el diálogo de una credencial nueva de tipo **Base de datos** (consulta [La página de credenciales](../credentials/list.html)) y la elige una vez guardada, así que una base de datos y su acceso se pueden añadir de una vez.
 
 ---
 
@@ -62,5 +59,4 @@ Una fila abre la página propia de la base de datos, y su menú ofrece:
 | Activar o Desactivar | La activa o la desactiva al instante, según corresponda (desde la 7.9.0) |
 | Eliminar | Elimina la base de datos, tras una confirmación. Su credencial se queda |
 
-Eliminar una base de datos que los formularios todavía nombran hace que sus consultas fallen, salvo que quede una credencial del mismo nombre
-a la que recurrir (consulta [Bases de datos en los formularios](in-forms.html)). Revisa antes su pestaña **Usado por**.
+Eliminar una base de datos que los formularios todavía nombran hace que sus consultas fallen, salvo que quede una credencial del mismo nombre a la que recurrir (consulta [Bases de datos en los formularios](in-forms.html)). Revisa antes su pestaña **Usado por**.

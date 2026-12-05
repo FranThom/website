@@ -3,13 +3,13 @@ layout: default
 title: Docker Compose
 parent: Instalación
 nav_order: 4
-translated_from: 20a62fa499966139fcdb35436318f33e23168afa
+translated_from: 2d375f14a11acdbd094c7e051a0f25d428064820
 ---
 
 # Docker Compose
 {: .no_toc }
 
-Instala AnsibleForms, su RTE y MySQL juntos con docker-compose o podman-compose
+AnsibleForms, su runner y MySQL juntos con una herramienta de compose
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,12 +17,9 @@ Instala AnsibleForms, su RTE y MySQL juntos con docker-compose o podman-compose
 
 ---
 
-El [proyecto de docker-compose](https://github.com/ansibleforms/docker) ejecuta tres contenedores: MySQL, la aplicación AnsibleForms y el RTE
-(entorno de ejecución) que ejecuta los playbooks. Contiene sus ajustes, formularios y playbooks de ejemplo, así que el único otro requisito es
-Docker o Podman con su herramienta de compose.
+El [proyecto de docker-compose](https://github.com/ansibleforms/docker) ejecuta tres contenedores: MySQL, la aplicación AnsibleForms y el [Runner](../rte/runner/), que ejecuta cada trabajo en un contenedor propio. Contiene sus ajustes, formularios y playbooks de ejemplo, así que el único otro requisito es Docker o Podman con su herramienta de compose.
 
-El [instalador](installer.html) descarga este proyecto, rellena sus ajustes y secretos y lo arranca con un solo comando. Esta página
-lo monta a mano.
+El [instalador](installer.html) descarga este proyecto, rellena sus ajustes y secretos y lo arranca con un solo comando. Esta página lo monta a mano.
 
 ---
 
@@ -94,7 +91,7 @@ cd ansibleforms-docker
 
 ## Asignar los permisos adecuados
 
-La aplicación y el RTE se ejecutan como el usuario `node` (uid 1000), así que dale a ese usuario la carpeta `data`:
+La aplicación y el runner se ejecutan como el usuario `node` (uid 1000), así que dale a ese usuario la carpeta `data`:
 
 ```bash
 sudo chown -R 1000:1000 ./data
@@ -102,13 +99,13 @@ sudo chown -R 1000:1000 ./data
 
 Si vienes de la 6, cuyo contenedor se ejecutaba como root, ejecuta el mismo `chown` una vez antes de arrancar la 7. MySQL recupera su propia carpeta al arrancar.
 
-La RTE arranca cada playbook en un contenedor propio a través del socket de Docker, así que se une al grupo del socket. Indique ese grupo en `.env`:
+El runner arranca cada trabajo en un contenedor propio a través del socket de Docker, así que se une al grupo del socket. Indica ese grupo en `.env`:
 
 ```bash
 sed -i "s/^ENGINE_SOCKET_GID=.*/ENGINE_SOCKET_GID=$(stat -c %g /var/run/docker.sock)/" .env
 ```
 
-Con Podman, ponga `RTE_ENGINE=podman` y `ENGINE_SOCKET` con el socket de Podman, y con Podman rootless también `RTE_USER=0`.
+Con Podman, pon `RTE_ENGINE=podman` y `ENGINE_SOCKET` con el socket de Podman, y con Podman rootless también `RTE_USER=0`.
 
 ---
 
@@ -123,8 +120,7 @@ Instala Docker o Podman, cada uno con su herramienta de compose:
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="docker" markdown="1">
 
-Instala Docker Engine con el plugin Compose desde el repositorio de Docker
-(consulta los [manuales de instalación de Docker](https://docs.docker.com/engine/install)):
+Instala Docker Engine con el plugin Compose desde el repositorio de Docker (consulta los [manuales de instalación de Docker](https://docs.docker.com/engine/install)):
 
 <div class="af-tabs" data-tab-group="linux">
 <div class="af-tab-list" role="tablist">
@@ -230,27 +226,15 @@ sudo dnf install -y podman-compose
 
 ## Personalizar
 
-Revisa las variables de los archivos `.env` y `docker-compose.yml`, y cambia todas las contraseñas: `MYSQLDB_ROOT_PASSWORD`,
-`MYSQLDB_PASSWORD`, `ADMIN_PASSWORD` y `RTE_TOKEN`. [Más información sobre las variables de entorno](../customization)
+Revisa las variables de los archivos `.env` y `docker-compose.yml`, y cambia todas las contraseñas: `MYSQLDB_ROOT_PASSWORD`, `MYSQLDB_PASSWORD`, `ADMIN_PASSWORD` y `RTE_TOKEN`. [Más información sobre las variables de entorno](../customization). La aplicación se conecta a MySQL como `ansibleforms` (`MYSQLDB_USER`), con todos los permisos sobre el esquema `AnsibleForms` y ninguno en otro sitio; root es solo para el propio MySQL. MySQL crea ese usuario solo en su primer arranque: una instalación que hasta ahora se conectaba como root lo crea una vez, como muestra el [README](https://github.com/ansibleforms/docker#database) del proyecto.
 
-La aplicación se conecta a MySQL como `ansibleforms` (`MYSQLDB_USER`), con todos los permisos sobre el esquema `AnsibleForms` y ninguno
-en otro sitio; root es solo para el propio MySQL. MySQL crea ese usuario solo en su primer arranque: una instalación que hasta ahora se conectaba como root
-lo crea una vez, como muestra el [README](https://github.com/ansibleforms/docker#database) del proyecto.
-
-La RTE es el [RTE Runner](../rte/runner/) y no se publica en el host. La aplicación se conecta a `http://rte:8000` con `RTE_TOKEN`
-y mantiene un WebSocket abierto (`RTE_MODE=inbound`, vea [Modos](../rte/modes.html)): no recibe la configuración de la base de datos ni los secretos del `.env`.
-La semilla de configuración `data/seed.yaml` declara una credencial RTE con el token y esa dirección, y el runner por defecto `rte`, en modo inbound,
-que inicia sesión con ella. Desde 7.9.0 el Runner arranca cada playbook en un contenedor propio a partir de `ansibleforms-rte-full` (`RTE_IMAGE`),
-con los ficheros del job desde la misma carpeta `data` (`RTE_FILES=local`), y monta `data/ansible`, la clave SSH, las librerías de pip, y
-los ficheros de variables y las subidas (solo lectura) en cada uno (`RTE_JOB_MOUNTS`). Los arranca a través del socket del motor, que le da todos los derechos de ese motor en el host: dedique ese
-servidor a AnsibleForms. Si sus playbooks necesitan más colecciones o librerías de Python, construya una imagen propia e indíquela como
-`RTE_IMAGE` (vea [Construir su propia RTE](../rte/images.html#build-your-own-rte)).
+El servicio `rte` es el [Runner](../rte/runner/) y no se publica en el host. La aplicación se conecta a `http://rte:8000` con `RTE_TOKEN` y mantiene un WebSocket abierto (`RTE_MODE=inbound`, consulta [Modos](../rte/modes.html)): no recibe la configuración de la base de datos ni los secretos del `.env`. La semilla de configuración `data/seed.yaml` declara una credencial AnsibleForms con el token y esa dirección, y el runner predeterminado `rte`, en modo entrante, que inicia sesión con ella. Desde la 7.9.0 el Runner arranca cada trabajo en un contenedor propio a partir de `ansibleforms-rte-full` (`RTE_IMAGE`), con los archivos del trabajo desde la misma carpeta `data` (`RTE_FILES=local`), y monta `data/ansible`, la clave SSH, las librerías de pip, y los archivos de variables y las subidas (solo lectura) en cada uno (`RTE_JOB_MOUNTS`). Los arranca a través del socket del motor, que le da todos los derechos de ese motor en el host: dedica ese servidor a AnsibleForms. Si tus playbooks necesitan más colecciones o librerías de Python, construye una imagen propia e indícala como `RTE_IMAGE` (consulta [Construir tu propio RTE](../rte/images.html#build-your-own-rte)).
 
 ---
 
 ## Arrancar el proyecto de docker-compose
 
-Arranca los tres contenedores en segundo plano. La aplicación espera a que MySQL esté sano y después se conecta al RTE:
+Arranca los tres contenedores en segundo plano. La aplicación espera a que MySQL esté sano y después se conecta al runner:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">
@@ -283,8 +267,7 @@ Cuando los contenedores estén en marcha, abre AnsibleForms en un navegador:
 
 * Abre `https://your_ip` (puerto 443, consulta `WEBAPP_LOCAL_PORT` en el archivo .env)
 * Inicia sesión como `admin` con el `ADMIN_PASSWORD` del archivo `.env`; mientras siga siendo el predeterminado `AnsibleForms!123`, elige una contraseña nueva
-* Comprueba en **Conexiones > Runners** que el RTE aparece como `rte`, el runner predeterminado, y que su página muestra su
-  **Conexión** como **Conectado**
+* Comprueba en **Conexiones > Runners** que el runner aparece como `rte`, el runner predeterminado, y que su página muestra su **Conexión** como **Conectado**
 * Siguientes pasos:
   * Crea formularios añadiendo archivos YAML a la carpeta data/forms/ o usando el diseñador integrado
   * Añade tus playbooks a la carpeta data/playbooks/
@@ -305,7 +288,7 @@ El proyecto de docker-compose tiene la siguiente estructura de carpetas:
 ├── docker-compose.yml # the mysqldb, app and rte containers
 ├── .env # the settings, see the variables below
 └── data # everything that must survive an upgrade, mounted in the app and the rte
-    ├── ansible # mounted in the rte only
+    ├── ansible # given to each job (RTE_JOB_MOUNTS)
     │   ├── ansible.cfg # ansible settings
     │   ├── roles # roles you install
     │   └── collections # collections you install
@@ -318,8 +301,9 @@ El proyecto de docker-compose tiene la siguiente estructura de carpetas:
     ├── playbooks # your ansible playbooks, with sample maintenance playbooks
     ├── repositories # local clones of your git repositories
     ├── ssh # the client sshkey (created at first start)
-    ├── config.yaml # categories, roles and constants
-    ├── seed.yaml # the config seed: registers the rte as the default runner
+    ├── categories # the categories no repository holds
+    ├── constants # the constants no repository holds
+    ├── seed.yaml # the config seed: registers the runner rte as the default one
     ├── certificates # self-signed certificates (created at first start) - replace with your own
     ├── logs # the logfiles (created at first start)
     ├── backups # database backups (created when needed)

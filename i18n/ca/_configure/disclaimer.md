@@ -5,7 +5,7 @@ nav_order: 8
 has_children: true
 has_toc: false
 permalink: /disclaimer.html
-translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
+translated_from: 6e80133922c4a136a222cf928eac8bee5a73d323
 ---
 
 # Avís legal
@@ -21,8 +21,7 @@ Condicions que cada usuari accepta una vegada abans d'utilitzar l'aplicació, re
 
 Per a administradors: demana a tots els usuaris que acceptin unes condicions d'ús, a **Configuració > Accés > Avís legal**, amb l'opció de rol `showSettings`.
 
-Des de la 7.3.0 la pàgina llista totes les versions de l'avís legal, i cada versió s'obre en una pàgina pròpia amb les seves acceptacions.
-Fins a la 7.2, la pàgina tenia en canvi tres pestanyes (**General**, **Versions** i **Acceptacions**); l'actualització conserva totes les versions.
+Des de la 7.3.0 la pàgina llista totes les versions de l'avís legal, i cada versió s'obre en una pàgina pròpia amb les seves acceptacions. Fins a la 7.2, la pàgina tenia en canvi tres pestanyes (**General**, **Versions** i **Acceptacions**); l'actualització conserva totes les versions.
 
 ---
 
@@ -46,11 +45,7 @@ Amb una versió activada, tots els usuaris que inicien sessió la reben en un di
 
 Des de la 7.3.0 la pàgina de darrere del diàleg es veu desenfocada fins que responen.
 
-Un usuari accepta cada versió una sola vegada: no se li torna a demanar al següent inici de sessió, només quan arriba una versió nova, quan
-un admin desa un text canviat amb [Demana-ho a tothom de nou](disclaimer/versions.html#changing-the-text), o quan un admin fa servir
-[Torna a demanar](disclaimer/acceptances.html#asking-users-again) sobre la seva acceptació.
+Un usuari accepta cada versió una sola vegada: no se li torna a demanar al següent inici de sessió, només quan arriba una versió nova, quan un admin desa un text canviat amb [Demana-ho a tothom de nou](disclaimer/versions.html#changing-the-text), o quan un admin fa servir [Torna a demanar](disclaimer/acceptances.html#asking-users-again) sobre la seva acceptació.
 
-Fins que no l'accepten, l'API respon a cada crida de la seva sessió amb l'estat `403` i el codi `disclaimer_required`,
-excepte les crides sota `/api/v2/disclaimer` i `/api/v2/profile`, i els esdeveniments en directe que segueix el navegador.
-A un [token d'API](profile/api-token.html) no se li demana mai, ja que un script no té ningú que hi faci clic.
+Fins que no l'accepten, l'API respon a cada crida de la seva sessió amb l'estat `403` i el codi `disclaimer_required`, excepte les crides sota `/api/v2/disclaimer` i `/api/v2/profile`, i els esdeveniments en directe que segueix el navegador. A un [token d'API](profile/api-token.html) no se li demana mai, ja que un script no té ningú que hi faci clic.
 

@@ -3,7 +3,7 @@ layout: default
 title: Logótipo
 parent: Aparência
 nav_order: 3
-translated_from: 758fef67f2f704714e58065380b77f000000317f
+translated_from: 8628cf063f31188cd96373a324e3e55323e02fa5
 ---
 
 # Logótipo
@@ -20,5 +20,4 @@ O seu próprio logótipo no cabeçalho
 | Tamanho máximo do ficheiro | 900 KB |
 | Tamanho no cabeçalho | No máximo 200 × 33 px, mantendo as proporções |
 
-Escolha um ficheiro em **Novo logótipo** para o pré-visualizar e clique em **Carregar**. **Logótipo atual** mostra o logótipo em uso e o tamanho
-com que o cabeçalho o apresenta. **Remover logótipo personalizado** repõe o logótipo predefinido, que acompanha o tema.
+Escolha um ficheiro em **Novo logótipo** para o pré-visualizar e clique em **Carregar**. **Logótipo atual** mostra o logótipo em uso e o tamanho com que o cabeçalho o apresenta. **Remover logótipo personalizado** repõe o logótipo predefinido, que acompanha o tema.

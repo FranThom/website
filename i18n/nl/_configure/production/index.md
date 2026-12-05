@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
+translated_from: d923db975c9b3889befd2d3386dc7cd95042c1ac
 ---
 
 # Draaien in productie
@@ -21,9 +21,7 @@ Publiceer, back-up en monitor een instantie waarvan mensen afhankelijk zijn
 
 ## Voordat je live gaat
 
-Met de standaardwaarden draait een instantie snel, maar een aantal ervan is alleen bedoeld om eens rond te kijken. AnsibleForms
-logt bij het opstarten een waarschuwing `[SECURITY]` als `ENCRYPTION_SECRET` of `ACCESS_TOKEN_SECRET` niet is ingesteld, en de
-pagina **Status** rapporteert over de back-ups, de instellingen voor de bewaartermijn en de expressie-sanitizer.
+Met de standaardwaarden draait een instantie snel, maar een aantal ervan is alleen bedoeld om eens rond te kijken. AnsibleForms logt bij het opstarten een waarschuwing `[SECURITY]` als `ENCRYPTION_SECRET` of `ACCESS_TOKEN_SECRET` niet is ingesteld, en de pagina **Status** rapporteert over de back-ups, de instellingen voor de bewaartermijn en de expressie-sanitizer.
 
 ---
 
@@ -55,5 +53,5 @@ Elk onderwerp heeft een eigen pagina; het beveiligen van de instantie wordt beha
 | [Reverse proxy](reverse-proxy.html) | AnsibleForms publiceren achter Nginx, Traefik of Apache, op de root of onder een subpad |
 | [Back-ups](backups.html) | Nachtelijke back-ups, wat ze bevatten, terugzetten, en wat je verder moet bewaren |
 | [Logs](logs.html) | Logbestanden, syslog, het audittrail, en de bewaartermijn van jobs en auditregels |
-| [Schalen](scaling.html) | Meerdere app-nodes met een worker; de RTE heeft een eigen sectie, [Runtime-omgevingen](../rte/) |
+| [Schalen](scaling.html) | Meerdere app-nodes met een worker; de runner heeft een eigen sectie, [AnsibleForms-runner](../rte/runner/) |
 | [Monitoring](monitoring.html) | Health probes, Prometheus-metrics en de pagina Status |

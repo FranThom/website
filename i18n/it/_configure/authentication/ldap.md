@@ -3,7 +3,7 @@ layout: default
 title: LDAP
 parent: Autenticazione
 nav_order: 2
-translated_from: a4089d681ad976e31e7ddefb29588bd3ca334dab
+translated_from: 26dd399624a7238b86bcc50b5a664ae27d63f4a2
 ---
 
 # LDAP
@@ -19,17 +19,14 @@ Fai accedere gli utenti della directory con la loro password, e assegna loro i r
 
 ## Come funziona
 
-AnsibleForms si connette alla directory con un account di bind, cerca l'utente e poi esegue il bind come quell'utente per verificare
-la password:
+AnsibleForms si connette alla directory con un account di bind, cerca l'utente e poi esegue il bind come quell'utente per verificare la password:
 
 1. L'utente accede con nome utente e password. Quando nessun utente **locale** ha quel nome, si prova LDAP.
-2. AnsibleForms esegue il bind con l'account di bind della credenziale della directory, e cerca in **Base di ricerca** una voce il cui
-   **Attributo nome utente** è uguale al nome utente.
+2. AnsibleForms esegue il bind con l'account di bind della credenziale della directory, e cerca in **Base di ricerca** una voce il cui **Attributo nome utente** è uguale al nome utente.
 3. Esegue il bind come la voce trovata, con la password digitata.
 4. I gruppi vengono letti dalla voce (o da una ricerca di gruppi), filtrati, e ricevono il prefisso `ldap/`.
 
-Un nome utente in forma UPN (`jdoe@example.com`) che non trova nessun utente viene riprovato una volta con la parte prima della `@`, così gli utenti
-possono accedere con l'una o l'altra forma anche quando l'Attributo nome utente contiene il nome breve. Una password sbagliata non viene mai riprovata.
+Un nome utente in forma UPN (`jdoe@example.com`) che non trova nessun utente viene riprovato una volta con la parte prima della `@`, così gli utenti possono accedere con l'una o l'altra forma anche quando l'Attributo nome utente contiene il nome breve. Una password sbagliata non viene mai riprovata.
 
 Un unico insieme di impostazioni serve Active Directory, OpenLDAP e altri; dalla 7.3.0 possono esserci [più directory](#several-directories).
 
@@ -80,9 +77,7 @@ La credenziale `ldap` contiene come si raggiunge la directory e con quale identi
 | Bind user DN | Il DN dell'account di servizio che interroga la directory |
 | Password bind user | La sua password, salvata cifrata o letta da un [archivio di segreti](../secret-stores/) |
 
-Solo un admin può aggiungere o modificare una credenziale `ldap`, vedi [Chi può modificare una credenziale](../credentials.html#who-may-change-a-credential).
-Fino alla 7.2.0 i server, il TLS e l'account di bind erano campi delle impostazioni LDAP. L'aggiornamento alla 7.3.0 li sposta in una credenziale,
-vedi [Indirizzi nelle credenziali](../credentials/types.html#addresses-in-credentials):
+Solo un admin può aggiungere o modificare una credenziale `ldap`, vedi [Chi può modificare una credenziale](../credentials.html#who-may-change-a-credential). Fino alla 7.2.0 i server, il TLS e l'account di bind erano campi delle impostazioni LDAP. L'aggiornamento alla 7.3.0 li sposta in una credenziale, vedi [Indirizzi nelle credenziali](../credentials/types.html#addresses-in-credentials):
 
 | La directory prima dell'aggiornamento | Dove vanno i suoi server |
 |---|---|
@@ -98,18 +93,13 @@ Un nome già in uso riceve `-2`, `-3` e così via. Una directory del config seed
 
 I gruppi arrivano da uno di due posti, e l'**Attributo gruppi** decide quale si usa:
 
-- **Un attributo della voce utente**, di solito `memberOf`. È la configurazione comune per Active Directory, e per
-  OpenLDAP con l'overlay `memberof`.
-- **Una ricerca di gruppi**, per le directory senza `memberOf`. Viene eseguita solo quando **Base ricerca gruppi** e **Classe gruppo**
-  sono entrambi impostati: AnsibleForms cerca allora i gruppi di quella classe il cui **Attributo membro gruppo** contiene
-  l'**Attributo utente membro gruppo** dell'utente, e salva il risultato nell'attributo `groups`. Imposta **Attributo gruppi** a `groups`
-  per usarla.
+- **Un attributo della voce utente**, di solito `memberOf`. È la configurazione comune per Active Directory, e per OpenLDAP con l'overlay `memberof`.
+- **Una ricerca di gruppi**, per le directory senza `memberOf`. Viene eseguita solo quando **Base ricerca gruppi** e **Classe gruppo** sono entrambi impostati: AnsibleForms cerca allora i gruppi di quella classe il cui **Attributo membro gruppo** contiene l'**Attributo utente membro gruppo** dell'utente, e salva il risultato nell'attributo `groups`. Imposta **Attributo gruppi** a `groups` per usarla.
 
 {: .note }
 > Con **Attributo gruppi** `memberOf`, una ricerca di gruppi configurata viene eseguita ma il suo risultato non si usa per i ruoli.
 
-Ogni gruppo è un DN, e AnsibleForms tiene il suo primo CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` diventa `AF-Admins`.
-Il **Filtro gruppi** si applica poi a quel nome, e i gruppi rimasti ricevono il prefisso `ldap/`: `ldap/AF-Admins`.
+Ogni gruppo è un DN, e AnsibleForms tiene il suo primo CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` diventa `AF-Admins`. Il **Filtro gruppi** si applica poi a quel nome, e i gruppi rimasti ricevono il prefisso `ldap/`: `ldap/AF-Admins`.
 
 Nelle directory grandi il filtro mantiene piccoli i token e i job; un'espressione regolare non valida tiene tutti i gruppi e viene registrata nel log.
 
@@ -117,10 +107,10 @@ Nelle directory grandi il filtro mantiene piccoli i token e i job; un'espression
 
 ## Corrispondenza con i ruoli
 
-In config.yaml, un gruppo LDAP è `ldap/<group CN>` e un utente LDAP è `ldap/<username>`, entrambi sensibili a maiuscole e minuscole:
+In un [ruolo](../repositories/roles.html), un gruppo LDAP è `ldap/<group CN>` e un utente LDAP è `ldap/<username>`, entrambi sensibili a maiuscole e minuscole:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -132,8 +122,7 @@ roles:
       - ldap/jdoe
 ```
 
-Il nome utente è il valore dell'**Attributo nome utente** come lo restituisce la directory, non come l'ha digitato l'utente.
-Vedi [Ruoli](../config/roles.html) per le opzioni dei ruoli.
+Il nome utente è il valore dell'**Attributo nome utente** come lo restituisce la directory, non come l'ha digitato l'utente. Vedi [Ruoli](../repositories/roles.html) per le opzioni dei ruoli.
 
 ---
 
@@ -146,26 +135,19 @@ Dalla 7.3.0 possono esserci più directory, ognuna con i suoi server, utenti e g
 | `main` | `jdoe` | `ldap/AF-Admins` | `ldap/jdoe`, `ldap/AF-Admins` |
 | Qualsiasi altra, come `corp` | `corp/jdoe` | `ldap/corp/AF-Admins` | `ldap/corp/jdoe`, `ldap/corp/AF-Admins` |
 
-Un utente indica la directory all'accesso come `corp\jdoe` o `corp/jdoe`, oppure accede con un indirizzo di un dominio che la directory
-possiede. Un nome utente semplice si prova in ogni directory abilitata, nel loro ordine, e così anche un nome come `other\jdoe` quando nessuna
-directory si chiama `other`: allora si cerca così come è stato digitato.
+Un utente indica la directory all'accesso come `corp\jdoe` o `corp/jdoe`, oppure accede con un indirizzo di un dominio che la directory possiede. Un nome utente semplice si prova in ogni directory abilitata, nel loro ordine, e così anche un nome come `other\jdoe` quando nessuna directory si chiama `other`: allora si cerca così come è stato digitato.
 
-Decide la prima directory che conosce l'utente: una password sbagliata lì è la risposta, e la directory successiva non viene
-provata, perché potrebbe contenere qualcun altro con quel nome. Una directory non raggiungibile viene saltata.
+Decide la prima directory che conosce l'utente: una password sbagliata lì è la risposta, e la directory successiva non viene provata, perché potrebbe contenere qualcun altro con quel nome. Una directory non raggiungibile viene saltata.
 
-La directory chiamata `default` fino alla 7.2.0 si chiama `main` dalla 7.3.0: l'aggiornamento la rinomina, e una nuova installazione parte
-con `main`. I suoi membri mantengono i loro nomi brevi, quindi i ruoli che li indicano non vanno modificati. La directory `main` non si può
-rinominare, e il nome di una directory contiene solo lettere, cifre, `-` e `_`.
+La directory chiamata `default` fino alla 7.2.0 si chiama `main` dalla 7.3.0: l'aggiornamento la rinomina, e una nuova installazione parte con `main`. I suoi membri mantengono i loro nomi brevi, quindi i ruoli che li indicano non vanno modificati. La directory `main` non si può rinominare, e il nome di una directory contiene solo lettere, cifre, `-` e `_`.
 
 ---
 
 ## Testare la connessione
 
-**Testa connessione** chiede un nome utente e una password di test, e prova un accesso con le impostazioni sullo schermo, salvate o no.
-Se riesce mostra la voce della directory dell'utente, che ti dice i nomi esatti degli attributi e i DN dei gruppi da usare.
+**Testa connessione** chiede un nome utente e una password di test, e prova un accesso con le impostazioni sullo schermo, salvate o no. Se riesce mostra la voce della directory dell'utente, che ti dice i nomi esatti degli attributi e i DN dei gruppi da usare.
 
-Un utente di test che non esiste segnala comunque un successo: la connessione e l'account di bind funzionano, solo l'utente non
-viene trovato. Errori tipici:
+Un utente di test che non esiste segnala comunque un successo: la connessione e l'account di bind funzionano, solo l'utente non viene trovato. Errori tipici:
 
 | Messaggio | Causa |
 |---|---|
@@ -216,8 +198,7 @@ Questo esempio usa una ricerca di gruppi sulle voci `groupOfNames`, quindi funzi
 | Attributo membro gruppo | `member` |
 | Attributo utente membro gruppo | `dn` |
 
-Un utente elencato in `cn=af-admins,ou=groups,dc=example,dc=com` riceve il gruppo `ldap/af-admins`. Per i gruppi `posixGroup`,
-usa **Attributo membro gruppo** `memberUid` e **Attributo utente membro gruppo** `uid`.
+Un utente elencato in `cn=af-admins,ou=groups,dc=example,dc=com` riceve il gruppo `ldap/af-admins`. Per i gruppi `posixGroup`, usa **Attributo membro gruppo** `memberUid` e **Attributo utente membro gruppo** `uid`.
 
 Con l'overlay `memberof`, lascia vuoti i campi della ricerca di gruppi e imposta **Attributo gruppi** a `memberOf`.
 
@@ -230,11 +211,8 @@ La maggior parte dei problemi LDAP si riduce a uno di questi:
 - **Un utente locale con lo stesso nome.** Gli utenti locali si verificano per primi, quindi alla directory non si chiede mai di quel nome.
 - **Nessun gruppo, o quelli sbagliati.** L'Attributo gruppi deve esistere (`groups` con una ricerca di gruppi); `memberOf` ignora l'annidamento.
 - **Nomi di gruppo che non corrispondono.** Usa `ldap/<CN>` con le stesse maiuscole e minuscole, e verifica che il Filtro gruppi tenga il gruppo.
-- **DN di gruppo che non iniziano con un CN.** Come nome del gruppo si usa solo il primo valore `CN=`, quindi ogni DN di gruppo
-  deve iniziare con `CN=` (o `cn=`).
+- **DN di gruppo che non iniziano con un CN.** Come nome del gruppo si usa solo il primo valore `CN=`, quindi ogni DN di gruppo deve iniziare con `CN=` (o `cn=`).
 - **Certificati.** Il TLS richiede entrambi i campi dei certificati della credenziale e un nome di server corrispondente; Ignora certificati è solo per i test.
-- **Impostazioni che non si possono salvare.** Quando una directory viene dal [config seed](../seed/managed-objects.html), la sua pagina
-  è in sola lettura: modifica invece il file del seed.
+- **Impostazioni che non si possono salvare.** Quando una directory viene dal [config seed](../seed/managed-objects.html), la sua pagina è in sola lettura: modifica invece il file del seed.
 
-Un accesso non riuscito mostra un messaggio generico. Il motivo viene registrato dal server e conservato nel log di audit, e per Active
-Directory viene tradotto dal codice della directory, es. `Wrong password`, `Account locked` o `Password expired`.
+Un accesso non riuscito mostra un messaggio generico. Il motivo viene registrato dal server e conservato nel log di audit, e per Active Directory viene tradotto dal codice della directory, es. `Wrong password`, `Account locked` o `Password expired`.

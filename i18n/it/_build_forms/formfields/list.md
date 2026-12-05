@@ -3,7 +3,7 @@ layout: default
 title: List
 parent: Campi del modulo
 nav_order: 13
-translated_from: c0b80c51afc1dcf1c4c5646e304f881cc43f7d1d
+translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
 ---
 
 # Campo List
@@ -244,9 +244,7 @@ Dalla 7.6.0 una lista indica con `readonlyColumns` i campi del sottomodulo che l
     - city
 ```
 
-Modificando una riga esistente quei campi compaiono con un lucchetto, disattivati, e la riga mantiene i loro valori; una nuova riga li
-compila come qualsiasi altro campo, e la validazione si applica comunque. La proprietà sta sulla lista, non sul sottomodulo, così un
-sottomodulo può essere in sola lettura in una lista e modificabile in un'altra. Sostituisce le `readonlyColumns` del vecchio campo `table`.
+Modificando una riga esistente quei campi compaiono con un lucchetto, disattivati, e la riga mantiene i loro valori; una nuova riga li compila come qualsiasi altro campo, e la validazione si applica comunque. La proprietà sta sulla lista, non sul sottomodulo, così un sottomodulo può essere in sola lettura in una lista e modificabile in un'altra. Sostituisce le `readonlyColumns` del vecchio campo `table`.
 
 ### Precompilare le righe
 
@@ -304,8 +302,7 @@ Righe caricate da una query su database:
   query: SELECT hostname, role FROM servers WHERE active = 1
 ```
 
-`dbConfig` indica un [database](../databases.html) di **Connessioni > Database** (dalla 7.5.0), o altrimenti una credenziale di tipo database,
-come prima (vedi [I database nei moduli](../databases/in-forms.html)).
+`dbConfig` indica un [database](../databases.html) di **Connessioni > Database** (dalla 7.5.0), o altrimenti una credenziale di tipo database, come prima (vedi [I database nei moduli](../databases/in-forms.html)).
 
 #### Da un'espressione locale (`runLocal`)
 

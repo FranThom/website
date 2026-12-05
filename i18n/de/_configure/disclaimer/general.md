@@ -3,7 +3,7 @@ layout: default
 title: Allgemein
 parent: Haftungsausschluss
 nav_order: 1
-translated_from: 5545e95acf978130082fcb459c917894e7a5286a
+translated_from: ab7bc6d869dd3c2ee188d3ffa9e5e4173f6be133
 ---
 
 # Allgemein
@@ -50,9 +50,6 @@ Alle drei sind erforderlich. Die bis dahin aktivierte Version bleibt die, die Be
 
 ## Eine Version aktivieren
 
-**Aktivieren** im Menü einer Zeile oder der Schalter **Aktiviert** auf der Seite der Version macht diese Version zu der, die Benutzer akzeptieren, und schaltet die
-anderen aus.
+**Aktivieren** im Menü einer Zeile oder der Schalter **Aktiviert** auf der Seite der Version macht diese Version zu der, die Benutzer akzeptieren, und schaltet die anderen aus.
 
-Benutzer, die diese Version bereits akzeptiert haben, werden nicht erneut gefragt, sodass sich eine frühere Version wieder aktivieren lässt, ohne alle zu fragen.
-**Deaktivieren** auf der aktivierten Version schaltet den Haftungsausschluss aus, bis wieder eine Version aktiviert wird; die Versionen und Zustimmungen bleiben erhalten.
-Das Löschen einer Version löscht auch ihre Zustimmungen, und das Löschen der aktivierten schaltet den Haftungsausschluss aus.
+Benutzer, die diese Version bereits akzeptiert haben, werden nicht erneut gefragt, sodass sich eine frühere Version wieder aktivieren lässt, ohne alle zu fragen. **Deaktivieren** auf der aktivierten Version schaltet den Haftungsausschluss aus, bis wieder eine Version aktiviert wird; die Versionen und Zustimmungen bleiben erhalten. Das Löschen einer Version löscht auch ihre Zustimmungen, und das Löschen der aktivierten schaltet den Haftungsausschluss aus.

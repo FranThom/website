@@ -2,8 +2,8 @@
 layout: default
 title: Der Aufbau von Ansible
 parent: Git-Repositories
-nav_order: 6
-translated_from: ea915eac819df2b716a2a5bdb21e4884d44c6ca4
+nav_order: 9
+translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
 ---
 
 # Ein Repository im Aufbau von Ansible
@@ -41,16 +41,14 @@ infra/
     └── webserver/
 ```
 
-Die Playbooks liegen in `playbooks/` und die Rollen in `roles/`, also findet Ansible die Rollen über die `ansible.cfg` im
-Stammverzeichnis, die es nur liest, wenn `ansible-playbook` in diesem Ordner startet:
+Die Playbooks liegen in `playbooks/` und die Rollen in `roles/`, also findet Ansible die Rollen über die `ansible.cfg` im Stammverzeichnis, die es nur liest, wenn `ansible-playbook` in diesem Ordner startet:
 
 ```ini
 [defaults]
 roles_path = ./roles
 ```
 
-Relative Pfade in der `ansible.cfg` werden ab dem Ordner gelesen, der sie enthält, also funktioniert `collections_path = ./collections`
-genauso. AWX führt die Playbooks eines Projekts aus dessen Stammverzeichnis aus, und seit 7.8.0 kann ein Formular dasselbe.
+Relative Pfade in der `ansible.cfg` werden ab dem Ordner gelesen, der sie enthält, also funktioniert `collections_path = ./collections` genauso. AWX führt die Playbooks eines Projekts aus dessen Stammverzeichnis aus, und seit 7.8.0 kann ein Formular dasselbe.
 
 ---
 
@@ -77,12 +75,9 @@ Der Job läuft dann aus dem Stammverzeichnis von `infra`, in welchem Ordner die 
 | Ein relatives `inventory` oder `__inventory__` | Dem Stammverzeichnis: `inventories/production/hosts.yaml` |
 | `playbookSubPath` | Verschiebt den Ausführungsordner weiterhin, jetzt ab dem Stammverzeichnis |
 
-Ein Inventar, das mit seinem Namen genannt wird (`inventory: production`), ist wie bisher eines der
-[Inventare](../designer/) des Designers. Das Repository muss den Verwendungstyp **Playbooks** haben: ein Name, der kein für
-Playbooks verwendetes Repository ist, lässt den Job mit `playbookRepository '<name>' is not a repository used for playbooks` fehlschlagen.
+Ein Inventar, das mit seinem Namen genannt wird (`inventory: production`), ist wie bisher eines der [Inventare](../designer/) des Designers. Das Repository muss den Verwendungstyp **Playbooks** haben: ein Name, der kein für Playbooks verwendetes Repository ist, lässt den Job mit `playbookRepository '<name>' is not a repository used for playbooks` fehlschlagen.
 
-Ein Schritt `ansible` eines [mehrstufigen Formulars](../forms/multistep.html) nennt sein eigenes `playbookRepository`, und ein
-Playbook-Knoten eines [Workflows](../workflows/file.html#ansibleforms-own-keys) nennt es als `playbook_repository`.
+Ein Schritt `ansible` eines [mehrstufigen Formulars](../forms/multistep.html) nennt sein eigenes `playbookRepository`, und ein Playbook-Knoten eines [Workflows](../workflows/file.html#ansibleforms-own-keys) nennt es als `playbook_repository`.
 
 ---
 
@@ -98,14 +93,9 @@ playbook: playbooks/site.yml
 inventory: inventories/production/hosts.yaml
 ```
 
-`__self__` ist das Repository, aus dem das Formular gelesen wird, und es muss den Verwendungstyp **Playbooks** haben, wie
-jedes Repository, das ein Formular nennt. Auf einem Playbook-Knoten eines Workflows ist `playbook_repository: __self__` das
-Repository, in dem die Workflow-Datei liegt.
+`__self__` ist das Repository, aus dem das Formular gelesen wird, und es muss den Verwendungstyp **Playbooks** haben, wie jedes Repository, das ein Formular nennt. Auf einem Playbook-Knoten eines Workflows ist `playbook_repository: __self__` das Repository, in dem die Workflow-Datei liegt.
 
-Ein Formular im lokalen Formularordner liegt in keinem Repository, also nennt sein `__self__` keines. Das Formular bekommt
-dann einen Ladefehler, der es nennt, `Form '<name>': playbookRepository __self__ names the repository the form is in, and the form is in none`, und sein
-Start wird mit Begründung abgelehnt. Das `__self__` eines Knotens in einer Datei des lokalen Workflow-Ordners lässt den Job
-des Knotens fehlschlagen.
+Ein Formular im lokalen Formularordner liegt in keinem Repository, also nennt sein `__self__` keines. Das Formular bekommt dann einen Ladefehler, der es nennt, `Form '<name>': playbookRepository __self__ names the repository the form is in, and the form is in none`, und sein Start wird mit Begründung abgelehnt. Das `__self__` eines Knotens in einer Datei des lokalen Workflow-Ordners lässt den Job des Knotens fehlschlagen.
 
 ---
 
@@ -118,8 +108,7 @@ Seit 7.8.0 können mehrere Repositories den Verwendungstyp **Playbooks** haben; 
 | Ohne `playbookRepository` | Aus dem ersten für Playbooks verwendeten Repository, in der Reihenfolge, in der sie hinzugefügt wurden: aus dessen Ordner `playbooks`, sonst aus dessen Stammverzeichnis, genau wie vor 7.8.0 |
 | Mit `playbookRepository: <name>` | Aus dem Stammverzeichnis dieses Repositorys, das erste eingeschlossen |
 
-Ein Formular, das das erste Repository nennt, läuft also aus dessen Stammverzeichnis und gibt sein `playbook` ab dort an
-(`playbooks/site.yml`). Die Formulare, die keines nennen, laufen weiter wie bisher.
+Ein Formular, das das erste Repository nennt, läuft also aus dessen Stammverzeichnis und gibt sein `playbook` ab dort an (`playbooks/site.yml`). Die Formulare, die keines nennen, laufen weiter wie bisher.
 
 ---
 
@@ -134,22 +123,27 @@ Der Designer bietet das Repository und die dazugehörigen Playbooks an, auf eine
 | Ein Playbook-Knoten eines Workflows | Dasselbe Feld **Repository**, auf seinem Tab **Wie er läuft**, mit **Repository dieses Workflows (name)** für `__self__`, und die Playbooks dieses Repositorys auf **Was er ausführt** |
 | Der Bereich **Playbooks** | Die Playbooks des ersten Repositorys, aus dessen Ordner `playbooks` (sonst aus dessen Stammverzeichnis), dann jedes weitere Repository vollständig, in einem Ordner mit seinem Namen |
 
-Die Rollenoption [**Alle Playbooks bearbeiten**](../designer/#limited-designers) zählt ein Playbook nach seinem Repository und
-seinem Pfad: ein Formular, das `playbooks/site.yml` von `infra` ausführt, verwendet diese Datei, nicht eine `site.yml` des ersten Repositorys.
+Die Rollenoption [**Alle Playbooks bearbeiten**](../designer/#limited-designers) zählt ein Playbook nach seinem Repository und seinem Pfad: ein Formular, das `playbooks/site.yml` von `infra` ausführt, verwendet diese Datei, nicht eine `site.yml` des ersten Repositorys.
 
 ---
 
-## Auf einem RTE-Runner
+## Auf einem AnsibleForms-Runner
 
-Ein [RTE](../rte/) erhält das Repository, das der Job nennt, in beiden seiner [Dateimodi](../rte/modes.html).
+Ein [AnsibleForms-Runner](../rte/runner/) erhält das Repository, das der Job nennt, in beiden seiner [Dateimodi](../rte/modes.html).
 
-- Mit `RTE_FILES=transfer`, dem Standard, sendet die App das ganze Repository, das das Formular nennt, gepackt, statt des
-  Ordners `playbooks` des ersten Repositorys.
-- Mit `RTE_FILES=local` läuft das RTE aus seinem eigenen Klon dieses Repositorys, unter `REPO_PATH`.
+- Mit `RTE_FILES=transfer`, dem Standard, sendet die App das ganze Repository, das das Formular nennt, gepackt, statt des Ordners `playbooks` des ersten Repositorys.
+- Mit `RTE_FILES=local` nimmt der Runner es aus seinem eigenen Klon dieses Repositorys, unter `REPO_PATH`.
 
-Das RTE muss 7.8.0 oder neuer sein, um ein Formular auszuführen, das sein Repository nennt. AWX-, Semaphore-, Rundeck- und
-Jenkins-Runner führen ihre eigenen Vorlagen und Jobs aus: `playbookRepository` ist kein Schlüssel ihrer Formulare, und ein
-Workflow-Knoten auf einem solchen Runner hat keinen.
+Der Runner muss 7.8.0 oder neuer sein, um ein Formular auszuführen, das sein Repository nennt. AWX-, Semaphore-, Rundeck- und Jenkins-Runner führen ihre eigenen Vorlagen und Jobs aus: `playbookRepository` ist kein Schlüssel ihrer Formulare, und ein Workflow-Knoten auf einem solchen Runner hat keinen.
+
+Die Collections, Rollen und die `ansible.cfg`, die das Repository nicht enthält, kommen von dort, wo das Playbook läuft:
+
+| Runner | Woher sie kommen |
+|---|---|
+| Der [Runner](../rte/runner/), in Go | Das Image des Jobs, eine [Laufzeitumgebung](../runtime-environments.html), und die Dateien, die [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) jedem Job gibt |
+| Der [Node-Runner](../rte/run.html) | Sein eigener Container: sein Image und was unter `/etc/ansible/collections`, `/etc/ansible/roles` und `/etc/ansible/ansible.cfg` eingehängt ist |
+
+Das [Docker-Compose](../installation/docker-compose.html)-Projekt gibt jedem Job die `ansible.cfg`, die Rollen und die Collections der App in `/etc/ansible`, über `RTE_JOB_MOUNTS`. Ansible liest nur eine `ansible.cfg`, die erste, die es findet: Eine `ansible.cfg` im Stammverzeichnis des Repositorys hat Vorrang vor der in `/etc/ansible`.
 
 ---
 
@@ -181,8 +175,7 @@ fields:
     hide: true
 ```
 
-Das Feld `__inventory__` ergibt für **production** das Inventar `inventories/production/hosts.yaml`, gelesen aus dem
-Stammverzeichnis von `infra`, mit den `group_vars` daneben. Die Rollen von `site.yml` kommen aus `roles/`, über `roles_path` in der `ansible.cfg`.
+Das Feld `__inventory__` ergibt für **production** das Inventar `inventories/production/hosts.yaml`, gelesen aus dem Stammverzeichnis von `infra`, mit den `group_vars` daneben. Die Rollen von `site.yml` kommen aus `roles/`, über `roles_path` in der `ansible.cfg`.
 
 ---
 
@@ -216,8 +209,6 @@ Es läuft ebenfalls aus dem Stammverzeichnis, mit diesen Grenzen, die `playbookR
 
 - Nur das erste für Playbooks verwendete Repository war erreichbar, also musste der Ansible-Aufbau dieses sein.
 - Die Playbook-Liste des Designers zeigte `site.yml`, aus dem Ordner `playbooks`, also wurde `playbooks/site.yml` von Hand eingetippt.
-- Mit `RTE_FILES=transfer`, dem Standard, erhielt das RTE nur den Ordner `playbooks`, also erreichte `../` weder die
-  `ansible.cfg` noch die Rollen und die Inventare: es funktionierte nur mit `RTE_FILES=local`.
+- Mit `RTE_FILES=transfer`, dem Standard, erhielt der Runner nur den Ordner `playbooks`, also erreichte `../` weder die `ansible.cfg` noch die Rollen und die Inventare: es funktionierte nur mit `RTE_FILES=local`.
 
-Ein solches Formular auf 7.8.0 umzustellen heißt, `playbookSubPath: ../` durch `playbookRepository: <name>` zu ersetzen;
-`playbook` und `__inventory__` bleiben, wie sie sind.
+Ein solches Formular auf 7.8.0 umzustellen heißt, `playbookSubPath: ../` durch `playbookRepository: <name>` zu ersetzen; `playbook` und `__inventory__` bleiben, wie sie sind.

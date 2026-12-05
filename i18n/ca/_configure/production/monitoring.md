@@ -3,7 +3,7 @@ layout: default
 title: Supervisió
 parent: En producció
 nav_order: 5
-translated_from: b2bf7ba817910d15cd4fe5c5eb5881dba1ebacd5
+translated_from: 1bc327c87208f2f6b8ecfffb1d5600d69674963f
 ---
 
 # Supervisió
@@ -19,8 +19,7 @@ Sondes de salut per a un balancejador de càrrega o Kubernetes, mètriques de Pr
 
 ## Sondes de salut
 
-Dos endpoints indiquen a un balancejador de càrrega, a un healthcheck de contenidor o a Kubernetes si un procés pot rebre trànsit.
-Cap dels dos no necessita iniciar sessió, i cap dels dos no retorna res sobre la configuració:
+Dos endpoints indiquen a un balancejador de càrrega, a un healthcheck de contenidor o a Kubernetes si un procés pot rebre trànsit. Cap dels dos no necessita iniciar sessió, i cap dels dos no retorna res sobre la configuració:
 
 | Endpoint | Respon | Fes-lo servir per a |
 |----------|---------|------------|
@@ -31,22 +30,15 @@ Un procés està preparat quan es compleix tot això:
 
 * no s'està aturant (`stopping`)
 * la base de dades respon (`database unreachable`)
-* l'esquema existeix (`schema not provisioned`) i és complet, amb totes les taules, columnes i índexs d'aquesta versió
-  (`schema not upgraded`); aquesta última comprovació es desa en memòria cau durant 30 segons, de manera que una sonda cada pocs segons continua sent barata
+* l'esquema existeix (`schema not provisioned`) i és complet, amb totes les taules, columnes i índexs d'aquesta versió (`schema not upgraded`); aquesta última comprovació es desa en memòria cau durant 30 segons, de manera que una sonda cada pocs segons continua sent barata
 
-Sota un [`BASE_URL`](../customization/server.html#env_BASE_URL) els camins comencen per aquest valor, per exemple
-`/ansibleforms/api/v2/ready`. Un entorn d'execució (RTE) respon les mateixes sondes a `/live` i `/ready`, sense la
-comprovació de completesa de l'esquema; no està preparat mentre buida les seves tasques en aturar-se, de manera que no se li envia cap tasca nova. Un RTE sortint
-tampoc no està preparat (`not connected to the app`) fins que el seu sòcol cap a l'aplicació està obert.
-Un procés iniciat amb `AF_ROLE=worker` no té interfície web: només respon `/api/v2/version` i `/health` per al healthcheck
-del seu contenidor. Vegeu [Escalat](scaling.html) per als rols.
+Sota un [`BASE_URL`](../customization/server.html#env_BASE_URL) els camins comencen per aquest valor, per exemple `/ansibleforms/api/v2/ready`. El [runner](../rte/runner/) propi d'AnsibleForms, el Runner en Go o el runner de Node, respon les mateixes sondes a `/live` i `/ready`, sense la comprovació de completesa de l'esquema; no està preparat mentre buida les seves tasques en aturar-se, de manera que no se li envia cap tasca nova. Un runner sortint tampoc no està preparat (`not connected to the controller`) fins que el seu sòcol cap al controlador està obert. Un procés iniciat amb `AF_ROLE=worker` no té interfície web: només respon `/api/v2/version` i `/health` per al healthcheck del seu contenidor. Vegeu [Escalat](scaling.html) per als rols.
 
 ---
 
 ## Mètriques de Prometheus
 
-Posa a [`METRICS_TOKEN`](../customization/features.html#env_METRICS_TOKEN) una cadena aleatòria llarga per servir mètriques de Prometheus.
-Un procés que serveix l'aplicació web respon a `/api/v2/metrics`, i un RTE a `/metrics`:
+Posa a [`METRICS_TOKEN`](../customization/features.html#env_METRICS_TOKEN) una cadena aleatòria llarga per servir mètriques de Prometheus. Un procés que serveix l'aplicació web respon a `/api/v2/metrics`, i un [runner de Node](../rte/run.html) a `/metrics`; el Runner en Go no serveix cap mètrica:
 
 ```yaml
 scrape_configs:
@@ -59,8 +51,7 @@ scrape_configs:
       - targets: ['forms01.example.com:8000']
 ```
 
-Sense `METRICS_TOKEN` els endpoints responen `404`, com si no existissin, i una petició sense la capçalera
-`Authorization: Bearer <token>` correcta rep `401`. Cada procés informa de les seves pròpies xifres, així que fes scrape de cadascun:
+Sense `METRICS_TOKEN` els endpoints responen `404`, com si no existissin, i una petició sense la capçalera `Authorization: Bearer <token>` correcta rep `401`. Cada procés informa de les seves pròpies xifres, així que fes scrape de cadascun:
 
 | Mètrica | Què mesura |
 |--------|------------------|
@@ -71,18 +62,16 @@ Sense `METRICS_TOKEN` els endpoints responen `404`, com si no existissin, i una 
 | `af_jobs_ended_24h{status}` | Tasques que han acabat les últimes 24 hores, per estat |
 | `af_nodes{role,alive}` | Els processos registrats a la base de dades, per rol, vius o no |
 | `af_login_failures_total`, `af_login_lockouts_total` | Inicis de sessió fallits i bloquejos de comptes |
-| `af_rte_running_jobs`, `af_rte_max_jobs` | En un RTE: els playbooks que executa ara, i quants en pot executar alhora |
-| `af_rte_socket_connected` | En un RTE en mode sòcol: `1` mentre el seu sòcol cap a l'aplicació està obert, `0` quan no ho està |
+| `af_rte_running_jobs`, `af_rte_max_jobs` | En un runner de Node: els playbooks que executa ara, i quants en pot executar alhora |
+| `af_rte_socket_connected` | En un runner de Node en un mode de sòcol: `1` mentre el seu sòcol està obert, `0` quan no ho està |
 
-Les xifres de tasques i de nodes es llegeixen de la base de dades a cada scrape. Quan la base de dades no respon, es deixen
-fora, i l'scrape funciona igualment amb les altres mètriques.
+Les xifres de tasques i de nodes es llegeixen de la base de dades a cada scrape. Quan la base de dades no respon, es deixen fora, i l'scrape funciona igualment amb les altres mètriques.
 
 ---
 
 ## La pàgina Estat
 
-La pàgina **Estat**, a **Configuració > Sistema**, mostra als usuaris amb l'opció de rol `showSettings` com va la instància.
-Només llegeix, així que actualitzar-la mai no envia cap correu ni llança cap tasca. Té dues pestanyes, i el nombre de problemes es mostra a l'etiqueta de la pestanya **Comprovacions**.
+La pàgina **Estat**, a **Configuració > Sistema**, mostra als usuaris amb l'opció de rol `showSettings` com va la instància. Només llegeix, així que actualitzar-la mai no envia cap correu ni llança cap tasca. Té dues pestanyes, i el nombre de problemes es mostra a l'etiqueta de la pestanya **Comprovacions**.
 
 ### Comprovacions
 
@@ -102,7 +91,7 @@ Cada comprovació és verda (correcta), ambre (requereix atenció) o vermella (u
 | Repositoris | Vermell quan un repositori ha fallat o no té arbre de treball al disc |
 | Config seed | El fitxer de la [llavor de configuració](../seed/) es pot llegir i analitzar, i la seva darrera recàrrega ha funcionat |
 | Magatzems de secrets | Tots els magatzems de secrets responen, ambre quan el token d'un HashiCorp Vault caduca aviat |
-| Runners | Tots els runners responen, ambre quan no n'hi ha cap o no hi ha cap RTE predeterminat |
+| Runners | Tots els runners responen, ambre quan no n'hi ha cap o no hi ha cap runner d'AnsibleForms predeterminat |
 | Expressions del servidor | Ambre quan [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) és `legacy` |
 | Secrets | Ambre quan `ENCRYPTION_SECRET` és el valor predeterminat públic o `ACCESS_TOKEN_SECRET` no està definit |
 | LDAP | El servidor LDAP és accessible i el seu certificat TLS és vàlid, sense iniciar-hi sessió |
@@ -112,10 +101,6 @@ Cada comprovació és verda (correcta), ambre (requereix atenció) o vermella (u
 
 ### Informació
 
-Dades de la instància que no tenen cap veredicte, les primeres coses que es demanen en una conversa de suport: la versió
-d'AnsibleForms, la URL base, la versió i l'amfitrió de la base de dades, l'origen de la configuració, la llavor de configuració, els ajustos
-de retenció, els mètodes d'autenticació, el servidor del [canal de correu](../notification-channels.html) actiu, el nivell i el camí
-del registre, el temps en funcionament, la zona horària, la versió de Node.js i la plataforma.
+Dades de la instància que no tenen cap veredicte, les primeres coses que es demanen en una conversa de suport: la versió d'AnsibleForms, la URL base, la versió i l'amfitrió de la base de dades, l'origen de la configuració, la llavor de configuració, els ajustos de retenció, els mètodes d'autenticació, el servidor del [canal de correu](../notification-channels.html) actiu, el nivell i el camí del registre, el temps en funcionament, la zona horària, la versió de Node.js i la plataforma.
 
-La pàgina llegeix `/api/v2/health`, que necessita un usuari amb la sessió iniciada i `showSettings`. Per a un sistema de supervisió, fes servir
-les sondes i les mètriques de més amunt.
+La pàgina llegeix `/api/v2/health`, que necessita un usuari amb la sessió iniciada i `showSettings`. Per a un sistema de supervisió, fes servir les sondes i les mètriques de més amunt.

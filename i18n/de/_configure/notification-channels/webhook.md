@@ -3,7 +3,7 @@ layout: default
 title: Webhook
 parent: Benachrichtigungskanäle
 nav_order: 4
-translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
+translated_from: 20b9fa8d101e7c1b031925b9853855490f687884
 ---
 
 # Webhook
@@ -12,8 +12,7 @@ translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
 Eine JSON-Anfrage an einen beliebigen HTTP-Endpunkt
 {: .fs-6 .fw-300 }
 
-Ein Webhook-Kanal sendet eine JSON-Anfrage an einen beliebigen HTTP-Endpunkt. Sein Schritt **Endpunkt** sagt, wohin und wie, und sein
-Schritt **Anmeldedaten** enthält das **Bearer-Token**:
+Ein Webhook-Kanal sendet eine JSON-Anfrage an einen beliebigen HTTP-Endpunkt. Sein Schritt **Endpunkt** sagt, wohin und wie, und sein Schritt **Anmeldedaten** enthält das **Bearer-Token**:
 
 | Feld | Bedeutung |
 |---|---|
@@ -23,8 +22,7 @@ Schritt **Anmeldedaten** enthält das **Bearer-Token**:
 | TLS-Zertifikat prüfen | Standardmäßig ein; schalten Sie es nur für einen Endpunkt mit selbstsigniertem Zertifikat aus. |
 
 {% raw %}
-Sein Schritt **Inhalt** enthält die **Header**, zusätzliche Header als JSON-Objekt wie `{ "X-Source": "ansibleforms" }`, und den
-**Inhalt**, das JSON-Template des Bodys. Diese Platzhalter werden ausgefüllt:
+Sein Schritt **Inhalt** enthält die **Header**, zusätzliche Header als JSON-Objekt wie `{ "X-Source": "ansibleforms" }`, und den **Inhalt**, das JSON-Template des Bodys. Diese Platzhalter werden ausgefüllt:
 
 | Platzhalter | Wert |
 |---|---|
@@ -38,8 +36,7 @@ Sein Schritt **Inhalt** enthält die **Header**, zusätzliche Header als JSON-Ob
 | `{{user}}` | Der Benutzer, der den Job gestartet hat |
 | `{{link}}` | Der Link zum Job |
 
-Ein Platzhalter, der einen ganzen JSON-String bildet (`"{{text}}"`), wird durch den Wert als JSON ersetzt; innerhalb eines längeren Strings wird sein
-Text für JSON maskiert. Ein unbekannter Platzhalter bleibt, wie er geschrieben ist. Ein leerer Inhalt sendet dieses Template:
+Ein Platzhalter, der einen ganzen JSON-String bildet (`"{{text}}"`), wird durch den Wert als JSON ersetzt; innerhalb eines längeren Strings wird sein Text für JSON maskiert. Ein unbekannter Platzhalter bleibt, wie er geschrieben ist. Ein leerer Inhalt sendet dieses Template:
 
 ```json
 {

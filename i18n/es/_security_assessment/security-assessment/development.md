@@ -2,7 +2,7 @@
 layout: default
 title: Desarrollo seguro
 nav_order: 3
-translated_from: b3e00e95a21f3110307eb7eb680fa2186ea1cab6
+translated_from: 6c2b86b3d4bc18593222ffd256f28e8150cf4ca4
 ---
 
 # Desarrollo seguro
@@ -57,13 +57,9 @@ Otras dos se ejecutan en cada pull request e informan sobre él:
 
 El código y aquello de lo que depende se vuelven a comprobar tras fusionarse:
 
-* **CodeQL** analiza también cada push a `main` y a las ramas de versión, y todo el código cada semana:
-  así una regla nueva de CodeQL comprueba también el código fusionado antes de ella.
-* **Dependabot** abre un pull request por cada versión nueva de una dependencia: los paquetes npm del servidor y de la
-  interfaz, los paquetes Python del entorno de ejecución y las GitHub Actions de los pipelines cada semana, y
-  las imágenes base de los contenedores cada día.
-* Las imágenes base se fijan por digest (`node:26-trixie-slim@sha256:...`), así un build usa exactamente la imagen revisada.
-  Dependabot mueve el digest cuando la imagen se reconstruye en origen.
+* **CodeQL** analiza también cada push a `main` y a las ramas de versión, y todo el código cada semana: así una regla nueva de CodeQL comprueba también el código fusionado antes de ella.
+* **Dependabot** abre un pull request por cada versión nueva de una dependencia: los paquetes npm del servidor y de la interfaz, los paquetes Python del entorno de ejecución y las GitHub Actions de los pipelines cada semana, y las imágenes base de los contenedores cada día.
+* Las imágenes base se fijan por digest (`node:26-trixie-slim@sha256:...`), así un build usa exactamente la imagen revisada. Dependabot mueve el digest cuando la imagen se reconstruye en origen.
 
 ---
 
@@ -72,9 +68,7 @@ El código y aquello de lo que depende se vuelven a comprobar tras fusionarse:
 Una versión solo la construye y publica GitHub Actions, nunca la máquina de un desarrollador:
 
 * Una versión se corta desde `main` (o `release/6.x`), con un registro de cambios generado a partir de sus pull requests.
-* Las imágenes las construye el [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml)
-  y se suben al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, junto a [las imágenes del entorno de
-  ejecución](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). El workflow y sus logs son públicos, así que cualquiera puede ver qué entró en una imagen.
+* Las imágenes las construye el [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) y se suben al GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, junto a [las imágenes del entorno de ejecución](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). El workflow y sus logs son públicos, así que cualquiera puede ver qué entró en una imagen.
 * Las imágenes de la aplicación y del entorno de ejecución se ejecutan como el usuario sin privilegios `node` (uid 1000), nunca como root.
 
 ---

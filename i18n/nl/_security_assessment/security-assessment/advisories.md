@@ -2,7 +2,7 @@
 layout: default
 title: Beveiligingsadvisories
 nav_order: 5
-translated_from: 6c1cec5253792365347a7303bf545cdb375681fb
+translated_from: 0bcef573df66d21dc294bfe0bc5a000e99e876bd
 ---
 
 # Beveiligingsadvisories
@@ -65,8 +65,7 @@ Elke advisory op GitHub geeft de details: de impact, de voorwaarden, de CVSS-vec
 
 ## Wat dit betekent voor je versie
 
-Een advisory noemt de versies die getroffen zijn en de eerste versie waarin het is opgelost. De oplossing komt in de ondersteunde releases,
-[7.x en 6.5.x](development.html#supported-versions), en oudere releases krijgen geen patch: upgraden is de oplossing.
+Een advisory noemt de versies die getroffen zijn en de eerste versie waarin het is opgelost. De oplossing komt in de ondersteunde releases, [7.x en 6.5.x](development.html#supported-versions), en oudere releases krijgen geen patch: upgraden is de oplossing.
 
 Vergelijk de versie van een instantie (**Over** in het helpmenu, of `GET /api/v2/version`) met **Getroffen**.
 

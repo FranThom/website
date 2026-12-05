@@ -3,7 +3,7 @@ layout: default
 title: Pausar tarefas
 parent: Tarefas
 nav_order: 3.5
-translated_from: f1b19f0af666a9d41469e7b55f74a2df8e9451ca
+translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
 ---
 
 # Pausar tarefas
@@ -61,20 +61,15 @@ Uma tarefa que pode ser pausada tem um botão laranja na página, entre **Em exe
 * **Pausar após a tarefa Ansible atual**, para um playbook;
 * **Pausar após o passo atual**, para um workflow.
 
-Depois de pedida, o botão diz **Pausa pedida** até a tarefa chegar à pausa. A tarefa passa então ao estado `paused`, o seu tempo
-para, e a sua página abre no fim da saída, com **Retomar** a laranja e a caixa final chamada **Hora de pausa**.
+Depois de pedida, o botão diz **Pausa pedida** até a tarefa chegar à pausa. A tarefa passa então ao estado `paused`, o seu tempo para, e a sua página abre no fim da saída, com **Retomar** a laranja e a caixa final chamada **Hora de pausa**.
 
-A linha de título da página da tarefa oferece também **Pausar tarefa** e **Retomar tarefa**. Na API, são
-`POST /api/v2/job/{id}/pause` e `POST /api/v2/job/{id}/resume`; uma retoma enviada antes de a pausa ser atingida anula-a.
+A linha de título da página da tarefa oferece também **Pausar tarefa** e **Retomar tarefa**. Na API, são `POST /api/v2/job/{id}/pause` e `POST /api/v2/job/{id}/resume`; uma retoma enviada antes de a pausa ser atingida anula-a.
 
 ---
 
 ## A lista Em pausa
 
-O menu **Tarefas** lista-as em **Presente**, como **Em pausa** (`/jobs/paused`), com a contagem a laranja se houver alguma.
-
-As tarefas marcadas são retomadas em conjunto com **Retomar**, ou interrompidas com **Interromper**, que pergunta antes. O menu da
-linha (⋮) de uma tarefa em pausa oferece também **Retomar** e **Interromper**.
+O menu **Tarefas** lista-as em **Presente**, como **Em pausa** (`/jobs/paused`), com a contagem a laranja se houver alguma. As tarefas marcadas são retomadas em conjunto com **Retomar**, ou interrompidas com **Interromper**, que pergunta antes. O menu da linha (⋮) de uma tarefa em pausa oferece também **Retomar** e **Interromper**.
 
 ---
 
@@ -87,20 +82,15 @@ Uma tarefa em pausa demasiado tempo é interrompida: um playbook em pausa ocupa 
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | As horas que uma tarefa pode ficar em pausa; `0` nunca interrompe nenhuma |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Quando a verificação corre |
 
-O [processo do sistema](system-tasks.html) **Interromper pausas vencidas** verifica as tarefas em pausa a cada 5 minutos e
-interrompe as que passam do limite, como diz a sua saída. O limite define-se em **Definições > Sistema > Geral**, separador **Tarefas**.
+O [processo do sistema](system-tasks.html) **Interromper pausas vencidas** verifica as tarefas em pausa a cada 5 minutos e interrompe as que passam do limite, como diz a sua saída. O limite define-se em **Definições > Sistema > Geral**, separador **Tarefas**.
 
 ---
 
 ## Retomar após o reinício do runner
 
-Um playbook guarda pontos de controlo, para que um reinício do seu runner não o termine como abandonado.
+Um playbook guarda pontos de controlo, para que um reinício do seu runner não o termine como abandonado. Após cada tarefa Ansible, o runner regista os facts de cada host, os resultados registados, os valores de `set_fact` e `include_vars` e a primeira tarefa por terminar, cifrados na base de dados até ao fim.
 
-Após cada tarefa Ansible, o runner regista os facts de cada host, os resultados registados, os valores de `set_fact` e `include_vars`
-e a primeira tarefa por terminar, cifrados na base de dados até ao fim.
-
-Quando o seu runner reiniciou sem ele, o playbook fica em pausa em vez de abandonado, e a sua saída diz onde parou.
-**Retomar** inicia-o de novo na primeira tarefa por terminar, com os seus facts e variáveis, sem os hosts com falha.
+Quando o seu runner reiniciou sem ele, o playbook fica em pausa em vez de abandonado, e a sua saída diz onde parou. **Retomar** inicia-o de novo na primeira tarefa por terminar, com os seus facts e variáveis, sem os hosts com falha.
 
 Um playbook retoma bem quando:
 
@@ -109,8 +99,7 @@ Um playbook retoma bem quando:
 * as suas tarefas são idempotentes: a que corria quando o runner parou corre de novo, em cada host;
 * os seus plays correm com a estratégia `linear`, sem `serial` nem `vars_prompt`.
 
-Uma retoma é recusada onde nada pode ser restaurado, por exemplo num bloco com `rescue` ou `always`, ou enquanto um handler
-notificado ainda não correu. A página esconde então **Retomar**, e a saída diz porquê.
+Uma retoma é recusada onde nada pode ser restaurado, por exemplo num bloco com `rescue` ou `always`, ou enquanto um handler notificado ainda não correu. A página esconde então **Retomar**, e a saída diz porquê.
 
 ---
 
@@ -120,10 +109,9 @@ Pausar um playbook exige um runner 7.10.0 ou posterior, e os seus pontos de cont
 
 | Runner | Pausar e retomar | Retomar após um reinício |
 |---|---|---|
-| RTE de Node, modo `outbound` ou `inbound` | Sim | Sim |
-| RTE de Node, modo `database` obsoleto | Sim | Não: a tarefa termina como abandonada |
-| [RTE Runner em Go](../rte/runner/#pause-and-resume) | Sim, em Docker, Podman e Kubernetes | Sim |
+| [Runner Node](../rte/run.html), modo `outbound` ou `inbound` | Sim | Sim |
+| Runner Node, modo `database` obsoleto | Sim | Não: a tarefa termina como abandonada |
+| [Runner](../rte/runner/#pause-and-resume), em Go | Sim, em Docker, Podman e Kubernetes | Sim |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | Não | Não |
 
-No Kubernetes, uma tarefa que o Runner em Go iniciou antes da atualização para 7.10.0 não pode ser pausada: o Runner regista a pausa
-e a tarefa continua. Um playbook iniciado antes da 7.10.0 não tem pontos de controlo.
+No Kubernetes, uma tarefa que o Runner iniciou antes da atualização para 7.10.0 não pode ser pausada: regista a pausa e a tarefa continua. Um playbook iniciado antes da 7.10.0 não guardou pontos de controlo e não pode retomar após um reinício.

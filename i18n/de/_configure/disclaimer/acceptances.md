@@ -3,7 +3,7 @@ layout: default
 title: Zustimmungen
 parent: Haftungsausschluss
 nav_order: 3
-translated_from: 952000db809a111ac98ba2850a5eb8b31e7a96f5
+translated_from: bc92a57370ab6a0f50e770b852d6f61eca6a0725
 ---
 
 # Zustimmungen
@@ -35,7 +35,6 @@ Jede Zustimmung wird für den Benutzer und die Version festgehalten, und der Tab
 
 Ab 7.3.0 lassen sich ausgewählte Benutzer bitten, eine Version erneut zu akzeptieren, ohne alle zu fragen.
 
-**Erneut anfragen** im Menü einer Zeile oder auf den in der Liste angehakten Zeilen löscht diese Zustimmungen nach einer Bestätigung: Diese Benutzer erhalten den
-Haftungsausschluss bei ihrer nächsten Anfrage erneut, ohne sich neu anzumelden. Die Liste lässt sich, wie jede Tabelle, auch exportieren.
+**Erneut anfragen** im Menü einer Zeile oder auf den in der Liste angehakten Zeilen löscht diese Zustimmungen nach einer Bestätigung: Diese Benutzer erhalten den Haftungsausschluss bei ihrer nächsten Anfrage erneut, ohne sich neu anzumelden. Die Liste lässt sich, wie jede Tabelle, auch exportieren.
 
 Das [Audit-Protokoll](../production/logs.html#audit-trail) hält außerdem jede Zustimmung, jede Ablehnung und jede Änderung des Haftungsausschlusses fest.

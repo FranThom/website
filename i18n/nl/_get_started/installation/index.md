@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 2f29dfbe28566b05acf7706ee6ce39d3e2f75dab
+translated_from: 13c9af83ae6fa40d093d365f29f8d474e61c0632
 ---
 
 # Installatie
@@ -34,8 +34,7 @@ AnsibleForms ondersteunt verschillende installatiemethoden, elk beschreven op ee
 | [Kubernetes](kubernetes.html) | Installeer de Helm-chart en start met Kubernetes AnsibleForms en de bijbehorende MySQL-database |
 
 {: .note }
-> **Aanbeveling** Het installatieprogramma is sinds 7.3.0 de snelste weg naar een werkende instantie: op basis van een paar vragen zet het het Docker Compose-project op
-> Docker of Podman op, of een van de andere methoden. De Docker-images bevatten alle afhankelijkheden.
+> **Aanbeveling** Het installatieprogramma is sinds 7.3.0 de snelste weg naar een werkende instantie: op basis van een paar vragen zet het het Docker Compose-project op Docker of Podman op, of een van de andere methoden. De Docker-images bevatten alle afhankelijkheden.
 
 ```bash
 curl -fsSL https://ansibleforms.com/install | sh
@@ -43,34 +42,26 @@ curl -fsSL https://ansibleforms.com/install | sh
 
 Om een bestaande installatie naar een nieuwere release te brengen, zie [Upgraden](../upgrading/).
 
-Elke methode draait één RTE naast de app, de container (of service) die de playbooks uitvoert. Wil je er nog een toevoegen, op een andere host of in een ander
-datacenter, installeer dan een Runner met het [installatieprogramma](installer.html#a-runner): die belt AnsibleForms aan over één WebSocket (uitgaand, zie
-[Modi](../rte/modes.html)) en bevat geen database-inloggegevens. Zie ook [Runtime-omgevingen](../rte/) en het bijbehorende runbook
-[Een RTE in een ander datacenter](../rte/another-datacenter.html).
+Elke methode draait één runner naast de app, die de jobs uitvoert (zie [Hoe een job draait](../run/)). Met Docker, Docker Compose en Kubernetes is dat de [AnsibleForms-runner](../rte/runner/), die elke job in een eigen container of pod start; native en vanuit de broncode is het de [Node-runner](../rte/run.html), die elk playbook als een eigen childproces uitvoert. Wil je er nog een toevoegen, op een andere host of in een ander datacenter, installeer dan een Runner met het [installatieprogramma](installer.html#a-runner): die belt AnsibleForms aan over één WebSocket (uitgaand, zie [Modi](../rte/modes.html)) en bevat geen database-inloggegevens. Zie ook het runbook [Een ander datacenter](../rte/another-datacenter.html).
 
 ---
 
 ## Image-tags
 
-De image wordt gepubliceerd als `ghcr.io/ansibleforms/ansibleforms` op de GitHub Container Registry, die van het
-project is en anonieme pulls niet beperkt. Elke release vanaf 7.0.0 wordt alleen daar gepubliceerd, en de 6.x-releases
-staan er ook.
+De image wordt gepubliceerd als `ghcr.io/ansibleforms/ansibleforms` op de GitHub Container Registry, die van het project is en anonieme pulls niet beperkt. Elke release vanaf 7.0.0 wordt alleen daar gepubliceerd, en de 6.x-releases staan er ook.
 
-Sinds 7 draaien playbooks op een RTE, die naast de app in drie lagen wordt gepubliceerd (zie [De RTE-images](../rte/images.html)):
+Sinds 7 draaien playbooks in een runtime-omgeving, een image die naast de app in drie lagen wordt gepubliceerd (zie [De RTE-images](../rte/images.html)):
 
 | Image | Wat het is |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms` | De webapplicatie en de API, zonder python of ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | De RTE zonder python of ansible: de basis voor je eigen RTE |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | De runtime-omgeving zonder python of ansible: de basis voor je eigen image |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | De basis met python, ansible-core en een paar bibliotheken: de image om je collections aan toe te voegen |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full` | De core met het `ansible`-pakket, de bijbehorende collections en bibliotheken: de standaard-RTE |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full` | De core met het `ansible`-pakket, de bijbehorende collections en bibliotheken: de standaard-runtime-omgeving |
 
-De vier images worden in dezelfde run gebouwd en dragen dezelfde tags, dus een RTE-tag komt altijd overeen met die van de app. Vanaf 7.6.0 bevat
-elke tag een image voor `linux/amd64` en een voor `linux/arm64`, en Docker, Podman en Kubernetes halen zelf die van de host op.
+De vier images worden in dezelfde run gebouwd en dragen dezelfde tags, dus de tag van een RTE-image komt altijd overeen met die van de app. Vanaf 7.6.0 bevat elke tag een image voor `linux/amd64` en een voor `linux/arm64`, en Docker, Podman en Kubernetes halen zelf die van de host op. De image van de [AnsibleForms-runner](../rte/runner/), `ghcr.io/ansibleforms/ansibleforms-rte-runner`, komt uit een eigen repository, en zijn versies volgen die van de app vanaf 7.8.0.
 
-De oude Docker Hub-repository, `ansibleguy/ansibleforms`, wordt niet meer bijgewerkt. De bestaande
-releases blijven staan, maar er komen geen nieuwe versies van welke lijn dan ook bij. Pull je daarvandaan, stap dan over
-op `ghcr.io/ansibleforms/ansibleforms` met dezelfde tag om updates te blijven ontvangen.
+De oude Docker Hub-repository, `ansibleguy/ansibleforms`, wordt niet meer bijgewerkt. De bestaande releases blijven staan, maar er komen geen nieuwe versies van welke lijn dan ook bij. Pull je daarvandaan, stap dan over op `ghcr.io/ansibleforms/ansibleforms` met dezelfde tag om updates te blijven ontvangen.
 
 Op elke image zijn de volgende tags beschikbaar; de RTE-images beginnen bij 7.0.0 en hebben dus geen 6.x-tags:
 
@@ -82,7 +73,6 @@ Op elke image zijn de volgende tags beschikbaar; de RTE-images beginnen bij 7.0.
 | `7.0.0`, `6.5.5` | precies die release |
 | `latest-rc` | de nieuwste release candidate, of de nieuwste release als die nieuwer is; elke candidate heeft ook een eigen tag |
 
-`latest` gaat alleen vooruit: een patch voor een oudere hoofdversie (bijvoorbeeld een 6.5.x die na 7.0.0
-uitkomt) verplaatst `6` en `6.5`, maar nooit `latest`.
+`latest` gaat alleen vooruit: een patch voor een oudere hoofdversie (bijvoorbeeld een 6.5.x die na 7.0.0 uitkomt) verplaatst `6` en `6.5`, maar nooit `latest`.
 
 Wil je op een hoofdversie blijven, gebruik dan het nummer ervan (`6`) in plaats van `latest`.

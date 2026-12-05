@@ -18,8 +18,7 @@ Scheduled, manual and API pulls, and local changes
 
 ## Pulling changes
 
-A repository is pulled on its schedule, at start, from the page, or through the API; there is no webhook endpoint. From 7.9.0 a
-repository turned off is pulled by none of them (see [Turning a repository off](adding.html#turning-a-repository-off)).
+A repository is pulled on its schedule, at start, from the page, or through the API; there is no webhook endpoint. From 7.9.0 a repository turned off is pulled by none of them (see [Turning a repository off](adding.html#turning-a-repository-off)).
 
 | Trigger | How |
 |---|---|
@@ -37,17 +36,13 @@ AnsibleForms has no dedicated webhook receiver, but a CI job or a git server web
 curl -X POST -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/repository/forms/pull
 ```
 
-Create the token as described in [API tokens](../profile/api-token.html), for a user whose role has `showSettings` or
-`showConnectionsSettings`. `/api/v2/forms-repos/pull/<name>` needs `showDesigner` and `allowFormDesign` instead, with the designer
-switched on ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` returns the
-`head`, `status` and `output`, so a pipeline can check which commit the instance runs after a pull.
+Create the token as described in [API tokens](../profile/api-token.html), for a user whose role has `showSettings` or `showConnectionsSettings`. `/api/v2/forms-repos/pull/<name>` needs `showDesigner` and `allowFormDesign` instead, with the designer switched on ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` returns the `head`, `status` and `output`, so a pipeline can check which commit the instance runs after a pull.
 
 ### Local changes
 
 A pull never overwrites work that is not pushed yet, so a scheduled pull checks the working tree before it runs.
 
-A scheduled pull is skipped while the working tree has uncommitted changes or unpushed commits, and while a designer
-holds the designer lock. A manual pull of a working tree with conflicting changes fails with:
+A scheduled pull is skipped while the working tree has uncommitted changes or unpushed commits, and while a designer holds the designer lock. A manual pull of a working tree with conflicting changes fails with:
 
 ```
 Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.

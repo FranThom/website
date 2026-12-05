@@ -3,7 +3,7 @@ layout: default
 title: Odpowiedzi i błędy
 parent: API REST
 nav_order: 3
-translated_from: 2687f844abe74f8c0e76c8685a1bd57151edc933
+translated_from: 70457075ade5df9fce61c3eceb61374057042d92
 ---
 
 # Odpowiedzi i błędy
@@ -53,8 +53,7 @@ Kod stanu mówi, co poszło nie tak:
 | `429` | Zbyt wiele żądań do endpointów logowania i tokenów albo zbyt wiele nieudanych logowań (zobacz [Uwierzytelnianie](authentication.html)) |
 | `500` | Błąd serwera; przyczyna jest w dzienniku serwera |
 
-W przypadku zadania `409` oznacza, że jest ono w niewłaściwym stanie dla danej akcji: przerwanie zadania, które nie działa (lub którego przerwanie już zlecono),
-ponowne uruchomienie zadania, które wciąż działa, albo zatwierdzenie lub odrzucenie zadania, które już nie czeka na zatwierdzenie.
+W przypadku zadania `409` oznacza, że jest ono w niewłaściwym stanie dla danej akcji: przerwanie zadania, które nie działa (lub którego przerwanie już zlecono), ponowne uruchomienie zadania, które wciąż działa, albo zatwierdzenie lub odrzucenie zadania, które już nie czeka na zatwierdzenie.
 
 ---
 

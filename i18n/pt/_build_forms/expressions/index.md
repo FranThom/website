@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 52d74e32540fba4dfa5078c8976147b39a2ad2cf
+translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
 ---
 
 # Expressões
@@ -30,9 +30,7 @@ O atributo `expression` está disponível em vários tipos de campo:
 - campo `html` - para construir o seu conteúdo HTML
 - campos `yaml` e `list` - para preencher os seus dados
 
-As expressões JavaScript são avaliadas no **lado do servidor** (predefinição) ou no **lado do cliente**, conforme a propriedade do campo `runLocal`.
-Um campo `html`, e os tipos de campo `local`, `local_out` e `credential`, executam sempre a sua expressão no navegador, independentemente
-do que diga `runLocal`.
+As expressões JavaScript são avaliadas no **lado do servidor** (predefinição) ou no **lado do cliente**, conforme a propriedade do campo `runLocal`. Um campo `html`, e os tipos de campo `local`, `local_out` e `credential`, executam sempre a sua expressão no navegador, independentemente do que diga `runLocal`.
 
 - **No lado do servidor** (`runLocal: false`, a predefinição) - funções predefinidas que obtêm dados de APIs, ficheiros e bases de dados.
 - **No lado do cliente** (`runLocal: true`) - O código tira partido de todo o motor JavaScript na sandbox do navegador para cálculos, transformações e manipulações.
@@ -43,12 +41,10 @@ do que diga `runLocal`.
 
 Como as expressões são avaliadas com a função JavaScript `eval`, a injeção de código é uma preocupação a ter em conta:
 
-- **As expressões do lado do servidor** passam primeiro por um sanitizador: cada chamada tem de ser uma função `fn.` ou `fnc.`, e são recusadas as várias linhas,
-  `;`, os template literals, `process.env` e as formas de escapar de `eval` (`import`, `require`, `constructor`, ...).
+- **As expressões do lado do servidor** passam primeiro por um sanitizador: cada chamada tem de ser uma função `fn.` ou `fnc.`, e são recusadas as várias linhas, `;`, os template literals, `process.env` e as formas de escapar de `eval` (`import`, `require`, `constructor`, ...).
 - **As expressões do lado do cliente** são avaliadas na sandbox do navegador e podem ser consideradas seguras.
 
-O rigor do sanitizador depende de
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
+O rigor do sanitizador depende de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
 
 | Valor | Expressões do lado do servidor |
 |---|---|

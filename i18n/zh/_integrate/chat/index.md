@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /chat/
-translated_from: 7c15de43a5f69fd80751b38b0fd379f282ffd84c
+translated_from: b20fbea8dba5299dc2c80c91ee097066062969ed
 ---
 
 # 聊天助手
@@ -21,9 +21,7 @@ translated_from: 7c15de43a5f69fd80751b38b0fd379f282ffd84c
 
 面向开启它的管理员以及与它对话的用户：通过对话填写和启动表单。
 
-每个页面上都有一个聊天按钮，点击后会打开一个
-助手，它会找到合适的表单、询问缺少的信息、把表单本身的
-选项以按钮形式提供，并显示一份带有 **运行** 按钮的摘要。只有用户点击该按钮时，作业才会启动。
+每个页面上都有一个聊天按钮，点击后会打开一个助手，它会找到合适的表单、询问缺少的信息、把表单本身的选项以按钮形式提供，并显示一份带有 **运行** 按钮的摘要。只有用户点击该按钮时，作业才会启动。
 
 ---
 
@@ -32,7 +30,7 @@ translated_from: 7c15de43a5f69fd80751b38b0fd379f282ffd84c
 助手通过服务器与 AI 模型通信，服务器使用与浏览器相同的表单引擎来响应模型的请求：
 
 ```text
-the user types           -> AnsibleForms server -> the AI model (Anthropic, OpenAI, ...)
+the user types           ->     controller      -> the AI model (Anthropic, OpenAI, ...)
                                    |                  asks for a tool
                                    v
                          catalog | resolve | relaunch preview | job status
@@ -43,8 +41,7 @@ the page shows the reply, the choices, and a summary card with a Launch button
 the user clicks Launch   -> AnsibleForms resolves the form again and launches exactly that payload, once
 ```
 
-- **模型调用来自服务器**，从不来自浏览器，因此 API 密钥始终留在服务器上
-  （参见 [提供方](providers.html)）。
+- **模型调用来自服务器**，从不来自浏览器，因此 API 密钥始终留在服务器上（参见 [提供方](providers.html)）。
 - **模型无法启动任何东西。** 它准备一份一次性摘要；点击运行时会在执行前重新检查它。
 - **目标由用户选择。** 选项和必填的名称都来自用户，从不来自模型。
 - **输入“是”或“运行”不会有任何作用。** 只有按钮才能启动作业。

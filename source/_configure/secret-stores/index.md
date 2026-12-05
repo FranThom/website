@@ -24,16 +24,12 @@ For administrators: connect a secret manager, and let credentials read their use
 
 ## How it works
 
-A **secret store** is a connection to a secret manager, added under
-**Connections > Secret stores**. A **credential** can then name a store and a place in it
-(the *secret reference*). When a form, a playbook or an expression uses that credential:
+A **secret store** is a connection to a secret manager, added under **Connections > Secret stores**. A **credential** can then name a store and a place in it (the *secret reference*). When a form, a playbook or an expression uses that credential:
 
 - **user** and **password** are read from the store, every time (within the store's cache time);
-- **host**, **port** and **database** stay those of the credential row. When the row leaves
-  one of them empty and the secret carries it, the value from the secret is used.
+- **host**, **port** and **database** stay those of the credential row. When the row leaves one of them empty and the secret carries it, the value from the secret is used.
 
-Forms keep referring to the credential by name, so moving a password into a store changes
-nothing in your forms.
+Forms keep referring to the credential by name, so moving a password into a store changes nothing in your forms.
 
 | Store type | Status |
 |---|---|
@@ -58,11 +54,9 @@ From 7.3.0 only an admin can add, change or delete a store, as its token or key 
 | Extra options (JSON) | Options specific to the type, as a JSON object. |
 | Enabled | From 7.9.0, on by default: turned off, the store is asked nothing, see [Turning a store off](#turning-a-store-off). |
 
-Up to 7.2.0 the address, the token and the TLS settings were fields of the store. The upgrade to 7.3.0 moves them into its
-credential, named `<store>-token` (or `<store>-appid` for CyberArk), see [Addresses in credentials](../credentials/types.html#addresses-in-credentials).
+Up to 7.2.0 the address, the token and the TLS settings were fields of the store. The upgrade to 7.3.0 moves them into its credential, named `<store>-token` (or `<store>-appid` for CyberArk), see [Addresses in credentials](../credentials/types.html#addresses-in-credentials).
 
-**Test connection** checks access without reading a secret. The **Status** page checks every store, and warns 7 days
-before a Vault token expires.
+**Test connection** checks access without reading a secret. The **Status** page checks every store, and warns 7 days before a Vault token expires.
 
 Each secret manager has a page of its own:
 
@@ -77,10 +71,7 @@ Each secret manager has a page of its own:
 
 From 7.9.0 a store turned off is kept with its settings, but asked nothing until it is turned on again.
 
-Turn it off with **Disable** in its row menu, at once, or with the **Enabled** switch at the end of its page's **Details**, written by
-**Save**. While it is off, the credentials kept in it do not resolve: each use of one is refused, saying
-`The secret store '<name>' is disabled`, as is the store's **Test connection**. The [config seed](../seed/) and a repository's
-`controller_secret_stores:` entries take `enabled: false` for one that is off.
+Turn it off with **Disable** in its row menu, at once, or with the **Enabled** switch at the end of its page's **Details**, written by **Save**. While it is off, the credentials kept in it do not resolve: each use of one is refused, saying `The secret store '<name>' is disabled`, as is the store's **Test connection**. The [config seed](../seed/) and a repository's `controller_secret_stores:` entries take `enabled: false` for one that is off.
 
 ---
 
@@ -88,13 +79,11 @@ Turn it off with **Disable** in its row menu, at once, or with the **Enabled** s
 
 ### In a credential
 
-Under **Connections > Credentials**, on the credential's **Store** step, choose **Secret store** and **Point to a key**, then pick
-the **Secret store** and fill in the **Reference**. The user and password are then read from the store, not typed in.
+Under **Connections > Credentials**, on the credential's **Store** step, choose **Secret store** and **Point to a key**, then pick the **Secret store** and fill in the **Reference**. The user and password are then read from the store, not typed in.
 
 ### Inline, without a credential row
 
-Anywhere a credential name is accepted, you can reference a store directly instead (`fnCredentials`, `fnRestBasic`,
-a form's `credentials:`, a query's `dbConfig`).
+Anywhere a credential name is accepted, you can reference a store directly instead (`fnCredentials`, `fnRestBasic`, a form's `credentials:`, a query's `dbConfig`).
 
 ```javascript
 fn.fnCredentials('secret:vault:secret/myapp/prod')   // secret:<store>:<reference>
@@ -108,8 +97,7 @@ fn.fnCredentials('vault:secret/myapp/prod')          // the store named `vault`
   dbConfig: secret:vault:secret/cmdb/db
 ```
 
-From 7.5.0 a `dbConfig` names a [database](../databases.html) first; a reference like this one is no database, so it is still read
-from the store. A database can also read its login from a store, through a credential of type database that uses one.
+From 7.5.0 a `dbConfig` names a [database](../databases.html) first; a reference like this one is no database, so it is still read from the store. A database can also read its login from a store, through a credential of type database that uses one.
 
 Without a credential row, a database secret needs at least a `db_type` and a host, for example:
 
@@ -133,11 +121,9 @@ A secret is mapped to a credential with these aliases. Other keys are passed thr
 | `db_name` | `db_name`, `database` |
 | `db_type`, `secure` | same name (inline secrets only) |
 
-For a credential row, host, port and database name from the secret are used only where the
-row leaves them empty.
+For a credential row, host, port and database name from the secret are used only where the row leaves them empty.
 
-A secret with a different structure can be reshaped with a `jq` expression, passed as the third argument of
-`fnCredentials`:
+A secret with a different structure can be reshaped with a `jq` expression, passed as the third argument of `fnCredentials`:
 
 ```javascript
 // secret: { "creds": { "u": "admin", "p": "Netapp12" } }
@@ -150,8 +136,7 @@ fn.fnCredentials('vault:secret/weird', '', '.creds | { user: .u, password: .p }'
 
 From 7.6.0 a credential's user and password can be written to a store when the credential is saved, so they never have to be put there first.
 
-On the credential's **Store** step, choose **Secret store** and **Write to a key**, pick the store and fill in the **Reference**. The
-**Login** step then asks the user and password, and **Save** writes them to the store; AnsibleForms keeps only the store and the reference.
+On the credential's **Store** step, choose **Secret store** and **Write to a key**, pick the store and fill in the **Reference**. The **Login** step then asks the user and password, and **Save** writes them to the store; AnsibleForms keeps only the store and the reference.
 
 - Only a store with **Allow writing** switched on in its **Options** is offered, and it writes only where its options allow.
 - A key that already holds a secret is replaced only when **Overwrite a secret already there** is ticked; otherwise nothing is written or saved.
@@ -192,17 +177,13 @@ credentials:
       is_database: true
 ```
 
-The store logs in with its credential: a `vault` one holds the Vault's address in `url` and the token as its password, a `cyberark`
-one the AppID and the CCP address. Without a credential, the store's own `url` and `token` are used.
-A store that allows writing sets `write_enabled: true` and `write_prefix` (a CyberArk its safes), and a CyberArk also `pvwa_url`,
-`pvwa_credential`, `pvwa_auth` and `platform_id`. For details, see [Config seed](../seed).
+The store logs in with its credential: a `vault` one holds the Vault's address in `url` and the token as its password, a `cyberark` one the AppID and the CCP address. Without a credential, the store's own `url` and `token` are used. A store that allows writing sets `write_enabled: true` and `write_prefix` (a CyberArk its safes), and a CyberArk also `pvwa_url`, `pvwa_credential`, `pvwa_auth` and `platform_id`. For details, see [Config seed](../seed).
 
 ---
 
 ## Upgrading from the VAULT_* variables
 
-Before 7 the only store was a HashiCorp Vault configured with `VAULT_*` environment
-variables, and a credential pointed at it with **Vault path**.
+Before 7 the only store was a HashiCorp Vault configured with `VAULT_*` environment variables, and a credential pointed at it with **Vault path**.
 
 - **The variables are imported once** as a store named `vault`; remove them afterwards.
 - **Credentials with a `vault_path`** now use that store; `vault_path` goes away in 8.

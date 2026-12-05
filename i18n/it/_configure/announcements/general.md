@@ -3,7 +3,7 @@ layout: default
 title: Generale
 parent: Annunci
 nav_order: 1
-translated_from: e5c14d608eacfef0f3aa1a322d0ac0275b55f91e
+translated_from: 50047c135c66bdc550e4ce42d9274c64afff09a9
 ---
 
 # Generale
@@ -21,8 +21,7 @@ L'interruttore Abilitato di ogni annuncio, che ha sostituito l'interruttore unic
 
 Dalla 7.3.0 ogni annuncio si attiva o si disattiva da solo, con il suo interruttore **Abilitato**.
 
-Un nuovo annuncio è abilitato. **Disabilita** nel menu della sua riga, o l'interruttore **Abilitato** nella sua pagina, lo nasconde sotto l'intestazione e lo lascia
-nella lista, e **Abilita** lo mostra di nuovo dalla sua data di inizio fino alla sua data di fine. L'interruttore viene salvato subito.
+Un nuovo annuncio è abilitato. **Disabilita** nel menu della sua riga, o l'interruttore **Abilitato** nella sua pagina, lo nasconde sotto l'intestazione e lo lascia nella lista, e **Abilita** lo mostra di nuovo dalla sua data di inizio fino alla sua data di fine. L'interruttore viene salvato subito.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Goedkeuringspunten
-parent: Formulieren
+parent: "Formuliertypen"
 nav_order: 8
-translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
+translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
 ---
 
 # Goedkeuringspunten
@@ -32,8 +32,7 @@ Een goedkeuringspunt zet de job stil op zijn plek in het formulier, tot een goed
 
 ## Je eigen job goedkeuren
 
-Vanaf 7.3.0 kan de gebruiker die een job startte hem niet goedkeuren, ook niet met een van de rollen van de goedkeuring, dus er is een tweede persoon voor nodig; een admin kan altijd goedkeuren, ook zijn eigen jobs.
-Degene die de job startte, kan zijn eigen job nog wel afwijzen (intrekken). Stel `allowSelf: true` in wanneer hij hem ook mag goedkeuren, bijvoorbeeld in een testformulier:
+Vanaf 7.3.0 kan de gebruiker die een job startte hem niet goedkeuren, ook niet met een van de rollen van de goedkeuring, dus er is een tweede persoon voor nodig; een admin kan altijd goedkeuren, ook zijn eigen jobs. Degene die de job startte, kan zijn eigen job nog wel afwijzen (intrekken). Stel `allowSelf: true` in wanneer hij hem ook mag goedkeuren, bijvoorbeeld in een testformulier:
 
 ```yaml
 approval:

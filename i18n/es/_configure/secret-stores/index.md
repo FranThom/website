@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
+translated_from: 226fdb40f75153172a129a32001366a25c5e1a5a
 ---
 
 # Almacenes de secretos
@@ -25,16 +25,12 @@ Para administradores: conectar un gestor de secretos, para que las credenciales 
 
 ## Cómo funciona
 
-Un **almacén de secretos** es una conexión a un gestor de secretos, añadida en
-**Conexiones > Almacenes de secretos**. Una **credencial** puede entonces nombrar un almacén y un lugar dentro de él
-(la *referencia del secreto*). Cuando un formulario, un playbook o una expresión usa esa credencial:
+Un **almacén de secretos** es una conexión a un gestor de secretos, añadida en **Conexiones > Almacenes de secretos**. Una **credencial** puede entonces nombrar un almacén y un lugar dentro de él (la *referencia del secreto*). Cuando un formulario, un playbook o una expresión usa esa credencial:
 
 - el **usuario** y la **contraseña** se leen del almacén, cada vez (dentro del tiempo de caché del almacén);
-- el **host**, el **puerto** y la **base de datos** siguen siendo los de la fila de la credencial. Cuando la fila deja
-  alguno de ellos vacío y el secreto lo incluye, se usa el valor del secreto.
+- el **host**, el **puerto** y la **base de datos** siguen siendo los de la fila de la credencial. Cuando la fila deja alguno de ellos vacío y el secreto lo incluye, se usa el valor del secreto.
 
-Los formularios siguen refiriéndose a la credencial por su nombre, así que mover una contraseña a un almacén no cambia
-nada en tus formularios.
+Los formularios siguen refiriéndose a la credencial por su nombre, así que mover una contraseña a un almacén no cambia nada en tus formularios.
 
 | Tipo de almacén | Estado |
 |---|---|
@@ -59,11 +55,9 @@ Desde 7.3.0 solo un admin puede añadir, cambiar o eliminar un almacén, ya que 
 | Opciones adicionales (JSON) | Opciones propias del tipo, como objeto JSON. |
 | Habilitado | Desde la 7.9.0, activado por defecto: desactivado, al almacén no se le pide nada, consulta [Desactivar un almacén](#turning-a-store-off). |
 
-Hasta 7.2.0 la dirección, el token y los ajustes TLS eran campos del almacén. La actualización a 7.3.0 los mueve a su
-credencial, llamada `<store>-token` (o `<store>-appid` para CyberArk), consulta [Direcciones en las credenciales](../credentials/types.html#addresses-in-credentials).
+Hasta 7.2.0 la dirección, el token y los ajustes TLS eran campos del almacén. La actualización a 7.3.0 los mueve a su credencial, llamada `<store>-token` (o `<store>-appid` para CyberArk), consulta [Direcciones en las credenciales](../credentials/types.html#addresses-in-credentials).
 
-**Probar conexión** comprueba el acceso sin leer ningún secreto. La página **Estado** comprueba todos los almacenes, y avisa 7 días
-antes de que caduque un token de Vault.
+**Probar conexión** comprueba el acceso sin leer ningún secreto. La página **Estado** comprueba todos los almacenes, y avisa 7 días antes de que caduque un token de Vault.
 
 Cada gestor de secretos tiene su propia página:
 
@@ -78,10 +72,7 @@ Cada gestor de secretos tiene su propia página:
 
 Desde la 7.9.0 un almacén desactivado se conserva con sus ajustes, pero no se le pide nada hasta que se vuelve a activar.
 
-Desactívalo con **Desactivar** en el menú de su fila, al instante, o con el interruptor **Habilitado** al final de los **Detalles** de su página, que escribe
-**Guardar**. Mientras está desactivado, las credenciales que guarda no se resuelven: se rechaza cada uso de una, con el mensaje
-`The secret store '<name>' is disabled`, y lo mismo su **Probar conexión**. La [semilla de configuración](../seed/) y las entradas
-`controller_secret_stores:` de un repositorio aceptan `enabled: false` para uno que está desactivado.
+Desactívalo con **Desactivar** en el menú de su fila, al instante, o con el interruptor **Habilitado** al final de los **Detalles** de su página, que escribe **Guardar**. Mientras está desactivado, las credenciales que guarda no se resuelven: se rechaza cada uso de una, con el mensaje `The secret store '<name>' is disabled`, y lo mismo su **Probar conexión**. La [semilla de configuración](../seed/) y las entradas `controller_secret_stores:` de un repositorio aceptan `enabled: false` para uno que está desactivado.
 
 ---
 
@@ -89,13 +80,11 @@ Desactívalo con **Desactivar** en el menú de su fila, al instante, o con el in
 
 ### En una credencial
 
-En **Conexiones > Credenciales**, en el paso **Almacén** de la credencial, elige **Almacén de secretos** y **Apuntar a una clave**, luego
-elige el **Almacén de secretos** y rellena la **Referencia**. El usuario y la contraseña se leen entonces del almacén, no se escriben.
+En **Conexiones > Credenciales**, en el paso **Almacén** de la credencial, elige **Almacén de secretos** y **Apuntar a una clave**, luego elige el **Almacén de secretos** y rellena la **Referencia**. El usuario y la contraseña se leen entonces del almacén, no se escriben.
 
 ### En línea, sin fila de credencial
 
-En cualquier lugar donde se acepte un nombre de credencial, puedes referenciar directamente un almacén (`fnCredentials`, `fnRestBasic`,
-el `credentials:` de un formulario, el `dbConfig` de una consulta).
+En cualquier lugar donde se acepte un nombre de credencial, puedes referenciar directamente un almacén (`fnCredentials`, `fnRestBasic`, el `credentials:` de un formulario, el `dbConfig` de una consulta).
 
 ```javascript
 fn.fnCredentials('secret:vault:secret/myapp/prod')   // secret:<store>:<reference>
@@ -109,8 +98,7 @@ fn.fnCredentials('vault:secret/myapp/prod')          // the store named `vault`
   dbConfig: secret:vault:secret/cmdb/db
 ```
 
-Desde la 7.5.0 un `dbConfig` nombra primero una [base de datos](../databases.html); una referencia como esta no es una base de datos, así que
-se sigue leyendo del almacén. Una base de datos también puede leer su acceso de un almacén, mediante una credencial de tipo base de datos que use uno.
+Desde la 7.5.0 un `dbConfig` nombra primero una [base de datos](../databases.html); una referencia como esta no es una base de datos, así que se sigue leyendo del almacén. Una base de datos también puede leer su acceso de un almacén, mediante una credencial de tipo base de datos que use uno.
 
 Sin fila de credencial, un secreto de base de datos necesita al menos un `db_type` y un host, por ejemplo:
 
@@ -134,11 +122,9 @@ Un secreto se asigna a una credencial con estos alias. Las demás claves se pasa
 | `db_name` | `db_name`, `database` |
 | `db_type`, `secure` | el mismo nombre (solo secretos en línea) |
 
-Para una fila de credencial, el host, el puerto y el nombre de la base de datos del secreto solo se usan donde la
-fila los deja vacíos.
+Para una fila de credencial, el host, el puerto y el nombre de la base de datos del secreto solo se usan donde la fila los deja vacíos.
 
-Un secreto con otra estructura se puede remodelar con una expresión `jq`, pasada como tercer argumento de
-`fnCredentials`:
+Un secreto con otra estructura se puede remodelar con una expresión `jq`, pasada como tercer argumento de `fnCredentials`:
 
 ```javascript
 // secret: { "creds": { "u": "admin", "p": "Netapp12" } }
@@ -151,8 +137,7 @@ fn.fnCredentials('vault:secret/weird', '', '.creds | { user: .u, password: .p }'
 
 Desde 7.6.0, el usuario y la contraseña de una credencial se pueden escribir en un almacén al guardarla, sin tener que ponerlos allí antes.
 
-En el paso **Almacén** de la credencial, elige **Almacén de secretos** y **Escribir en una clave**, elige el almacén y rellena la **Referencia**.
-El paso **Acceso** pide entonces el usuario y la contraseña, y **Guardar** los escribe en el almacén; AnsibleForms solo guarda el almacén y la referencia.
+En el paso **Almacén** de la credencial, elige **Almacén de secretos** y **Escribir en una clave**, elige el almacén y rellena la **Referencia**. El paso **Acceso** pide entonces el usuario y la contraseña, y **Guardar** los escribe en el almacén; AnsibleForms solo guarda el almacén y la referencia.
 
 - Solo se ofrece un almacén con **Permitir la escritura** activado en sus **Opciones**, y solo escribe donde sus opciones lo permiten.
 - Una clave que ya tiene un secreto solo se reemplaza si **Sobrescribir un secreto que ya esté allí** está marcado; si no, no se escribe ni se guarda nada.
@@ -193,17 +178,13 @@ credentials:
       is_database: true
 ```
 
-El almacén inicia sesión con su credencial: una `vault` contiene la dirección del Vault en `url` y el token como contraseña, una `cyberark`
-el AppID y la dirección del CCP. Sin credencial, se usan el `url` y el `token` propios del almacén.
-Un almacén que permite escribir define `write_enabled: true` y `write_prefix` (en CyberArk, sus cajas fuertes), y un CyberArk también `pvwa_url`,
-`pvwa_credential`, `pvwa_auth` y `platform_id`. Para más detalles, consulta [Semilla de configuración](../seed).
+El almacén inicia sesión con su credencial: una `vault` contiene la dirección del Vault en `url` y el token como contraseña, una `cyberark` el AppID y la dirección del CCP. Sin credencial, se usan el `url` y el `token` propios del almacén. Un almacén que permite escribir define `write_enabled: true` y `write_prefix` (en CyberArk, sus cajas fuertes), y un CyberArk también `pvwa_url`, `pvwa_credential`, `pvwa_auth` y `platform_id`. Para más detalles, consulta [Semilla de configuración](../seed).
 
 ---
 
 ## Actualizar desde las variables VAULT_*
 
-Antes de la 7 el único almacén era un HashiCorp Vault configurado con variables de entorno `VAULT_*`,
-y una credencial apuntaba a él con **Ruta de Vault**.
+Antes de la 7 el único almacén era un HashiCorp Vault configurado con variables de entorno `VAULT_*`, y una credencial apuntaba a él con **Ruta de Vault**.
 
 - **Las variables se importan una vez** como un almacén llamado `vault`; elimínalas después.
 - **Las credenciales con un `vault_path`** usan ahora ese almacén; `vault_path` desaparece en la 8.

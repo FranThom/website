@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 52d74e32540fba4dfa5078c8976147b39a2ad2cf
+translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
 ---
 
 # Expressions
@@ -30,9 +30,7 @@ L'atribut `expression` està disponible en diversos tipus de camp:
 - camp `html`: per construir-ne el contingut HTML
 - camps `yaml` i `list`: per omplir-ne les dades
 
-Les expressions JavaScript s'avaluen al **costat del servidor** (per defecte) o al **costat del client**, segons el que indiqui la propietat del camp `runLocal`.
-Un camp `html`, i els tipus de camp `local`, `local_out` i `credential`, sempre executen la seva expressió al navegador, digui el que digui
-`runLocal`.
+Les expressions JavaScript s'avaluen al **costat del servidor** (per defecte) o al **costat del client**, segons el que indiqui la propietat del camp `runLocal`. Un camp `html`, i els tipus de camp `local`, `local_out` i `credential`, sempre executen la seva expressió al navegador, digui el que digui `runLocal`.
 
 - **Al costat del servidor** (`runLocal: false`, el valor per defecte): funcions predefinides que obtenen dades d'API, fitxers i bases de dades.
 - **Al costat del client** (`runLocal: true`): el codi aprofita tot el motor JavaScript dins de l'entorn aïllat del navegador per fer càlculs, transformacions i manipulacions.
@@ -43,12 +41,10 @@ Un camp `html`, i els tipus de camp `local`, `local_out` i `credential`, sempre 
 
 Com que les expressions s'avaluen amb la funció `eval` de JavaScript, la injecció de codi és un risc potencial:
 
-- **Les expressions del costat del servidor** passen primer per un sanejador: cada crida ha de ser una funció `fn.` o `fnc.`, i es rebutgen les línies múltiples,
-  el `;`, les plantilles literals, `process.env` i les maneres de sortir d'`eval` (`import`, `require`, `constructor`, ...).
+- **Les expressions del costat del servidor** passen primer per un sanejador: cada crida ha de ser una funció `fn.` o `fnc.`, i es rebutgen les línies múltiples, el `;`, les plantilles literals, `process.env` i les maneres de sortir d'`eval` (`import`, `require`, `constructor`, ...).
 - **Les expressions del costat del client** s'avaluen dins de l'entorn aïllat del navegador i es poden considerar segures.
 
-El nivell d'exigència del sanejador depèn de
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
+El nivell d'exigència del sanejador depèn de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
 
 | Valor | Expressions del costat del servidor |
 |---|---|

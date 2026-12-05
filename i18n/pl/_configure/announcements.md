@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /announcements.html
-translated_from: 9569cbdaa1c1d1d215f521f21023566e3a4df572
+translated_from: e57cb686ed0e91aa32fdc84468584f8c1f2b8641
 ---
 
 # Ogłoszenia
@@ -21,8 +21,7 @@ Komunikaty pod nagłówkiem dla wszystkich, np. o oknie serwisowym, każdy widoc
 
 Dla administratorów: poinformuj wszystkich użytkowników o oknie serwisowym lub awarii w **Ustawienia > Wygląd > Ogłoszenia**.
 
-Strona wymaga opcji roli `showSettings` lub `showAppearanceSettings`. Od wersji 7.3.0 jest to jedna lista, a każde ogłoszenie
-ma własną stronę i przełącznik Włączone.
+Strona wymaga opcji roli `showSettings` lub `showAppearanceSettings`. Od wersji 7.3.0 jest to jedna lista, a każde ogłoszenie ma własną stronę i przełącznik Włączone.
 
 ---
 
@@ -43,6 +42,4 @@ Ogłoszenia wyświetlają się jako wiersz pod nagłówkiem każdej strony, każ
 
 Kilka włączonych ogłoszeń może być widocznych naraz, najnowsze na górze. Strona logowania i formularz osadzony w innej witrynie nie pokazują żadnego.
 
-Każde ma przycisk zamknięcia. Zamknięte ogłoszenie pozostaje zamknięte w tej karcie przeglądarki, dopóki karta nie zostanie zamknięta albo
-dopóki nie zmieni się jego treść lub data zakończenia. Zapisane ogłoszenie od razu trafia do wszystkich otwartych przeglądarek; ogłoszenie, które
-osiąga datę rozpoczęcia lub zakończenia, pojawia się w nich lub znika w ciągu minuty.
+Każde ma przycisk zamknięcia. Zamknięte ogłoszenie pozostaje zamknięte w tej karcie przeglądarki, dopóki karta nie zostanie zamknięta albo dopóki nie zmieni się jego treść lub data zakończenia. Zapisane ogłoszenie od razu trafia do wszystkich otwartych przeglądarek; ogłoszenie, które osiąga datę rozpoczęcia lub zakończenia, pojawia się w nich lub znika w ciągu minuty.

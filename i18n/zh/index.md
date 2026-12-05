@@ -4,7 +4,7 @@ title: 首页
 nav_order: 1
 description: "AnsibleForms：为 Ansible 自动化构建动态的、数据驱动的表单"
 permalink: /
-translated_from: 99aee5157823eac7674a411d032a7a133bb0ba5e
+translated_from: 96c08d39f1703adaa5ec223a372d51c1cbac6ea9
 ---
 
 <div class="af-hero">
@@ -35,7 +35,7 @@ AnsibleForms 能为您的 Ansible 环境带来什么，以及单个表单能做�
     <ul class="af-feature-list">
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>自动化平台</strong><span>在 RTE 上运行 playbook，在 Ascender、Semaphore 等平台上运行模板</span></span>
+        <span class="af-feature-text"><strong>自动化平台</strong><span>在容器中运行 playbook，在 Ascender、Semaphore 等平台上运行模板</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>

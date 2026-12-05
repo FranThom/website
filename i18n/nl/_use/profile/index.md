@@ -6,7 +6,7 @@ description: Je account, voorkeuren, wachtwoord, rechten en API-tokens
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: f2ec61e6df09174e802478963ba70ff7dee51098
+translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
 ---
 
 # Je profiel
@@ -28,8 +28,7 @@ Open je profiel via de avatar rechtsboven: **Profiel**.
 
 ## Een weergave openen
 
-Het linkermenu toont de weergaven van het profiel in alfabetische volgorde. Elke weergave heeft een eigen adres,
-zodat je er rechtstreeks naar kunt linken:
+Het linkermenu toont de weergaven van het profiel in alfabetische volgorde. Elke weergave heeft een eigen adres, zodat je er rechtstreeks naar kunt linken:
 
 | Weergave | Adres |
 |---|---|
@@ -39,8 +38,7 @@ zodat je er rechtstreeks naar kunt linken:
 | Rechten | `/profile/permissions` |
 | Voorkeuren | `/profile/preferences` |
 
-`/profile` alleen opent de eerste weergave van het menu. Weergaven die je rollen niet toestaan, zijn verborgen; hun adres opent in plaats daarvan de eerste
-weergave. **API-tokens** wordt alleen getoond wanneer een van je rollen de roloptie `allowApiTokens` heeft.
+`/profile` alleen opent de eerste weergave van het menu. Weergaven die je rollen niet toestaan, zijn verborgen; hun adres opent in plaats daarvan de eerste weergave. **API-tokens** wordt alleen getoond wanneer een van je rollen de roloptie `allowApiTokens` heeft.
 
 ---
 

@@ -49,8 +49,7 @@ For Entra ID or OIDC, register the public address as redirect URI, with the `BAS
 
 ## Serving under a subpath
 
-`BASE_URL` mounts the whole application under the subpath; the proxy must forward the path **unchanged**.
-With `BASE_URL=/ansibleforms`:
+`BASE_URL` mounts the whole application under the subpath; the proxy must forward the path **unchanged**. With `BASE_URL=/ansibleforms`:
 
 * the interface, `/api/v2/...` and the Swagger interface are all served under `/ansibleforms/`
 * the `<base href>` of the interface is rewritten at startup, so assets and API calls resolve under the subpath
@@ -64,29 +63,21 @@ The **Status** page shows the base URL in force.
 
 ## Timeouts, uploads and live output
 
-The jobs page and the job counters hear of changes through one long-lived stream of server-sent events,
-[`/api/v2/events`](../api/events.html), held open per browser. The stream sends headers that turn proxy buffering off
-(`X-Accel-Buffering: no`) and a keep-alive line every 15 seconds, so the usual 60 second read timeout keeps it open;
-when a proxy closes it anyway, the browser reconnects on its own. The output under a form, right after a launch, is
-read every two seconds instead. A job launch returns as soon as the job is created, so a long playbook does not hold
-a request open.
+The jobs page and the job counters hear of changes through one long-lived stream of server-sent events, [`/api/v2/events`](../api/events.html), held open per browser. The stream sends headers that turn proxy buffering off (`X-Accel-Buffering: no`) and a keep-alive line every 15 seconds, so the usual 60 second read timeout keeps it open; when a proxy closes it anyway, the browser reconnects on its own. The output under a form, right after a launch, is read every two seconds instead. A job launch returns as soon as the job is created, so a long playbook does not hold a request open.
 
 The requests that can take long are:
 
-* **backup and restore** from the **Backups** page, which wait for the dump or restore command to finish, up to
-  [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) (3600 by default)
+* **backup and restore** from the **Backups** page, which wait for the dump or restore command to finish, up to [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) (3600 by default)
 * **large uploads** through a file field, which stream the whole file in one request
 * **chat messages**, when the [chat assistant](../chat/) is enabled, which wait for the model provider to answer
 
-Proxies often time out after 60 seconds and cap request bodies (Nginx accepts 1 MB by default). Raise both for
-the AnsibleForms routes, as in the examples below.
+Proxies often time out after 60 seconds and cap request bodies (Nginx accepts 1 MB by default). Raise both for the AnsibleForms routes, as in the examples below.
 
 ---
 
 ## Runner WebSockets
 
-From 7.3.0 an [outbound Runner](../rte/modes.html#outbound) dials the application and keeps one WebSocket open on
-`<BASE_URL>/api/v2/rte/socket`. The proxy must pass the upgrade on, or the Runner never connects and keeps dialing:
+From 7.3.0 an [outbound Runner](../rte/modes.html#outbound) dials the application and keeps one WebSocket open on `<BASE_URL>/api/v2/rte/socket`. The proxy must pass the upgrade on, or the Runner never connects and keeps dialing:
 
 | Proxy | What the WebSocket needs |
 |-------|--------------------------|
@@ -100,9 +91,7 @@ Both ends send a ping every 20 seconds, so the usual 60 second read timeout keep
 
 ## Request header size
 
-Every request carries the sign-in token in its `Authorization` header, next to cookies and the headers the proxy adds.
-Both the proxy and the application cap the size of the request headers, and refuse a request above the cap before
-AnsibleForms sees it, so nothing reaches the server log. The defaults:
+Every request carries the sign-in token in its `Authorization` header, next to cookies and the headers the proxy adds. Both the proxy and the application cap the size of the request headers, and refuse a request above the cap before AnsibleForms sees it, so nothing reaches the server log. The defaults:
 
 | Component | Limit | Default | Refused with |
 |-----------|-------|---------|--------------|
@@ -112,26 +101,18 @@ AnsibleForms sees it, so nothing reaches the server log. The defaults:
 | HAProxy | `tune.bufsize` in the `global` section, the whole header block, less the `tune.maxrewrite` reserve (1024 bytes) | 16384 bytes: 15360 bytes of headers | 400 |
 | Apache | `LimitRequestFieldSize`, per header field | 8190 bytes | 400 |
 
-Up to 7.0.3 the sign-in token carried every group of a single sign-on user, and could outgrow these limits, see
-[Empty forms and jobs after a single sign-on](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
-From 7.1.0 the token stays small, and the defaults are enough. When something else makes the headers large, such as
-cookies of other applications on the same domain or a single sign-on gateway in front, raise the limits together:
+Up to 7.0.3 the sign-in token carried every group of a single sign-on user, and could outgrow these limits, see [Empty forms and jobs after a single sign-on](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431). From 7.1.0 the token stays small, and the defaults are enough. When something else makes the headers large, such as cookies of other applications on the same domain or a single sign-on gateway in front, raise the limits together:
 
-* AnsibleForms: `MAX_HTTP_HEADER_SIZE=65536`, or before 7.1.0 `NODE_OPTIONS=--max-http-header-size=65536`; both are
-  read at start, so restart the application after a change
+* AnsibleForms: `MAX_HTTP_HEADER_SIZE=65536`, or before 7.1.0 `NODE_OPTIONS=--max-http-header-size=65536`; both are read at start, so restart the application after a change
 * Nginx: `large_client_header_buffers 4 32k;` in the `http` or `server` block
-* HAProxy: `tune.bufsize 65536` in the `global` section; every stream gets a buffer of that size, so HAProxy advises
-  lowering the global `maxconn` by the same factor, and HTTP/2 needs at least the default 16384
+* HAProxy: `tune.bufsize 65536` in the `global` section; every stream gets a buffer of that size, so HAProxy advises lowering the global `maxconn` by the same factor, and HTTP/2 needs at least the default 16384
 * Apache: `LimitRequestFieldSize 32768` in the server config or the virtual host
 
 ---
 
 ## Client addresses
 
-Behind a proxy every connection comes from the proxy. Without [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY),
-the audit trail records the proxy's address for every action, and the per-address
-[sign-in limits](../security/hardening.html#sign-in-limits-and-passwords) count all clients as one address.
-`TRUST_PROXY` says which proxies the application may believe when they report the client in `X-Forwarded-For`:
+Behind a proxy every connection comes from the proxy. Without [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY), the audit trail records the proxy's address for every action, and the per-address [sign-in limits](../security/hardening.html#sign-in-limits-and-passwords) count all clients as one address. `TRUST_PROXY` says which proxies the application may believe when they report the client in `X-Forwarded-For`:
 
 | Value | Client address |
 |-------|----------------|
@@ -140,23 +121,17 @@ the audit trail records the proxy's address for every action, and the per-addres
 | A list, e.g. `10.0.0.5,172.16.0.0/12` | Trusts the proxies at these addresses and CIDR ranges. The presets `loopback`, `linklocal` and `uniquelocal` are accepted too. |
 | `true` | Trusts every hop: the left-most address of `X-Forwarded-For` is used. |
 
-The application walks `X-Forwarded-For` from the right, skips the trusted proxies, and takes the first address that is
-not one of them. Use the exact number of proxies, or their addresses:
+The application walks `X-Forwarded-For` from the right, skips the trusted proxies, and takes the first address that is not one of them. Use the exact number of proxies, or their addresses:
 
-* `X-Forwarded-For` is a plain request header that any client can send. A number that is too high, or `true`, lets a
-  client choose the address the audit trail records. `true` is only safe when the application can be reached through
-  the proxy alone, and the server logs a `[SECURITY]` warning at start when it is set.
-* The proxy must add the address it received the connection from, as the examples below do
-  (`$proxy_add_x_forwarded_for` in Nginx; Traefik and Apache `mod_proxy` add it by default).
-* An invalid value is refused on the settings page; set in the environment, it is logged as an error at start and
-  no proxy is trusted. A change saved on the settings page applies without a restart.
+* `X-Forwarded-For` is a plain request header that any client can send. A number that is too high, or `true`, lets a client choose the address the audit trail records. `true` is only safe when the application can be reached through the proxy alone, and the server logs a `[SECURITY]` warning at start when it is set.
+* The proxy must add the address it received the connection from, as the examples below do (`$proxy_add_x_forwarded_for` in Nginx; Traefik and Apache `mod_proxy` add it by default).
+* An invalid value is refused on the settings page; set in the environment, it is logged as an error at start and no proxy is trusted. A change saved on the settings page applies without a restart.
 
 ---
 
 ## Examples
 
-Each example publishes AnsibleForms at `https://forms.example.com/ansibleforms/`, with TLS terminated by the proxy and
-the application running with `HTTPS=0`, `PORT=8000`, `BASE_URL=/ansibleforms` and `TRUST_PROXY=1`:
+Each example publishes AnsibleForms at `https://forms.example.com/ansibleforms/`, with TLS terminated by the proxy and the application running with `HTTPS=0`, `PORT=8000`, `BASE_URL=/ansibleforms` and `TRUST_PROXY=1`:
 
 <div class="af-tabs" data-tab-group="proxy">
 <div class="af-tab-list" role="tablist">
@@ -259,5 +234,4 @@ Without a subpath, proxy `/` to `http://10.0.0.20:8000/` and leave `BASE_URL` un
 </div>
 </div>
 
-To keep the hop between proxy and application encrypted, run the application with `HTTPS=1`, point the proxy at
-`https://`, and give the application a certificate the proxy trusts, see [HTTPS](../security/https.html).
+To keep the hop between proxy and application encrypted, run the application with `HTTPS=1`, point the proxy at `https://`, and give the application a certificate the proxy trusts, see [HTTPS](../security/https.html).

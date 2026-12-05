@@ -3,7 +3,7 @@ layout: default
 title: Caricamento di file
 parent: Validazione all'avvio
 nav_order: 4
-translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
+translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
 ---
 
 # Caricamento di file
@@ -17,8 +17,7 @@ Come vengono validati i campi file
 
 ---
 
-Un campo file non si fida mai di ciò che la richiesta di avvio dice su un file. La validazione all'avvio controlla il file stesso, sul
-disco del server.
+Un campo file non si fida mai di ciò che la richiesta di avvio dice su un file. La validazione all'avvio controlla il file stesso, sul disco del server.
 
 ---
 
@@ -59,5 +58,4 @@ Le regole di un campo file vengono controllate sul caricamento reale, con le dim
     description: Upload a .bin firmware image
 ```
 
-`minSize` e `maxSize` confrontano la dimensione reale del file, e `regex` il suo nome. Indipendentemente da qualsiasi modulo,
-`UPLOAD_MAX_GB` limita la dimensione di un singolo caricamento (10 GB per impostazione predefinita).
+`minSize` e `maxSize` confrontano la dimensione reale del file, e `regex` il suo nome. Indipendentemente da qualsiasi modulo, `UPLOAD_MAX_GB` limita la dimensione di un singolo caricamento (10 GB per impostazione predefinita).

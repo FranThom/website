@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Formularis d'Ansible
-parent: Formularis
+parent: "Tipus de formulari"
 nav_order: 2
-translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
+translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
 ---
 
 # Formularis d'Ansible
@@ -35,29 +35,17 @@ Formularis que executen un playbook d'Ansible local
 
 ## El repositori des del qual s'executa un playbook
 
-Des de la 7.8.0 un formulari pot indicar el repositori des del qual s'executa el seu playbook, amb `playbookRepository`.
+Des de la 7.8.0 un formulari pot indicar el repositori des del qual s'executa el seu playbook, amb `playbookRepository`. Sense aquesta clau, el playbook s'executa des del primer repositori utilitzat per als playbooks, des de la seva carpeta `playbooks` (si no, l'arrel), com abans. Amb ella, el playbook s'executa des de l'arrel del repositori indicat, de manera que s'apliquen l'`ansible.cfg`, els `roles/` i les rutes d'inventari relatives d'aquest repositori, i `playbook` s'indica des de l'arrel (`playbooks/site.yml`). L'estructura i un exemple complet són a [Un repositori amb l'estructura pròpia d'Ansible](../repositories/ansible-layout.html).
 
-Sense aquesta clau, el playbook s'executa des del primer repositori utilitzat per als playbooks, des de la seva carpeta
-`playbooks` (si no, l'arrel), com abans. Amb ella, el playbook s'executa des de l'arrel del repositori indicat, de manera que
-s'apliquen l'`ansible.cfg`, els `roles/` i les rutes d'inventari relatives d'aquest repositori, i `playbook` s'indica des de
-l'arrel (`playbooks/site.yml`). L'estructura i un exemple complet són a [Un repositori amb l'estructura pròpia d'Ansible](../repositories/ansible-layout.html).
+`playbookRepository: __self__` indica el repositori des del qual es llegeix el mateix formulari, de manera que un formulari desat amb el seu playbook no indica mai el seu repositori. Un formulari que no és a cap repositori (la carpeta local de formularis) no el pot fer servir: el seu llançament es rebutja. Vegeu [El repositori on és el formulari](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-`playbookRepository: __self__` indica el repositori des del qual es llegeix el mateix formulari, de manera que un formulari
-desat amb el seu playbook no indica mai el seu repositori. Un formulari que no és a cap repositori (la carpeta local de
-formularis) no el pot fer servir: el seu llançament es rebutja. Vegeu [El repositori on és el formulari](../repositories/ansible-layout.html#the-repository-the-form-is-in).
-
-Des de la 7.9.0 el playbook rep el nom del formulari que l'ha iniciat com a `__ansibleforms__.form.name`, de manera que un playbook
-compartit per diversos formularis pot saber des de quin s'ha llançat. Consulta
-[Informació d'AnsibleForms](../faq.html#ansibleforms-info) per veure què més conté `__ansibleforms__`. És reservat: cap
-camp d'un formulari pot tenir aquest nom.
+Des de la 7.9.0 el playbook rep el nom del formulari que l'ha iniciat com a `__ansibleforms__.form.name`, de manera que un playbook compartit per diversos formularis pot saber des de quin s'ha llançat. Consulta [Informació d'AnsibleForms](../faq.html#ansibleforms-info) per veure què més conté `__ansibleforms__`. És reservat: cap camp d'un formulari pot tenir aquest nom.
 
 ---
 
 ## El seu entorn d'execució
 
-Des de la 7.9.0 un formulari ansible pot indicar la imatge en què s'executen les seves tasques, amb `executionEnvironment` (**Entorn d'execució** al Designer).
-
-Accepta un d'aquests noms, que el desplegable del Designer ofereix:
+Des de la 7.9.0 un formulari ansible pot indicar la imatge en què s'executen les seves tasques, amb `executionEnvironment` (**Entorn d'execució** al Designer). Accepta un d'aquests noms, que el desplegable del Designer ofereix:
 
 | Nom | La imatge |
 |---|---|
@@ -72,14 +60,9 @@ runner: zone-a
 executionEnvironment: rte-netapp
 ```
 
-Necessita un runner que executi cada tasca en un contenidor propi, el [RTE Runner](../rte/runner/) escrit en Go. Un RTE de Node executa cada
-tasca en la seva pròpia imatge: una tasca que hi indica una imatge falla, i ho diu, i sota el camp el Designer avisa
-`Runner <name> runs every job in its own image: name a runner written in Go.` Un nom que no és cap imatge en què una tasca pugui executar-se, com ara
-un entorn d'execució que mai no s'ha compilat, també fa fallar la tasca.
+Necessita un runner que executi cada tasca en un contenidor propi, el [Runner](../rte/runner/) escrit en Go. El [runner de Node](../rte/run.html) executa cada tasca en la seva pròpia imatge: una tasca que hi indica una imatge falla, i ho diu, i sota el camp el Designer avisa `Runner <name> runs every job in its own image: name a runner written in Go.` Un nom que no és cap imatge en què una tasca pugui executar-se, com ara un entorn d'execució que mai no s'ha compilat, també fa fallar la tasca.
 
-Sense aquesta clau, la tasca s'executa a la **Imatge per defecte** del runner, definida a la pestanya RTE de [la seva pàgina](../runners/runner-page.html#an-rtes-settings),
-si no, a l'`RTE_IMAGE` del mateix Runner. La pàgina de la tasca mostra la imatge en què s'ha executat, com a **Imatge**. Un camp anomenat
-`__executionEnvironment__` la defineix en llançar, i un pas ansible d'un [formulari multipas](multistep.html) pot indicar-ne una de pròpia.
+Sense aquesta clau, la tasca s'executa a la **Imatge per defecte** del runner, definida a la pestanya Configuració de [la seva pàgina](../runners/runner-page.html#the-settings-tab), si no, a l'`RTE_IMAGE` del mateix Runner. La pàgina de la tasca mostra la imatge en què s'ha executat, com a **Imatge**. Un camp anomenat `__executionEnvironment__` la defineix en llançar, i un pas ansible d'un [formulari multipas](multistep.html) pot indicar-ne una de pròpia.
 
 ---
 

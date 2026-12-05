@@ -3,7 +3,7 @@ layout: default
 title: Posar tasques en pausa
 parent: Tasques
 nav_order: 3.5
-translated_from: f1b19f0af666a9d41469e7b55f74a2df8e9451ca
+translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
 ---
 
 # Posar tasques en pausa
@@ -61,20 +61,15 @@ Una tasca que es pot posar en pausa té un botó taronja a la pàgina, entre **E
 * **Pausa després de la tasca Ansible actual**, per a un playbook;
 * **Pausa després del pas actual**, per a un workflow.
 
-Un cop demanada, el botó diu **Pausa sol·licitada** fins que la tasca arriba a la pausa. Llavors passa a `paused`, el temps s'atura,
-i la pàgina s'obre al final de la sortida, amb **Reprèn** en taronja i la casella **Hora de pausa**.
+Un cop demanada, el botó diu **Pausa sol·licitada** fins que la tasca arriba a la pausa. Llavors passa a `paused`, el temps s'atura, i la pàgina s'obre al final de la sortida, amb **Reprèn** en taronja i la casella **Hora de pausa**.
 
-La línia de títol de la pàgina de la tasca ofereix també **Posa la tasca en pausa** i **Reprèn la tasca**. A l'API són
-`POST /api/v2/job/{id}/pause` i `POST /api/v2/job/{id}/resume`; una represa enviada abans d'arribar a la pausa la retira.
+La línia de títol de la pàgina de la tasca ofereix també **Posa la tasca en pausa** i **Reprèn la tasca**. A l'API són `POST /api/v2/job/{id}/pause` i `POST /api/v2/job/{id}/resume`; una represa enviada abans d'arribar a la pausa la retira.
 
 ---
 
 ## La llista En pausa
 
-El menú **Tasques** les llista a **Present**, com **En pausa** (`/jobs/paused`), amb el comptador taronja si n'hi ha.
-
-Les tasques marcades es reprenen juntes amb **Reprèn**, o s'avorten juntes amb **Avorta**, que pregunta abans. El menú de la fila (⋮)
-d'una tasca en pausa ofereix també **Reprèn** i **Avorta**, i un clic a la fila obre la seva pàgina.
+El menú **Tasques** les llista a **Present**, com **En pausa** (`/jobs/paused`), amb el comptador taronja si n'hi ha. Les tasques marcades es reprenen juntes amb **Reprèn**, o s'avorten juntes amb **Avorta**, que pregunta abans. El menú de la fila (⋮) d'una tasca en pausa ofereix també **Reprèn** i **Avorta**, i un clic a la fila obre la seva pàgina.
 
 ---
 
@@ -87,20 +82,15 @@ Una tasca en pausa massa temps s'avorta: un playbook en pausa ocupa un lloc del 
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | Les hores que una tasca pot estar en pausa; `0` no n'avorta mai cap |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Quan s'executa la comprovació |
 
-El [procés del sistema](system-tasks.html) **Avortar tasques en pausa vençudes** revisa les tasques en pausa cada 5 minuts i avorta
-les que passen del límit, com diu la seva sortida. El límit es defineix a **Configuració > Sistema > General**, pestanya **Tasques**.
+El [procés del sistema](system-tasks.html) **Avortar tasques en pausa vençudes** revisa les tasques en pausa cada 5 minuts i avorta les que passen del límit, com diu la seva sortida. El límit es defineix a **Configuració > Sistema > General**, pestanya **Tasques**.
 
 ---
 
 ## Reprendre després de reiniciar el runner
 
-Un playbook desa punts de control mentre s'executa, perquè un reinici del seu runner no l'acabi com a abandonat.
+Un playbook desa punts de control mentre s'executa, perquè un reinici del seu runner no l'acabi com a abandonat. Després de cada tasca Ansible, el runner registra els facts de cada host, els resultats registrats, els valors de `set_fact` i `include_vars` i la primera tasca sense acabar, xifrats a la base de dades i suprimits al final.
 
-Després de cada tasca Ansible, el runner registra els facts de cada host, els resultats registrats, els valors de `set_fact` i
-`include_vars` i la primera tasca sense acabar, xifrats a la base de dades i suprimits al final.
-
-Si el runner s'ha reiniciat sense ell, el playbook queda en pausa en lloc d'abandonat, i la sortida diu on s'ha aturat. **Reprèn**
-l'inicia de nou a la primera tasca sense acabar, amb els seus facts i variables, sense els hosts fallits.
+Si el runner s'ha reiniciat sense ell, el playbook queda en pausa en lloc d'abandonat, i la sortida diu on s'ha aturat. **Reprèn** l'inicia de nou a la primera tasca sense acabar, amb els seus facts i variables, sense els hosts fallits.
 
 Un playbook es reprèn bé quan:
 
@@ -109,8 +99,7 @@ Un playbook es reprèn bé quan:
 * les tasques són idempotents: la que corria en aturar-se el runner torna a córrer, a cada host;
 * els seus plays s'executen amb l'estratègia `linear`, sense `serial` ni `vars_prompt`.
 
-Una represa es rebutja on no es pot restaurar res, per exemple dins un bloc amb `rescue` o `always`, o mentre un handler
-notificat encara no s'ha executat. La pàgina amaga llavors **Reprèn**, la sortida diu per què, i només queda **Avorta**.
+Una represa es rebutja on no es pot restaurar res, per exemple dins un bloc amb `rescue` o `always`, o mentre un handler notificat encara no s'ha executat. La pàgina amaga llavors **Reprèn**, la sortida diu per què, i només queda **Avorta**.
 
 ---
 
@@ -120,10 +109,9 @@ Posar un playbook en pausa requereix un runner 7.10.0 o posterior, i els punts d
 
 | Runner | Pausa i represa | Represa després d'un reinici |
 |---|---|---|
-| RTE de Node, mode `outbound` o `inbound` | Sí | Sí |
-| RTE de Node, mode `database` obsolet | Sí | No: la tasca acaba com a abandonada |
-| [RTE Runner en Go](../rte/runner/#pause-and-resume) | Sí, a Docker, Podman i Kubernetes | Sí |
+| [Runner de Node](../rte/run.html), mode `outbound` o `inbound` | Sí | Sí |
+| Runner de Node, mode `database` obsolet | Sí | No: la tasca acaba com a abandonada |
+| [Runner](../rte/runner/#pause-and-resume), en Go | Sí, a Docker, Podman i Kubernetes | Sí |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | No | No |
 
-A Kubernetes, una tasca que el Runner en Go va iniciar abans d'actualitzar-se a la 7.10.0 no es pot posar en pausa: el Runner
-registra la pausa i la tasca continua. Un playbook iniciat abans de la 7.10.0 no té punts de control.
+A Kubernetes, una tasca que el Runner va iniciar abans d'actualitzar-se a la 7.10.0 no es pot posar en pausa: registra la pausa i la tasca continua. Un playbook iniciat abans de la 7.10.0 no té punts de control i no es pot reprendre després d'un reinici.

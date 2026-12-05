@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 951f0d014ee94f1c1c52883277a003d7eb67a6ec
+translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
 ---
 
 # 表单和作业
@@ -85,8 +85,7 @@ translated_from: 951f0d014ee94f1c1c52883277a003d7eb67a6ec
 
 ## 多步骤
 
-一个多步骤作业，每个步骤的输出都位于主作业之下。多步骤表单自 7 起已弃用：
-改由 [工作流](../workflows/) 来串联 playbook、模板和审批。
+一个多步骤作业，每个步骤的输出都位于主作业之下。多步骤表单自 7 起已弃用：改由 [工作流](../workflows/) 来串联 playbook、模板和审批。
 
 ![多步骤表单](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ translated_from: 951f0d014ee94f1c1c52883277a003d7eb67a6ec
 
 ## 调度
 
-安排表单在特定时间或按特定间隔运行。[cron 示例](../faq.html#which-cron-expressions-can-i-use) 列出了常用的
-表达式，并说明了调度在哪个时区运行。
+安排表单在特定时间或按特定间隔运行。[cron 示例](../faq.html#which-cron-expressions-can-i-use) 列出了常用的表达式，并说明了调度在哪个时区运行。
 
 ![调度](../assets/screenshots/schedules.jpg)

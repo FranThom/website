@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
+translated_from: 226fdb40f75153172a129a32001366a25c5e1a5a
 ---
 
 # Magazyny sekretów
@@ -25,16 +25,12 @@ Dla administratorów: podłącz menedżer sekretów, aby poświadczenia odczytyw
 
 ## Jak to działa
 
-**Magazyn sekretów** to połączenie z menedżerem sekretów, dodawane w
-**Połączenia > Magazyny sekretów**. **Poświadczenie** może wtedy wskazać magazyn i miejsce w nim
-(*odwołanie do sekretu*). Gdy formularz, playbook lub wyrażenie używa tego poświadczenia:
+**Magazyn sekretów** to połączenie z menedżerem sekretów, dodawane w **Połączenia > Magazyny sekretów**. **Poświadczenie** może wtedy wskazać magazyn i miejsce w nim (*odwołanie do sekretu*). Gdy formularz, playbook lub wyrażenie używa tego poświadczenia:
 
 - **użytkownik** i **hasło** są odczytywane z magazynu za każdym razem (w granicach czasu pamięci podręcznej magazynu);
-- **host**, **port** i **baza danych** pozostają te z wiersza poświadczenia. Gdy wiersz zostawia
-  któreś z nich puste, a sekret je zawiera, używana jest wartość z sekretu.
+- **host**, **port** i **baza danych** pozostają te z wiersza poświadczenia. Gdy wiersz zostawia któreś z nich puste, a sekret je zawiera, używana jest wartość z sekretu.
 
-Formularze nadal odwołują się do poświadczenia po nazwie, więc przeniesienie hasła do magazynu niczego
-nie zmienia w Twoich formularzach.
+Formularze nadal odwołują się do poświadczenia po nazwie, więc przeniesienie hasła do magazynu niczego nie zmienia w Twoich formularzach.
 
 | Typ magazynu | Status |
 |---|---|
@@ -59,11 +55,9 @@ Od wersji 7.3.0 tylko admin może dodać, zmienić lub usunąć magazyn, bo jego
 | Dodatkowe opcje (JSON) | Opcje specyficzne dla typu, jako obiekt JSON. |
 | Włączone | Od 7.9.0, domyślnie włączone: po wyłączeniu magazyn o nic nie jest pytany, zobacz [Wyłączanie magazynu](#turning-a-store-off). |
 
-Do wersji 7.2.0 adres, token i ustawienia TLS były polami magazynu. Aktualizacja do 7.3.0 przenosi je do jego
-poświadczenia o nazwie `<store>-token` (lub `<store>-appid` dla CyberArk), zobacz [Adresy w poświadczeniach](../credentials/types.html#addresses-in-credentials).
+Do wersji 7.2.0 adres, token i ustawienia TLS były polami magazynu. Aktualizacja do 7.3.0 przenosi je do jego poświadczenia o nazwie `<store>-token` (lub `<store>-appid` dla CyberArk), zobacz [Adresy w poświadczeniach](../credentials/types.html#addresses-in-credentials).
 
-**Testuj połączenie** sprawdza dostęp bez odczytywania sekretu. Strona **Stan** sprawdza każdy magazyn i ostrzega 7 dni
-przed wygaśnięciem tokenu Vault.
+**Testuj połączenie** sprawdza dostęp bez odczytywania sekretu. Strona **Stan** sprawdza każdy magazyn i ostrzega 7 dni przed wygaśnięciem tokenu Vault.
 
 Każdy menedżer sekretów ma własną stronę:
 
@@ -78,10 +72,7 @@ Każdy menedżer sekretów ma własną stronę:
 
 Od wersji 7.9.0 wyłączony magazyn zostaje z ustawieniami, ale o nic nie jest pytany, dopóki go nie włączysz.
 
-Wyłącz go przez **Wyłącz** w menu jego wiersza, od razu, albo przełącznikiem **Włączone** na końcu **Szczegółów** jego strony, zapisywanym przez
-**Zapisz**. Gdy jest wyłączony, poświadczenia w nim przechowywane nie są rozwiązywane: każde ich użycie jest odrzucane z komunikatem
-`The secret store '<name>' is disabled`, tak samo **Testuj połączenie** magazynu. [Config seed](../seed/) i wpisy
-`controller_secret_stores:` repozytorium przyjmują `enabled: false` dla wyłączonego.
+Wyłącz go przez **Wyłącz** w menu jego wiersza, od razu, albo przełącznikiem **Włączone** na końcu **Szczegółów** jego strony, zapisywanym przez **Zapisz**. Gdy jest wyłączony, poświadczenia w nim przechowywane nie są rozwiązywane: każde ich użycie jest odrzucane z komunikatem `The secret store '<name>' is disabled`, tak samo **Testuj połączenie** magazynu. [Config seed](../seed/) i wpisy `controller_secret_stores:` repozytorium przyjmują `enabled: false` dla wyłączonego.
 
 ---
 
@@ -89,13 +80,11 @@ Wyłącz go przez **Wyłącz** w menu jego wiersza, od razu, albo przełączniki
 
 ### W poświadczeniu
 
-W **Połączenia > Poświadczenia**, w kroku **Magazyn** poświadczenia, wybierz **Magazyn sekretów** i **Wskaż klucz**, potem
-wybierz **Magazyn sekretów** i wypełnij **Odwołanie**. Użytkownik i hasło są wtedy odczytywane z magazynu, a nie wpisywane.
+W **Połączenia > Poświadczenia**, w kroku **Magazyn** poświadczenia, wybierz **Magazyn sekretów** i **Wskaż klucz**, potem wybierz **Magazyn sekretów** i wypełnij **Odwołanie**. Użytkownik i hasło są wtedy odczytywane z magazynu, a nie wpisywane.
 
 ### Bezpośrednio, bez wiersza poświadczenia
 
-Wszędzie tam, gdzie przyjmowana jest nazwa poświadczenia, możesz zamiast tego odwołać się bezpośrednio do magazynu (`fnCredentials`, `fnRestBasic`,
-`credentials:` formularza, `dbConfig` zapytania).
+Wszędzie tam, gdzie przyjmowana jest nazwa poświadczenia, możesz zamiast tego odwołać się bezpośrednio do magazynu (`fnCredentials`, `fnRestBasic`, `credentials:` formularza, `dbConfig` zapytania).
 
 ```javascript
 fn.fnCredentials('secret:vault:secret/myapp/prod')   // secret:<store>:<reference>
@@ -109,8 +98,7 @@ fn.fnCredentials('vault:secret/myapp/prod')          // the store named `vault`
   dbConfig: secret:vault:secret/cmdb/db
 ```
 
-Od wersji 7.5.0 `dbConfig` wskazuje najpierw [bazę danych](../databases.html); odwołanie takie jak to nie jest bazą danych, więc nadal jest
-odczytywane z magazynu. Baza danych może też odczytywać swój login z magazynu, przez poświadczenie typu baza danych, które go używa.
+Od wersji 7.5.0 `dbConfig` wskazuje najpierw [bazę danych](../databases.html); odwołanie takie jak to nie jest bazą danych, więc nadal jest odczytywane z magazynu. Baza danych może też odczytywać swój login z magazynu, przez poświadczenie typu baza danych, które go używa.
 
 Bez wiersza poświadczenia sekret bazy danych potrzebuje co najmniej `db_type` i hosta, na przykład:
 
@@ -134,11 +122,9 @@ Sekret jest mapowany na poświadczenie przez te aliasy. Pozostałe klucze są pr
 | `db_name` | `db_name`, `database` |
 | `db_type`, `secure` | ta sama nazwa (tylko sekrety bezpośrednie) |
 
-Dla wiersza poświadczenia host, port i nazwa bazy danych z sekretu są używane tylko tam, gdzie
-wiersz zostawia je puste.
+Dla wiersza poświadczenia host, port i nazwa bazy danych z sekretu są używane tylko tam, gdzie wiersz zostawia je puste.
 
-Sekret o innej strukturze można przekształcić wyrażeniem `jq`, przekazanym jako trzeci argument
-`fnCredentials`:
+Sekret o innej strukturze można przekształcić wyrażeniem `jq`, przekazanym jako trzeci argument `fnCredentials`:
 
 ```javascript
 // secret: { "creds": { "u": "admin", "p": "Netapp12" } }
@@ -151,8 +137,7 @@ fn.fnCredentials('vault:secret/weird', '', '.creds | { user: .u, password: .p }'
 
 Od 7.6.0 użytkownika i hasło poświadczenia można zapisać w magazynie przy zapisie poświadczenia, więc nigdy nie trzeba ich tam najpierw umieszczać.
 
-W kroku **Magazyn** poświadczenia wybierz **Magazyn sekretów** i **Zapisz w kluczu**, wybierz magazyn i wypełnij **Odwołanie**.
-Krok **Logowanie** pyta wtedy o użytkownika i hasło, a **Zapisz** zapisuje je w magazynie; AnsibleForms przechowuje tylko magazyn i odwołanie.
+W kroku **Magazyn** poświadczenia wybierz **Magazyn sekretów** i **Zapisz w kluczu**, wybierz magazyn i wypełnij **Odwołanie**. Krok **Logowanie** pyta wtedy o użytkownika i hasło, a **Zapisz** zapisuje je w magazynie; AnsibleForms przechowuje tylko magazyn i odwołanie.
 
 - Oferowany jest tylko magazyn z włączonym **Zezwól na zapis** w jego **Opcjach**, i zapisuje tylko tam, gdzie pozwalają jego opcje.
 - Klucz, w którym jest już sekret, zostaje zastąpiony tylko po zaznaczeniu **Nadpisz sekret, który już tam jest**; w przeciwnym razie nic nie jest zapisywane.
@@ -193,17 +178,13 @@ credentials:
       is_database: true
 ```
 
-Magazyn loguje się swoim poświadczeniem: poświadczenie `vault` zawiera adres Vault w `url` i token jako hasło, poświadczenie `cyberark`
-AppID i adres CCP. Bez poświadczenia używane są własne `url` i `token` magazynu.
-Magazyn, który zezwala na zapis, ustawia `write_enabled: true` i `write_prefix` (w CyberArk jego sejfy), a CyberArk także `pvwa_url`,
-`pvwa_credential`, `pvwa_auth` i `platform_id`. Szczegóły opisuje strona [Config seed](../seed).
+Magazyn loguje się swoim poświadczeniem: poświadczenie `vault` zawiera adres Vault w `url` i token jako hasło, poświadczenie `cyberark` AppID i adres CCP. Bez poświadczenia używane są własne `url` i `token` magazynu. Magazyn, który zezwala na zapis, ustawia `write_enabled: true` i `write_prefix` (w CyberArk jego sejfy), a CyberArk także `pvwa_url`, `pvwa_credential`, `pvwa_auth` i `platform_id`. Szczegóły opisuje strona [Config seed](../seed).
 
 ---
 
 ## Aktualizacja ze zmiennych VAULT_*
 
-Przed wersją 7 jedynym magazynem był HashiCorp Vault konfigurowany zmiennymi środowiskowymi `VAULT_*`,
-a poświadczenie wskazywało na niego przez **Vault path**.
+Przed wersją 7 jedynym magazynem był HashiCorp Vault konfigurowany zmiennymi środowiskowymi `VAULT_*`, a poświadczenie wskazywało na niego przez **Vault path**.
 
 - **Zmienne są importowane jednorazowo** jako magazyn o nazwie `vault`; potem je usuń.
 - **Poświadczenia z `vault_path`** używają teraz tego magazynu; `vault_path` zniknie w wersji 8.

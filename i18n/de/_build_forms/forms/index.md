@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Formulare
+title: "Formulartypen"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
-# Formulare
+# Formulartypen
 {: .no_toc }
 
 Die Formulare definieren, die Ihre Benutzer ausfüllen
@@ -18,9 +18,7 @@ Die Formulare definieren, die Ihre Benutzer ausfüllen
 
 Für Formularautoren: wie Formulare in YAML geschrieben werden, woher sie geladen werden und welche Eigenschaften jeder Formulartyp hat.
 
-Formulare sind der Kern von AnsibleForms. Jedes Formular ist eine Weboberfläche, die Benutzereingaben sammelt und mit diesen Daten ein
-Ansible-Playbook, eine Vorlage von AWX, AAP oder Ascender, eine Semaphore-Vorlage, einen Rundeck- oder Jenkins-Job oder einen
-[Workflow](../workflows/) ausführt.
+Formulare sind der Kern von AnsibleForms. Jedes Formular ist eine Weboberfläche, die Benutzereingaben sammelt und mit diesen Daten ein Ansible-Playbook, eine Vorlage von AWX, AAP oder Ascender, eine Semaphore-Vorlage, einen Rundeck- oder Jenkins-Job oder einen [Workflow](../workflows/) ausführt.
 
 Formulare werden in YAML-Dateien im Formularordner definiert. Jede YAML-Datei enthält entweder ein einzelnes Formular oder eine Liste von Formularen, und Unterordner können zur Organisation verwendet werden.
 
@@ -42,11 +40,9 @@ AnsibleForms lädt Formulare von folgenden Orten:
    - Formulare aus allen aktivierten Repositories werden automatisch zusammengeführt.
    - In jedem Repository wird zuerst nach einem Unterordner `forms/` gesucht.
    - Gibt es keinen Unterordner `forms/`, wird das Stammverzeichnis des Repositorys verwendet.
-   - Formulare, die im Designer erstellt und noch nicht gepusht wurden, liegen in einem Staging-Ordner
-     ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) und werden mit ihnen geladen.
+   - Formulare, die im Designer erstellt und noch nicht gepusht wurden, liegen in einem Staging-Ordner ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) und werden mit ihnen geladen.
 
-2. **AUS DEM LOKALEN ORDNER** : der lokale Ordner `forms/`
-   ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), wenn bei keinem Repository „Für Formulare verwenden“ aktiviert ist
+2. **AUS DEM LOKALEN ORDNER** : der lokale Ordner `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), wenn bei keinem Repository „Für Formulare verwenden“ aktiviert ist
 
 {: .warning }
 > **Hinweis:** Ist „Für Formulare verwenden“ bei mehreren Repositories aktiviert, werden alle ihre Formulare zusammengeführt. Formularnamen müssen über alle Repositories hinweg eindeutig sein, um Konflikte zu vermeiden.
@@ -94,14 +90,11 @@ Der Designer zeigt jede Kopie, mit ihrem Bereich neben dem Namen. Eine Kopie, di
 
 ## Wo ein Formular läuft
 
-Der Typ eines Formulars bestimmt die Art von [Runner](../runners.html), auf dem sein Job läuft: ein RTE für `ansible`, ein AWX-Runner für `awx`,
-`aap` und `ascender` und ein Runner des eigenen Typs für `semaphore`, `rundeck` und `jenkins`.
+Der Typ eines Formulars bestimmt die Art von [Runner](../runners.html), auf dem sein Job läuft: ein AnsibleForms-Runner für `ansible`, ein AWX-Runner für `awx`, `aap` und `ascender` und ein Runner des eigenen Typs für `semaphore`, `rundeck` und `jenkins`.
 
 - `runner: <name>` am Formular wählt einen Runner dieses Typs nach Namen; ohne diese Angabe läuft der Job auf dem Standard-Runner des Typs.
-- Ein unter **Verbindungen > Runner** deaktivierter Runner lässt den Job fehlschlagen, egal ob das Formular ihn nennt oder er der Standard ist. Der Job
-  weicht nie auf einen anderen Runner aus.
-- Wenn eine der Rollen des Benutzers in `config.yaml` die Liste `runners` enthält, darf der Job nur auf einem Runner laufen, den eine solche Rolle aufführt, sonst wird er
-  abgelehnt. Rollen ohne diese Liste begrenzen nichts, und ein Admin wird nie begrenzt.
+- Ein unter **Verbindungen > Runner** deaktivierter Runner lässt den Job fehlschlagen, egal ob das Formular ihn nennt oder er der Standard ist. Der Job weicht nie auf einen anderen Runner aus.
+- Wenn eine der [Rollen](../repositories/roles.html#role-fields) des Benutzers die Liste `runners` enthält, darf der Job nur auf einem Runner laufen, den eine solche Rolle aufführt, sonst wird er abgelehnt. Rollen ohne diese Liste begrenzen nichts, und ein Admin wird nie begrenzt.
 
 ---
 

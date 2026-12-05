@@ -84,7 +84,7 @@ Each translated page records which version of its English page it was translated
 When you change an English page, update its translations in the same pull request and stamp them again:
 
 ```bash
-scripts/i18n-status.sh es --stamp _configure/runners/registration.md
+scripts/i18n-status.sh es --stamp _run/runners/list.md
 ```
 
 `scripts/i18n-status.sh es` lists every page not translated or out of date. The build prints the same list as warnings.

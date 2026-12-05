@@ -3,7 +3,7 @@ layout: default
 title: Systeemtaken
 parent: Jobs
 nav_order: 7
-translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
+translated_from: 1131958f4beac4eb0f93abb51d84d8523fe4b4ca
 ---
 
 # Systeemtaken
@@ -28,7 +28,7 @@ De server voert deze taken zelf uit, elk op een cron in de tijdzone van de serve
 | Taak | Draait standaard | Wat ze doet |
 |---|---|---|
 | **Verlaten jobs beëindigen** | Elk uur | Beëindigt de jobs die een dag zonder uitvoer liepen en die geen runner oppakte (zie [Verlaten jobs](cleanup.html#abandoned-jobs)) |
-| **Gestopte nodes vrijgeven** | Elke minuut | Geeft de jobs, claims en runners vrij van AnsibleForms-nodes en RTE's die niet meer antwoorden |
+| **Gestopte nodes vrijgeven** | Elke minuut | Geeft de jobs, claims en runners vrij van nodes die niet meer antwoorden: AnsibleForms-processen of runners |
 | **Verlopen gepauzeerde jobs afbreken** | Elke 5 minuten | Breekt de jobs af die langer dan `JOB_PAUSE_MAX_HOURS` [gepauzeerd](pausing.html#the-pause-time-limit) zijn, en verwijdert de checkpoints van beëindigde playbooks |
 | **Afgelopen planningen beëindigen** | Elke minuut | Schakelt de [planningen](schedules.html) die hun einde bereikten uit of verwijdert ze |
 | **Planningen synchroniseren** | Elke 5 minuten | Leest de planningen en de repository-pulls opnieuw uit de database, voor het geval een wijzigingsmelding werd gemist |
@@ -39,19 +39,17 @@ De server voert deze taken zelf uit, elk op een cron in de tijdzone van de serve
 | **Opgeslagen jobs opruimen** | Elke dag om 04:00 | Verwijdert de opgeslagen jobs voorbij hun vervaldatum of `STORED_JOB_UNUSED_DAYS` ongebruikt, en vergeet de nodes die een dag weg zijn |
 | **Config seed opnieuw toepassen** | Elke minuut | Past de [configuratie-seed](../seed/reloading.html) opnieuw toe als het bestand is gewijzigd |
 
-De bewaarinstellingen staan in [Back-ups en bewaartermijn](../customization/retention.html), en de back-ups in
-[Back-ups](../production/backups.html). **Config seed opnieuw toepassen** staat uit zonder [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+De bewaarinstellingen staan in [Back-ups en bewaartermijn](../customization/retention.html), en de back-ups in [Back-ups](../production/backups.html). **Config seed opnieuw toepassen** staat uit zonder [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
 De tijdslimiet van een pauze, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), is standaard 24 uur; bij `0` breekt de taak geen job af.
 
-Deze taken draaien op de node die het achtergrondwerk doet: het proces zonder `AF_ROLE`, of de `worker` die het worker-slot heeft
-wanneer de app over meerdere nodes is verdeeld (zie [Schalen](../production/scaling.html#roles)).
+Deze taken draaien op de node die het achtergrondwerk doet: het proces zonder `AF_ROLE`, of de `worker` die het worker-slot heeft wanneer de app over meerdere nodes is verdeeld (zie [Schalen](../production/scaling.html#roles)).
 
 ---
 
 ## De lussen van de runner-hub
 
-De runner-hub geeft de jobs aan de RTE's, en drie eigen lussen draaien om de paar seconden in plaats van op een cron:
+De runner-hub geeft de jobs aan de AnsibleForms-runners, en drie eigen lussen draaien om de paar seconden in plaats van op een cron:
 
 | Lus | Draait standaard | Wat ze doet |
 |---|---|---|
@@ -59,16 +57,13 @@ De runner-hub geeft de jobs aan de RTE's, en drie eigen lussen draaien om de paa
 | **Inbound runners bellen** | Elke 10 seconden | Belt de [inbound](../rte/modes.html#inbound) runners die deze node mag houden, opnieuw voor een die zijn socket verloor |
 | **Verouderde runner-jobs opruimen** | Elke 60 seconden | Laat los wat deze node bewaarde van jobs die op een andere node eindigden |
 
-De lussen draaien op elke node die de webapp draait, dus met meerdere app-nodes heeft elke node de zijne. Een minuut, de kleinste
-stap van een cron, is te grof voor ze: elke lus draait om de zoveel seconden.
+De lussen draaien op elke node die de webapp draait, dus met meerdere app-nodes heeft elke node de zijne. Een minuut, de kleinste stap van een cron, is te grof voor ze: elke lus draait om de zoveel seconden.
 
 ---
 
 ## De lijst Systeem
 
-De pagina [Jobs](./) toont de taken onder **Toekomst**, als **Systeem**, met het aantal taken, voor beheerders (roloptie `showSettings`).
-
-De lijst heeft één rij per taak en lus, en wordt elke minuut opnieuw gelezen:
+De pagina [Jobs](./) toont de taken onder **Toekomst**, als **Systeem**, met het aantal taken, voor beheerders (roloptie `showSettings`). De lijst heeft één rij per taak en lus, en wordt elke minuut opnieuw gelezen:
 
 | Kolom | Toont |
 |---|---|
@@ -78,8 +73,7 @@ De lijst heeft één rij per taak en lus, en wordt elke minuut opnieuw gelezen:
 | **Volgende run** | Wanneer ze de volgende keer draait |
 | **Status** | Hoe de laatste run afliep: `success` of `failed` |
 
-**Kolommen** biedt ook **Beschrijving**, wat elke taak doet. Een klik op een rij opent de pagina van de taak. De taken zijn van de
-app zelf: ze kunnen niet worden toegevoegd of verwijderd.
+**Kolommen** biedt ook **Beschrijving**, wat elke taak doet. Een klik op een rij opent de pagina van de taak. De taken zijn van de app zelf: ze kunnen niet worden toegevoegd of verwijderd.
 
 ---
 
@@ -93,19 +87,14 @@ De pagina van een taak heeft drie tabbladen, met **Nu uitvoeren** en **Opslaan**
 | **Planning** | Wanneer ze draait: een cron voor een taak, een **Interval** in seconden voor een lus |
 | **Runs** | Elke vastgelegde run, de nieuwste eerst |
 
-**Toegepaste instelling** noemt de variabele en haar waarde, zoals `JOB_RETENTION_DAYS` 90, met **Wijzig hem in Instellingen** om
-het instellingentabblad te openen dat haar wijzigt. Een taak zonder zo'n instelling toont een streepje.
+**Toegepaste instelling** noemt de variabele en haar waarde, zoals `JOB_RETENTION_DAYS` 90, met **Wijzig hem in Instellingen** om het instellingentabblad te openen dat haar wijzigt. Een taak zonder zo'n instelling toont een streepje.
 
 ### Het tabblad Planning
 {: .no_toc }
 
-De cron van een taak wordt bewerkt in dezelfde editor als die van een planning: voorinstellingen, de expressie in woorden en de
-volgende drie runs, in de tijdzone van de server. Hij neemt 5 velden (minuut, uur, dag, maand en weekdag) en moet opnieuw draaien.
-Een lus neemt een geheel aantal seconden, binnen haar grenzen, die de regel onder het veld geeft.
+De cron van een taak wordt bewerkt in dezelfde editor als die van een planning: voorinstellingen, de expressie in woorden en de volgende drie runs, in de tijdzone van de server. Hij neemt 5 velden (minuut, uur, dag, maand en weekdag) en moet opnieuw draaien. Een lus neemt een geheel aantal seconden, binnen haar grenzen, die de regel onder het veld geeft.
 
-**Opslaan** schrijft de waarde naar het beheerde instellingenbestand, zoals de instellingenpagina's doen, en past haar meteen toe op
-elke node, zonder herstart. Een waarde die in de procesomgeving is ingesteld, of elke waarde met [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`,
-is alleen-lezen, met de regel *Ingesteld door de omgevingsvariabele* en haar naam.
+**Opslaan** schrijft de waarde naar het beheerde instellingenbestand, zoals de instellingenpagina's doen, en past haar meteen toe op elke node, zonder herstart. Een waarde die in de procesomgeving is ingesteld, of elke waarde met [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, is alleen-lezen, met de regel *Ingesteld door de omgevingsvariabele* en haar naam.
 
 ### Het tabblad Runs
 {: .no_toc }
@@ -131,11 +120,9 @@ Een lus draait veel te vaak voor een rij per ronde. Haar tabblad **Runs** toont 
 ### Nu uitvoeren
 {: .no_toc }
 
-**Nu uitvoeren** voert de taak meteen uit, op de node die de taken draait, en legt de run vast met jouw naam. De knop is uitgeschakeld
-zolang een run van de taak bezig is, en voor een taak die **Uit** staat. Een lange run, zoals de nachtelijke back-up, gaat door nadat de pagina antwoordt.
+**Nu uitvoeren** voert de taak meteen uit, op de node die de taken draait, en legt de run vast met jouw naam. De knop is uitgeschakeld zolang een run van de taak bezig is, en voor een taak die **Uit** staat. Een lange run, zoals de nachtelijke back-up, gaat door nadat de pagina antwoordt.
 
-**Nu uitvoeren** van een lus voert één ronde uit op de node die de pagina serveert, en wordt geweigerd waar de runner-hub niet draait.
-Elke **Nu uitvoeren** wordt in het auditlog geschreven als `system.task.run`.
+**Nu uitvoeren** van een lus voert één ronde uit op de node die de pagina serveert, en wordt geweigerd waar de runner-hub niet draait. Elke **Nu uitvoeren** wordt in het auditlog geschreven als `system.task.run`.
 
 ---
 
@@ -165,9 +152,7 @@ Een waarde die geen geldige cron is, of seconden buiten de grenzen, met de hand 
 ### CONFIG_SEED_RELOAD_SECONDS
 {: .no_toc }
 
-Vóór 7.8.0 werd de configuratie-seed elke [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS) gecontroleerd.
-Die variabele is sinds 7.8.0 verouderd, ten gunste van `CONFIG_SEED_RELOAD_CRON`, en verdwijnt in 8.0. Zolang
-`CONFIG_SEED_RELOAD_CRON` niet is ingesteld, wordt ze nog gelezen als een cron, met een waarschuwing in het log bij de start:
+Vóór 7.8.0 werd de configuratie-seed elke [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS) gecontroleerd. Die variabele is sinds 7.8.0 verouderd, ten gunste van `CONFIG_SEED_RELOAD_CRON`, en verdwijnt in 8.0. Zolang `CONFIG_SEED_RELOAD_CRON` niet is ingesteld, wordt ze nog gelezen als een cron, met een waarschuwing in het log bij de start:
 
 | `CONFIG_SEED_RELOAD_SECONDS` | Gelezen als |
 |---|---|
@@ -177,5 +162,4 @@ Die variabele is sinds 7.8.0 verouderd, ten gunste van `CONFIG_SEED_RELOAD_CRON`
 | `0` | Het herladen staat uit |
 | Elk ander getal | Het dichtstbijzijnde hiervan, wat het log vermeldt |
 
-Het tabblad **Planning** van de taak toont die cron met de regel *Uit de verouderde CONFIG_SEED_RELOAD_SECONDS; een hier opgeslagen
-cron vervangt die.* **Opslaan** schrijft `CONFIG_SEED_RELOAD_CRON`, dat vanaf dan voorrang heeft op de oude variabele.
+Het tabblad **Planning** van de taak toont die cron met de regel *Uit de verouderde CONFIG_SEED_RELOAD_SECONDS; een hier opgeslagen cron vervangt die.* **Opslaan** schrijft `CONFIG_SEED_RELOAD_CRON`, dat vanaf dan voorrang heeft op de oude variabele.

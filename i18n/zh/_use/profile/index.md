@@ -6,7 +6,7 @@ description: 您的账户、偏好设置、密码、权限和 API 令牌
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: f2ec61e6df09174e802478963ba70ff7dee51098
+translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
 ---
 
 # 个人资料
@@ -28,8 +28,7 @@ translated_from: f2ec61e6df09174e802478963ba70ff7dee51098
 
 ## 打开视图
 
-左侧菜单按字母顺序列出个人资料的各个视图。每个视图都有自己的地址，
-因此您可以直接链接到它：
+左侧菜单按字母顺序列出个人资料的各个视图。每个视图都有自己的地址，因此您可以直接链接到它：
 
 | 视图 | 地址 |
 |---|---|
@@ -39,8 +38,7 @@ translated_from: f2ec61e6df09174e802478963ba70ff7dee51098
 | 权限 | `/profile/permissions` |
 | 偏好设置 | `/profile/preferences` |
 
-只写 `/profile` 会打开菜单中的第一个视图。您的角色不允许的视图会被隐藏；其地址会改为打开第一个
-视图。只有当您的某个角色拥有 `allowApiTokens` 角色选项时，才会显示 **API 令牌**。
+只写 `/profile` 会打开菜单中的第一个视图。您的角色不允许的视图会被隐藏；其地址会改为打开第一个视图。只有当您的某个角色拥有 `allowApiTokens` 角色选项时，才会显示 **API 令牌**。
 
 ---
 

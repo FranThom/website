@@ -3,7 +3,7 @@ layout: default
 title: Autenticación
 parent: API REST
 nav_order: 1
-translated_from: 58596f571c415f814cc79306f4f882b3078e962e
+translated_from: 797926d7159802cc41687249dbd60d3797636d0a
 ---
 
 # Autenticación
@@ -17,8 +17,7 @@ Inicia sesión, renueva el token o usa un token de larga duración
 
 ---
 
-Cada llamada necesita un token de acceso en la cabecera `Authorization`. El token se obtiene al iniciar sesión, y se mantiene vigente con
-el token de renovación.
+Cada llamada necesita un token de acceso en la cabecera `Authorization`. El token se obtiene al iniciar sesión, y se mantiene vigente con el token de renovación.
 
 ---
 
@@ -50,8 +49,7 @@ curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 
 ## Renovar el token
 
-El token de acceso caduca (`ACCESS_TOKEN_EXPIRATION`, 30 minutos de forma predeterminada). Obtén uno nuevo con el token de renovación,
-sin la contraseña:
+El token de acceso caduca (`ACCESS_TOKEN_EXPIRATION`, 30 minutos de forma predeterminada). Obtén uno nuevo con el token de renovación, sin la contraseña:
 
 ```bash
 curl -X POST https://af.example.com/api/v2/token \
@@ -77,12 +75,9 @@ Un script que se ejecuta de forma desatendida puede usar un token que dure más.
 curl -X POST "https://af.example.com/api/v2/auth/login?expiryDays=90" -u automation:<password>
 ```
 
-`expiryDays` se lee solo de la URL, nunca del cuerpo. Para un usuario cuyos roles no tienen `allowApiTokens`, se ignora,
-y el inicio de sesión devuelve un token con la duración habitual. `expiryDays=never` necesita además `extendedTokenExpiration`. Añade el parámetro de consulta `name`
-(`?expiryDays=90&name=nightly-backup`) para dar nombre al token en la lista de tokens del usuario.
+`expiryDays` se lee solo de la URL, nunca del cuerpo. Para un usuario cuyos roles no tienen `allowApiTokens`, se ignora, y el inicio de sesión devuelve un token con la duración habitual. `expiryDays=never` necesita además `extendedTokenExpiration`. Añade el parámetro de consulta `name` (`?expiryDays=90&name=nightly-backup`) para dar nombre al token en la lista de tokens del usuario.
 
-Un token de larga duración dura como máximo [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) días, 90 de forma
-predeterminada: un `expiryDays` mayor se recorta a ese valor, salvo que sea `never`. Renovarlo devuelve un token normal, así que vuelve a iniciar sesión cuando caduque.
+Un token de larga duración dura como máximo [`API_TOKEN_MAX_DAYS`](../customization/security.html#env_API_TOKEN_MAX_DAYS) días, 90 de forma predeterminada: un `expiryDays` mayor se recorta a ese valor, salvo que sea `never`. Renovarlo devuelve un token normal, así que vuelve a iniciar sesión cuando caduque.
 
 ### Tokens del usuario que ha iniciado sesión
 
@@ -94,8 +89,7 @@ La vista **Tokens de API** del perfil usa estos endpoints, que funcionan para cu
 | `POST /api/v2/profile/tokens` | Crea un token a partir de tu sesión; el cuerpo contiene `expiryDays` (un número, o `never`) y un `name` opcional |
 | `DELETE /api/v2/profile/tokens/{sid}` | Revoca uno de tus tokens |
 
-`POST` responde `403` cuando se llama con un token de API (un token no puede crear otro), sin `allowApiTokens`, o cuando la
-sesión se inició hace más de 10 minutos (código `sign_in_again`): vuelve a iniciar sesión primero. Una duración por encima del máximo responde `400`.
+`POST` responde `403` cuando se llama con un token de API (un token no puede crear otro), sin `allowApiTokens`, o cuando la sesión se inició hace más de 10 minutos (código `sign_in_again`): vuelve a iniciar sesión primero. Una duración por encima del máximo responde `400`.
 
 ---
 
@@ -103,11 +97,9 @@ sesión se inició hace más de 10 minutos (código `sign_in_again`): vuelve a i
 
 Un token, de larga duración o no, deja de funcionar antes de caducar cuando ocurre una de estas cosas:
 
-* **Un cierre de su sesión**: `POST /api/v2/auth/logout` con el token termina los tokens de ese inicio de sesión, y solo esos. Un
-  cierre de sesión en el navegador no termina el token de un script.
+* **Un cierre de su sesión**: `POST /api/v2/auth/logout` con el token termina los tokens de ese inicio de sesión, y solo esos. Un cierre de sesión en el navegador no termina el token de un script.
 * **Un cambio de contraseña**: el usuario cambia su contraseña, o un administrador la define. Se rechaza cualquier token emitido antes.
-* **El usuario se elimina o se bloquea**: eliminar un usuario local, o bloquear un usuario, termina todos sus tokens. Un administrador también puede
-  terminar las sesiones de un usuario de LDAP o SSO.
+* **El usuario se elimina o se bloquea**: eliminar un usuario local, o bloquear un usuario, termina todos sus tokens. Un administrador también puede terminar las sesiones de un usuario de LDAP o SSO.
 
 Un token rechazado responde `401`. Vuelve a iniciar sesión, con la nueva contraseña si ha cambiado.
 
@@ -115,8 +107,7 @@ Un token rechazado responde `401`. Vuelve a iniciar sesión, con la nueva contra
 
 ## Scripts que inician sesión en cada ejecución
 
-Los endpoints de inicio de sesión y de tokens están protegidos contra avalanchas de peticiones y contra la adivinación de contraseñas, así que un script que inicia sesión cada vez que se ejecuta
-debería conocer estos límites:
+Los endpoints de inicio de sesión y de tokens están protegidos contra avalanchas de peticiones y contra la adivinación de contraseñas, así que un script que inicia sesión cada vez que se ejecuta debería conocer estos límites:
 
 | Límite | Predeterminado | Qué ocurre |
 |---|---|---|
@@ -124,11 +115,6 @@ debería conocer estos límites:
 | [`LOGIN_MAX_FAILURES`](../customization/security.html#env_LOGIN_MAX_FAILURES) | 5 inicios de sesión fallidos seguidos | La cuenta se bloquea durante [`LOGIN_LOCKOUT_MINUTES`](../customization/security.html#env_LOGIN_LOCKOUT_MINUTES) (15), y todo inicio de sesión responde `429` |
 | [`LOGIN_MAX_FAILURES_PER_IP`](../customization/security.html#env_LOGIN_MAX_FAILURES_PER_IP) | 30 inicios de sesión fallidos desde una dirección | Todo inicio de sesión desde esa dirección responde `429` hasta que termina la ventana |
 
-Un `429` lleva una cabecera `Retry-After` con los segundos que hay que esperar: para y espera, no lo reintentes enseguida. Una cuenta bloqueada
-rechaza incluso la contraseña correcta hasta que termina el bloqueo, así que un script con una contraseña incorrecta bloquea a su usuario para todos.
-Una contraseña actual incorrecta en un cambio de contraseña (`PUT /api/v2/profile`) cuenta también como inicio de sesión fallido, y una cuenta bloqueada
-no puede cambiar su contraseña. Un inicio de sesión correcto pone a cero el contador de la cuenta, y también que un administrador defina la contraseña.
+Un `429` lleva una cabecera `Retry-After` con los segundos que hay que esperar: para y espera, no lo reintentes enseguida. Una cuenta bloqueada rechaza incluso la contraseña correcta hasta que termina el bloqueo, así que un script con una contraseña incorrecta bloquea a su usuario para todos. Una contraseña actual incorrecta en un cambio de contraseña (`PUT /api/v2/profile`) cuenta también como inicio de sesión fallido, y una cuenta bloqueada no puede cambiar su contraseña. Un inicio de sesión correcto pone a cero el contador de la cuenta, y también que un administrador defina la contraseña.
 
-Para no toparte con estos límites, inicia sesión una vez y reutiliza el token, o usa un token de larga duración, en lugar de iniciar sesión en
-cada llamada. Detrás de un proxy inverso, define [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY) para que el servidor vea
-la dirección del cliente, o todos los clientes contarán como uno solo.
+Para no toparte con estos límites, inicia sesión una vez y reutiliza el token, o usa un token de larga duración, en lugar de iniciar sesión en cada llamada. Detrás de un proxy inverso, define [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY) para que el servidor vea la dirección del cliente, o todos los clientes contarán como uno solo.

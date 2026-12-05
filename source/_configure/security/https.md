@@ -40,28 +40,21 @@ Three variables control HTTPS in the application:
 | [`HTTPS_KEY`](../customization/server.html#env_HTTPS_KEY) | `%PERSISTENT_FOLDER%/certificates/key.pem` | The private key, PEM |
 | [`HTTPS_CERT`](../customization/server.html#env_HTTPS_CERT) | `%PERSISTENT_FOLDER%/certificates/cert.pem` | The server certificate, PEM |
 
-In the container image the persistent folder is `/app/dist/persistent`, so the default files are
-`/app/dist/persistent/certificates/key.pem` and `cert.pem`. With the docker-compose project that is `data/certificates/`
-on the host.
+In the container image the persistent folder is `/app/dist/persistent`, so the default files are `/app/dist/persistent/certificates/key.pem` and `cert.pem`. With the docker-compose project that is `data/certificates/` on the host.
 
 ---
 
 ## The sample certificate
 
-When `HTTPS=1` and either file is missing at startup, AnsibleForms logs `httpsKey or httpsCert not found, copying from
-templates` and copies a sample key and certificate from the image to the configured paths. If that copy fails, the
-application stops.
+When `HTTPS=1` and either file is missing at startup, AnsibleForms logs `httpsKey or httpsCert not found, copying from templates` and copies a sample key and certificate from the image to the configured paths. If that copy fails, the application stops.
 
-That certificate is self-signed for `CN=ansibleforms`, and it is the **same on every installation**: its private key
-ships inside the public image. It is fine for a first look, but browsers warn about it and anyone can decrypt traffic
-protected by it. Replace it before the instance holds real credentials.
+That certificate is self-signed for `CN=ansibleforms`, and it is the **same on every installation**: its private key ships inside the public image. It is fine for a first look, but browsers warn about it and anyone can decrypt traffic protected by it. Replace it before the instance holds real credentials.
 
 ---
 
 ## Replacing the certificate
 
-Use a certificate issued for the host name users type, by your CA or an ACME client, in PEM format.
-The certificate file can hold the full chain: the server certificate first, then the intermediates.
+Use a certificate issued for the host name users type, by your CA or an ACME client, in PEM format. The certificate file can hold the full chain: the server certificate first, then the intermediates.
 
 1. Copy the files into the persistent folder, or anywhere the application can read them:
 
@@ -87,10 +80,6 @@ openssl req -x509 -newkey rsa:4096 -nodes -days 825 \
 
 ## Renewing without a restart
 
-Changing `HTTPS_KEY` or `HTTPS_CERT` on the settings pages reloads the key and certificate in the running server.
-New connections get the new certificate, open ones keep the old. If the new files cannot be read or do not form a valid
-pair, the current certificate stays in place and a warning is logged.
+Changing `HTTPS_KEY` or `HTTPS_CERT` on the settings pages reloads the key and certificate in the running server. New connections get the new certificate, open ones keep the old. If the new files cannot be read or do not form a valid pair, the current certificate stays in place and a warning is logged.
 
-That only works when the settings pages may write the environment ([`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)
-is `1`) and the variable is not set in the real environment. When a renewal replaces the files under the same
-paths, restart the application.
+That only works when the settings pages may write the environment ([`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT) is `1`) and the variable is not set in the real environment. When a renewal replaces the files under the same paths, restart the application.

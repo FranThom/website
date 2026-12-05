@@ -3,7 +3,7 @@ layout: default
 title: Remote-Ausdrücke
 parent: Ausdrücke
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Remote-Ausdrücke
@@ -20,8 +20,7 @@ Serverseitige Funktionen für Datumswerte, Netzwerke, Dateien, SSH und nummerier
 Die folgenden Beispiele laufen mit der Feldeigenschaft `runLocal: false` (Standard).  
 Sie werden auf der Serverseite ausgewertet.
 
-Da das Auswerten von Code auf dem Server ein Sicherheitsrisiko ist, wird der Ausdruck bereinigt und auf die Funktionen beschränkt, die
-AnsibleForms mitbringt, sowie auf die [Funktionen, die Sie selbst hinzufügen](#your-own-functions).  
+Da das Auswerten von Code auf dem Server ein Sicherheitsrisiko ist, wird der Ausdruck bereinigt und auf die Funktionen beschränkt, die AnsibleForms mitbringt, sowie auf die [Funktionen, die Sie selbst hinzufügen](#your-own-functions).  
 Serverseitige Ausdrücke sind dafür gedacht, Informationen aus Datenquellen wie Dateien, REST-APIs und SSH-Befehlen abzurufen.
 
 {: .important }
@@ -93,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Dateien in einem Verzeichnis auflisten
 
-Listen Sie die Dateien eines Verzeichnisses auf dem AnsibleForms-Server auf, optional rekursiv und gefiltert:
+Listen Sie die Dateien eines Verzeichnisses auf dem Controller auf, optional rekursiv und gefiltert:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-Die Seite wird unter [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) und
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) abgerufen, wie bei den REST-Funktionen. Anders als diese ignoriert sie
-`REST_IGNORE_CERTS` und `REST_TIMEOUT_SECONDS`: Sie prüft immer das Zertifikat und wartet höchstens 30 Sekunden.
+Die Seite wird unter [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) und [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) abgerufen, wie bei den REST-Funktionen. Anders als diese ignoriert sie `REST_IGNORE_CERTS` und `REST_TIMEOUT_SECONDS`: Sie prüft immer das Zertifikat und wartet höchstens 30 Sekunden.
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Auf dem Server schlägt `fn.fnGetNumberedName` mit einem Fehler fehl, wenn das erste Argument kein Array ist. Der lokale Ausdruck
-(ohne `fn.`) gibt stattdessen den Standardwert zurück.
+Auf dem Server schlägt `fn.fnGetNumberedName` mit einem Fehler fehl, wenn das erste Argument kein Array ist. Der lokale Ausdruck (ohne `fn.`) gibt stattdessen den Standardwert zurück.
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-Auf die gleiche Weise enthält `jq.custom.definitions` eigene jq-Definitionen. Sie werden jeder jq-Abfrage vorangestellt, die der
-Server ausführt, sodass die [jq-Abfragen](jq.html) aller Funktionen sie verwenden können.
+Auf die gleiche Weise enthält `jq.custom.definitions` eigene jq-Definitionen. Sie werden jeder jq-Abfrage vorangestellt, die der Server ausführt, sodass die [jq-Abfragen](jq.html) aller Funktionen sie verwenden können.
 
 In einem Container mappen Sie beide Dateien über die im Image und starten neu; sie werden beim Start des Servers gelesen:
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> Eine eigene Funktion läuft im Serverprozess, mit dessen Rechten, jedes Mal wenn ein Ausdruck sie aufruft. Der
-> [Sanitizer](index.html#security-concerns) prüft, dass der Ausdruck nur `fn.`- und `fnc.`-Funktionen aufruft; was eine
-> Funktion mit ihren Argumenten macht, liegt bei Ihnen.
+> Eine eigene Funktion läuft im Serverprozess, mit dessen Rechten, jedes Mal wenn ein Ausdruck sie aufruft. Der [Sanitizer](index.html#security-concerns) prüft, dass der Ausdruck nur `fn.`- und `fnc.`-Funktionen aufruft; was eine Funktion mit ihren Argumenten macht, liegt bei Ihnen.

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Genehmigungspunkte
-parent: Formulare
+parent: "Formulartypen"
 nav_order: 8
-translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
+translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
 ---
 
 # Genehmigungspunkte
@@ -32,8 +32,7 @@ Ein Genehmigungspunkt hält den Job an seiner Stelle im Formular an, bis ein Gen
 
 ## Den eigenen Job genehmigen
 
-Ab 7.3.0 kann der Benutzer, der einen Job gestartet hat, ihn nicht genehmigen, selbst mit einer der Rollen der Genehmigung; es braucht also eine zweite Person. Ein Admin kann immer genehmigen, auch die eigenen Jobs.
-Der Starter kann seinen eigenen Job weiterhin ablehnen (zurückziehen). Setzen Sie `allowSelf: true`, wenn er ihn auch genehmigen darf, etwa in einem Testformular:
+Ab 7.3.0 kann der Benutzer, der einen Job gestartet hat, ihn nicht genehmigen, selbst mit einer der Rollen der Genehmigung; es braucht also eine zweite Person. Ein Admin kann immer genehmigen, auch die eigenen Jobs. Der Starter kann seinen eigenen Job weiterhin ablehnen (zurückziehen). Setzen Sie `allowSelf: true`, wenn er ihn auch genehmigen darf, etwa in einem Testformular:
 
 ```yaml
 approval:

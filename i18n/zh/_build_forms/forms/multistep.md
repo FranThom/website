@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 多步骤表单
-parent: 表单
+parent: "表单类型"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 ---
 
 # 多步骤表单
@@ -15,8 +15,7 @@ translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
 ---
 
 {: .warning }
-> `multistep` 自 7 起已弃用，并将在 8 中移除：请改用[工作流](workflow.html)。multistep 能做的事，工作流
-> 都能做，而且还支持条件、每个节点各自的值、审批节点以及并行运行的分支。
+> `multistep` 自 7 起已弃用，并将在 8 中移除：请改用[工作流](workflow.html)。multistep 能做的事，工作流都能做，而且还支持条件、每个节点各自的值、审批节点以及并行运行的分支。
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

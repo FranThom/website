@@ -3,7 +3,7 @@ layout: default
 title: 文件上传
 parent: 运行验证
 nav_order: 4
-translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
+translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
 ---
 
 # 文件上传
@@ -17,8 +17,7 @@ translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
 
 ---
 
-文件字段从不相信运行请求中关于文件的描述。运行验证会检查文件本身，即服务器
-磁盘上的文件。
+文件字段从不相信运行请求中关于文件的描述。运行验证会检查文件本身，即服务器磁盘上的文件。
 
 ---
 
@@ -59,5 +58,4 @@ translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
     description: Upload a .bin firmware image
 ```
 
-`minSize` 和 `maxSize` 比较文件的真实大小， `regex` 比较其文件名。与任何表单无关，
-`UPLOAD_MAX_GB` 限制单次上传的大小（默认 10 GB）。
+`minSize` 和 `maxSize` 比较文件的真实大小， `regex` 比较其文件名。与任何表单无关， `UPLOAD_MAX_GB` 限制单次上传的大小（默认 10 GB）。

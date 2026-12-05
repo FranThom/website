@@ -2,7 +2,7 @@
 layout: default
 title: Avis de sécurité
 nav_order: 5
-translated_from: 6c1cec5253792365347a7303bf545cdb375681fb
+translated_from: 0bcef573df66d21dc294bfe0bc5a000e99e876bd
 ---
 
 # Avis de sécurité
@@ -65,8 +65,7 @@ Chaque avis sur GitHub donne les détails : l'impact, les conditions, le vecteur
 
 ## Ce que cela signifie pour votre version
 
-Un avis nomme les versions qu'il concerne et la première version corrigée. Le correctif est livré dans les versions prises en charge,
-[7.x et 6.5.x](development.html#supported-versions), et les versions plus anciennes ne sont pas corrigées : la mise à niveau est le correctif.
+Un avis nomme les versions qu'il concerne et la première version corrigée. Le correctif est livré dans les versions prises en charge, [7.x et 6.5.x](development.html#supported-versions), et les versions plus anciennes ne sont pas corrigées : la mise à niveau est le correctif.
 
 Comparez la version d'une instance (**A propos** dans le menu d'aide, ou `GET /api/v2/version`) avec **Concernées**.
 

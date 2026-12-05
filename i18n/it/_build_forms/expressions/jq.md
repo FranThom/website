@@ -3,7 +3,7 @@ layout: default
 title: Query jq
 parent: Espressioni
 nav_order: 6
-translated_from: b34dbbec6c5d115f9bb41450962c3fce9606035f
+translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
 ---
 
 # Query jq
@@ -32,9 +32,7 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-Dalla 7.3.0 un filtro jq gira al massimo per [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 per impostazione predefinita)
-prima di essere fermato, e il suo output è limitato a 64 MB. Questo vale per `fn.fnJq` e per l'espressione jq delle funzioni di query REST, su file,
-su credenziali e su database.
+Dalla 7.3.0 un filtro jq gira al massimo per [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 per impostazione predefinita) prima di essere fermato, e il suo output è limitato a 64 MB. Questo vale per `fn.fnJq` e per l'espressione jq delle funzioni di query REST, su file, su credenziali e su database.
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 15ee9e7ed707905ec0b9c4004cd241952e1afcb9
+translated_from: 2afc79947b8f048419489d12a4fdcdc73ea3eea8
 ---
 
 # Designer
@@ -21,14 +21,7 @@ Modificare moduli, playbook, inventari e workflow nel browser
 
 Per chi scrive i moduli: le sezioni del designer, e cosa mostra ciascuna delle loro schede.
 
-Il designer richiede l'[opzione di ruolo](../config/roles.html#role-options) `showDesigner`. Modifica un elemento alla volta, un
-modulo, un playbook o un file di workflow, con le sue sezioni nel menu a sinistra. Ogni tipo di file richiede anche una propria opzione, tutte
-attive per impostazione predefinita: `allowPlaybookDesign` per i **Playbook**, `allowWorkflowDesign` per i **Workflow**,
-`allowInventoryDesign` per gli **Inventari** e `allowVarsFileDesign` per i **File di variabili**. Senza, la sua sezione è
-in sola lettura e il server rifiuta di salvare, creare, rimuovere o inviare con push i suoi file; moduli e workflow possono comunque sceglierli. I
-**Moduli**, le **Categorie** e le **Costanti** richiedono allo stesso modo `allowFormDesign`: senza, sono in sola lettura, e il server
-rifiuta di salvarli, di farne il pull o il push. Modifica una sola persona alla volta: vedi [Il blocco del designer](lock.html).
-Un ruolo può anche nascondere i moduli, i playbook e i workflow degli altri team: vedi [Designer limitati](#limited-designers).
+Il designer richiede l'[opzione di ruolo](../repositories/roles.html#role-options) `showDesigner`. Modifica un elemento alla volta, un modulo, un playbook o un file di workflow, con le sue sezioni nel menu a sinistra. Ogni tipo di file richiede anche una propria opzione, tutte attive per impostazione predefinita: `allowPlaybookDesign` per i **Playbook**, `allowWorkflowDesign` per i **Workflow**, `allowInventoryDesign` per gli **Inventari** e `allowVarsFileDesign` per i **File di variabili**. Senza, la sua sezione è in sola lettura e il server rifiuta di salvare, creare, rimuovere o inviare con push i suoi file; moduli e workflow possono comunque sceglierli. I **Moduli**, le **Categorie** e le **Costanti** richiedono allo stesso modo `allowFormDesign`: senza, sono in sola lettura, e il server rifiuta di salvarli, di farne il pull o il push. Modifica una sola persona alla volta: vedi [Il blocco del designer](lock.html). Un ruolo può anche nascondere i moduli, i playbook e i workflow degli altri team: vedi [Designer limitati](#limited-designers).
 
 ---
 
@@ -45,7 +38,7 @@ Ogni sezione modifica un tipo di file, conservato in locale o in un [repository]
 | **Playbook** | I playbook eseguiti da moduli e workflow: quelli del primo repository di playbook, poi ogni altro in una cartella con il suo nome |
 | **Inventari** | Gli inventari: `inventory.yaml`, `group_vars` e `host_vars` |
 | **Workflow** | I file di [workflow](../workflows/) |
-| **Ambienti di esecuzione** | Gli [ambienti di esecuzione](../rte/images.html#build-it-in-the-designer) che costruisce un builder, dalla 7.9.0 |
+| **Ambienti di esecuzione** | Gli [ambienti di esecuzione](../rte/designer.html#build-it-in-the-designer) che costruisce un builder, dalla 7.9.0 |
 
 Ogni sezione elenca i suoi file in un esploratore dei file accanto al suo editor e apre il primo; una sezione che non ha ancora file lo dice.
 
@@ -62,12 +55,9 @@ Dalla 7.9.0 l'esploratore dei file di ogni sezione funziona allo stesso modo, co
 | **Cerca** | La lente d'ingrandimento apre una casella che filtra i file per nome |
 | **Nuova cartella**, **Nuovo file** | Una cartella o un file al percorso che digiti. In Moduli, Categorie, Costanti, Playbook, File di variabili e Workflow |
 
-Il file su cui si fa clic è quello che apre l'editor, e un file si elimina con la **×** rossa sulla sua riga, dopo una domanda che lo nomina. Una
-cartella resta una volta salvato un file al suo interno. Gli Inventari elencano ogni inventario con i suoi file `group_vars` e `host_vars`, e gli
-Ambienti di esecuzione ogni definizione, con **Nuovo ambiente di esecuzione** nell'intestazione.
+Il file su cui si fa clic è quello che apre l'editor, e un file si elimina con la **×** rossa sulla sua riga, dopo una domanda che lo nomina. Una cartella resta una volta salvato un file al suo interno. Gli Inventari elencano ogni inventario con i suoi file `group_vars` e `host_vars`, e gli Ambienti di esecuzione ogni definizione, con **Nuovo ambiente di esecuzione** nell'intestazione.
 
-La casella di ricerca sulla riga del titolo trova un testo nello YAML aperto: evidenzia ogni punto in cui compare. Funziona nella
-scheda **YAML**, una volta che il blocco del designer è tuo.
+La casella di ricerca sulla riga del titolo trova un testo nello YAML aperto: evidenzia ogni punto in cui compare. Funziona nella scheda **YAML**, una volta che il blocco del designer è tuo.
 
 ---
 
@@ -97,9 +87,7 @@ Quando lo YAML non si riesce a leggere, le schede Visuale e Anteprima dicono per
 
 ## La barra degli strumenti
 
-Dalla 7.9.0 ogni sezione ha la stessa barra degli strumenti: la stessa azione ha la stessa icona, nello stesso posto, in ogni sezione.
-
-Un pulsante che una sezione ha è sempre mostrato, e disattivato finché non può agire, come **Push** prima che ci sia qualcosa da inviare.
+Dalla 7.9.0 ogni sezione ha la stessa barra degli strumenti: la stessa azione ha la stessa icona, nello stesso posto, in ogni sezione. Un pulsante che una sezione ha è sempre mostrato, e disattivato finché non può agire, come **Push** prima che ci sia qualcosa da inviare.
 
 | Pulsante | Cosa fa |
 |---|---|
@@ -113,8 +101,7 @@ Un pulsante che una sezione ha è sempre mostrato, e disattivato finché non pu�
 | **Ricarica** | Uno in ogni sezione. Moduli, Categorie e Costanti prima fanno il pull dei loro repository quando ce ne sono (**Carica (repository)**), altrimenti rileggono; le altre sezioni rileggono i loro file |
 | **Ripristina ultimo stato salvato** | Torna al file com'era all'ultimo salvataggio |
 
-La scheda YAML aggiunge in ogni sezione i pulsanti dell'editor di testo, anche negli Ambienti di esecuzione: annulla, ripeti, taglia, copia, incolla,
-formatta, trova e sostituisci, le modifiche dall'ultimo salvataggio, e **Scarica YAML**.
+La scheda YAML aggiunge in ogni sezione i pulsanti dell'editor di testo, anche negli Ambienti di esecuzione: annulla, ripeti, taglia, copia, incolla, formatta, trova e sostituisci, le modifiche dall'ultimo salvataggio, e **Scarica YAML**.
 
 ---
 
@@ -141,32 +128,21 @@ Dalla 7.9.0 ogni sezione può rimettere una versione precedente di ciò che è a
 | **Ambienti di esecuzione** | La cronologia git del file che contiene la definizione, ogni versione con la voce di quella definizione |
 | **Moduli**, **Categorie**, **Costanti** | I backup della configurazione, come prima (solo senza un repository di moduli, o con la configurazione nel database) |
 
-**Ripristina una versione precedente** elenca le versioni, la più recente per prima. Una versione scelta mostra come differisce dal testo aperto, sotto
-**Cosa cambia Ripristina**; **Ripristina** la mette nell'editor, non salvata, così **Salva** la conserva e **Ripristina ultimo stato salvato** la scarta. Una versione del file di
-un ambiente di esecuzione senza la sua voce mostra l'intero file, e non si può ripristinare. Le istantanee locali sono conservate in una
-cartella nascosta di [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Ripristina una versione precedente** elenca le versioni, la più recente per prima. Una versione scelta mostra come differisce dal testo aperto, sotto **Cosa cambia Ripristina**; **Ripristina** la mette nell'editor, non salvata, così **Salva** la conserva e **Ripristina ultimo stato salvato** la scarta. Una versione del file di un ambiente di esecuzione senza la sua voce mostra l'intero file, e non si può ripristinare. Le istantanee locali sono conservate in una cartella nascosta di [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
 ## Inventari locali
 
-Dalla 7.9.0 **Nuovo inventario** crea l'inventario prima nella cartella degli inventari locali, quindi non serve un repository per iniziarne uno.
+Dalla 7.9.0 **Nuovo inventario** crea l'inventario prima nella cartella degli inventari locali, quindi non serve un repository per iniziarne uno. Chiede prima il nome dell'inventario, controllato mentre lo digiti: lettere, cifre, punti, trattini e trattini bassi, e nessun inventario con quel nome. L'inventario è poi una cartella di [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con il suo `inventory.yaml` e `group_vars/all.yaml`, e un modulo lo nomina con `inventory:` come ogni altro.
 
-Chiede prima il nome dell'inventario, controllato mentre lo digiti: lettere, cifre, punti, trattini e trattini bassi, e nessun inventario con quel
-nome. L'inventario è poi una cartella di [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con il suo
-`inventory.yaml` e `group_vars/all.yaml`, e un modulo lo nomina con `inventory:` come ogni altro.
-
-Il suo **Push**, arancione una volta salvato, lo salva in git: ogni repository di inventari è un inventario, quindi va sempre in un nuovo
-repository. Si apre la finestra **Nuovo** dei repository, con il nome dell'inventario e l'utilizzo **Inventari** spuntato; una volta
-clonato il repository, l'inventario vi si sposta e ne viene fatto il push. Servono `allowInventoryDesign` e l'accesso a
-**Impostazioni > Repository**.
+Il suo **Push**, arancione una volta salvato, lo salva in git: ogni repository di inventari è un inventario, quindi va sempre in un nuovo repository. Si apre la finestra **Nuovo** dei repository, con il nome dell'inventario e l'utilizzo **Inventari** spuntato; una volta clonato il repository, l'inventario vi si sposta e ne viene fatto il push. Servono `allowInventoryDesign` e l'accesso a **Impostazioni > Repository**.
 
 ---
 
 ## Designer limitati
 
-Dalla 7.5.0 tre opzioni di ruolo limitano quali moduli, playbook e workflow mostra il designer, così ogni team progetta i propri.
-Tutte e tre sono attive per impostazione predefinita e sempre attive per gli admin:
+Dalla 7.5.0 tre opzioni di ruolo limitano quali moduli, playbook e workflow mostra il designer, così ogni team progetta i propri. Tutte e tre sono attive per impostazione predefinita e sempre attive per gli admin:
 
 | Opzione | Disattivata, il designer mostra solo |
 |---|---|
@@ -174,22 +150,13 @@ Tutte e tre sono attive per impostazione predefinita e sempre attive per gli adm
 | `designAllPlaybooks` (**Modificare Tutti i Playbook**) | I playbook che i moduli dell'utente eseguono, e quelli che nessun modulo usa ancora |
 | `designAllWorkflows` (**Modificare Tutti i Workflow**) | I file di workflow che i moduli dell'utente eseguono, annidati compresi, e quelli che nessun modulo usa ancora |
 
-Un modulo esegue un playbook tramite il suo `playbook`, i suoi passi ansible e i workflow che esegue, contato con il
-repository che indica (`playbookRepository`, dalla 7.8.0, dove `__self__` è quello in cui si trova il modulo): `playbooks/site.yml` di un repository non è `site.yml` di un altro.
-Vedi [Un repository nella struttura propria di Ansible](../repositories/ansible-layout.html). Cosa non può fare un designer limitato:
+Un modulo esegue un playbook tramite il suo `playbook`, i suoi passi ansible e i workflow che esegue, contato con il repository che indica (`playbookRepository`, dalla 7.8.0, dove `__self__` è quello in cui si trova il modulo): `playbooks/site.yml` di un repository non è `site.yml` di un altro. Vedi [Un repository nella struttura propria di Ansible](../repositories/ansible-layout.html). Cosa non può fare un designer limitato:
 
-- **Vedere un file nascosto.** Non viene mai elencato né nominato: aprirne uno risponde come un file mancante, e un nuovo file con il suo nome
-  come un file già presente.
-- **Puntare a uno di essi.** Un modulo che nomina un modulo nascosto come sottomodulo non ne mostra nulla, e un modulo o un file di workflow
-  che nomina un playbook o un workflow nascosto viene rifiutato.
-- **Cambiare un sottomodulo condiviso.** Un sottomodulo usato anche da un modulo nascosto è in sola lettura, e un modulo salvato deve mantenere
-  uno dei ruoli dell'utente.
-- **Toccare i moduli nascosti di un file.** Un file con più moduli mantiene quelli nascosti come sono al salvataggio, e il ripristino di un
-  backup dei moduli viene rifiutato.
-- **Aggiungere codice eseguito dal server.** Un modulo salvato non può acquisire un'espressione o una query eseguita dal server, e l'anteprima di
-  un modulo non ancora salvato non esegue alcuna espressione propria.
+- **Vedere un file nascosto.** Non viene mai elencato né nominato: aprirne uno risponde come un file mancante, e un nuovo file con il suo nome come un file già presente.
+- **Puntare a uno di essi.** Un modulo che nomina un modulo nascosto come sottomodulo non ne mostra nulla, e un modulo o un file di workflow che nomina un playbook o un workflow nascosto viene rifiutato.
+- **Cambiare un sottomodulo condiviso.** Un sottomodulo usato anche da un modulo nascosto è in sola lettura, e un modulo salvato deve mantenere uno dei ruoli dell'utente.
+- **Toccare i moduli nascosti di un file.** Un file con più moduli mantiene quelli nascosti come sono al salvataggio, e il ripristino di un backup dei moduli viene rifiutato.
+- **Aggiungere codice eseguito dal server.** Un modulo salvato non può acquisire un'espressione o una query eseguita dal server, e l'anteprima di un modulo non ancora salvato non esegue alcuna espressione propria.
 - **Leggere nomi di file nell'output di git.** L'output di un pull o di un push omette le righe che nominano file.
 
-`allowFormDesign`, `allowPlaybookDesign` e `allowWorkflowDesign` decidono ancora se i file mostrati si possono modificare.
-Inventari, file di variabili, categorie e costanti restano visibili a ogni designer. Un utente con solo una parte delle impostazioni vede solo
-i propri moduli e file di workflow nelle schede **Moduli** delle pagine delle impostazioni e nella scheda **Usato da** di una credenziale.
+`allowFormDesign`, `allowPlaybookDesign` e `allowWorkflowDesign` decidono ancora se i file mostrati si possono modificare. Inventari, file di variabili, categorie e costanti restano visibili a ogni designer. Un utente con solo una parte delle impostazioni vede solo i propri moduli e file di workflow nelle schede **Moduli** delle pagine delle impostazioni e nella scheda **Usato da** di una credenziale.

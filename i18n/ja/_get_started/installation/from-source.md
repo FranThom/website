@@ -3,7 +3,7 @@ layout: default
 title: ソースから
 parent: インストール
 nav_order: 5
-translated_from: 5a30cd6f93473aa6d47bf91aabbe13af37d97127
+translated_from: ad45c43c105b2465774c8a2d686ec6c3f147f4aa
 ---
 
 # ソースから
@@ -22,8 +22,7 @@ AnsibleForms をソースからビルドし、Node.js で実行します
 リポジトリには 2 つの Node.js アプリケーションが含まれており、ビルドでそれらを 1 つにまとめます。
 
 * **client** : Web インターフェース。Vue 3 で書かれ、Vite で静的ファイルにビルドされます
-* **server** : API。Express で書かれています。ジョブをランナーに渡し、データベースに接続し、ビルドしたクライアントを配信します。
-  `AF_ROLE=rte` で起動すると、同じサーバーがプレイブックを実行する RTE（ランタイム環境）になります
+* **server** : API。Express で書かれています。ジョブをランナーに渡し、データベースに接続し、ビルドしたクライアントを配信します。 `AF_ROLE=rte` で起動すると、同じサーバーがプレイブックを実行する [Node ランナー](../rte/run.html) になります
 
 ビルドするのはクライアントだけです。その出力は [Docker イメージ](https://github.com/ansibleforms/ansibleforms/blob/main/Dockerfile) と同じく、サーバーの `views` フォルダーに入ります。
 
@@ -31,16 +30,14 @@ AnsibleForms をソースからビルドし、Node.js で実行します
 
 ## 前提条件
 
-ソースからビルドして実行するには、Linux の確かなスキルと Node.js についてある程度の知識が必要です。すべてのコンポーネントを自分でインストールします。
-コンテナーを使わず、ビルドもせずに AnsibleForms を動かしたい場合は、インストーラーの [ネイティブインストール](native.html) がこれをすべて代わりに行います。
+ソースからビルドして実行するには、Linux の確かなスキルと Node.js についてある程度の知識が必要です。すべてのコンポーネントを自分でインストールします。コンテナーを使わず、ビルドもせずに AnsibleForms を動かしたい場合は、インストーラーの [ネイティブインストール](native.html) がこれをすべて代わりに行います。
 
 * **Node.js 26** （ `.nvmrc` のバージョン。最低でも 24）と npm
 * **Git** 。コードの取得とリポジトリの同期に使います
 * **OpenSSH クライアント** （SSH 経由の git 用）と **sshpass** （SSH パスワードで接続するプレイブック用）
 * **MariaDB クライアント** （ `mariadb` 、 `mariadb-dump` ）。バックアップと復元に使います。MySQL サーバーの場合も必要です
 * **MySQL 8 以上または MariaDB** 。サーバーから到達できること
-* **Ansible** 。プレイブックを実行する RTE プロセス用です（パス上に `ansible-playbook` ）。アプリのプロセス自体には
-  Ansible も Python も不要で、テンプレートフォーム（AWX、AAP、Ascender、その他のランナー）だけなら RTE はまったく不要です
+* **Ansible** 。プレイブックを実行する Node ランナーのプロセス用です（パス上に `ansible-playbook` ）。アプリのプロセス自体にはAnsible も Python も不要で、テンプレートフォーム（AWX、AAP、Ascender、その他）だけなら Node ランナーは不要です
 
 ディストリビューションに合わせてインストールします。
 
@@ -130,11 +127,7 @@ cp -r ../client/dist/. views/
 
 ## 設定する
 
-サーバーは環境変数から設定を読み取ります。本番環境では、設定ページが書き込むファイル `server/persistent/.env` からも
-読み取ります。
-
-リポジトリのルートにあるサンプルファイルから始め、少なくとも MySQL の接続設定（ `DB_HOST` 、 `DB_PORT` 、 `DB_USER` 、
-`DB_PASSWORD` ）を設定します。
+サーバーは環境変数から設定を読み取ります。本番環境では、設定ページが書き込むファイル `server/persistent/.env` からも読み取ります。リポジトリのルートにあるサンプルファイルから始め、少なくとも MySQL の接続設定（ `DB_HOST` 、 `DB_PORT` 、 `DB_USER` 、`DB_PASSWORD` ）を設定します。
 
 ```bash
 cd /srv/apps/ansibleforms/server
@@ -142,9 +135,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-すべての変数は [環境変数](../customization) で説明しています。それ以外のものは既定で `server/persistent` に保存されます。
-`config.yaml` 、 `forms` フォルダー、自己署名証明書は初回起動時にここに作成され、ログもここに置かれます。
-プレイブックは `server/persistent/playbooks` に置くか、それを読み取る RTE の環境で `ANSIBLE_PATH` を別の場所に向けてください。
+すべての変数は [環境変数](../customization) で説明しています。それ以外のものは既定で `server/persistent` に保存されます。基本設定、 `forms` フォルダー、自己署名証明書は初回起動時にここに作成され、ログもここに置かれます。プレイブックは `server/persistent/playbooks` に置くか、それを読み取る Node ランナーの環境で `ANSIBLE_PATH` を別の場所に向けてください。
 
 ---
 
@@ -166,8 +157,7 @@ cd /srv/apps/ansibleforms/server
 npm run start
 ```
 
-コマンドラインから起動したアプリケーションは、ログオフすると停止します。 [PM2](https://pm2.keymetrics.io/) を使うと、
-バックグラウンドで動かし続け、クラッシュ後に再起動し、起動時にも自動で開始できます。
+コマンドラインから起動したアプリケーションは、ログオフすると停止します。 [PM2](https://pm2.keymetrics.io/) を使うと、バックグラウンドで動かし続け、クラッシュ後に再起動し、起動時にも自動で開始できます。
 
 ```bash
 sudo npm install -g pm2
@@ -178,18 +168,14 @@ pm2 save
 pm2 startup   # prints the command that starts PM2 at boot
 ```
 
-プレイブックは RTE で実行されます。同じサーバーを `AF_ROLE=rte` で、専用のポートでもう一度起動します。アプリは RTE に接続して
-1 本の WebSocket を開いたままにし（ `RTE_MODE=inbound` 、 [モード](../rte/modes.html) を参照）、RTE は同じフォルダーからプレイブックを実行します
-（ `RTE_FILES=local` ）。RTE も `persistent/.env` を読み取りますが、データベースの設定は一切使いません。アプリと RTE が共有する 16 文字以上のトークンと、
-RTE を宣言する設定シードを `persistent/.env` に追加します。
+プレイブックはランナー、ここでは非推奨の [Node ランナー](../rte/run.html) で実行されます。同じサーバーを `AF_ROLE=rte` で、専用のポートでもう一度起動します。各プレイブックを子プロセスとして実行するため、コンテナーエンジンは不要です。Go の [Runner](../rte/runner/) は、代わりに各ジョブをコンテナーで実行します。アプリはランナーに接続して 1 本の WebSocket を開いたままにし（ `RTE_MODE=inbound` 、 [モード](../rte/modes.html) を参照）、ランナーは同じフォルダーからプレイブックを実行します（ `RTE_FILES=local` ）。ランナーも `persistent/.env` を読み取りますが、データベースの設定は一切使いません。アプリとランナーが共有する 16 文字以上のトークンと、ランナーを宣言する設定シードを `persistent/.env` に追加します。
 
 ```bash
 RTE_TOKEN=<at least 16 characters>
 CONFIG_SEED_PATH=/srv/apps/ansibleforms/server/persistent/seed.yaml
 ```
 
-[設定シード](../seed/) は、RTE のアドレスとトークンを持つ RTE の認証情報と、それでサインインする既定のランナー `rte` を
-宣言します。
+[設定シード](../seed/) は、ランナーのアドレスとトークンを持つ AnsibleForms の認証情報と、それでサインインする既定のランナー `rte` を宣言します。
 
 ```yaml
 version: 1
@@ -208,8 +194,7 @@ runners:
       is_default: true
 ```
 
-シードを使わない場合は、 **接続 > 認証情報** （そのアドレスとトークンを持つ RTE の認証情報）と
-**接続 > ランナー** （種類 RTE、 **モード** は **インバウンド** ）で追加します。その後、 `127.0.0.1` だけで RTE を起動します。
+シードを使わない場合は、 **接続 > 認証情報** （そのアドレスとトークンを持つ AnsibleForms の認証情報）と **接続 > ランナー** （種類 AnsibleForms、 **モード** は **インバウンド** ）で追加します。その後、 `127.0.0.1` だけで Node ランナーを起動します。
 
 ```bash
 cd /srv/apps/ansibleforms/server
@@ -218,7 +203,7 @@ AF_ROLE=rte RTE_MODE=inbound RTE_FILES=local PORT=8010 HTTPS=0 LISTEN_HOST=127.0
 pm2 save
 ```
 
-RTE の設定は [RTE を実行する](../rte/run.html) ページで説明しています。PM2 に両方のプロセスが表示されることを確認します。
+その設定は [Node ランナー](../rte/run.html#settings) で説明しています。PM2 に両方のプロセスが表示されることを確認します。
 
 ```bash
 pm2 status
@@ -238,8 +223,7 @@ pm2 status
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="development" markdown="1" hidden>
 
-コード自体を開発するには、リポジトリのルートからライブリロード付きですべてを起動します。サーバーはポート 3001、RTE はポート 8010、
-クライアントは `https://localhost:8443` です。このモードでは、サーバーと RTE は代わりに `server/.env.development` を読み取ります。
+コード自体を開発するには、リポジトリのルートからライブリロード付きですべてを起動します。サーバーはポート 3001、Node ランナーはポート 8010、クライアントは `https://localhost:8443` です。このモードでは、サーバーとランナーは代わりに `server/.env.development` を読み取ります。
 
 ```bash
 cd /srv/apps/ansibleforms
@@ -249,8 +233,7 @@ npm install
 npm run dev
 ```
 
-RTE（ `npm run dev:rte` ）にはパス上の `ansible-playbook` が必要で、非推奨のデータベースモードのランナーとして自分自身を追加します。これは
-開発専用です。 `npm run dev:local` は RTE なしでクライアントとサーバーを起動します。実行すべきテストとチェックは [コントリビューションガイド](https://github.com/ansibleforms/ansibleforms/blob/main/CONTRIBUTING.md) に記載されています。
+ランナー（ `npm run dev:rte` ）にはパス上の `ansible-playbook` が必要です。サーバーに接続し（ `RTE_MODE=outbound` ）、ランナー `rte-dev` として参加を申請します。 **接続 > ランナー** で一度承認してください。 `npm run dev:local` はランナーなしでクライアントとサーバーを起動します。実行すべきテストとチェックは [コントリビューションガイド](https://github.com/ansibleforms/ansibleforms/blob/main/CONTRIBUTING.md) に記載されています。
 
 </div>
 </div>
@@ -259,10 +242,7 @@ RTE（ `npm run dev:rte` ）にはパス上の `ansible-playbook` が必要で�
 
 ## 初回実行
 
-ブラウザーでサーバーを開きます（サンプルの `.env` では `https://your_ip:8443` ）。空のデータベースでは、初回起動時に
-スキーマが作成されます。
-
-既定の管理者の認証情報は次のとおりです。
+ブラウザーでサーバーを開きます（サンプルの `.env` では `https://your_ip:8443` ）。空のデータベースでは、初回起動時にスキーマが作成されます。既定の管理者の認証情報は次のとおりです。
 
 * ユーザー名 : `admin`
 * パスワード : `AnsibleForms!123`

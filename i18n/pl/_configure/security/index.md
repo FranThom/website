@@ -5,7 +5,7 @@ nav_order: 15
 has_children: true
 has_toc: false
 permalink: /security/
-translated_from: e299ab0a4ffb1c12441a3b3fec6eaaef4a19de79
+translated_from: f1b1d90a4c6a6e733e2f0de4e40104954adf4e68
 ---
 
 # Bezpieczeństwo
@@ -30,5 +30,4 @@ Każdy temat ma własną stronę:
 | [HTTPS](https.html) | Gdzie kończy się TLS, udostępnianie HTTPS z aplikacji i zastąpienie przykładowego certyfikatu |
 | [Sekrety i szyfrowanie](secrets.html) | `ENCRYPTION_SECRET`, `ACCESS_TOKEN_SECRET` i czasy życia tokenów |
 
-Powiązane strony: [Uwierzytelnianie](../authentication/) dla metod logowania, [Walidacja uruchomień](../launch-validation/) dla
-sprawdzeń każdego uruchomienia po stronie serwera oraz [Zmienne bezpieczeństwa](../customization/security.html).
+Powiązane strony: [Uwierzytelnianie](../authentication/) dla metod logowania, [Walidacja uruchomień](../launch-validation/) dla sprawdzeń każdego uruchomienia po stronie serwera oraz [Zmienne bezpieczeństwa](../customization/security.html).

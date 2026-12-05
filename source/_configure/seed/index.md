@@ -24,12 +24,11 @@ For administrators who provision from git: declare the admin objects in a file, 
 
 ## What it covers
 
-Set `CONFIG_SEED_PATH` to a YAML file, and AnsibleForms applies it at startup. The file declares objects and settings that
-otherwise exist only in the database:
+Set `CONFIG_SEED_PATH` to a YAML file, and AnsibleForms applies it at startup. The file declares objects and settings that otherwise exist only in the database:
 
 | Section            | What it declares                                                                  |
 |--------------------|-----------------------------------------------------------------------------------|
-| `runners`          | Where jobs run: RTEs, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins           |
+| `runners`          | Where jobs run: AnsibleForms, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins   |
 | `secret_stores`    | Secret stores (HashiCorp Vault, ...)                                              |
 | `credentials`      | Credentials                                                                       |
 | `registries`       | The container registries of the runtime environments, from 7.9.0                  |
@@ -54,24 +53,19 @@ otherwise exist only in the database:
 | `ssh`              | The app's SSH private key and its known hosts, since 7.8.0                        |
 | `awx`              | Deprecated since 7, removed in 8: use `runners` with `type: awx`                  |
 
-The [Example](example.html) shows every section, and [Managed objects](managed-objects.html) how far the seed owns what each one
-declares: most sections make their objects read only in the app, a few only make or change them.
+The [Example](example.html) shows every section, and [Managed objects](managed-objects.html) how far the seed owns what each one declares: most sections make their objects read only in the app, a few only make or change them.
 
-A seed written before 7 keeps working: each item of its `awx` section is applied as a runner of type `awx`, and the log
-warns at every apply. Move those items under `runners` with `type: awx` before upgrading to 8.
+A seed written before 7 keeps working: each item of its `awx` section is applied as a runner of type `awx`, and the log warns at every apply. Move those items under `runners` with `type: awx` before upgrading to 8.
 
-The seed is **not** the same as `config.yaml` (`CONFIG_PATH`), the base configuration of the categories, roles and constants. A
-repository can hold those instead, and that repository is one of the objects the seed declares, so the seed cannot live inside it.
+The seed does **not** hold the roles, the categories nor the constants: a repository holds them as [config as code](../repositories/config-as-code.html), else the base configuration (`CONFIG_PATH`) and its local folders. That repository is one of the objects the seed declares, so the seed cannot live inside it.
 
-The first admin still comes from `ADMIN_USERNAME` / `ADMIN_PASSWORD`, and the users of LDAP or SSO from their directory at sign-in.
-Since 7.8.0 the `users` and `groups` sections can add local users and groups, and block a directory user before it signs in.
+The first admin still comes from `ADMIN_USERNAME` / `ADMIN_PASSWORD`, and the users of LDAP or SSO from their directory at sign-in. Since 7.8.0 the `users` and `groups` sections can add local users and groups, and block a directory user before it signs in.
 
 ---
 
 ## Renamed sections
 
-Since 7.8.0 four sections are named as the keys a [git repository](../repositories/) holds the same objects under, without
-`controller_` (`sso:` for `controller_sso:`):
+Since 7.8.0 four sections are named as the keys a [git repository](../repositories/) holds the same objects under, without `controller_` (`sso:` for `controller_sso:`):
 
 | Before 7.8.0              | Since 7.8.0        |
 |---------------------------|--------------------|
@@ -80,9 +74,7 @@ Since 7.8.0 four sections are named as the keys a [git repository](../repositori
 | `notification_channels:`  | `notifications:`   |
 | `chat:`                   | `chat_assistant:`  |
 
-Their items are unchanged. The old names are still read, deprecated since 7.8.0 and removed in 8: each one applied logs a
-warning in the server log, naming the new name. A seed that gives one section under both names is refused. Rename them in the
-file before upgrading to 8.
+Their items are unchanged. The old names are still read, deprecated since 7.8.0 and removed in 8: each one applied logs a warning in the server log, naming the new name. A seed that gives one section under both names is refused. Rename them in the file before upgrading to 8.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Formulários de Ansible
-parent: Formulários
+parent: "Tipos de formulário"
 nav_order: 2
-translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
+translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
 ---
 
 # Formulários de Ansible
@@ -35,29 +35,17 @@ Formulários que executam um playbook de Ansible local
 
 ## O repositório a partir do qual corre um playbook
 
-Desde 7.8.0 um formulário pode indicar o repositório a partir do qual corre o seu playbook, com `playbookRepository`.
+Desde 7.8.0 um formulário pode indicar o repositório a partir do qual corre o seu playbook, com `playbookRepository`. Sem ele, o playbook corre a partir do primeiro repositório usado para playbooks, da sua pasta `playbooks` (senão da sua raiz), como antes. Com ele, o playbook corre a partir da raiz do repositório indicado, pelo que o `ansible.cfg`, as `roles/` e os caminhos de inventário relativos desse repositório se aplicam, e o `playbook` é dado a partir da raiz (`playbooks/site.yml`). A estrutura e um exemplo completo estão em [Um repositório na estrutura própria do Ansible](../repositories/ansible-layout.html).
 
-Sem ele, o playbook corre a partir do primeiro repositório usado para playbooks, da sua pasta `playbooks` (senão da sua raiz),
-como antes. Com ele, o playbook corre a partir da raiz do repositório indicado, pelo que o `ansible.cfg`, as `roles/` e os
-caminhos de inventário relativos desse repositório se aplicam, e o `playbook` é dado a partir da raiz (`playbooks/site.yml`).
-A estrutura e um exemplo completo estão em [Um repositório na estrutura própria do Ansible](../repositories/ansible-layout.html).
+`playbookRepository: __self__` indica o repositório a partir do qual o próprio formulário é lido, por isso um formulário guardado com o seu playbook nunca indica o seu repositório. Um formulário que não está em nenhum repositório (a pasta local de formulários) não o pode usar: o seu início é recusado. Ver [O repositório em que está o formulário](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-`playbookRepository: __self__` indica o repositório a partir do qual o próprio formulário é lido, por isso um formulário
-guardado com o seu playbook nunca indica o seu repositório. Um formulário que não está em nenhum repositório (a pasta local de
-formulários) não o pode usar: o seu início é recusado. Ver [O repositório em que está o formulário](../repositories/ansible-layout.html#the-repository-the-form-is-in).
-
-Desde 7.9.0 o playbook recebe o nome do formulário que o iniciou como `__ansibleforms__.form.name`, pelo que um playbook
-partilhado por vários formulários sabe a partir de qual foi lançado. Consulte
-[Informação do AnsibleForms](../faq.html#ansibleforms-info) para saber o que mais contém `__ansibleforms__`. É reservado:
-nenhum campo de um formulário pode ter esse nome.
+Desde 7.9.0 o playbook recebe o nome do formulário que o iniciou como `__ansibleforms__.form.name`, pelo que um playbook partilhado por vários formulários sabe a partir de qual foi lançado. Consulte [Informação do AnsibleForms](../faq.html#ansibleforms-info) para saber o que mais contém `__ansibleforms__`. É reservado: nenhum campo de um formulário pode ter esse nome.
 
 ---
 
 ## O seu ambiente de execução
 
-Desde 7.9.0 um formulário ansible pode indicar a imagem em que correm as suas tarefas, com `executionEnvironment` (**Ambiente de execução** no Designer).
-
-Aceita um destes nomes, que o dropdown do Designer oferece:
+Desde 7.9.0 um formulário ansible pode indicar a imagem em que correm as suas tarefas, com `executionEnvironment` (**Ambiente de execução** no Designer). Aceita um destes nomes, que o dropdown do Designer oferece:
 
 | Nome | A imagem |
 |---|---|
@@ -72,14 +60,9 @@ runner: zone-a
 executionEnvironment: rte-netapp
 ```
 
-Precisa de um runner que execute cada tarefa num contentor próprio, o [RTE Runner](../rte/runner/) escrito em Go. Um RTE Node executa cada
-tarefa na sua própria imagem: uma tarefa que indique uma imagem aí falha, dizendo-o, e sob o campo o Designer avisa
-`Runner <name> runs every job in its own image: name a runner written in Go.` Um nome que não é uma imagem em que uma tarefa possa correr, como um
-ambiente de execução nunca compilado, também faz a tarefa falhar.
+Precisa de um runner que execute cada tarefa num contentor próprio, o [Runner](../rte/runner/) escrito em Go. O [runner Node](../rte/run.html) executa cada tarefa na sua própria imagem: uma tarefa que indique uma imagem aí falha, dizendo-o, e sob o campo o Designer avisa `Runner <name> runs every job in its own image: name a runner written in Go.` Um nome que não é uma imagem em que uma tarefa possa correr, como um ambiente de execução nunca compilado, também faz a tarefa falhar.
 
-Sem ele, a tarefa corre na **Imagem predefinida** do runner, definida no separador RTE da [sua página](../runners/runner-page.html#an-rtes-settings),
-senão no `RTE_IMAGE` do próprio Runner. A página da tarefa mostra a imagem em que correu, como **Imagem**. Um campo chamado
-`__executionEnvironment__` define-a no lançamento, e um passo ansible de um [formulário multistep](multistep.html) pode indicar o seu.
+Sem ele, a tarefa corre na **Imagem predefinida** do runner, definida no separador Definições da [sua página](../runners/runner-page.html#the-settings-tab), senão no `RTE_IMAGE` do próprio Runner. A página da tarefa mostra a imagem em que correu, como **Imagem**. Um campo chamado `__executionEnvironment__` define-a no lançamento, e um passo ansible de um [formulário multistep](multistep.html) pode indicar o seu.
 
 ---
 

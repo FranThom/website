@@ -3,7 +3,7 @@ layout: default
 title: Espressioni remote
 parent: Espressioni
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Espressioni remote
@@ -20,8 +20,7 @@ Funzioni lato server per date, reti, file, SSH e nomi numerati
 Gli esempi seguenti girano con la proprietà del campo `runLocal: false` (predefinita).  
 Vengono valutati lato server.
 
-Poiché valutare codice sul server è un rischio per la sicurezza, l'espressione viene sanitizzata e limitata alle funzioni fornite
-con AnsibleForms e alle [funzioni che aggiungi tu](#your-own-functions).  
+Poiché valutare codice sul server è un rischio per la sicurezza, l'espressione viene sanitizzata e limitata alle funzioni fornite con AnsibleForms e alle [funzioni che aggiungi tu](#your-own-functions).  
 Le espressioni lato server servono a recuperare informazioni da sorgenti di dati come file, API REST e comandi SSH.
 
 {: .important }
@@ -93,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Elencare i file di una directory
 
-Elenca i file di una directory sul server AnsibleForms, facoltativamente in modo ricorsivo e filtrato:
+Elenca i file di una directory sul controller, facoltativamente in modo ricorsivo e filtrato:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-La pagina viene scaricata rispettando [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) e
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), come le funzioni REST. A differenza di queste, ignora
-`REST_IGNORE_CERTS` e `REST_TIMEOUT_SECONDS`: verifica sempre il certificato e attende al massimo 30 secondi.
+La pagina viene scaricata rispettando [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) e [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), come le funzioni REST. A differenza di queste, ignora `REST_IGNORE_CERTS` e `REST_TIMEOUT_SECONDS`: verifica sempre il certificato e attende al massimo 30 secondi.
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Sul server, `fn.fnGetNumberedName` fallisce con un errore quando il primo argomento non è un array. L'espressione locale
-(senza `fn.`) restituisce invece il valore predefinito.
+Sul server, `fn.fnGetNumberedName` fallisce con un errore quando il primo argomento non è un array. L'espressione locale (senza `fn.`) restituisce invece il valore predefinito.
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-Allo stesso modo, `jq.custom.definitions` contiene definizioni jq tue. Vengono anteposte a ogni query jq eseguita dal
-server, così le [query jq](jq.html) di ogni funzione possono usarle.
+Allo stesso modo, `jq.custom.definitions` contiene definizioni jq tue. Vengono anteposte a ogni query jq eseguita dal server, così le [query jq](jq.html) di ogni funzione possono usarle.
 
 In un container, monta entrambi i file sopra quelli dell'immagine e riavvia; vengono letti all'avvio del server:
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> Una funzione personalizzata gira dentro il processo del server, con i suoi permessi, ogni volta che un'espressione la chiama. Il
-> [sanitizzatore](index.html#security-concerns) verifica che l'espressione chiami solo funzioni `fn.` e `fnc.`; cosa una
-> funzione fa con i suoi argomenti dipende da te.
+> Una funzione personalizzata gira dentro il processo del server, con i suoi permessi, ogni volta che un'espressione la chiama. Il [sanitizzatore](index.html#security-concerns) verifica che l'espressione chiami solo funzioni `fn.` e `fnc.`; cosa una funzione fa con i suoi argomenti dipende da te.

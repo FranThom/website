@@ -3,7 +3,7 @@ layout: default
 title: Marcadors
 parent: Expressions
 nav_order: 0.5
-translated_from: 5544c0ca0fe71364116c2f176fa945cced931f96
+translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
 ---
 
 # Marcadors
@@ -21,9 +21,7 @@ Fes referència a un altre camp, a una constant o a l'usuari actual amb `$(...)`
 
 Un marcador és una referència escrita com a `$(reference)`. Se substitueix per un valor abans que s'utilitzi el text que el conté.
 
-Els marcadors funcionen a l'`expression`, la `query` i el `default` d'un camp (aquest últim avaluat amb `evalDefault`), i també al seu `label`,
-`help` i `placeholder`. Un camp que conté un marcador depèn del camp que anomena: espera fins que aquest camp tingui un
-valor, i es torna a avaluar cada vegada que aquest valor canvia. Així es construeixen els desplegables en cascada.
+Els marcadors funcionen a l'`expression`, la `query` i el `default` d'un camp (aquest últim avaluat amb `evalDefault`), i també al seu `label`, `help` i `placeholder`. Un camp que conté un marcador depèn del camp que anomena: espera fins que aquest camp tingui un valor, i es torna a avaluar cada vegada que aquest valor canvia. Així es construeixen els desplegables en cascada.
 
 ```yaml
 - name: city
@@ -44,7 +42,7 @@ Un marcador anomena un camp del formulari, o un d'aquests, que tenen tots els fo
 | Referència | Què conté |
 |---|---|
 | `$(field)` | el valor d'un altre camp del formulari |
-| `$(name)`, una constant | una [constant](../config/constants.html) de `config.yaml`, o un valor dels `varsFiles` del formulari |
+| `$(name)`, una constant | una [constant](../repositories/constants.html), o un valor dels `varsFiles` del formulari |
 | `$(__user__)` | l'usuari que ha iniciat la sessió: `username`, `type`, `groups`, `roles` |
 | `$(__repository__)` | el repositori des del qual es llegeix el formulari (des de la 7.8.0): el seu `name`, i el seu `path`, la seva carpeta al servidor |
 | `$(__parent__.field)` | en un [subformulari](../forms/subform.html) (una fila d'una llista, un pas d'un assistent), un valor del formulari pare |
@@ -55,11 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Amb `__repository__` un formulari llegeix un fitxer desat al seu repositori sense indicar el repositori ni la seva carpeta. Els
-seus [subformularis](../forms/subform.html) (files d'una llista, passos d'un wizard) llegeixen el del formulari, i un formulari
-que no és a cap repositori (la carpeta local de formularis) llegeix `name` i `path` buits. Una expressió del servidor el pren del
-formulari que ha carregat el servidor, mai del navegador. `__user__` i `__repository__` són reservats: cap camp d'un formulari
-no pot tenir aquests noms.
+Amb `__repository__` un formulari llegeix un fitxer desat al seu repositori sense indicar el repositori ni la seva carpeta. Els seus [subformularis](../forms/subform.html) (files d'una llista, passos d'un wizard) llegeixen el del formulari, i un formulari que no és a cap repositori (la carpeta local de formularis) llegeix `name` i `path` buits. Una expressió del servidor el pren del formulari que ha carregat el servidor, mai del navegador. `__user__` i `__repository__` són reservats: cap camp d'un formulari no pot tenir aquests noms.
 
 ---
 
@@ -108,17 +102,13 @@ La manera com s'insereix un valor al text depèn d'on es troba el marcador.
 | una expressió, dins d'una cadena més llarga | `'$(dir)/vars'` | el text, escapat per a aquesta cadena |
 | una consulta, una etiqueta, un text d'ajuda | `where city='$(city)'` | el text |
 
-Un camp els marcadors del qual encara no es poden resoldre tots no s'avalua; amb `ignoreIncomplete: true`, un valor que falta
-s'insereix com a `undefined`.
+Un camp els marcadors del qual encara no es poden resoldre tots no s'avalua; amb `ignoreIncomplete: true`, un valor que falta s'insereix com a `undefined`.
 
 ### Accents greus i `${` en un valor
 
-A partir de la 7.3.0, el valor d'un camp no es pot executar com a codi quan el servidor l'insereix en una expressió (expressions remotes, validació
-del llançament, MCP i xat). Un accent greu o un `${` al valor s'escriu com una seqüència d'escapament Unicode (```, `${`), de manera que continua sent
-text fins i tot dins d'una plantilla literal. Les expressions del costat del servidor rebutgen del tot les plantilles literals; per a això fes servir `runLocal`.
+A partir de la 7.3.0, el valor d'un camp no es pot executar com a codi quan el servidor l'insereix en una expressió (expressions remotes, validació del llançament, MCP i xat). Un accent greu o un `${` al valor s'escriu com una seqüència d'escapament Unicode (```, `${`), de manera que continua sent text fins i tot dins d'una plantilla literal. Les expressions del costat del servidor rebutgen del tot les plantilles literals; per a això fes servir `runLocal`.
 
-Una expressió `runLocal` avaluada al navegador insereix el valor tal com indica la taula anterior, sense aquest escapament, així que no posis
-un marcador dins d'una plantilla literal en aquest cas.
+Una expressió `runLocal` avaluada al navegador insereix el valor tal com indica la taula anterior, sense aquest escapament, així que no posis un marcador dins d'una plantilla literal en aquest cas.
 
 ---
 

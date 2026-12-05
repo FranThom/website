@@ -3,7 +3,7 @@ layout: default
 title: Proxy invers
 parent: En producció
 nav_order: 1
-translated_from: 13348b4571edb1aa56a0c0015a9691f81c1d412f
+translated_from: 0d0b1f089a612aa8dcc2ba23d7da81e0a4b65a8c
 ---
 
 # Proxy invers
@@ -50,8 +50,7 @@ Per a Entra ID o OIDC, registra l'adreça pública com a URI de redirecció, amb
 
 ## Servir sota un subcamí
 
-`BASE_URL` munta tota l'aplicació sota el subcamí; el proxy ha de reenviar el camí **sense canvis**.
-Amb `BASE_URL=/ansibleforms`:
+`BASE_URL` munta tota l'aplicació sota el subcamí; el proxy ha de reenviar el camí **sense canvis**. Amb `BASE_URL=/ansibleforms`:
 
 * la interfície, `/api/v2/...` i la interfície de Swagger se serveixen totes sota `/ansibleforms/`
 * el `<base href>` de la interfície es reescriu en arrencar, de manera que els recursos i les crides a l'API es resolen sota el subcamí
@@ -65,29 +64,21 @@ La pàgina **Estat** mostra la URL base vigent.
 
 ## Temps d'espera, pujades i sortida en directe
 
-La pàgina de tasques i els comptadors de tasques s'assabenten dels canvis a través d'un únic flux de llarga durada d'esdeveniments enviats pel servidor,
-[`/api/v2/events`](../api/events.html), obert per a cada navegador. El flux envia capçaleres que desactiven la memòria intermèdia del proxy
-(`X-Accel-Buffering: no`) i una línia de keep-alive cada 15 segons, de manera que l'habitual temps d'espera de lectura de 60 segons el manté obert;
-quan un proxy el tanca igualment, el navegador es torna a connectar tot sol. La sortida sota un formulari, just després d'un llançament, es
-llegeix en canvi cada dos segons. El llançament d'una tasca torna tan bon punt es crea la tasca, de manera que un playbook llarg no manté
-oberta cap petició.
+La pàgina de tasques i els comptadors de tasques s'assabenten dels canvis a través d'un únic flux de llarga durada d'esdeveniments enviats pel servidor, [`/api/v2/events`](../api/events.html), obert per a cada navegador. El flux envia capçaleres que desactiven la memòria intermèdia del proxy (`X-Accel-Buffering: no`) i una línia de keep-alive cada 15 segons, de manera que l'habitual temps d'espera de lectura de 60 segons el manté obert; quan un proxy el tanca igualment, el navegador es torna a connectar tot sol. La sortida sota un formulari, just després d'un llançament, es llegeix en canvi cada dos segons. El llançament d'una tasca torna tan bon punt es crea la tasca, de manera que un playbook llarg no manté oberta cap petició.
 
 Les peticions que poden trigar són:
 
-* **còpia de seguretat i restauració** des de la pàgina **Còpies de seguretat**, que esperen que acabi l'ordre de bolcat o de restauració, fins a
-  [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) (3600 per defecte)
+* **còpia de seguretat i restauració** des de la pàgina **Còpies de seguretat**, que esperen que acabi l'ordre de bolcat o de restauració, fins a [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) (3600 per defecte)
 * **pujades grans** a través d'un camp de fitxer, que transmeten tot el fitxer en una sola petició
 * **missatges de xat**, quan l'[assistent de xat](../chat/) està activat, que esperen que respongui el proveïdor del model
 
-Els proxies sovint esgoten el temps d'espera als 60 segons i limiten el cos de les peticions (Nginx accepta 1 MB per defecte). Augmenta tots dos per a
-les rutes d'AnsibleForms, com als exemples de més avall.
+Els proxies sovint esgoten el temps d'espera als 60 segons i limiten el cos de les peticions (Nginx accepta 1 MB per defecte). Augmenta tots dos per a les rutes d'AnsibleForms, com als exemples de més avall.
 
 ---
 
 ## WebSockets dels runners
 
-Des de la 7.3.0 un [Runner sortint](../rte/modes.html#outbound) truca a l'aplicació i manté un WebSocket obert a
-`<BASE_URL>/api/v2/rte/socket`. El proxy ha de deixar passar l'upgrade, o el Runner no es connecta mai i continua trucant:
+Des de la 7.3.0 un [Runner sortint](../rte/modes.html#outbound) truca a l'aplicació i manté un WebSocket obert a `<BASE_URL>/api/v2/rte/socket`. El proxy ha de deixar passar l'upgrade, o el Runner no es connecta mai i continua trucant:
 
 | Proxy | Què necessita el WebSocket |
 |-------|--------------------------|
@@ -101,9 +92,7 @@ Tots dos extrems envien un ping cada 20 segons, de manera que l'habitual temps d
 
 ## Mida de les capçaleres de petició
 
-Cada petició porta el token d'inici de sessió a la seva capçalera `Authorization`, al costat de les galetes i de les capçaleres que afegeix el proxy.
-Tant el proxy com l'aplicació limiten la mida de les capçaleres de petició, i rebutgen una petició que passa del límit abans que
-AnsibleForms la vegi, de manera que res no arriba al registre del servidor. Els valors predeterminats:
+Cada petició porta el token d'inici de sessió a la seva capçalera `Authorization`, al costat de les galetes i de les capçaleres que afegeix el proxy. Tant el proxy com l'aplicació limiten la mida de les capçaleres de petició, i rebutgen una petició que passa del límit abans que AnsibleForms la vegi, de manera que res no arriba al registre del servidor. Els valors predeterminats:
 
 | Component | Límit | Predeterminat | Rebutjada amb |
 |-----------|-------|---------|--------------|
@@ -113,26 +102,18 @@ AnsibleForms la vegi, de manera que res no arriba al registre del servidor. Els 
 | HAProxy | `tune.bufsize` a la secció `global`, tot el bloc de capçaleres, menys la reserva de `tune.maxrewrite` (1024 bytes) | 16384 bytes: 15360 bytes de capçaleres | 400 |
 | Apache | `LimitRequestFieldSize`, per camp de capçalera | 8190 bytes | 400 |
 
-Fins a la 7.0.3 el token d'inici de sessió portava tots els grups d'un usuari d'inici de sessió únic, i podia superar aquests límits, vegeu
-[Formularis i tasques buits després d'un inici de sessió únic](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
-Des de la 7.1.0 el token es manté petit, i els valors predeterminats són suficients. Quan alguna altra cosa fa grans les capçaleres, com ara
-galetes d'altres aplicacions al mateix domini o una passarel·la d'inici de sessió únic al davant, augmenta els límits alhora:
+Fins a la 7.0.3 el token d'inici de sessió portava tots els grups d'un usuari d'inici de sessió únic, i podia superar aquests límits, vegeu [Formularis i tasques buits després d'un inici de sessió únic](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431). Des de la 7.1.0 el token es manté petit, i els valors predeterminats són suficients. Quan alguna altra cosa fa grans les capçaleres, com ara galetes d'altres aplicacions al mateix domini o una passarel·la d'inici de sessió únic al davant, augmenta els límits alhora:
 
-* AnsibleForms: `MAX_HTTP_HEADER_SIZE=65536`, o abans de la 7.1.0 `NODE_OPTIONS=--max-http-header-size=65536`; tots dos es
-  llegeixen en arrencar, així que reinicia l'aplicació després d'un canvi
+* AnsibleForms: `MAX_HTTP_HEADER_SIZE=65536`, o abans de la 7.1.0 `NODE_OPTIONS=--max-http-header-size=65536`; tots dos es llegeixen en arrencar, així que reinicia l'aplicació després d'un canvi
 * Nginx: `large_client_header_buffers 4 32k;` al bloc `http` o `server`
-* HAProxy: `tune.bufsize 65536` a la secció `global`; cada flux rep una memòria intermèdia d'aquesta mida, així que HAProxy recomana
-  reduir el `maxconn` global en el mateix factor, i HTTP/2 necessita com a mínim el valor predeterminat de 16384
+* HAProxy: `tune.bufsize 65536` a la secció `global`; cada flux rep una memòria intermèdia d'aquesta mida, així que HAProxy recomana reduir el `maxconn` global en el mateix factor, i HTTP/2 necessita com a mínim el valor predeterminat de 16384
 * Apache: `LimitRequestFieldSize 32768` a la configuració del servidor o a l'amfitrió virtual
 
 ---
 
 ## Adreces dels clients
 
-Darrere d'un proxy totes les connexions vénen del proxy. Sense [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY),
-el rastre d'auditoria registra l'adreça del proxy per a cada acció, i els
-[límits d'inici de sessió](../security/hardening.html#sign-in-limits-and-passwords) per adreça compten tots els clients com una sola adreça.
-`TRUST_PROXY` indica quins proxies pot creure l'aplicació quan indiquen el client a `X-Forwarded-For`:
+Darrere d'un proxy totes les connexions vénen del proxy. Sense [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY), el rastre d'auditoria registra l'adreça del proxy per a cada acció, i els [límits d'inici de sessió](../security/hardening.html#sign-in-limits-and-passwords) per adreça compten tots els clients com una sola adreça. `TRUST_PROXY` indica quins proxies pot creure l'aplicació quan indiquen el client a `X-Forwarded-For`:
 
 | Valor | Adreça del client |
 |-------|----------------|
@@ -141,23 +122,17 @@ el rastre d'auditoria registra l'adreça del proxy per a cada acció, i els
 | Una llista, p. ex. `10.0.0.5,172.16.0.0/12` | Confia en els proxies d'aquestes adreces i rangs CIDR. També s'accepten els predefinits `loopback`, `linklocal` i `uniquelocal`. |
 | `true` | Confia en tots els salts: s'utilitza l'adreça de més a l'esquerra de `X-Forwarded-For`. |
 
-L'aplicació recorre `X-Forwarded-For` des de la dreta, salta els proxies de confiança i pren la primera adreça que no
-n'és cap. Fes servir el nombre exacte de proxies, o les seves adreces:
+L'aplicació recorre `X-Forwarded-For` des de la dreta, salta els proxies de confiança i pren la primera adreça que no n'és cap. Fes servir el nombre exacte de proxies, o les seves adreces:
 
-* `X-Forwarded-For` és una capçalera de petició normal que qualsevol client pot enviar. Un nombre massa alt, o `true`, permet a un
-  client triar l'adreça que registra el rastre d'auditoria. `true` només és segur quan només es pot arribar a l'aplicació a través
-  del proxy, i el servidor registra un avís `[SECURITY]` en arrencar quan està definit.
-* El proxy ha d'afegir l'adreça des de la qual ha rebut la connexió, com fan els exemples de més avall
-  (`$proxy_add_x_forwarded_for` a Nginx; Traefik i `mod_proxy` d'Apache l'afegeixen per defecte).
-* Un valor no vàlid es rebutja a la pàgina de configuració; definit a l'entorn, es registra com a error en arrencar i
-  no es confia en cap proxy. Un canvi desat a la pàgina de configuració s'aplica sense reiniciar.
+* `X-Forwarded-For` és una capçalera de petició normal que qualsevol client pot enviar. Un nombre massa alt, o `true`, permet a un client triar l'adreça que registra el rastre d'auditoria. `true` només és segur quan només es pot arribar a l'aplicació a través del proxy, i el servidor registra un avís `[SECURITY]` en arrencar quan està definit.
+* El proxy ha d'afegir l'adreça des de la qual ha rebut la connexió, com fan els exemples de més avall (`$proxy_add_x_forwarded_for` a Nginx; Traefik i `mod_proxy` d'Apache l'afegeixen per defecte).
+* Un valor no vàlid es rebutja a la pàgina de configuració; definit a l'entorn, es registra com a error en arrencar i no es confia en cap proxy. Un canvi desat a la pàgina de configuració s'aplica sense reiniciar.
 
 ---
 
 ## Exemples
 
-Cada exemple publica AnsibleForms a `https://forms.example.com/ansibleforms/`, amb el TLS terminat pel proxy i
-l'aplicació executant-se amb `HTTPS=0`, `PORT=8000`, `BASE_URL=/ansibleforms` i `TRUST_PROXY=1`:
+Cada exemple publica AnsibleForms a `https://forms.example.com/ansibleforms/`, amb el TLS terminat pel proxy i l'aplicació executant-se amb `HTTPS=0`, `PORT=8000`, `BASE_URL=/ansibleforms` i `TRUST_PROXY=1`:
 
 <div class="af-tabs" data-tab-group="proxy">
 <div class="af-tab-list" role="tablist">
@@ -260,5 +235,4 @@ Sense subcamí, fes proxy de `/` cap a `http://10.0.0.20:8000/` i deixa `BASE_UR
 </div>
 </div>
 
-Per mantenir xifrat el tram entre el proxy i l'aplicació, executa l'aplicació amb `HTTPS=1`, apunta el proxy a
-`https://` i dona a l'aplicació un certificat en què el proxy confiï, vegeu [HTTPS](../security/https.html).
+Per mantenir xifrat el tram entre el proxy i l'aplicació, executa l'aplicació amb `HTTPS=1`, apunta el proxy a `https://` i dona a l'aplicació un certificat en què el proxy confiï, vegeu [HTTPS](../security/https.html).

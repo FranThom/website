@@ -2,7 +2,7 @@
 layout: default
 title: Avisos de seguretat
 nav_order: 5
-translated_from: 6c1cec5253792365347a7303bf545cdb375681fb
+translated_from: 0bcef573df66d21dc294bfe0bc5a000e99e876bd
 ---
 
 # Avisos de seguretat
@@ -65,8 +65,7 @@ Cada avís a GitHub en dona els detalls: l'impacte, les condicions, el vector CV
 
 ## Què vol dir això per a la teva versió
 
-Un avís indica les versions que afecta i la primera versió corregida. La correcció arriba a les versions amb suport,
-[7.x i 6.5.x](development.html#supported-versions), i les versions més antigues no es corregeixen: la solució és actualitzar.
+Un avís indica les versions que afecta i la primera versió corregida. La correcció arriba a les versions amb suport, [7.x i 6.5.x](development.html#supported-versions), i les versions més antigues no es corregeixen: la solució és actualitzar.
 
 Compara la versió d'una instància (**Quant a** al menú d'ajuda, o `GET /api/v2/version`) amb **Afectades**.
 

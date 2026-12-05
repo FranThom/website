@@ -5,7 +5,7 @@ nav_order: 16
 has_children: true
 has_toc: false
 permalink: /users-and-groups.html
-translated_from: 07178b6b66a60d91e5a8ff3c417da3771730bc5e
+translated_from: f7e735877d5a474e4bc33ab626a0aeb205991587
 ---
 
 # Użytkownicy i grupy
@@ -42,9 +42,7 @@ Wbudowany admin, kolejność logowania i mapowanie ról kont lokalnych są opisa
 
 Listy **Użytkownicy** i **Grupy** pokazują lokalnych użytkowników i grupy, a obok nich użytkowników i grupy LDAP i logowania jednokrotnego.
 
-Użytkownik lub grupa LDAP, Entra ID lub OIDC pojawia się na liście, gdy się zaloguje (lub zostanie zauważony przy logowaniu) albo gdy wskaże go rola.
-Kolumna **Źródło** mówi, skąd każdy pochodzi: lokalnie, LDAP, Microsoft Entra ID lub OIDC. Od wersji 7.3.0 lista **Użytkownicy** ma też
-kolumnę **Ostatnie logowanie**, która mówi, kiedy każdy użytkownik ostatnio się zalogował.
+Użytkownik lub grupa LDAP, Entra ID lub OIDC pojawia się na liście, gdy się zaloguje (lub zostanie zauważony przy logowaniu) albo gdy wskaże go rola. Kolumna **Źródło** mówi, skąd każdy pochodzi: lokalnie, LDAP, Microsoft Entra ID lub OIDC. Od wersji 7.3.0 lista **Użytkownicy** ma też kolumnę **Ostatnie logowanie**, która mówi, kiedy każdy użytkownik ostatnio się zalogował.
 
 Wiersz otwiera stronę swojego użytkownika lub grupy. **Dodaj użytkownika** i **Dodaj grupę** tworzą lokalnego użytkownika lub grupę.
 
@@ -52,10 +50,7 @@ Wiersz otwiera stronę swojego użytkownika lub grupy. **Dodaj użytkownika** i 
 
 ## Konta, które dają uprawnienia admina
 
-Rola admin w config.yaml wskazuje lokalne grupy i użytkowników, więc tylko admin może zmieniać konta i grupy, które ona wskazuje.
+[Rola admin](repositories/roles.html#the-admin-and-default-roles) wskazuje lokalne grupy i użytkowników, więc tylko admin może zmieniać konta i grupy, które ona wskazuje.
 
-Użytkownik z `showSettings`, ale bez roli admin, nie może zmienić, zablokować, przenieść do innych grup, ustawić hasła ani usunąć
-lokalnego konta wskazanego przez rolę admin (bezpośrednio lub przez jedną z jego grup). Nie może też utworzyć, przemianować ani usunąć grupy
-wskazanej przez rolę admin ani dodać do niej użytkownika. To samo dotyczy użytkownika LDAP lub SSO, który mapuje się na rolę admin: jego blokowanie,
-kończenie jego sesji, zapominanie go i unieważnianie jego tokenów API należą do admina. Serwer odpowiada na takie żądanie `403`.
+Użytkownik z `showSettings`, ale bez roli admin, nie może zmienić, zablokować, przenieść do innych grup, ustawić hasła ani usunąć lokalnego konta wskazanego przez rolę admin (bezpośrednio lub przez jedną z jego grup). Nie może też utworzyć, przemianować ani usunąć grupy wskazanej przez rolę admin ani dodać do niej użytkownika. To samo dotyczy użytkownika LDAP lub SSO, który mapuje się na rolę admin: jego blokowanie, kończenie jego sesji, zapominanie go i unieważnianie jego tokenów API należą do admina. Serwer odpowiada na takie żądanie `403`.
 

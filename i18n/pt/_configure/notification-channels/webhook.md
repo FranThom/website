@@ -3,7 +3,7 @@ layout: default
 title: Webhook
 parent: Canais de notificação
 nav_order: 4
-translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
+translated_from: 20b9fa8d101e7c1b031925b9853855490f687884
 ---
 
 # Webhook
@@ -12,8 +12,7 @@ translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
 Um pedido JSON para qualquer endpoint HTTP
 {: .fs-6 .fw-300 }
 
-Um canal de webhook envia um pedido JSON para qualquer endpoint HTTP. O seu passo **Endpoint** diz para onde e como, e o seu passo
-**Credenciais** contém o **Token bearer**:
+Um canal de webhook envia um pedido JSON para qualquer endpoint HTTP. O seu passo **Endpoint** diz para onde e como, e o seu passo **Credenciais** contém o **Token bearer**:
 
 | Campo | Significado |
 |---|---|
@@ -23,8 +22,7 @@ Um canal de webhook envia um pedido JSON para qualquer endpoint HTTP. O seu pass
 | Verificar o certificado TLS | Ligado por predefinição; desligue-o só para um endpoint com um certificado autoassinado. |
 
 {% raw %}
-O seu passo **Conteúdo** contém **Cabeçalhos**, cabeçalhos adicionais como um objeto JSON, por exemplo `{ "X-Source": "ansibleforms" }`, e o
-**Conteúdo**, o template JSON do corpo. Estes marcadores são preenchidos:
+O seu passo **Conteúdo** contém **Cabeçalhos**, cabeçalhos adicionais como um objeto JSON, por exemplo `{ "X-Source": "ansibleforms" }`, e o **Conteúdo**, o template JSON do corpo. Estes marcadores são preenchidos:
 
 | Marcador | Valor |
 |---|---|
@@ -38,8 +36,7 @@ O seu passo **Conteúdo** contém **Cabeçalhos**, cabeçalhos adicionais como u
 | `{{user}}` | O utilizador que iniciou a tarefa |
 | `{{link}}` | A ligação para a tarefa |
 
-Um marcador que é uma string JSON inteira (`"{{text}}"`) é substituído pelo valor como JSON; dentro de uma string mais longa, o seu
-texto é escapado para JSON. Um marcador desconhecido fica como está escrito. Um conteúdo vazio envia este template:
+Um marcador que é uma string JSON inteira (`"{{text}}"`) é substituído pelo valor como JSON; dentro de uma string mais longa, o seu texto é escapado para JSON. Um marcador desconhecido fica como está escrito. Um conteúdo vazio envia este template:
 
 ```json
 {

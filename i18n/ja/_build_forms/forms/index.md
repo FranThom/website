@@ -1,14 +1,14 @@
 ---
 layout: default
-title: フォーム
+title: "フォームの種類"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
-# フォーム
+# フォームの種類
 {: .no_toc }
 
 ユーザーが入力するフォームを定義する
@@ -18,9 +18,7 @@ translated_from: 71885f8772747576d2d338065109301ee3a94e75
 
 フォーム作成者向け: フォームを YAML で書く方法、フォームの読み込み元、各フォームの種類のプロパティを説明します。
 
-フォームは AnsibleForms の中核です。各フォームはユーザーの入力を収集する Web インターフェイスで、そのデータを使って
-Ansible の playbook、AWX、AAP、Ascender のテンプレート、Semaphore のテンプレート、Rundeck や Jenkins のジョブ、または
-[ワークフロー](../workflows/) を実行します。
+フォームは AnsibleForms の中核です。各フォームはユーザーの入力を収集する Web インターフェイスで、そのデータを使って Ansible の playbook、AWX、AAP、Ascender のテンプレート、Semaphore のテンプレート、Rundeck や Jenkins のジョブ、または [ワークフロー](../workflows/) を実行します。
 
 フォームは、フォームフォルダー内の YAML ファイルで定義します。各 YAML ファイルには 1 つのフォームまたはフォームのリストを含め、サブフォルダーを使って整理できます。
 
@@ -42,11 +40,9 @@ AnsibleForms は次の場所からフォームを読み込みます。
    - 有効なすべてのリポジトリのフォームは自動的にまとめられます。
    - 各リポジトリでは、まず `forms/` サブフォルダーがあるかどうかを確認します。
    - `forms/` サブフォルダーがない場合は、リポジトリのルートが使われます。
-   - デザイナーで作成してまだプッシュしていないフォームは、ステージングフォルダー
-     ( [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) ) に置かれ、一緒に読み込まれます。
+   - デザイナーで作成してまだプッシュしていないフォームは、ステージングフォルダー( [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) ) に置かれ、一緒に読み込まれます。
 
-2. **ローカルフォルダーから** : ローカルの `forms/` フォルダー
-   ( [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) )。「フォームに使用」が有効なリポジトリがない場合
+2. **ローカルフォルダーから** : ローカルの `forms/` フォルダー( [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) )。「フォームに使用」が有効なリポジトリがない場合
 
 {: .warning }
 > **注:** 複数のリポジトリで「フォームに使用」を有効にすると、それらのフォームはすべてまとめられます。競合を避けるため、フォーム名はリポジトリ間で一意にする必要があります。
@@ -94,14 +90,11 @@ Designer はすべてのコピーを、名前の横に範囲を付けて表示�
 
 ## フォームの実行場所
 
-フォームの種類によって、ジョブが実行される [ランナー](../runners.html) の種類が決まります。 `ansible` は RTE、 `awx`、
-`aap`、 `ascender` は AWX ランナー、 `semaphore`、 `rundeck`、 `jenkins` はそれぞれ同じ種類のランナーです。
+フォームの種類によって、ジョブが実行される [ランナー](../runners.html) の種類が決まります。 `ansible` は AnsibleForms ランナー、 `awx`、`aap`、 `ascender` は AWX ランナー、 `semaphore`、 `rundeck`、 `jenkins` はそれぞれ同じ種類のランナーです。
 
 - フォームの `runner: <name>` で、その種類のランナーを名前で選びます。指定がない場合、ジョブはその種類のデフォルトのランナーで実行されます。
-- **接続 > ランナー** で無効にされたランナーでは、フォームで指定した場合でもデフォルトの場合でも、ジョブは失敗します。ジョブが
-  別のランナーにフォールバックすることはありません。
-- ユーザーのロールのいずれかが `config.yaml` で `runners` を列挙している場合、ジョブはそのようなロールが列挙したランナーでしか実行できず、それ以外は
-  拒否されます。このリストを持たないロールは制限せず、管理者が制限されることはありません。
+- **接続 > ランナー** で無効にされたランナーでは、フォームで指定した場合でもデフォルトの場合でも、ジョブは失敗します。ジョブが別のランナーにフォールバックすることはありません。
+- ユーザーの [ロール](../repositories/roles.html#role-fields) のいずれかが `runners` を列挙している場合、ジョブはそのようなロールが列挙したランナーでしか実行できず、それ以外は拒否されます。このリストを持たないロールは制限せず、管理者が制限されることはありません。
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: 最初のフォーム
 nav_order: 2
-translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # 最初のフォーム
@@ -22,15 +22,13 @@ translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
 
 ## 1. ログインする
 
-ブラウザーで AnsibleForms を開き、管理者としてログインします。
-
-既定のアカウントは `admin` / `AnsibleForms!123` （または [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME) に設定した値）です。 **フォーム** ページが開きます。
+ブラウザーで AnsibleForms を開き、管理者としてログインします。既定のアカウントは `admin` / `AnsibleForms!123` （または [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME) に設定した値）です。 **フォーム** ページが開きます。
 
 ![サンプルフォームが表示された「フォーム」ページ](assets/screenshots/dashboard.jpg)
 
 ---
 
-## 2. プレイブックを書く
+## 2. Ansible プレイブックを書く
 
 `ansible` フォームは playbooks フォルダーにあるプレイブックを実行するので、先にプレイブックを用意します。次の内容を `hello.yaml` として保存します。
 
@@ -48,8 +46,7 @@ translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
 
 このプレイブックは 4 つの変数を読み取ります。次に作るフォームが、フィールドごとに 1 つずつ extravars として送ります。
 
-ファイルは永続フォルダー（ [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) ）の `playbooks` フォルダーに置きます。
-フォルダーがまだない場合は作成してください。
+ファイルは永続フォルダー（ [`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH) ）の `playbooks` フォルダーに置きます。フォルダーがまだない場合は作成してください。
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -101,8 +98,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Git リポジトリで **playbook に使用しますか?** をオンにしている場合、プレイブックはそのリポジトリから実行されます。
-> その場合は `hello.yaml` をそのリポジトリにコミットしてください。 [デザイナーと Git](gui/designer-and-git.html) を参照してください。
+> Git リポジトリで **playbook に使用しますか?** をオンにしている場合、プレイブックはそのリポジトリから実行されます。その場合は `hello.yaml` をそのリポジトリにコミットしてください。 [デザイナーと Git](gui/designer-and-git.html) を参照してください。
 
 ---
 
@@ -111,10 +107,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 フォームは forms フォルダーにある YAML ファイルです。デザイナーはブラウザー上でこれを編集し、保存する前にチェックします。
 
 1. 上部メニューの **デザイナー** をクリックし、左メニューの **フォーム** をクリックします。
-2. 右上のスイッチ（ **デザイナーを開始** ）をクリックします。設定がロックされ、ほかの人が同時に編集できなくなります。
-   表示は **自分がロック中** に変わります。
-3. ツールバーの最初のボタン **新しいファイル** をクリックし、ファイル名 `hello-world.yaml` を入力します。デザイナーは
-   `New Form` という名前のフォームをそこに追加します。
+2. 右上のスイッチ（ **デザイナーを開始** ）をクリックします。設定がロックされ、ほかの人が同時に編集できなくなります。表示は **自分がロック中** に変わります。
+3. ツールバーの最初のボタン **新しいファイル** をクリックし、ファイル名 `hello-world.yaml` を入力します。デザイナーは `New Form` という名前のフォームをそこに追加します。
 4. エディターの YAML を次のフォームに置き換えます。
 
 ```yaml
@@ -171,8 +165,7 @@ fields:
 
 `vm_size` は `size` と `cpus` の 2 列を表示し、最初の列である `size` を送ります。別の列を送るには `valueColumn` を指定します。
 
-`roles: [default]` でログインしたすべてのユーザーがこのフォームを実行できるようになり、 `categories: [Default]` で既定の
-`config.yaml` が定義しているカテゴリにフォームが入ります。
+`roles: [default]` でログインしたすべてのユーザーがこのフォームを実行できるようになり、 `categories: [Default]` で、常に存在する [`Default` カテゴリ](repositories/categories.html#category-fields) にフォームが入ります。
 
 {: .note }
 > `hello-world.yaml` を [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) にコピーし、 [VS Code で検証する](faq.html#vs-code-validation-for-form-files) こともできます。
@@ -181,10 +174,7 @@ fields:
 
 ## 4. 起動する
 
-**フォーム** ページからフォームを開きます。上部メニューの **フォーム** をクリックし、 **Default** カテゴリの **Hello world** を選びます。
-
-名前を入力し、必要ならほかのフィールドも変更します。 **Extravars を表示** をクリックするとプレイブックが受け取る内容を確認できます。
-最後に **送信** をクリックします。
+**フォーム** ページからフォームを開きます。上部メニューの **フォーム** をクリックし、 **Default** カテゴリの **Hello world** を選びます。名前を入力し、必要ならほかのフィールドも変更します。 **Extravars を表示** をクリックするとプレイブックが受け取る内容を確認できます。最後に **送信** をクリックします。
 
 ![フォーム](assets/screenshots/form.jpg)
 
@@ -206,8 +196,7 @@ debug タスクが入力した値を表示します。たとえば `Hello Alice:
 
 起動はすべてジョブとして記録されます。上部メニューの **ジョブ** をクリックすると、 **すべてのジョブ** の先頭に新しいジョブがあります。
 
-ジョブをクリックすると出力をもう一度確認でき、 **Extravars を表示** で送られた内容を確認できます。各ジョブの前にあるアイコンで、
-ジョブを再起動または削除できます。
+ジョブをクリックすると出力をもう一度確認でき、 **Extravars を表示** で送られた内容を確認できます。各ジョブの前にあるアイコンで、ジョブを再起動または削除できます。
 
 ![ジョブ履歴](assets/screenshots/job-output.jpg)
 
@@ -220,5 +209,5 @@ debug タスクが入力した値を表示します。たとえば `Hello Alice:
 * **[フォーム](forms/)** : フォームのすべてのプロパティ、ランナー上のテンプレート、ワークフローフォーム、承認ポイント、通知
 * **[フォームフィールド](formfields/)** : すべてのフィールドの種類と、検証、依存関係、レイアウト
 * **[式](expressions/)** : REST API、データベース、ファイルからフィールドを埋める
-* **[ロール](config/roles.html)** と `config.yaml` の **[カテゴリ](config/categories.html)** : 誰がどのフォームを見られるかを決める
+* **[ロール](repositories/roles.html)** と **[カテゴリ](repositories/categories.html)** : 誰がどのフォームをどこで見られるかを決める
 * **[仕組み](how-it-works.html)** : 起動の裏側で何が起きるか、そしてすべてがどこに保存されるか

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /announcements.html
-translated_from: 9569cbdaa1c1d1d215f521f21023566e3a4df572
+translated_from: e57cb686ed0e91aa32fdc84468584f8c1f2b8641
 ---
 
 # Annonces
@@ -21,8 +21,7 @@ Des messages sous l'en-tête pour tous, comme une fenêtre de maintenance, chacu
 
 Pour les administrateurs : informez tous les utilisateurs d'une fenêtre de maintenance ou d'un incident, dans **Paramètres > Apparence > Annonces**.
 
-La page nécessite l'option de rôle `showSettings` ou `showAppearanceSettings`. Depuis la 7.3.0, c'est une seule liste, et chaque annonce
-a sa propre page et son interrupteur Activée.
+La page nécessite l'option de rôle `showSettings` ou `showAppearanceSettings`. Depuis la 7.3.0, c'est une seule liste, et chaque annonce a sa propre page et son interrupteur Activée.
 
 ---
 
@@ -43,6 +42,4 @@ Les annonces s'affichent sous forme de ligne sous l'en-tête de chaque page, pou
 
 Plusieurs annonces activées peuvent s'afficher en même temps, la plus récente en premier. La page de connexion et un formulaire intégré dans un autre site n'en affichent aucune.
 
-Chacune a un bouton de fermeture. Une annonce fermée reste fermée dans cet onglet du navigateur jusqu'à la fermeture de l'onglet, ou
-jusqu'à ce que son message ou sa date de fin change. Une annonce enregistrée atteint tous les navigateurs ouverts en même temps ; celle qui
-atteint sa date de début ou de fin s'y affiche ou s'y masque en moins d'une minute.
+Chacune a un bouton de fermeture. Une annonce fermée reste fermée dans cet onglet du navigateur jusqu'à la fermeture de l'onglet, ou jusqu'à ce que son message ou sa date de fin change. Une annonce enregistrée atteint tous les navigateurs ouverts en même temps ; celle qui atteint sa date de début ou de fin s'y affiche ou s'y masque en moins d'une minute.

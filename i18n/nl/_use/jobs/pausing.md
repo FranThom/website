@@ -3,7 +3,7 @@ layout: default
 title: Jobs pauzeren
 parent: Jobs
 nav_order: 3.5
-translated_from: f1b19f0af666a9d41469e7b55f74a2df8e9451ca
+translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
 ---
 
 # Jobs pauzeren
@@ -61,20 +61,15 @@ Een job die kan pauzeren, toont een oranje knop op zijn pagina, tussen **Actief*
 * **Pauzeren na de huidige taak**, voor een playbook;
 * **Pauzeren na de huidige stap**, voor een workflow.
 
-Eenmaal gevraagd, zegt de knop **Pauze aangevraagd** tot de job zijn pauze bereikt. Hij heeft dan status `paused`, zijn tijd staat
-stil, en zijn pagina opent aan het einde van de uitvoer, met **Hervatten** in oranje.
+Eenmaal gevraagd, zegt de knop **Pauze aangevraagd** tot de job zijn pauze bereikt. Hij heeft dan status `paused`, zijn tijd staat stil, en zijn pagina opent aan het einde van de uitvoer, met **Hervatten** in oranje.
 
-De titelregel van de pagina van de job biedt ook **Job pauzeren** en **Job hervatten**. Via de API zijn dat
-`POST /api/v2/job/{id}/pause` en `POST /api/v2/job/{id}/resume`; een hervatting vóór de pauze bereikt is, trekt hem in.
+De titelregel van de pagina van de job biedt ook **Job pauzeren** en **Job hervatten**. Via de API zijn dat `POST /api/v2/job/{id}/pause` en `POST /api/v2/job/{id}/resume`; een hervatting vóór de pauze bereikt is, trekt hem in.
 
 ---
 
 ## De lijst Gepauzeerd
 
-Het menu **Jobs** toont ze onder **Heden**, als **Gepauzeerd** (`/jobs/paused`), het aantal oranje zolang er een wacht.
-
-Aangevinkte jobs worden samen hervat met **Hervatten**, of samen afgebroken met **Afbreken**, dat eerst vraagt. Het menu van de rij
-(⋮) van een gepauzeerde job biedt ook **Hervatten** en **Afbreken**.
+Het menu **Jobs** toont ze onder **Heden**, als **Gepauzeerd** (`/jobs/paused`), het aantal oranje zolang er een wacht. Aangevinkte jobs worden samen hervat met **Hervatten**, of samen afgebroken met **Afbreken**, dat eerst vraagt. Het menu van de rij (⋮) van een gepauzeerde job biedt ook **Hervatten** en **Afbreken**.
 
 ---
 
@@ -87,20 +82,15 @@ Een job die te lang gepauzeerd blijft, wordt afgebroken: een gepauzeerd playbook
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | De uren dat een job gepauzeerd mag blijven; `0` breekt er nooit een af |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Wanneer de controle draait |
 
-De [systeemtaak](system-tasks.html) **Verlopen gepauzeerde jobs afbreken** controleert elke 5 minuten de gepauzeerde jobs en breekt
-af wat de limiet overschrijdt. De limiet staat onder **Instellingen > Systeem > Algemeen**, tabblad **Jobs**.
+De [systeemtaak](system-tasks.html) **Verlopen gepauzeerde jobs afbreken** controleert elke 5 minuten de gepauzeerde jobs en breekt af wat de limiet overschrijdt. De limiet staat onder **Instellingen > Systeem > Algemeen**, tabblad **Jobs**.
 
 ---
 
 ## Hervatten na een herstart van de runner
 
-Een playbook houdt checkpoints bij, zodat een herstart van zijn runner het niet als verlaten beëindigt.
+Een playbook houdt checkpoints bij, zodat een herstart van zijn runner het niet als verlaten beëindigt. Na elke taak legt de runner de facts van elke host vast, de geregistreerde resultaten, de waarden van `set_fact` en `include_vars` en de eerste onafgemaakte taak, versleuteld in de database tot de job eindigt.
 
-Na elke taak legt de runner de facts van elke host vast, de geregistreerde resultaten, de waarden van `set_fact` en `include_vars` en
-de eerste onafgemaakte taak, versleuteld in de database tot de job eindigt.
-
-Kwam zijn runner terug zonder het playbook, dan wordt het gepauzeerd in plaats van verlaten, en de uitvoer zegt waar het stopte.
-**Hervatten** start het bij de eerste onafgemaakte taak, met facts en variabelen, zonder mislukte hosts.
+Kwam zijn runner terug zonder het playbook, dan wordt het gepauzeerd in plaats van verlaten, en de uitvoer zegt waar het stopte. **Hervatten** start het bij de eerste onafgemaakte taak, met facts en variabelen, zonder mislukte hosts.
 
 Een playbook hervat goed als:
 
@@ -109,8 +99,7 @@ Een playbook hervat goed als:
 * zijn taken idempotent zijn: de taak die liep toen de runner stopte, draait opnieuw, op elke host;
 * zijn plays draaien met de strategie `linear`, zonder `serial` of `vars_prompt`.
 
-Een hervatting wordt geweigerd waar niets te herstellen is, zoals in een blok met `rescue` of `always`, of zolang een gemelde handler
-niet gedraaid heeft. De pagina verbergt dan **Hervatten**, en de uitvoer zegt waarom.
+Een hervatting wordt geweigerd waar niets te herstellen is, zoals in een blok met `rescue` of `always`, of zolang een gemelde handler niet gedraaid heeft. De pagina verbergt dan **Hervatten**, en de uitvoer zegt waarom.
 
 ---
 
@@ -120,10 +109,9 @@ Een playbook pauzeren vraagt een runner vanaf 7.10.0, en zijn checkpoints een ru
 
 | Runner | Pauzeren en hervatten | Hervatten na een herstart |
 |---|---|---|
-| Node-RTE, modus `outbound` of `inbound` | Ja | Ja |
-| Node-RTE, verouderde modus `database` | Ja | Nee: de job eindigt als verlaten |
-| [RTE Runner in Go](../rte/runner/#pause-and-resume) | Ja, op Docker, Podman en Kubernetes | Ja |
+| [Node-runner](../rte/run.html), modus `outbound` of `inbound` | Ja | Ja |
+| Node-runner, verouderde modus `database` | Ja | Nee: de job eindigt als verlaten |
+| [Runner](../rte/runner/#pause-and-resume) in Go | Ja, op Docker, Podman en Kubernetes | Ja |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | Nee | Nee |
 
-Op Kubernetes kan een job die de Go-Runner vóór zijn upgrade naar 7.10.0 startte, niet pauzeren: de Runner logt de pauze en de job
-draait door. Een playbook van vóór 7.10.0 heeft geen checkpoints.
+Op Kubernetes kan een job die de Runner vóór zijn upgrade naar 7.10.0 startte, niet pauzeren: hij logt de pauze en de job draait door. Een playbook dat vóór 7.10.0 startte, hield geen checkpoints bij en kan na een herstart niet hervatten.

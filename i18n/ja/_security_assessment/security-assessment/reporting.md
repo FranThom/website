@@ -2,7 +2,7 @@
 layout: default
 title: 脆弱性の報告
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 0ca41296736e956670a0c3e5fbdc536141f44c3f
 ---
 
 # 脆弱性の報告
@@ -21,9 +21,7 @@ translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
 AnsibleForms は認証情報や Vault のトークンを保持しているため、セキュリティ問題を公開の issue で報告しないでください。
 
 1. **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)** を開きます。これはメンテナーだけが見られる非公開のアドバイザリです。
-2. そのページを利用できない場合は、セキュリティの報告があることだけを書いて非公開の連絡手段を求める通常の issue を作成してください。
-   詳細、再現手順、バージョン番号は書かないでください。メンテナーが非公開のアドバイザリを作成し、
-   そこに招待します。
+2. そのページを利用できない場合は、セキュリティの報告があることだけを書いて非公開の連絡手段を求める通常の issue を作成してください。詳細、再現手順、バージョン番号は書かないでください。メンテナーが非公開のアドバイザリを作成し、そこに招待します。
 
 ポリシーの全文は、リポジトリの [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) にあります。
 
@@ -36,7 +34,7 @@ AnsibleForms は認証情報や Vault のトークンを保持しているため
 * 攻撃者が得られるもの: ほかのユーザーのデータ、実行を許可されていない playbook、ホスト、または管理者権限。
 * バージョンとデプロイ方法: Docker、Kubernetes、またはネイティブインストール。
 * 再現手順、またはそれを引き起こすリクエスト。
-* サインインしたユーザーが必要かどうか、必要な場合はどの [ロールオプション](../config/roles.html) か。
+* サインインしたユーザーが必要かどうか、必要な場合はどの [ロールオプション](../repositories/roles.html) か。
 
 ---
 

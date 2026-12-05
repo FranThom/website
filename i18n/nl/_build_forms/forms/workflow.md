@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Workflowformulieren
-parent: Formulieren
+parent: "Formuliertypen"
 nav_order: 6
-translated_from: 84ff9fbe71945ce4437cf82034f80a6bfa8b3691
+translated_from: 0d3dd9cc2928910d50f82f5171e20d880c6d676b
 ---
 
 # Workflowformulieren
@@ -35,8 +35,7 @@ Formulieren die een van de workflows uit de ontwerper uitvoeren
 
 ## Eigenschappen
 
-Eigenschappen specifiek voor `type: workflow`, naast de [gemeenschappelijke eigenschappen van formulieren](common.html). De sectie
-[Workflows](../workflows/) beschrijft de workflowbestanden zelf.
+Eigenschappen specifiek voor `type: workflow`, naast de [gemeenschappelijke eigenschappen van formulieren](common.html). De sectie [Workflows](../workflows/) beschrijft de workflowbestanden zelf.
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

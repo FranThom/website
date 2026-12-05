@@ -3,7 +3,7 @@ layout: default
 title: Espaces réservés
 parent: Expressions
 nav_order: 0.5
-translated_from: 5544c0ca0fe71364116c2f176fa945cced931f96
+translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
 ---
 
 # Espaces réservés
@@ -21,9 +21,7 @@ Faire référence à un autre champ, à une constante ou à l'utilisateur actuel
 
 Un espace réservé est une référence écrite sous la forme `$(reference)`. Il est remplacé par une valeur avant que le texte qui le contient soit utilisé.
 
-Les espaces réservés fonctionnent dans `expression`, `query` et `default` (évalué avec `evalDefault`) d'un champ, ainsi que dans son `label`,
-son `help` et son `placeholder`. Un champ qui contient un espace réservé dépend du champ qu'il nomme : il attend que ce champ ait une
-valeur, et il est réévalué chaque fois que cette valeur change. C'est ainsi que l'on construit des listes déroulantes en cascade.
+Les espaces réservés fonctionnent dans `expression`, `query` et `default` (évalué avec `evalDefault`) d'un champ, ainsi que dans son `label`, son `help` et son `placeholder`. Un champ qui contient un espace réservé dépend du champ qu'il nomme : il attend que ce champ ait une valeur, et il est réévalué chaque fois que cette valeur change. C'est ainsi que l'on construit des listes déroulantes en cascade.
 
 ```yaml
 - name: city
@@ -44,7 +42,7 @@ Un espace réservé nomme un champ du formulaire, ou l'une des références suiv
 | Référence | Ce qu'elle contient |
 |---|---|
 | `$(field)` | la valeur d'un autre champ du formulaire |
-| `$(name)`, une constante | une [constante](../config/constants.html) de `config.yaml`, ou une valeur des `varsFiles` du formulaire |
+| `$(name)`, une constante | une [constante](../repositories/constants.html), ou une valeur des `varsFiles` du formulaire |
 | `$(__user__)` | l'utilisateur connecté : `username`, `type`, `groups`, `roles` |
 | `$(__repository__)` | le dépôt depuis lequel le formulaire est lu (depuis 7.8.0) : son `name`, et son `path`, son dossier sur le serveur |
 | `$(__parent__.field)` | dans un [sous-formulaire](../forms/subform.html) (une ligne de liste, une étape d'assistant), une valeur du formulaire parent |
@@ -55,11 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Avec `__repository__`, un formulaire lit un fichier gardé dans son dépôt sans nommer le dépôt ni son dossier. Ses
-[sous-formulaires](../forms/subform.html) (lignes de liste, étapes d'un wizard) lisent celui du formulaire, et un formulaire qui
-n'est dans aucun dépôt (le dossier local des formulaires) lit `name` et `path` vides. Une expression côté serveur le prend du
-formulaire que le serveur a chargé, jamais du navigateur. `__user__` et `__repository__` sont réservés : aucun champ d'un
-formulaire ne peut porter ces noms.
+Avec `__repository__`, un formulaire lit un fichier gardé dans son dépôt sans nommer le dépôt ni son dossier. Ses [sous-formulaires](../forms/subform.html) (lignes de liste, étapes d'un wizard) lisent celui du formulaire, et un formulaire qui n'est dans aucun dépôt (le dossier local des formulaires) lit `name` et `path` vides. Une expression côté serveur le prend du formulaire que le serveur a chargé, jamais du navigateur. `__user__` et `__repository__` sont réservés : aucun champ d'un formulaire ne peut porter ces noms.
 
 ---
 
@@ -108,17 +102,13 @@ La manière dont une valeur est insérée dans le texte dépend de l'endroit où
 | une expression, à l'intérieur d'une chaîne plus longue | `'$(dir)/vars'` | le texte, échappé pour cette chaîne |
 | une requête, un libellé, un texte d'aide | `where city='$(city)'` | le texte |
 
-Un champ dont les espaces réservés ne peuvent pas encore tous être résolus n'est pas évalué ; avec `ignoreIncomplete: true`, une valeur manquante est
-insérée sous la forme `undefined` à la place.
+Un champ dont les espaces réservés ne peuvent pas encore tous être résolus n'est pas évalué ; avec `ignoreIncomplete: true`, une valeur manquante est insérée sous la forme `undefined` à la place.
 
 ### Backticks et `${` dans une valeur
 
-Depuis la 7.3.0, une valeur de champ ne peut pas s'exécuter comme du code quand le serveur l'insère dans une expression (expressions distantes, validation
-au lancement, MCP et chat). Un backtick ou `${` dans la valeur est écrit sous forme d'échappement unicode (`\u0060`, `\u0024{`), pour qu'il reste
-du texte même à l'intérieur d'un template literal. Les expressions côté serveur refusent complètement les template literals ; utilisez `runLocal` pour ceux-ci.
+Depuis la 7.3.0, une valeur de champ ne peut pas s'exécuter comme du code quand le serveur l'insère dans une expression (expressions distantes, validation au lancement, MCP et chat). Un backtick ou `${` dans la valeur est écrit sous forme d'échappement unicode (`\u0060`, `\u0024{`), pour qu'il reste du texte même à l'intérieur d'un template literal. Les expressions côté serveur refusent complètement les template literals ; utilisez `runLocal` pour ceux-ci.
 
-Une expression `runLocal` évaluée dans le navigateur insère la valeur comme l'indique le tableau ci-dessus, sans cet échappement : ne mettez donc pas
-d'espace réservé à l'intérieur d'un template literal dans ce cas.
+Une expression `runLocal` évaluée dans le navigateur insère la valeur comme l'indique le tableau ci-dessus, sans cet échappement : ne mettez donc pas d'espace réservé à l'intérieur d'un template literal dans ce cas.
 
 ---
 

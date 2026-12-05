@@ -3,7 +3,7 @@ layout: default
 title: Requêtes jq
 parent: Expressions
 nav_order: 6
-translated_from: b34dbbec6c5d115f9bb41450962c3fce9606035f
+translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
 ---
 
 # Requêtes jq
@@ -32,9 +32,7 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-Depuis la 7.3.0, un filtre jq s'exécute au maximum [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 par défaut)
-avant d'être arrêté, et sa sortie est plafonnée à 64 Mo. Cela s'applique à `fn.fnJq` et à l'expression jq des fonctions REST, fichier,
-identifiant et requête de base de données.
+Depuis la 7.3.0, un filtre jq s'exécute au maximum [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (30 par défaut) avant d'être arrêté, et sa sortie est plafonnée à 64 Mo. Cela s'applique à `fn.fnJq` et à l'expression jq des fonctions REST, fichier, identifiant et requête de base de données.
 
 ---
 

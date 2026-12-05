@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /api/
-translated_from: e14092fbd301073c7ed9be6839530efae43d4c6b
+translated_from: e3735bc18ac6fab735496c8c19218e749c300267
 ---
 
 # REST API
@@ -24,17 +24,12 @@ Web 界面所做的一切都经过 REST API，因此脚本和其他工具也可�
 
 ## 概述
 
-API 由 AnsibleForms 服务器在 `/api/v2` 下提供：
+API 由 控制器在 `/api/v2` 下提供：
 
-* **完整参考**：这些页面介绍脚本最常用的内容。所有端点都在服务器内置的
-  Swagger 页面 `https://<your server>/api/v2/docs` 上有说明，并可直接试用。
+* **完整参考**：这些页面介绍脚本最常用的内容。所有端点都在服务器内置的Swagger 页面 `https://<your server>/api/v2/docs` 上有说明，并可直接试用。
 * **权限**：调用以其令牌所属用户的身份运行，使用该用户的角色，与浏览器中相同。
-* **运行验证**：通过 API 启动的作业可以像浏览器中的启动一样接受检查
-  （参见 [运行验证](../launch-validation/)）。
-* **速率限制**：只有登录、注销、令牌刷新和单点登录端点、修改密码
-  （`PUT /api/v2/profile`）以及 API 令牌端点（`POST` 和 `DELETE /api/v2/profile/tokens`）受到限制（参见
-  [身份验证](authentication.html)）。其他调用没有速率限制（[聊天助手](../chat/) 有其自身的
-  限制），因此脚本应自行控制节奏，例如在跟踪作业时。
+* **运行验证**：通过 API 启动的作业可以像浏览器中的启动一样接受检查（参见 [运行验证](../launch-validation/)）。
+* **速率限制**：只有登录、注销、令牌刷新和单点登录端点、修改密码（`PUT /api/v2/profile`）以及 API 令牌端点（`POST` 和 `DELETE /api/v2/profile/tokens`）受到限制（参见 [身份验证](authentication.html)）。其他调用没有速率限制（[聊天助手](../chat/) 有其自身的限制），因此脚本应自行控制节奏，例如在跟踪作业时。
 
 ---
 

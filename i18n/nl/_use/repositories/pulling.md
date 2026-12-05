@@ -3,7 +3,7 @@ layout: default
 title: Wijzigingen pullen
 parent: Git-repositories
 nav_order: 3
-translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
+translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 ---
 
 # Wijzigingen pullen
@@ -19,8 +19,7 @@ Geplande, handmatige en API-pulls, en lokale wijzigingen
 
 ## Wijzigingen pullen
 
-Een repository wordt gepulld volgens haar schema, bij het starten, vanaf de pagina of via de API; er is geen webhook-endpoint. Vanaf 7.9.0 wordt een
-repository die uit staat door geen van die gepulld (zie [Een repository uitschakelen](adding.html#turning-a-repository-off)).
+Een repository wordt gepulld volgens haar schema, bij het starten, vanaf de pagina of via de API; er is geen webhook-endpoint. Vanaf 7.9.0 wordt een repository die uit staat door geen van die gepulld (zie [Een repository uitschakelen](adding.html#turning-a-repository-off)).
 
 | Aanleiding | Hoe |
 |---|---|
@@ -38,17 +37,13 @@ AnsibleForms heeft geen aparte webhook-ontvanger, maar een CI-job of een webhook
 curl -X POST -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/repository/forms/pull
 ```
 
-Maak het token aan zoals beschreven in [API-tokens](../profile/api-token.html), voor een gebruiker van wie de rol `showSettings` of
-`showConnectionsSettings` heeft. `/api/v2/forms-repos/pull/<name>` vereist in plaats daarvan `showDesigner` en `allowFormDesign`, met de ontwerper
-ingeschakeld ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` geeft de
-`head`, `status` en `output` terug, zodat een pipeline kan controleren welke commit de instantie na een pull draait.
+Maak het token aan zoals beschreven in [API-tokens](../profile/api-token.html), voor een gebruiker van wie de rol `showSettings` of `showConnectionsSettings` heeft. `/api/v2/forms-repos/pull/<name>` vereist in plaats daarvan `showDesigner` en `allowFormDesign`, met de ontwerper ingeschakeld ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` geeft de `head`, `status` en `output` terug, zodat een pipeline kan controleren welke commit de instantie na een pull draait.
 
 ### Lokale wijzigingen
 
 Een pull overschrijft nooit werk dat nog niet is gepusht, dus een geplande pull controleert de working tree voordat hij draait.
 
-Een geplande pull wordt overgeslagen zolang de working tree niet-gecommitte wijzigingen of niet-gepushte commits heeft, en zolang een ontwerper
-de vergrendeling van de ontwerper heeft. Een handmatige pull van een working tree met conflicterende wijzigingen mislukt met:
+Een geplande pull wordt overgeslagen zolang de working tree niet-gecommitte wijzigingen of niet-gepushte commits heeft, en zolang een ontwerper de vergrendeling van de ontwerper heeft. Een handmatige pull van een working tree met conflicterende wijzigingen mislukt met:
 
 ```
 Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.

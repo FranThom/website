@@ -7,7 +7,7 @@ redirect_from:
   - /gui/builtin-designer.html
   - /gui/git-repositories.html
   - /gui/git-repository-editor.html
-translated_from: cac87e4a1cca1fbbaa06fb153104a3964d578f25
+translated_from: 76d8ae301ce83f5f267051544ae9eee629d83e21
 ---
 
 # Dissenyador i git
@@ -23,8 +23,7 @@ Editar formularis i guardar-los a git
 
 ## Dissenyador integrat
 
-Edita formularis, categories, constants, fitxers de variables, playbooks, inventaris i workflows, cadascun com a YAML, amb camps (Visual)
-i com a previsualització. Les pàgines del [Dissenyador](../designer/) descriuen cada secció.
+Edita formularis, categories, constants, fitxers de variables, playbooks, inventaris i workflows, cadascun com a YAML, amb camps (Visual) i com a previsualització. Les pàgines del [Dissenyador](../designer/) descriuen cada secció.
 
 ![Dissenyador integrat](../assets/screenshots/designer.jpg)
 

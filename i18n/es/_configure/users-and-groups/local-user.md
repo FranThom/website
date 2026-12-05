@@ -3,7 +3,7 @@ layout: default
 title: Un usuario local
 parent: Usuarios y grupos
 nav_order: 1
-translated_from: 830382a6160c7dd5632ad0f8d89b7ad520d7ae52
+translated_from: 4684da9195f3659af8ecaa57753b90ef4e8397b8
 ---
 
 # Un usuario local
@@ -21,8 +21,7 @@ Añadir un usuario local, y las pestañas de su página
 | **Grupo** | El grupo local al que pertenece el usuario, y que le da los roles del grupo |
 | **Roles** | Los roles que se dan al propio usuario, cada uno elegido con **Agregar rol**; no hace falta ninguno |
 
-El paso **Roles** y la contraseña escrita dos veces son nuevos en la 7.8.0. **Guardar**, en el último paso, crea el usuario y luego le da los
-roles elegidos: un rol que no se le pudo dar se nombra en un mensaje, y el usuario se crea igualmente.
+El paso **Roles** y la contraseña escrita dos veces son nuevos en la 7.8.0. **Guardar**, en el último paso, crea el usuario y luego le da los roles elegidos: un rol que no se le pudo dar se nombra en un mensaje, y el usuario se crea igualmente.
 
 La página de un usuario, `/settings/users/<id>`, tiene estas pestañas:
 
@@ -38,8 +37,6 @@ La página de un usuario, `/settings/users/<id>`, tiene estas pestañas:
 | **Actividad** | Lo que el log de auditoría registró que hizo el usuario |
 | **Tokens de API** | Los tokens de API del usuario, con cuándo se creó, cuándo caduca y cuándo se usó por última vez cada uno; **Revocar** termina uno al instante |
 
-Desde la 7.3.0 los inicios de sesión de un usuario local se registran, como ya pasaba con los de un usuario LDAP o SSO: **Último inicio de sesión** muestra el más reciente, y
-la lista de usuarios tiene una columna **Último inicio de sesión** ordenable para todos los orígenes, así que una cuenta que nadie usa salta a la vista. Un inicio de sesión rechazado no
-se registra, y un usuario local que no ha iniciado sesión desde la actualización muestra `–`.
+Desde la 7.3.0 los inicios de sesión de un usuario local se registran, como ya pasaba con los de un usuario LDAP o SSO: **Último inicio de sesión** muestra el más reciente, y la lista de usuarios tiene una columna **Último inicio de sesión** ordenable para todos los orígenes, así que una cuenta que nadie usa salta a la vista. Un inicio de sesión rechazado no se registra, y un usuario local que no ha iniciado sesión desde la actualización muestra `–`.
 
 **Cambiar contraseña** y **Eliminar** están arriba a la derecha. El usuario `admin` nunca se puede eliminar ni renombrar.

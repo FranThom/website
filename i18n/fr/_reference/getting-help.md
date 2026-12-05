@@ -2,7 +2,7 @@
 layout: default
 title: Obtenir de l'aide
 nav_order: 3
-translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
+translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
 ---
 
 # Obtenir de l'aide
@@ -50,8 +50,7 @@ Un signalement reproductible est corrigé le plus vite. Le modèle de rapport de
 * **Étapes pour reproduire** : ce que vous avez fait, ce que vous attendiez, et ce qui s'est passé à la place
 * **Éléments de preuve** : les lignes pertinentes du journal du serveur, et une capture d'écran quand le problème est visible
 
-Pour un problème avec un formulaire, joignez une définition de formulaire minimale qui le montre. Retirez les mots de passe, les jetons, les noms d'hôtes et toute
-autre donnée privée des journaux et des formulaires avant de les publier : les issues et les discussions sont publiques.
+Pour un problème avec un formulaire, joignez une définition de formulaire minimale qui le montre. Retirez les mots de passe, les jetons, les noms d'hôtes et toute autre donnée privée des journaux et des formulaires avant de les publier : les issues et les discussions sont publiques.
 
 ---
 
@@ -59,5 +58,4 @@ autre donnée privée des journaux et des formulaires avant de les publier : les
 
 **N'ouvrez jamais d'issue publique pour cela :** utilisez [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new), que seuls les mainteneurs voient.
 
-La [politique de sécurité](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) liste les versions prises en charge et
-ce qui se passe après votre signalement.
+La [politique de sécurité](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) liste les versions prises en charge et ce qui se passe après votre signalement.

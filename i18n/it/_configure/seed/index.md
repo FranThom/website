@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 2b822a743098b34a076163694c0b025e02ba166e
+translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
 ---
 
 # Config seed
@@ -25,12 +25,11 @@ Per gli amministratori che fanno provisioning da git: dichiara gli oggetti di am
 
 ## Cosa copre
 
-Imposta `CONFIG_SEED_PATH` su un file YAML, e AnsibleForms lo applica all'avvio. Il file dichiara oggetti e impostazioni che
-altrimenti esistono solo nel database:
+Imposta `CONFIG_SEED_PATH` su un file YAML, e AnsibleForms lo applica all'avvio. Il file dichiara oggetti e impostazioni che altrimenti esistono solo nel database:
 
 | Sezione            | Cosa dichiara                                                                     |
 |--------------------|-----------------------------------------------------------------------------------|
-| `runners`          | Dove girano i job: RTE, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins         |
+| `runners`          | Dove girano i job: AnsibleForms, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins |
 | `secret_stores`    | Archivi di segreti (HashiCorp Vault, ...)                                         |
 | `credentials`      | Credenziali                                                                       |
 | `registries`       | I registri di container degli ambienti di esecuzione, dalla 7.9.0                 |
@@ -55,24 +54,19 @@ altrimenti esistono solo nel database:
 | `ssh`              | La chiave privata SSH dell'app e i suoi host conosciuti, dalla 7.8.0              |
 | `awx`              | Deprecata dalla 7, rimossa nella 8: usa `runners` con `type: awx`                 |
 
-L'[Esempio](example.html) mostra ogni sezione, e [Oggetti gestiti](managed-objects.html) fino a che punto il seed possiede ciò che ognuna
-dichiara: la maggior parte delle sezioni rende i propri oggetti di sola lettura nell'app, alcune si limitano a crearli o modificarli.
+L'[Esempio](example.html) mostra ogni sezione, e [Oggetti gestiti](managed-objects.html) fino a che punto il seed possiede ciò che ognuna dichiara: la maggior parte delle sezioni rende i propri oggetti di sola lettura nell'app, alcune si limitano a crearli o modificarli.
 
-Un seed scritto prima della 7 continua a funzionare: ogni elemento della sua sezione `awx` viene applicato come runner di tipo `awx`, e il log
-avvisa a ogni applicazione. Sposta quegli elementi sotto `runners` con `type: awx` prima di aggiornare alla 8.
+Un seed scritto prima della 7 continua a funzionare: ogni elemento della sua sezione `awx` viene applicato come runner di tipo `awx`, e il log avvisa a ogni applicazione. Sposta quegli elementi sotto `runners` con `type: awx` prima di aggiornare alla 8.
 
-Il seed **non** è la stessa cosa di `config.yaml` (`CONFIG_PATH`), la configurazione di base delle categorie, dei ruoli e delle costanti.
-Un repository può contenerli al suo posto, e quel repository è uno degli oggetti che il seed dichiara, quindi il seed non può stare al suo interno.
+Il seed **non** contiene i ruoli, né le categorie né le costanti: li contiene un repository, come [configurazione in git](../repositories/config-as-code.html), altrimenti la configurazione di base (`CONFIG_PATH`) e le sue cartelle locali. Quel repository è uno degli oggetti che il seed dichiara, quindi il seed non può stare al suo interno.
 
-Il primo admin arriva sempre da `ADMIN_USERNAME` / `ADMIN_PASSWORD`, e gli utenti di LDAP o SSO dalla loro directory all'accesso.
-Dalla 7.8.0 le sezioni `users` e `groups` possono aggiungere utenti e gruppi locali, e bloccare un utente di una directory prima che acceda.
+Il primo admin arriva sempre da `ADMIN_USERNAME` / `ADMIN_PASSWORD`, e gli utenti di LDAP o SSO dalla loro directory all'accesso. Dalla 7.8.0 le sezioni `users` e `groups` possono aggiungere utenti e gruppi locali, e bloccare un utente di una directory prima che acceda.
 
 ---
 
 ## Sezioni rinominate
 
-Dalla 7.8.0 quattro sezioni hanno il nome delle chiavi sotto cui un [repository git](../repositories/) contiene gli stessi oggetti,
-senza `controller_` (`sso:` per `controller_sso:`):
+Dalla 7.8.0 quattro sezioni hanno il nome delle chiavi sotto cui un [repository git](../repositories/) contiene gli stessi oggetti, senza `controller_` (`sso:` per `controller_sso:`):
 
 | Prima della 7.8.0         | Dalla 7.8.0        |
 |---------------------------|--------------------|
@@ -81,9 +75,7 @@ senza `controller_` (`sso:` per `controller_sso:`):
 | `notification_channels:`  | `notifications:`   |
 | `chat:`                   | `chat_assistant:`  |
 
-I loro elementi non cambiano. I vecchi nomi vengono ancora letti, deprecati dalla 7.8.0 e rimossi nella 8: ognuno applicato scrive un
-avviso nel log del server, con il nuovo nome. Un seed che dà una sezione con entrambi i nomi viene rifiutato. Rinominale nel file
-prima di aggiornare alla 8.
+I loro elementi non cambiano. I vecchi nomi vengono ancora letti, deprecati dalla 7.8.0 e rimossi nella 8: ognuno applicato scrive un avviso nel log del server, con il nuovo nome. Un seed che dà una sezione con entrambi i nomi viene rifiutato. Rinominale nel file prima di aggiornare alla 8.
 
 ---
 

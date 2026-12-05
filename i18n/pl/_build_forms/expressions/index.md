@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 52d74e32540fba4dfa5078c8976147b39a2ad2cf
+translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
 ---
 
 # Wyrażenia
@@ -30,9 +30,7 @@ Atrybut `expression` jest dostępny w kilku typach pól:
 - pole `html` - do budowania jego treści HTML
 - pola `yaml` i `list` - do wypełniania ich danych
 
-Wyrażenia JavaScript są obliczane albo **po stronie serwera** (domyślnie), albo **po stronie klienta**, zależnie od właściwości pola `runLocal`.
-Pole `html` oraz typy pól `local`, `local_out` i `credential` zawsze wykonują swoje wyrażenie w przeglądarce, niezależnie od
-wartości `runLocal`.
+Wyrażenia JavaScript są obliczane albo **po stronie serwera** (domyślnie), albo **po stronie klienta**, zależnie od właściwości pola `runLocal`. Pole `html` oraz typy pól `local`, `local_out` i `credential` zawsze wykonują swoje wyrażenie w przeglądarce, niezależnie od wartości `runLocal`.
 
 - **Po stronie serwera** (`runLocal: false`, domyślnie) - predefiniowane funkcje, które pobierają dane z API, plików i baz danych.
 - **Po stronie klienta** (`runLocal: true`) - kod korzysta z pełnego silnika JavaScript w piaskownicy przeglądarki do obliczeń, przekształceń i operacji na danych.
@@ -43,12 +41,10 @@ wartości `runLocal`.
 
 Ponieważ wyrażenia są obliczane funkcją JavaScript `eval`, wstrzyknięcie kodu jest potencjalnym zagrożeniem:
 
-- **Wyrażenia po stronie serwera** najpierw przechodzą przez sanitizer: każde wywołanie musi być funkcją `fn.` lub `fnc.`, a wiele wierszy,
-  `;`, literały szablonowe, `process.env` i sposoby wyjścia z `eval` (`import`, `require`, `constructor`, ...) są odrzucane.
+- **Wyrażenia po stronie serwera** najpierw przechodzą przez sanitizer: każde wywołanie musi być funkcją `fn.` lub `fnc.`, a wiele wierszy, `;`, literały szablonowe, `process.env` i sposoby wyjścia z `eval` (`import`, `require`, `constructor`, ...) są odrzucane.
 - **Wyrażenia po stronie klienta** są obliczane w piaskownicy przeglądarki i można je uznać za bezpieczne.
 
-To, jak restrykcyjny jest sanitizer, zależy od
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
+To, jak restrykcyjny jest sanitizer, zależy od [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
 
 | Wartość | Wyrażenia po stronie serwera |
 |---|---|

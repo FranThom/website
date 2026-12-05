@@ -3,7 +3,7 @@ layout: default
 title: 密码
 parent: 运行验证
 nav_order: 5
-translated_from: 2fc2d2e8cdd997efaf221bd8e0114df2a4ee873e
+translated_from: 9c0cd8edcd102078412d11896df3659e1e2fbcdd
 ---
 
 # 密码
@@ -17,8 +17,7 @@ translated_from: 2fc2d2e8cdd997efaf221bd8e0114df2a4ee873e
 
 ---
 
-密码字段的验证方式与其他字段相同。但它的值保存在服务器上，从不交还给
-客户端。
+密码字段的验证方式与其他字段相同。但它的值保存在服务器上，从不交还给客户端。
 
 ---
 
@@ -37,16 +36,13 @@ translated_from: 2fc2d2e8cdd997efaf221bd8e0114df2a4ee873e
 
 任何 API 都不会返回密码：
 
-* 通过 REST API 或 MCP 服务器的 `get_job` 读取作业时，其表单中的每个 `password` 字段都会被掩码，包括
-  列表行和 YAML 子表单中的字段。
-* `MASK_EXTRAVARS_REGEX` （默认 `password|secret|token` ）还会掩码名称匹配的每个 extravar，用于
-  那些不是密码字段的机密。
+* 通过 REST API 或 MCP 服务器的 `get_job` 读取作业时，其表单中的每个 `password` 字段都会被掩码，包括列表行和 YAML 子表单中的字段。
+* `MASK_EXTRAVARS_REGEX` （默认 `password|secret|token` ）还会掩码名称匹配的每个 extravar，用于那些不是密码字段的机密。
 
 ---
 
 ## 重新运行时收到什么
 
-为了预填重新运行的表单，浏览器会收到作业的原始表单数据。这些数据从不包含密码，即使在
-列表行或 YAML 子表单中也没有，因此用户需要重新输入密码。
+为了预填重新运行的表单，浏览器会收到作业的原始表单数据。这些数据从不包含密码，即使在列表行或 YAML 子表单中也没有，因此用户需要重新输入密码。
 
 被表单依赖关系隐藏的密码字段不需要填写，也就不必重新输入。

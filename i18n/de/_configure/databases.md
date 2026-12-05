@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
+translated_from: 132dcc0a641567551257171dbc8b5f85965dafb5
 ---
 
 # Datenbanken
@@ -35,8 +35,7 @@ Für Administratoren: Benennen Sie die Datenbanken, die Ihre Formulare abfragen,
 
 ## Funktionsweise
 
-Ab 7.5.0 ist eine **Datenbank** eine eigene Verbindung, angelegt unter **Verbindungen > Datenbanken**, zwischen **Secret Stores** und **Runner**.
-Sie hat drei Dinge:
+Ab 7.5.0 ist eine **Datenbank** eine eigene Verbindung, angelegt unter **Verbindungen > Datenbanken**, zwischen **Secret Stores** und **Runner**. Sie hat drei Dinge:
 
 | Feld | Was es ist |
 |---|---|
@@ -44,9 +43,7 @@ Sie hat drei Dinge:
 | Beschreibung | Wofür sie ist |
 | Anmeldedaten | Die Anmeldedaten aus [Verbindungen > Anmeldedaten](credentials.html) vom Typ **Datenbank**, mit denen sie sich verbindet |
 
-Die Anmeldedaten behalten wie bisher alles zur Verbindung: den Datenbanktyp (MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB), Host und Port,
-den Datenbanknamen, TLS sowie Benutzer und Passwort, verschlüsselt gespeichert oder aus einem [Secret Store](secret-stores/) gelesen.
-Eine Datenbank hat weder eine eigene Adresse noch ein eigenes Geheimnis, daher wählen eine Datenbank und ein Runner ihre Anmeldedaten auf dieselbe Weise.
+Die Anmeldedaten behalten wie bisher alles zur Verbindung: den Datenbanktyp (MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB), Host und Port, den Datenbanknamen, TLS sowie Benutzer und Passwort, verschlüsselt gespeichert oder aus einem [Secret Store](secret-stores/) gelesen. Eine Datenbank hat weder eine eigene Adresse noch ein eigenes Geheimnis, daher wählen eine Datenbank und ein Runner ihre Anmeldedaten auf dieselbe Weise.
 
 Ein Feld fragt eine Datenbank ab, indem es sie in `dbConfig` nennt:
 
@@ -57,8 +54,7 @@ Ein Feld fragt eine Datenbank ab, indem es sie in `dbConfig` nennt:
   query: select name from cmdb.city
 ```
 
-Ein Name, der keine Datenbank ist, wird wie vor 7.5.0 als Anmeldedaten vom Typ Datenbank gesucht, sodass ältere Formulare unverändert
-weiter funktionieren (siehe [Datenbanken in Formularen](databases/in-forms.html)).
+Ein Name, der keine Datenbank ist, wird wie vor 7.5.0 als Anmeldedaten vom Typ Datenbank gesucht, sodass ältere Formulare unverändert weiter funktionieren (siehe [Datenbanken in Formularen](databases/in-forms.html)).
 
 ---
 
@@ -66,10 +62,7 @@ weiter funktionieren (siehe [Datenbanken in Formularen](databases/in-forms.html)
 
 Ab 7.9.0 hat eine Datenbank einen Schalter **Aktiviert**, standardmäßig an: Ausgeschaltet bleibt sie unverändert erhalten, aber kein Formular fragt sie ab.
 
-Schalten Sie sie mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Schalter **Aktiviert** am Ende ihres Tabs **Details**, der erst mit
-**Speichern** geschrieben wird. Solange sie aus ist, schlägt ein Feld, dessen `dbConfig` sie nennt, mit der Meldung `The database '<name>' is disabled` fehl,
-ebenso ihr **Verbindung testen**. Anmeldedaten mit demselben Namen werden nicht an ihrer Stelle genommen. Der [Config-Seed](seed/) und die Einträge
-`controller_databases:` eines Repositorys nehmen `enabled: false` für eine ausgeschaltete Datenbank.
+Schalten Sie sie mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Schalter **Aktiviert** am Ende ihres Tabs **Details**, der erst mit **Speichern** geschrieben wird. Solange sie aus ist, schlägt ein Feld, dessen `dbConfig` sie nennt, mit der Meldung `The database '<name>' is disabled` fehl, ebenso ihr **Verbindung testen**. Anmeldedaten mit demselben Namen werden nicht an ihrer Stelle genommen. Der [Config-Seed](seed/) und die Einträge `controller_databases:` eines Repositorys nehmen `enabled: false` für eine ausgeschaltete Datenbank.
 
 ---
 
@@ -77,12 +70,9 @@ ebenso ihr **Verbindung testen**. Anmeldedaten mit demselben Namen werden nicht 
 
 Das Upgrade füllt **Verbindungen > Datenbanken** einmalig, damit Ihre vorhandenen Formulare ohne Änderung weiter funktionieren.
 
-Es legt für alle Anmeldedaten vom Typ Datenbank je eine Datenbank an, mit dem Namen und der Beschreibung der Anmeldedaten, die sich mit diesen
-Anmeldedaten verbindet. Ein Formular, dessen `dbConfig` die Anmeldedaten nennt, findet jetzt die Datenbank mit demselben Namen, die sich mit denselben
-Anmeldedaten verbindet: Das Ergebnis ist dasselbe. Die Anmeldedaten behalten alle ihre Felder.
+Es legt für alle Anmeldedaten vom Typ Datenbank je eine Datenbank an, mit dem Namen und der Beschreibung der Anmeldedaten, die sich mit diesen Anmeldedaten verbindet. Ein Formular, dessen `dbConfig` die Anmeldedaten nennt, findet jetzt die Datenbank mit demselben Namen, die sich mit denselben Anmeldedaten verbindet: Das Ergebnis ist dasselbe. Die Anmeldedaten behalten alle ihre Felder.
 
-Das Upgrade läuft nur einmal: Eine danach gelöschte Datenbank wird nicht erneut angelegt, und später hinzugefügte Datenbank-Anmeldedaten erhalten keine
-Datenbank, bis Sie eine hinzufügen.
+Das Upgrade läuft nur einmal: Eine danach gelöschte Datenbank wird nicht erneut angelegt, und später hinzugefügte Datenbank-Anmeldedaten erhalten keine Datenbank, bis Sie eine hinzufügen.
 
 ---
 
@@ -90,8 +80,7 @@ Datenbank, bis Sie eine hinzufügen.
 
 Anmeldedaten, mit denen sich eine Datenbank verbindet, sind in Verwendung, wie die, mit denen sich ein Runner anmeldet.
 
-Sie können nicht gelöscht oder umbenannt werden, solange eine Datenbank sie nennt, und der Tab **Verwendet von** ihrer Seite listet die Datenbanken auf (siehe
-[Verwendete Anmeldedaten](credentials.html#credentials-in-use)). Das Löschen einer Datenbank lässt ihre Anmeldedaten unverändert.
+Sie können nicht gelöscht oder umbenannt werden, solange eine Datenbank sie nennt, und der Tab **Verwendet von** ihrer Seite listet die Datenbanken auf (siehe [Verwendete Anmeldedaten](credentials.html#credentials-in-use)). Das Löschen einer Datenbank lässt ihre Anmeldedaten unverändert.
 
 ---
 
@@ -99,11 +88,7 @@ Sie können nicht gelöscht oder umbenannt werden, solange eine Datenbank sie ne
 
 Die Datenbanken folgen den Rollenoptionen der Anmeldedaten, die sie nennen.
 
-Die Liste, die Seite einer Datenbank und ihre API brauchen die Rollenoption `showSettings` oder `showConnectionsSettings`, wie die Anmeldedaten.
-Nur ein Admin kann eine Datenbank mit Anmeldedaten verbinden, die nur ein Admin nennen darf, etwa solche, die ihr Passwort aus einem Secret Store
-lesen (siehe [Wer Anmeldedaten ändern darf](credentials.html#who-may-change-a-credential)): Die Formulare, die sie abfragen, würden sich mit diesen
-Anmeldedaten verbinden, und **Verbindung testen** würde ihr Geheimnis an ihren Server senden. Ein anderer Benutzer darf eine Datenbank mit den Anmeldedaten,
-die sie bereits nennt, erneut speichern.
+Die Liste, die Seite einer Datenbank und ihre API brauchen die Rollenoption `showSettings` oder `showConnectionsSettings`, wie die Anmeldedaten. Nur ein Admin kann eine Datenbank mit Anmeldedaten verbinden, die nur ein Admin nennen darf, etwa solche, die ihr Passwort aus einem Secret Store lesen (siehe [Wer Anmeldedaten ändern darf](credentials.html#who-may-change-a-credential)): Die Formulare, die sie abfragen, würden sich mit diesen Anmeldedaten verbinden, und **Verbindung testen** würde ihr Geheimnis an ihren Server senden. Ein anderer Benutzer darf eine Datenbank mit den Anmeldedaten, die sie bereits nennt, erneut speichern.
 
 Eine im [Config-Seed](seed/) deklarierte Datenbank ist auf ihrer Seite schreibgeschützt: Ändern Sie sie stattdessen in der Seed-Datei.
 
@@ -113,8 +98,7 @@ Eine im [Config-Seed](seed/) deklarierte Datenbank ist auf ihrer Seite schreibge
 
 Ein Seed deklariert seine Datenbanken in einem Abschnitt `databases:`, nach den Anmeldedaten, die sie nennen.
 
-Jeder Eintrag hat einen `name`, eine `credential` vom Typ Datenbank und optional eine `description`. Die Anmeldedaten können aus dem Abschnitt
-`credentials` desselben Seeds stammen oder in der App angelegt sein:
+Jeder Eintrag hat einen `name`, eine `credential` vom Typ Datenbank und optional eine `description`. Die Anmeldedaten können aus dem Abschnitt `credentials` desselben Seeds stammen oder in der App angelegt sein:
 
 ```yaml
 credentials:

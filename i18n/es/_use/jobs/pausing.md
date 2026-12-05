@@ -3,7 +3,7 @@ layout: default
 title: Pausar trabajos
 parent: Trabajos
 nav_order: 3.5
-translated_from: f1b19f0af666a9d41469e7b55f74a2df8e9451ca
+translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
 ---
 
 # Pausar trabajos
@@ -61,20 +61,15 @@ Un trabajo que se puede pausar tiene un botón naranja en su página, entre **En
 * **Pausar tras la tarea actual**, para un playbook;
 * **Pausar tras el paso actual**, para un workflow.
 
-Una vez pedida, el botón dice **Pausa solicitada** hasta que el trabajo llega a su pausa. Pasa entonces a `paused`, su tiempo se
-detiene, y su página se abre al final de la salida, con **Reanudar** en naranja y la casilla **Hora de pausa**.
+Una vez pedida, el botón dice **Pausa solicitada** hasta que el trabajo llega a su pausa. Pasa entonces a `paused`, su tiempo se detiene, y su página se abre al final de la salida, con **Reanudar** en naranja y la casilla **Hora de pausa**.
 
-La línea de título de la página del trabajo ofrece también **Pausar trabajo** y **Reanudar trabajo**. En la API son
-`POST /api/v2/job/{id}/pause` y `POST /api/v2/job/{id}/resume`; una reanudación enviada antes de llegar a la pausa la retira.
+La línea de título de la página del trabajo ofrece también **Pausar trabajo** y **Reanudar trabajo**. En la API son `POST /api/v2/job/{id}/pause` y `POST /api/v2/job/{id}/resume`; una reanudación enviada antes de llegar a la pausa la retira.
 
 ---
 
 ## La lista En pausa
 
-El menú **Trabajos** los lista bajo **Presente**, como **En pausa** (`/jobs/paused`), con el contador naranja si hay alguno.
-
-Los trabajos marcados se reanudan juntos con **Reanudar**, o se abortan juntos con **Abortar**, que pregunta antes. El menú de la
-fila (⋮) de un trabajo en pausa ofrece también **Reanudar** y **Abortar**, y un clic en la fila abre su página.
+El menú **Trabajos** los lista bajo **Presente**, como **En pausa** (`/jobs/paused`), con el contador naranja si hay alguno. Los trabajos marcados se reanudan juntos con **Reanudar**, o se abortan juntos con **Abortar**, que pregunta antes. El menú de la fila (⋮) de un trabajo en pausa ofrece también **Reanudar** y **Abortar**, y un clic en la fila abre su página.
 
 ---
 
@@ -87,20 +82,15 @@ Un trabajo en pausa demasiado tiempo se aborta: un playbook en pausa ocupa un hu
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | Las horas que un trabajo puede estar en pausa; `0` nunca aborta ninguno |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Cuándo se ejecuta la comprobación |
 
-La [tarea del sistema](system-tasks.html) **Abortar trabajos en pausa vencidos** revisa los trabajos en pausa cada 5 minutos y aborta los que
-superan el límite, como dice su salida. El límite se ajusta en **Configuración > Sistema > General**, pestaña **Trabajos**.
+La [tarea del sistema](system-tasks.html) **Abortar trabajos en pausa vencidos** revisa los trabajos en pausa cada 5 minutos y aborta los que superan el límite, como dice su salida. El límite se ajusta en **Configuración > Sistema > General**, pestaña **Trabajos**.
 
 ---
 
 ## Reanudar tras reiniciar el runner
 
-Un playbook guarda puntos de control mientras se ejecuta, para que un reinicio del runner no lo abandone.
+Un playbook guarda puntos de control mientras se ejecuta, para que un reinicio del runner no lo abandone. Tras cada tarea, el runner registra los facts de cada host, los resultados registrados, los valores de `set_fact` e `include_vars` y la primera tarea sin terminar, cifrados en la base de datos hasta que el trabajo termina.
 
-Tras cada tarea, el runner registra los facts de cada host, los resultados registrados, los valores de `set_fact` e `include_vars` y
-la primera tarea sin terminar, cifrados en la base de datos hasta que el trabajo termina.
-
-Cuando su runner se reinició sin él, el playbook queda en pausa en vez de abandonado, y su salida dice dónde se detuvo.
-**Reanudar** lo inicia de nuevo en su primera tarea sin terminar, con sus facts y variables, sin sus hosts fallidos.
+Cuando su runner se reinició sin él, el playbook queda en pausa en vez de abandonado, y su salida dice dónde se detuvo. **Reanudar** lo inicia de nuevo en su primera tarea sin terminar, con sus facts y variables, sin sus hosts fallidos.
 
 Un playbook se reanuda bien cuando:
 
@@ -109,8 +99,7 @@ Un playbook se reanuda bien cuando:
 * sus tareas son idempotentes: la tarea en curso al detenerse el runner se repite, en cada host;
 * sus plays se ejecutan con la estrategia `linear`, sin `serial` ni `vars_prompt`.
 
-Una reanudación se rechaza donde nada se puede restaurar, como en un bloque con `rescue` o `always`, o mientras un handler notificado
-no se ha ejecutado. La página oculta entonces **Reanudar**, y la salida dice por qué.
+Una reanudación se rechaza donde nada se puede restaurar, como en un bloque con `rescue` o `always`, o mientras un handler notificado no se ha ejecutado. La página oculta entonces **Reanudar**, y la salida dice por qué.
 
 ---
 
@@ -120,10 +109,9 @@ Pausar un playbook requiere un runner 7.10.0 o posterior, y sus puntos de contro
 
 | Runner | Pausar y reanudar | Reanudar tras un reinicio |
 |---|---|---|
-| RTE de Node, modo `outbound` o `inbound` | Sí | Sí |
-| RTE de Node, modo `database` obsoleto | Sí | No: el trabajo termina como abandonado |
-| [RTE Runner en Go](../rte/runner/#pause-and-resume) | Sí, en Docker, Podman y Kubernetes | Sí |
+| [Runner de Node](../rte/run.html), modo `outbound` o `inbound` | Sí | Sí |
+| Runner de Node, modo `database` obsoleto | Sí | No: el trabajo termina como abandonado |
+| [Runner](../rte/runner/#pause-and-resume) en Go | Sí, en Docker, Podman y Kubernetes | Sí |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | No | No |
 
-En Kubernetes, un trabajo que el Runner en Go inició antes de actualizarse a 7.10.0 no se puede pausar: el Runner registra la pausa y
-el trabajo sigue. Un playbook iniciado antes de 7.10.0 no tiene puntos de control.
+En Kubernetes, un trabajo que el Runner inició antes de actualizarse a 7.10.0 no se puede pausar: registra la pausa y el trabajo sigue. Un playbook iniciado antes de 7.10.0 no tiene puntos de control.

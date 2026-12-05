@@ -3,7 +3,7 @@ layout: default
 title: Zapytania jq
 parent: Wyrażenia
 nav_order: 6
-translated_from: b34dbbec6c5d115f9bb41450962c3fce9606035f
+translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
 ---
 
 # Zapytania jq
@@ -32,9 +32,7 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-Od wersji 7.3.0 filtr jq działa najwyżej [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (domyślnie 30)
-zanim zostanie zatrzymany, a jego wynik jest ograniczony do 64 MB. Dotyczy to `fn.fnJq` oraz wyrażenia jq w funkcjach REST, plików,
-poświadczeń i zapytań do bazy danych.
+Od wersji 7.3.0 filtr jq działa najwyżej [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (domyślnie 30) zanim zostanie zatrzymany, a jego wynik jest ograniczony do 64 MB. Dotyczy to `fn.fnJq` oraz wyrażenia jq w funkcjach REST, plików, poświadczeń i zapytań do bazy danych.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: サーバーとデータベース
 parent: 環境変数
 nav_order: 1
-translated_from: 0e4bba71dd8dd8efdf5ed7ff9c9644b1c0a89185
+translated_from: 416b776131c2fdc3746efdd57de711a372ba2012
 ---
 
 # サーバーとデータベース
@@ -36,9 +36,7 @@ TLS を終端するリバースプロキシの背後で、 `/ansibleforms` の�
       - DB_PASSWORD=change-me
 ```
 
-これらは、compose ファイルのその場所にすでにある `DB_*` と `PORT` の行を置き換えます。それらの行は `.env` の同じ名前より優先されます。
-`mysqldb` サービスと、それを待つ `depends_on` を削除し、 `ports` でポート 8000 をマッピングしてください。プロキシ側の設定は
-[リバースプロキシ](../production/reverse-proxy.html) のページで説明しています。
+これらは、compose ファイルのその場所にすでにある `DB_*` と `PORT` の行を置き換えます。それらの行は `.env` の同じ名前より優先されます。 `mysqldb` サービスと、それを待つ `depends_on` を削除し、 `ports` でポート 8000 をマッピングしてください。プロキシ側の設定は [リバースプロキシ](../production/reverse-proxy.html) のページで説明しています。
 
 ---
 

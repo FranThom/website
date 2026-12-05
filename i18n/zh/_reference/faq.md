@@ -2,7 +2,7 @@
 layout: default
 title: 常见问题
 nav_order: 2
-translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
+translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
 ---
 
 # 常见问题
@@ -20,31 +20,23 @@ translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
 
 ### 部署拓扑：一个容器还是多个节点
 
-默认情况下，一个 AnsibleForms 容器在一个进程中运行 Web 应用和后台任务，旁边是一个运行 playbook 的
-RTE 容器。请为它设置重启策略（例如 Docker 中的 `restart: unless-stopped`），并同时备份数据库和
-持久卷。
+默认情况下，一个 AnsibleForms 容器在一个进程中运行 Web 应用和后台任务，旁边是一个 [AnsibleForms 运行器](rte/runner/)，它让每个 playbook 在各自的容器中运行。请为它设置重启策略（例如 Docker 中的 `restart: unless-stopped`），并同时备份数据库和持久卷。
 
 要在负载均衡器后面运行多个副本，请用 `AF_ROLE` 拆分进程：
 
 - `controller` 节点（7.8.0 之前为 `app`，8.0 之前仍会读取）提供 Web 界面和 API：可以运行任意多个，每个都使用相同的 `ACCESS_TOKEN_SECRET`
-- 一个 `worker` 运行后台任务：schema 及其升级、配置种子、调度、每晚备份、仓库
-  同步和清理。同一时间只有一个 worker 在工作，它持有一个数据库锁；第二个 worker 会等待，并在第一个停止时接管
-- `rte` 容器运行 playbook：运行更多 RTE 容器就能同时运行更多 playbook
+- 一个 `worker` 运行后台任务：schema 及其升级、配置种子、调度、每晚备份、仓库同步和清理。同一时间只有一个 worker 在工作，它持有一个数据库锁；第二个 worker 会等待，并在第一个停止时接管
+- `rte` 启动已弃用的 [Node 运行器](rte/run.html)；[AnsibleForms 运行器](rte/runner/)有它自己的镜像
 
-控制器节点和 worker 共享数据库、持久卷和 `ENCRYPTION_SECRET`。socket 模式（出站或
-入站，参见 [模式](rte/modes.html)）的 RTE 既不需要数据库也不需要 `ENCRYPTION_SECRET`。聊天助手需要会话保持，
-每个节点各自保存日志。参见 [扩展](production/scaling.html) 和
-[scale](https://github.com/ansibleforms/docker/tree/main/scale) 示例配置。
+控制器节点和 worker 共享数据库、持久卷和 `ENCRYPTION_SECRET`。socket 模式（出站或入站，参见 [模式](rte/modes.html)）的运行器既不需要数据库也不需要 `ENCRYPTION_SECRET`。聊天助手需要会话保持，每个节点各自保存日志。参见 [扩展](production/scaling.html) 和 [scale](https://github.com/ansibleforms/docker/tree/main/scale) 示例配置。
 
 ### 多仓库表单管理
 
-所有具有 **表单** 用途类型的 Git 仓库中的表单会自动合并；表单名称重复时，第一个
-生效并记录一条警告。角色、类别和常量各自来自一个仓库，即具有该用途类型的仓库。参见 [Git 仓库](repositories/)。
+所有具有 **表单** 用途类型的 Git 仓库中的表单会自动合并；表单名称重复时，第一个生效并记录一条警告。角色、类别和常量各自来自一个仓库，即具有该用途类型的仓库。参见 [Git 仓库](repositories/)。
 
 ### 关于仓库
 
-AnsibleForms 在仓库路径（`REPO_PATH`）下克隆和拉取 Git 仓库，在 **设置 > 仓库** 下管理。
-它的用途类型决定它包含什么：表单、playbook、角色、凭据以及保存在 git 中的其他所有设置。参见 [Git 仓库](repositories/)。
+AnsibleForms 在仓库路径（`REPO_PATH`）下克隆和拉取 Git 仓库，在 **设置 > 仓库** 下管理。它的用途类型决定它包含什么：表单、playbook、角色、凭据以及保存在 git 中的其他所有设置。参见 [Git 仓库](repositories/)。
 
 ### VS Code 中表单文件的验证
 
@@ -78,8 +70,7 @@ VS Code 会在您输入时高亮显示未知属性、缺少的必填字段和错
 
 ### 用预填数据重新运行作业
 
-重新运行按钮会打开预先填入先前作业值的表单；密码字段从不存储。
-它需要角色选项 `allowJobRelaunch`，表单可以用 `allowRelaunch: false` 关闭它。参见 [重新运行作业](jobs/actions.html#relaunch-a-job)。
+重新运行按钮会打开预先填入先前作业值的表单；密码字段从不存储。它需要角色选项 `allowJobRelaunch`，表单可以用 `allowRelaunch: false` 关闭它。参见 [重新运行作业](jobs/actions.html#relaunch-a-job)。
 
 ### 作业日志文件
 
@@ -88,12 +79,11 @@ VS Code 会在您输入时高亮显示未知属性、缺少的必填字段和错
 AnsibleForms 可以在 Ansible 输出旁边显示一个 **作业专属的日志文件**。这样您就可以跟踪长时间运行的自定义模块的进度，否则这些模块在执行期间不会产生任何可见的反馈。
 
 {: .note }
-> 此功能只适用于在 RTE 上运行的 playbook。AWX、AAP、Ascender、Semaphore、Rundeck 或
-> Jenkins 上的模板和作业没有日志文件。
+> 此功能只适用于在 AnsibleForms 运行器上运行的 playbook。AWX、AAP、Ascender、Semaphore、Rundeck 或Jenkins 上的模板和作业没有日志文件。
 
 **工作原理：**
-- 作业运行期间，RTE 会监视 playbook 文件夹内一个约定路径上的日志文件
-- 每隔两秒，如果文件发生了变化，RTE 就把其内容复制到作业中，playbook 结束时再复制一次
+- 作业运行期间，运行器会监视 playbook 文件夹内一个约定路径上的日志文件
+- 每隔两秒，如果文件发生了变化，运行器就把其内容复制到作业中，playbook 结束时再复制一次
 - 日志文件显示在作业输出的 **日志文件** 部分，行号与输出的行号相同：日志行的时间戳和级别（ERROR、WARNING、INFO、DEBUG）会像输出一样被读取并着色，并支持 ANSI 颜色
 
 **日志文件路径约定：**
@@ -118,7 +108,7 @@ job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __ansibleforms__.j
 - 在操作开始时 **创建** 日志文件（及其 `.joblogs/` 目录）
 - 随着操作的进行 **写入** 有意义的进度消息
 
-playbook 结束、最后的内容保存到作业后，RTE 会删除该文件。
+playbook 结束、最后的内容保存到作业后，运行器会删除该文件。
 
 **支持 ANSI 颜色编码。**  
 日志消息中的标准 ANSI 转义码（例如绿色为 `\033[92m`，红色为 `\033[91m`）会在界面中渲染为颜色，因此成功、警告和错误状态一目了然。
@@ -130,8 +120,7 @@ playbook 结束、最后的内容保存到作业后，RTE 会删除该文件。
 
 AnsibleForms 告诉 playbook 的作业信息。
 
-自 7.9.0 起，每个作业的 extravars 中都会有 `__ansibleforms__`；无需任何配置。服务器始终自行构建它：
-表单、请求或调度的 extra vars 中同名的值会被替换。
+自 7.9.0 起，每个作业的 extravars 中都会有 `__ansibleforms__`；无需任何配置。服务器始终自行构建它：表单、请求或调度的 extra vars 中同名的值会被替换。
 
 {% raw %}
 ```yaml
@@ -156,8 +145,7 @@ __ansibleforms__:
 ```
 {% endraw %}
 
-`job.launch` 说明作业是如何启动的：`form`（从表单启动）、`stored`（从保存的作业启动）、`schedule`、
-`relaunch`、`mcp`（由 AI 助手通过 MCP 服务器启动）或 `step`（multistep 或工作流的一个步骤，它沿用父作业的表单和用户）。
+`job.launch` 说明作业是如何启动的：`form`（从表单启动）、`stored`（从保存的作业启动）、`schedule`、 `relaunch`、`mcp`（由 AI 助手通过 MCP 服务器启动）或 `step`（multistep 或工作流的一个步骤，它沿用父作业的表单和用户）。
 
 ### Jobid
 
@@ -172,15 +160,12 @@ AnsibleForms 会自动在 extravars 中以 `__ansibleforms__.job.id` 发送当�
 
 传入当前用户。
 
-AnsibleForms 会自动在 extravars 中以 `__ansibleforms__.user` 发送用户信息；无需任何配置。
-重新启动时会保留提交该作业的用户。
+AnsibleForms 会自动在 extravars 中以 `__ansibleforms__.user` 发送用户信息；无需任何配置。重新启动时会保留提交该作业的用户。
 
 {: .note }
 > `ansibleforms_user` 仍会发送，但已弃用：请读取 `__ansibleforms__.user`。
 
-您可以选择发送其中多少内容。`EXTRAVARS_USER_FIELDS` 接受以逗号分隔的顶层键列表
-（`username,email,type`），或 `none` 表示什么都不发送；表单可以用自己的 `userExtravars` 属性覆盖它。
-默认与以前一样发送整个对象。下面介绍的表单端 `__user__` 来自登录令牌，从不受影响。
+您可以选择发送其中多少内容。`EXTRAVARS_USER_FIELDS` 接受以逗号分隔的顶层键列表（`username,email,type`），或 `none` 表示什么都不发送；表单可以用自己的 `userExtravars` 属性覆盖它。默认与以前一样发送整个对象。下面介绍的表单端 `__user__` 来自登录令牌，从不受影响。
 
 ### 表单中的 Userinfo
 
@@ -433,14 +418,12 @@ Enum 默认值。
 **要点：** 工作流关注的是 *运行什么以及按什么顺序运行*；`wizard` 关注的是 *用户如何填写表单*。
 
 {: .note }
-> 7 之前，执行部分由 `multistep` 表单类型及其 `steps` 完成。它自 7 起已弃用，并将在
-> 8 中移除：工作流可以做多步骤表单所做的一切，参见 [多步骤表单](forms/multistep.html)。
+> 7 之前，执行部分由 `multistep` 表单类型及其 `steps` 完成。它自 7 起已弃用，并将在8 中移除：工作流可以做多步骤表单所做的一切，参见 [多步骤表单](forms/multistep.html)。
 
 #### 仅工作流
 {: .no_toc }
 
-`type: workflow` 表单运行设计器中的某个工作流。用户填写单个页面的字段并点击提交，
-工作流随后运行其节点，每个节点都以表单的值作为额外变量：
+`type: workflow` 表单运行设计器中的某个工作流。用户填写单个页面的字段并点击提交，工作流随后运行其节点，每个节点都以表单的值作为额外变量：
 
 ```yaml
 - name: Provision host
@@ -490,9 +473,7 @@ Enum 默认值。
 #### 组合使用（在工作流之上叠加向导）
 {: .no_toc }
 
-向导可以叠加在工作流表单之上。用户填写向导页面并点击提交，**然后** 工作流才开始运行。
-通过让向导步骤的 `defaultModel` 与节点的
-[`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) 相匹配，您可以把 **一个向导页面路由到一个节点**：
+向导可以叠加在工作流表单之上。用户填写向导页面并点击提交，**然后** 工作流才开始运行。通过让向导步骤的 `defaultModel` 与节点的 [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) 相匹配，您可以把 **一个向导页面路由到一个节点**：
 
 ```yaml
 - name: Provision and verify host
@@ -512,7 +493,7 @@ Enum 默认值。
 以及设计器中某个工作流文件里的工作流 `provision-host`：
 
 ```yaml
-workflow_job_templates:
+controller_workflows:
   - name: provision-host
     related:
       workflow_nodes:
@@ -731,20 +712,15 @@ REST_DENIED_HOSTS=169.254.169.254,127.0.0.0/8,internal-admin.example
 ```
 
 {: .warning }
-> **此防护只保护 AnsibleForms 的 Node.js 进程。** playbook 一旦运行，Ansible 本身就可以从主机访问任何地方，不受 AnsibleForms 控制。请用这些列表防止表单作者把表达式变成访问元数据服务或内部界面的代理；不要把它们当作网络防火墙来依赖。
+> **此防护只保护 AnsibleForms 的 Node.js 进程。** playbook 一旦运行，Ansible 本身就可以访问其作业容器能访问的任何地方，不受 AnsibleForms 控制。请用这些列表防止表单作者把表达式变成访问元数据服务或内部界面的代理；不要把它们当作网络防火墙来依赖。
 
-从 7.3.0 起，REST 辅助函数会像其他所有连接一样检查端点的 TLS 证书，并在
-[`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS)（默认 `60`）后放弃。请用
-`NODE_EXTRA_CA_CERTS` 信任私有 CA，或者只为使用自签名证书的端点把 [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) 设为 `1`。
+从 7.3.0 起，REST 辅助函数会像其他所有连接一样检查端点的 TLS 证书，并在 [`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS)（默认 `60`）后放弃。请用 `NODE_EXTRA_CA_CERTS` 信任私有 CA，或者只为使用自签名证书的端点把 [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) 设为 `1`。
 
 ### HashiCorp Vault 集成
 
-凭据可以从配置为 **密钥库** 的 HashiCorp Vault 读取其用户名和密码。
-参见 [密钥库](secret-stores)。早期版本的 `VAULT_*` 环境变量
-会在 7.x 首次启动时导入一次，作为密钥库 `vault`。
+凭据可以从配置为 **密钥库** 的 HashiCorp Vault 读取其用户名和密码。参见 [密钥库](secret-stores)。早期版本的 `VAULT_*` 环境变量会在 7.x 首次启动时导入一次，作为密钥库 `vault`。
 
-对于只在某个 playbook 内部使用的密钥，您也可以使用 `community.hashi_vault`
-lookup 插件，它直接从 Vault 读取，绕过 AnsibleForms。
+对于只在某个 playbook 内部使用的密钥，您也可以使用 `community.hashi_vault` lookup 插件，它直接从 Vault 读取，绕过 AnsibleForms。
 
 ---
 
@@ -754,9 +730,7 @@ lookup 插件，它直接从 Vault 读取，绕过 AnsibleForms。
 
 从 AWX 或 Ansible Automation Platform 查询信息。
 
-要用来自 AWX 或 Tower 的数据填充下拉框，请使用 `fn.fnRestBasic` 或 `fn.fnRestJwtSecure`。从 7.3.0 起，这些辅助函数会检查
-AWX 地址的证书：如果是自签名证书，请用 `NODE_EXTRA_CA_CERTS` 信任其 CA，或者把
-[`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) 设为 `1`。
+要用来自 AWX 或 Tower 的数据填充下拉框，请使用 `fn.fnRestBasic` 或 `fn.fnRestJwtSecure`。从 7.3.0 起，这些辅助函数会检查 AWX 地址的证书：如果是自签名证书，请用 `NODE_EXTRA_CA_CERTS` 信任其 CA，或者把 [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) 设为 `1`。
 
 ```yaml
 name: Query awx
@@ -856,8 +830,7 @@ volumes:
 > 此功能尚未经过广泛测试，自作为增强功能加入以来也没有收到任何反馈。  
 > 使用 ytt 时，必须禁用设计器：设计器会把 YAML 文件转换为中间 JSON，从而丢掉 ytt 语法（它由 YAML 注释构成）。
 
-根目录中必须存在一个 `lib` 目录；它会自动包含在 ytt 调用中。
-可以通过设置带前缀的环境变量来全局提供数据：  
+根目录中必须存在一个 `lib` 目录；它会自动包含在 ytt 调用中。可以通过设置带前缀的环境变量来全局提供数据：  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -888,7 +861,7 @@ demo: {}
 然后就可以使用加载的数据：
 
 ```yaml
-# config.yaml
+# the base configuration (CONFIG_PATH)
 #@ load("@ytt:data", "data")
 #@ load("@ytt:library", "library")
 #@ demo = library.get("demo")
@@ -911,8 +884,7 @@ constants:
 
 ### 如何限制用户能做的事（角色选项）？
 
-除了限制角色可以看到哪些表单之外，角色的 `options` 还可以为其成员开启或关闭界面功能。
-所有选项、其默认值以及选项在多个角色之间如何组合，请参见 [角色选项](config/roles.html#role-options)。
+除了限制角色可以看到哪些表单之外，角色的 `options` 还可以为其成员开启或关闭界面功能。所有选项、其默认值以及选项在多个角色之间如何组合，请参见 [角色选项](repositories/roles.html#role-options)。
 
 ### 如何在 playbook 或表单中实现自定义 RBAC 逻辑？
 
@@ -969,11 +941,7 @@ fields:
 - **playbook 端授权**：在 playbook 继续执行之前，断言 `__ansibleforms__.user.groups` 包含所需的组，作为独立于表单 `roles` 列表的纵深防御检查
 
 {: .note }
-> 上面的对象是默认发送的内容。如果实例设置了 `EXTRAVARS_USER_FIELDS`，
-> 或者表单设置了 `userExtravars`，则只发送其中指定的键，因此对
-> `__ansibleforms__.user.groups` 进行断言的 playbook 要求 `groups` 在其中。7.9.0 之前该对象为 `ansibleforms_user`，仍会发送但已弃用。
-> 前端的
-> `__user__` 字段来自登录令牌，从不会被这两个设置裁剪。
+> 上面的对象是默认发送的内容。如果实例设置了 `EXTRAVARS_USER_FIELDS`，或者表单设置了 `userExtravars`，则只发送其中指定的键，因此对 `__ansibleforms__.user.groups` 进行断言的 playbook 要求 `groups` 在其中。7.9.0 之前该对象为 `ansibleforms_user`，仍会发送但已弃用。前端的 `__user__` 字段来自登录令牌，从不会被这两个设置裁剪。
 
 ---
 
@@ -981,8 +949,7 @@ fields:
 
 ### 如何让表单自动按计划运行？
 
-打开 **提交** 旁边的下拉菜单，选择 **调度（周期性）** 或 **稍后运行（一次性）**；它们分别需要角色
-选项 `allowScheduledJobs`（管理员级别）和 `allowPlannedJobs`。参见 [调度](jobs/schedules.html)。
+打开 **提交** 旁边的下拉菜单，选择 **调度（周期性）** 或 **稍后运行（一次性）**；它们分别需要角色选项 `allowScheduledJobs`（管理员级别）和 `allowPlannedJobs`。参见 [调度](jobs/schedules.html)。
 
 ### 可以使用哪些 cron 表达式？
 
@@ -1001,17 +968,12 @@ fields:
 | `0 6 * * 1#1` | 每月第一个周一的 06:00 |
 | `*/30 * * * * *` | 每 30 秒（前面可选的第六个字段是秒） |
 
-当同时设置了日和星期时，只要其中任一匹配，调度就会运行：`0 0 13 * 5` 会在
-每月 13 日以及每个周五运行。服务器会拒绝它无法运行的表达式，或者永远不会出现的表达式（`0 0 30 2 *`）。
+当同时设置了日和星期时，只要其中任一匹配，调度就会运行：`0 0 13 * 5` 会在每月 13 日以及每个周五运行。服务器会拒绝它无法运行的表达式，或者永远不会出现的表达式（`0 0 30 2 *`）。
 
-在 **调度** 页面上，cron 编辑器会描述表达式并预览接下来的运行时间。它不接受 `@daily` 这样的
-别名、`?` 通配符或 `W`（最近工作日）修饰符，因此请使用表中的这些写法。
+在 **调度** 页面上，cron 编辑器会描述表达式并预览接下来的运行时间。它不接受 `@daily` 这样的别名、`?` 通配符或 `W`（最近工作日）修饰符，因此请使用表中的这些写法。
 
 {: .note }
-> **时区** cron 调度按服务器的时区运行，该时区用 [`LOG_TZ`](customization/logging.html#env_LOG_TZ) 设置
-> （默认 `UTC`），而不是您的个人资料或浏览器的时区。在 `LOG_TZ=Europe/Madrid` 时，`0 2 * * *` 全年都在马德里时间
-> 02:00 运行，并跟随夏令时变化。cron 编辑器在同一时区中预览接下来的运行。仓库的
-> 拉取调度也使用同一时区。
+> **时区** cron 调度按服务器的时区运行，该时区用 [`LOG_TZ`](customization/logging.html#env_LOG_TZ) 设置（默认 `UTC`），而不是您的个人资料或浏览器的时区。在 `LOG_TZ=Europe/Madrid` 时，`0 2 * * *` 全年都在马德里时间02:00 运行，并跟随夏令时变化。cron 编辑器在同一时区中预览接下来的运行。仓库的拉取调度也使用同一时区。
 
 ---
 
@@ -1019,8 +981,7 @@ fields:
 
 ### 如何在不运行作业的情况下保存并重新加载表单数据？
 
-在 **提交** 旁边的下拉菜单中选择 **保存** 来保存字段值，以后再用 **从已保存项加载** 恢复它们。
-密码字段从不存储。这需要角色选项 `allowStoredJobs`。参见 [保存的作业](jobs/stored-jobs.html)。
+在 **提交** 旁边的下拉菜单中选择 **保存** 来保存字段值，以后再用 **从已保存项加载** 恢复它们。密码字段从不存储。这需要角色选项 `allowStoredJobs`。参见 [保存的作业](jobs/stored-jobs.html)。
 
 ---
 

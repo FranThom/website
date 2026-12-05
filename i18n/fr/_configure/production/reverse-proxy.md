@@ -3,7 +3,7 @@ layout: default
 title: Reverse proxy
 parent: Exploitation en production
 nav_order: 1
-translated_from: 13348b4571edb1aa56a0c0015a9691f81c1d412f
+translated_from: 0d0b1f089a612aa8dcc2ba23d7da81e0a4b65a8c
 ---
 
 # Reverse proxy
@@ -50,8 +50,7 @@ Pour Entra ID ou OIDC, inscrivez l'adresse publique comme URI de redirection, av
 
 ## Servir sous un sous-chemin
 
-`BASE_URL` monte toute l'application sous le sous-chemin ; le proxy doit transférer le chemin **inchangé**.
-Avec `BASE_URL=/ansibleforms` :
+`BASE_URL` monte toute l'application sous le sous-chemin ; le proxy doit transférer le chemin **inchangé**. Avec `BASE_URL=/ansibleforms` :
 
 * l'interface, `/api/v2/...` et l'interface Swagger sont toutes servies sous `/ansibleforms/`
 * le `<base href>` de l'interface est réécrit au démarrage, si bien que les ressources et les appels d'API se résolvent sous le sous-chemin
@@ -65,29 +64,21 @@ La page **Statut** montre l'URL de base en vigueur.
 
 ## Délais, téléversements et sortie en direct
 
-La page des jobs et les compteurs de jobs apprennent les changements via un flux de server-sent events de longue durée,
-[`/api/v2/events`](../api/events.html), maintenu ouvert par navigateur. Le flux envoie des en-têtes qui désactivent la mise en tampon du proxy
-(`X-Accel-Buffering: no`) et une ligne keep-alive toutes les 15 secondes, si bien que le délai de lecture habituel de 60 secondes le garde ouvert ;
-quand un proxy le ferme malgré tout, le navigateur se reconnecte tout seul. La sortie sous un formulaire, juste après un lancement, est
-lue à la place toutes les deux secondes. Le lancement d'un job revient dès que le job est créé, si bien qu'un long playbook ne garde pas
-une requête ouverte.
+La page des jobs et les compteurs de jobs apprennent les changements via un flux de server-sent events de longue durée, [`/api/v2/events`](../api/events.html), maintenu ouvert par navigateur. Le flux envoie des en-têtes qui désactivent la mise en tampon du proxy (`X-Accel-Buffering: no`) et une ligne keep-alive toutes les 15 secondes, si bien que le délai de lecture habituel de 60 secondes le garde ouvert ; quand un proxy le ferme malgré tout, le navigateur se reconnecte tout seul. La sortie sous un formulaire, juste après un lancement, est lue à la place toutes les deux secondes. Le lancement d'un job revient dès que le job est créé, si bien qu'un long playbook ne garde pas une requête ouverte.
 
 Les requêtes qui peuvent durer longtemps sont :
 
-* **la sauvegarde et la restauration** depuis la page **Sauvegardes**, qui attendent la fin de la commande de dump ou de restauration, jusqu'à
-  [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) (3600 par défaut)
+* **la sauvegarde et la restauration** depuis la page **Sauvegardes**, qui attendent la fin de la commande de dump ou de restauration, jusqu'à [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) (3600 par défaut)
 * **les gros téléversements** via un champ fichier, qui transmettent tout le fichier en une seule requête
 * **les messages de chat**, quand l'[assistant de chat](../chat/) est activé, qui attendent la réponse du fournisseur du modèle
 
-Les proxies expirent souvent au bout de 60 secondes et plafonnent les corps de requête (Nginx accepte 1 Mo par défaut). Augmentez les deux pour
-les routes d'AnsibleForms, comme dans les exemples ci-dessous.
+Les proxies expirent souvent au bout de 60 secondes et plafonnent les corps de requête (Nginx accepte 1 Mo par défaut). Augmentez les deux pour les routes d'AnsibleForms, comme dans les exemples ci-dessous.
 
 ---
 
 ## WebSockets des runners
 
-Depuis la 7.3.0, un [Runner sortant](../rte/modes.html#outbound) contacte l'application et garde un WebSocket ouvert sur
-`<BASE_URL>/api/v2/rte/socket`. Le proxy doit transmettre l'upgrade, sinon le Runner ne se connecte jamais et continue de rappeler :
+Depuis la 7.3.0, un [Runner sortant](../rte/modes.html#outbound) contacte l'application et garde un WebSocket ouvert sur `<BASE_URL>/api/v2/rte/socket`. Le proxy doit transmettre l'upgrade, sinon le Runner ne se connecte jamais et continue de rappeler :
 
 | Proxy | Ce dont le WebSocket a besoin |
 |-------|--------------------------|
@@ -101,9 +92,7 @@ Les deux extrémités envoient un ping toutes les 20 secondes, si bien que le d�
 
 ## Taille des en-têtes de requête
 
-Chaque requête porte le jeton de connexion dans son en-tête `Authorization`, à côté des cookies et des en-têtes qu'ajoute le proxy.
-Le proxy comme l'application plafonnent la taille des en-têtes de requête, et refusent une requête au-delà du plafond avant
-qu'AnsibleForms ne la voie, si bien que rien n'atteint le journal du serveur. Les valeurs par défaut :
+Chaque requête porte le jeton de connexion dans son en-tête `Authorization`, à côté des cookies et des en-têtes qu'ajoute le proxy. Le proxy comme l'application plafonnent la taille des en-têtes de requête, et refusent une requête au-delà du plafond avant qu'AnsibleForms ne la voie, si bien que rien n'atteint le journal du serveur. Les valeurs par défaut :
 
 | Composant | Limite | Défaut | Refusée avec |
 |-----------|-------|---------|--------------|
@@ -113,26 +102,18 @@ qu'AnsibleForms ne la voie, si bien que rien n'atteint le journal du serveur. Le
 | HAProxy | `tune.bufsize` dans la section `global`, tout le bloc d'en-têtes, moins la réserve `tune.maxrewrite` (1024 octets) | 16384 octets : 15360 octets d'en-têtes | 400 |
 | Apache | `LimitRequestFieldSize`, par champ d'en-tête | 8190 octets | 400 |
 
-Jusqu'à la 7.0.3, le jeton de connexion portait tous les groupes d'un utilisateur en authentification unique, et pouvait dépasser ces limites, voir
-[Formulaires et jobs vides après une authentification unique](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
-Depuis la 7.1.0, le jeton reste petit, et les valeurs par défaut suffisent. Quand autre chose fait grossir les en-têtes, comme
-les cookies d'autres applications sur le même domaine ou une passerelle d'authentification unique placée devant, augmentez les limites ensemble :
+Jusqu'à la 7.0.3, le jeton de connexion portait tous les groupes d'un utilisateur en authentification unique, et pouvait dépasser ces limites, voir [Formulaires et jobs vides après une authentification unique](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431). Depuis la 7.1.0, le jeton reste petit, et les valeurs par défaut suffisent. Quand autre chose fait grossir les en-têtes, comme les cookies d'autres applications sur le même domaine ou une passerelle d'authentification unique placée devant, augmentez les limites ensemble :
 
-* AnsibleForms : `MAX_HTTP_HEADER_SIZE=65536`, ou avant la 7.1.0 `NODE_OPTIONS=--max-http-header-size=65536` ; les deux sont
-  lues au démarrage, redémarrez donc l'application après une modification
+* AnsibleForms : `MAX_HTTP_HEADER_SIZE=65536`, ou avant la 7.1.0 `NODE_OPTIONS=--max-http-header-size=65536` ; les deux sont lues au démarrage, redémarrez donc l'application après une modification
 * Nginx : `large_client_header_buffers 4 32k;` dans le bloc `http` ou `server`
-* HAProxy : `tune.bufsize 65536` dans la section `global` ; chaque flux reçoit un tampon de cette taille, HAProxy conseille donc
-  de diminuer le `maxconn` global du même facteur, et HTTP/2 nécessite au moins la valeur par défaut de 16384
+* HAProxy : `tune.bufsize 65536` dans la section `global` ; chaque flux reçoit un tampon de cette taille, HAProxy conseille donc de diminuer le `maxconn` global du même facteur, et HTTP/2 nécessite au moins la valeur par défaut de 16384
 * Apache : `LimitRequestFieldSize 32768` dans la configuration du serveur ou dans l'hôte virtuel
 
 ---
 
 ## Adresses des clients
 
-Derrière un proxy, chaque connexion vient du proxy. Sans [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY),
-la piste d'audit enregistre l'adresse du proxy pour chaque action, et les
-[limites de connexion](../security/hardening.html#sign-in-limits-and-passwords) par adresse comptent tous les clients comme une seule adresse.
-`TRUST_PROXY` indique quels proxies l'application peut croire quand ils indiquent le client dans `X-Forwarded-For` :
+Derrière un proxy, chaque connexion vient du proxy. Sans [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY), la piste d'audit enregistre l'adresse du proxy pour chaque action, et les [limites de connexion](../security/hardening.html#sign-in-limits-and-passwords) par adresse comptent tous les clients comme une seule adresse. `TRUST_PROXY` indique quels proxies l'application peut croire quand ils indiquent le client dans `X-Forwarded-For` :
 
 | Valeur | Adresse du client |
 |-------|----------------|
@@ -141,23 +122,17 @@ la piste d'audit enregistre l'adresse du proxy pour chaque action, et les
 | Une liste, par ex. `10.0.0.5,172.16.0.0/12` | Fait confiance aux proxies situés à ces adresses et plages CIDR. Les préréglages `loopback`, `linklocal` et `uniquelocal` sont aussi acceptés. |
 | `true` | Fait confiance à chaque saut : l'adresse la plus à gauche de `X-Forwarded-For` est utilisée. |
 
-L'application parcourt `X-Forwarded-For` depuis la droite, saute les proxies de confiance, et prend la première adresse qui n'en
-fait pas partie. Utilisez le nombre exact de proxies, ou leurs adresses :
+L'application parcourt `X-Forwarded-For` depuis la droite, saute les proxies de confiance, et prend la première adresse qui n'en fait pas partie. Utilisez le nombre exact de proxies, ou leurs adresses :
 
-* `X-Forwarded-For` est un simple en-tête de requête que n'importe quel client peut envoyer. Un nombre trop élevé, ou `true`, permet à un
-  client de choisir l'adresse qu'enregistre la piste d'audit. `true` n'est sûr que lorsque l'application n'est joignable qu'à travers
-  le proxy, et le serveur journalise un avertissement `[SECURITY]` au démarrage quand il est défini.
-* Le proxy doit ajouter l'adresse depuis laquelle il a reçu la connexion, comme le font les exemples ci-dessous
-  (`$proxy_add_x_forwarded_for` dans Nginx ; Traefik et Apache `mod_proxy` l'ajoutent par défaut).
-* Une valeur invalide est refusée sur la page de paramètres ; définie dans l'environnement, elle est journalisée comme une erreur au démarrage et
-  aucun proxy n'est considéré de confiance. Une modification enregistrée sur la page de paramètres s'applique sans redémarrage.
+* `X-Forwarded-For` est un simple en-tête de requête que n'importe quel client peut envoyer. Un nombre trop élevé, ou `true`, permet à un client de choisir l'adresse qu'enregistre la piste d'audit. `true` n'est sûr que lorsque l'application n'est joignable qu'à travers le proxy, et le serveur journalise un avertissement `[SECURITY]` au démarrage quand il est défini.
+* Le proxy doit ajouter l'adresse depuis laquelle il a reçu la connexion, comme le font les exemples ci-dessous (`$proxy_add_x_forwarded_for` dans Nginx ; Traefik et Apache `mod_proxy` l'ajoutent par défaut).
+* Une valeur invalide est refusée sur la page de paramètres ; définie dans l'environnement, elle est journalisée comme une erreur au démarrage et aucun proxy n'est considéré de confiance. Une modification enregistrée sur la page de paramètres s'applique sans redémarrage.
 
 ---
 
 ## Exemples
 
-Chaque exemple publie AnsibleForms à `https://forms.example.com/ansibleforms/`, avec TLS terminé par le proxy et
-l'application tournant avec `HTTPS=0`, `PORT=8000`, `BASE_URL=/ansibleforms` et `TRUST_PROXY=1` :
+Chaque exemple publie AnsibleForms à `https://forms.example.com/ansibleforms/`, avec TLS terminé par le proxy et l'application tournant avec `HTTPS=0`, `PORT=8000`, `BASE_URL=/ansibleforms` et `TRUST_PROXY=1` :
 
 <div class="af-tabs" data-tab-group="proxy">
 <div class="af-tab-list" role="tablist">
@@ -260,5 +235,4 @@ Sans sous-chemin, faites pointer `/` vers `http://10.0.0.20:8000/` et laissez `B
 </div>
 </div>
 
-Pour garder chiffré le saut entre le proxy et l'application, exécutez l'application avec `HTTPS=1`, pointez le proxy vers
-`https://`, et donnez à l'application un certificat auquel le proxy fait confiance, voir [HTTPS](../security/https.html).
+Pour garder chiffré le saut entre le proxy et l'application, exécutez l'application avec `HTTPS=1`, pointez le proxy vers `https://`, et donnez à l'application un certificat auquel le proxy fait confiance, voir [HTTPS](../security/https.html).

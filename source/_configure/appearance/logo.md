@@ -19,5 +19,4 @@ Your own logo in the header
 | Largest file | 900 KB |
 | Size in the header | At most 200 × 33 px, its proportions kept |
 
-Pick a file under **New logo** to preview it, then click **Upload**. **Current logo** shows the logo in use and the size
-the header shows it at. **Remove custom logo** brings back the default logo, which follows the theme.
+Pick a file under **New logo** to preview it, then click **Upload**. **Current logo** shows the logo in use and the size the header shows it at. **Remove custom logo** brings back the default logo, which follows the theme.

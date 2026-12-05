@@ -3,7 +3,7 @@ layout: default
 title: "La página de una credencial"
 parent: Credenciales
 nav_order: 3
-translated_from: 131e4170dbd8383291c1d849a7659eab851ae162
+translated_from: 7e251c0b3ab677a0041bf7d12978a9a6d8c3634a
 ---
 
 # La página de una credencial
@@ -22,14 +22,9 @@ La página de una credencial muestra los pasos de su diálogo como pestañas, m�
 | Almacén | Base de datos o Almacén de secretos, y el almacén y la referencia. No para CyberArk ni HashiCorp Vault. |
 | Usado por | Todo lo que nombra esta credencial: almacenes de secretos, canales de notificación, repositorios, directorios LDAP, proveedores SSO, runners, [bases de datos](../databases.html) (desde la 7.5.0), [registros](../registries.html) (desde la 7.9.0), el asistente de chat, formularios y los workflows del diseñador. Una fila lo abre. |
 
-La contraseña se escribe en la pestaña **Acceso** y nunca se vuelve a mostrar una vez guardada: si se deja vacía, se mantiene la guardada. Lo mismo
-vale para la clave de cliente de una credencial CyberArk y, desde la 7.6.0, para la clave privada y la frase de contraseña de una credencial SSH.
+La contraseña se escribe en la pestaña **Acceso** y nunca se vuelve a mostrar una vez guardada: si se deja vacía, se mantiene la guardada. Lo mismo vale para la clave de cliente de una credencial CyberArk y, desde la 7.6.0, para la clave privada y la frase de contraseña de una credencial SSH.
 
-Desde la 7.6.0 eso solo vale mientras la opción de inicio de sesión no cambia. Si cambia (una SSH de **Clave privada** a **Contraseña** y al
-revés, una SMTP de **Sin inicio de sesión** a **Inicio de sesión**, una Entra ID de **Certificado** a **Secreto** y al revés, un **Token** a una
-**Contraseña** y al revés), nada guardado le sirve: el nuevo secreto que pide es obligatorio, y **Guardar** lo pide. Una credencial SSH que pasa
-a **Contraseña** elimina su clave privada y su frase de contraseña guardadas al pulsar **Guardar**, como dice la pestaña bajo la opción. Con
-**Escribir en una clave** en la pestaña **Almacén**, solo se ofrecen las opciones con contraseña, consulta [Cómo inicia sesión una credencial](types.html#how-a-credential-signs-in).
+Desde la 7.6.0 eso solo vale mientras la opción de inicio de sesión no cambia. Si cambia (una SSH de **Clave privada** a **Contraseña** y al revés, una SMTP de **Sin inicio de sesión** a **Inicio de sesión**, una Entra ID de **Certificado** a **Secreto** y al revés, un **Token** a una **Contraseña** y al revés), nada guardado le sirve: el nuevo secreto que pide es obligatorio, y **Guardar** lo pide. Una credencial SSH que pasa a **Contraseña** elimina su clave privada y su frase de contraseña guardadas al pulsar **Guardar**, como dice la pestaña bajo la opción. Con **Escribir en una clave** en la pestaña **Almacén**, solo se ofrecen las opciones con contraseña, consulta [Cómo inicia sesión una credencial](types.html#how-a-credential-signs-in).
 
 Arriba a la derecha están **Probar conexión** (solo credenciales de base de datos), **Eliminar** y **Guardar**.
 

@@ -3,7 +3,7 @@ layout: default
 title: Webhook
 parent: Kanały powiadomień
 nav_order: 4
-translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
+translated_from: 20b9fa8d101e7c1b031925b9853855490f687884
 ---
 
 # Webhook
@@ -12,8 +12,7 @@ translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
 Żądanie JSON do dowolnego endpointu HTTP
 {: .fs-6 .fw-300 }
 
-Kanał webhook wysyła żądanie JSON do dowolnego endpointu HTTP. Jego krok **Endpoint** mówi dokąd i jak, a krok
-**Poświadczenia** zawiera **Token bearer**:
+Kanał webhook wysyła żądanie JSON do dowolnego endpointu HTTP. Jego krok **Endpoint** mówi dokąd i jak, a krok **Poświadczenia** zawiera **Token bearer**:
 
 | Pole | Znaczenie |
 |---|---|
@@ -23,8 +22,7 @@ Kanał webhook wysyła żądanie JSON do dowolnego endpointu HTTP. Jego krok **E
 | Sprawdzaj certyfikat TLS | Domyślnie włączone; wyłącz tylko dla endpointu z certyfikatem samopodpisanym. |
 
 {% raw %}
-Jego krok **Treść** zawiera **Nagłówki**, czyli dodatkowe nagłówki jako obiekt JSON, np. `{ "X-Source": "ansibleforms" }`, oraz
-**Treść**, czyli szablon JSON ciała żądania. Wypełniane są te symbole zastępcze:
+Jego krok **Treść** zawiera **Nagłówki**, czyli dodatkowe nagłówki jako obiekt JSON, np. `{ "X-Source": "ansibleforms" }`, oraz **Treść**, czyli szablon JSON ciała żądania. Wypełniane są te symbole zastępcze:
 
 | Symbol zastępczy | Wartość |
 |---|---|
@@ -38,8 +36,7 @@ Jego krok **Treść** zawiera **Nagłówki**, czyli dodatkowe nagłówki jako ob
 | `{{user}}` | Użytkownik, który uruchomił zadanie |
 | `{{link}}` | Link do zadania |
 
-Symbol zastępczy, który jest całym ciągiem JSON (`"{{text}}"`), jest zastępowany wartością jako JSON; wewnątrz dłuższego ciągu jego
-tekst jest escapowany dla JSON. Nieznany symbol zastępczy zostaje tak, jak go zapisano. Pusta treść wysyła ten szablon:
+Symbol zastępczy, który jest całym ciągiem JSON (`"{{text}}"`), jest zastępowany wartością jako JSON; wewnątrz dłuższego ciągu jego tekst jest escapowany dla JSON. Nieznany symbol zastępczy zostaje tak, jak go zapisano. Pusta treść wysyła ten szablon:
 
 ```json
 {

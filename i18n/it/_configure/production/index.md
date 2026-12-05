@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
+translated_from: d923db975c9b3889befd2d3386dc7cd95042c1ac
 ---
 
 # In produzione
@@ -21,9 +21,7 @@ Pubblica, fai il backup e monitora un'istanza da cui dipendono delle persone
 
 ## Prima di andare in produzione
 
-I valori predefiniti mettono in funzione un'istanza in fretta, ma molti di essi servono solo per una prima occhiata. AnsibleForms
-registra un avviso `[SECURITY]` all'avvio quando `ENCRYPTION_SECRET` o `ACCESS_TOKEN_SECRET` non sono impostate, e la
-pagina **Stato** riporta i backup, le impostazioni di conservazione e il sanitizer delle espressioni.
+I valori predefiniti mettono in funzione un'istanza in fretta, ma molti di essi servono solo per una prima occhiata. AnsibleForms registra un avviso `[SECURITY]` all'avvio quando `ENCRYPTION_SECRET` o `ACCESS_TOKEN_SECRET` non sono impostate, e la pagina **Stato** riporta i backup, le impostazioni di conservazione e il sanitizer delle espressioni.
 
 ---
 
@@ -55,5 +53,5 @@ Ogni argomento ha una pagina propria; la messa in sicurezza dell'istanza è trat
 | [Reverse proxy](reverse-proxy.html) | Pubblicare AnsibleForms dietro Nginx, Traefik o Apache, alla radice o sotto un sottopercorso |
 | [Backup](backups.html) | Backup notturni, cosa contengono, ripristini, e cos'altro conservare |
 | [Log](logs.html) | File di log, syslog, la traccia di audit, e la conservazione dei job e delle voci di audit |
-| [Scalabilità](scaling.html) | Più nodi dell'app con un worker; l'RTE ha una sezione propria, [Ambienti di esecuzione](../rte/) |
+| [Scalabilità](scaling.html) | Più nodi dell'app con un worker; il runner ha una sezione propria, [Runner AnsibleForms](../rte/runner/) |
 | [Monitoraggio](monitoring.html) | Probe di salute, metriche Prometheus e la pagina Stato |

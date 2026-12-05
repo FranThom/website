@@ -3,7 +3,7 @@ layout: default
 title: Autorisations
 parent: Votre profil
 nav_order: 4
-translated_from: 08770187a1159539d1d450cf7dddf80c6943cfed
+translated_from: 4b4c3615347ecd60a833486e25a20b81cae729d8
 ---
 
 # Autorisations
@@ -24,9 +24,6 @@ Les options de rôle sont regroupées en onglets, chacun avec le nombre de ses o
 | **Paramètres** | Les pages de paramètres, les journaux, le journal d'audit et les sauvegardes |
 | **Autres** | Une option définie à la main dans un rôle et qui ne figure dans aucun autre onglet ; toujours le dernier onglet |
 
-Les autres onglets sont classés par ordre alphabétique. Chaque onglet est un tableau avec les colonnes **Paramètre** (l'option), **Description**
-(ce qu'elle fait) et **Votre accès** : **Autorisé** ou **Non autorisé**. Une option qui s'applique à cause d'une autre l'indique
-sous sa description : **Inclus dans** une option dont vous disposez l'active, et **Nécessite** une option qui vous manque la laisse désactivée.
+Les autres onglets sont classés par ordre alphabétique. Chaque onglet est un tableau avec les colonnes **Paramètre** (l'option), **Description** (ce qu'elle fait) et **Votre accès** : **Autorisé** ou **Non autorisé**. Une option qui s'applique à cause d'une autre l'indique sous sa description : **Inclus dans** une option dont vous disposez l'active, et **Nécessite** une option qui vous manque la laisse désactivée.
 
-Les options proviennent des `options` de vos rôles dans `config.yaml` ; la page [Rôles](../config/roles.html) explique comment
-elles se combinent.
+Les options proviennent des `options` de vos rôles ; la page [Rôles](../repositories/roles.html#role-options) explique comment elles se combinent.

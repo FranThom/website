@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 2b822a743098b34a076163694c0b025e02ba166e
+translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
 ---
 
 # Semilla de configuración
@@ -25,12 +25,11 @@ Para administradores que aprovisionan desde git: declara los objetos de administ
 
 ## Qué cubre
 
-Define `CONFIG_SEED_PATH` con un archivo YAML y AnsibleForms lo aplica al arrancar. El archivo declara objetos y ajustes que
-de otro modo solo existen en la base de datos:
+Define `CONFIG_SEED_PATH` con un archivo YAML y AnsibleForms lo aplica al arrancar. El archivo declara objetos y ajustes que de otro modo solo existen en la base de datos:
 
 | Sección            | Qué declara                                                                       |
 |--------------------|-----------------------------------------------------------------------------------|
-| `runners`          | Dónde se ejecutan los trabajos: RTE, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins |
+| `runners`          | Dónde se ejecutan los trabajos: AnsibleForms, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins |
 | `secret_stores`    | Almacenes de secretos (HashiCorp Vault, ...)                                      |
 | `credentials`      | Credenciales                                                                      |
 | `registries`       | Los registros de contenedores de los entornos de ejecución, desde la 7.9.0        |
@@ -55,24 +54,19 @@ de otro modo solo existen en la base de datos:
 | `ssh`              | La clave privada SSH de la aplicación y sus hosts conocidos, desde la 7.8.0       |
 | `awx`              | Obsoleta desde la 7, eliminada en la 8: usa `runners` con `type: awx`             |
 
-El [Ejemplo](example.html) muestra todas las secciones, y [Objetos gestionados](managed-objects.html) hasta qué punto la semilla es
-dueña de lo que declara cada una: la mayoría de las secciones dejan sus objetos en solo lectura en la aplicación, unas pocas solo los crean o los cambian.
+El [Ejemplo](example.html) muestra todas las secciones, y [Objetos gestionados](managed-objects.html) hasta qué punto la semilla es dueña de lo que declara cada una: la mayoría de las secciones dejan sus objetos en solo lectura en la aplicación, unas pocas solo los crean o los cambian.
 
-Una semilla escrita antes de la 7 sigue funcionando: cada elemento de su sección `awx` se aplica como un runner de tipo `awx`, y el log
-avisa en cada aplicación. Mueve esos elementos a `runners` con `type: awx` antes de actualizar a la 8.
+Una semilla escrita antes de la 7 sigue funcionando: cada elemento de su sección `awx` se aplica como un runner de tipo `awx`, y el log avisa en cada aplicación. Mueve esos elementos a `runners` con `type: awx` antes de actualizar a la 8.
 
-La semilla **no** es lo mismo que `config.yaml` (`CONFIG_PATH`), la configuración base de las categorías, los roles y las constantes. Un
-repositorio puede contenerlos en su lugar, y ese repositorio es uno de los objetos que declara la semilla, así que la semilla no puede estar dentro de él.
+La semilla **no** contiene los roles, ni las categorías ni las constantes: los contiene un repositorio como [configuración en git](../repositories/config-as-code.html), y si no la configuración base (`CONFIG_PATH`) y sus carpetas locales. Ese repositorio es uno de los objetos que declara la semilla, así que la semilla no puede estar dentro de él.
 
-El primer admin sigue viniendo de `ADMIN_USERNAME` / `ADMIN_PASSWORD`, y los usuarios de LDAP o SSO de su directorio al iniciar sesión.
-Desde la 7.8.0 las secciones `users` y `groups` pueden añadir usuarios y grupos locales, y bloquear a un usuario de directorio antes de que inicie sesión.
+El primer admin sigue viniendo de `ADMIN_USERNAME` / `ADMIN_PASSWORD`, y los usuarios de LDAP o SSO de su directorio al iniciar sesión. Desde la 7.8.0 las secciones `users` y `groups` pueden añadir usuarios y grupos locales, y bloquear a un usuario de directorio antes de que inicie sesión.
 
 ---
 
 ## Secciones renombradas
 
-Desde la 7.8.0 cuatro secciones se llaman como las claves bajo las que un [repositorio git](../repositories/) guarda los mismos objetos,
-sin `controller_` (`sso:` para `controller_sso:`):
+Desde la 7.8.0 cuatro secciones se llaman como las claves bajo las que un [repositorio git](../repositories/) guarda los mismos objetos, sin `controller_` (`sso:` para `controller_sso:`):
 
 | Antes de la 7.8.0         | Desde la 7.8.0     |
 |---------------------------|--------------------|
@@ -81,9 +75,7 @@ sin `controller_` (`sso:` para `controller_sso:`):
 | `notification_channels:`  | `notifications:`   |
 | `chat:`                   | `chat_assistant:`  |
 
-Sus elementos no cambian. Los nombres antiguos se siguen leyendo, obsoletos desde la 7.8.0 y eliminados en la 8: cada uno que se aplica
-registra un aviso en el log del servidor, con el nombre nuevo. Una semilla que da una sección con sus dos nombres se rechaza. Renómbralas
-en el archivo antes de actualizar a la 8.
+Sus elementos no cambian. Los nombres antiguos se siguen leyendo, obsoletos desde la 7.8.0 y eliminados en la 8: cada uno que se aplica registra un aviso en el log del servidor, con el nombre nuevo. Una semilla que da una sección con sus dos nombres se rechaza. Renómbralas en el archivo antes de actualizar a la 8.
 
 ---
 

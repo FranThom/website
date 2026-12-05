@@ -3,7 +3,7 @@ layout: default
 title: REST API
 parent: Wyrażenia
 nav_order: 3
-translated_from: e4ceac62125b53a88d479bf7f2a0e7230edce2b2
+translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
 ---
 
 # REST API
@@ -144,15 +144,11 @@ fn.fnRestAdvanced(
 
 ## Certyfikaty i limity czasu
 
-Od wersji 7.3.0 każda pomocnicza funkcja REST (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) sprawdza certyfikat
-TLS punktu końcowego i przestaje czekać po określonym czasie:
+Od wersji 7.3.0 każda pomocnicza funkcja REST (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) sprawdza certyfikat TLS punktu końcowego i przestaje czekać po określonym czasie:
 
 | Ustawienie | Co zmienia |
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` pomija sprawdzanie certyfikatu. Do wersji 7.2.0 nigdy nie był sprawdzany; zostaw `0` i zamiast tego zaufaj prywatnemu CA przez `NODE_EXTRA_CA_CERTS` |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | Jak długo wywołanie czeka na odpowiedź, domyślnie 60 sekund; punkt końcowy, który nigdy nie odpowiada, powoduje wtedy błąd pola zamiast jego zawieszenia |
 
-Od wersji 7.3.0 pole, którego punkt końcowy ma certyfikat samopodpisany, kończy się błędem certyfikatu, dopóki nie ustawisz jednego z tych dwóch ustawień.
-[Wywołania REST i jq](../customization/security.html#rest-calls-and-jq) opisuje oba oraz to, jak jednocześnie zaufać prywatnemu CA dla wszystkich wywołań REST.
-[`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) nie jest pomocniczą funkcją REST: ignoruje oba ustawienia, zawsze sprawdza
-certyfikat i czeka najwyżej 30 sekund.
+Od wersji 7.3.0 pole, którego punkt końcowy ma certyfikat samopodpisany, kończy się błędem certyfikatu, dopóki nie ustawisz jednego z tych dwóch ustawień. [Wywołania REST i jq](../customization/security.html#rest-calls-and-jq) opisuje oba oraz to, jak jednocześnie zaufać prywatnemu CA dla wszystkich wywołań REST. [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) nie jest pomocniczą funkcją REST: ignoruje oba ustawienia, zawsze sprawdza certyfikat i czeka najwyżej 30 sekund.

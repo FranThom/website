@@ -3,7 +3,7 @@ layout: default
 title: Segnaposto
 parent: Espressioni
 nav_order: 0.5
-translated_from: 5544c0ca0fe71364116c2f176fa945cced931f96
+translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
 ---
 
 # Segnaposto
@@ -21,9 +21,7 @@ Fare riferimento a un altro campo, a una costante o all'utente corrente con `$(.
 
 Un segnaposto è un riferimento scritto come `$(reference)`. Viene sostituito da un valore prima che il testo che lo contiene venga usato.
 
-I segnaposto funzionano in `expression`, `query` e `default` di un campo (valutato con `evalDefault`), e in `label`,
-`help` e `placeholder`. Un campo che contiene un segnaposto dipende dal campo che nomina: attende finché quel campo ha un
-valore, e viene valutato di nuovo ogni volta che quel valore cambia. È così che si costruiscono i menu a tendina a cascata.
+I segnaposto funzionano in `expression`, `query` e `default` di un campo (valutato con `evalDefault`), e in `label`, `help` e `placeholder`. Un campo che contiene un segnaposto dipende dal campo che nomina: attende finché quel campo ha un valore, e viene valutato di nuovo ogni volta che quel valore cambia. È così che si costruiscono i menu a tendina a cascata.
 
 ```yaml
 - name: city
@@ -44,7 +42,7 @@ Un segnaposto nomina un campo del modulo, oppure uno di questi, che ogni modulo 
 | Riferimento | Cosa contiene |
 |---|---|
 | `$(field)` | il valore di un altro campo del modulo |
-| `$(name)`, una costante | una [costante](../config/constants.html) di `config.yaml`, o un valore dai `varsFiles` del modulo |
+| `$(name)`, una costante | una [costante](../repositories/constants.html), o un valore dai `varsFiles` del modulo |
 | `$(__user__)` | l'utente che ha effettuato l'accesso: `username`, `type`, `groups`, `roles` |
 | `$(__repository__)` | il repository da cui viene letto il modulo (dalla 7.8.0): il suo `name`, e il suo `path`, la sua cartella sul server |
 | `$(__parent__.field)` | in un [sottomodulo](../forms/subform.html) (una riga di lista, un passo di wizard), un valore del modulo padre |
@@ -55,11 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Con `__repository__` un modulo legge un file tenuto nel suo repository senza indicare il repository né la sua cartella. I suoi
-[sottomoduli](../forms/subform.html) (righe di una lista, passi di un wizard) leggono quello del modulo, e un modulo che non si
-trova in nessun repository (la cartella locale dei moduli) legge `name` e `path` vuoti. Un'espressione lato server lo prende dal
-modulo caricato dal server, mai dal browser. `__user__` e `__repository__` sono riservati: nessun campo di un modulo può avere
-questi nomi.
+Con `__repository__` un modulo legge un file tenuto nel suo repository senza indicare il repository né la sua cartella. I suoi [sottomoduli](../forms/subform.html) (righe di una lista, passi di un wizard) leggono quello del modulo, e un modulo che non si trova in nessun repository (la cartella locale dei moduli) legge `name` e `path` vuoti. Un'espressione lato server lo prende dal modulo caricato dal server, mai dal browser. `__user__` e `__repository__` sono riservati: nessun campo di un modulo può avere questi nomi.
 
 ---
 
@@ -108,17 +102,13 @@ Il modo in cui un valore viene scritto nel testo dipende da dove si trova il seg
 | un'espressione, dentro una stringa più lunga | `'$(dir)/vars'` | il testo, con l'escape per quella stringa |
 | una query, un'etichetta, un testo di aiuto | `where city='$(city)'` | il testo |
 
-Un campo i cui segnaposto non possono ancora essere risolti tutti non viene valutato; con `ignoreIncomplete: true` un valore mancante viene
-invece scritto come `undefined`.
+Un campo i cui segnaposto non possono ancora essere risolti tutti non viene valutato; con `ignoreIncomplete: true` un valore mancante viene invece scritto come `undefined`.
 
 ### Backtick e `${` in un valore
 
-Dalla 7.3.0 il valore di un campo non può essere eseguito come codice quando il server lo scrive in un'espressione (espressioni remote, validazione
-all'avvio, MCP e chat). Un backtick o `${` nel valore viene scritto come escape unicode (`\u0060`, `\u0024{`), così resta
-testo anche dentro un template literal. Le espressioni lato server rifiutano del tutto i template literal; per quelli usa `runLocal`.
+Dalla 7.3.0 il valore di un campo non può essere eseguito come codice quando il server lo scrive in un'espressione (espressioni remote, validazione all'avvio, MCP e chat). Un backtick o `${` nel valore viene scritto come escape unicode (`\u0060`, `\u0024{`), così resta testo anche dentro un template literal. Le espressioni lato server rifiutano del tutto i template literal; per quelli usa `runLocal`.
 
-Un'espressione `runLocal` valutata nel browser inserisce il valore come indicato nella tabella sopra, senza quell'escape, quindi lì non mettere
-un segnaposto dentro un template literal.
+Un'espressione `runLocal` valutata nel browser inserisce il valore come indicato nella tabella sopra, senza quell'escape, quindi lì non mettere un segnaposto dentro un template literal.
 
 ---
 

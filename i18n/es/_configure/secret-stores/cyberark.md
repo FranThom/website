@@ -3,7 +3,7 @@ layout: default
 title: CyberArk
 parent: Almacenes de secretos
 nav_order: 2
-translated_from: 2c82742312515c87bc1c83fea368929c0a32bfb3
+translated_from: a3d8c833d408cd7e7f9e3bc97eb224616408e3ce
 ---
 
 # CyberArk
@@ -44,20 +44,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- Claves permitidas: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`,
-  `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
-- `Query=` pasa el resto de la referencia como una consulta nativa del CCP, con `QueryFormat=Exact`
-  salvo que indiques otro.
+- Claves permitidas: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`, `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
+- `Query=` pasa el resto de la referencia como una consulta nativa del CCP, con `QueryFormat=Exact` salvo que indiques otro.
 - Un `AppID` en la referencia se ignora: siempre se usa el AppID del almacén.
-- La contraseña de la cuenta (`Content`) pasa a ser la contraseña; `UserName`, `Address`, `Port` y
-  `Database` rellenan el usuario, el host, el puerto y el nombre de la base de datos.
+- La contraseña de la cuenta (`Content`) pasa a ser la contraseña; `UserName`, `Address`, `Port` y `Database` rellenan el usuario, el host, el puerto y el nombre de la base de datos.
 
 ---
 
 ## Escribir credenciales
 
-Desde 7.6.0, el usuario y la contraseña de una credencial se pueden escribir en CyberArk al **Guardar** (ver [Escribir credenciales](./#writing-credentials)).
-El CCP solo lee, así que AnsibleForms escribe a través de la API REST del PVWA, con una credencial propia.
+Desde 7.6.0, el usuario y la contraseña de una credencial se pueden escribir en CyberArk al **Guardar** (ver [Escribir credenciales](./#writing-credentials)). El CCP solo lee, así que AnsibleForms escribe a través de la API REST del PVWA, con una credencial propia.
 
 Activa **Permitir la escritura** en las **Opciones** del almacén y rellena:
 

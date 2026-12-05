@@ -22,15 +22,11 @@ How AnsibleForms authenticates depends on the form of the **Uri**.
 
 ### HTTPS with a token
 
-For a private HTTPS remote, pick a **Credential** with a personal access token or a password, its user optional. From 7.6.0 a Git
-credential signing in with a **Token** has no user: git then sends the user `oauth2`, which GitHub, GitLab and Azure DevOps accept.
+For a private HTTPS remote, pick a **Credential** with a personal access token or a password, its user optional. From 7.6.0 a Git credential signing in with a **Token** has no user: git then sends the user `oauth2`, which GitHub, GitLab and Azure DevOps accept.
 
-From 7.3.0 git signs in through `GIT_ASKPASS`: the user and token go to each git command that talks to the server, never into
-the URL, so they are not kept in the clone's `.git/config` and a changed token is used on the next pull or push. The token needs
-read access to pull, and write access to push. A public remote needs no credential.
+From 7.3.0 git signs in through `GIT_ASKPASS`: the user and token go to each git command that talks to the server, never into the URL, so they are not kept in the clone's `.git/config` and a changed token is used on the next pull or push. The token needs read access to pull, and write access to push. A public remote needs no credential.
 
-Up to 7.2.0 both were inserted into the URL, as `https://<user>:<token>@git.example.com/team/forms.git`. A clone made then keeps
-that URL until its next pull or push, which sets its remote back to the repository's own **Uri**.
+Up to 7.2.0 both were inserted into the URL, as `https://<user>:<token>@git.example.com/team/forms.git`. A clone made then keeps that URL until its next pull or push, which sets its remote back to the repository's own **Uri**.
 
 ### SSH with the generated key
 
@@ -40,12 +36,9 @@ For an SSH remote, AnsibleForms authenticates with its own key pair, which it ge
 2. Add it on the git server, as a deploy key of the repository (with write access if you push), or to a user with access.
 3. Add the repository with an SSH **Uri**, for example `git@git.example.com:team/forms.git`, and pick no credential.
 
-The key pair lives in `.ssh/id_rsa` under [`HOME_PATH`](../customization/paths.html#env_HOME_PATH), so keep that folder on
-persistent storage, or the key changes when the container is recreated.
+The key pair lives in `.ssh/id_rsa` under [`HOME_PATH`](../customization/paths.html#env_HOME_PATH), so keep that folder on persistent storage, or the key changes when the container is recreated.
 
-On a clone with a `user@host:path` Uri, AnsibleForms first runs `ssh-keyscan` on the host and adds its key to the
-known hosts. For other remotes, add the host on the **Known hosts** tab of **Settings > Connections > SSH** before the
-first clone.
+On a clone with a `user@host:path` Uri, AnsibleForms first runs `ssh-keyscan` on the host and adds its key to the known hosts. For other remotes, add the host on the **Known hosts** tab of **Settings > Connections > SSH** before the first clone.
 
 ### Custom git commands
 

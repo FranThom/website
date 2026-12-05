@@ -27,8 +27,7 @@ In addition to the [fields every store has](./#adding-a-store), a HashiCorp Vaul
 | KV version | `2` (default) or `1`. |
 | Default mount | Used for a reference without a slash, e.g. `myapp` becomes `secret/data/myapp`. |
 
-The secret reference is the path, e.g. `secret/myapp/prod`. For KV v2 the `/data/` segment
-is inserted when you leave it out.
+The secret reference is the path, e.g. `secret/myapp/prod`. For KV v2 the `/data/` segment is inserted when you leave it out.
 
 ---
 
@@ -43,8 +42,7 @@ Switch on **Allow writing** in the store's **Options**, and set where it may wri
 | Allow writing | Lets a credential write its user and password to this store on **Save**. Off by default. |
 | Write prefix | The path credentials are written at or below, e.g. `secret/ansibleforms`. A mount alone, e.g. `secret`, allows the whole mount. Required with writing on. |
 
-The secret is written as `username` and `password`, to KV v2 or v1 as the store's **KV version** says. The token needs the read, create and
-update capabilities below the prefix; read checks whether a secret is already there. For KV v2 and the prefix `secret/ansibleforms`:
+The secret is written as `username` and `password`, to KV v2 or v1 as the store's **KV version** says. The token needs the read, create and update capabilities below the prefix; read checks whether a secret is already there. For KV v2 and the prefix `secret/ansibleforms`:
 
 ```hcl
 path "secret/data/ansibleforms/*" {
@@ -58,9 +56,7 @@ A dynamic secrets engine's path, e.g. `database/creds/readonly`, is never writte
 
 ## Dynamic database credentials
 
-A reference of the form `<mount>/creds/<role>`, e.g. `database/creds/readonly`, reads from a
-dynamic secrets engine such as Vault's database engine. Vault then creates a new database
-account for each read, valid for the duration of the lease.
+A reference of the form `<mount>/creds/<role>`, e.g. `database/creds/readonly`, reads from a dynamic secrets engine such as Vault's database engine. Vault then creates a new database account for each read, valid for the duration of the lease.
 
 - An account is reused for 80% of its lease, not the cache time; with cache `0`, every query reads a new one.
 - Vault returns only a user and password: put the rest of the connection in the credential row.

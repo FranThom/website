@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 951f0d014ee94f1c1c52883277a003d7eb67a6ec
+translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
 ---
 
 # フォームとジョブ
@@ -85,8 +85,7 @@ Ansible プレイブックをリアルタイムで実行し、出力をその場
 
 ## マルチステップ
 
-マルチステップのジョブで、各ステップの出力がメインのジョブの下に表示されます。マルチステップフォームは 7 以降非推奨です。代わりに
-[ワークフロー](../workflows/) でプレイブック、テンプレート、承認をつなげます。
+マルチステップのジョブで、各ステップの出力がメインのジョブの下に表示されます。マルチステップフォームは 7 以降非推奨です。代わりに [ワークフロー](../workflows/) でプレイブック、テンプレート、承認をつなげます。
 
 ![マルチステップフォーム](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ Ansible プレイブックをリアルタイムで実行し、出力をその場
 
 ## スケジュール
 
-フォームを特定の時刻や間隔で実行するようにスケジュールします。 [cron の例](../faq.html#which-cron-expressions-can-i-use) では、よく使う
-式と、スケジュールがどのタイムゾーンで実行されるかを説明しています。
+フォームを特定の時刻や間隔で実行するようにスケジュールします。 [cron の例](../faq.html#which-cron-expressions-can-i-use) では、よく使う式と、スケジュールがどのタイムゾーンで実行されるかを説明しています。
 
 ![スケジュール](../assets/screenshots/schedules.jpg)

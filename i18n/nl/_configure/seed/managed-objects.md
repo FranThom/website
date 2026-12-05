@@ -3,7 +3,7 @@ layout: default
 title: Beheerde objecten
 parent: Configuratie-seed
 nav_order: 2
-translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
+translated_from: 6de03eec51f16822853d5206fedd427de9ac6c2c
 ---
 
 # Beheerde objecten
@@ -51,29 +51,23 @@ Referenties kunnen ook een [secret store](../secret-stores) gebruiken (`secret_s
 
 ## Beheerde objecten
 
-Een object van de lijstsecties (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
-`notifications` en `labels`) of van een sectie van één rij dat uit de seed komt, wordt gemarkeerd als **beheerd**:
+Een object van de lijstsecties (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` en `labels`) of van een sectie van één rij dat uit de seed komt, wordt gemarkeerd als **beheerd**:
 
 - Het wordt bij **elke** start afgedwongen, zodat het bestand leidend blijft.
-- Het is alleen-lezen: de API antwoordt met **403**, de interface schakelt Bewerken en Verwijderen uit, en de eigen pagina zegt dat het uit het
-  configuratie-seedbestand komt en alleen-lezen is.
+- Het is alleen-lezen: de API antwoordt met **403**, de interface schakelt Bewerken en Verwijderen uit, en de eigen pagina zegt dat het uit het configuratie-seedbestand komt en alleen-lezen is.
 - Alleen de seed kan de markering zetten of wissen.
 
-Objecten die met de hand zijn aangemaakt, worden **nooit aangeraakt**, tenzij de seed dezelfde naam declareert. Dat record wordt dan **overgenomen**:
-de gedeclareerde velden worden afgedwongen en het wordt alleen-lezen. Overname wordt gelogd als waarschuwing en in het audittrail.
+Objecten die met de hand zijn aangemaakt, worden **nooit aangeraakt**, tenzij de seed dezelfde naam declareert. Dat record wordt dan **overgenomen**: de gedeclareerde velden worden afgedwongen en het wordt alleen-lezen. Overname wordt gelogd als waarschuwing en in het audittrail.
 
 Het toepassen van de seed is idempotent: records die al overeenkomen, blijven ongemoeid, dus een herstart meldt normaal `0 updated`.
 
-Een gedeclareerde repository waarvan de werkboom ontbreekt, wordt bij elke start **opnieuw gekloond**, zodat een mislukte eerste kloon
-opnieuw wordt geprobeerd. De rij *Repositories* van de pagina Status toont elke repository zonder werkboom.
+Een gedeclareerde repository waarvan de werkboom ontbreekt, wordt bij elke start **opnieuw gekloond**, zodat een mislukte eerste kloon opnieuw wordt geprobeerd. De rij *Repositories* van de pagina Status toont elke repository zonder werkboom.
 
-Sinds 7.8.0 kan een [git-repository](../repositories/) dezelfde soorten objecten bevatten. Een object dat een repository bevat, blijft van de
-repository: het item van de seed ervoor wordt niet toegepast, en het serverlog meldt dat. Een repository die de seed declareert, blijft van de seed.
+Sinds 7.8.0 kan een [git-repository](../repositories/) dezelfde soorten objecten bevatten. Een object dat een repository bevat, blijft van de repository: het item van de seed ervoor wordt niet toegepast, en het serverlog meldt dat. Een repository die de seed declareert, blijft van de seed.
 
 ### Een object verwijderen
 
-Een object uit het bestand verwijderen **geeft het vrij**: het record blijft bestaan en wordt weer bewerkbaar. Een hele sectie verwijderen
-doet hetzelfde.
+Een object uit het bestand verwijderen **geeft het vrij**: het record blijft bestaan en wordt weer bewerkbaar. Een hele sectie verwijderen doet hetzelfde.
 
 Voeg `prune: true` toe aan een lijstsectie om de beheerde records te **verwijderen** die het bestand niet meer declareert:
 
@@ -89,11 +83,9 @@ credentials:
 
 ### De seed uitschakelen
 
-Het verwijderen van `CONFIG_SEED_PATH` schakelt de seed uit: de volgende start geeft elk record en veld vrij dat de seed beheerde, zoals een
-toegepaste lege seed zou doen. De records behouden hun waarden en worden weer bewerkbaar, en het serverlog en het auditlogboek melden wat is vrijgegeven.
+Het verwijderen van `CONFIG_SEED_PATH` schakelt de seed uit: de volgende start geeft elk record en veld vrij dat de seed beheerde, zoals een toegepaste lege seed zou doen. De records behouden hun waarden en worden weer bewerkbaar, en het serverlog en het auditlogboek melden wat is vrijgegeven.
 
-Een `CONFIG_SEED_PATH` waarvan het bestand ontbreekt, geeft niets vrij: de server weigert dan te starten, omdat een gekoppeld bestand misschien
-alleen wat laat is.
+Een `CONFIG_SEED_PATH` waarvan het bestand ontbreekt, geeft niets vrij: de server weigert dan te starten, omdat een gekoppeld bestand misschien alleen wat laat is.
 
 ---
 
@@ -106,10 +98,6 @@ De seed is op twee manieren minder strikt eigenaar van de secties die in 7.8.0 z
 | `defaults`, `logo`, `icon`, `name`, `links`, `mcp` | Veld per veld: elk gedeclareerd veld is alleen-lezen op zijn pagina, met een melding, en de API weigert het te wijzigen (403) |
 | `users`, `groups`, `announcements`, `disclaimer`, `ssh` | Bij elke toepassing aangemaakt of gewijzigd, nooit vergrendeld of verwijderd |
 
-Een veld van `defaults`, `logo`, `icon`, `name`, `links` of `mcp` dat de seed niet meer declareert, wordt vrijgegeven, en ze worden allemaal
-vrijgegeven als de seed wordt uitgeschakeld. Een logo of pictogram uit de seed kan in de app niet worden geüpload of verwijderd. Als een repository
-dezelfde pagina bevat, houdt de seed de velden die hij declareert en bevat de repository de andere.
+Een veld van `defaults`, `logo`, `icon`, `name`, `links` of `mcp` dat de seed niet meer declareert, wordt vrijgegeven, en ze worden allemaal vrijgegeven als de seed wordt uitgeschakeld. Een logo of pictogram uit de seed kan in de app niet worden geüpload of verwijderd. Als een repository dezelfde pagina bevat, houdt de seed de velden die hij declareert en bevat de repository de andere.
 
-Een gebruiker, een groep, een aankondiging, een disclaimerversie of de SSH-sleutel en known hosts uit de seed blijven bewerkbaar in de app, en de
-volgende toepassing schrijft de waarden van de seed opnieuw waar ze verschillen. Een item uit het bestand verwijderen laat het in de app staan, en
-`prune` verwijdert er geen van.
+Een gebruiker, een groep, een aankondiging, een disclaimerversie of de SSH-sleutel en known hosts uit de seed blijven bewerkbaar in de app, en de volgende toepassing schrijft de waarden van de seed opnieuw waar ze verschillen. Een item uit het bestand verwijderen laat het in de app staan, en `prune` verwijdert er geen van.

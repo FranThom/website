@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
+translated_from: 132dcc0a641567551257171dbc8b5f85965dafb5
 ---
 
 # Bazy danych
@@ -35,8 +35,7 @@ Dla administratorów: nazwij bazy danych, które odpytują twoje formularze, wyb
 
 ## Jak to działa
 
-Od wersji 7.5.0 **baza danych** jest osobnym połączeniem, dodawanym w **Połączenia > Bazy danych**, między **Magazyny sekretów** a **Runnery**.
-Ma trzy elementy:
+Od wersji 7.5.0 **baza danych** jest osobnym połączeniem, dodawanym w **Połączenia > Bazy danych**, między **Magazyny sekretów** a **Runnery**. Ma trzy elementy:
 
 | Pole | Co to jest |
 |---|---|
@@ -44,9 +43,7 @@ Ma trzy elementy:
 | Opis | Do czego służy |
 | Poświadczenie | Poświadczenie z [Połączenia > Poświadczenia](credentials.html) typu **Baza danych**, którym się łączy |
 
-Poświadczenie przechowuje wszystko o połączeniu, jak dotąd: typ bazy danych (MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB),
-host i port, nazwę bazy danych, TLS oraz użytkownika i hasło, zaszyfrowane lub odczytywane z [magazynu sekretów](secret-stores/).
-Baza danych nie ma własnego adresu ani sekretu, więc baza danych i runner wybierają swoje poświadczenie w ten sam sposób.
+Poświadczenie przechowuje wszystko o połączeniu, jak dotąd: typ bazy danych (MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB), host i port, nazwę bazy danych, TLS oraz użytkownika i hasło, zaszyfrowane lub odczytywane z [magazynu sekretów](secret-stores/). Baza danych nie ma własnego adresu ani sekretu, więc baza danych i runner wybierają swoje poświadczenie w ten sam sposób.
 
 Pole odpytuje bazę danych, wskazując ją w `dbConfig`:
 
@@ -57,8 +54,7 @@ Pole odpytuje bazę danych, wskazując ją w `dbConfig`:
   query: select name from cmdb.city
 ```
 
-Nazwa, która nie jest bazą danych, jest wyszukiwana jako poświadczenie typu baza danych, jak przed 7.5.0, więc starsze formularze działają
-dalej bez zmian (zobacz [Bazy danych w formularzach](databases/in-forms.html)).
+Nazwa, która nie jest bazą danych, jest wyszukiwana jako poświadczenie typu baza danych, jak przed 7.5.0, więc starsze formularze działają dalej bez zmian (zobacz [Bazy danych w formularzach](databases/in-forms.html)).
 
 ---
 
@@ -66,10 +62,7 @@ dalej bez zmian (zobacz [Bazy danych w formularzach](databases/in-forms.html)).
 
 Od wersji 7.9.0 baza danych ma przełącznik **Włączone**, domyślnie włączony: po wyłączeniu zostaje bez zmian, ale żaden formularz jej nie odpytuje.
 
-Wyłącz ją przez **Wyłącz** w menu jej wiersza, od razu, albo przełącznikiem **Włączone** na końcu karty **Szczegóły**, zapisywanym przez
-**Zapisz**. Gdy jest wyłączona, pole, którego `dbConfig` ją wskazuje, kończy się błędem `The database '<name>' is disabled`, tak samo jej
-**Testuj połączenie**. Poświadczenie o tej samej nazwie nie jest podstawiane w jej miejsce. [Config seed](seed/) i wpisy
-`controller_databases:` repozytorium przyjmują `enabled: false` dla wyłączonej.
+Wyłącz ją przez **Wyłącz** w menu jej wiersza, od razu, albo przełącznikiem **Włączone** na końcu karty **Szczegóły**, zapisywanym przez **Zapisz**. Gdy jest wyłączona, pole, którego `dbConfig` ją wskazuje, kończy się błędem `The database '<name>' is disabled`, tak samo jej **Testuj połączenie**. Poświadczenie o tej samej nazwie nie jest podstawiane w jej miejsce. [Config seed](seed/) i wpisy `controller_databases:` repozytorium przyjmują `enabled: false` dla wyłączonej.
 
 ---
 
@@ -77,12 +70,9 @@ Wyłącz ją przez **Wyłącz** w menu jej wiersza, od razu, albo przełączniki
 
 Aktualizacja jednorazowo wypełnia **Połączenia > Bazy danych**, więc twoje formularze działają dalej bez żadnej zmiany.
 
-Tworzy jedną bazę danych dla każdego poświadczenia typu baza danych, z nazwą i opisem poświadczenia, łączącą się tym
-poświadczeniem. Formularz, którego `dbConfig` wskazuje poświadczenie, znajduje teraz bazę danych o tej samej nazwie, która łączy się tym samym
-poświadczeniem: wynik jest taki sam. Poświadczenia zachowują wszystkie swoje pola.
+Tworzy jedną bazę danych dla każdego poświadczenia typu baza danych, z nazwą i opisem poświadczenia, łączącą się tym poświadczeniem. Formularz, którego `dbConfig` wskazuje poświadczenie, znajduje teraz bazę danych o tej samej nazwie, która łączy się tym samym poświadczeniem: wynik jest taki sam. Poświadczenia zachowują wszystkie swoje pola.
 
-Aktualizacja działa tylko raz: baza danych usunięta później nie jest tworzona ponownie, a poświadczenie bazy danych dodane później nie dostaje
-bazy danych, dopóki jej nie dodasz.
+Aktualizacja działa tylko raz: baza danych usunięta później nie jest tworzona ponownie, a poświadczenie bazy danych dodane później nie dostaje bazy danych, dopóki jej nie dodasz.
 
 ---
 
@@ -90,8 +80,7 @@ bazy danych, dopóki jej nie dodasz.
 
 Poświadczenie, którym łączy się baza danych, jest w użyciu, tak jak to, którym loguje się runner.
 
-Nie można go usunąć ani przemianować, dopóki wskazuje je baza danych, a karta **Używane przez** na jego stronie wymienia bazy danych (zobacz
-[Poświadczenia w użyciu](credentials.html#credentials-in-use)). Usunięcie bazy danych pozostawia jej poświadczenie bez zmian.
+Nie można go usunąć ani przemianować, dopóki wskazuje je baza danych, a karta **Używane przez** na jego stronie wymienia bazy danych (zobacz [Poświadczenia w użyciu](credentials.html#credentials-in-use)). Usunięcie bazy danych pozostawia jej poświadczenie bez zmian.
 
 ---
 
@@ -99,11 +88,7 @@ Nie można go usunąć ani przemianować, dopóki wskazuje je baza danych, a kar
 
 Bazy danych podlegają tym samym opcjom roli co poświadczenia, które wskazują.
 
-Lista, strona bazy danych i jej API wymagają opcji roli `showSettings` lub `showConnectionsSettings`, tak jak poświadczenia.
-Tylko admin może sprawić, że baza danych łączy się poświadczeniem, które może wskazać tylko admin, np. takim, które odczytuje hasło z
-magazynu sekretów (zobacz [Kto może zmienić poświadczenie](credentials.html#who-may-change-a-credential)): formularze, które ją odpytują,
-łączyłyby się tym poświadczeniem, a **Testuj połączenie** wysłałoby jego sekret na jego serwer. Inny użytkownik może ponownie zapisać bazę
-danych z poświadczeniem, które już wskazuje.
+Lista, strona bazy danych i jej API wymagają opcji roli `showSettings` lub `showConnectionsSettings`, tak jak poświadczenia. Tylko admin może sprawić, że baza danych łączy się poświadczeniem, które może wskazać tylko admin, np. takim, które odczytuje hasło z magazynu sekretów (zobacz [Kto może zmienić poświadczenie](credentials.html#who-may-change-a-credential)): formularze, które ją odpytują, łączyłyby się tym poświadczeniem, a **Testuj połączenie** wysłałoby jego sekret na jego serwer. Inny użytkownik może ponownie zapisać bazę danych z poświadczeniem, które już wskazuje.
 
 Baza danych zadeklarowana w [config seed](seed/) jest na swojej stronie tylko do odczytu: zmień ją zamiast tego w pliku seed.
 
@@ -113,8 +98,7 @@ Baza danych zadeklarowana w [config seed](seed/) jest na swojej stronie tylko do
 
 Seed deklaruje swoje bazy danych w sekcji `databases:`, po poświadczeniach, które wskazują.
 
-Każdy element ma `name`, `credential` typu baza danych i opcjonalnie `description`. Poświadczenie może pochodzić z sekcji
-`credentials` tego samego seeda albo być utworzone w aplikacji:
+Każdy element ma `name`, `credential` typu baza danych i opcjonalnie `description`. Poświadczenie może pochodzić z sekcji `credentials` tego samego seeda albo być utworzone w aplikacji:
 
 ```yaml
 credentials:

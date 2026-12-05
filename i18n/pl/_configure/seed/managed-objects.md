@@ -3,7 +3,7 @@ layout: default
 title: Obiekty zarządzane
 parent: Config seed
 nav_order: 2
-translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
+translated_from: 6de03eec51f16822853d5206fedd427de9ac6c2c
 ---
 
 # Obiekty zarządzane
@@ -51,29 +51,23 @@ Poświadczenia mogą też używać [magazynu sekretów](../secret-stores) (`secr
 
 ## Obiekty zarządzane
 
-Obiekt sekcji listowych (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
-`notifications` i `labels`) lub sekcji jednowierszowej, który pochodzi z seeda, jest oznaczony jako **zarządzany**:
+Obiekt sekcji listowych (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` i `labels`) lub sekcji jednowierszowej, który pochodzi z seeda, jest oznaczony jako **zarządzany**:
 
 - Jest wymuszany przy **każdym** starcie, więc plik pozostaje źródłem prawdy.
-- Jest tylko do odczytu: API odpowiada **403**, interfejs wyłącza Edytuj i Usuń, a jego własna strona mówi, że pochodzi z pliku config
-  seed i jest tylko do odczytu.
+- Jest tylko do odczytu: API odpowiada **403**, interfejs wyłącza Edytuj i Usuń, a jego własna strona mówi, że pochodzi z pliku config seed i jest tylko do odczytu.
 - Tylko seed może ustawić lub usunąć to oznaczenie.
 
-Obiekty utworzone ręcznie **nigdy nie są ruszane**, chyba że seed deklaruje tę samą nazwę. Taki rekord zostaje wtedy **przejęty**:
-zadeklarowane pola są wymuszane, a rekord staje się tylko do odczytu. Przejęcie jest zapisywane w dzienniku jako ostrzeżenie i w śladzie audytu.
+Obiekty utworzone ręcznie **nigdy nie są ruszane**, chyba że seed deklaruje tę samą nazwę. Taki rekord zostaje wtedy **przejęty**: zadeklarowane pola są wymuszane, a rekord staje się tylko do odczytu. Przejęcie jest zapisywane w dzienniku jako ostrzeżenie i w śladzie audytu.
 
 Stosowanie seeda jest idempotentne: rekordy, które już pasują, zostają bez zmian, więc restart zwykle raportuje `0 updated`.
 
-Zadeklarowane repozytorium, którego kopii roboczej brakuje, jest **klonowane ponownie** przy każdym starcie, więc nieudane pierwsze klonowanie jest
-ponawiane. Wiersz *Repozytoria* na stronie Stan pokazuje każde repozytorium bez kopii roboczej.
+Zadeklarowane repozytorium, którego kopii roboczej brakuje, jest **klonowane ponownie** przy każdym starcie, więc nieudane pierwsze klonowanie jest ponawiane. Wiersz *Repozytoria* na stronie Stan pokazuje każde repozytorium bez kopii roboczej.
 
-Od wersji 7.8.0 [repozytorium git](../repositories/) może przechowywać te same rodzaje obiektów. Obiekt, który przechowuje repozytorium, pozostaje
-obiektem repozytorium: element seeda dla niego nie jest stosowany, a dziennik serwera o tym informuje. Repozytorium zadeklarowane przez seed pozostaje obiektem seeda.
+Od wersji 7.8.0 [repozytorium git](../repositories/) może przechowywać te same rodzaje obiektów. Obiekt, który przechowuje repozytorium, pozostaje obiektem repozytorium: element seeda dla niego nie jest stosowany, a dziennik serwera o tym informuje. Repozytorium zadeklarowane przez seed pozostaje obiektem seeda.
 
 ### Usuwanie obiektu
 
-Usunięcie obiektu z pliku go **zwalnia**: rekord zostaje i znów można go edytować. Usunięcie całej sekcji
-działa tak samo.
+Usunięcie obiektu z pliku go **zwalnia**: rekord zostaje i znów można go edytować. Usunięcie całej sekcji działa tak samo.
 
 Dodaj `prune: true` do sekcji listy, aby **usuwać** zarządzane rekordy, których plik już nie deklaruje:
 
@@ -89,11 +83,9 @@ credentials:
 
 ### Wyłączanie seeda
 
-Usunięcie `CONFIG_SEED_PATH` wyłącza seed: następny start zwalnia każdy rekord i każde pole, którymi seed zarządzał, tak jak zrobiłby to
-zastosowany pusty seed. Rekordy zachowują swoje wartości i znów można je edytować, a dziennik serwera i dziennik audytu podają, co zostało zwolnione.
+Usunięcie `CONFIG_SEED_PATH` wyłącza seed: następny start zwalnia każdy rekord i każde pole, którymi seed zarządzał, tak jak zrobiłby to zastosowany pusty seed. Rekordy zachowują swoje wartości i znów można je edytować, a dziennik serwera i dziennik audytu podają, co zostało zwolnione.
 
-`CONFIG_SEED_PATH`, którego pliku brakuje, niczego nie zwalnia: serwer zamiast tego odmawia startu, bo zamontowany plik może
-po prostu się spóźniać.
+`CONFIG_SEED_PATH`, którego pliku brakuje, niczego nie zwalnia: serwer zamiast tego odmawia startu, bo zamontowany plik może po prostu się spóźniać.
 
 ---
 
@@ -106,10 +98,6 @@ Sekcje dodane w wersji 7.8.0 seed przejmuje mniej ściśle niż obiekty zarządz
 | `defaults`, `logo`, `icon`, `name`, `links`, `mcp` | Pole po polu: każde zadeklarowane pole jest tylko do odczytu na swojej stronie, z informacją, a API odmawia jego zmiany (403) |
 | `users`, `groups`, `announcements`, `disclaimer`, `ssh` | Tworzone lub zmieniane przy każdym zastosowaniu, nigdy nie blokowane ani usuwane |
 
-Pole `defaults`, `logo`, `icon`, `name`, `links` lub `mcp`, którego seed już nie deklaruje, zostaje zwolnione, a wszystkie są zwalniane,
-gdy seed zostaje wyłączony. Logo lub ikony z seeda nie można wgrać ani usunąć w aplikacji. Gdy repozytorium przechowuje tę samą stronę,
-seed zachowuje pola, które deklaruje, a repozytorium przechowuje pozostałe.
+Pole `defaults`, `logo`, `icon`, `name`, `links` lub `mcp`, którego seed już nie deklaruje, zostaje zwolnione, a wszystkie są zwalniane, gdy seed zostaje wyłączony. Logo lub ikony z seeda nie można wgrać ani usunąć w aplikacji. Gdy repozytorium przechowuje tę samą stronę, seed zachowuje pola, które deklaruje, a repozytorium przechowuje pozostałe.
 
-Użytkownik, grupa, ogłoszenie, wersja zastrzeżenia albo klucz SSH i znane hosty z seeda pozostają edytowalne w aplikacji, a
-następne zastosowanie ponownie zapisuje wartości seeda tam, gdzie się różnią. Usunięcie elementu z pliku zostawia go w aplikacji, a `prune` nie usuwa
-żadnego z nich.
+Użytkownik, grupa, ogłoszenie, wersja zastrzeżenia albo klucz SSH i znane hosty z seeda pozostają edytowalne w aplikacji, a następne zastosowanie ponownie zapisuje wartości seeda tam, gdzie się różnią. Usunięcie elementu z pliku zostawia go w aplikacji, a `prune` nie usuwa żadnego z nich.

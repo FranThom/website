@@ -16,9 +16,7 @@ Upgrade an installation built from source
 
 ---
 
-An installation built from source is upgraded by checking out the new release, rebuilding it and restarting the
-application. Your settings, forms, playbooks, certificates and logs are stored in `server/persistent`, which Git and the
-build do not modify.
+An installation built from source is upgraded by checking out the new release, rebuilding it and restarting the application. Your settings, forms, playbooks, certificates and logs are stored in `server/persistent`, which Git and the build do not modify.
 
 ---
 
@@ -35,8 +33,7 @@ Prepare the upgrade so that you can go back if something goes wrong:
 
 ## 1. Get the new release
 
-Fetch the release tags and check out the release you want. Release tags carry the version number, and `git tag` lists
-them; the `main` branch can hold changes that are not released yet:
+Fetch the release tags and check out the release you want. Release tags carry the version number, and `git tag` lists them; the `main` branch can hold changes that are not released yet:
 
 ```bash
 cd /srv/apps/ansibleforms
@@ -77,17 +74,15 @@ Compare `.env.example`, at the repository root, with your `persistent/.env` to p
 
 ## 3. Restart
 
-Restart the application and its RTE to load the new code. The database schema is upgraded at the first start:
+Restart the application and its runner, the [Node runner](../rte/run.html) (the same server with `AF_ROLE=rte`), to load the new code. The database schema is upgraded at the first start:
 
 ```bash
 pm2 restart ansibleforms ansibleforms-rte
 ```
 
-Coming from 7.2, the RTE ran in database mode, with the database settings and `RTE_URL`, deprecated in 7.3.0 and removed in 8.0.0.
-Start it again in inbound mode, and declare its runner with an RTE credential in the seed or under **Connections → Runners**, as the
-[installation](../installation/from-source.html#run) shows: `pm2 delete ansibleforms-rte`, then its `pm2 start` command.
+Coming from 7.2, the runner ran in database mode, with the database settings and `RTE_URL`, deprecated in 7.3.0 and removed in 8.0.0. Start it again in inbound mode, and declare it with an AnsibleForms credential in the seed or under **Connections → Runners**, as the [installation](../installation/from-source.html#run) shows: `pm2 delete ansibleforms-rte`, then its `pm2 start` command.
 
-If you run the application without PM2, stop `npm run start` and start it again.
+If you run the application without PM2, stop `npm run start` and the runner's process, and start them again.
 
 ---
 
@@ -99,13 +94,10 @@ Follow the application log while it starts:
 pm2 logs ansibleforms
 ```
 
-In AnsibleForms, **Help → About** shows the version that is running, and **Settings → Status** shows the health of the
-database, the schema and the other systems AnsibleForms depends on.
+In AnsibleForms, **Help → About** shows the version that is running, and **Settings → Status** shows the health of the database, the schema and the other systems AnsibleForms depends on.
 
 ---
 
 ## Roll back
 
-To go back to the release you ran before, the version **Help → About** showed before the upgrade, check out its tag with
-`git checkout <version>`, then rebuild and restart as in steps 2 and 3. If that release does not start on the upgraded database, restore the backup you took under
-**Settings → Backups**.
+To go back to the release you ran before, the version **Help → About** showed before the upgrade, check out its tag with `git checkout <version>`, then rebuild and restart as in steps 2 and 3. If that release does not start on the upgraded database, restore the backup you took under **Settings → Backups**.

@@ -3,7 +3,7 @@ layout: default
 title: Tasques
 parent: API REST
 nav_order: 2
-translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
+translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
 ---
 
 # Tasques
@@ -51,8 +51,7 @@ La resposta conté l'ID de la tasca nova:
 { "id": 42 }
 ```
 
-Per executar la tasca en mode detallat, afegeix `"__verbose__": true` a les extravars. Necessita l'opció de rol `allowVerboseMode`,
-o el llançament respon `403`.
+Per executar la tasca en mode detallat, afegeix `"__verbose__": true` a les extravars. Necessita l'opció de rol `allowVerboseMode`, o el llançament respon `403`.
 
 ---
 
@@ -72,8 +71,7 @@ La resposta descriu el fitxer desat:
   "destination": "<UPLOAD_PATH>", "filename": "3f9c...", "path": "<UPLOAD_PATH>/3f9c...", "size": 1048576 }
 ```
 
-Passa'l sense canvis al `files` del llançament, sota el nom del camp de fitxer: `"files": { "firmware": { ... } }`. El servidor
-el comprova amb el seu propi disc (consulta [Pujada de fitxers](../launch-validation/file-uploads.html)).
+Passa'l sense canvis al `files` del llançament, sota el nom del camp de fitxer: `"files": { "firmware": { ... } }`. El servidor el comprova amb el seu propi disc (consulta [Pujada de fitxers](../launch-validation/file-uploads.html)).
 
 ---
 
@@ -85,8 +83,7 @@ Llegeix la tasca pel seu ID:
 curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 ```
 
-La tasca conté el seu `status`, les seves `extravars` (també com a `payload`, el mateix objecte), els seus `subjobs` i el seu `output`. La
-sortida és HTML amb els colors de la pàgina de la tasca; afegeix `?text=true` per obtenir text pla, més adequat per a un script o un registre:
+La tasca conté el seu `status`, les seves `extravars` (també com a `payload`, el mateix objecte), els seus `subjobs` i el seu `output`. La sortida és HTML amb els colors de la pàgina de la tasca; afegeix `?text=true` per obtenir text pla, més adequat per a un script o un registre:
 
 ```bash
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
@@ -136,9 +133,7 @@ Un registre de la llista de tasques també inclou `paused_at`, `paused_seconds` 
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Un usuari veu les seves pròpies tasques i les tasques que esperen una aprovació que pot donar un dels seus rols. Un administrador, o un rol amb l'opció
-`showAllJobLogs` o `manageAllJobs`, veu totes les tasques. Un registre conté el resum de la tasca (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); llegeix
-la tasca mateixa per obtenir-ne les extravars i la sortida.
+Un usuari veu les seves pròpies tasques i les tasques que esperen una aprovació que pot donar un dels seus rols. Un administrador, o un rol amb l'opció `showAllJobLogs` o `manageAllJobs`, veu totes les tasques. Un registre conté el resum de la tasca (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); llegeix la tasca mateixa per obtenir-ne les extravars i la sortida.
 
 `GET /api/v2/job/approvals` respon amb un número: quantes tasques esperen una aprovació que l'usuari pot donar.
 
@@ -151,7 +146,7 @@ Aquests endpoints llegeixen més dades d'una tasca:
 | Crida | Què retorna |
 |---|---|
 | `GET /api/v2/job/{id}/rawformdata` | Els valors dels camps amb què es va llançar la tasca, tal com els tenia el formulari. S'apliquen els mateixos permisos que en un rellançament: la teva pròpia tasca (o totes les tasques per a un administrador o un rol amb `manageAllJobs`), un formulari que permeti rellançar, i l'opció de rol `allowJobRelaunch`. |
-| `GET /api/v2/job/{id}/events` | Els esdeveniments estructurats d'una tasca de playbook (des de la 7.3.0, per a un playbook en un RTE de la 7.3.0 o posterior): cada play, tasca, resultat per host i el resum, amb els seus `order`, `type`, `play`, `task`, `host`, `duration` i `time` |
+| `GET /api/v2/job/{id}/events` | Els esdeveniments estructurats d'una tasca de playbook (des de la 7.3.0, per a un playbook en un runner d'AnsibleForms de la 7.3.0 o posterior): cada play, tasca, resultat per host i el resum, amb els seus `order`, `type`, `play`, `task`, `host`, `duration` i `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Un d'aquests esdeveniments amb tot el seu `result`, tal com el mostra el diàleg **Resultat de la tasca**; `400` quan `order` no és un nombre enter, `404` quan la tasca no té aquest esdeveniment |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Un node d'una tasca de workflow: `{ "node", "job", "extravars", "artifacts" }`, on `job` és l'ID de la tasca pròpia del node, o `null` quan el node no s'ha executat. |
 | `GET /api/v2/job/{id}/relaunch-options` | A partir de la 7.7.0, el que pot ser un rellançament a més del complet: `{ "failedHosts", "fromFailedNode" }` (vegeu més avall); `403` per a un usuari que no pot rellançar la tasca |
@@ -179,8 +174,7 @@ Avortar, aprovar, rebutjar i suprimir responen amb un missatge, i un rellançame
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Afegeix `?verbose=true` a un rellançament per executar la tasca nova en mode detallat, amb l'opció de rol `allowVerboseMode`. Una tasca que
-és en un estat que no correspon a l'acció, per exemple avortar una tasca que ja ha acabat, respon `409`.
+Afegeix `?verbose=true` a un rellançament per executar la tasca nova en mode detallat, amb l'opció de rol `allowVerboseMode`. Una tasca que és en un estat que no correspon a l'acció, per exemple avortar una tasca que ja ha acabat, respon `409`.
 
 ### Rellançar part d'una tasca
 
@@ -197,8 +191,7 @@ Qualsevol dels dos va amb `values` o sense. Una nova execució en els hosts fall
 { "message": "Job 44 re-runs the 2 failed host(s)", "id": 44, "failedHosts": ["web07", "web19"] }
 ```
 
-Una tasca sense hosts fallits per tornar a executar, o una que no es pot rellançar des del seu node fallit, respon `400` amb el motiu. Els
-dos indicadors junts també responen `400`.
+Una tasca sense hosts fallits per tornar a executar, o una que no es pot rellançar des del seu node fallit, respon `400` amb el motiu. Els dos indicadors junts també responen `400`.
 
 Per saber per endavant quin indicador accepta una tasca, `GET /api/v2/job/{id}/relaunch-options` respon tal com ho llegeix la pàgina de la tasca:
 
@@ -206,9 +199,7 @@ Per saber per endavant quin indicador accepta una tasca, `GET /api/v2/job/{id}/r
 { "failedHosts": ["web07", "web19"], "fromFailedNode": false }
 ```
 
-`failedHosts` és `null` quan la tasca no ofereix una nova execució en els seus hosts fallits, també quan ha fallat en tots els hosts, i
-`fromFailedNode` és `true` per a una tasca de workflow fallida que es pot tornar a executar des del seu node fallit. `GET /api/v2/job/{id}`
-inclou la mateixa resposta com a `relaunchOptions` per a una tasca acabada, `null` per a un usuari que no la pot rellançar.
+`failedHosts` és `null` quan la tasca no ofereix una nova execució en els seus hosts fallits, també quan ha fallat en tots els hosts, i `fromFailedNode` és `true` per a una tasca de workflow fallida que es pot tornar a executar des del seu node fallit. `GET /api/v2/job/{id}` inclou la mateixa resposta com a `relaunchOptions` per a una tasca acabada, `null` per a un usuari que no la pot rellançar.
 
 ### Posar en pausa i reprendre
 
@@ -219,8 +210,7 @@ curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Beare
 curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
 ```
 
-Una pausa respon tan bon punt es demana: la tasca acaba la seva tasca Ansible (un playbook) o els nodes en execució (un workflow), i
-després el seu `status` és `paused`. Una represa enviada abans retira la pausa, i la resposta ho indica amb `withdrawn`:
+Una pausa respon tan bon punt es demana: la tasca acaba la seva tasca Ansible (un playbook) o els nodes en execució (un workflow), i després el seu `status` és `paused`. Una represa enviada abans retira la pausa, i la resposta ho indica amb `withdrawn`:
 
 ```json
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
@@ -237,5 +227,4 @@ Es rebutgen amb aquestes respostes:
 | `409` en una pausa | La tasca no es pot posar en pausa, no s'està executant, o ja s'ha demanat una pausa o un avortament |
 | `409` en una represa | La tasca no és en pausa, o no pot continuar: el missatge diu per què, i només queda avortar-la |
 
-Només un playbook en un runner d'AnsibleForms i una tasca de workflow pròpia es poden posar en pausa. Una tasca d'AWX, AAP, Ascender,
-Semaphore, Rundeck o Jenkins, un multistep i un workflow niat en un altre responen `409`: avorta-les en lloc d'això.
+Només un playbook en un runner d'AnsibleForms i una tasca de workflow pròpia es poden posar en pausa. Una tasca d'AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins, un multistep i un workflow niat en un altre responen `409`: avorta-les en lloc d'això.

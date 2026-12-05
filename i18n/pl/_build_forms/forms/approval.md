@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Punkty zatwierdzenia
-parent: Formularze
+parent: "Typy formularzy"
 nav_order: 8
-translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
+translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
 ---
 
 # Punkty zatwierdzenia
@@ -32,8 +32,7 @@ Punkt zatwierdzenia wstrzymuje zadanie w swoim miejscu formularza, dopóki zatwi
 
 ## Zatwierdzanie własnego zadania
 
-Od wersji 7.3.0 użytkownik, który uruchomił zadanie, nie może go zatwierdzić, nawet jeśli ma jedną z ról zatwierdzenia, więc potrzebna jest druga osoba; administrator zawsze może zatwierdzać, także własne zadania.
-Uruchamiający nadal może odrzucić (wycofać) własne zadanie. Ustaw `allowSelf: true`, jeśli on także może je zatwierdzić, na przykład w formularzu testowym:
+Od wersji 7.3.0 użytkownik, który uruchomił zadanie, nie może go zatwierdzić, nawet jeśli ma jedną z ról zatwierdzenia, więc potrzebna jest druga osoba; administrator zawsze może zatwierdzać, także własne zadania. Uruchamiający nadal może odrzucić (wycofać) własne zadanie. Ustaw `allowSelf: true`, jeśli on także może je zatwierdzić, na przykład w formularzu testowym:
 
 ```yaml
 approval:

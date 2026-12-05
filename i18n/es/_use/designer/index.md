@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 15ee9e7ed707905ec0b9c4004cd241952e1afcb9
+translated_from: 2afc79947b8f048419489d12a4fdcdc73ea3eea8
 ---
 
 # Diseñador
@@ -21,14 +21,7 @@ Edita formularios, playbooks, inventarios y workflows en el navegador
 
 Para autores de formularios: las secciones del diseñador y lo que muestra cada una de sus pestañas.
 
-El diseñador necesita la [opción de rol](../config/roles.html#role-options) `showDesigner`. Edita un elemento cada vez, un
-formulario, un playbook o un archivo de workflow, con sus secciones en el menú de la izquierda. Cada tipo de archivo necesita además su propia opción, todas
-activadas por defecto: `allowPlaybookDesign` para los **Playbooks**, `allowWorkflowDesign` para los **Flujos de trabajo**,
-`allowInventoryDesign` para los **Inventarios** y `allowVarsFileDesign` para los **Archivos de variables**. Sin ella, su sección es
-de solo lectura y el servidor se niega a guardar, crear, eliminar o hacer push de sus archivos; los formularios y workflows aún pueden elegirlos. Los
-**Formularios**, las **Categorías** y las **Constantes** necesitan `allowFormDesign` del mismo modo: sin ella son de solo lectura, y el servidor
-se niega a guardarlos, hacer pull o hacer push de ellos. Solo una persona edita a la vez: consulta [El bloqueo del diseñador](lock.html).
-Un rol también puede ocultar los formularios, playbooks y workflows de otros equipos: consulta [Diseñadores limitados](#limited-designers).
+El diseñador necesita la [opción de rol](../repositories/roles.html#role-options) `showDesigner`. Edita un elemento cada vez, un formulario, un playbook o un archivo de workflow, con sus secciones en el menú de la izquierda. Cada tipo de archivo necesita además su propia opción, todas activadas por defecto: `allowPlaybookDesign` para los **Playbooks**, `allowWorkflowDesign` para los **Flujos de trabajo**, `allowInventoryDesign` para los **Inventarios** y `allowVarsFileDesign` para los **Archivos de variables**. Sin ella, su sección es de solo lectura y el servidor se niega a guardar, crear, eliminar o hacer push de sus archivos; los formularios y workflows aún pueden elegirlos. Los **Formularios**, las **Categorías** y las **Constantes** necesitan `allowFormDesign` del mismo modo: sin ella son de solo lectura, y el servidor se niega a guardarlos, hacer pull o hacer push de ellos. Solo una persona edita a la vez: consulta [El bloqueo del diseñador](lock.html). Un rol también puede ocultar los formularios, playbooks y workflows de otros equipos: consulta [Diseñadores limitados](#limited-designers).
 
 ---
 
@@ -45,7 +38,7 @@ Cada sección edita un tipo de archivo, guardado en local o en un [repositorio](
 | **Playbooks** | Los playbooks que ejecutan los formularios y los workflows: los del primer repositorio de playbooks, y luego cada otro en una carpeta con su nombre |
 | **Inventarios** | Los inventarios: `inventory.yaml`, `group_vars` y `host_vars` |
 | **Flujos de trabajo** | Los archivos de [workflow](../workflows/) |
-| **Entornos de ejecución** | Los [entornos de ejecución](../rte/images.html#build-it-in-the-designer) que compila un builder, desde la 7.9.0 |
+| **Entornos de ejecución** | Los [entornos de ejecución](../rte/designer.html#build-it-in-the-designer) que compila un builder, desde la 7.9.0 |
 
 Cada sección lista sus archivos en un explorador de archivos junto a su editor y abre el primero; una sección que aún no tiene archivos lo indica.
 
@@ -62,12 +55,9 @@ Desde la 7.9.0 el explorador de archivos de cada sección funciona igual, con lo
 | **Buscar** | La lupa abre un cuadro que filtra los archivos por nombre |
 | **Nueva carpeta**, **Nuevo archivo** | Una carpeta o un archivo en la ruta que escribes. En Formularios, Categorías, Constantes, Playbooks, Archivos de variables y Flujos de trabajo |
 
-El archivo en el que se hace clic es el que abre el editor, y un archivo se elimina con la **×** roja de su fila, tras una pregunta que lo nombra. Una
-carpeta se conserva cuando se guarda un archivo en ella. Los Inventarios listan cada inventario con sus archivos `group_vars` y `host_vars`, y los
-Entornos de ejecución cada definición, con **Nuevo entorno de ejecución** en la cabecera.
+El archivo en el que se hace clic es el que abre el editor, y un archivo se elimina con la **×** roja de su fila, tras una pregunta que lo nombra. Una carpeta se conserva cuando se guarda un archivo en ella. Los Inventarios listan cada inventario con sus archivos `group_vars` y `host_vars`, y los Entornos de ejecución cada definición, con **Nuevo entorno de ejecución** en la cabecera.
 
-El cuadro de búsqueda de la línea del título busca un texto en el YAML abierto: marca cada lugar donde aparece. Funciona en la
-pestaña **YAML**, una vez que el bloqueo del diseñador es tuyo.
+El cuadro de búsqueda de la línea del título busca un texto en el YAML abierto: marca cada lugar donde aparece. Funciona en la pestaña **YAML**, una vez que el bloqueo del diseñador es tuyo.
 
 ---
 
@@ -113,8 +103,7 @@ Un botón que tiene una sección se muestra siempre, y se atenúa mientras no pu
 | **Recargar** | Uno en cada sección. Formularios, Categorías y Constantes hacen antes pull de sus repositorios cuando los hay (**Cargar (repositorio)**), y si no se leen de nuevo; las demás secciones vuelven a leer sus archivos |
 | **Revertir** | Vuelve al archivo tal como se guardó por última vez |
 
-La pestaña YAML añade los botones del editor de texto en cada sección, también en Entornos de ejecución: deshacer, rehacer, cortar, copiar, pegar,
-formatear, buscar y reemplazar, los cambios desde el último guardado y **Descargar YAML**.
+La pestaña YAML añade los botones del editor de texto en cada sección, también en Entornos de ejecución: deshacer, rehacer, cortar, copiar, pegar, formatear, buscar y reemplazar, los cambios desde el último guardado y **Descargar YAML**.
 
 ---
 
@@ -141,10 +130,7 @@ Desde la 7.9.0 cada sección puede recuperar una versión anterior de lo que est
 | **Entornos de ejecución** | El historial de git del archivo que contiene la definición, y cada versión muestra la entrada de esa definición |
 | **Formularios**, **Categorías**, **Constantes** | Las copias de seguridad de la configuración, como antes (solo sin un repositorio de formularios, o con la configuración en la base de datos) |
 
-**Restaurar una versión anterior** lista las versiones, la más reciente primero. Una versión elegida muestra en qué se diferencia del texto abierto, bajo
-**Lo que cambia Restaurar**; **Restaurar** la pone en el editor, sin guardar, así que **Guardar** la conserva y **Revertir** la descarta. Una versión del archivo de un
-entorno de ejecución sin su entrada muestra el archivo entero, y no se puede restaurar. Las instantáneas locales se guardan en una
-carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Restaurar una versión anterior** lista las versiones, la más reciente primero. Una versión elegida muestra en qué se diferencia del texto abierto, bajo **Lo que cambia Restaurar**; **Restaurar** la pone en el editor, sin guardar, así que **Guardar** la conserva y **Revertir** la descarta. Una versión del archivo de un entorno de ejecución sin su entrada muestra el archivo entero, y no se puede restaurar. Las instantáneas locales se guardan en una carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
@@ -152,21 +138,15 @@ carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BA
 
 Desde la 7.9.0 **Nuevo inventario** crea el inventario primero en la carpeta de inventarios locales, así que no hace falta ningún repositorio para empezar uno.
 
-Pide primero el nombre del inventario, comprobado mientras se escribe: letras, dígitos, puntos, guiones y guiones bajos, y que no exista ya un inventario con ese
-nombre. El inventario es entonces una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con su
-`inventory.yaml` y `group_vars/all.yaml`, y un formulario lo nombra con `inventory:` como cualquier otro.
+Pide primero el nombre del inventario, comprobado mientras se escribe: letras, dígitos, puntos, guiones y guiones bajos, y que no exista ya un inventario con ese nombre. El inventario es entonces una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) con su `inventory.yaml` y `group_vars/all.yaml`, y un formulario lo nombra con `inventory:` como cualquier otro.
 
-Su **Push**, naranja una vez guardado, lo guarda en git: cada repositorio de inventarios es un inventario, así que siempre va a un repositorio
-nuevo. Se abre el diálogo **Nuevo** de los repositorios, con el nombre del inventario y el uso **Inventarios** marcado; cuando el
-repositorio está clonado, el inventario pasa a él y se hace push. Esto necesita `allowInventoryDesign` y acceso a
-**Configuración > Conexiones > Repositorios**.
+Su **Push**, naranja una vez guardado, lo guarda en git: cada repositorio de inventarios es un inventario, así que siempre va a un repositorio nuevo. Se abre el diálogo **Nuevo** de los repositorios, con el nombre del inventario y el uso **Inventarios** marcado; cuando el repositorio está clonado, el inventario pasa a él y se hace push. Esto necesita `allowInventoryDesign` y acceso a **Configuración > Conexiones > Repositorios**.
 
 ---
 
 ## Diseñadores limitados
 
-Desde la 7.5.0 tres opciones de rol limitan qué formularios, playbooks y workflows muestra el diseñador, para que cada equipo diseñe los suyos.
-Las tres están activadas por defecto y siempre activadas para los admins:
+Desde la 7.5.0 tres opciones de rol limitan qué formularios, playbooks y workflows muestra el diseñador, para que cada equipo diseñe los suyos. Las tres están activadas por defecto y siempre activadas para los admins:
 
 | Opción | Desactivada, el diseñador muestra solo |
 |---|---|
@@ -174,23 +154,13 @@ Las tres están activadas por defecto y siempre activadas para los admins:
 | `designAllPlaybooks` (**Editar Todos los Playbooks**) | Los playbooks que ejecutan los formularios del usuario, y los que ningún formulario usa aún |
 | `designAllWorkflows` (**Editar Todos los Flujos de trabajo**) | Los archivos de workflow que ejecutan los formularios del usuario, anidados incluidos, y los que ningún formulario usa aún |
 
-Un formulario ejecuta un playbook mediante su `playbook`, sus pasos de ansible y los workflows que ejecuta, contado con el
-repositorio que nombra (`playbookRepository`, desde 7.8.0, siendo `__self__` aquel en el que está el formulario): `playbooks/site.yml` de un repositorio no es `site.yml` de otro.
-Consulta [Un repositorio con la estructura propia de Ansible](../repositories/ansible-layout.html). Lo que un diseñador limitado no puede hacer:
+Un formulario ejecuta un playbook mediante su `playbook`, sus pasos de ansible y los workflows que ejecuta, contado con el repositorio que nombra (`playbookRepository`, desde 7.8.0, siendo `__self__` aquel en el que está el formulario): `playbooks/site.yml` de un repositorio no es `site.yml` de otro. Consulta [Un repositorio con la estructura propia de Ansible](../repositories/ansible-layout.html). Lo que un diseñador limitado no puede hacer:
 
-- **Ver un archivo oculto.** Nunca se lista ni se nombra: abrir uno responde como un archivo que no existe, y un archivo nuevo con su nombre
-  como un archivo que ya existe.
-- **Apuntar a uno.** Un formulario que nombra un formulario oculto como subformulario no muestra nada de él, y se rechaza un formulario o
-  un archivo de workflow que nombra un playbook o un workflow oculto.
-- **Cambiar un subformulario compartido.** Un subformulario que también usa un formulario oculto es de solo lectura, y un formulario guardado
-  debe conservar uno de los roles del usuario.
-- **Tocar los formularios ocultos de un archivo.** Un archivo con varios formularios conserva los ocultos tal como están al guardar, y se
-  rechaza restaurar una copia de seguridad de los formularios.
-- **Añadir código que ejecuta el servidor.** Un formulario guardado no puede ganar una expresión ni una consulta que ejecute el servidor, y la
-  vista previa de un formulario aún no guardado no ejecuta ninguna expresión propia.
+- **Ver un archivo oculto.** Nunca se lista ni se nombra: abrir uno responde como un archivo que no existe, y un archivo nuevo con su nombre como un archivo que ya existe.
+- **Apuntar a uno.** Un formulario que nombra un formulario oculto como subformulario no muestra nada de él, y se rechaza un formulario o un archivo de workflow que nombra un playbook o un workflow oculto.
+- **Cambiar un subformulario compartido.** Un subformulario que también usa un formulario oculto es de solo lectura, y un formulario guardado debe conservar uno de los roles del usuario.
+- **Tocar los formularios ocultos de un archivo.** Un archivo con varios formularios conserva los ocultos tal como están al guardar, y se rechaza restaurar una copia de seguridad de los formularios.
+- **Añadir código que ejecuta el servidor.** Un formulario guardado no puede ganar una expresión ni una consulta que ejecute el servidor, y la vista previa de un formulario aún no guardado no ejecuta ninguna expresión propia.
 - **Leer nombres de archivo en la salida de git.** La salida de un pull o de un push omite las líneas que nombran archivos.
 
-`allowFormDesign`, `allowPlaybookDesign` y `allowWorkflowDesign` siguen decidiendo si los archivos mostrados se pueden cambiar.
-Los inventarios, los archivos de variables, las categorías y las constantes siguen visibles para todo diseñador. Un usuario con solo una parte
-de la configuración ve solo sus propios formularios y archivos de workflow en las pestañas **Formularios** de las páginas de configuración y en
-la pestaña **Usado por** de una credencial.
+`allowFormDesign`, `allowPlaybookDesign` y `allowWorkflowDesign` siguen decidiendo si los archivos mostrados se pueden cambiar. Los inventarios, los archivos de variables, las categorías y las constantes siguen visibles para todo diseñador. Un usuario con solo una parte de la configuración ve solo sus propios formularios y archivos de workflow en las pestañas **Formularios** de las páginas de configuración y en la pestaña **Usado por** de una credencial.

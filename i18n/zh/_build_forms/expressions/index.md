@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 52d74e32540fba4dfa5078c8976147b39a2ad2cf
+translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
 ---
 
 # 表达式
@@ -30,9 +30,7 @@ translated_from: 52d74e32540fba4dfa5078c8976147b39a2ad2cf
 - `html` 字段：构建其 HTML 内容
 - `yaml` 和 `list` 字段：填充其数据
 
-JavaScript 表达式要么在**服务器端**（默认）求值，要么在**客户端**求值，由字段属性 `runLocal` 决定。
-`html` 字段，以及 `local` 、 `local_out` 和 `credential` 字段类型，无论
-`runLocal` 如何设置，始终在浏览器中运行其表达式。
+JavaScript 表达式要么在**服务器端**（默认）求值，要么在**客户端**求值，由字段属性 `runLocal` 决定。 `html` 字段，以及 `local` 、 `local_out` 和 `credential` 字段类型，无论 `runLocal` 如何设置，始终在浏览器中运行其表达式。
 
 - **服务器端**（ `runLocal: false` ，默认值）：预定义函数，从 API、文件和数据库获取数据。
 - **客户端**（ `runLocal: true` ）：代码可以在浏览器沙箱中使用完整的 JavaScript 引擎进行计算、转换和处理。
@@ -43,12 +41,10 @@ JavaScript 表达式要么在**服务器端**（默认）求值，要么在**客
 
 由于表达式通过 JavaScript 的 `eval` 函数求值，代码注入是一个潜在风险：
 
-- **服务器端表达式**会先经过清理器：每个调用都必须是 `fn.` 或 `fnc.` 函数，多行代码、
-  `;` 、模板字符串、 `process.env` 以及逃出 `eval` 的方式（ `import` 、 `require` 、 `constructor` ……）都会被拒绝。
+- **服务器端表达式**会先经过清理器：每个调用都必须是 `fn.` 或 `fnc.` 函数，多行代码、 `;` 、模板字符串、 `process.env` 以及逃出 `eval` 的方式（ `import` 、 `require` 、 `constructor` ……）都会被拒绝。
 - **客户端表达式**在浏览器沙箱中求值，可以认为是安全的。
 
-清理器的严格程度取决于
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER)：
+清理器的严格程度取决于 [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER)：
 
 | 值 | 服务器端表达式 |
 |---|---|

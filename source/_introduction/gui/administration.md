@@ -26,10 +26,7 @@ The Settings menu: the system, its appearance, access, connections and logs
 
 ## The Settings menu
 
-**Settings** in the header opens the administration pages, grouped in the left menu under **System**, **Appearance**,
-**Access**, **Connections** and **Logs**. Each entry shows only to a user with the role option its page needs:
-`allowBackupOps` for **Backups**, `showLogs` for **Server log**, and `showSettings` for every other page.
-From 7.3.0 three options open a part of them without the rest:
+**Settings** in the header opens the administration pages, grouped in the left menu under **System**, **Appearance**, **Access**, **Connections** and **Logs**. Each entry shows only to a user with the role option its page needs: `allowBackupOps` for **Backups**, `showLogs` for **Server log**, and `showSettings` for every other page. From 7.3.0 three options open a part of them without the rest:
 
 | Role option | Opens |
 |---|---|
@@ -37,7 +34,7 @@ From 7.3.0 three options open a part of them without the rest:
 | `showConnectionsSettings` | The **Connections** pages, except **Syslog**; repositories, secret stores and guarded credentials stay an admin's to change |
 | `showAuditLog` | The **Audit log** |
 
-See [Roles](../config/roles.html#role-options) for the role options.
+See [Roles](../repositories/roles.html#role-options) for the role options.
 
 ---
 
@@ -53,9 +50,7 @@ From 7.3.0 the settings lists and record pages share one layout, with their cont
 | Checkboxes | Rows have them only where something can be done with the rows ticked, and the row menu (⋮) offers the same action |
 | Row menu | Short labels, such as **Edit** and **Delete**. A list with an **Enabled** column has it first, and offers **Enable** or **Disable** in each row menu, whichever applies |
 
-The lists with an **Enabled** column are the SSO providers, the LDAP directories, the runners, the schedules, the notification
-channels, the syslog servers, the announcements, the labels and the disclaimer's versions, and from 7.9.0 the repositories, the
-registries, the credentials, the secret stores and the databases.
+The lists with an **Enabled** column are the SSO providers, the LDAP directories, the runners, the schedules, the notification channels, the syslog servers, the announcements, the labels and the disclaimer's versions, and from 7.9.0 the repositories, the registries, the credentials, the secret stores and the databases.
 
 ---
 
@@ -67,7 +62,7 @@ The instance itself: its settings, its health and its backups.
 |---|---|
 | **General** | The environment variables, in tabs from Configuration to Logging. See [Environment Variables](../customization/). |
 | **Status** | The health of the instance and the systems it depends on, in the tabs Checks and Information. See [Monitoring](../production/monitoring.html). |
-| **Backups** | Take, restore and delete backups of the database, config.yaml and the forms. See [Backups](../production/backups.html). |
+| **Backups** | Take, restore and delete backups of the database, the base configuration and the forms. See [Backups](../production/backups.html). |
 
 ![Settings > General, the Configuration tab](../assets/screenshots/settings.jpg)
 
@@ -110,7 +105,7 @@ Who may sign in, and what they may do once in.
 | **Disclaimer** | Terms every user accepts once, and who accepted which version. See [Disclaimer](../disclaimer.html). |
 | **Users** | The local users, and the LDAP and single sign-on ones. See [Users and groups](../users-and-groups.html). |
 | **Groups** | The local groups, and the LDAP and single sign-on ones. See [Users and groups](../users-and-groups/local-group.html). |
-| **Roles** | The roles of config.yaml: who has them and what they allow. See [Roles](../config/roles.html). |
+| **Roles** | The roles: who has them and what they allow. See [Roles](../repositories/roles.html). |
 | **LDAP** | Sign-in with an LDAP directory or Active Directory. See [LDAP](../authentication/ldap.html). |
 | **SSO** | Single sign-on with Entra ID or OpenID Connect providers. See [Authentication](../authentication/). |
 
@@ -129,7 +124,7 @@ The systems AnsibleForms reaches, and what it logs in to them with.
 | **Credentials** | The accounts and secrets that forms, playbooks and connections use. See [Credentials](../credentials.html). |
 | **Secret stores** | HashiCorp Vault and CyberArk, where credentials can be read from. See [Secret stores](../secret-stores/). |
 | **Databases** | The databases forms query, each with its credential. See [Databases](../databases.html). |
-| **Runners** | Where jobs run: RTE containers for playbooks, and AWX and the like for templates. See [Runners](../runners.html). |
+| **Runners** | Where jobs run: AnsibleForms runners for playbooks, and AWX and the like for templates. See [Runners](../runners.html). |
 | **Builders** | The builders that build the runtime environments' images, from 7.9.0. See [The RTE builder](../rte/builder.html). |
 | **SSH** | The key pair the app connects to git with, and the known hosts. See [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notifications** | SMTP servers, Slack, Microsoft Teams, Telegram and webhooks. See [Notification channels](../notification-channels.html). |
@@ -152,8 +147,7 @@ What happened on the instance.
 
 ### Server log
 
-The last lines of the log, the newest at the bottom, followed as they are written. The search box filters them (a regular
-expression), **Clear** empties the view, not the log, and **Download** saves the whole log.
+The last lines of the log, the newest at the bottom, followed as they are written. The search box filters them (a regular expression), **Clear** empties the view, not the log, and **Download** saves the whole log.
 
 ![Logs > Server log](../assets/screenshots/logs.jpg)
 
@@ -161,7 +155,6 @@ expression), **Clear** empties the view, not the log, and **Download** saves the
 
 ## API docs
 
-**API docs** in the help menu (the question mark in the header) links to the Swagger UI of the REST API at `/api/v2/docs`.
-See [API](../api/).
+**API docs** in the help menu (the question mark in the header) links to the Swagger UI of the REST API at `/api/v2/docs`. See [API](../api/).
 
 ![Swagger Interface](../assets/screenshots/swagger.jpg)

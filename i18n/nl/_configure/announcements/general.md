@@ -3,7 +3,7 @@ layout: default
 title: Algemeen
 parent: Aankondigingen
 nav_order: 1
-translated_from: e5c14d608eacfef0f3aa1a322d0ac0275b55f91e
+translated_from: 50047c135c66bdc550e4ce42d9274c64afff09a9
 ---
 
 # Algemeen
@@ -21,8 +21,7 @@ De schakelaar Ingeschakeld van elke aankondiging, die de schakelaar voor alle aa
 
 Vanaf 7.3.0 wordt elke aankondiging afzonderlijk in- of uitgeschakeld, met haar schakelaar **Ingeschakeld**.
 
-Een nieuwe aankondiging is ingeschakeld. **Uitschakelen** in het menu van haar rij, of de schakelaar **Ingeschakeld** op haar pagina, verbergt haar onder de kopbalk en houdt haar
-in de lijst, en **Inschakelen** toont haar weer vanaf haar startdatum tot haar einddatum. De schakelaar wordt meteen opgeslagen.
+Een nieuwe aankondiging is ingeschakeld. **Uitschakelen** in het menu van haar rij, of de schakelaar **Ingeschakeld** op haar pagina, verbergt haar onder de kopbalk en houdt haar in de lijst, en **Inschakelen** toont haar weer vanaf haar startdatum tot haar einddatum. De schakelaar wordt meteen opgeslagen.
 
 ---
 

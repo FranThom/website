@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 通知
-parent: フォーム
+parent: "フォームの種類"
 nav_order: 9
-translated_from: cdd8855e144abc9154af9c3a32871667ed30fe5d
+translated_from: 67dce06ee363bad38c9438ad736529d2167b5e6a
 ---
 
 # 通知
@@ -16,11 +16,8 @@ translated_from: cdd8855e144abc9154af9c3a32871667ed30fe5d
 
 フォームの `notifications` では、ジョブについて誰に、いつ知らせるかを指定します。
 
-- **誰に**: メールアドレスの `recipients` と、
-  [通知チャネル](../notification-channels.html) (メール、Slack、Microsoft Teams、Telegram、Webhook) の名前の `channels` です。2 つのうち
-  少なくとも一方が必要です。
-- **いつ**: ジョブが終了したとき ( `success`、 `failed`、 `aborted`、 `warning` ( [対応が必要](../jobs/statuses.html#a-job-that-needs-attention) なジョブ)、 `any` ) の `onStatus` と、ジョブに
-  何かが起きたとき ( `launch`、 `relaunch`、 `delete`、 `approve`、 `reject`、 `any` ) の `onEvent` です。
+- **誰に**: メールアドレスの `recipients` と、 [通知チャネル](../notification-channels.html) (メール、Slack、Microsoft Teams、Telegram、Webhook) の名前の `channels` です。2 つのうち少なくとも一方が必要です。
+- **いつ**: ジョブが終了したとき ( `success`、 `failed`、 `aborted`、 `warning` ( [対応が必要](../jobs/statuses.html#a-job-that-needs-attention) なジョブ)、 `any` ) の `onStatus` と、ジョブに何かが起きたとき ( `launch`、 `relaunch`、 `delete`、 `approve`、 `reject`、 `any` ) の `onEvent` です。
 
 ```yaml
 notifications:

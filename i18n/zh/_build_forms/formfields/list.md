@@ -3,7 +3,7 @@ layout: default
 title: List
 parent: 表单字段
 nav_order: 13
-translated_from: c0b80c51afc1dcf1c4c5646e304f881cc43f7d1d
+translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
 ---
 
 # List 字段
@@ -244,9 +244,7 @@ list 字段提供以下功能：
     - city
 ```
 
-编辑已有行时，这些字段显示一把锁并处于禁用状态，该行保留其原有值；新行则像其他字段一样填写这些字段，
-校验照常进行。该属性设在列表上而不是子表单上，因此同一个子表单可以在一个列表中只读，在另一个列表中可编辑。
-它取代了旧 `table` 字段的 `readonlyColumns` 。
+编辑已有行时，这些字段显示一把锁并处于禁用状态，该行保留其原有值；新行则像其他字段一样填写这些字段，校验照常进行。该属性设在列表上而不是子表单上，因此同一个子表单可以在一个列表中只读，在另一个列表中可编辑。它取代了旧 `table` 字段的 `readonlyColumns` 。
 
 ### 预填充行
 
@@ -304,8 +302,7 @@ list 字段提供以下功能：
   query: SELECT hostname, role FROM servers WHERE active = 1
 ```
 
-`dbConfig` 指定 **连接 > 数据库** 中的 [数据库](../databases.html)（从 7.5.0 起），否则和以前一样指定类型为数据库的
-凭据（参见 [表单中的数据库](../databases/in-forms.html)）。
+`dbConfig` 指定 **连接 > 数据库** 中的 [数据库](../databases.html)（从 7.5.0 起），否则和以前一样指定类型为数据库的凭据（参见 [表单中的数据库](../databases/in-forms.html)）。
 
 #### 来自本地表达式（ `runLocal` ）
 

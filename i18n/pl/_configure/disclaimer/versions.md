@@ -3,7 +3,7 @@ layout: default
 title: Wersje
 parent: Zastrzeżenie
 nav_order: 2
-translated_from: dcab4535a8f7e4aeaff321136564ab14d61dc3fa
+translated_from: ba4e206e36639f8e60d77bfcdbc01111b77f5d81
 ---
 
 # Wersje
@@ -26,8 +26,7 @@ Od wersji 7.3.0 każda wersja ma własną stronę, pod adresem `/settings/discla
 | **Szczegóły** | Tytuł, tekst i etykietę pola wyboru oraz przełącznik **Włączona**, który zapisuje się od razu |
 | **Akceptacje** | Kto zaakceptował tę wersję, zobacz [Akceptacje](acceptances.html) |
 
-**Podgląd** pokazuje okno tak, jak zobaczą je użytkownicy, a **Usuń** usuwa wersję razem z jej akceptacjami. Pole wyszukiwania nad
-kartami przeszukuje obie naraz: pasujące pola w **Szczegóły** i pasujące wiersze w **Akceptacje**.
+**Podgląd** pokazuje okno tak, jak zobaczą je użytkownicy, a **Usuń** usuwa wersję razem z jej akceptacjami. Pole wyszukiwania nad kartami przeszukuje obie naraz: pasujące pola w **Szczegóły** i pasujące wiersze w **Akceptacje**.
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 0312d064ef52498600338c2db720a4c928aed953
+translated_from: c1d6a3808c3505b06818cb3777840370f5e45811
 ---
 
 # Actualizar
@@ -34,10 +34,6 @@ El procedimiento de actualización depende de cómo instalaste AnsibleForms. Cad
 | [Kubernetes](kubernetes.html) | Actualiza el repositorio de charts y ejecuta `helm upgrade` con tus valores |
 
 {: .note }
-> **Primero, una copia de seguridad** Haz una copia de seguridad antes de actualizar (**Configuración → Copias de seguridad**). El esquema de la base de datos se actualiza en el primer
-> arranque de la nueva release, así que la copia de seguridad es tu punto de vuelta atrás si algo sale mal. Desde la 7.3.0, el worker también hace
-> una por sí mismo antes de actualizar desde una release anterior, con el nombre de la release, salvo que
-> [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) sea `0`.
+> **Primero, una copia de seguridad** Haz una copia de seguridad antes de actualizar (**Configuración → Copias de seguridad**). El esquema de la base de datos se actualiza en el primer arranque de la nueva release, así que la copia de seguridad es tu punto de vuelta atrás si algo sale mal. Desde la 7.3.0, el worker también hace una por sí mismo antes de actualizar desde una release anterior, con el nombre de la release, salvo que [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) sea `0`.
 
-La release que recibes depende de la etiqueta de imagen que ejecutes: `latest` sigue la versión mayor más reciente, mientras que una etiqueta como `7`
-se queda en esa versión mayor. Todas las etiquetas aparecen en [Etiquetas de imagen](../installation/#image-tags).
+La release que recibes depende de la etiqueta de imagen que ejecutes: `latest` sigue la versión mayor más reciente, mientras que una etiqueta como `7` se queda en esa versión mayor. Todas las etiquetas aparecen en [Etiquetas de imagen](../installation/#image-tags).

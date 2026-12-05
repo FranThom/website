@@ -3,7 +3,7 @@ layout: default
 title: Risposte ed errori
 parent: API REST
 nav_order: 3
-translated_from: 2687f844abe74f8c0e76c8685a1bd57151edc933
+translated_from: 70457075ade5df9fce61c3eceb61374057042d92
 ---
 
 # Risposte ed errori
@@ -53,8 +53,7 @@ Il codice di stato dice cosa è andato storto:
 | `429` | Troppe richieste agli endpoint di login e dei token, o troppi login falliti (vedi [Autenticazione](authentication.html)) |
 | `500` | Il server ha avuto un errore; il log del server riporta il motivo |
 
-Per un job, un `409` significa che è nello stato sbagliato per l'azione: interrompere un job che non è in esecuzione (o di cui è già stata chiesta l'interruzione),
-rilanciare un job ancora in esecuzione, o approvare o rifiutare un job che non attende più un'approvazione.
+Per un job, un `409` significa che è nello stato sbagliato per l'azione: interrompere un job che non è in esecuzione (o di cui è già stata chiesta l'interruzione), rilanciare un job ancora in esecuzione, o approvare o rifiutare un job che non attende più un'approvazione.
 
 ---
 

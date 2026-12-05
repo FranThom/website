@@ -3,7 +3,7 @@ layout: default
 title: Respostas e erros
 parent: API REST
 nav_order: 3
-translated_from: 2687f844abe74f8c0e76c8685a1bd57151edc933
+translated_from: 70457075ade5df9fce61c3eceb61374057042d92
 ---
 
 # Respostas e erros
@@ -53,8 +53,7 @@ O código de estado indica o que correu mal:
 | `429` | Demasiados pedidos aos endpoints de início de sessão e de token, ou demasiados inícios de sessão falhados (consulte [Autenticação](authentication.html)) |
 | `500` | O servidor falhou; o registo do servidor tem o motivo |
 
-Numa tarefa, um `409` significa que está no estado errado para a ação: abortar uma tarefa que não está em execução (ou cujo abortar já foi pedido),
-relançar uma tarefa que ainda está em execução, ou aprovar ou rejeitar uma tarefa que já não aguarda uma aprovação.
+Numa tarefa, um `409` significa que está no estado errado para a ação: abortar uma tarefa que não está em execução (ou cujo abortar já foi pedido), relançar uma tarefa que ainda está em execução, ou aprovar ou rejeitar uma tarefa que já não aguarda uma aprovação.
 
 ---
 

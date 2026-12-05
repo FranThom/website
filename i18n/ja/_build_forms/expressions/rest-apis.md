@@ -3,7 +3,7 @@ layout: default
 title: REST API
 parent: 式
 nav_order: 3
-translated_from: e4ceac62125b53a88d479bf7f2a0e7230edce2b2
+translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
 ---
 
 # REST API
@@ -144,15 +144,11 @@ fn.fnRestAdvanced(
 
 ## 証明書とタイムアウト
 
-7.3.0 以降、すべての REST ヘルパー関数 ( `fnRestBasic`、 `fnRestAdvanced`、 `fnRestJwt`、 `fnRestJwtSecure` ) は、エンドポイントの TLS
-証明書をチェックし、一定時間が過ぎると待機をやめます。
+7.3.0 以降、すべての REST ヘルパー関数 ( `fnRestBasic`、 `fnRestAdvanced`、 `fnRestJwt`、 `fnRestJwtSecure` ) は、エンドポイントの TLS証明書をチェックし、一定時間が過ぎると待機をやめます。
 
 | 設定 | 変更される内容 |
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` で証明書のチェックをスキップします。7.2.0 までは一度もチェックされていませんでした。 `0` のままにして、代わりに `NODE_EXTRA_CA_CERTS` でプライベート CA を信頼させてください |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | 呼び出しが応答を待つ時間。既定は 60 秒です。応答しないエンドポイントは、フィールドを止めたままにせず、フィールドを失敗させます |
 
-7.3.0 以降、エンドポイントが自己署名証明書を使うフィールドは、どちらかの設定を行うまで証明書エラーで失敗します。
-[REST 呼び出しと jq](../customization/security.html#rest-calls-and-jq) では、両方の設定と、すべての REST 呼び出しでまとめてプライベート CA を信頼させる方法を説明しています。
-[`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) は REST ヘルパーではありません。両方の設定を無視し、常に
-証明書をチェックし、最大 30 秒待ちます。
+7.3.0 以降、エンドポイントが自己署名証明書を使うフィールドは、どちらかの設定を行うまで証明書エラーで失敗します。 [REST 呼び出しと jq](../customization/security.html#rest-calls-and-jq) では、両方の設定と、すべての REST 呼び出しでまとめてプライベート CA を信頼させる方法を説明しています。 [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) は REST ヘルパーではありません。両方の設定を無視し、常に証明書をチェックし、最大 30 秒待ちます。

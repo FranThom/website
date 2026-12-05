@@ -5,7 +5,7 @@ nav_order: 8
 has_children: true
 has_toc: false
 permalink: /disclaimer.html
-translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
+translated_from: 6e80133922c4a136a222cf928eac8bee5a73d323
 ---
 
 # 免責事項
@@ -21,8 +21,7 @@ translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
 
 管理者向けです。 **設定 > アクセス > 免責事項** で、ロールオプション `showSettings` を使い、すべてのユーザーに利用規約への同意を求めます。
 
-7.3.0 からは、ページに免責事項のすべての版が表示され、各版はその同意記録とともに専用のページで開きます。
-7.2 までは、代わりに三つのタブ（ **全般** 、 **版** 、 **同意記録** ）がありました。アップグレードしてもすべての版は残ります。
+7.3.0 からは、ページに免責事項のすべての版が表示され、各版はその同意記録とともに専用のページで開きます。7.2 までは、代わりに三つのタブ（ **全般** 、 **版** 、 **同意記録** ）がありました。アップグレードしてもすべての版は残ります。
 
 ---
 
@@ -46,11 +45,7 @@ translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
 
 7.3.0 からは、ユーザーが応答するまでダイアログの背後のページはぼかして表示されます。
 
-ユーザーは各版に一度だけ同意します。次回のサインインでは再度求められず、求められるのは新しい版が出たとき、
-管理者が変更した本文を [全員に再度求める](disclaimer/versions.html#changing-the-text) で保存したとき、または管理者がその同意に対して
-[再同意を求める](disclaimer/acceptances.html#asking-users-again) を使ったときだけです。
+ユーザーは各版に一度だけ同意します。次回のサインインでは再度求められず、求められるのは新しい版が出たとき、管理者が変更した本文を [全員に再度求める](disclaimer/versions.html#changing-the-text) で保存したとき、または管理者がその同意に対して [再同意を求める](disclaimer/acceptances.html#asking-users-again) を使ったときだけです。
 
-同意するまでは、API はそのセッションのすべての呼び出しに、ステータス `403` とコード `disclaimer_required` を返します。
-ただし、 `/api/v2/disclaimer` と `/api/v2/profile` の下の呼び出しと、ブラウザーが受け取るライブイベントは除きます。
-[API トークン](profile/api-token.html) には同意は求められません。スクリプトにはクリックする人がいないためです。
+同意するまでは、API はそのセッションのすべての呼び出しに、ステータス `403` とコード `disclaimer_required` を返します。ただし、 `/api/v2/disclaimer` と `/api/v2/profile` の下の呼び出しと、ブラウザーが受け取るライブイベントは除きます。 [API トークン](profile/api-token.html) には同意は求められません。スクリプトにはクリックする人がいないためです。
 

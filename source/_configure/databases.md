@@ -34,8 +34,7 @@ For administrators: name the databases your forms query, pick the credential eac
 
 ## How it works
 
-From 7.5.0 a **database** is a connection of its own, added under **Connections > Databases**, between **Secret stores** and **Runners**.
-It has three things:
+From 7.5.0 a **database** is a connection of its own, added under **Connections > Databases**, between **Secret stores** and **Runners**. It has three things:
 
 | Field | What it is |
 |---|---|
@@ -43,9 +42,7 @@ It has three things:
 | Description | What it is for |
 | Credential | The credential of [Connections > Credentials](credentials.html), of type **Database**, it connects with |
 
-The credential keeps everything about the connection, as before: the database type (MySQL, MSSQL, PostgreSQL, Oracle or MongoDB),
-the host and port, the database name, TLS, and the user and password, kept encrypted or read from a [secret store](secret-stores/).
-A database holds no address and no secret of its own, so a database and a runner pick their credential the same way.
+The credential keeps everything about the connection, as before: the database type (MySQL, MSSQL, PostgreSQL, Oracle or MongoDB), the host and port, the database name, TLS, and the user and password, kept encrypted or read from a [secret store](secret-stores/). A database holds no address and no secret of its own, so a database and a runner pick their credential the same way.
 
 A field queries a database by naming it in `dbConfig`:
 
@@ -56,8 +53,7 @@ A field queries a database by naming it in `dbConfig`:
   query: select name from cmdb.city
 ```
 
-A name that is no database is looked up as a credential of type database, as before 7.5.0, so older forms keep working
-unchanged (see [Databases in forms](databases/in-forms.html)).
+A name that is no database is looked up as a credential of type database, as before 7.5.0, so older forms keep working unchanged (see [Databases in forms](databases/in-forms.html)).
 
 ---
 
@@ -65,10 +61,7 @@ unchanged (see [Databases in forms](databases/in-forms.html)).
 
 From 7.9.0 a database has an **Enabled** switch, on by default: turned off, it is kept as it is, but no form queries it.
 
-Turn it off with **Disable** in its row menu, at once, or with the **Enabled** switch at the end of its **Details** tab, written by
-**Save**. While it is off, a field whose `dbConfig` names it fails, saying `The database '<name>' is disabled`, and so does its
-**Test connection**. A credential of the same name is not taken in its place. The [config seed](seed/) and a repository's
-`controller_databases:` entries take `enabled: false` for one that is off.
+Turn it off with **Disable** in its row menu, at once, or with the **Enabled** switch at the end of its **Details** tab, written by **Save**. While it is off, a field whose `dbConfig` names it fails, saying `The database '<name>' is disabled`, and so does its **Test connection**. A credential of the same name is not taken in its place. The [config seed](seed/) and a repository's `controller_databases:` entries take `enabled: false` for one that is off.
 
 ---
 
@@ -76,12 +69,9 @@ Turn it off with **Disable** in its row menu, at once, or with the **Enabled** s
 
 The upgrade fills **Connections > Databases** once, so the forms you have keep working without a change.
 
-It makes one database for each credential of type database, with the credential's name and description, connecting with that
-credential. A form whose `dbConfig` names the credential now finds the database of the same name, which connects with the same
-credential: the result is the same. Credentials keep every field they have.
+It makes one database for each credential of type database, with the credential's name and description, connecting with that credential. A form whose `dbConfig` names the credential now finds the database of the same name, which connects with the same credential: the result is the same. Credentials keep every field they have.
 
-The upgrade runs once only: a database deleted afterwards is not made again, and a database credential added later gets no database
-until you add one.
+The upgrade runs once only: a database deleted afterwards is not made again, and a database credential added later gets no database until you add one.
 
 ---
 
@@ -89,8 +79,7 @@ until you add one.
 
 A credential that a database connects with is in use, as one a runner signs in with.
 
-It cannot be deleted or renamed while a database names it, and the **Used by** tab of its page lists the databases (see
-[Credentials in use](credentials.html#credentials-in-use)). Deleting a database leaves its credential as it is.
+It cannot be deleted or renamed while a database names it, and the **Used by** tab of its page lists the databases (see [Credentials in use](credentials.html#credentials-in-use)). Deleting a database leaves its credential as it is.
 
 ---
 
@@ -98,11 +87,7 @@ It cannot be deleted or renamed while a database names it, and the **Used by** t
 
 The databases follow the role options of the credentials they name.
 
-The list, a database's page and its API need the `showSettings` or the `showConnectionsSettings` role option, as the credentials do.
-Only an admin can make a database connect with a credential that only an admin may name, such as one that reads its password from a
-secret store (see [Who may change a credential](credentials.html#who-may-change-a-credential)): the forms that query it would connect
-with that credential, and **Test connection** would send its secret to its server. Another user may save a database again with the
-credential it already names.
+The list, a database's page and its API need the `showSettings` or the `showConnectionsSettings` role option, as the credentials do. Only an admin can make a database connect with a credential that only an admin may name, such as one that reads its password from a secret store (see [Who may change a credential](credentials.html#who-may-change-a-credential)): the forms that query it would connect with that credential, and **Test connection** would send its secret to its server. Another user may save a database again with the credential it already names.
 
 A database declared in the [config seed](seed/) is read only on its page: change it in the seed file instead.
 
@@ -112,8 +97,7 @@ A database declared in the [config seed](seed/) is read only on its page: change
 
 A seed declares its databases in a `databases:` section, after the credentials they name.
 
-Each item has a `name`, a `credential` of type database, and optionally a `description`. The credential can come from the
-`credentials` section of the same seed or be one made in the app:
+Each item has a `name`, a `credential` of type database, and optionally a `description`. The credential can come from the `credentials` section of the same seed or be one made in the app:
 
 ```yaml
 credentials:

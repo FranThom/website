@@ -3,7 +3,7 @@ layout: default
 title: 例
 parent: 構成シード
 nav_order: 1
-translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
+translated_from: 67093429697d3bd562fa86bb9b87aa8ad9554be7
 ---
 
 # 例
@@ -19,8 +19,7 @@ translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
 
 ## ファイル
 
-次のシードファイルは、非推奨の `awx` 以外のすべてのセクションを宣言しています。シークレットは `${SEED_AWX_TOKEN}` のような
-環境変数から取得し、セクションには 7.8.0 の名前を使っています（ [名前が変わったセクション](./#renamed-sections) を参照）。
+次のシードファイルは、非推奨の `awx` 以外のすべてのセクションを宣言しています。シークレットは `${SEED_AWX_TOKEN}` のような環境変数から取得し、セクションには 7.8.0 の名前を使っています（ [名前が変わったセクション](./#renamed-sections) を参照）。
 
 ```yaml
 version: 1
@@ -28,8 +27,8 @@ version: 1
 runners:
   items:
     - name: rte01
-      type: rte                  # rte, awx, semaphore, rundeck or jenkins
-      rte_mode: inbound          # an RTE's RTE_MODE: outbound, inbound or database (deprecated, the default)
+      type: rte                  # rte (AnsibleForms), awx, semaphore, rundeck or jenkins
+      rte_mode: inbound          # an AnsibleForms runner's RTE_MODE: outbound, inbound or database (deprecated, the default)
       credential: rte01          # a credential of the credentials section, of the runner's type
       is_default: true           # playbook forms that name no runner run here
     - name: tower
@@ -51,9 +50,9 @@ credentials:
       url: https://vault.example.com:8200
       password: ${SEED_VAULT_TOKEN}   # the Vault token
     - name: rte01
-      credential_type: rte       # an RTE's token, and its address unless it is outbound
+      credential_type: rte       # an AnsibleForms runner's token, and its address unless it is outbound
       url: http://rte01.example.com:8000
-      password: ${SEED_RTE_TOKEN}   # the RTE_TOKEN of that RTE
+      password: ${SEED_RTE_TOKEN}   # the RTE_TOKEN of that runner
     - name: tower
       credential_type: awx       # also aap, ascender, semaphore, rundeck, jenkins
       url: https://tower.example.com
@@ -286,19 +285,14 @@ ssh:
 
 ## ランナー
 
-7.3.0 からは、ランナーはその種類の認証情報でサインインし、その認証情報が `url` にサーバーのアドレスを保持します。独自の `token` 、
-または `username` と `password` を持つランナーも引き続き動作します。シードは警告をログに記録し、それらをランナーにちなんだ名前のそうした認証情報に変換します。
-`api` または `userpass` の認証情報を指定しているランナーも、警告付きで引き続き動作します。その認証情報にはランナーの種類を与えてください。
-どちらも 7.3.0 から非推奨で、8.0.0 で削除されます。 `rte_mode` のない RTE ランナーは、非推奨のデータベースモードです（
-[モード](../rte/modes.html) を参照）。 `enabled: false` のランナーは、その種類の既定であってもジョブを受け取りません（
-[既定と有効](../runners/list.html#default-and-enabled) を参照）。 `enabled` がない場合、シードはそのままにします。
+7.3.0 からは、ランナーはその種類の認証情報でサインインし、その認証情報が `url` にサーバーのアドレスを保持します。独自の `token` 、または `username` と `password` を持つランナーも引き続き動作します。シードは警告をログに記録し、それらをランナーにちなんだ名前のそうした認証情報に変換します。`api` または `userpass` の認証情報を指定しているランナーも、警告付きで引き続き動作します。その認証情報にはランナーの種類を与えてください。どちらも 7.3.0 から非推奨で、8.0.0 で削除されます。 `rte_mode` のない AnsibleForms ランナーは、非推奨のデータベースモードです（[モード](../rte/modes.html) を参照）。 `enabled: false` のランナーは、その種類の既定であってもジョブを受け取りません（[既定と有効](../runners/list.html#default-and-enabled) を参照）。 `enabled` がない場合、シードはそのままにします。
 
 ランナーの項目は、 `name` 、 `type` 、 `description` 、 `credential` 、 `is_default` 、 `enabled` のほかに、次のキーを受け付けます。
 
 | キー | 設定するもの |
 |---|---|
-| `rte_mode` | RTE のモード： `outbound` 、 `inbound` 、 `database` （非推奨、既定） |
-| `rte_max_jobs` | ソケットモードの RTE の **最大同時ジョブ数** 。 `0` から `10000` （ `0` ：無制限） |
+| `rte_mode` | AnsibleForms ランナーのモード： `outbound` 、 `inbound` 、 `database` （非推奨、既定） |
+| `rte_max_jobs` | ソケットモードのランナーの **最大同時ジョブ数** 。 `0` から `10000` （ `0` ：無制限） |
 | `rte_cache_mb` | その **ジョブファイルのキャッシュ** （MB）。 `0` から `1048576` （ `0` では何も保持しません） |
 | `rte_files` | その **ジョブファイル** ： `transfer` または `local` |
 | `rte_drain_seconds` | その **停止時の待機時間** （秒）。 `0` から `86400` |
@@ -306,48 +300,29 @@ ssh:
 | `project` | Semaphore ランナーのプロジェクト ID、Rundeck ランナーのプロジェクト名、Jenkins ランナーのフォルダー |
 | `uri` 、 `ignore_certs` 、 `ca_bundle` | 7.3.0 より前の、ランナー自身のアドレスと TLS。その認証情報が `url` を持たない間だけ使われます |
 
-四つの `rte_*` 設定は、ランナーのページの RTE タブにある設定です（ [RTE の設定](../runners/runner-page.html#an-rtes-settings) を参照）。
-RTE で設定された同じ変数より優先され、データベースモードの RTE はこれらを無視します。範囲外の値はシードの
-検証で失敗します。
+四つの `rte_*` 設定は、ランナーのページの設定タブにある設定です（ [設定タブ](../runners/runner-page.html#the-settings-tab) を参照）。ランナーで設定された同じ変数より優先され、データベースモードのランナーはこれらを無視します。範囲外の値はシードの検証で失敗します。
 
-データベースモードの RTE は、シードが適用される前に自分自身を登録することがあります。シードで宣言した RTE ランナーの `uri` が、そうした RTE が
-登録したアドレスである場合、そのランナーはその行を **引き継ぎます** 。宣言した名前とフィールドを取り込み、RTE が応答しなくなっても
-ワーカーはそれを削除しなくなります。同じ RTE に対して 2 つ目のランナーが作られることはありません。
+データベースモードの [Node ランナー](../rte/run.html) は、シードが適用される前に自分自身を登録することがあります。シードで宣言した AnsibleForms ランナーの `uri` が、そうしたランナーが登録したアドレスである場合、そのランナーはその行を **引き継ぎます** 。宣言した名前とフィールドを取り込み、ランナーが応答しなくなってもワーカーはそれを削除しなくなります。同じランナーに対して 2 つ目の項目が作られることはありません。
 
-7.5.0 からは、 `databases` セクションでフォームが照会する [データベース](../databases.html) を宣言します。項目には `name` 、種類がデータベースの
-`credential` 、任意の `description` があります。シードは認証情報の後にそれを適用し、ほかの種類の認証情報は拒否します。
+7.5.0 からは、 `databases` セクションでフォームが照会する [データベース](../databases.html) を宣言します。項目には `name` 、種類がデータベースの `credential` 、任意の `description` があります。シードは認証情報の後にそれを適用し、ほかの種類の認証情報は拒否します。
 
-7.9.0 からは、 `registries` セクションでランタイム環境のプッシュ先となる [レジストリ](../registries.html) を宣言します。項目には `name` と `url` があり、
-任意で `description` 、種類がレジストリの `credential` 、 `tls_verify` （指定がなければオン）を指定できます。シードは認証情報の後にそれを適用し、
-ほかの種類の認証情報は拒否します。
+7.9.0 からは、 `registries` セクションでランタイム環境のプッシュ先となる [レジストリ](../registries.html) を宣言します。項目には `name` と `url` があり、任意で `description` 、種類がレジストリの `credential` 、 `tls_verify` （指定がなければオン）を指定できます。シードは認証情報の後にそれを適用し、ほかの種類の認証情報は拒否します。
 
-7.9.0 からは、リポジトリ、認証情報、シークレットストア、データベース、レジストリに `enabled: false` を指定してオフにできます。保持はされますが
-使用されません（ [リポジトリをオフにする](../repositories/adding.html#turning-a-repository-off) を参照）。 `enabled` のない新しいものはオンです。
+7.9.0 からは、リポジトリ、認証情報、シークレットストア、データベース、レジストリに `enabled: false` を指定してオフにできます。保持はされますが使用されません（ [リポジトリをオフにする](../repositories/adding.html#turning-a-repository-off) を参照）。 `enabled` のない新しいものはオンです。
 
 ---
 
 ## SSO
 
-`sso` セクション（7.8.0 より前は `oauth2` ）は [SSO プロバイダー](../authentication/) を、そのクライアントとともに宣言します。クライアントは
-`client_id` と `client_secret` 、または認証情報セクションの `credential` です。
-
-7.8.0 からは、Microsoft Entra ID はリポジトリでの書き方と同じく `provider: entraid` です。以前の名前である `provider: azuread` も引き続き
-同じように読み込まれますが、7.8.0 から非推奨で、8 で削除され、サーバーログに警告が出ます。もう一つのプロバイダーは `oidc` で、
-各種類で `enable: true` にできるプロバイダーは一つだけです。
+`sso` セクション（7.8.0 より前は `oauth2` ）は [SSO プロバイダー](../authentication/) を、そのクライアントとともに宣言します。クライアントは `client_id` と `client_secret` 、または認証情報セクションの `credential` です。7.8.0 からは、Microsoft Entra ID はリポジトリでの書き方と同じく `provider: entraid` です。以前の名前である `provider: azuread` も引き続き同じように読み込まれますが、7.8.0 から非推奨で、8 で削除され、サーバーログに警告が出ます。もう一つのプロバイダーは `oidc` で、各種類で `enable: true` にできるプロバイダーは一つだけです。
 
 ---
 
 ## リポジトリ
 
-リポジトリの項目には、 `name` 、 `uri` 、任意の `branch` （省略するとリモートの既定のブランチ）、 `credential` 、 `rebase_on_start` 、
-プルのスケジュール `cron` 、そして用途の種類ごとに一つの `use_for_*` フラグがあります。フラグは、アプリがそこから読み込むものです。
+リポジトリの項目には、 `name` 、 `uri` 、任意の `branch` （省略するとリモートの既定のブランチ）、 `credential` 、 `rebase_on_start` 、プルのスケジュール `cron` 、そして用途の種類ごとに一つの `use_for_*` フラグがあります。フラグは、アプリがそこから読み込むものです。7.10.0 以降、省略可能な `path` はリポジトリの一つのフォルダーをルートとして読みます ( `prod` や `envs/prod` など)。複数のインスタンスが一つのリポジトリと一つのブランチを共有し、それぞれが自分のフォルダーを読めます。相対パスで、 `..` 、 `//` 、先頭の `/` は使えず、それ以外の値を持つシードは拒否されます。 [一つのフォルダーをルートにする](../repositories/adding.html#one-folder-as-the-root) を参照してください。
 
-7.10.0 以降、省略可能な `path` はリポジトリの一つのフォルダーをルートとして読みます ( `prod` や `envs/prod` など)。複数のインスタンスが
-一つのリポジトリと一つのブランチを共有し、それぞれが自分のフォルダーを読めます。相対パスで、 `..` 、 `//` 、先頭の `/` は使えず、それ以外の
-値を持つシードは拒否されます。 [一つのフォルダーをルートにする](../repositories/adding.html#one-folder-as-the-root) を参照してください。
-
-7.8.0 からは、すべての用途の種類にフラグがあります。 `use_for_forms` 、 `use_for_playbooks` 、 `use_for_workflows` 、 `use_for_inventories` は
-以前からあり、ほかは新しいものです。
+7.8.0 からは、すべての用途の種類にフラグがあります。 `use_for_forms` 、 `use_for_playbooks` 、 `use_for_workflows` 、 `use_for_inventories` は以前からあり、ほかは新しいものです。
 
 | カテゴリ | フラグ |
 |---|---|
@@ -358,23 +333,15 @@ RTE で設定された同じ変数より優先され、データベースモー�
 | アクセス | `use_for_disclaimer` 、 `use_for_users` 、 `use_for_groups` 、 `use_for_roles` 、 `use_for_ldap` 、 `use_for_sso` |
 | 接続 | `use_for_repositories` 、 `use_for_credentials` 、 `use_for_secret_stores` 、 `use_for_registries` （7.9.0 から）、 `use_for_databases` 、 `use_for_runners` 、 `use_for_ssh` 、 `use_for_notifications` 、 `use_for_chat_assistant` 、 `use_for_mcp` 、 `use_for_syslog` |
 
-フォーム、ワークフロー、インベントリは複数のリポジトリが保持できます。それ以外の種類はそれぞれ最大一つのリポジトリが保持します。
-それらのフラグの同じものを二つのリポジトリに設定したシードは拒否されます。各種類が git に何を保持するかは
-[Git リポジトリ](../repositories/) で説明しています。
+フォーム、ワークフロー、インベントリは複数のリポジトリが保持できます。それ以外の種類はそれぞれ最大一つのリポジトリが保持します。それらのフラグの同じものを二つのリポジトリに設定したシードは拒否されます。各種類が git に何を保持するかは [Git リポジトリ](../repositories/) で説明しています。
 
-`use_for_config` は 7.8.0 から非推奨で、8 で削除されます。引き続き `use_for_roles` 、 `use_for_categories` 、 `use_for_constants` として
-読み込まれ、サーバーログに警告が出ます。複数のリポジトリがこれを宣言した場合、その三つをすでに保持しているリポジトリ（なければファイル内の
-最初のもの）がそれらを保ち、ほかのリポジトリは何も得ません。代わりに三つのフラグを宣言してください。
+`use_for_config` は 7.8.0 から非推奨で、8 で削除されます。引き続き `use_for_roles` 、 `use_for_categories` 、 `use_for_constants` として読み込まれ、サーバーログに警告が出ます。複数のリポジトリがこれを宣言した場合、その三つをすでに保持しているリポジトリ（なければファイル内の最初のもの）がそれらを保ち、ほかのリポジトリは何も得ません。代わりに三つのフラグを宣言してください。
 
 ---
 
 ## メール
 
-メールは `notifications:` のメールチャネルを通じて送られます（ [メール](../notification-channels/mail.html) を参照）。 `settings:` の下の
-キー `mail_server` 、 `mail_port` 、 `mail_secure` 、 `mail_username` 、 `mail_password` 、 `mail_from` は 7.6.0 から非推奨で、8.0.0 で
-削除されます。これらは引き続き動作し、警告を一度ログに記録します。シードはこれらを `default` という名前のメールチャネルにし、 `mail_username` が
-ある場合は smtp 認証情報 `mail-login` を、リレーの場合は独自のサーバーを持たせます。代わりに、上のファイルの `mail` と `smtp-login` のように、
-メールチャネルとその認証情報を自分で宣言してください。
+メールは `notifications:` のメールチャネルを通じて送られます（ [メール](../notification-channels/mail.html) を参照）。 `settings:` の下のキー `mail_server` 、 `mail_port` 、 `mail_secure` 、 `mail_username` 、 `mail_password` 、 `mail_from` は 7.6.0 から非推奨で、8.0.0 で削除されます。これらは引き続き動作し、警告を一度ログに記録します。シードはこれらを `default` という名前のメールチャネルにし、 `mail_username` がある場合は smtp 認証情報 `mail-login` を、リレーの場合は独自のサーバーを持たせます。代わりに、上のファイルの `mail` と `smtp-login` のように、メールチャネルとその認証情報を自分で宣言してください。
 
 ---
 
@@ -394,22 +361,15 @@ RTE で設定された同じ変数より優先され、データベースモー�
 * `ollama`
 * `custom` ：OpenAI 互換のその他のエンドポイント
 
-`ldap` と同じく、 `chat_assistant` セクションは単一行なので、任意のものを除くすべてのフィールドが必須です。省略した任意の
-フィールドは変更されません。
+`ldap` と同じく、 `chat_assistant` セクションは単一行なので、任意のものを除くすべてのフィールドが必須です。省略した任意のフィールドは変更されません。
 
-7.8.0 からは `credential` も受け付けます。これは認証情報セクションの api 認証情報で、そのパスワードが `api_key` の代わりのキーになります
-（その場合は `api_key: ""` と宣言します）。チャットアシスタントには `ENABLE_CHAT=1` も必要ですが、シードはこれを設定しません。
-[チャットアシスタント](../chat/) のページを参照してください。
+7.8.0 からは `credential` も受け付けます。これは認証情報セクションの api 認証情報で、そのパスワードが `api_key` の代わりのキーになります（その場合は `api_key: ""` と宣言します）。チャットアシスタントには `ENABLE_CHAT=1` も必要ですが、シードはこれを設定しません。[チャットアシスタント](../chat/) のページを参照してください。
 
 ---
 
 ## ユーザーとグループ
 
-7.8.0 からは、 `groups` と `users` セクションでローカルのグループとユーザーを宣言します。これらは適用のたびに作成または変更され、削除されることはなく、
-アプリで編集可能なままです（ [ユーザーとグループ](../users-and-groups.html) を参照）。
-
-グループの項目には、 `name` 、任意の `description` 、そして `users` にそのメンバー（ローカルユーザーのユーザー名）があります。ユーザーの項目は
-そのグループについて何も述べないので、グループはそのメンバーを一か所で一覧にします。シードはグループをユーザーより先に適用します。
+7.8.0 からは、 `groups` と `users` セクションでローカルのグループとユーザーを宣言します。これらは適用のたびに作成または変更され、削除されることはなく、アプリで編集可能なままです（ [ユーザーとグループ](../users-and-groups.html) を参照）。グループの項目には、 `name` 、任意の `description` 、そして `users` にそのメンバー（ローカルユーザーのユーザー名）があります。ユーザーの項目はそのグループについて何も述べないので、グループはそのメンバーを一か所で一覧にします。シードはグループをユーザーより先に適用します。
 
 ユーザーの項目には `username` と `type` があります。
 
@@ -418,9 +378,7 @@ RTE で設定された同じ変数より優先され、データベースモー�
 | `local` （既定） | `email` 、 `description` 、 `blocked` 、そしてシードのすべてのシークレットと同じく `${ENV}` 参照としての `password` |
 | `ldap` 、 `entraid` 、 `oidc` | `description` と `blocked` のみ。ほかはサインインのたびにそのディレクトリから取得されます |
 
-新しいローカルユーザーは、それを一覧にしているシードのグループに入るので、少なくとも一つのグループを与えてください。 `password` がない場合、
-管理者がアプリでパスワードを設定するまでサインインできません。ディレクトリのユーザーは初めてサインインする前に作成されるので、
-退職者はサインインを試みる前にブロックされます。組み込みの管理者は宣言しません。それは戻るための手段として残ります。
+新しいローカルユーザーは、それを一覧にしているシードのグループに入るので、少なくとも一つのグループを与えてください。 `password` がない場合、管理者がアプリでパスワードを設定するまでサインインできません。ディレクトリのユーザーは初めてサインインする前に作成されるので、退職者はサインインを試みる前にブロックされます。組み込みの管理者は宣言しません。それは戻るための手段として残ります。
 
 ---
 
@@ -439,16 +397,12 @@ RTE で設定された同じ変数より優先され、データベースモー�
 | `announcements` | **設定 > 外観 > お知らせ** | `name` 、 `message` 、 `level` 、 `enabled` 、 `start_at` 、 `end_at` を持つ項目 |
 | `disclaimer` | **設定 > アクセス > 免責事項** | `version` 、 `title` 、 `text` 、 `checkbox_label` 、 `enabled` 、 `ask_again` を持つ項目 |
 
-どのキーも任意です。セクションが省いたものは、アプリにあるとおりのまま残ります。ロゴとアイコンはアップロードと同じように確認されます
-（画像であること、ロゴは最大 900 KB、アイコンは最大 256 KB）。
+どのキーも任意です。セクションが省いたものは、アプリにあるとおりのまま残ります。ロゴとアイコンはアップロードと同じように確認されます（画像であること、ロゴは最大 900 KB、アイコンは最大 256 KB）。
 
-`mcp` のキーは、 [MCP サーバー](../mcp/) の環境変数を小文字にしたものです。実際の環境で設定されている変数は環境の値を保ちます。
-サーバーログにそう記録され、起動は続行されます。
+`mcp` のキーは、 [MCP サーバー](../mcp/) の環境変数を小文字にしたものです。実際の環境で設定されている変数は環境の値を保ちます。サーバーログにそう記録され、起動は続行されます。
 
-`ssh` は、 `${ENV}` 参照としてのアプリの秘密鍵（公開鍵はそこから作られます）と、アプリが信頼するサーバーを保持します。サーバーは
-known_hosts の行（ホスト、鍵の種類、鍵）で一つずつ示します。起動のたびに適用されます。
+`ssh` は、 `${ENV}` 参照としてのアプリの秘密鍵（公開鍵はそこから作られます）と、アプリが信頼するサーバーを保持します。サーバーは known_hosts の行（ホスト、鍵の種類、鍵）で一つずつ示します。起動のたびに適用されます。
 
-`end_at` が過ぎたお知らせは除外されます。免責事項の `version` は数値で、 `enabled` にできるのは最大一つです。テキストを変更すると
-そのバージョンの修正になり、 `ask_again: true` では、それに同意した全員にもう一度確認します。
+`end_at` が過ぎたお知らせは除外されます。免責事項の `version` は数値で、 `enabled` にできるのは最大一つです。テキストを変更するとそのバージョンの修正になり、 `ask_again: true` では、それに同意した全員にもう一度確認します。
 
 シードがこれらをどこまで所有するかは [管理対象オブジェクト](managed-objects.html#settings-the-seed-declares) にあります。

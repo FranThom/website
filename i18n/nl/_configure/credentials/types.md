@@ -3,7 +3,7 @@ layout: default
 title: Typen referenties
 parent: Inloggegevens
 nav_order: 1
-translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
+translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
 ---
 
 # Typen referenties
@@ -33,7 +33,7 @@ Het type zegt waarvoor een referentie dient. Het bepaalt welke velden het dialoo
 | LDAP | De servers, poort, TLS en certificaten van een directory, en de bind-DN en het wachtwoord | Een [LDAP-directory](../authentication/ldap.html) |
 | Microsoft Entra ID | Een app-registratie: tenant ID, client ID, client secret of certificaat, en omleidings-URI | Een [Entra ID-provider](../authentication/entra-id.html); een mailkanaal dat via [Microsoft 365](../notification-channels/microsoft-365.html) verstuurt |
 | Open ID | De client van een provider: issuer, client ID, client secret en omleidings-URI | Een [OIDC-provider](../authentication/oidc.html) |
-| RTE | Het token (`RTE_TOKEN`) en het adres van een RTE | Een RTE-[runner](../runners.html) |
+| AnsibleForms | Het token (`RTE_TOKEN`) en het adres van een AnsibleForms-runner | Een AnsibleForms-[runner](../runners.html) |
 | AWX, AAP, Ascender | Het token of de aanmelding, en het adres, van dat platform | Een runner van dat type |
 | Semaphore, Rundeck | Het API-token en het adres van dat product | Een runner van dat type |
 | Jenkins | Een gebruiker, het API-token en het adres van een Jenkins | Een Jenkins-runner |
@@ -41,14 +41,9 @@ Het type zegt waarvoor een referentie dient. Het bepaalt welke velden het dialoo
 | Container-registry | Een gebruiker en haar wachtwoord of token, zonder adres: dat staat in de registry. Vanaf 7.9.0 | Een [registry](../registries.html), waarheen een builder de runtime-omgevingen pusht en waaruit een runner ze pullt |
 | Ondertekeningssleutel | Een privésleutel van cosign en zijn wachtwoord. Vanaf 7.9.0 | De `sign` van een runtime-omgeving, waarmee een [builder](../rte/builder.html) zijn image ondertekent |
 
-Een databasereferentie kan van het type MySQL, MSSQL, PostgreSQL, Oracle of MongoDB zijn. Vanaf 7.5.0 wordt ze gekozen door een database uit
-[Verbindingen > Databases](../databases.html), en de upgrade naar 7.5.0 maakt voor elke databasereferentie een database met dezelfde naam.
+Een databasereferentie kan van het type MySQL, MSSQL, PostgreSQL, Oracle of MongoDB zijn. Vanaf 7.5.0 wordt ze gekozen door een database uit [Verbindingen > Databases](../databases.html), en de upgrade naar 7.5.0 maakt voor elke databasereferentie een database met dezelfde naam.
 
-In de API en de [configuratie-seed](../seed/) zijn de typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`,
-`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, en vanaf 7.9.0
-`registry` en `signing_key`. De upgrade vanaf 6
-geeft elke referentie het type `userpass`, of `database` voor een databasereferentie: een formulier gebruikt haar zoals in 6. Wijzig het naar SSH voor een
-aanmelding waarmee het playbook van een workflownode verbinding maakt, of naar API voor een REST API.
+In de API en de [configuratie-seed](../seed/) zijn de typen `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, en vanaf 7.9.0 `registry` en `signing_key`. De upgrade vanaf 6 geeft elke referentie het type `userpass`, of `database` voor een databasereferentie: een formulier gebruikt haar zoals in 6. Wijzig het naar SSH voor een aanmelding waarmee het playbook van een workflownode verbinding maakt, of naar API voor een REST API.
 
 ---
 
@@ -64,12 +59,9 @@ Vanaf 7.6.0 vraagt de stap **Aanmelding** van deze typen eerst hoe de referentie
 | SMTP | **Aanmelden met**: **Geen aanmelding** of **Aanmelding** | Geen aanmelding, voor een relay: alleen **Mail server**, **Mail poort** en **TLS gebruiken**. Aanmelding: die, plus de gebruiker en zijn wachtwoord |
 | Microsoft Entra ID | **Aanmelden met**: **Geheim** of **Certificaat** | Geheim: het **Client secret**. Certificaat: het PEM-**Certificaat** en de privésleutel ervan, voor mail via Microsoft 365, en een optioneel **Client secret** dat bewaard blijft voor de SSO-aanmelding |
 
-Een referentie bewaart alleen wat haar keuze nodig heeft: een SSH-referentie heeft nooit zowel een wachtwoord als een sleutel, het andere
-vervalt bij opslaan. Met **Schrijven naar een sleutel** in de stap **Opslag** worden alleen de keuzes met een wachtwoord aangeboden.
+Een referentie bewaart alleen wat haar keuze nodig heeft: een SSH-referentie heeft nooit zowel een wachtwoord als een sleutel, het andere vervalt bij opslaan. Met **Schrijven naar een sleutel** in de stap **Opslag** worden alleen de keuzes met een wachtwoord aangeboden.
 
-De andere typen melden zich op één manier aan. Een referentie Gebruiker en wachtwoord of API heeft na het wachtwoord de schakelaar
-**Host en poort toevoegen**, zie [Host en poort van een aanmelding](#host-and-port-of-a-login). Het dialoogvenster noemt het
-LDAP-bindwachtwoord **Wachtwoord**, het RTE-token **Token** en het type van een database **Engine**.
+De andere typen melden zich op één manier aan. Een referentie Gebruiker en wachtwoord of API heeft na het wachtwoord de schakelaar **Host en poort toevoegen**, zie [Host en poort van een aanmelding](#host-and-port-of-a-login). Het dialoogvenster noemt het LDAP-bindwachtwoord **Wachtwoord**, het token van een AnsibleForms-runner **Token** en het type van een database **Engine**.
 
 ---
 
@@ -85,20 +77,13 @@ Vanaf 7.3.0 draagt een aanmelding die op één server werkt die server mee, zoda
 | Een secret store | Het adres en de TLS, en het token (`<store>-token`) of de CyberArk-AppID en het certificaat (`<store>-appid`) |
 | Een mailkanaal | De server, poort en TLS, naar zijn `smtp`-referentie, of een nieuwe met de naam `<channel>-smtp` |
 
-De upgrade naar 7.3.0 voert deze verplaatsingen eenmaal uit. Een record dat al een referentie noemde, behoudt haar, en krijgt er een kopie van als
-een ander record dezelfde aanmelding met een andere server gebruikte. Records die in de [configuratie-seed](../seed/) zijn gedeclareerd, blijven zoals de seed ze heeft.
-De referenties van de verbindingen en aanmeldingen kunnen alleen door een admin worden gewijzigd, zie [Wie een referentie mag wijzigen](../credentials.html#who-may-change-a-credential).
+De upgrade naar 7.3.0 voert deze verplaatsingen eenmaal uit. Een record dat al een referentie noemde, behoudt haar, en krijgt er een kopie van als een ander record dezelfde aanmelding met een andere server gebruikte. Records die in de [configuratie-seed](../seed/) zijn gedeclareerd, blijven zoals de seed ze heeft. De referenties van de verbindingen en aanmeldingen kunnen alleen door een admin worden gewijzigd, zie [Wie een referentie mag wijzigen](../credentials.html#who-may-change-a-credential).
 
 ---
 
 ## Host en poort van een aanmelding
 
-Vanaf 7.6.0 kan een referentie Gebruiker en wachtwoord of API ook een optionele **Host** en **Poort** bevatten: in de stap
-**Aanmelding** toont de schakelaar **Host en poort toevoegen** na het wachtwoord ze.
-
-Ze bereiken het playbook en de expressies met de referentie, als `host` en `port`, naast `user` en `password`: via de `credentials`
-van een formulier en [`fn.fnCredentials`](../expressions/credentials.html). Een referentie die uit een secret store wordt gelezen, behoudt
-haar eigen host en poort, en neemt die van het geheim alleen waar ze leeg zijn. SSH- en databasereferenties hadden ze altijd al.
+Vanaf 7.6.0 kan een referentie Gebruiker en wachtwoord of API ook een optionele **Host** en **Poort** bevatten: in de stap **Aanmelding** toont de schakelaar **Host en poort toevoegen** na het wachtwoord ze. Ze bereiken het playbook en de expressies met de referentie, als `host` en `port`, naast `user` en `password`: via de `credentials` van een formulier en [`fn.fnCredentials`](../expressions/credentials.html). Een referentie die uit een secret store wordt gelezen, behoudt haar eigen host en poort, en neemt die van het geheim alleen waar ze leeg zijn. SSH- en databasereferenties hadden ze altijd al.
 
 ---
 
@@ -111,16 +96,10 @@ Vanaf 7.6.0 kan een SSH-referentie zich aanmelden met een privésleutel in plaat
 | Privésleutel | De PEM- of OpenSSH-privésleutel waarmee het playbook zich aanmeldt. Versleuteld opgeslagen, nooit meer getoond: leeg gelaten blijft de opgeslagen sleutel. |
 | Wachtwoordzin | De wachtwoordzin van de sleutel, als die er een heeft. Versleuteld opgeslagen. |
 
-Ze meldt zich met het een of het ander aan, nooit met beide: bij opslaan wist een sleutel het opgeslagen wachtwoord, en **Wachtwoord**
-de opgeslagen sleutel en wachtwoordzin, zoals de pagina van de referentie zegt. Ze worden nooit door de API teruggegeven, en worden gemaskeerd in de uitvoer.
+Ze meldt zich met het een of het ander aan, nooit met beide: bij opslaan wist een sleutel het opgeslagen wachtwoord, en **Wachtwoord** de opgeslagen sleutel en wachtwoordzin, zoals de pagina van de referentie zegt. Ze worden nooit door de API teruggegeven, en worden gemaskeerd in de uitvoer.
 
-Wanneer een formulier de referentie in `ansibleCredentials` noemt, schrijft de RTE de sleutel naar een privé tijdelijk bestand (in een eigen
-map, alleen leesbaar voor zijn gebruiker) en geeft hem aan het playbook door als `ansible_ssh_private_key_file`. Een sleutel met een
-wachtwoordzin wordt geladen in een `ssh-agent` die alleen voor die job wordt gestart, en het bestand wordt verwijderd zodra hij geladen is.
-Het bestand en de agent zijn weg wanneer de job eindigt, ook bij een mislukte of afgebroken job, zodat er nooit een sleutel achterblijft
-op de RTE die de job heeft uitgevoerd.
+Wanneer een formulier de referentie in `ansibleCredentials` noemt, schrijft de runner de sleutel, in de container waarin het playbook draait, naar een privé tijdelijk bestand (in een eigen map, alleen leesbaar voor zijn gebruiker) en geeft hem aan het playbook door als `ansible_ssh_private_key_file`. Een sleutel met een wachtwoordzin wordt geladen in een `ssh-agent` die alleen voor die job wordt gestart, en het bestand wordt verwijderd zodra hij geladen is. Het bestand en de agent zijn weg wanneer de job eindigt, ook bij een mislukte of afgebroken job, zodat er geen sleutel achterblijft.
 
-De RTE-images hebben `ssh-agent` en `ssh-add`; op een eigen RTE zonder ze faalt een job met een sleutel met wachtwoordzin, met die melding.
+De [RTE-images](../rte/images.html) hebben `ssh-agent` en `ssh-add`; op een eigen image zonder ze faalt een job met een sleutel met wachtwoordzin, met die melding.
 
-De `credentials` van een formulier die een SSH-referentie noemen, geven de sleutel aan het playbook als `private_key`, en de wachtwoordzin als
-`private_key_passphrase`. In de [configuratie-seed](../seed/) is de sleutel de `client_key` van de referentie en de wachtwoordzin `key_passphrase`.
+De `credentials` van een formulier die een SSH-referentie noemen, geven de sleutel aan het playbook als `private_key`, en de wachtwoordzin als `private_key_passphrase`. In de [configuratie-seed](../seed/) is de sleutel de `client_key` van de referentie en de wachtwoordzin `key_passphrase`.

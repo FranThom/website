@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Formularios de workflow
-parent: Formularios
+parent: "Tipos de formulario"
 nav_order: 6
-translated_from: 84ff9fbe71945ce4437cf82034f80a6bfa8b3691
+translated_from: 0d3dd9cc2928910d50f82f5171e20d880c6d676b
 ---
 
 # Formularios de workflow
@@ -35,8 +35,7 @@ Formularios que ejecutan uno de los workflows del diseñador
 
 ## Propiedades
 
-Propiedades específicas de `type: workflow`, además de las [propiedades comunes de los formularios](common.html). La
-sección [Workflows](../workflows/) describe los propios archivos de workflow.
+Propiedades específicas de `type: workflow`, además de las [propiedades comunes de los formularios](common.html). La sección [Workflows](../workflows/) describe los propios archivos de workflow.
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

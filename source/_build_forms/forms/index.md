@@ -1,13 +1,13 @@
 ---
 layout: default
-title: Forms
+title: "Form types"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
 ---
 
-# Forms
+# Form types
 {: .no_toc }
 
 Define the forms your users fill in
@@ -17,9 +17,7 @@ Define the forms your users fill in
 
 For form authors: how forms are written in YAML, where they are loaded from, and the properties of each form type.
 
-Forms are the core of AnsibleForms. Each form is a web interface that collects user input and, with that data, runs an
-Ansible playbook, an AWX, AAP or Ascender template, a Semaphore template, a Rundeck or Jenkins job, or a
-[workflow](../workflows/).
+Forms are the core of AnsibleForms. Each form is a web interface that collects user input and, with that data, runs an Ansible playbook, an AWX, AAP or Ascender template, a Semaphore template, a Rundeck or Jenkins job, or a [workflow](../workflows/).
 
 Forms are defined in YAML files in the forms folder. Each YAML file contains either a single form or a list of forms, and subfolders can be used to organize them.
 
@@ -41,11 +39,9 @@ AnsibleForms loads forms from the following locations:
    - Forms from all enabled repositories are merged automatically.
    - Each repository is first checked for a `forms/` subfolder.
    - If no `forms/` subfolder exists, the repository root is used.
-   - Forms created in the designer and not pushed yet are kept in a staging folder
-     ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) and loaded with them.
+   - Forms created in the designer and not pushed yet are kept in a staging folder ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) and loaded with them.
 
-2. **FROM LOCAL FOLDER** : the local `forms/` folder
-   ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), when no repository has "use for forms" enabled
+2. **FROM LOCAL FOLDER** : the local `forms/` folder ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), when no repository has "use for forms" enabled
 
 {: .warning }
 > **Note:** When "use for forms" is enabled on multiple repositories, all their forms are merged. Form names must be unique across repositories to avoid conflicts.
@@ -93,14 +89,11 @@ The Designer shows every copy, its range next to its name. A copy that is not fo
 
 ## Where a form runs
 
-A form's type decides the kind of [runner](../runners.html) its job runs on: an RTE for `ansible`, an AWX runner for `awx`,
-`aap` and `ascender`, and a runner of its own type for `semaphore`, `rundeck` and `jenkins`.
+A form's type decides the kind of [runner](../runners.html) its job runs on: an AnsibleForms runner for `ansible`, an AWX runner for `awx`, `aap` and `ascender`, and a runner of its own type for `semaphore`, `rundeck` and `jenkins`.
 
 - `runner: <name>` on the form picks a runner of that type by name; without it, the job runs on the default runner of the type.
-- A runner disabled under **Connections > Runners** fails the job, whether the form names it or it is the default. The job
-  never falls back to another runner.
-- When one of the user's roles lists `runners` in `config.yaml`, the job may only run on a runner such a role lists, or it is
-  refused. Roles without the list do not limit it, and an admin is never limited.
+- A runner disabled under **Connections > Runners** fails the job, whether the form names it or it is the default. The job never falls back to another runner.
+- When one of the user's [roles](../repositories/roles.html#role-fields) lists `runners`, the job may only run on a runner such a role lists, or it is refused. Roles without the list do not limit it, and an admin is never limited.
 
 ---
 

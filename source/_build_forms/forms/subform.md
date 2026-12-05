@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Subform
-parent: Forms
+parent: "Form types"
 nav_order: 4
 ---
 

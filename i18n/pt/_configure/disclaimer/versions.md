@@ -3,7 +3,7 @@ layout: default
 title: Versões
 parent: Aviso legal
 nav_order: 2
-translated_from: dcab4535a8f7e4aeaff321136564ab14d61dc3fa
+translated_from: ba4e206e36639f8e60d77bfcdbc01111b77f5d81
 ---
 
 # Versões
@@ -26,8 +26,7 @@ A partir da 7.3.0, cada versão tem uma página própria, em `/settings/disclaim
 | **Detalhes** | O título, o texto e o texto da caixa, e o interruptor **Ativada**, que é guardado de imediato |
 | **Aceitações** | Quem aceitou esta versão, consulte [Aceitações](acceptances.html) |
 
-**Pré-visualizar** mostra a caixa de diálogo tal como os utilizadores a verão, e **Eliminar** remove a versão com as suas aceitações. A caixa de pesquisa acima dos
-separadores pesquisa em ambos ao mesmo tempo: os campos correspondentes em **Detalhes** e as linhas correspondentes em **Aceitações**.
+**Pré-visualizar** mostra a caixa de diálogo tal como os utilizadores a verão, e **Eliminar** remove a versão com as suas aceitações. A caixa de pesquisa acima dos separadores pesquisa em ambos ao mesmo tempo: os campos correspondentes em **Detalhes** e as linhas correspondentes em **Aceitações**.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Wstrzymywanie zadań
 parent: Zadania
 nav_order: 3.5
-translated_from: f1b19f0af666a9d41469e7b55f74a2df8e9451ca
+translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
 ---
 
 # Wstrzymywanie zadań
@@ -61,20 +61,15 @@ Zadanie, które można wstrzymać, ma pomarańczowy przycisk na stronie, między
 * **Wstrzymaj po bieżącym tasku** dla playbooka;
 * **Wstrzymaj po bieżącym kroku** dla workflow.
 
-Po żądaniu przycisk pokazuje **Zażądano pauzy**, aż zadanie dojdzie do wstrzymania. Ma ono wtedy stan `paused`, jego czas stoi, a
-jego strona otwiera się na końcu wyjścia, z pomarańczowym **Wznów** i polem **Czas wstrzymania**.
+Po żądaniu przycisk pokazuje **Zażądano pauzy**, aż zadanie dojdzie do wstrzymania. Ma ono wtedy stan `paused`, jego czas stoi, a jego strona otwiera się na końcu wyjścia, z pomarańczowym **Wznów** i polem **Czas wstrzymania**.
 
-Wiersz tytułu strony zadania oferuje też **Wstrzymaj zadanie** i **Wznów zadanie**. W API są to
-`POST /api/v2/job/{id}/pause` i `POST /api/v2/job/{id}/resume`; wznowienie wysłane przed dojściem do pauzy cofa ją.
+Wiersz tytułu strony zadania oferuje też **Wstrzymaj zadanie** i **Wznów zadanie**. W API są to `POST /api/v2/job/{id}/pause` i `POST /api/v2/job/{id}/resume`; wznowienie wysłane przed dojściem do pauzy cofa ją.
 
 ---
 
 ## Lista Wstrzymane
 
-Menu **Zadania** pokazuje je w **Bieżące** jako **Wstrzymane** (`/jobs/paused`), z pomarańczowym licznikiem, gdy jakieś czeka.
-
-Zaznaczone zadania wznawia się razem przyciskiem **Wznów** albo przerywa przyciskiem **Przerwij**, który najpierw pyta. Menu wiersza
-(⋮) wstrzymanego zadania oferuje też **Wznów** i **Przerwij**, a kliknięcie otwiera jego stronę.
+Menu **Zadania** pokazuje je w **Bieżące** jako **Wstrzymane** (`/jobs/paused`), z pomarańczowym licznikiem, gdy jakieś czeka. Zaznaczone zadania wznawia się razem przyciskiem **Wznów** albo przerywa przyciskiem **Przerwij**, który najpierw pyta. Menu wiersza (⋮) wstrzymanego zadania oferuje też **Wznów** i **Przerwij**, a kliknięcie otwiera jego stronę.
 
 ---
 
@@ -87,20 +82,15 @@ Zadanie wstrzymane zbyt długo jest przerywane: wstrzymany playbook zajmuje miej
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | Godziny, przez które zadanie może być wstrzymane; `0` nigdy nie przerywa |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Kiedy działa sprawdzenie |
 
-[Proces systemowy](system-tasks.html) **Przerwij wygasłe pauzy zadań** co 5 minut sprawdza wstrzymane zadania i przerywa te, które
-przekroczyły limit, co podaje ich wyjście. Limit ustawia się w **Ustawienia > System > Ogólne**, na karcie **Zadania**.
+[Proces systemowy](system-tasks.html) **Przerwij wygasłe pauzy zadań** co 5 minut sprawdza wstrzymane zadania i przerywa te, które przekroczyły limit, co podaje ich wyjście. Limit ustawia się w **Ustawienia > System > Ogólne**, na karcie **Zadania**.
 
 ---
 
 ## Wznawianie po restarcie runnera
 
-Playbook zapisuje punkty kontrolne w trakcie działania, aby restart jego runnera nie kończył go jako porzuconego.
+Playbook zapisuje punkty kontrolne w trakcie działania, aby restart jego runnera nie kończył go jako porzuconego. Po każdym tasku runner zapisuje facts każdego hosta, zarejestrowane wyniki, wartości `set_fact` i `include_vars` oraz pierwszy niedokończony task, zaszyfrowane w bazie danych, nigdy niepokazywane i usuwane po zakończeniu zadania.
 
-Po każdym tasku runner zapisuje facts każdego hosta, zarejestrowane wyniki, wartości `set_fact` i `include_vars` oraz pierwszy
-niedokończony task, zaszyfrowane w bazie danych, nigdy niepokazywane i usuwane po zakończeniu zadania.
-
-Gdy runner wrócił po restarcie bez playbooka, zadanie jest wstrzymywane zamiast porzucone, a wyjście mówi, gdzie stanęło. **Wznów**
-uruchamia je od pierwszego niedokończonego taska, z jego facts i zmiennymi, bez nieudanych hostów.
+Gdy runner wrócił po restarcie bez playbooka, zadanie jest wstrzymywane zamiast porzucone, a wyjście mówi, gdzie stanęło. **Wznów** uruchamia je od pierwszego niedokończonego taska, z jego facts i zmiennymi, bez nieudanych hostów.
 
 Playbook dobrze się wznawia, gdy:
 
@@ -109,8 +99,7 @@ Playbook dobrze się wznawia, gdy:
 * taski są idempotentne: task działający przy zatrzymaniu runnera rusza znów na każdym hoście;
 * jego plays działają ze strategią `linear`, bez `serial` i `vars_prompt`.
 
-Wznowienie jest odrzucane tam, gdzie nic nie da się odtworzyć, np. w bloku z `rescue` lub `always`, albo gdy powiadomiony handler
-jeszcze nie zadziałał. Strona ukrywa wtedy **Wznów**, wyjście podaje powód, a zostaje tylko **Przerwij**.
+Wznowienie jest odrzucane tam, gdzie nic nie da się odtworzyć, np. w bloku z `rescue` lub `always`, albo gdy powiadomiony handler jeszcze nie zadziałał. Strona ukrywa wtedy **Wznów**, wyjście podaje powód, a zostaje tylko **Przerwij**.
 
 ---
 
@@ -120,10 +109,9 @@ Wstrzymanie playbooka wymaga runnera w wersji 7.10.0 lub nowszej, a jego punkty 
 
 | Runner | Wstrzymanie i wznowienie | Wznowienie po restarcie |
 |---|---|---|
-| Node RTE, tryb `outbound` lub `inbound` | Tak | Tak |
-| Node RTE, przestarzały tryb `database` | Tak | Nie: zadanie kończy się jako porzucone |
-| [RTE Runner w Go](../rte/runner/#pause-and-resume) | Tak, na Docker, Podman i Kubernetes | Tak |
+| [Runner Node](../rte/run.html), tryb `outbound` lub `inbound` | Tak | Tak |
+| Runner Node, przestarzały tryb `database` | Tak | Nie: zadanie kończy się jako porzucone |
+| [Runner](../rte/runner/#pause-and-resume) w Go | Tak, na Docker, Podman i Kubernetes | Tak |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | Nie | Nie |
 
-Na Kubernetes zadania, które Runner w Go uruchomił przed aktualizacją do 7.10.0, nie można wstrzymać: Runner zapisuje pauzę w logu, a
-zadanie działa dalej. Playbook uruchomiony przed 7.10.0 nie ma punktów kontrolnych.
+Na Kubernetes zadania, które Runner uruchomił przed aktualizacją do 7.10.0, nie można wstrzymać: zapisuje on pauzę w logu, a zadanie działa dalej. Playbook uruchomiony przed 7.10.0 nie ma punktów kontrolnych i nie może zostać wznowiony po restarcie.

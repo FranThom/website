@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Workflow forms
-parent: Forms
+parent: "Form types"
 nav_order: 6
 ---
 
@@ -34,8 +34,7 @@ Forms that run one of the designer's workflows
 
 ## Properties
 
-Properties specific to `type: workflow`, in addition to the [common form properties](common.html). The
-[Workflows](../workflows/) section describes the workflow files themselves.
+Properties specific to `type: workflow`, in addition to the [common form properties](common.html). The [Workflows](../workflows/) section describes the workflow files themselves.
 
 {% assign workflow_props = form_object.items | where_exp: "p", "p.with_types contains 'workflow'" %}
 {% assign workflow_groups = workflow_props | map: "group" | uniq | sort_natural %}

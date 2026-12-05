@@ -2,7 +2,7 @@
 layout: default
 title: Obter ajuda
 nav_order: 3
-translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
+translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
 ---
 
 # Obter ajuda
@@ -50,8 +50,7 @@ Um relatório que possa ser reproduzido é corrigido mais depressa. O modelo de 
 * **Passos para reproduzir** : o que fez, o que esperava e o que aconteceu em vez disso
 * **Evidências** : as linhas relevantes do registo do servidor, e uma captura de ecrã quando o problema é visível
 
-Para um problema com um formulário, inclua uma definição de formulário mínima que o mostre. Retire as palavras-passe, os tokens, os nomes de hosts e quaisquer
-outros dados privados dos registos e dos formulários antes de os publicar: as issues e as discussões são públicas.
+Para um problema com um formulário, inclua uma definição de formulário mínima que o mostre. Retire as palavras-passe, os tokens, os nomes de hosts e quaisquer outros dados privados dos registos e dos formulários antes de os publicar: as issues e as discussões são públicas.
 
 ---
 
@@ -59,5 +58,4 @@ outros dados privados dos registos e dos formulários antes de os publicar: as i
 
 **Nunca abra uma issue pública para isso:** use [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new), que só os maintainers veem.
 
-A [política de segurança](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) lista as versões suportadas e
-o que acontece depois de comunicar.
+A [política de segurança](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) lista as versões suportadas e o que acontece depois de comunicar.

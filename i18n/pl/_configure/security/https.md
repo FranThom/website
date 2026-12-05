@@ -5,7 +5,7 @@ parent: Bezpieczeństwo
 nav_order: 2
 redirect_from:
   - /production/https.html
-translated_from: 2d8601a66c8f664c1cf762e7829e2c1251248a19
+translated_from: df54aa3e3f4a5bc00ab529b615a11ed1dddb90fc
 ---
 
 # HTTPS
@@ -41,28 +41,21 @@ HTTPS w aplikacji kontrolują trzy zmienne:
 | [`HTTPS_KEY`](../customization/server.html#env_HTTPS_KEY) | `%PERSISTENT_FOLDER%/certificates/key.pem` | Klucz prywatny, PEM |
 | [`HTTPS_CERT`](../customization/server.html#env_HTTPS_CERT) | `%PERSISTENT_FOLDER%/certificates/cert.pem` | Certyfikat serwera, PEM |
 
-W obrazie kontenera folder trwały to `/app/dist/persistent`, więc domyślne pliki to
-`/app/dist/persistent/certificates/key.pem` i `cert.pem`. W projekcie docker-compose jest to `data/certificates/`
-na hoście.
+W obrazie kontenera folder trwały to `/app/dist/persistent`, więc domyślne pliki to `/app/dist/persistent/certificates/key.pem` i `cert.pem`. W projekcie docker-compose jest to `data/certificates/` na hoście.
 
 ---
 
 ## Przykładowy certyfikat
 
-Gdy `HTTPS=1`, a przy starcie brakuje któregoś z plików, AnsibleForms zapisuje w dzienniku `httpsKey or httpsCert not found, copying from
-templates` i kopiuje przykładowy klucz i certyfikat z obrazu do skonfigurowanych ścieżek. Jeśli kopiowanie się nie uda,
-aplikacja się zatrzymuje.
+Gdy `HTTPS=1`, a przy starcie brakuje któregoś z plików, AnsibleForms zapisuje w dzienniku `httpsKey or httpsCert not found, copying from templates` i kopiuje przykładowy klucz i certyfikat z obrazu do skonfigurowanych ścieżek. Jeśli kopiowanie się nie uda, aplikacja się zatrzymuje.
 
-Ten certyfikat jest samopodpisany dla `CN=ansibleforms` i jest **taki sam w każdej instalacji**: jego klucz prywatny
-jest dostarczany w publicznym obrazie. Wystarczy do pierwszego zapoznania się, ale przeglądarki ostrzegają przed nim, a każdy może odszyfrować ruch
-nim chroniony. Zastąp go, zanim instancja będzie przechowywać prawdziwe poświadczenia.
+Ten certyfikat jest samopodpisany dla `CN=ansibleforms` i jest **taki sam w każdej instalacji**: jego klucz prywatny jest dostarczany w publicznym obrazie. Wystarczy do pierwszego zapoznania się, ale przeglądarki ostrzegają przed nim, a każdy może odszyfrować ruch nim chroniony. Zastąp go, zanim instancja będzie przechowywać prawdziwe poświadczenia.
 
 ---
 
 ## Zastąpienie certyfikatu
 
-Użyj certyfikatu wystawionego dla nazwy hosta, którą wpisują użytkownicy, przez Twoje CA lub klienta ACME, w formacie PEM.
-Plik certyfikatu może zawierać pełny łańcuch: najpierw certyfikat serwera, potem pośrednie.
+Użyj certyfikatu wystawionego dla nazwy hosta, którą wpisują użytkownicy, przez Twoje CA lub klienta ACME, w formacie PEM. Plik certyfikatu może zawierać pełny łańcuch: najpierw certyfikat serwera, potem pośrednie.
 
 1. Skopiuj pliki do folderu trwałego lub w dowolne miejsce, z którego aplikacja może je odczytać:
 
@@ -88,10 +81,6 @@ openssl req -x509 -newkey rsa:4096 -nodes -days 825 \
 
 ## Odnawianie bez restartu
 
-Zmiana `HTTPS_KEY` lub `HTTPS_CERT` na stronach ustawień przeładowuje klucz i certyfikat w działającym serwerze.
-Nowe połączenia dostają nowy certyfikat, otwarte zachowują stary. Jeśli nowych plików nie da się odczytać lub nie tworzą prawidłowej
-pary, bieżący certyfikat zostaje, a w dzienniku pojawia się ostrzeżenie.
+Zmiana `HTTPS_KEY` lub `HTTPS_CERT` na stronach ustawień przeładowuje klucz i certyfikat w działającym serwerze. Nowe połączenia dostają nowy certyfikat, otwarte zachowują stary. Jeśli nowych plików nie da się odczytać lub nie tworzą prawidłowej pary, bieżący certyfikat zostaje, a w dzienniku pojawia się ostrzeżenie.
 
-Działa to tylko wtedy, gdy strony ustawień mogą zapisywać środowisko ([`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)
-ma wartość `1`), a zmienna nie jest ustawiona w rzeczywistym środowisku. Gdy odnowienie zastępuje pliki pod tymi samymi
-ścieżkami, uruchom aplikację ponownie.
+Działa to tylko wtedy, gdy strony ustawień mogą zapisywać środowisko ([`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT) ma wartość `1`), a zmienna nie jest ustawiona w rzeczywistym środowisku. Gdy odnowienie zastępuje pliki pod tymi samymi ścieżkami, uruchom aplikację ponownie.

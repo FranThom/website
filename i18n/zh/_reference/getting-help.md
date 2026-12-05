@@ -2,7 +2,7 @@
 layout: default
 title: 获取帮助
 nav_order: 3
-translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
+translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
 ---
 
 # 获取帮助
@@ -50,8 +50,7 @@ translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
 * **复现步骤**：您做了什么、期望发生什么，以及实际发生了什么
 * **证据**：服务器日志中的相关行，问题可见时附上截图
 
-如果是表单的问题，请附上一个能体现问题的最小表单定义。发布之前，请从日志和表单中删除密码、令牌、主机名和其他
-任何隐私数据：issue 和讨论都是公开的。
+如果是表单的问题，请附上一个能体现问题的最小表单定义。发布之前，请从日志和表单中删除密码、令牌、主机名和其他任何隐私数据：issue 和讨论都是公开的。
 
 ---
 
@@ -59,5 +58,4 @@ translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
 
 **切勿为此开公开 issue：** 请使用 [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)，只有维护者能看到。
 
-[安全策略](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) 列出了受支持的版本，以及
-报告之后会发生什么。
+[安全策略](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) 列出了受支持的版本，以及报告之后会发生什么。

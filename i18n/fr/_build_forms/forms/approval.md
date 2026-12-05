@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Points d'approbation
-parent: Formulaires
+parent: "Types de formulaire"
 nav_order: 8
-translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
+translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
 ---
 
 # Points d'approbation
@@ -32,8 +32,7 @@ Un point d'approbation met le job en pause à son emplacement dans le formulaire
 
 ## Approuver son propre job
 
-Depuis la 7.3.0, l'utilisateur qui a lancé un job ne peut pas l'approuver, même avec l'un des rôles de l'approbation : il faut donc une deuxième personne ; un admin peut toujours approuver, y compris ses propres jobs.
-Celui qui l'a lancé peut toujours rejeter (retirer) son propre job. Définissez `allowSelf: true` s'il peut aussi l'approuver, par exemple dans un formulaire de test :
+Depuis la 7.3.0, l'utilisateur qui a lancé un job ne peut pas l'approuver, même avec l'un des rôles de l'approbation : il faut donc une deuxième personne ; un admin peut toujours approuver, y compris ses propres jobs. Celui qui l'a lancé peut toujours rejeter (retirer) son propre job. Définissez `allowSelf: true` s'il peut aussi l'approuver, par exemple dans un formulaire de test :
 
 ```yaml
 approval:

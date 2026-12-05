@@ -5,7 +5,7 @@ nav_order: 15
 has_children: true
 has_toc: false
 permalink: /security/
-translated_from: e299ab0a4ffb1c12441a3b3fec6eaaef4a19de79
+translated_from: f1b1d90a4c6a6e733e2f0de4e40104954adf4e68
 ---
 
 # 安全
@@ -30,5 +30,4 @@ translated_from: e299ab0a4ffb1c12441a3b3fec6eaaef4a19de79
 | [HTTPS](https.html) | TLS 在哪里终止、由应用提供 HTTPS，以及替换示例证书 |
 | [密钥与加密](secrets.html) | `ENCRYPTION_SECRET`、`ACCESS_TOKEN_SECRET` 以及令牌有效期 |
 
-相关页面：登录方式参见 [身份验证](../authentication/)，每次启动时的服务器端检查参见 [启动验证](../launch-validation/)，
-以及 [安全变量](../customization/security.html)。
+相关页面：登录方式参见 [身份验证](../authentication/)，每次启动时的服务器端检查参见 [启动验证](../launch-validation/)，以及 [安全变量](../customization/security.html)。

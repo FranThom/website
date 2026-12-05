@@ -3,7 +3,7 @@ layout: default
 title: HashiCorp Vault
 parent: シークレットストア
 nav_order: 1
-translated_from: 1134189481b234cb2b18edbabd74427e37d2f43c
+translated_from: a50a6b9ec3736013b63a88cdc8523555c39c6d98
 ---
 
 # HashiCorp Vault
@@ -28,8 +28,7 @@ HashiCorp Vault KV で認証情報を読み書きし、動的シークレット�
 | KV バージョン | `2` （既定）または `1` 。 |
 | 既定のマウント | スラッシュのない参照に使われます。たとえば `myapp` は `secret/data/myapp` になります。 |
 
-シークレットの参照はパスで、たとえば `secret/myapp/prod` です。KV v2 では、 `/data/` の部分を省くと
-自動的に挿入されます。
+シークレットの参照はパスで、たとえば `secret/myapp/prod` です。KV v2 では、 `/data/` の部分を省くと自動的に挿入されます。
 
 ---
 
@@ -44,8 +43,7 @@ HashiCorp Vault KV で認証情報を読み書きし、動的シークレット�
 | 書き込みを許可 | **保存** 時に認証情報がユーザーとパスワードをこのストアへ書き込めるようにします。既定ではオフです。 |
 | 書き込みプレフィックス | 認証情報を書き込むパス、またはその配下、例 `secret/ansibleforms`。マウントだけ（例 `secret`）ならマウント全体を許可します。書き込みがオンのとき必須です。 |
 
-シークレットは `username` と `password` として、ストアの **KV バージョン** に従い KV v2 または v1 に書き込まれます。トークンにはプレフィックス配下で
-read、create、update の権限が必要です。read はすでにシークレットがあるかを確認します。KV v2 でプレフィックスが `secret/ansibleforms` の場合：
+シークレットは `username` と `password` として、ストアの **KV バージョン** に従い KV v2 または v1 に書き込まれます。トークンにはプレフィックス配下でread、create、update の権限が必要です。read はすでにシークレットがあるかを確認します。KV v2 でプレフィックスが `secret/ansibleforms` の場合：
 
 ```hcl
 path "secret/data/ansibleforms/*" {
@@ -59,9 +57,7 @@ path "secret/data/ansibleforms/*" {
 
 ## 動的なデータベースの認証情報
 
-`database/creds/readonly` のような `<mount>/creds/<role>` 形式の参照は、Vault のデータベースエンジンなどの
-動的シークレットエンジンから読み込みます。その場合、Vault は読み込みのたびに、リースの期間有効な新しいデータベース
-アカウントを作成します。
+`database/creds/readonly` のような `<mount>/creds/<role>` 形式の参照は、Vault のデータベースエンジンなどの動的シークレットエンジンから読み込みます。その場合、Vault は読み込みのたびに、リースの期間有効な新しいデータベースアカウントを作成します。
 
 - アカウントは、キャッシュ時間ではなくリースの 80% の間再利用されます。キャッシュが `0` の場合は、クエリのたびに新しいものを読み込みます。
 - Vault が返すのはユーザーとパスワードだけです。接続のそれ以外の情報は認証情報の行に入れてください。

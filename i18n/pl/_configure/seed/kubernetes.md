@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Config seed
 nav_order: 4
-translated_from: d0af2f85ca01d9d785f4333aafd1ca0ae9f2ef9d
+translated_from: e5b669440abc5d4e1bec69c5f05cb5e09e817cc6
 ---
 
 # Kubernetes
@@ -75,16 +75,8 @@ spec:
 ```
 
 {: .note }
-> **Jeden pod, z nieustawionym `AF_ROLE`.** Ten pod uruchamia aplikację WWW i worker w jednym procesie. Harmonogramy, nocna
-> kopia zapasowa i pozostała praca w tle działają tylko w procesie, który trzyma blokadę workera w bazie danych, blokada
-> projektanta to tabela w bazie danych, a playbooki działają na RTE, nie w tym podzie. Mimo to zachowaj `replicas: 1` ze strategią
-> `Recreate`: przy aktualizacji nowy pod czeka, aż worker załata schemat, a stary pod trzyma
-> blokadę workera, dopóki się nie zatrzyma. Aby uruchomić kilka węzłów WWW, podziel je na węzły `AF_ROLE=app` i worker, jak
-> opisuje strona [Skalowanie](../production/scaling.html).
+> **Jeden pod, z nieustawionym `AF_ROLE`.** Ten pod uruchamia aplikację WWW i worker w jednym procesie. Harmonogramy, nocna kopia zapasowa i pozostała praca w tle działają tylko w procesie, który trzyma blokadę workera w bazie danych, blokada projektanta to tabela w bazie danych, a playbooki działają na [runnerze](../rte/runner/), nie w tym podzie. Mimo to zachowaj `replicas: 1` ze strategią `Recreate`: przy aktualizacji nowy pod czeka, aż worker załata schemat, a stary pod trzyma blokadę workera, dopóki się nie zatrzyma. Aby uruchomić kilka węzłów WWW, podziel je na węzły `AF_ROLE=controller` i worker, jak opisuje strona [Skalowanie](../production/scaling.html).
 
-`ENCRYPTION_SECRET` musi być ustawiony, zanim zostanie wprowadzone jakiekolwiek poświadczenie. Gdy poświadczenia pochodzą
-z seeda, baza danych staje się w praktyce pamięcią podręczną, więc jej odtworzenie oznacza ponowne zastosowanie
-seeda zamiast ręcznego wprowadzania wszystkiego od nowa.
+`ENCRYPTION_SECRET` musi być ustawiony, zanim zostanie wprowadzone jakiekolwiek poświadczenie. Gdy poświadczenia pochodzą z seeda, baza danych staje się w praktyce pamięcią podręczną, więc jej odtworzenie oznacza ponowne zastosowanie seeda zamiast ręcznego wprowadzania wszystkiego od nowa.
 
-Obie sondy nie wymagają logowania. Przy [`BASE_URL`](../customization/server.html#env_BASE_URL) ich ścieżki zaczynają się od niego, a
-strona [Monitorowanie](../production/monitoring.html) opisuje, co sprawdza każda z nich.
+Obie sondy nie wymagają logowania. Przy [`BASE_URL`](../customization/server.html#env_BASE_URL) ich ścieżki zaczynają się od niego, a strona [Monitorowanie](../production/monitoring.html) opisuje, co sprawdza każda z nich.

@@ -3,7 +3,7 @@ layout: default
 title: Änderungen pullen
 parent: Git-Repositories
 nav_order: 3
-translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
+translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 ---
 
 # Änderungen pullen
@@ -19,8 +19,7 @@ Geplante, manuelle und API-Pulls, und lokale Änderungen
 
 ## Änderungen pullen
 
-Ein Repository wird nach seinem Zeitplan, beim Start, von der Seite aus oder über die API gepullt; es gibt keinen Webhook-Endpunkt. Ab 7.9.0 wird ein
-ausgeschaltetes Repository von keinem davon gepullt (siehe [Ein Repository ausschalten](adding.html#turning-a-repository-off)).
+Ein Repository wird nach seinem Zeitplan, beim Start, von der Seite aus oder über die API gepullt; es gibt keinen Webhook-Endpunkt. Ab 7.9.0 wird ein ausgeschaltetes Repository von keinem davon gepullt (siehe [Ein Repository ausschalten](adding.html#turning-a-repository-off)).
 
 | Auslöser | Wie |
 |---|---|
@@ -38,17 +37,13 @@ AnsibleForms hat keinen eigenen Webhook-Empfänger, aber ein CI-Job oder ein Web
 curl -X POST -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/repository/forms/pull
 ```
 
-Erstellen Sie das Token wie unter [API-Tokens](../profile/api-token.html) beschrieben, für einen Benutzer, dessen Rolle `showSettings` oder
-`showConnectionsSettings` hat. `/api/v2/forms-repos/pull/<name>` braucht stattdessen `showDesigner` und `allowFormDesign`, bei eingeschaltetem
-Designer ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` liefert
-`head`, `status` und `output`, sodass eine Pipeline prüfen kann, welchen Commit die Instanz nach einem Pull ausführt.
+Erstellen Sie das Token wie unter [API-Tokens](../profile/api-token.html) beschrieben, für einen Benutzer, dessen Rolle `showSettings` oder `showConnectionsSettings` hat. `/api/v2/forms-repos/pull/<name>` braucht stattdessen `showDesigner` und `allowFormDesign`, bei eingeschaltetem Designer ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` liefert `head`, `status` und `output`, sodass eine Pipeline prüfen kann, welchen Commit die Instanz nach einem Pull ausführt.
 
 ### Lokale Änderungen
 
 Ein Pull überschreibt nie Arbeit, die noch nicht gepusht ist, daher prüft ein geplanter Pull die Arbeitskopie, bevor er läuft.
 
-Ein geplanter Pull wird übersprungen, solange die Arbeitskopie nicht committete Änderungen oder nicht gepushte Commits hat und solange ein Designer
-die Designer-Sperre hält. Ein manueller Pull einer Arbeitskopie mit kollidierenden Änderungen schlägt fehl mit:
+Ein geplanter Pull wird übersprungen, solange die Arbeitskopie nicht committete Änderungen oder nicht gepushte Commits hat und solange ein Designer die Designer-Sperre hält. Ein manueller Pull einer Arbeitskopie mit kollidierenden Änderungen schlägt fehl mit:
 
 ```
 Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.

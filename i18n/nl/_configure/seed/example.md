@@ -3,7 +3,7 @@ layout: default
 title: Voorbeeld
 parent: Configuratie-seed
 nav_order: 1
-translated_from: 6218e2cc24a4d265732ce33c7654210de9368cbc
+translated_from: 67093429697d3bd562fa86bb9b87aa8ad9554be7
 ---
 
 # Voorbeeld
@@ -19,8 +19,7 @@ Een compleet seedbestand, sectie voor sectie
 
 ## Het bestand
 
-Het volgende seedbestand declareert elke sectie behalve de verouderde `awx`. Geheimen komen uit omgevingsvariabelen zoals
-`${SEED_AWX_TOKEN}`, en de secties gebruiken hun namen van 7.8.0 (zie [Hernoemde secties](./#renamed-sections)):
+Het volgende seedbestand declareert elke sectie behalve de verouderde `awx`. Geheimen komen uit omgevingsvariabelen zoals `${SEED_AWX_TOKEN}`, en de secties gebruiken hun namen van 7.8.0 (zie [Hernoemde secties](./#renamed-sections)):
 
 ```yaml
 version: 1
@@ -28,8 +27,8 @@ version: 1
 runners:
   items:
     - name: rte01
-      type: rte                  # rte, awx, semaphore, rundeck or jenkins
-      rte_mode: inbound          # an RTE's RTE_MODE: outbound, inbound or database (deprecated, the default)
+      type: rte                  # rte (AnsibleForms), awx, semaphore, rundeck or jenkins
+      rte_mode: inbound          # an AnsibleForms runner's RTE_MODE: outbound, inbound or database (deprecated, the default)
       credential: rte01          # a credential of the credentials section, of the runner's type
       is_default: true           # playbook forms that name no runner run here
     - name: tower
@@ -51,9 +50,9 @@ credentials:
       url: https://vault.example.com:8200
       password: ${SEED_VAULT_TOKEN}   # the Vault token
     - name: rte01
-      credential_type: rte       # an RTE's token, and its address unless it is outbound
+      credential_type: rte       # an AnsibleForms runner's token, and its address unless it is outbound
       url: http://rte01.example.com:8000
-      password: ${SEED_RTE_TOKEN}   # the RTE_TOKEN of that RTE
+      password: ${SEED_RTE_TOKEN}   # the RTE_TOKEN of that runner
     - name: tower
       credential_type: awx       # also aap, ascender, semaphore, rundeck, jenkins
       url: https://tower.example.com
@@ -279,25 +278,21 @@ ssh:
   known_hosts:               # one known_hosts line each ; [] clears them
     - git.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
 ```
+
 De secties hieronder leggen de delen uit die meer nodig hebben dan een opmerking.
 
 ---
 
 ## Runners
 
-Sinds 7.3.0 meldt een runner zich aan met een referentie van zijn type, die het adres van zijn server in `url` bevat. Een runner met een eigen `token`,
-of `username` en `password`, werkt nog: de seed logt een waarschuwing en zet ze om in zo'n referentie, genoemd naar de runner. Een
-runner die een `api`- of `userpass`-referentie noemt, werkt ook nog, met een waarschuwing: geef die referentie in plaats daarvan het type van de runner.
-Beide zijn sinds 7.3.0 verouderd en worden in 8.0.0 verwijderd. Een RTE-runner zonder `rte_mode` staat in databasemodus, verouderd (zie
-[Modi](../rte/modes.html)). Een runner met `enabled: false` krijgt geen job, ook niet als standaard van zijn type (zie
-[Standaard en Ingeschakeld](../runners/list.html#default-and-enabled)); zonder `enabled` laat de seed hem zoals hij is.
+Sinds 7.3.0 meldt een runner zich aan met een referentie van zijn type, die het adres van zijn server in `url` bevat. Een runner met een eigen `token`, of `username` en `password`, werkt nog: de seed logt een waarschuwing en zet ze om in zo'n referentie, genoemd naar de runner. Een runner die een `api`- of `userpass`-referentie noemt, werkt ook nog, met een waarschuwing: geef die referentie in plaats daarvan het type van de runner. Beide zijn sinds 7.3.0 verouderd en worden in 8.0.0 verwijderd. Een AnsibleForms-runner zonder `rte_mode` staat in databasemodus, verouderd (zie [Modi](../rte/modes.html)). Een runner met `enabled: false` krijgt geen job, ook niet als standaard van zijn type (zie [Standaard en Ingeschakeld](../runners/list.html#default-and-enabled)); zonder `enabled` laat de seed hem zoals hij is.
 
 Een runneritem neemt naast `name`, `type`, `description`, `credential`, `is_default` en `enabled` deze sleutels:
 
 | Sleutel | Wat ze instelt |
 |---|---|
-| `rte_mode` | De modus van een RTE: `outbound`, `inbound` of `database` (verouderd, de standaard) |
-| `rte_max_jobs` | De **Max. gelijktijdige jobs** van een RTE in socketmodus, `0` tot `10000` (`0`: geen limiet) |
+| `rte_mode` | De modus van een AnsibleForms-runner: `outbound`, `inbound` of `database` (verouderd, de standaard) |
+| `rte_max_jobs` | De **Max. gelijktijdige jobs** van een runner in socketmodus, `0` tot `10000` (`0`: geen limiet) |
 | `rte_cache_mb` | De **Cache voor jobbestanden** in MB, `0` tot `1048576` (`0` bewaart niets) |
 | `rte_files` | De **Jobbestanden**: `transfer` of `local` |
 | `rte_drain_seconds` | De **Wachttijd bij stoppen** in seconden, `0` tot `86400` |
@@ -305,48 +300,29 @@ Een runneritem neemt naast `name`, `type`, `description`, `credential`, `is_defa
 | `project` | Het project-id van een Semaphore-runner, de projectnaam van een Rundeck-runner, de map van een Jenkins-runner |
 | `uri`, `ignore_certs`, `ca_bundle` | Het eigen adres en de TLS van de runner, van vóór 7.3.0: alleen gebruikt zolang zijn referentie geen `url` bevat |
 
-De vier `rte_*`-instellingen zijn die van het tabblad RTE van de runnerpagina (zie [De instellingen van een RTE](../runners/runner-page.html#an-rtes-settings)):
-ze winnen van dezelfde variabelen die op de RTE zijn ingesteld, en een RTE in databasemodus negeert ze. Een waarde buiten het bereik laat de
-validatie van de seed mislukken.
+De vier `rte_*`-instellingen zijn die van het tabblad Instellingen van de runnerpagina (zie [Het tabblad Instellingen](../runners/runner-page.html#the-settings-tab)): ze winnen van dezelfde variabelen die op de runner zijn ingesteld, en een runner in databasemodus negeert ze. Een waarde buiten het bereik laat de validatie van de seed mislukken.
 
-Een RTE in databasemodus kan zichzelf registreren voordat de seed wordt toegepast. Een RTE-runner uit de seed waarvan de `uri` het adres is waarop zo'n RTE
-zich registreerde, **neemt** die rij **over**: hij krijgt de gedeclareerde naam en velden, en de worker verwijdert hem niet meer als de RTE niet meer
-antwoordt, in plaats van een tweede runner voor dezelfde RTE.
+Een [Node-runner](../rte/run.html) in databasemodus kan zichzelf registreren voordat de seed wordt toegepast. Een AnsibleForms-runner uit de seed waarvan de `uri` het adres is waarop zo'n runner zich registreerde, **neemt** die rij **over**: hij krijgt de gedeclareerde naam en velden, en de worker verwijdert hem niet meer als de runner niet meer antwoordt, in plaats van een tweede item voor dezelfde runner.
 
-Vanaf 7.5.0 declareert de sectie `databases` de [databases](../databases.html) die formulieren bevragen. Een item heeft een `name`, een `credential`
-van het type database en een optionele `description`; de seed past het toe na de referenties, en weigert een referentie van een ander type.
+Vanaf 7.5.0 declareert de sectie `databases` de [databases](../databases.html) die formulieren bevragen. Een item heeft een `name`, een `credential` van het type database en een optionele `description`; de seed past het toe na de referenties, en weigert een referentie van een ander type.
 
-Vanaf 7.9.0 declareert de sectie `registries` de [registries](../registries.html) waarheen de runtime-omgevingen worden gepusht. Een item
-heeft een `name` en een `url`, en een optionele `description`, `credential` van het type registry en `tls_verify` (aan tenzij anders gezegd); de seed
-past het toe na de referenties, en weigert een referentie van een ander type.
+Vanaf 7.9.0 declareert de sectie `registries` de [registries](../registries.html) waarheen de runtime-omgevingen worden gepusht. Een item heeft een `name` en een `url`, en een optionele `description`, `credential` van het type registry en `tls_verify` (aan tenzij anders gezegd); de seed past het toe na de referenties, en weigert een referentie van een ander type.
 
-Vanaf 7.9.0 nemen een repository, een referentie, een secret store, een database en een registry `enabled: false` aan om te worden uitgeschakeld: bewaard, maar
-niet gebruikt (zie [Een repository uitschakelen](../repositories/adding.html#turning-a-repository-off)). Een nieuwe zonder `enabled` staat aan.
+Vanaf 7.9.0 nemen een repository, een referentie, een secret store, een database en een registry `enabled: false` aan om te worden uitgeschakeld: bewaard, maar niet gebruikt (zie [Een repository uitschakelen](../repositories/adding.html#turning-a-repository-off)). Een nieuwe zonder `enabled` staat aan.
 
 ---
 
 ## SSO
 
-De sectie `sso` (`oauth2` vóór 7.8.0) declareert de [SSO-providers](../authentication/), elk met zijn client: een `client_id` en
-`client_secret`, of een `credential` van de sectie credentials.
-
-Sinds 7.8.0 is Microsoft Entra ID `provider: entraid`, zoals de repositories het schrijven. `provider: azuread`, de naam van voorheen, wordt nog
-op dezelfde manier gelezen, verouderd sinds 7.8.0 en verwijderd in 8, met een waarschuwing in het serverlog. De andere provider is `oidc`, en
-slechts één provider van elke soort mag `enable: true` hebben.
+De sectie `sso` (`oauth2` vóór 7.8.0) declareert de [SSO-providers](../authentication/), elk met zijn client: een `client_id` en `client_secret`, of een `credential` van de sectie credentials. Sinds 7.8.0 is Microsoft Entra ID `provider: entraid`, zoals de repositories het schrijven. `provider: azuread`, de naam van voorheen, wordt nog op dezelfde manier gelezen, verouderd sinds 7.8.0 en verwijderd in 8, met een waarschuwing in het serverlog. De andere provider is `oidc`, en slechts één provider van elke soort mag `enable: true` hebben.
 
 ---
 
 ## Repositories
 
-Een repositoryitem heeft een `name`, een `uri`, een optionele `branch` (de standaardbranch van de remote als die wordt weggelaten), een `credential`,
-`rebase_on_start`, het pull-schema `cron`, en één `use_for_*`-vlag per gebruikstype: wat de app eruit leest.
+Een repositoryitem heeft een `name`, een `uri`, een optionele `branch` (de standaardbranch van de remote als die wordt weggelaten), een `credential`, `rebase_on_start`, het pull-schema `cron`, en één `use_for_*`-vlag per gebruikstype: wat de app eruit leest. Vanaf 7.10.0 leest een optioneel `path` één map van de repository als haar root, bijvoorbeeld `prod` of `envs/prod`: meerdere instanties delen dan één repository en één branch, en elk leest haar eigen map. Het is relatief, zonder `..`, `//` of `/` vooraan, en een seed met een ander wordt geweigerd. Zie [Eén map als root](../repositories/adding.html#one-folder-as-the-root).
 
-Vanaf 7.10.0 leest een optioneel `path` één map van de repository als haar root, bijvoorbeeld `prod` of `envs/prod`: meerdere instanties
-delen dan één repository en één branch, en elk leest haar eigen map. Het is relatief, zonder `..`, `//` of `/` vooraan, en een seed met
-een ander wordt geweigerd. Zie [Eén map als root](../repositories/adding.html#one-folder-as-the-root).
-
-Sinds 7.8.0 heeft elk gebruikstype zijn vlag. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` en `use_for_inventories` bestonden
-al; de andere zijn nieuw:
+Sinds 7.8.0 heeft elk gebruikstype zijn vlag. `use_for_forms`, `use_for_playbooks`, `use_for_workflows` en `use_for_inventories` bestonden al; de andere zijn nieuw:
 
 | Categorie | Vlaggen |
 |---|---|
@@ -357,23 +333,15 @@ al; de andere zijn nieuw:
 | Toegang | `use_for_disclaimer`, `use_for_users`, `use_for_groups`, `use_for_roles`, `use_for_ldap`, `use_for_sso` |
 | Verbindingen | `use_for_repositories`, `use_for_credentials`, `use_for_secret_stores`, `use_for_registries` (vanaf 7.9.0), `use_for_databases`, `use_for_runners`, `use_for_ssh`, `use_for_notifications`, `use_for_chat_assistant`, `use_for_mcp`, `use_for_syslog` |
 
-Meerdere repositories kunnen formulieren, workflows en inventarissen bevatten. Elk ander type wordt door hoogstens één repository bevat: een seed die
-dezelfde van die vlaggen op twee repositories zet, wordt geweigerd. Wat elk type in git bewaart, staat beschreven in
-[Git-repositories](../repositories/).
+Meerdere repositories kunnen formulieren, workflows en inventarissen bevatten. Elk ander type wordt door hoogstens één repository bevat: een seed die dezelfde van die vlaggen op twee repositories zet, wordt geweigerd. Wat elk type in git bewaart, staat beschreven in [Git-repositories](../repositories/).
 
-`use_for_config` is sinds 7.8.0 verouderd en wordt in 8 verwijderd. Het wordt nog gelezen, als `use_for_roles`, `use_for_categories` en
-`use_for_constants`, met een waarschuwing in het serverlog. Als meerdere repositories het declareren, houdt de repository die die drie al heeft
-ze (anders de eerste in het bestand), en krijgen de andere er geen. Declareer in plaats daarvan de drie vlaggen.
+`use_for_config` is sinds 7.8.0 verouderd en wordt in 8 verwijderd. Het wordt nog gelezen, als `use_for_roles`, `use_for_categories` en `use_for_constants`, met een waarschuwing in het serverlog. Als meerdere repositories het declareren, houdt de repository die die drie al heeft ze (anders de eerste in het bestand), en krijgen de andere er geen. Declareer in plaats daarvan de drie vlaggen.
 
 ---
 
 ## Mail
 
-Mail gaat via de mailkanalen van `notifications:` (zie [Mail](../notification-channels/mail.html)). De sleutels
-`mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password` en `mail_from` onder `settings:` zijn sinds 7.6.0 verouderd
-en worden in 8.0.0 verwijderd. Ze werken nog en loggen eenmaal een waarschuwing: de seed maakt er een mailkanaal `default` van,
-met een smtp-referentie `mail-login` als er een `mail_username` is, of met een eigen server voor een relay. Declareer in plaats daarvan
-zelf het mailkanaal en zijn referentie, zoals `mail` en `smtp-login` in het bestand hierboven.
+Mail gaat via de mailkanalen van `notifications:` (zie [Mail](../notification-channels/mail.html)). De sleutels `mail_server`, `mail_port`, `mail_secure`, `mail_username`, `mail_password` en `mail_from` onder `settings:` zijn sinds 7.6.0 verouderd en worden in 8.0.0 verwijderd. Ze werken nog en loggen eenmaal een waarschuwing: de seed maakt er een mailkanaal `default` van, met een smtp-referentie `mail-login` als er een `mail_username` is, of met een eigen server voor een relay. Declareer in plaats daarvan zelf het mailkanaal en zijn referentie, zoals `mail` en `smtp-login` in het bestand hierboven.
 
 ---
 
@@ -393,22 +361,15 @@ De sectie `chat_assistant` (`chat` vóór 7.8.0) stelt de modelprovider van de c
 * `ollama`
 * `custom` : elk ander OpenAI-compatibel endpoint
 
-Net als `ldap` is de sectie `chat_assistant` één rij, dus elk veld is verplicht behalve de optionele
-velden; een optioneel veld dat wordt weggelaten, blijft ongewijzigd.
+Net als `ldap` is de sectie `chat_assistant` één rij, dus elk veld is verplicht behalve de optionele velden; een optioneel veld dat wordt weggelaten, blijft ongewijzigd.
 
-Sinds 7.8.0 neemt ze ook `credential`, een api-referentie van de sectie credentials waarvan het wachtwoord de sleutel is, in plaats van de
-`api_key` (declareer dan `api_key: ""`). De chat-assistent heeft ook `ENABLE_CHAT=1` nodig, dat de seed niet instelt; zie de pagina
-[Chat-assistent](../chat/).
+Sinds 7.8.0 neemt ze ook `credential`, een api-referentie van de sectie credentials waarvan het wachtwoord de sleutel is, in plaats van de `api_key` (declareer dan `api_key: ""`). De chat-assistent heeft ook `ENABLE_CHAT=1` nodig, dat de seed niet instelt; zie de pagina [Chat-assistent](../chat/).
 
 ---
 
 ## Gebruikers en groepen
 
-Sinds 7.8.0 declareren de secties `groups` en `users` lokale groepen en gebruikers. Ze worden bij elke toepassing aangemaakt of gewijzigd, nooit
-verwijderd, en ze blijven bewerkbaar in de app (zie [Gebruikers en groepen](../users-and-groups.html)).
-
-Een groepsitem heeft een `name`, een optionele `description` en zijn leden in `users`: de gebruikersnamen van lokale gebruikers. Het item van een
-gebruiker zegt niets over zijn groepen, dus een groep somt zijn leden op één plek op. De seed past de groepen toe vóór de gebruikers.
+Sinds 7.8.0 declareren de secties `groups` en `users` lokale groepen en gebruikers. Ze worden bij elke toepassing aangemaakt of gewijzigd, nooit verwijderd, en ze blijven bewerkbaar in de app (zie [Gebruikers en groepen](../users-and-groups.html)). Een groepsitem heeft een `name`, een optionele `description` en zijn leden in `users`: de gebruikersnamen van lokale gebruikers. Het item van een gebruiker zegt niets over zijn groepen, dus een groep somt zijn leden op één plek op. De seed past de groepen toe vóór de gebruikers.
 
 Een gebruikersitem heeft een `username` en een `type`:
 
@@ -417,9 +378,7 @@ Een gebruikersitem heeft een `username` en een `type`:
 | `local` (de standaard) | `email`, `description`, `blocked`, en `password` als `${ENV}`-verwijzing, zoals elk geheim van de seed |
 | `ldap`, `entraid`, `oidc` | Alleen `description` en `blocked`: de rest komt bij elke aanmelding uit zijn directory |
 
-Een nieuwe lokale gebruiker krijgt de groepen van de seed die hem opsommen, dus geef hem er minstens één. Zonder `password` kan hij zich niet aanmelden
-tot een admin er een instelt in de app. Een directorygebruiker wordt aangemaakt voordat hij zich ooit aanmeldt, zodat iemand die vertrekt al
-geblokkeerd is voordat hij het probeert. De ingebouwde admin wordt nooit gedeclareerd: hij blijft de weg terug naar binnen.
+Een nieuwe lokale gebruiker krijgt de groepen van de seed die hem opsommen, dus geef hem er minstens één. Zonder `password` kan hij zich niet aanmelden tot een admin er een instelt in de app. Een directorygebruiker wordt aangemaakt voordat hij zich ooit aanmeldt, zodat iemand die vertrekt al geblokkeerd is voordat hij het probeert. De ingebouwde admin wordt nooit gedeclareerd: hij blijft de weg terug naar binnen.
 
 ---
 
@@ -438,16 +397,12 @@ Sinds 7.8.0 declareert de seed ook instellingen waarvan de app er één heeft, e
 | `announcements` | **Instellingen > Uiterlijk > Aankondigingen** | Items met `name`, `message`, `level`, `enabled`, `start_at`, `end_at` |
 | `disclaimer` | **Instellingen > Toegang > Disclaimer** | Items met `version`, `title`, `text`, `checkbox_label`, `enabled`, `ask_again` |
 
-Elke sleutel is optioneel: wat een sectie weglaat, blijft zoals de app het heeft. Het logo en het pictogram worden gecontroleerd zoals een upload
-(een afbeelding, hoogstens 900 KB voor het logo en 256 KB voor het pictogram).
+Elke sleutel is optioneel: wat een sectie weglaat, blijft zoals de app het heeft. Het logo en het pictogram worden gecontroleerd zoals een upload (een afbeelding, hoogstens 900 KB voor het logo en 256 KB voor het pictogram).
 
-De sleutels van `mcp` zijn de omgevingsvariabelen van de [MCP-server](../mcp/) in kleine letters. Een variabele die de echte omgeving
-instelt, behoudt de waarde van de omgeving: het serverlog meldt dat, en het opstarten gaat door.
+De sleutels van `mcp` zijn de omgevingsvariabelen van de [MCP-server](../mcp/) in kleine letters. Een variabele die de echte omgeving instelt, behoudt de waarde van de omgeving: het serverlog meldt dat, en het opstarten gaat door.
 
-`ssh` bevat de private sleutel van de app, als `${ENV}`-verwijzing (de publieke sleutel wordt ervan gemaakt), en de servers die de app vertrouwt,
-elk één known_hosts-regel (de hosts, het sleuteltype en de sleutel). Het wordt bij elke start toegepast.
+`ssh` bevat de private sleutel van de app, als `${ENV}`-verwijzing (de publieke sleutel wordt ervan gemaakt), en de servers die de app vertrouwt, elk één known_hosts-regel (de hosts, het sleuteltype en de sleutel). Het wordt bij elke start toegepast.
 
-Een aankondiging waarvan `end_at` voorbij is, wordt weggelaten. Een disclaimer-`version` is een getal, hoogstens één is `enabled`, en een gewijzigde
-tekst corrigeert die versie; met `ask_again: true` wordt iedereen die haar accepteerde opnieuw gevraagd.
+Een aankondiging waarvan `end_at` voorbij is, wordt weggelaten. Een disclaimer-`version` is een getal, hoogstens één is `enabled`, en een gewijzigde tekst corrigeert die versie; met `ask_again: true` wordt iedereen die haar accepteerde opnieuw gevraagd.
 
 Hoe ver de seed eigenaar is van elk hiervan, staat op [Beheerde objecten](managed-objects.html#settings-the-seed-declares).

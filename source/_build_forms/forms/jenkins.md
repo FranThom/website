@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Jenkins forms
-parent: Forms
+parent: "Form types"
 nav_order: 3.3
 ---
 

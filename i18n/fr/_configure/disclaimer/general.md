@@ -3,7 +3,7 @@ layout: default
 title: Général
 parent: Avertissement
 nav_order: 1
-translated_from: 5545e95acf978130082fcb459c917894e7a5286a
+translated_from: ab7bc6d869dd3c2ee188d3ffa9e5e4173f6be133
 ---
 
 # Général
@@ -50,9 +50,6 @@ Les trois sont obligatoires. La version activée jusque-là reste celle qu'accep
 
 ## Activer une version
 
-**Activer** dans un menu de ligne, ou l'interrupteur **Activé** sur la page de la version, fait de cette version celle qu'acceptent les utilisateurs et désactive les
-autres.
+**Activer** dans un menu de ligne, ou l'interrupteur **Activé** sur la page de la version, fait de cette version celle qu'acceptent les utilisateurs et désactive les autres.
 
-Les utilisateurs qui ont déjà accepté cette version ne sont pas sollicités à nouveau, si bien qu'une version antérieure peut être réactivée sans redemander à tout le monde.
-**Désactiver** sur la version activée désactive l'avertissement jusqu'à ce qu'une version soit de nouveau activée ; les versions et les acceptations restent.
-Supprimer une version supprime aussi ses acceptations, et supprimer la version activée désactive l'avertissement.
+Les utilisateurs qui ont déjà accepté cette version ne sont pas sollicités à nouveau, si bien qu'une version antérieure peut être réactivée sans redemander à tout le monde. **Désactiver** sur la version activée désactive l'avertissement jusqu'à ce qu'une version soit de nouveau activée ; les versions et les acceptations restent. Supprimer une version supprime aussi ses acceptations, et supprimer la version activée désactive l'avertissement.

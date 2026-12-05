@@ -3,7 +3,9 @@ layout: default
 title: Configuración en git
 parent: Repositorios git
 nav_order: 5
-translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
+redirect_from:
+  - /config/
+translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 ---
 
 # Configuración en git
@@ -23,11 +25,7 @@ Para administradores que quieren los ajustes, los usuarios y las conexiones de A
 
 ## Los tipos de uso
 
-El paso **Uso** de un repositorio, en su asistente y en la pestaña **Uso** de su página, indica qué toma la aplicación de él.
-
-Los tipos se agrupan bajo seis encabezados, cada uno con el número de tipos que contiene, por ejemplo **Diseñador (7)**. Cada tipo tiene
-su propia casilla y una línea corta que dice qué contiene el repositorio para él; la casilla de un encabezado marca o desmarca todos los
-tipos de ese encabezado que se pueden marcar.
+El paso **Uso** de un repositorio, en su asistente y en la pestaña **Uso** de su página, indica qué toma la aplicación de él. Los tipos se agrupan bajo seis encabezados, cada uno con el número de tipos que contiene, por ejemplo **Diseñador (7)**. Cada tipo tiene su propia casilla y una línea corta que dice qué contiene el repositorio para él; la casilla de un encabezado marca o desmarca todos los tipos de ese encabezado que se pueden marcar.
 
 | Encabezado | Tipos de uso (indicador) |
 |---|---|
@@ -38,52 +36,36 @@ tipos de ese encabezado que se pueden marcar.
 | **Acceso** | **Aviso legal** (`use_for_disclaimer`), **Usuarios** (`use_for_users`), **Grupos** (`use_for_groups`), **Roles** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Conexiones** | **Repositorios** (`use_for_repositories`), **Credenciales** (`use_for_credentials`), **Almacenes de secretos** (`use_for_secret_stores`), **Registros** (`use_for_registries`, desde la 7.9.0), **Bases de datos** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notificaciones** (`use_for_notifications`), **Asistente de chat** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
-**Formularios**, **Inventarios**, **Playbooks** y **Workflows** pueden marcarse en varios repositorios. Un formulario ejecuta los
-playbooks del primer repositorio de **Playbooks**, salvo que nombre el suyo con `playbookRepository`. Cada uno de los demás tipos pertenece a un repositorio como
-máximo, y la API y el config seed rechazan un segundo. Un tipo que tiene otro repositorio se muestra marcado en gris y desactivado, con un
-tooltip que nombra ese repositorio: `Ya lo gestiona el repositorio "platform"`.
+**Formularios**, **Inventarios**, **Playbooks** y **Workflows** pueden marcarse en varios repositorios. Un formulario ejecuta los playbooks del primer repositorio de **Playbooks**, salvo que nombre el suyo con `playbookRepository`. Cada uno de los demás tipos pertenece a un repositorio como máximo, y la API y el config seed rechazan un segundo. Un tipo que tiene otro repositorio se muestra marcado en gris y desactivado, con un tooltip que nombra ese repositorio: `Ya lo gestiona el repositorio "platform"`.
 
-Activar o desactivar un tipo de uso es un cambio solo para administradores, como lo son la **Uri** y la **Rama** (consulta
-[Quién puede cambiar un repositorio](adding.html#who-may-change-a-repository)).
+Activar o desactivar un tipo de uso es un cambio solo para administradores, como lo son la **Uri** y la **Rama** (consulta [Quién puede cambiar un repositorio](adding.html#who-may-change-a-repository)).
 
 ---
 
 ## Dónde los guarda un repositorio
 
-Un repositorio contiene un tipo en cualquier archivo YAML, con cualquier nombre y en cualquier carpeta: la clave de nivel superior del archivo dice qué tipo contiene.
-
-Esa clave es siempre `controller_` y la clave del tipo: `controller_credentials:`, `controller_roles:`, `controller_defaults:`.
-Se examinan todos los archivos `.yaml` o `.yml` del repositorio, a cualquier profundidad, salvo los archivos y carpetas ocultos. Un archivo
-puede contener varios tipos, y un tipo puede repartirse en muchos archivos.
+Un repositorio contiene un tipo en cualquier archivo YAML, con cualquier nombre y en cualquier carpeta: la clave de nivel superior del archivo dice qué tipo contiene. Esa clave es siempre `controller_` y la clave del tipo: `controller_credentials:`, `controller_roles:`, `controller_defaults:`. Se examinan todos los archivos `.yaml` o `.yml` del repositorio, a cualquier profundidad, salvo los archivos y carpetas ocultos. Un archivo puede contener varios tipos, y un tipo puede repartirse en muchos archivos.
 
 | Clave | Contiene |
 |---|---|
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | un mapa, para lo que la aplicación tiene uno solo; lo da un archivo como máximo |
 | `controller_users:` | una lista de usuarios, cada uno identificado por su `type` (local si se omite) y su `username` |
 | `controller_disclaimer:` | una lista de versiones, cada una identificada por su `version` |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | los roles, las categorías y las constantes, en su formato habitual |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | los roles y las categorías como listas, las constantes como un mapa: consulta [Roles](roles.html), [Categorías](categories.html), [Constantes](constants.html) |
 | cualquier otra clave `controller_` | una lista de entradas, cada una identificada por su `name` |
 
-Un objeto se identifica por su nombre dentro de su tipo, nunca por su archivo: una entrada movida a otro archivo conserva su objeto. Una
-clave simple (`credentials:`, el `roles:` de un archivo de requisitos de Galaxy, el `labels:` de un archivo de variables) no es de ningún
-tipo, y la aplicación nunca la lee ni la escribe. Un formulario nunca es el archivo de un tipo, y una clave de un tipo para el que no se usa
-el repositorio se deja tal cual, con una indicación en la salida del pull.
+Un objeto se identifica por su nombre dentro de su tipo, nunca por su archivo: una entrada movida a otro archivo conserva su objeto. Una clave simple (`credentials:`, el `roles:` de un archivo de requisitos de Galaxy, el `labels:` de un archivo de variables) no es de ningún tipo, y la aplicación nunca la lee ni la escribe. Un formulario nunca es el archivo de un tipo, y una clave de un tipo para el que no se usa el repositorio se deja tal cual, con una indicación en la salida del pull.
 
 ### Roles, categorías y constantes
 
-Estos tres mantienen el formato de `config.yaml`, ahora cada uno bajo su propia clave, en un tipo de uso propio (un repositorio cada uno).
+Cada uno de los tres es un tipo de uso propio, que contiene un repositorio como máximo, y tiene su propia página: [Roles](roles.html), [Categorías](categories.html) y [Constantes](constants.html).
 
-Cada uno se lee de los archivos de su repositorio que dan su clave en el nivel superior, con cualquier nombre y en cualquier carpeta; un archivo
-puede dar los tres. Cada uno puede repartirse en varios archivos, dando cada rol, categoría o constante una sola vez: el diseñador muestra los
-archivos de las categorías y de las constantes junto a sus editores, donde añades una carpeta o un archivo y eliminas uno. Sin ningún
-repositorio, sus archivos van a la carpeta local de formularios. Cuando ningún archivo la da, aún se lee el `config.yaml` del repositorio, con sus claves simples `roles:`, `categories:`
-y `constants:`: esto está obsoleto desde 7.8.0 y ya no se lee en 8.0, y el log del servidor, la salida del pull y la página del
-repositorio lo indican. Mueve cada clave a un archivo propio, por ejemplo `roles.yaml` con `controller_roles:`.
+Cada uno se lee de los archivos de su repositorio que dan su clave en el nivel superior, con cualquier nombre y en cualquier carpeta; un archivo puede dar los tres. Cada uno puede repartirse en varios archivos, dando cada rol, categoría o constante una sola vez: el diseñador muestra los archivos de las categorías y de las constantes junto a sus editores, donde añades una carpeta o un archivo y eliminas uno. Una clave que no contiene ningún repositorio sigue siendo local: los roles en la configuración base, su copia en la base de datos o el archivo de [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), y las categorías y las constantes en archivos de sus carpetas locales, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) y [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-Una clave que no contiene ningún repositorio viene de la configuración base, como antes: su copia en la base de datos, o el archivo de
-[`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). El interruptor **¿Usar para configuración?** de antes desaparece: una
-instancia actualizada da **Roles**, **Categorías** y **Constantes** al repositorio que lo tenía. El config seed, las entradas
-`controller_repositories:` de un repositorio y la API aún aceptan `use_for_config` como alias obsoleto de los tres, con un aviso.
+{: .note }
+> El archivo combinado de antes de un repositorio, con claves simples `roles:`, `categories:` y `constants:`, aún se lee en la 7.x para una clave que no da ningún archivo: obsoleto desde la 7.8.0 y ya no se lee en la 8.0, como indican el log del servidor, la salida del pull y la página del repositorio. Mueve cada clave a un archivo propio, por ejemplo `roles.yaml` con `controller_roles:`. Desde la 7.9.0 la configuración base pasa sus categorías y constantes a sus carpetas locales al arrancar, y conserva los roles que no contiene ningún repositorio.
+
+El interruptor **¿Usar para configuración?** de antes desaparece: una instancia actualizada da **Roles**, **Categorías** y **Constantes** al repositorio que lo tenía. El config seed, las entradas `controller_repositories:` de un repositorio y la API aún aceptan `use_for_config` como alias obsoleto de los tres, con un aviso.
 
 ---
 
@@ -96,9 +78,7 @@ Un repositorio usado para un tipo se mantiene sincronizado con la aplicación en
 | De git a la aplicación | Tras cada pull, clone o reset del repositorio, y al iniciar el servidor, se leen sus archivos: un nombre nuevo crea un objeto, una entrada cambiada lo cambia, una entrada eliminada lo elimina |
 | De la aplicación a git | Un guardado en la aplicación se escribe de vuelta en el archivo de la entrada: solo los campos que cambió, conservando los comentarios del archivo, las demás claves y las demás entradas. Un objeto nuevo va al final del primer archivo que da la clave del tipo, si no a `<key>.yaml` en la raíz (`credentials.yaml`), que se crea; un borrado elimina su entrada. Queda a la espera del **Push** del repositorio |
 
-Una entrada no válida se rechaza sola, con su ubicación y el motivo, y el objeto de su nombre se queda como estaba. Una entrada que nombra un
-objeto que aún no existe (un runner y su credencial) espera, y se vuelve a leer en el siguiente pull de ese tipo. Un cambio de nombre en git
-se sigue cuando un nombre sale de un archivo y aparece un nombre nuevo en él, sin más cambios.
+Una entrada no válida se rechaza sola, con su ubicación y el motivo, y el objeto de su nombre se queda como estaba. Una entrada que nombra un objeto que aún no existe (un runner y su credencial) espera, y se vuelve a leer en el siguiente pull de ese tipo. Un cambio de nombre en git se sigue cuando un nombre sale de un archivo y aparece un nombre nuevo en él, sin más cambios.
 
 ### Activar o desactivar un uso
 
@@ -110,9 +90,7 @@ Guardar un repositorio con un tipo activado o desactivado pregunta primero qué 
 | Desactivar | **Desactivar Credenciales**: `¿Dejar de usar platform para Credenciales?` | Se hace pull del repositorio una vez más y luego se desvinculan sus objetos: se quedan en la aplicación tal como están, y los archivos de git no se tocan |
 | Varios | **Cambiar el uso**: `¿Cambiar para qué se usa platform?` | Una sola pregunta, con una sección por tipo, confirmada con **Guardar el uso** |
 
-La pregunta también lista lo que se queda en la aplicación: los objetos del config seed, los runners que un RTE registró por sí mismo y los
-que esperan aprobación. Después, un mensaje dice qué tomó cada tipo, por ejemplo
-`Credenciales: 2 leídos de sus archivos, 3 escritos en el repositorio (a la espera del Push), 1 sustituidos por git, 0 conservados en esta aplicación.`
+La pregunta también lista lo que se queda en la aplicación: los objetos del config seed, los runners que [se registraron por sí mismos](../runners/list.html#registration-in-database-mode) en modo base de datos y los que esperan aprobación. Después, un mensaje dice qué tomó cada tipo, por ejemplo `Credenciales: 2 leídos de sus archivos, 3 escritos en el repositorio (a la espera del Push), 1 sustituidos por git, 0 conservados en esta aplicación.`
 
 ### Qué dice la salida del pull
 
@@ -125,19 +103,13 @@ Renamed prod-db to main-db (its secrets kept)
 Not in git, their secrets kept from the database: smtp-login
 ```
 
-Un objeto guardado en un repositorio muestra **Repositorio: platform** en su página (el nombre de su repositorio), con el archivo de su
-entrada en el tooltip. Guardarlo escribe ese archivo, y el **Push** del repositorio lo envía a git.
+Un objeto guardado en un repositorio muestra **Repositorio: platform** en su página (el nombre de su repositorio), con el archivo de su entrada en el tooltip. Guardarlo escribe ese archivo, y el **Push** del repositorio lo envía a git.
 
 ---
 
 ## Secretos
 
-Git nunca contiene un secreto en claro: un campo secreto de una entrada es solo una referencia `${ENV}`, resuelta desde el entorno.
-
-Las contraseñas, los tokens, los client secrets y las claves se escriben como `${SEED_RTE_TOKEN}`, igual que en el [config seed](../seed/).
-Una entrada con un secreto en claro, o que nombra una variable no definida, se rechaza y se nombra en la salida del pull; lo mismo ocurre con
-una variable del propio servidor (`DB_*`, `ACCESS_TOKEN_*`, `ENCRYPTION_*`, `ADMIN_*` ...). Un secreto omitido en una entrada conserva el
-de la base de datos de la aplicación, y la aplicación escribe sus propios objetos en git sin sus secretos.
+Git nunca contiene un secreto en claro: un campo secreto de una entrada es solo una referencia `${ENV}`, resuelta desde el entorno. Las contraseñas, los tokens, los client secrets y las claves se escriben como `${SEED_RTE_TOKEN}`, igual que en el [config seed](../seed/). Una entrada con un secreto en claro, o que nombra una variable no definida, se rechaza y se nombra en la salida del pull; lo mismo ocurre con una variable del propio servidor (`DB_*`, `ACCESS_TOKEN_*`, `ENCRYPTION_*`, `ADMIN_*` …). Un secreto omitido en una entrada conserva el de la base de datos de la aplicación, y la aplicación escribe sus propios objetos en git sin sus secretos.
 
 Un secreto escrito en la aplicación para un objeto cuya entrada lo da como referencia `${ENV}` se rechaza: cambia la variable, o la entrada en git.
 
@@ -145,18 +117,13 @@ Un secreto escrito en la aplicación para un objeto cuya entrada lo da como refe
 
 ## El diseñador y estos archivos
 
-El diseñador se mantiene fuera de los archivos de los tipos de uso, así que editar un formulario nunca cambia un ajuste.
-
-Nunca lista, lee, escribe ni elimina un archivo que da la clave de un tipo que contiene su repositorio, ni las imágenes que nombra ese
-archivo. También se niega a escribir un archivo cuyo contenido daría la clave de un tipo, y la carga de formularios nunca lee ese archivo como formulario.
+El diseñador se mantiene fuera de los archivos de los tipos de uso, así que editar un formulario nunca cambia un ajuste. Nunca lista, lee, escribe ni elimina un archivo que da la clave de un tipo que contiene su repositorio, ni las imágenes que nombra ese archivo. También se niega a escribir un archivo cuyo contenido daría la clave de un tipo, y la carga de formularios nunca lee ese archivo como formulario.
 
 ---
 
 ## Cada tipo, con un ejemplo
 
-Las entradas de cada tipo están en el formato del config seed, así que un elemento del seed y una entrada de repositorio son intercambiables.
-
-Los nombres de archivo de abajo son ejemplos: cualquier nombre y cualquier carpeta servirían.
+Las entradas de cada tipo están en el formato del config seed, así que un elemento del seed y una entrada de repositorio son intercambiables. Los nombres de archivo de abajo son ejemplos: cualquier nombre y cualquier carpeta servirían.
 
 ### Categorías, constantes y roles
 
@@ -186,13 +153,11 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Cada rol se comprueba por separado: uno no válido se rechaza solo, y los demás se sirven. Los roles pueden repartirse en varios archivos,
-y se sirven en el orden de sus archivos. Consulta [Roles](../config/roles.html).
+Cada rol se comprueba por separado: uno no válido se rechaza solo, y los demás se sirven. Los roles pueden repartirse en varios archivos, y se sirven en el orden de sus archivos. Consulta [Roles](roles.html), [Categorías](categories.html) y [Constantes](constants.html) para ver sus campos.
 
 ### Programaciones
 
-Las programaciones son una lista `controller_schedules:`, cada entrada nombra el formulario que ejecuta y se temporiza con exactamente uno
-de `cron`, `rrule` o `one_time_run`.
+Las programaciones son una lista `controller_schedules:`, cada entrada nombra el formulario que ejecuta y se temporiza con exactamente uno de `cron`, `rrule` o `one_time_run`.
 
 ```yaml
 controller_schedules:
@@ -219,8 +184,7 @@ controller_general:
   metrics_token: ${METRICS_TOKEN}
 ```
 
-Solo se toman las variables que cambia la página General; una clave en mayúsculas, o una variable definida en el entorno real, se rechaza.
-Una variable cuyo nombre termina en `_PASSWORD`, `_SECRET` o `_TOKEN` es solo una referencia `${ENV}`.
+Solo se toman las variables que cambia la página General; una clave en mayúsculas, o una variable definida en el entorno real, se rechaza. Una variable cuyo nombre termina en `_PASSWORD`, `_SECRET` o `_TOKEN` es solo una referencia `${ENV}`.
 
 ### Valores predeterminados, logo, icono, nombre y enlaces
 
@@ -251,8 +215,7 @@ controller_links:
       newTab: true
 ```
 
-El logo y el icono son imágenes del repositorio, indicadas respecto al archivo que las nombra. Un campo que declara el config seed sigue
-siendo del seed.
+El logo y el icono son imágenes del repositorio, indicadas respecto al archivo que las nombra. Un campo que declara el config seed sigue siendo del seed.
 
 ### Etiquetas y anuncios
 
@@ -313,8 +276,7 @@ controller_users:
     description: Left on 2026-10-31
 ```
 
-La `password` de un usuario local es solo una referencia `${ENV}`, cifrada con hash al leerla. Un usuario de un directorio (`ldap`,
-`entraid`, `oidc`) solo da su `description` y `blocked`. El admin integrado nunca se lee de git ni se escribe en él.
+La `password` de un usuario local es solo una referencia `${ENV}`, cifrada con hash al leerla. Un usuario de un directorio (`ldap`, `entraid`, `oidc`) solo da su `description` y `blocked`. El admin integrado nunca se lee de git ni se escribe en él.
 
 ### LDAP y SSO
 
@@ -349,8 +311,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-El repositorio que los contiene nunca está en sus propios archivos, una entrada nunca define `use_for_repositories`, y un usuario o un
-token en la `uri` se rechaza: nombra una credencial en su lugar. Una entrada eliminada borra su repositorio, salvo que tenga cambios aún sin enviar.
+El repositorio que los contiene nunca está en sus propios archivos, una entrada nunca define `use_for_repositories`, y un usuario o un token en la `uri` se rechaza: nombra una credencial en su lugar. Una entrada eliminada borra su repositorio, salvo que tenga cambios aún sin enviar.
 
 ### Credenciales, almacenes de secretos y bases de datos
 
@@ -396,8 +357,7 @@ controller_registries:
     tls_verify: false
 ```
 
-La `url` de un registro es su host, con su puerto y su ruta si los tiene. Su `credential` se omite para un registro público, y `tls_verify`
-está activado salvo que se diga otra cosa. No se puede quitar una entrada que aún nombra un entorno de ejecución (`registry: { name: ghcr }`).
+La `url` de un registro es su host, con su puerto y su ruta si los tiene. Su `credential` se omite para un registro público, y `tls_verify` está activado salvo que se diga otra cosa. No se puede quitar una entrada que aún nombra un entorno de ejecución (`registry: { name: ghcr }`).
 
 ### Runners
 
@@ -414,14 +374,13 @@ controller_runners:
     enabled: true
 ```
 
-Un runner que un RTE registró por sí mismo, o uno que espera aprobación, se queda en la aplicación.
+Un runner que [se registró por sí mismo](../runners/list.html#registration-in-database-mode) en modo base de datos, o uno que espera aprobación, se queda en la aplicación.
 
 ### Desactivados
 
 Desde la 7.9.0 una entrada de un repositorio, una credencial, un almacén de secretos, una base de datos o un registro que está desactivado dice `enabled: false`.
 
-La aplicación solo lo escribe para uno que está desactivado, y una entrada sin él está activada. Consulta
-[Desactivar un repositorio](adding.html#turning-a-repository-off) y [Desactivar una credencial](../credentials.html#turning-a-credential-off).
+La aplicación solo lo escribe para uno que está desactivado, y una entrada sin él está activada. Consulta [Desactivar un repositorio](adding.html#turning-a-repository-off) y [Desactivar una credencial](../credentials.html#turning-a-credential-off).
 
 ### SSH
 
@@ -434,8 +393,7 @@ controller_ssh:
     - git.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
 ```
 
-`private_key` es solo una referencia `${ENV}`, nunca se escribe en git: si se omite, la aplicación conserva la suya. `known_hosts`
-contiene una línea de known_hosts por servidor, y una lista vacía los borra.
+`private_key` es solo una referencia `${ENV}`, nunca se escribe en git: si se omite, la aplicación conserva la suya. `known_hosts` contiene una línea de known_hosts por servidor, y una lista vacía los borra.
 
 ### Notificaciones y syslog
 
@@ -476,5 +434,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` y las claves de MCP son nombres de variable de entorno en minúsculas. Una variable definida en el entorno real nunca se
-escribe, y un mapa que la da se rechaza. `api_key` es solo una referencia `${ENV}`, o se omite.
+`enable_chat` y las claves de MCP son nombres de variable de entorno en minúsculas. Una variable definida en el entorno real nunca se escribe, y un mapa que la da se rechaza. `api_key` es solo una referencia `${ENV}`, o se omite.

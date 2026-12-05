@@ -3,7 +3,7 @@ layout: default
 title: La pagina dei database
 parent: Database
 nav_order: 1
-translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
+translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
 ---
 
 # La pagina dei database
@@ -29,11 +29,9 @@ La pagina in **Connessioni > Database** elenca ogni database con queste colonne:
 | Descrizione | A cosa serve |
 | Database | Il database che apre la sua credenziale |
 
-**Colonne** ne aggiunge altre due, disattivate per impostazione predefinita: **Host**, dove si connette la sua credenziale, con la porta quando
-ne ha una, e **Usato da**, quanti moduli lo interrogano, con il suo nome o con quello della sua credenziale (vedi [Usato da](database-page.html#used-by)).
+**Colonne** ne aggiunge altre due, disattivate per impostazione predefinita: **Host**, dove si connette la sua credenziale, con la porta quando ne ha una, e **Usato da**, quanti moduli lo interrogano, con il suo nome o con quello della sua credenziale (vedi [Usato da](database-page.html#used-by)).
 
-Il tipo di database, il database e l'host vengono letti dalla credenziale: modificali sulla credenziale, in
-**Connessioni > Credenziali**. Nessuna colonna mostra un utente o una password.
+Il tipo di database, il database e l'host vengono letti dalla credenziale: modificali sulla credenziale, in **Connessioni > Credenziali**. Nessuna colonna mostra un utente o una password.
 
 ---
 
@@ -46,8 +44,7 @@ Il tipo di database, il database e l'host vengono letti dalla credenziale: modif
 | Database | **Nome** e **Descrizione**. Il nome è obbligatorio, e unico |
 | Credenziali | **Credenziale**, obbligatoria: una credenziale di tipo **Database**. Vengono proposte solo queste |
 
-Nel passaggio **Credenziali**, **Aggiungi credenziale** apre la finestra di dialogo di una nuova credenziale di tipo **Database** (vedi
-[La pagina delle credenziali](../credentials/list.html)) e la sceglie una volta salvata, così un database e il suo accesso si possono aggiungere in una volta.
+Nel passaggio **Credenziali**, **Aggiungi credenziale** apre la finestra di dialogo di una nuova credenziale di tipo **Database** (vedi [La pagina delle credenziali](../credentials/list.html)) e la sceglie una volta salvata, così un database e il suo accesso si possono aggiungere in una volta.
 
 ---
 
@@ -62,5 +59,4 @@ Una riga apre la pagina del database, e il suo menu offre:
 | Attiva o Disattiva | Lo attiva o lo disattiva subito, a seconda di com'è (dalla 7.9.0) |
 | Elimina | Elimina il database, dopo una conferma. La sua credenziale resta |
 
-Eliminare un database che dei moduli indicano ancora fa fallire le loro query, a meno che non resti una credenziale con lo stesso nome a cui
-ricorrere (vedi [I database nei moduli](in-forms.html)). Controlla prima la sua scheda **Usato da**.
+Eliminare un database che dei moduli indicano ancora fa fallire le loro query, a meno che non resti una credenziale con lo stesso nome a cui ricorrere (vedi [I database nei moduli](in-forms.html)). Controlla prima la sua scheda **Usato da**.

@@ -2,7 +2,7 @@
 layout: default
 title: Obtenir ajuda
 nav_order: 3
-translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
+translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
 ---
 
 # Obtenir ajuda
@@ -50,8 +50,7 @@ Un informe que es pot reproduir es corregeix més de pressa. La plantilla d'info
 * **Passos per reproduir-lo** : què has fet, què esperaves, i què ha passat en canvi
 * **Proves** : les línies rellevants del registre del servidor, i una captura de pantalla quan el problema és visible
 
-Per a un problema amb un formulari, inclou una definició de formulari mínima que el mostri. Treu les contrasenyes, els tokens, els noms d'host i qualsevol
-altra dada privada dels registres i dels formularis abans de publicar-los: les issues i les discussions són públiques.
+Per a un problema amb un formulari, inclou una definició de formulari mínima que el mostri. Treu les contrasenyes, els tokens, els noms d'host i qualsevol altra dada privada dels registres i dels formularis abans de publicar-los: les issues i les discussions són públiques.
 
 ---
 
@@ -59,5 +58,4 @@ altra dada privada dels registres i dels formularis abans de publicar-los: les i
 
 **No obris mai una issue pública per a això:** fes servir [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new), que només veuen els mantenidors.
 
-La [política de seguretat](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) llista les versions compatibles i
-què passa després d'informar-ne.
+La [política de seguretat](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) llista les versions compatibles i què passa després d'informar-ne.

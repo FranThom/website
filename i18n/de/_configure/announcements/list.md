@@ -3,7 +3,7 @@ layout: default
 title: Liste
 parent: Ankündigungen
 nav_order: 2
-translated_from: 3bbe4ccb28f9305a450ac85b7d99531ce28a84cd
+translated_from: 89cfd4a6ebb4c097c780cafef243ff855cebe8f1
 ---
 
 # Liste
@@ -40,5 +40,4 @@ Sobald ihr Enddatum verstrichen ist, wird eine Ankündigung gelöscht: Die Liste
 
 Ab 7.3.0 öffnet sich jede Ankündigung auf ihrer eigenen Seite, unter `/settings/announcements/<id>`, mit einem Tab, **Details**.
 
-Sie enthält die Nachricht, den Typ, das Start- und das Enddatum sowie den Schalter **Aktiviert**, der sofort gespeichert wird; die übrigen Felder werden
-mit **Speichern** gespeichert, und **Löschen** entfernt die Ankündigung. Der Seitentitel benennt sie nach den ersten Zeichen ihrer Nachricht.
+Sie enthält die Nachricht, den Typ, das Start- und das Enddatum sowie den Schalter **Aktiviert**, der sofort gespeichert wird; die übrigen Felder werden mit **Speichern** gespeichert, und **Löschen** entfernt die Ankündigung. Der Seitentitel benennt sie nach den ersten Zeichen ihrer Nachricht.

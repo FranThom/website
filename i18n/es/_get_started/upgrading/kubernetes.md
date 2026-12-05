@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Actualizar
 nav_order: 4
-translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
+translated_from: fa2d66055d3b9129c2c23753cd54bd4f646cb3ad
 ---
 
 # Kubernetes
@@ -17,8 +17,7 @@ Actualiza una instalación hecha con el chart de Helm
 
 ---
 
-Cada versión del chart despliega una release de AnsibleForms. Una actualización instala una versión más reciente del chart con tus valores existentes;
-los datos de los volúmenes persistentes se conservan. Una actualización que no cambia nada deja los pods intactos.
+Cada versión del chart despliega una release de AnsibleForms. Una actualización instala una versión más reciente del chart con tus valores existentes; los datos de los volúmenes persistentes se conservan. Una actualización que no cambia nada deja los pods intactos.
 
 ---
 
@@ -31,43 +30,34 @@ Prepara la actualización para poder volver atrás si algo sale mal:
 * **¿Pasas a una nueva versión mayor?** Sigue primero [Actualizar a la v7](../upgrade-7.html).
 * **Lee el [registro de cambios](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md) del chart** para ver los cambios en los valores.
 * **Con credenciales generadas** (`secrets.generate`), haz una copia de seguridad del Secret `<release>-secrets`: `ENCRYPTION_SECRET` no se puede recuperar.
-* **¿Vienes de la 7.2?** El RTE del pod del servidor cambia de modo: consulta [De la 7.2 a la 7.3](#from-72-to-73).
-* **¿Vienes de la 7.8?** El RTE ejecuta cada trabajo en un pod propio: consulta [De la 7.8 a la 7.9](#from-78-to-79).
+* **¿Vienes de la 7.2?** El runner del pod del servidor cambia de modo: consulta [De la 7.2 a la 7.3](#from-72-to-73).
+* **¿Vienes de la 7.8?** El runner ejecuta cada trabajo en un pod propio: consulta [De la 7.8 a la 7.9](#from-78-to-79).
 
 ---
 
 ## De la 7.2 a la 7.3
 
-El chart 7.3.0 saca del modo database al RTE que está junto a la aplicación, modo obsoleto en la 7.3.0 y eliminado en la 8.0.0. La aplicación lo llama en
-`127.0.0.1` y mantiene abierto un WebSocket (`RTE_MODE=inbound`, consulta [Modos](../rte/modes.html)):
+El chart 7.3.0 saca del modo database al runner que está junto a la aplicación, el runner de Node hasta el chart 7.9.0, modo obsoleto en la 7.3.0 y eliminado en la 8.0.0. La aplicación lo llama en `127.0.0.1` y mantiene abierto un WebSocket (`RTE_MODE=inbound`, consulta [Modos](../rte/modes.html)):
 
-* El contenedor del RTE ya no recibe `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ni `RTE_URL`, y toma los archivos del trabajo del
-  volumen compartido (`RTE_FILES=local`)
-* La semilla de configuración del chart declara una credencial de RTE con el token y la dirección, y el runner, `rte_mode: inbound`, que inicia
-  sesión con ella. Con la semilla del chart, no hay nada que hacer
-* Con `containers.rte.seedRunner: false`, o con una semilla de configuración propia (`CONFIG_SEED_PATH`), el RTE ya no se añade a sí mismo como runner.
-  Decláralo tú, en tu semilla o en **Conexiones → Runners**: una credencial de RTE con `http://127.0.0.1:<port>` y el token,
-  y un runner de tipo RTE con `rte_mode: inbound` que la nombre. Las notas que Helm muestra tras la actualización indican cómo
+* El contenedor `rte` ya no recibe `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET` ni `RTE_URL`, y toma los archivos del trabajo del volumen compartido (`RTE_FILES=local`)
+* La semilla de configuración del chart declara una credencial AnsibleForms con el token y la dirección, y el runner, `rte_mode: inbound`, que inicia sesión con ella. Con la semilla del chart, no hay nada que hacer
+* Con `containers.rte.seedRunner: false`, o con una semilla de configuración propia (`CONFIG_SEED_PATH`), el runner ya no se añade a sí mismo. Decláralo tú, en tu semilla o en **Conexiones → Runners**: una credencial AnsibleForms con `http://127.0.0.1:<port>` y el token, y un runner de tipo AnsibleForms con `rte_mode: inbound` que la nombre. Las notas que Helm muestra tras la actualización indican cómo
 
-Desde la 7.3.0, el chart también instala un Runner por sí solo, con `runner.enabled` (consulta
-[Un Runner en Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
+Desde la 7.3.0, el chart también instala un runner por sí solo, con `runner.enabled` (consulta [Un Runner en Kubernetes](../installation/kubernetes.html#a-runner-on-kubernetes)).
 
 ---
 
 ## De la 7.8 a la 7.9
 
-El chart 7.9.0 ejecuta el RTE como [RTE Runner](../rte/runner/) en Go, cada trabajo en un pod propio (consulta
-[Elige la imagen del RTE](../installation/kubernetes.html#4-choose-the-rte-image)):
+El chart 7.9.0 ejecuta el [Runner](../rte/runner/) en Go en lugar del runner de Node, cada trabajo en un pod propio (consulta [Elige la imagen del RTE](../installation/kubernetes.html#4-choose-the-rte-image)):
 
 * Archivos del playbook en el volumen compartido: en su repositorio o en `containers.rte.podPerJob.mounts`
-* `containers.rte.podPerJob.enabled: false` mantiene el RTE de Node, cada trabajo en su contenedor como antes
+* `containers.rte.podPerJob.enabled: false` mantiene el runner de Node, cada trabajo en su contenedor como antes
 * `keepOnUninstall` conserva los volúmenes y las claves en `helm uninstall`, consulta [Desinstalación](../installation/kubernetes.html#uninstalling)
 
 ### Playbooks que usan roles o colecciones del volumen
 
-En Docker cada trabajo recibe los roles y colecciones del volumen, en `/etc/ansible/roles` y `/etc/ansible/collections`. En Kubernetes
-el pod de un trabajo solo monta lo que lista
-[`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image), y un playbook que los usa falla.
+En Docker cada trabajo recibe los roles y colecciones del volumen, en `/etc/ansible/roles` y `/etc/ansible/collections`. En Kubernetes el pod de un trabajo solo monta lo que lista [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image), y un playbook que los usa falla.
 
 Móntalos en el pod de cada trabajo, de solo lectura, en tu archivo de valores:
 
@@ -76,7 +66,7 @@ containers:
   rte:
     podPerJob:
       mounts:
-        - path: /app/dist/persistent/ansible/roles          # en el contenedor del RTE
+        - path: /app/dist/persistent/ansible/roles          # en el contenedor rte
           mountPath: /etc/ansible/roles                     # en el pod de cada trabajo
         - path: /app/dist/persistent/ansible/collections
           mountPath: /etc/ansible/collections
@@ -121,8 +111,7 @@ kubectl -n ansibleforms get pods -w
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-En AnsibleForms, **Ayuda → Acerca de** muestra la versión que se está ejecutando, y **Configuración → Estado** muestra el estado de la
-base de datos, del esquema y de los demás sistemas de los que depende AnsibleForms.
+En AnsibleForms, **Ayuda → Acerca de** muestra la versión que se está ejecutando, y **Configuración → Estado** muestra el estado de la base de datos, del esquema y de los demás sistemas de los que depende AnsibleForms.
 
 ---
 

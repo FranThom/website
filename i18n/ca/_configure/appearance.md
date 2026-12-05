@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 8dacce30ad7f7530858b04514b1edbbf19ea73d2
+translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
 ---
 
 # Aparença
@@ -19,12 +19,9 @@ Els valors predeterminats, el nom, el logotip, la icona del navegador, els enlla
 
 ---
 
-Per a administradors: dona a la instància el teu propi aspecte, a **Configuració > Aparença**, amb l'opció de rol `showSettings`.
-L'opció de rol `showAppearanceSettings` tota sola també obre aquestes pàgines, anuncis inclosos, sense la resta de la configuració.
+Per a administradors: dona a la instància el teu propi aspecte, a **Configuració > Aparença**, amb l'opció de rol `showSettings`. L'opció de rol `showAppearanceSettings` tota sola també obre aquestes pàgines, anuncis inclosos, sense la resta de la configuració.
 
-Les pàgines d'aquest grup són **Valors predeterminats**, **Nom**, **Logotip**, **Icona**, **Enllaços**, **Etiquetes** i **Anuncis**;
-els anuncis tenen una pàgina pròpia, [Anuncis](announcements.html). Un valor predeterminat, un nom, un enllaç o una etiqueta que es desa
-es mostra a l'instant a tots els navegadors oberts.
+Les pàgines d'aquest grup són **Valors predeterminats**, **Nom**, **Logotip**, **Icona**, **Enllaços**, **Etiquetes** i **Anuncis**; els anuncis tenen una pàgina pròpia, [Anuncis](announcements.html). Un valor predeterminat, un nom, un enllaç o una etiqueta que es desa es mostra a l'instant a tots els navegadors oberts.
 
 ---
 

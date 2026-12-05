@@ -3,7 +3,7 @@ layout: default
 title: LDAP
 parent: Authentification
 nav_order: 2
-translated_from: a4089d681ad976e31e7ddefb29588bd3ca334dab
+translated_from: 26dd399624a7238b86bcc50b5a664ae27d63f4a2
 ---
 
 # LDAP
@@ -19,17 +19,14 @@ Permettez aux utilisateurs de l'annuaire de se connecter avec leur propre mot de
 
 ## Fonctionnement
 
-AnsibleForms se connecte à l'annuaire avec un compte de bind, recherche l'utilisateur, puis effectue un bind en tant que cet utilisateur pour vérifier
-le mot de passe :
+AnsibleForms se connecte à l'annuaire avec un compte de bind, recherche l'utilisateur, puis effectue un bind en tant que cet utilisateur pour vérifier le mot de passe :
 
 1. L'utilisateur se connecte avec son nom d'utilisateur et son mot de passe. Quand aucun utilisateur **local** ne porte ce nom, LDAP est essayé.
-2. AnsibleForms effectue un bind avec le compte de bind de l'identifiant de l'annuaire, et cherche dans **Base de recherche** une entrée dont
-   l'**Attribut nom d'utilisateur** est égal au nom d'utilisateur.
+2. AnsibleForms effectue un bind avec le compte de bind de l'identifiant de l'annuaire, et cherche dans **Base de recherche** une entrée dont l'**Attribut nom d'utilisateur** est égal au nom d'utilisateur.
 3. Il effectue un bind en tant que l'entrée trouvée, avec le mot de passe saisi.
 4. Les groupes sont lus depuis l'entrée (ou depuis une recherche de groupes), filtrés, et préfixés par `ldap/`.
 
-Un nom d'utilisateur au format UPN (`jdoe@example.com`) qui ne trouve aucun utilisateur est réessayé une fois avec la partie avant le `@`, afin que les utilisateurs
-puissent se connecter sous l'une ou l'autre forme même quand l'attribut nom d'utilisateur contient le nom court. Un mauvais mot de passe n'est jamais réessayé.
+Un nom d'utilisateur au format UPN (`jdoe@example.com`) qui ne trouve aucun utilisateur est réessayé une fois avec la partie avant le `@`, afin que les utilisateurs puissent se connecter sous l'une ou l'autre forme même quand l'attribut nom d'utilisateur contient le nom court. Un mauvais mot de passe n'est jamais réessayé.
 
 Un même jeu de paramètres sert pour Active Directory, OpenLDAP et d'autres ; depuis la 7.3.0, il peut y avoir [plusieurs annuaires](#several-directories).
 
@@ -80,9 +77,7 @@ L'identifiant `ldap` indique comment l'annuaire est joint et sous quel compte il
 | DN de l'utilisateur de bind | Le DN du compte de service qui interroge l'annuaire |
 | Mot de passe de l'utilisateur de bind | Son mot de passe, stocké chiffré ou lu depuis un [coffre de secrets](../secret-stores/) |
 
-Seul un admin peut ajouter ou modifier un identifiant `ldap`, voir [Qui peut modifier un identifiant](../credentials.html#who-may-change-a-credential).
-Jusqu'à la 7.2.0, les serveurs, TLS et le compte de bind étaient des champs des paramètres LDAP. La mise à jour vers la 7.3.0 les déplace dans un identifiant,
-voir [Adresses dans les identifiants](../credentials/types.html#addresses-in-credentials) :
+Seul un admin peut ajouter ou modifier un identifiant `ldap`, voir [Qui peut modifier un identifiant](../credentials.html#who-may-change-a-credential). Jusqu'à la 7.2.0, les serveurs, TLS et le compte de bind étaient des champs des paramètres LDAP. La mise à jour vers la 7.3.0 les déplace dans un identifiant, voir [Adresses dans les identifiants](../credentials/types.html#addresses-in-credentials) :
 
 | L'annuaire avant la mise à jour | Où vont ses serveurs |
 |---|---|
@@ -98,18 +93,13 @@ Un nom déjà pris reçoit `-2`, `-3` et ainsi de suite. Un annuaire issu du see
 
 Les groupes proviennent de l'un de deux endroits, et l'**Attribut groupes** décide lequel est utilisé :
 
-- **Un attribut de l'entrée utilisateur**, généralement `memberOf`. C'est la configuration courante pour Active Directory, et pour
-  OpenLDAP avec l'overlay `memberof`.
-- **Une recherche de groupes**, pour les annuaires sans `memberOf`. Elle ne s'exécute que lorsque **Base de recherche des groupes** et **Classe de groupe**
-  sont tous deux définis : AnsibleForms cherche alors les groupes de cette classe dont l'**Attribut membre du groupe** contient
-  l'**Attribut utilisateur pour membre du groupe** de l'utilisateur, et stocke le résultat dans l'attribut `groups`. Mettez **Attribut groupes** à `groups`
-  pour l'utiliser.
+- **Un attribut de l'entrée utilisateur**, généralement `memberOf`. C'est la configuration courante pour Active Directory, et pour OpenLDAP avec l'overlay `memberof`.
+- **Une recherche de groupes**, pour les annuaires sans `memberOf`. Elle ne s'exécute que lorsque **Base de recherche des groupes** et **Classe de groupe** sont tous deux définis : AnsibleForms cherche alors les groupes de cette classe dont l'**Attribut membre du groupe** contient l'**Attribut utilisateur pour membre du groupe** de l'utilisateur, et stocke le résultat dans l'attribut `groups`. Mettez **Attribut groupes** à `groups` pour l'utiliser.
 
 {: .note }
 > Avec **Attribut groupes** à `memberOf`, une recherche de groupes configurée s'exécute mais son résultat n'est pas utilisé pour les rôles.
 
-Chaque groupe est un DN, et AnsibleForms garde son premier CN : `CN=AF-Admins,OU=Groups,DC=example,DC=com` devient `AF-Admins`.
-Le **Filtre de groupe** est ensuite appliqué à ce nom, et les groupes restants reçoivent le préfixe `ldap/` : `ldap/AF-Admins`.
+Chaque groupe est un DN, et AnsibleForms garde son premier CN : `CN=AF-Admins,OU=Groups,DC=example,DC=com` devient `AF-Admins`. Le **Filtre de groupe** est ensuite appliqué à ce nom, et les groupes restants reçoivent le préfixe `ldap/` : `ldap/AF-Admins`.
 
 Dans les grands annuaires, le filtre garde les jetons et les jobs légers ; une expression régulière invalide conserve tous les groupes et est journalisée.
 
@@ -117,10 +107,10 @@ Dans les grands annuaires, le filtre garde les jetons et les jobs légers ; une 
 
 ## Correspondance avec les rôles
 
-Dans config.yaml, un groupe LDAP est `ldap/<group CN>` et un utilisateur LDAP est `ldap/<username>`, tous deux sensibles à la casse :
+Dans un [rôle](../repositories/roles.html), un groupe LDAP est `ldap/<group CN>` et un utilisateur LDAP est `ldap/<username>`, tous deux sensibles à la casse :
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -132,8 +122,7 @@ roles:
       - ldap/jdoe
 ```
 
-Le nom d'utilisateur est la valeur de l'**Attribut nom d'utilisateur** telle que l'annuaire la renvoie, et non telle que l'utilisateur l'a saisie.
-Voir [Rôles](../config/roles.html) pour les options de rôle.
+Le nom d'utilisateur est la valeur de l'**Attribut nom d'utilisateur** telle que l'annuaire la renvoie, et non telle que l'utilisateur l'a saisie. Voir [Rôles](../repositories/roles.html) pour les options de rôle.
 
 ---
 
@@ -146,26 +135,19 @@ Depuis la 7.3.0, il peut y avoir plusieurs annuaires, chacun avec ses propres se
 | `main` | `jdoe` | `ldap/AF-Admins` | `ldap/jdoe`, `ldap/AF-Admins` |
 | Tout autre, comme `corp` | `corp/jdoe` | `ldap/corp/AF-Admins` | `ldap/corp/jdoe`, `ldap/corp/AF-Admins` |
 
-Un utilisateur nomme l'annuaire à la connexion sous la forme `corp\jdoe` ou `corp/jdoe`, ou se connecte avec une adresse d'un domaine que possède
-l'annuaire. Un nom d'utilisateur simple est essayé dans chaque annuaire activé, dans leur ordre, et il en va de même pour un nom comme `other\jdoe` quand aucun
-annuaire ne s'appelle `other` : il est alors recherché tel que saisi.
+Un utilisateur nomme l'annuaire à la connexion sous la forme `corp\jdoe` ou `corp/jdoe`, ou se connecte avec une adresse d'un domaine que possède l'annuaire. Un nom d'utilisateur simple est essayé dans chaque annuaire activé, dans leur ordre, et il en va de même pour un nom comme `other\jdoe` quand aucun annuaire ne s'appelle `other` : il est alors recherché tel que saisi.
 
-Le premier annuaire qui connaît l'utilisateur tranche : un mauvais mot de passe y est la réponse, et l'annuaire suivant n'est pas
-essayé, puisqu'il pourrait contenir quelqu'un d'autre portant ce nom. Un annuaire injoignable est ignoré.
+Le premier annuaire qui connaît l'utilisateur tranche : un mauvais mot de passe y est la réponse, et l'annuaire suivant n'est pas essayé, puisqu'il pourrait contenir quelqu'un d'autre portant ce nom. Un annuaire injoignable est ignoré.
 
-L'annuaire nommé `default` jusqu'à la 7.2.0 s'appelle `main` depuis la 7.3.0 : la mise à jour le renomme, et une nouvelle installation démarre
-avec `main`. Ses membres gardent leurs noms courts, si bien que les rôles qui les nomment n'ont pas besoin d'être modifiés. L'annuaire `main` ne peut pas être
-renommé, et un nom d'annuaire ne contient que des lettres, des chiffres, `-` et `_`.
+L'annuaire nommé `default` jusqu'à la 7.2.0 s'appelle `main` depuis la 7.3.0 : la mise à jour le renomme, et une nouvelle installation démarre avec `main`. Ses membres gardent leurs noms courts, si bien que les rôles qui les nomment n'ont pas besoin d'être modifiés. L'annuaire `main` ne peut pas être renommé, et un nom d'annuaire ne contient que des lettres, des chiffres, `-` et `_`.
 
 ---
 
 ## Tester la connexion
 
-**Tester la connexion** demande un nom d'utilisateur et un mot de passe de test, et essaie une connexion avec les paramètres affichés à l'écran, enregistrés ou non.
-En cas de succès, il affiche l'entrée d'annuaire de l'utilisateur, qui vous indique les noms d'attributs exacts et les DN de groupes à utiliser.
+**Tester la connexion** demande un nom d'utilisateur et un mot de passe de test, et essaie une connexion avec les paramètres affichés à l'écran, enregistrés ou non. En cas de succès, il affiche l'entrée d'annuaire de l'utilisateur, qui vous indique les noms d'attributs exacts et les DN de groupes à utiliser.
 
-Un utilisateur de test qui n'existe pas renvoie quand même un succès : la connexion et le compte de bind fonctionnent, seul l'utilisateur est
-introuvable. Erreurs typiques :
+Un utilisateur de test qui n'existe pas renvoie quand même un succès : la connexion et le compte de bind fonctionnent, seul l'utilisateur est introuvable. Erreurs typiques :
 
 | Message | Cause |
 |---|---|
@@ -216,8 +198,7 @@ Cet exemple utilise une recherche de groupes sur des entrées `groupOfNames`, il
 | Attribut membre du groupe | `member` |
 | Attribut utilisateur pour membre du groupe | `dn` |
 
-Un utilisateur listé dans `cn=af-admins,ou=groups,dc=example,dc=com` reçoit le groupe `ldap/af-admins`. Pour des groupes `posixGroup`,
-utilisez **Attribut membre du groupe** `memberUid` et **Attribut utilisateur pour membre du groupe** `uid`.
+Un utilisateur listé dans `cn=af-admins,ou=groups,dc=example,dc=com` reçoit le groupe `ldap/af-admins`. Pour des groupes `posixGroup`, utilisez **Attribut membre du groupe** `memberUid` et **Attribut utilisateur pour membre du groupe** `uid`.
 
 Avec l'overlay `memberof`, laissez vides les champs de recherche de groupes et mettez **Attribut groupes** à `memberOf`.
 
@@ -230,11 +211,8 @@ La plupart des problèmes LDAP se ramènent à l'un de ceux-ci :
 - **Un utilisateur local portant le même nom.** Les utilisateurs locaux sont vérifiés en premier, donc l'annuaire n'est jamais interrogé pour ce nom.
 - **Aucun groupe, ou pas les bons.** L'attribut groupes doit exister (`groups` avec une recherche de groupes) ; `memberOf` ignore l'imbrication.
 - **Des noms de groupe qui ne correspondent pas.** Utilisez `ldap/<CN>` avec la même casse, et vérifiez que le filtre de groupe conserve le groupe.
-- **Des DN de groupe qui ne commencent pas par un CN.** Seule la première valeur `CN=` sert de nom de groupe, donc chaque DN de groupe
-  doit commencer par `CN=` (ou `cn=`).
+- **Des DN de groupe qui ne commencent pas par un CN.** Seule la première valeur `CN=` sert de nom de groupe, donc chaque DN de groupe doit commencer par `CN=` (ou `cn=`).
 - **Les certificats.** TLS nécessite les deux champs de certificat de l'identifiant et un nom de serveur correspondant ; Ignorer les certificats est réservé aux tests.
-- **Des paramètres impossibles à enregistrer.** Quand un annuaire provient du [seed de configuration](../seed/managed-objects.html), sa page
-  est en lecture seule : modifiez plutôt le fichier seed.
+- **Des paramètres impossibles à enregistrer.** Quand un annuaire provient du [seed de configuration](../seed/managed-objects.html), sa page est en lecture seule : modifiez plutôt le fichier seed.
 
-Une connexion qui échoue affiche un message générique. La raison est journalisée par le serveur et conservée dans le journal d'audit, et pour Active
-Directory elle est traduite depuis le code de l'annuaire, par ex. `Wrong password`, `Account locked` ou `Password expired`.
+Une connexion qui échoue affiche un message générique. La raison est journalisée par le serveur et conservée dans le journal d'audit, et pour Active Directory elle est traduite depuis le code de l'annuaire, par ex. `Wrong password`, `Account locked` ou `Password expired`.

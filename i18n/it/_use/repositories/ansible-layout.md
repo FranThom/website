@@ -2,8 +2,8 @@
 layout: default
 title: La struttura propria di Ansible
 parent: Repository Git
-nav_order: 6
-translated_from: ea915eac819df2b716a2a5bdb21e4884d44c6ca4
+nav_order: 9
+translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
 ---
 
 # Un repository nella struttura propria di Ansible
@@ -41,17 +41,14 @@ infra/
     └── webserver/
 ```
 
-I playbook stanno in `playbooks/` e i ruoli in `roles/`, quindi Ansible trova i ruoli tramite l'`ansible.cfg` della radice,
-che legge solo quando `ansible-playbook` parte in quella cartella:
+I playbook stanno in `playbooks/` e i ruoli in `roles/`, quindi Ansible trova i ruoli tramite l'`ansible.cfg` della radice, che legge solo quando `ansible-playbook` parte in quella cartella:
 
 ```ini
 [defaults]
 roles_path = ./roles
 ```
 
-I percorsi relativi di `ansible.cfg` si leggono dalla cartella che lo contiene, quindi `collections_path = ./collections`
-funziona allo stesso modo. AWX esegue i playbook di un progetto dalla radice del progetto, e dalla 7.8.0 un modulo può fare
-lo stesso.
+I percorsi relativi di `ansible.cfg` si leggono dalla cartella che lo contiene, quindi `collections_path = ./collections` funziona allo stesso modo. AWX esegue i playbook di un progetto dalla radice del progetto, e dalla 7.8.0 un modulo può fare lo stesso.
 
 ---
 
@@ -78,12 +75,9 @@ Il job gira allora dalla radice di `infra`, qualunque sia la cartella dei playbo
 | Un `inventory` o `__inventory__` relativo | La radice: `inventories/production/hosts.yaml` |
 | `playbookSubPath` | Sposta ancora la cartella di esecuzione, ora a partire dalla radice |
 
-Un inventario indicato per nome (`inventory: production`) resta uno degli [inventari](../designer/) del designer, come
-prima. Il repository deve avere il tipo di utilizzo **Playbook**: un nome che non è un repository usato per i playbook fa
-fallire il job con `playbookRepository '<name>' is not a repository used for playbooks`.
+Un inventario indicato per nome (`inventory: production`) resta uno degli [inventari](../designer/) del designer, come prima. Il repository deve avere il tipo di utilizzo **Playbook**: un nome che non è un repository usato per i playbook fa fallire il job con `playbookRepository '<name>' is not a repository used for playbooks`.
 
-Un passo `ansible` di un [modulo multistep](../forms/multistep.html) indica il proprio `playbookRepository`, e un nodo
-playbook di un [workflow](../workflows/file.html#ansibleforms-own-keys) lo indica come `playbook_repository`.
+Un passo `ansible` di un [modulo multistep](../forms/multistep.html) indica il proprio `playbookRepository`, e un nodo playbook di un [workflow](../workflows/file.html#ansibleforms-own-keys) lo indica come `playbook_repository`.
 
 ---
 
@@ -99,14 +93,9 @@ playbook: playbooks/site.yml
 inventory: inventories/production/hosts.yaml
 ```
 
-`__self__` è il repository da cui viene letto il modulo, e deve avere il tipo di utilizzo **Playbook**, come ogni repository
-indicato da un modulo. In un nodo playbook di un workflow, `playbook_repository: __self__` è il repository in cui si trova il
-file del workflow.
+`__self__` è il repository da cui viene letto il modulo, e deve avere il tipo di utilizzo **Playbook**, come ogni repository indicato da un modulo. In un nodo playbook di un workflow, `playbook_repository: __self__` è il repository in cui si trova il file del workflow.
 
-Un modulo nella cartella locale dei moduli non si trova in nessun repository, quindi il suo `__self__` non ne indica nessuno. Il
-modulo riceve allora un errore di caricamento che lo nomina, `Form '<name>': playbookRepository __self__ names the repository the form is in, and the form is in none`, e il
-suo avvio viene rifiutato, spiegando il motivo. Il `__self__` di un nodo in un file della cartella locale dei workflow fa
-fallire il job del nodo.
+Un modulo nella cartella locale dei moduli non si trova in nessun repository, quindi il suo `__self__` non ne indica nessuno. Il modulo riceve allora un errore di caricamento che lo nomina, `Form '<name>': playbookRepository __self__ names the repository the form is in, and the form is in none`, e il suo avvio viene rifiutato, spiegando il motivo. Il `__self__` di un nodo in un file della cartella locale dei workflow fa fallire il job del nodo.
 
 ---
 
@@ -119,8 +108,7 @@ Dalla 7.8.0 più repository possono avere il tipo di utilizzo **Playbook**; prim
 | Senza `playbookRepository` | Il primo repository usato per i playbook, nell'ordine in cui sono stati aggiunti: la sua cartella `playbooks`, altrimenti la sua radice, esattamente come prima della 7.8.0 |
 | Con `playbookRepository: <name>` | La radice di quel repository, compreso il primo |
 
-Un modulo che indica il primo repository gira quindi dalla sua radice, e dà il suo `playbook` da lì
-(`playbooks/site.yml`). I moduli che non ne indicano uno continuano a girare come hanno sempre fatto.
+Un modulo che indica il primo repository gira quindi dalla sua radice, e dà il suo `playbook` da lì (`playbooks/site.yml`). I moduli che non ne indicano uno continuano a girare come hanno sempre fatto.
 
 ---
 
@@ -135,22 +123,27 @@ Il designer offre il repository e i playbook che lo accompagnano, su un modulo e
 | Un nodo playbook di un workflow | Lo stesso campo **Repository**, nella sua scheda **Come viene eseguito**, con **Repository di questo workflow (name)** per `__self__`, e i playbook di quel repository in **Cosa esegue** |
 | La sezione **Playbook** | I playbook del primo repository, dalla sua cartella `playbooks` (altrimenti dalla radice), poi ogni altro repository per intero, in una cartella con il suo nome |
 
-L'opzione di ruolo [**Modificare tutti i playbook**](../designer/#limited-designers) conta un playbook per il suo repository e
-il suo percorso: un modulo che esegue `playbooks/site.yml` di `infra` usa quel file, non un `site.yml` del primo repository.
+L'opzione di ruolo [**Modificare tutti i playbook**](../designer/#limited-designers) conta un playbook per il suo repository e il suo percorso: un modulo che esegue `playbooks/site.yml` di `infra` usa quel file, non un `site.yml` del primo repository.
 
 ---
 
-## Su un runner RTE
+## Su un runner AnsibleForms
 
-Un [RTE](../rte/) riceve il repository che il job indica, in entrambe le sue [modalità dei file](../rte/modes.html).
+Un [runner AnsibleForms](../rte/runner/) riceve il repository che il job indica, in entrambe le sue [modalità dei file](../rte/modes.html).
 
-- Con `RTE_FILES=transfer`, il valore predefinito, l'app invia l'intero repository che il modulo indica, impacchettato,
-  invece della cartella `playbooks` del primo repository.
-- Con `RTE_FILES=local`, l'RTE gira dal proprio clone di quel repository, sotto `REPO_PATH`.
+- Con `RTE_FILES=transfer`, il valore predefinito, l'app invia l'intero repository che il modulo indica, impacchettato, invece della cartella `playbooks` del primo repository.
+- Con `RTE_FILES=local`, il runner lo prende dal proprio clone di quel repository, sotto `REPO_PATH`.
 
-L'RTE deve essere alla 7.8.0 o successiva per eseguire un modulo che indica il suo repository. I runner AWX, Semaphore,
-Rundeck e Jenkins eseguono i propri template e job: `playbookRepository` non è una chiave dei loro moduli, e un nodo di
-workflow su un tale runner non ne ha.
+Il runner deve essere alla 7.8.0 o successiva per eseguire un modulo che indica il suo repository. I runner AWX, Semaphore, Rundeck e Jenkins eseguono i propri template e job: `playbookRepository` non è una chiave dei loro moduli, e un nodo di workflow su un tale runner non ne ha.
+
+Le collection, i ruoli e l'`ansible.cfg` che il repository non contiene vengono da dove gira il playbook:
+
+| Runner | Da dove vengono |
+|---|---|
+| Il [Runner](../rte/runner/), in Go | L'immagine del job, un [ambiente di esecuzione](../runtime-environments.html), e i file che [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) dà a ogni job |
+| Il [runner Node](../rte/run.html) | Il suo container: la sua immagine, e ciò che è montato in `/etc/ansible/collections`, `/etc/ansible/roles` e `/etc/ansible/ansible.cfg` |
+
+Il progetto [Docker Compose](../installation/docker-compose.html) dà a ogni job l'`ansible.cfg`, i ruoli e le collection dell'app in `/etc/ansible`, tramite `RTE_JOB_MOUNTS`. Ansible legge un solo `ansible.cfg`, il primo che trova: un `ansible.cfg` alla radice del repository vince su quello in `/etc/ansible`.
 
 ---
 
@@ -182,8 +175,7 @@ fields:
     hide: true
 ```
 
-Il campo `__inventory__` dà l'inventario `inventories/production/hosts.yaml` per **production**, letto dalla radice di
-`infra`, con i `group_vars` accanto. I ruoli di `site.yml` vengono da `roles/`, tramite il `roles_path` di `ansible.cfg`.
+Il campo `__inventory__` dà l'inventario `inventories/production/hosts.yaml` per **production**, letto dalla radice di `infra`, con i `group_vars` accanto. I ruoli di `site.yml` vengono da `roles/`, tramite il `roles_path` di `ansible.cfg`.
 
 ---
 
@@ -217,8 +209,6 @@ Anche questo gira dalla radice, con questi limiti, che `playbookRepository` elim
 
 - Si poteva raggiungere solo il primo repository usato per i playbook, quindi la struttura Ansible doveva essere quello.
 - L'elenco dei playbook del designer mostrava `site.yml`, dalla cartella `playbooks`, quindi `playbooks/site.yml` si scriveva a mano.
-- Con `RTE_FILES=transfer`, il valore predefinito, l'RTE riceveva solo la cartella `playbooks`, quindi `../` non raggiungeva
-  l'`ansible.cfg`, i ruoli e gli inventari: funzionava solo con `RTE_FILES=local`.
+- Con `RTE_FILES=transfer`, il valore predefinito, il runner riceveva solo la cartella `playbooks`, quindi `../` non raggiungeva l'`ansible.cfg`, i ruoli e gli inventari: funzionava solo con `RTE_FILES=local`.
 
-Portare un tale modulo alla 7.8.0 significa sostituire `playbookSubPath: ../` con `playbookRepository: <name>`; `playbook` e
-`__inventory__` restano come sono.
+Portare un tale modulo alla 7.8.0 significa sostituire `playbookSubPath: ../` con `playbookRepository: <name>`; `playbook` e `__inventory__` restano come sono.

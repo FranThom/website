@@ -3,7 +3,7 @@ layout: default
 title: Wyrażenia zdalne
 parent: Wyrażenia
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Wyrażenia zdalne
@@ -20,8 +20,7 @@ Funkcje po stronie serwera do dat, sieci, plików, SSH i numerowanych nazw
 Poniższe przykłady działają z właściwością pola `runLocal: false` (domyślnie).  
 Są obliczane po stronie serwera.
 
-Ponieważ wykonywanie kodu na serwerze stanowi zagrożenie bezpieczeństwa, wyrażenie jest oczyszczane i ograniczone do funkcji
-dostarczanych z AnsibleForms oraz [funkcji dodanych przez ciebie](#your-own-functions).  
+Ponieważ wykonywanie kodu na serwerze stanowi zagrożenie bezpieczeństwa, wyrażenie jest oczyszczane i ograniczone do funkcji dostarczanych z AnsibleForms oraz [funkcji dodanych przez ciebie](#your-own-functions).  
 Wyrażenia po stronie serwera służą do pobierania informacji ze źródeł danych, takich jak pliki, REST API i polecenia SSH.
 
 {: .important }
@@ -93,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Lista plików w katalogu
 
-Wyświetl pliki katalogu na serwerze AnsibleForms, opcjonalnie rekurencyjnie i z filtrem:
+Wyświetl pliki katalogu na kontrolerze, opcjonalnie rekurencyjnie i z filtrem:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-Strona jest pobierana z uwzględnieniem [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) i
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), tak jak w funkcjach REST. W odróżnieniu od nich ignoruje
-`REST_IGNORE_CERTS` i `REST_TIMEOUT_SECONDS`: zawsze sprawdza certyfikat i czeka najwyżej 30 sekund.
+Strona jest pobierana z uwzględnieniem [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) i [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), tak jak w funkcjach REST. W odróżnieniu od nich ignoruje `REST_IGNORE_CERTS` i `REST_TIMEOUT_SECONDS`: zawsze sprawdza certyfikat i czeka najwyżej 30 sekund.
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Na serwerze `fn.fnGetNumberedName` kończy się błędem, gdy pierwszy argument nie jest tablicą. Wyrażenie lokalne
-(bez `fn.`) zwraca wtedy wartość domyślną.
+Na serwerze `fn.fnGetNumberedName` kończy się błędem, gdy pierwszy argument nie jest tablicą. Wyrażenie lokalne (bez `fn.`) zwraca wtedy wartość domyślną.
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-W ten sam sposób `jq.custom.definitions` zawiera twoje własne definicje jq. Są one dodawane na początku każdego zapytania jq,
-które uruchamia serwer, więc [zapytania jq](jq.html) każdej funkcji mogą z nich korzystać.
+W ten sam sposób `jq.custom.definitions` zawiera twoje własne definicje jq. Są one dodawane na początku każdego zapytania jq, które uruchamia serwer, więc [zapytania jq](jq.html) każdej funkcji mogą z nich korzystać.
 
 W kontenerze zamapuj oba pliki w miejsce tych z obrazu i uruchom go ponownie; są odczytywane przy starcie serwera:
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> Własna funkcja działa wewnątrz procesu serwera, z jego uprawnieniami, za każdym razem, gdy wywoła ją wyrażenie.
-> [Sanitizer](index.html#security-concerns) sprawdza, czy wyrażenie wywołuje tylko funkcje `fn.` i `fnc.`; to, co
-> funkcja robi ze swoimi argumentami, zależy od ciebie.
+> Własna funkcja działa wewnątrz procesu serwera, z jego uprawnieniami, za każdym razem, gdy wywoła ją wyrażenie. [Sanitizer](index.html#security-concerns) sprawdza, czy wyrażenie wywołuje tylko funkcje `fn.` i `fnc.`; to, co funkcja robi ze swoimi argumentami, zależy od ciebie.

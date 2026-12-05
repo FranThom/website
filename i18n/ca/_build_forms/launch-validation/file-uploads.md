@@ -3,7 +3,7 @@ layout: default
 title: Pujades de fitxers
 parent: Validació del llançament
 nav_order: 4
-translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
+translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
 ---
 
 # Pujades de fitxers
@@ -17,8 +17,7 @@ Com es validen els camps de fitxer
 
 ---
 
-Un camp de fitxer no es fia mai del que diu la petició de llançament sobre un fitxer. La validació del llançament comprova el fitxer mateix, al
-disc del servidor.
+Un camp de fitxer no es fia mai del que diu la petició de llançament sobre un fitxer. La validació del llançament comprova el fitxer mateix, al disc del servidor.
 
 ---
 
@@ -59,5 +58,4 @@ Les regles d'un camp de fitxer es comproven amb la pujada real, amb les mides en
     description: Upload a .bin firmware image
 ```
 
-`minSize` i `maxSize` comparen la mida real del fitxer, i `regex`, el seu nom. Independentment de qualsevol formulari,
-`UPLOAD_MAX_GB` limita la mida d'una sola pujada (10 GB per defecte).
+`minSize` i `maxSize` comparen la mida real del fitxer, i `regex`, el seu nom. Independentment de qualsevol formulari, `UPLOAD_MAX_GB` limita la mida d'una sola pujada (10 GB per defecte).

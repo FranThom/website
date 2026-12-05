@@ -3,7 +3,7 @@ layout: default
 title: Lokale Ausdrücke
 parent: Ausdrücke
 nav_order: 1
-translated_from: 77a88157a129701065cf770bf1005b4391140aa1
+translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
 ---
 
 # Lokale Ausdrücke
@@ -98,8 +98,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Ist das erste Argument kein Array, gibt die lokale Funktion den Standardwert zurück. Die Serverfunktion `fn.fnGetNumberedName`
-schlägt stattdessen mit einem Fehler fehl.
+Ist das erste Argument kein Array, gibt die lokale Funktion den Standardwert zurück. Die Serverfunktion `fn.fnGetNumberedName` schlägt stattdessen mit einem Fehler fehl.
 
 ---
 

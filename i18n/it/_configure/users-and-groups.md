@@ -5,7 +5,7 @@ nav_order: 16
 has_children: true
 has_toc: false
 permalink: /users-and-groups.html
-translated_from: 07178b6b66a60d91e5a8ff3c417da3771730bc5e
+translated_from: f7e735877d5a474e4bc33ab626a0aeb205991587
 ---
 
 # Utenti e gruppi
@@ -40,11 +40,7 @@ L'admin integrato, l'ordine di accesso e la corrispondenza con i ruoli degli acc
 
 ## Le liste
 
-Le liste **Utenti** e **Gruppi** mostrano gli utenti e i gruppi locali e, accanto a loro, quelli LDAP e single sign-on.
-
-Un utente o un gruppo di LDAP, Entra ID o OIDC compare nella lista una volta che ha effettuato l'accesso (o è stato visto in un accesso), o una volta che un ruolo lo indica.
-La colonna **Origine** dice da dove arriva ciascuno: Locale, LDAP, Microsoft Entra ID o OIDC. Dalla 7.3.0 la lista **Utenti** ha anche
-una colonna **Ultimo accesso**, che dice quando ogni utente ha effettuato l'ultimo accesso.
+Le liste **Utenti** e **Gruppi** mostrano gli utenti e i gruppi locali e, accanto a loro, quelli LDAP e single sign-on. Un utente o un gruppo di LDAP, Entra ID o OIDC compare nella lista una volta che ha effettuato l'accesso (o è stato visto in un accesso), o una volta che un ruolo lo indica. La colonna **Origine** dice da dove arriva ciascuno: Locale, LDAP, Microsoft Entra ID o OIDC. Dalla 7.3.0 la lista **Utenti** ha anche una colonna **Ultimo accesso**, che dice quando ogni utente ha effettuato l'ultimo accesso.
 
 Una riga apre la pagina del suo utente o gruppo. **Aggiungi utente** e **Aggiungi gruppo** ne creano uno locale.
 
@@ -52,9 +48,4 @@ Una riga apre la pagina del suo utente o gruppo. **Aggiungi utente** e **Aggiung
 
 ## Account che concedono l'admin
 
-Il ruolo admin in config.yaml indica gruppi e utenti locali, quindi solo un admin può modificare gli account e i gruppi che indica.
-
-Un utente con `showSettings` ma senza il ruolo admin non può modificare, bloccare, cambiare di gruppo, impostare la password di o eliminare un
-account locale indicato dal ruolo admin (direttamente o tramite uno dei suoi gruppi). Né può creare, rinominare o eliminare un gruppo
-indicato dal ruolo admin, o metterci un utente. Lo stesso vale per un utente LDAP o SSO che corrisponde al ruolo admin: bloccarlo,
-terminarne le sessioni, dimenticarlo e revocarne i token API spetta a un admin. Il server risponde a una richiesta del genere con `403`.
+Il [ruolo admin](repositories/roles.html#the-admin-and-default-roles) indica gruppi e utenti locali, quindi solo un admin può modificare gli account e i gruppi che indica. Un utente con `showSettings` ma senza il ruolo admin non può modificare, bloccare, cambiare di gruppo, impostare la password di o eliminare un account locale indicato dal ruolo admin (direttamente o tramite uno dei suoi gruppi). Né può creare, rinominare o eliminare un gruppo indicato dal ruolo admin, o metterci un utente. Lo stesso vale per un utente LDAP o SSO che corrisponde al ruolo admin: bloccarlo, terminarne le sessioni, dimenticarlo e revocarne i token API spetta a un admin. Il server risponde a una richiesta del genere con `403`.

@@ -19,7 +19,7 @@
 #                                                 English page, after updating it
 #
 # Example:
-#   scripts/i18n-status.sh es --stamp _configure/runners/registration.md
+#   scripts/i18n-status.sh es --stamp _run/runners/list.md
 # =============================================================================
 
 set -euo pipefail

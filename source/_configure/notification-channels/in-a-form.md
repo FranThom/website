@@ -31,10 +31,7 @@ approval:
     - approvers-teams
 ```
 
-- The chat and webhook channels get a short message (the form, the job, what happened) with a link to the job; for an
-  approval, the job's page is where it is approved or rejected.
-- A **mail** channel in the list sends the usual mail to `recipients` (an approval's `notifications` addresses) through
-  that server instead of the default one.
+- The chat and webhook channels get a short message (the form, the job, what happened) with a link to the job; for an approval, the job's page is where it is approved or rejected.
+- A **mail** channel in the list sends the usual mail to `recipients` (an approval's `notifications` addresses) through that server instead of the default one.
 - A name that does not exist, or a chat or webhook channel that is turned off, is skipped and said in the log.
-- A **mail** channel that is turned off is not skipped: the mail goes through the default mail channel instead, and the
-  log says so.
+- A **mail** channel that is turned off is not skipped: the mail goes through the default mail channel instead, and the log says so.

@@ -25,8 +25,7 @@ From 7.3.0 each version has a page of its own, at `/settings/disclaimer/<version
 | **Details** | The title, text and checkbox label, and the **Enabled** switch, which is saved at once |
 | **Acceptances** | Who accepted this version, see [Acceptances](acceptances.html) |
 
-**Preview** shows the dialog as users will see it, and **Delete** removes the version with its acceptances. The search box above the
-tabs searches both at once: the matching fields under **Details** and the matching rows under **Acceptances**.
+**Preview** shows the dialog as users will see it, and **Delete** removes the version with its acceptances. The search box above the tabs searches both at once: the matching fields under **Details** and the matching rows under **Acceptances**.
 
 ---
 

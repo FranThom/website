@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 向导
-parent: 表单
+parent: "表单类型"
 nav_order: 7
-translated_from: aec059391571165259ed43449b0450d0ef7f6cf2
+translated_from: dca785bb4a1e6246cb3a5684fcd233e2713d9553
 ---
 
 # 向导

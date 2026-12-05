@@ -3,7 +3,7 @@ layout: default
 title: Expressões remotas
 parent: Expressões
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Expressões remotas
@@ -20,8 +20,7 @@ Funções do lado do servidor para datas, redes, ficheiros, SSH e nomes numerado
 Os exemplos seguintes são executados com a propriedade do campo `runLocal: false` (predefinição).  
 São avaliados no lado do servidor.
 
-Como avaliar código no servidor é um risco de segurança, a expressão é sanitizada e limitada às funções que
-vêm com o AnsibleForms e às [funções que acrescentar](#your-own-functions).  
+Como avaliar código no servidor é um risco de segurança, a expressão é sanitizada e limitada às funções que vêm com o AnsibleForms e às [funções que acrescentar](#your-own-functions).  
 As expressões do lado do servidor destinam-se a obter informação de fontes de dados como ficheiros, APIs REST e comandos SSH.
 
 {: .important }
@@ -93,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Listar os ficheiros de um diretório
 
-Liste os ficheiros de um diretório no servidor do AnsibleForms, opcionalmente de forma recursiva e filtrada:
+Liste os ficheiros de um diretório no controlador, opcionalmente de forma recursiva e filtrada:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-A página é obtida sob [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) e
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), tal como as funções REST. Ao contrário delas, ignora
-`REST_IGNORE_CERTS` e `REST_TIMEOUT_SECONDS`: verifica sempre o certificado e espera no máximo 30 segundos.
+A página é obtida sob [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) e [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), tal como as funções REST. Ao contrário delas, ignora `REST_IGNORE_CERTS` e `REST_TIMEOUT_SECONDS`: verifica sempre o certificado e espera no máximo 30 segundos.
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-No servidor, `fn.fnGetNumberedName` falha com um erro quando o primeiro argumento não é um array. A expressão local
-(sem `fn.`), pelo contrário, devolve o valor predefinido.
+No servidor, `fn.fnGetNumberedName` falha com um erro quando o primeiro argumento não é um array. A expressão local (sem `fn.`), pelo contrário, devolve o valor predefinido.
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-Da mesma forma, `jq.custom.definitions` contém as suas próprias definições jq. São colocadas antes de cada consulta jq que o
-servidor executa, pelo que as [consultas jq](jq.html) de todas as funções as podem usar.
+Da mesma forma, `jq.custom.definitions` contém as suas próprias definições jq. São colocadas antes de cada consulta jq que o servidor executa, pelo que as [consultas jq](jq.html) de todas as funções as podem usar.
 
 Num contentor, mapeie ambos os ficheiros por cima dos da imagem e reinicie; são lidos quando o servidor arranca:
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> Uma função personalizada é executada dentro do processo do servidor, com os seus privilégios, sempre que uma expressão a chama. O
-> [sanitizador](index.html#security-concerns) verifica que a expressão só chama funções `fn.` e `fnc.`; o que uma
-> função faz com os seus argumentos é da sua responsabilidade.
+> Uma função personalizada é executada dentro do processo do servidor, com os seus privilégios, sempre que uma expressão a chama. O [sanitizador](index.html#security-concerns) verifica que a expressão só chama funções `fn.` e `fnc.`; o que uma função faz com os seus argumentos é da sua responsabilidade.

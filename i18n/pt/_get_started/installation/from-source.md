@@ -3,7 +3,7 @@ layout: default
 title: A partir do código-fonte
 parent: Instalação
 nav_order: 5
-translated_from: 5a30cd6f93473aa6d47bf91aabbe13af37d97127
+translated_from: ad45c43c105b2465774c8a2d686ec6c3f147f4aa
 ---
 
 # A partir do código-fonte
@@ -22,8 +22,7 @@ Compile o AnsibleForms a partir do código-fonte e execute-o com Node.js
 O repositório contém duas aplicações Node.js, e uma compilação junta-as numa só:
 
 * **client** : a interface web, escrita em Vue 3 e compilada em ficheiros estáticos com Vite
-* **server** : a API, escrita em Express. Entrega as tarefas aos runners, liga-se à base de dados e serve o client compilado.
-  Iniciado com `AF_ROLE=rte`, o mesmo servidor é o RTE (ambiente de execução) que executa os playbooks
+* **server** : a API, escrita em Express. Entrega as tarefas aos runners, liga-se à base de dados e serve o client compilado. Iniciado com `AF_ROLE=rte`, o mesmo servidor é o [runner Node](../rte/run.html), que executa os playbooks
 
 Só o client é compilado; o resultado vai para a pasta `views` do servidor, tal como na [imagem Docker](https://github.com/ansibleforms/ansibleforms/blob/main/Dockerfile).
 
@@ -31,16 +30,14 @@ Só o client é compilado; o resultado vai para a pasta `views` do servidor, tal
 
 ## Pré-requisitos
 
-Compilar e executar a partir do código-fonte exige bons conhecimentos de Linux e algum conhecimento de Node.js. Instala cada componente por si. Para
-executar o AnsibleForms sem contentores e sem o compilar, a [instalação nativa](native.html) do instalador faz tudo isto por si:
+Compilar e executar a partir do código-fonte exige bons conhecimentos de Linux e algum conhecimento de Node.js. Instala cada componente por si. Para executar o AnsibleForms sem contentores e sem o compilar, a [instalação nativa](native.html) do instalador faz tudo isto por si:
 
 * **Node.js 26** (a versão em `.nvmrc`; no mínimo a 24), com npm
 * **Git**, para obter o código e sincronizar repositórios
 * **Cliente OpenSSH**, para git por SSH, e **sshpass**, para playbooks que se ligam com uma palavra-passe SSH
 * **Cliente MariaDB** (`mariadb`, `mariadb-dump`), para cópias de segurança e restauros, também com um servidor MySQL
 * **MySQL 8+ ou MariaDB**, acessível a partir do servidor
-* **Ansible**, para o processo RTE que executa os playbooks (`ansible-playbook` no seu path). O próprio processo da aplicação não precisa de
-  Ansible nem de Python, e só com formulários de template (AWX, AAP, Ascender e os outros runners) não precisa de nenhum RTE
+* **Ansible**, para o processo do runner Node que executa os playbooks (`ansible-playbook` no seu path). O próprio processo da aplicação não precisa de Ansible nem de Python, e só com formulários de template (AWX, AAP, Ascender e os outros) não precisa de nenhum runner Node
 
 Instale-os para a sua distribuição:
 
@@ -130,11 +127,7 @@ cp -r ../client/dist/. views/
 
 ## Configure
 
-O servidor lê as suas definições a partir de variáveis de ambiente e, em produção, também de `server/persistent/.env`, o ficheiro
-onde as páginas de definições escrevem.
-
-Parta do ficheiro de exemplo na raiz do repositório e defina pelo menos a ligação ao MySQL (`DB_HOST`, `DB_PORT`, `DB_USER`,
-`DB_PASSWORD`):
+O servidor lê as suas definições a partir de variáveis de ambiente e, em produção, também de `server/persistent/.env`, o ficheiro onde as páginas de definições escrevem. Parta do ficheiro de exemplo na raiz do repositório e defina pelo menos a ligação ao MySQL (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`):
 
 ```bash
 cd /srv/apps/ansibleforms/server
@@ -142,9 +135,7 @@ mkdir -p persistent
 cp ../.env.example persistent/.env
 ```
 
-Todas as variáveis estão descritas em [Variáveis de ambiente](../customization). Tudo o resto é guardado em `server/persistent` por predefinição:
-`config.yaml`, a pasta `forms` e os certificados autoassinados são criados aí no primeiro arranque, junto com os registos.
-Coloque os seus playbooks em `server/persistent/playbooks`, ou aponte `ANSIBLE_PATH` para outro sítio no ambiente do RTE, que é quem o lê.
+Todas as variáveis estão descritas em [Variáveis de ambiente](../customization). Tudo o resto é guardado em `server/persistent` por predefinição: a configuração base, a pasta `forms` e os certificados autoassinados são criados aí no primeiro arranque, junto com os registos. Coloque os seus playbooks em `server/persistent/playbooks`, ou aponte `ANSIBLE_PATH` para outro sítio no ambiente do runner Node, que é quem o lê.
 
 ---
 
@@ -166,8 +157,7 @@ cd /srv/apps/ansibleforms/server
 npm run start
 ```
 
-Uma aplicação iniciada a partir da linha de comandos para quando termina a sessão. O [PM2](https://pm2.keymetrics.io/) mantém-na em execução em
-segundo plano, reinicia-a após uma falha e volta a iniciá-la no arranque:
+Uma aplicação iniciada a partir da linha de comandos para quando termina a sessão. O [PM2](https://pm2.keymetrics.io/) mantém-na em execução em segundo plano, reinicia-a após uma falha e volta a iniciá-la no arranque:
 
 ```bash
 sudo npm install -g pm2
@@ -178,18 +168,14 @@ pm2 save
 pm2 startup   # prints the command that starts PM2 at boot
 ```
 
-Os playbooks são executados num RTE: inicie o mesmo servidor uma segunda vez com `AF_ROLE=rte`, numa porta própria. A aplicação liga-se a ele e mantém
-um WebSocket aberto (`RTE_MODE=inbound`, consulte [Modos](../rte/modes.html)), e ele executa os playbooks a partir das mesmas pastas
-(`RTE_FILES=local`). Também lê `persistent/.env`, mas não usa nenhuma das suas definições da base de dados. Adicione a `persistent/.env` o token que a aplicação e o RTE partilham,
-com pelo menos 16 caracteres, e o config seed que declara o RTE:
+Os playbooks são executados num runner, aqui o [runner Node](../rte/run.html), obsoleto: inicie o mesmo servidor uma segunda vez com `AF_ROLE=rte`, numa porta própria. Executa cada playbook como um processo filho, por isso não precisa de motor de contentores; o [Runner](../rte/runner/) em Go executa antes cada tarefa num contentor. A aplicação liga-se a ele e mantém um WebSocket aberto (`RTE_MODE=inbound`, consulte [Modos](../rte/modes.html)), e ele executa os playbooks a partir das mesmas pastas (`RTE_FILES=local`). Também lê `persistent/.env`, mas não usa nenhuma das suas definições da base de dados. Adicione a `persistent/.env` o token que a aplicação e o runner partilham, com pelo menos 16 caracteres, e o config seed que declara o runner:
 
 ```bash
 RTE_TOKEN=<at least 16 characters>
 CONFIG_SEED_PATH=/srv/apps/ansibleforms/server/persistent/seed.yaml
 ```
 
-O [config seed](../seed/) declara uma credencial de RTE com o endereço do RTE e o seu token, e o runner predefinido `rte` que inicia
-sessão com ela:
+O [config seed](../seed/) declara uma credencial AnsibleForms com o endereço do runner e o seu token, e o runner predefinido `rte` que inicia sessão com ela:
 
 ```yaml
 version: 1
@@ -208,8 +194,7 @@ runners:
       is_default: true
 ```
 
-Sem um seed, adicione-os em **Ligações > Credenciais** (uma credencial de RTE com esse endereço e o token) e
-**Ligações > Runners** (tipo RTE, **Modo** **Entrada**). Depois inicie o RTE, apenas em `127.0.0.1`:
+Sem um seed, adicione-os em **Ligações > Credenciais** (uma credencial AnsibleForms com esse endereço e o token) e **Ligações > Runners** (tipo AnsibleForms, **Modo** **Entrada**). Depois inicie o runner Node, apenas em `127.0.0.1`:
 
 ```bash
 cd /srv/apps/ansibleforms/server
@@ -218,7 +203,7 @@ AF_ROLE=rte RTE_MODE=inbound RTE_FILES=local PORT=8010 HTTPS=0 LISTEN_HOST=127.0
 pm2 save
 ```
 
-As definições do RTE estão descritas na página [Executar um RTE](../rte/run.html). Verifique que o PM2 lista os dois processos:
+As suas definições estão descritas em [O runner Node](../rte/run.html#settings). Verifique que o PM2 lista os dois processos:
 
 ```bash
 pm2 status
@@ -238,8 +223,7 @@ Ambos estão `online`:
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="development" markdown="1" hidden>
 
-Para trabalhar no próprio código, inicie tudo a partir da raiz do repositório com recarregamento automático: o servidor na porta 3001, um RTE na porta 8010
-e o client em `https://localhost:8443`. Neste modo, o servidor e o RTE leem antes `server/.env.development`:
+Para trabalhar no próprio código, inicie tudo a partir da raiz do repositório com recarregamento automático: o servidor na porta 3001, um runner Node na porta 8010 e o client em `https://localhost:8443`. Neste modo, o servidor e o runner leem antes `server/.env.development`:
 
 ```bash
 cd /srv/apps/ansibleforms
@@ -249,8 +233,7 @@ npm install
 npm run dev
 ```
 
-O RTE (`npm run dev:rte`) precisa de `ansible-playbook` no path, e adiciona-se a si próprio como runner em modo base de dados, obsoleto, apenas para
-desenvolvimento; `npm run dev:local` inicia o client e o servidor sem ele. O [guia de contribuição](https://github.com/ansibleforms/ansibleforms/blob/main/CONTRIBUTING.md) descreve os testes e as verificações a executar.
+O runner (`npm run dev:rte`) precisa de `ansible-playbook` no path. Liga-se ao servidor (`RTE_MODE=outbound`) e pede para aderir como o runner `rte-dev`: aprove-o uma vez em **Ligações > Runners**. `npm run dev:local` inicia o client e o servidor sem ele. O [guia de contribuição](https://github.com/ansibleforms/ansibleforms/blob/main/CONTRIBUTING.md) descreve os testes e as verificações a executar.
 
 </div>
 </div>
@@ -259,10 +242,7 @@ desenvolvimento; `npm run dev:local` inicia o client e o servidor sem ele. O [gu
 
 ## Primeira execução
 
-Abra o servidor num navegador (com o `.env` de exemplo, `https://your_ip:8443`). Numa base de dados vazia, o esquema é criado no
-primeiro arranque.
-
-As credenciais de administrador predefinidas são:
+Abra o servidor num navegador (com o `.env` de exemplo, `https://your_ip:8443`). Numa base de dados vazia, o esquema é criado no primeiro arranque. As credenciais de administrador predefinidas são:
 
 * nome de utilizador : `admin`
 * palavra-passe : `AnsibleForms!123`

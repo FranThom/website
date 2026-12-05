@@ -3,7 +3,7 @@ layout: default
 title: Tareas del sistema
 parent: Variables de entorno
 nav_order: 8
-translated_from: d1175bbf1e4ddf30ab78994ed53cc74fc975c2e8
+translated_from: a20f463f5518c7d02d9662d9b4aea81a032756b5
 ---
 
 # Tareas del sistema
@@ -31,10 +31,7 @@ JOB_CLEANUP_CRON="30 1 * * *"
 RUNNER_DISPATCH_SECONDS=5
 ```
 
-Una variable `_CRON` admite un cron de 5 campos (minuto, hora, día, mes y día de la semana) en la zona horaria del servidor,
-[`LOG_TZ`](logging.html#env_LOG_TZ). La pestaña **Programación** de cada tarea, en **Trabajos > Sistema**, escribe su variable y la aplica
-a la vez en todos los nodos, sin reiniciar. La recarga del config seed tiene la suya,
-[`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), con las variables de la semilla de configuración.
+Una variable `_CRON` admite un cron de 5 campos (minuto, hora, día, mes y día de la semana) en la zona horaria del servidor, [`LOG_TZ`](logging.html#env_LOG_TZ). La pestaña **Programación** de cada tarea, en **Trabajos > Sistema**, escribe su variable y la aplica a la vez en todos los nodos, sin reiniciar. La recarga del config seed tiene la suya, [`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), con las variables de la semilla de configuración.
 
 ---
 

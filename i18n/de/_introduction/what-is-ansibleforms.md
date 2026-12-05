@@ -2,13 +2,13 @@
 layout: default
 title: Was ist AnsibleForms
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: 7d3a45b87ecc1551d3f791a047eb14614947a3e2
 ---
 
 # Was ist AnsibleForms
 {: .no_toc }
 
-Self-Service-Formulare vor Ansible und AWX, und wann Sie sie brauchen
+Self-Service-Formulare vor Ansible, AWX, Ascender, Semaphore, Rundeck…
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,11 +18,9 @@ Self-Service-Formulare vor Ansible und AWX, und wann Sie sie brauchen
 
 ## Was es tut
 
-AnsibleForms stellt ein Webformular vor ein Playbook, einen Workflow oder eine Vorlage oder einen Job auf AWX, AAP, Ascender, Semaphore, Rundeck
-oder Jenkins, damit Menschen Automatisierung ohne Kommandozeile ausführen können.
+AnsibleForms stellt ein Webformular vor ein Playbook, einen Workflow oder eine Vorlage oder einen Job auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins, damit Menschen Automatisierung ohne Kommandozeile ausführen können.
 
-Ein Formular sammelt die Eingaben, prüft sie, formt sie zu Extravars und startet den Job. Die Daten in einem Formular können aus Datenbanken,
-REST-APIs, Dateien und anderen Feldern stammen, und jeder Start wird mit seiner Ausgabe in der Job-Historie aufgezeichnet.
+Ein Formular sammelt die Eingaben, prüft sie, formt sie zu Extravars und startet den Job. Die Daten in einem Formular können aus Datenbanken, REST-APIs, Dateien und anderen Feldern stammen, und jeder Start wird mit seiner Ausgabe in der Job-Historie aufgezeichnet.
 
 ---
 
@@ -38,7 +36,7 @@ Teams verwenden AnsibleForms, um Routine-Automatisierung den Menschen zu überge
 
 ---
 
-## AnsibleForms oder AWX-Surveys?
+## AnsibleForms oder AWX/Ascender/AAP-Surveys?
 
 AWX, AAP und Ascender haben eigene Surveys. Was passt, hängt davon ab, was die Menschen brauchen, die die Jobs starten.
 
@@ -55,8 +53,7 @@ Ein **Survey** reicht, wenn:
 * die Jobs Genehmigungspunkte, Zeitplanung oder einen Workflow brauchen, der Playbooks, Vorlagen und Genehmigungen aus einem Formular verkettet
 * die Benutzer AWX gar nicht sehen sollen, oder Sie auch Playbooks ohne AWX ausführen
 
-AnsibleForms startet Vorlagen von AWX, AAP und Ascender, daher arbeiten beide zusammen: die Formulare sammeln und formen die Eingaben, und
-AWX führt weiterhin die Jobs aus.
+AnsibleForms startet Vorlagen von AWX, AAP und Ascender, daher arbeiten beide zusammen: die Formulare sammeln und formen die Eingaben, und AWX führt weiterhin die Jobs aus.
 
 ---
 

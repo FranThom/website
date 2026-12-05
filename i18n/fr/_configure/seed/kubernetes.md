@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Seed de configuration
 nav_order: 4
-translated_from: d0af2f85ca01d9d785f4333aafd1ca0ae9f2ef9d
+translated_from: e5b669440abc5d4e1bec69c5f05cb5e09e817cc6
 ---
 
 # Kubernetes
@@ -75,16 +75,8 @@ spec:
 ```
 
 {: .note }
-> **Un seul pod, avec `AF_ROLE` non défini.** Ce pod exécute l'application web et le worker dans un seul processus. Les planifications, la sauvegarde
-> nocturne et les autres travaux en arrière-plan ne s'exécutent que dans le processus qui détient le verrou du worker dans la base de données, le verrou du
-> concepteur est une table de la base de données, et les playbooks s'exécutent sur un RTE, pas dans ce pod. Gardez malgré tout `replicas: 1` avec la stratégie
-> `Recreate` : lors d'une mise à jour, le nouveau pod attend que le worker patche le schéma, et l'ancien pod détient le
-> verrou du worker jusqu'à son arrêt. Pour exécuter plusieurs nœuds web, répartissez-les en nœuds `AF_ROLE=app` et un worker, comme
-> le décrit [Mise à l'échelle](../production/scaling.html).
+> **Un seul pod, avec `AF_ROLE` non défini.** Ce pod exécute l'application web et le worker dans un seul processus. Les planifications, la sauvegarde nocturne et les autres travaux en arrière-plan ne s'exécutent que dans le processus qui détient le verrou du worker dans la base de données, le verrou du concepteur est une table de la base de données, et les playbooks s'exécutent sur un [runner](../rte/runner/), pas dans ce pod. Gardez malgré tout `replicas: 1` avec la stratégie `Recreate` : lors d'une mise à jour, le nouveau pod attend que le worker patche le schéma, et l'ancien pod détient le verrou du worker jusqu'à son arrêt. Pour exécuter plusieurs nœuds web, répartissez-les en nœuds `AF_ROLE=controller` et un worker, comme le décrit [Mise à l'échelle](../production/scaling.html).
 
-`ENCRYPTION_SECRET` doit être défini avant la saisie du moindre identifiant. Une fois que les identifiants viennent
-du seed, la base de données n'est en pratique qu'un cache, si bien que la renouveler revient à réappliquer le
-seed plutôt qu'à tout ressaisir à la main.
+`ENCRYPTION_SECRET` doit être défini avant la saisie du moindre identifiant. Une fois que les identifiants viennent du seed, la base de données n'est en pratique qu'un cache, si bien que la renouveler revient à réappliquer le seed plutôt qu'à tout ressaisir à la main.
 
-Les deux sondes ne nécessitent aucune connexion. Sous un [`BASE_URL`](../customization/server.html#env_BASE_URL), leurs chemins commencent par lui, et
-[Supervision](../production/monitoring.html) décrit ce que vérifie chacune.
+Les deux sondes ne nécessitent aucune connexion. Sous un [`BASE_URL`](../customization/server.html#env_BASE_URL), leurs chemins commencent par lui, et [Supervision](../production/monitoring.html) décrit ce que vérifie chacune.

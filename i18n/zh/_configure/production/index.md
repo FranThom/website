@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
+translated_from: d923db975c9b3889befd2d3386dc7cd95042c1ac
 ---
 
 # 生产环境运行
@@ -21,8 +21,7 @@ translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
 
 ## 上线之前
 
-默认设置可以让实例快速运行起来，但其中有几项只适合初步试用。当未设置 `ENCRYPTION_SECRET` 或 `ACCESS_TOKEN_SECRET` 时，
-AnsibleForms 会在启动时记录一条 `[SECURITY]` 警告，**状态** 页面也会报告备份、保留设置和表达式净化器的情况。
+默认设置可以让实例快速运行起来，但其中有几项只适合初步试用。当未设置 `ENCRYPTION_SECRET` 或 `ACCESS_TOKEN_SECRET` 时，AnsibleForms 会在启动时记录一条 `[SECURITY]` 警告，**状态** 页面也会报告备份、保留设置和表达式净化器的情况。
 
 ---
 
@@ -54,5 +53,5 @@ AnsibleForms 会在启动时记录一条 `[SECURITY]` 警告，**状态** 页面
 | [反向代理](reverse-proxy.html) | 在 Nginx、Traefik 或 Apache 之后发布 AnsibleForms，放在根路径或子路径下 |
 | [备份](backups.html) | 每晚备份、备份的内容、恢复，以及还需要保存什么 |
 | [日志](logs.html) | 日志文件、syslog、审计记录，以及作业和审计条目的保留 |
-| [扩展](scaling.html) | 多个应用节点加一个 worker；RTE 有单独的章节，见 [运行时环境](../rte/) |
+| [扩展](scaling.html) | 多个应用节点加一个 worker；运行器有单独的章节，见 [AnsibleForms 运行器](../rte/runner/) |
 | [监控](monitoring.html) | 健康探针、Prometheus 指标和状态页面 |

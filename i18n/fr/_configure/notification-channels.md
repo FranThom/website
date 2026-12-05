@@ -5,7 +5,7 @@ nav_order: 10
 has_children: true
 has_toc: false
 permalink: /notification-channels.html
-translated_from: 2ba98629fd821adaae42643b8cc9f3f3293b3172
+translated_from: 86e9b0335b4b828bed2e2841738c4c9f93717a40
 ---
 
 # Canaux de notification
@@ -40,8 +40,7 @@ Pour les administrateurs : ajoutez les serveurs mail et les canaux de chat vers 
 
 ## Fonctionnement
 
-Un **canal de notification** est un endroit où vont les notifications, ajouté dans **Connexions > Notifications**. Chaque canal a
-l'un de ces types :
+Un **canal de notification** est un endroit où vont les notifications, ajouté dans **Connexions > Notifications**. Chaque canal a l'un de ces types :
 
 | Type | Ce qu'il envoie |
 |---|---|
@@ -51,8 +50,7 @@ l'un de ces types :
 | Telegram | Un message d'un bot dans un chat Telegram, avec un lien vers le job. |
 | Webhook | Une requête JSON vers n'importe quel endpoint HTTP, construite à partir d'un modèle. |
 
-Un formulaire nomme ses canaux dans ses [notifications](forms/notifications.html) et son [approbation](forms/approval.html),
-avec `channels:`. Une notification qui ne peut pas être envoyée est écrite dans le journal ; elle ne fait jamais échouer le job ni l'approbation.
+Un formulaire nomme ses canaux dans ses [notifications](forms/notifications.html) et son [approbation](forms/approval.html), avec `channels:`. Une notification qui ne peut pas être envoyée est écrite dans le journal ; elle ne fait jamais échouer le job ni l'approbation.
 
 ---
 
@@ -67,18 +65,11 @@ La page **Connexions > Notifications** liste chaque canal avec ces colonnes :
 | Type | Mail, Slack, Microsoft Teams, Telegram ou Webhook. Le canal mail par défaut affiche une pastille **Par défaut** après son type. |
 | Description | À quoi sert le canal. |
 
-**Ajouter un canal de notification** ouvre une boîte de dialogue : **Canal** (nom et description), **Type**, puis les étapes du type
-choisi. Le type est défini à la création du canal et ne change plus. Une ligne ouvre la page du canal, avec les mêmes étapes en
-onglets après **Détails**, et **Envoyer un test**, **Supprimer** et **Enregistrer** en haut à droite. Le menu de ligne propose
-**Modifier**, **Activer** ou **Désactiver** (selon le cas), **Définir par défaut** (mail), **Envoyer un test** et **Supprimer**.
+**Ajouter un canal de notification** ouvre une boîte de dialogue : **Canal** (nom et description), **Type**, puis les étapes du type choisi. Le type est défini à la création du canal et ne change plus. Une ligne ouvre la page du canal, avec les mêmes étapes en onglets après **Détails**, et **Envoyer un test**, **Supprimer** et **Enregistrer** en haut à droite. Le menu de ligne propose **Modifier**, **Activer** ou **Désactiver** (selon le cas), **Définir par défaut** (mail), **Envoyer un test** et **Supprimer**.
 
-L'onglet **Détails** de la page d'un canal contient l'interrupteur **Activé**, qui est enregistré immédiatement, et pour le mail l'interrupteur **Par défaut**,
-qui est enregistré avec **Enregistrer**.
+L'onglet **Détails** de la page d'un canal contient l'interrupteur **Activé**, qui est enregistré immédiatement, et pour le mail l'interrupteur **Par défaut**, qui est enregistré avec **Enregistrer**.
 
-Un utilisateur qui ouvre ces pages avec `showConnectionsSettings` mais sans le rôle admin ne peut pas choisir un identifiant que seul
-un admin peut nommer, voir [Qui peut modifier un identifiant](credentials.html#who-may-change-a-credential). Quand un tel utilisateur change
-l'endroit où un canal envoie (l'url d'un webhook ou sa vérification de certificat, une adresse de Bot API Telegram), le canal perd
-l'identifiant qu'il nommait, sauf s'il en choisit un dans la même modification.
+Un utilisateur qui ouvre ces pages avec `showConnectionsSettings` mais sans le rôle admin ne peut pas choisir un identifiant que seul un admin peut nommer, voir [Qui peut modifier un identifiant](credentials.html#who-may-change-a-credential). Quand un tel utilisateur change l'endroit où un canal envoie (l'url d'un webhook ou sa vérification de certificat, une adresse de Bot API Telegram), le canal perd l'identifiant qu'il nommait, sauf s'il en choisit un dans la même modification.
 
 Un canal déclaré dans le [seed de configuration](seed/) est en lecture seule sur cette page, et peut toujours être testé.
 

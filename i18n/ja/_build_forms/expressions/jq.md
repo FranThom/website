@@ -3,7 +3,7 @@ layout: default
 title: jq クエリ
 parent: 式
 nav_order: 6
-translated_from: b34dbbec6c5d115f9bb41450962c3fce9606035f
+translated_from: 2c8bb060d0e8dea6a2fa99c8f4e8d94736aa7d91
 ---
 
 # jq クエリ
@@ -32,9 +32,7 @@ fn.fnJq($(settings),'.mapping | keys')
 // - wrap the result in fn.fnSort to order it
 ```
 
-7.3.0 以降、jq フィルターは最大 [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (既定は 30) 秒実行されると
-停止され、出力は 64 MB までに制限されます。これは `fn.fnJq` と、REST、ファイル、認証情報、データベースクエリの各関数の
-jq 式に適用されます。
+7.3.0 以降、jq フィルターは最大 [`JQ_TIMEOUT_SECONDS`](../customization/security.html#env_JQ_TIMEOUT_SECONDS) (既定は 30) 秒実行されると停止され、出力は 64 MB までに制限されます。これは `fn.fnJq` と、REST、ファイル、認証情報、データベースクエリの各関数のjq 式に適用されます。
 
 ---
 

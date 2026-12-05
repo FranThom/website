@@ -1,14 +1,14 @@
 ---
 layout: default
-title: 表单
+title: "表单类型"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
-# 表单
+# 表单类型
 {: .no_toc }
 
 定义用户要填写的表单
@@ -18,9 +18,7 @@ translated_from: 71885f8772747576d2d338065109301ee3a94e75
 
 面向表单作者：表单如何用 YAML 编写、从哪里加载，以及每种表单类型的属性。
 
-表单是 AnsibleForms 的核心。每个表单都是一个网页界面，用于收集用户输入，并利用这些数据运行
-Ansible playbook、AWX、AAP 或 Ascender 模板、Semaphore 模板、Rundeck 或 Jenkins 作业，或者一个
-[工作流](../workflows/)。
+表单是 AnsibleForms 的核心。每个表单都是一个网页界面，用于收集用户输入，并利用这些数据运行 Ansible playbook、AWX、AAP 或 Ascender 模板、Semaphore 模板、Rundeck 或 Jenkins 作业，或者一个 [工作流](../workflows/)。
 
 表单定义在 forms 文件夹中的 YAML 文件里。每个 YAML 文件包含一个表单或一个表单列表，并且可以用子文件夹来组织它们。
 
@@ -42,11 +40,9 @@ AnsibleForms 从以下位置加载表单：
    - 所有已启用仓库中的表单会自动合并。
    - 每个仓库首先检查是否有 `forms/` 子文件夹。
    - 如果没有 `forms/` 子文件夹，则使用仓库根目录。
-   - 在设计器中创建但尚未推送的表单保存在暂存文件夹中
-     （ [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) ），并与它们一起加载。
+   - 在设计器中创建但尚未推送的表单保存在暂存文件夹中（ [`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH) ），并与它们一起加载。
 
-2. **从本地文件夹加载**：当没有仓库开启“用于表单”时，使用本地 `forms/` 文件夹
-   （ [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) ）
+2. **从本地文件夹加载**：当没有仓库开启“用于表单”时，使用本地 `forms/` 文件夹（ [`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH) ）
 
 {: .warning }
 > **注意：** 在多个仓库上开启“用于表单”时，它们的所有表单都会合并。表单名称在各仓库之间必须唯一，以避免冲突。
@@ -94,14 +90,11 @@ Designer 会显示每个副本,名称旁标出其范围。不适用于当前运�
 
 ## 表单在哪里运行
 
-表单的类型决定了其作业在哪类[运行器](../runners.html)上运行： `ansible` 使用 RTE， `awx` 、
-`aap` 和 `ascender` 使用 AWX 运行器， `semaphore` 、 `rundeck` 和 `jenkins` 则使用各自类型的运行器。
+表单的类型决定了其作业在哪类[运行器](../runners.html)上运行： `ansible` 使用 AnsibleForms 运行器， `awx` 、 `aap` 和 `ascender` 使用 AWX 运行器， `semaphore` 、 `rundeck` 和 `jenkins` 则使用各自类型的运行器。
 
 - 在表单上设置 `runner: <name>` ，可按名称选择该类型的某个运行器；不设置时，作业在该类型的默认运行器上运行。
-- 如果运行器在**连接 > 运行器**中被禁用，作业就会失败，无论是表单指定了它，还是它是默认运行器。作业
-  永远不会退回到其他运行器。
-- 当用户的某个角色在 `config.yaml` 中列出了 `runners` 时，作业只能在这类角色所列的运行器上运行，否则会被
-  拒绝。没有该列表的角色不做限制，管理员也从不受限。
+- 如果运行器在**连接 > 运行器**中被禁用，作业就会失败，无论是表单指定了它，还是它是默认运行器。作业永远不会退回到其他运行器。
+- 当用户的某个[角色](../repositories/roles.html#role-fields)列出了 `runners` 时，作业只能在这类角色所列的运行器上运行，否则会被拒绝。没有该列表的角色不做限制，管理员也从不受限。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Installatie
 nav_order: 6
-translated_from: c1635af268214af44e944fb964664e52d40d60d8
+translated_from: c0996250857b16c9291a1420b11b3e8afbe22584
 ---
 
 # Kubernetes
@@ -17,10 +17,7 @@ Installeer AnsibleForms en de bijbehorende MySQL-database met de Helm-chart
 
 ---
 
-De Helm-chart deployt AnsibleForms met MySQL en de RTE die de playbooks uitvoert (zie de [referentie van de values](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md)).
-Het [installatieprogramma](installer.html) installeert de chart ook, op basis van een paar vragen, en upgradet een release die het niet zelf heeft geïnstalleerd. Dezelfde
-chart installeert ook een losse Runner of Builder, voor een AnsibleForms dat elders draait (zie [Een Runner op Kubernetes](#a-runner-on-kubernetes)
-en [Een Builder op Kubernetes](#a-builder-on-kubernetes)).
+De Helm-chart deployt AnsibleForms met MySQL en de runner die zijn playbooks uitvoert (zie de [referentie van de values](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md)). Het [installatieprogramma](installer.html) installeert de chart ook, op basis van een paar vragen, en upgradet een release die het niet zelf heeft geïnstalleerd. Dezelfde chart installeert ook een losse Runner of Builder, voor een AnsibleForms dat elders draait (zie [Een Runner op Kubernetes](#a-runner-on-kubernetes) en [Een Builder op Kubernetes](#a-builder-on-kubernetes)).
 
 ---
 
@@ -82,17 +79,13 @@ storages:
     accessMode: ReadWriteOnce
 ```
 
-Een lege `className` gebruikt de standaard-StorageClass van het cluster. De toegangsmodus is standaard `ReadWriteMany`, wat veel storage-
-klassen niet bieden; `ReadWriteOnce` is prima met één replica. Voor vooraf aangemaakte PersistentVolumes, zie de
-[README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) van de chart.
+Een lege `className` gebruikt de standaard-StorageClass van het cluster. De toegangsmodus is standaard `ReadWriteMany`, wat veel storage-klassen niet bieden; `ReadWriteOnce` is prima met één replica. Voor vooraf aangemaakte PersistentVolumes, zie de [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) van de chart.
 
 ---
 
 ## 3. Stel de inloggegevens in
 
-AnsibleForms heeft een beheerdersaccount nodig, een databasewachtwoord en een `ENCRYPTION_SECRET`, de sleutel die de referenties
-versleutelt die in AnsibleForms zijn opgeslagen. Om die sleutel later te wijzigen, zet je [`ENCRYPTION_SECRET_PREVIOUS`](../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS)
-voor één start op de oude: elk opgeslagen secret wordt dan opnieuw versleuteld met de nieuwe sleutel. Lever ze op een van drie manieren aan:
+AnsibleForms heeft een beheerdersaccount nodig, een databasewachtwoord en een `ENCRYPTION_SECRET`, de sleutel die de referenties versleutelt die in AnsibleForms zijn opgeslagen. Om die sleutel later te wijzigen, zet je [`ENCRYPTION_SECRET_PREVIOUS`](../customization/security.html#env_ENCRYPTION_SECRET_PREVIOUS) voor één start op de oude: elk opgeslagen secret wordt dan opnieuw versleuteld met de nieuwe sleutel. Lever ze op een van drie manieren aan:
 
 <div class="af-tabs" data-tab-group="helmcreds">
 <div class="af-tab-list" role="tablist">
@@ -118,21 +111,18 @@ applications:
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="generate" markdown="1" hidden>
 
-Laat de chart bij de eerste installatie genereren wat je niet aanlevert. Hij behoudt daarna bij elke
-upgrade dezelfde waarden:
+Laat de chart bij de eerste installatie genereren wat je niet aanlevert. Hij behoudt daarna bij elke upgrade dezelfde waarden:
 
 ```bash
 --set secrets.generate=true
 ```
 
-Dit werkt niet met Argo CD of Flux, die de chart renderen zonder toegang tot het cluster. De gegenereerde Secret
-overleeft `helm uninstall`; maak er een back-up van, want `ENCRYPTION_SECRET` is niet te herstellen.
+Dit werkt niet met Argo CD of Flux, die de chart renderen zonder toegang tot het cluster. De gegenereerde Secret overleeft `helm uninstall`; maak er een back-up van, want `ENCRYPTION_SECRET` is niet te herstellen.
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="existing" markdown="1" hidden>
 
-Laat de chart wijzen naar een Secret die je zelf beheert, bijvoorbeeld met External Secrets, Sealed Secrets of SOPS. De chart
-maakt er dan geen aan:
+Laat de chart wijzen naar een Secret die je zelf beheert, bijvoorbeeld met External Secrets, Sealed Secrets of SOPS. De chart maakt er dan geen aan:
 
 ```yaml
 secrets:
@@ -148,27 +138,16 @@ De Secret moet `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_USERNAME` e
 
 ## 4. Kies de RTE-image
 
-AnsibleForms 7 voert zelf geen playbook uit: dat doet de RTE (runtime-omgeving). De chart draait hem als tweede container in de
-serverpod en registreert hem als de standaardrunner `rte`, zodat playbookformulieren zonder enige instelling werken. Sinds 7.3.0
-belt de app hem aan op `127.0.0.1` en houdt één WebSocket open (`RTE_MODE=inbound`, zie [Modi](../rte/modes.html)): de RTE krijgt dus geen
-database-instellingen en ook geen versleutelingssleutel. De config seed van de chart declareert een RTE-referentie met het token en dat adres, en
-de runner, modus inbound, die zich daarmee bij de app aanmeldt.
+AnsibleForms 7 voert zelf geen playbook uit: dat doet een runner (zie [Hoe een job draait](../run/)). De chart draait er een als tweede container in de serverpod (`containers.rte`) en registreert hem als de standaardrunner `rte`, zodat playbookformulieren zonder enige instelling werken. Sinds 7.3.0 belt de app hem aan op `127.0.0.1` en houdt één WebSocket open (`RTE_MODE=inbound`, zie [Modi](../rte/modes.html)): de runner krijgt dus geen database-instellingen en ook geen versleutelingssleutel. De config seed van de chart declareert een referentie van het type AnsibleForms met het token en dat adres, en de runner, modus inbound, die zich daarmee bij de app aanmeldt. Die runner is de [AnsibleForms-runner](../rte/runner/), geschreven in Go, die elke job in een eigen pod draait, in de namespace van de release en vanuit de image van een runtime-omgeving, `containers.rte.image`, en die pod verwijdert zodra de job klaar is. De app stuurt de bestanden van de job over de socket, dus elke job start in een schone container en heeft geen gedeeld volume nodig. De chart voegt de ServiceAccount, Role en RoleBinding toe die de Runner nodig heeft (zie [De runner op Kubernetes](../rte/runner/kubernetes.html#with-helm)), en alleen de container van de runner krijgt hun token, nooit de app.
 
-Die RTE is de [RTE Runner](../rte/runner/) in Go, die elke job in een eigen pod draait, in de namespace van de release en uit de
-RTE-image, en die pod verwijdert zodra de job klaar is. De app stuurt de bestanden van de job over de socket, dus elke job start in een
-schone container en heeft geen gedeeld volume nodig. De chart voegt de ServiceAccount, Role en RoleBinding toe die de Runner nodig heeft
-(zie [De RTE Runner op Kubernetes](../rte/runner/kubernetes.html#with-helm)), en alleen de RTE-container krijgt hun token, nooit de app.
-
-De standaardimage, `ghcr.io/ansibleforms/ansibleforms-rte-full`, bevat ansible met de bijbehorende collections en de Python-bibliotheken die de 6.5-image had.
-Wil je meer, of minder, bouw dan je eigen image op een van de drie RTE-lagen (`ansibleforms-rte-base`, `-rte-core` of `-rte-full`, zie
-[De RTE-images](../rte/images.html)) en laat de chart ernaar wijzen:
+De standaardimage, `ghcr.io/ansibleforms/ansibleforms-rte-full`, bevat ansible met de bijbehorende collections en de Python-bibliotheken die de 6.5-image had. Wil je meer, of minder, bouw dan je eigen image op een van de drie RTE-lagen (`ansibleforms-rte-base`, `-rte-core` of `-rte-full`, zie [De RTE-images](../rte/images.html)) en laat de chart ernaar wijzen:
 
 ```yaml
 containers:
   rte:
     image: registry.example.com/my-rte:7       # de image die de pods van de jobs draaien
     podPerJob:
-      enabled: true                             # false: de Node-RTE, elke job in zijn container
+      enabled: true                             # false: de Node-runner, elke job in zijn container
       image: ghcr.io/ansibleforms/ansibleforms-rte-runner:7
       mounts: []
 applications:
@@ -177,37 +156,27 @@ applications:
       ANSIBLE_PATH: /app/dist/persistent/playbooks
 ```
 
-**De volumes in de jobs.** De pod van een job koppelt geen volume, tenzij `containers.rte.podPerJob.mounts` er een noemt: zijn playbook
-ziet de bestanden die de job meebrengt (het playbook, zijn repository, zijn inventory) en wat zijn image bevat. Elke regel geeft de pod
-van elke job een pad van de RTE-container, alleen-lezen tenzij `readWrite`:
+**De volumes in de jobs.** De pod van een job koppelt geen volume, tenzij `containers.rte.podPerJob.mounts` er een noemt: zijn playbook ziet de bestanden die de job meebrengt (het playbook, zijn repository, zijn inventory) en wat zijn image bevat. Elke regel geeft de pod van elke job een pad van de container van de runner, alleen-lezen tenzij `readWrite`:
 
 ```yaml
 containers:
   rte:
     podPerJob:
       mounts:
-        - path: /home/node/.ssh              # in de RTE-container
+        - path: /home/node/.ssh              # in de container van de runner
           mountPath: /home/node/.ssh         # in de pod van elke job
         - path: /app/dist/persistent/vars
           mountPath: /vars
           readWrite: true
 ```
 
-Het pad ligt op een van de volumes van de RTE-container: dat van de app, op `/app/dist/persistent` en `/home/node/.ssh`, of een Secret of
-ConfigMap van `extraVolumes` gekoppeld met `containers.rte.extraVolumeMounts`. Een claim die alleen `ReadWriteOnce` is, pint de pod van
-elke job vast op de node van de pod van de RTE; met `ReadWriteMany` kunnen ze op elke node draaien.
+Het pad ligt op een van de volumes van de container van de runner: dat van de app, op `/app/dist/persistent` en `/home/node/.ssh`, of een Secret of ConfigMap van `extraVolumes` gekoppeld met `containers.rte.extraVolumeMounts`. Een claim die alleen `ReadWriteOnce` is, pint de pod van elke job vast op de node van de pod van de runner; met `ReadWriteMany` kunnen ze op elke node draaien.
 
-**De Node-RTE.** `containers.rte.podPerJob.enabled: false` houdt de RTE in Node.js precies zoals voorheen: elke job draait in de eigen
-container van de RTE, op het volume van de app, en de chart rendert geen ServiceAccount, Role of RoleBinding.
+**De Node-runner.** `containers.rte.podPerJob.enabled: false` draait de [Node-runner](../rte/run.html) vanuit `containers.rte.image` zelf, precies zoals voorheen: elke job draait in zijn eigen container, op het volume van de app, en de chart rendert geen ServiceAccount, Role of RoleBinding.
 
-**Upgraden vanaf de Node-RTE.** Een chart tot en met 7.8.0 draaide nog de Node-RTE. De jobs draaien nu in een eigen pod in plaats van in de
-RTE-container op het volume van de app. Een playbook dat bestanden van dat volume las buiten zijn repository, zoals de SSH-sleutel in
-`/home/node/.ssh` of varsbestanden onder `/app/dist/persistent`, heeft die bestanden nodig in zijn repository of zijn image, als de referenties van
-het formulier, of vermeld in `mounts`. Om de Node-RTE te houden, zet je `containers.rte.podPerJob.enabled: false` voordat je naar deze release upgradet.
+**Upgraden vanaf de Node-runner.** Een chart tot en met 7.8.0 draaide nog de Node-runner. De jobs draaien nu in een eigen pod in plaats van in de container van de runner op het volume van de app. Een playbook dat bestanden van dat volume las buiten zijn repository, zoals de SSH-sleutel in `/home/node/.ssh` of varsbestanden onder `/app/dist/persistent`, heeft die bestanden nodig in zijn repository of zijn image, als de referenties van het formulier, of vermeld in `mounts`. Om de Node-runner te houden, zet je `containers.rte.podPerJob.enabled: false` voordat je naar deze release upgradet.
 
-Het token tussen de app en de RTE, en de sleutel die de sessies ondertekent, worden bij de eerste installatie gegenereerd in
-de Secret `<release>-keys` en bij elke upgrade behouden. Met een eigen config seed voeg je die referentie en runner daaraan toe: de notes die Helm na de installatie toont laten zien hoe
-(zie de [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) van de chart).
+Het token tussen de app en de runner, en de sleutel die de sessies ondertekent, worden bij de eerste installatie gegenereerd in de Secret `<release>-keys` en bij elke upgrade behouden. Met een eigen config seed voeg je die referentie en runner daaraan toe: de notes die Helm na de installatie toont laten zien hoe (zie de [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) van de chart).
 
 ---
 
@@ -221,8 +190,7 @@ helm upgrade --install ansibleforms ansibleforms/ansibleforms \
   --values my_values.yaml
 ```
 
-Met de OCI-registry gebruik je `oci://ghcr.io/ansibleforms/charts/ansibleforms` als chart. In alles wat zonder toezicht draait,
-pin je de chartversie met `--version`, zodat er nooit vanzelf een nieuwe release wordt geïnstalleerd.
+Met de OCI-registry gebruik je `oci://ghcr.io/ansibleforms/charts/ansibleforms` als chart. In alles wat zonder toezicht draait, pin je de chartversie met `--version`, zodat er nooit vanzelf een nieuwe release wordt geïnstalleerd.
 
 ---
 
@@ -250,8 +218,7 @@ Hoe je AnsibleForms bereikt, hangt af van hoe de server wordt aangeboden:
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="portforward" markdown="1">
 
-Met de standaardservice `ClusterIP` en zonder ingress wordt niets buiten het cluster aangeboden. Forward een lokale poort om
-even te kijken:
+Met de standaardservice `ClusterIP` en zonder ingress wordt niets buiten het cluster aangeboden. Forward een lokale poort om even te kijken:
 
 ```bash
 kubectl -n ansibleforms port-forward svc/ansibleforms-server 8080:80
@@ -262,8 +229,7 @@ Open daarna `http://127.0.0.1:8080/`.
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="loadbalancer" markdown="1" hidden>
 
-Zet `services.server.type: LoadBalancer` (eventueel met een vast adres in `services.server.loadbalancer.ip`),
-en wacht tot de service zijn adres krijgt:
+Zet `services.server.type: LoadBalancer` (eventueel met een vast adres in `services.server.loadbalancer.ip`), en wacht tot de service zijn adres krijgt:
 
 ```bash
 kubectl -n ansibleforms get svc ansibleforms-server -w
@@ -283,8 +249,7 @@ ingress:
     enabled: true
 ```
 
-De [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) van de chart behandelt TLS achter een ingress, inclusief de backend-instelling die HTTPS op de
-server nodig heeft.
+De [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) van de chart behandelt TLS achter een ingress, inclusief de backend-instelling die HTTPS op de server nodig heeft.
 
 </div>
 </div>
@@ -306,9 +271,7 @@ Met `secrets.existingSecret` lees je het in plaats daarvan uit je eigen Secret.
 
 ## Een Runner op Kubernetes
 
-Met `runner.enabled` installeert de chart alleen een RTE: een Runner voor een AnsibleForms dat elders is geïnstalleerd, in een andere namespace, een ander
-cluster of op een VM. Hij belt de app aan en houdt één WebSocket open (`RTE_MODE=outbound`, zie [Modi](../rte/modes.html)), dus hij heeft
-geen database, geen versleutelingssleutel en geen inkomende poort nodig. Hij rendert geen app, geen MySQL, geen Service en geen Ingress:
+Met `runner.enabled` installeert de chart alleen een runner: een Runner voor een AnsibleForms dat elders is geïnstalleerd, in een andere namespace, een ander cluster of op een VM. Hij belt de app aan en houdt één WebSocket open (`RTE_MODE=outbound`, zie [Modi](../rte/modes.html)), dus hij heeft geen database, geen versleutelingssleutel en geen inkomende poort nodig. Hij rendert geen app, geen MySQL, geen Service en geen Ingress:
 
 ```bash
 helm install runner1 ansibleforms/ansibleforms \
@@ -324,29 +287,19 @@ helm install runner1 ansibleforms/ansibleforms \
 | `runner.enabled` | Installeert alleen de Runner: geen app, geen MySQL, geen Service, geen Ingress |
 | `runner.appUrl` | Het adres van de app zoals mensen het openen, met de eventuele `BASE_URL`. Verplicht |
 | `runner.name` | De runnernaam waarmee hij aansluit (`RTE_NAME`). Leeg: de naam van de release |
-| `runner.joinToken` | Een [jointoken](../runners/registration.html#join-tokens) gemaakt met de API van de app, gelezen bij de eerste start om de Runner meteen goed te keuren |
+| `runner.joinToken` | Een [jointoken](../runners/list.html#join-tokens) gemaakt met de API van de app, gelezen bij de eerste start om de Runner meteen goed te keuren |
 | `runner.appTlsVerify` | `false` accepteert het zelfondertekende certificaat van de app (`APP_TLS_VERIFY=0`), alleen binnen één vertrouwd netwerk |
-| `containers.rte.podPerJob.enabled` | `true` (de standaard) voert de [RTE Runner](../rte/runner/) in Go uit, een pod per job; `false` de Node-RTE |
+| `containers.rte.podPerJob.enabled` | `true` (de standaard) voert de [AnsibleForms-runner](../rte/runner/) uit, een pod per job; `false` de Node-runner |
 
-Zonder jointoken vraagt de Runner om aan te sluiten en wacht hij tot een beheerder hem goedkeurt onder **Verbindingen > Runners**. Eenmaal goedgekeurd
-meldt hij zich aan met zijn eigen `RTE_TOKEN`, bewaard in de Secret `<release>-keys`: bewaar die Secret samen met de release. Het
-[installatieprogramma](installer.html#kubernetes) installeert deze runnermodus ook, als je de rol Runner en Kubernetes kiest.
+Zonder jointoken vraagt de Runner om aan te sluiten en wacht hij tot een beheerder hem goedkeurt onder **Verbindingen > Runners**. Eenmaal goedgekeurd meldt hij zich aan met zijn eigen `RTE_TOKEN`, bewaard in de Secret `<release>-keys`: bewaar die Secret samen met de release. Het [installatieprogramma](installer.html#kubernetes) installeert deze runnermodus ook, als je de rol Runner en Kubernetes kiest.
 
-**Een pod per job.** Standaard voert de pod de RTE Runner in Go uit (`containers.rte.podPerJob.image`), zoals de serverpod: elke job
-draait in een eigen pod uit `containers.rte.image`, en de eigen pod van de Runner houdt alleen zijn spool en zijn cache van de bestanden
-van de jobs. De jobs koppelen geen volume, tenzij `containers.rte.podPerJob.mounts` er een noemt, en `containers.rte.podPerJob.enabled: false`
-draait in plaats daarvan de Node-RTE, elke job in zijn pod. Kom je van de Node-RTE, dan vragen de bestanden van zijn playbooks dezelfde
-zorg als bij [de RTE van de serverpod](#4-choose-the-rte-image). Zie [De RTE Runner op Kubernetes](../rte/runner/kubernetes.html#with-helm)
-voor de Role en de rest.
+**Een pod per job.** Standaard voert de pod de AnsibleForms-runner uit (`containers.rte.podPerJob.image`), zoals de serverpod: elke job draait in een eigen pod uit `containers.rte.image`, en de eigen pod van de Runner houdt alleen zijn spool en zijn cache van de bestanden van de jobs. De jobs koppelen geen volume, tenzij `containers.rte.podPerJob.mounts` er een noemt, en `containers.rte.podPerJob.enabled: false` draait in plaats daarvan de Node-runner, elke job in zijn pod. Kom je van de Node-runner, dan vragen de bestanden van zijn playbooks dezelfde zorg als bij [de runner van de serverpod](#4-choose-the-rte-image). Zie [De runner op Kubernetes](../rte/runner/kubernetes.html#with-helm) voor de Role en de rest.
 
 ---
 
 ## Een Builder op Kubernetes
 
-Met `builder.enabled` installeert de chart alleen de [RTE-builder](../rte/builder.html), die de RTE-images bouwt die een AnsibleForms dat
-elders is geïnstalleerd definieert, vanaf 7.9.0, en ze naar hun registry pusht. Hij belt de app aan zoals een Runner en houdt één WebSocket
-open, dus hij heeft geen database, geen versleutelingssleutel en geen inkomende poort nodig, alleen zijn weg naar buiten naar de app en de registries. Zijn pod heeft
-een namespace op het Pod Security-niveau **privileged** nodig (zie [Pod Security](#pod-security) hieronder):
+Met `builder.enabled` installeert de chart alleen de [RTE-builder](../rte/builder.html), die de RTE-images bouwt die een AnsibleForms dat elders is geïnstalleerd definieert, vanaf 7.9.0, en ze naar hun registry pusht. Hij belt de app aan zoals een Runner en houdt één WebSocket open, dus hij heeft geen database, geen versleutelingssleutel en geen inkomende poort nodig, alleen zijn weg naar buiten naar de app en de registries. Zijn pod heeft een namespace op het Pod Security-niveau **privileged** nodig (zie [Pod Security](#pod-security) hieronder):
 
 ```bash
 kubectl create namespace builders
@@ -360,10 +313,10 @@ helm install builder1 ansibleforms/ansibleforms \
 
 | Waarde | Wat het doet |
 |---|---|
-| `builder.enabled` | Installeert alleen de builder: geen app, geen MySQL, geen RTE, geen Service, geen Ingress |
+| `builder.enabled` | Installeert alleen de builder: geen app, geen MySQL, geen runner, geen Service, geen Ingress |
 | `builder.appUrl` | Het adres van de app zoals mensen het openen, met de eventuele `BASE_URL` (`CONTROLLER_URL`). Verplicht |
 | `builder.name` | De buildernaam waarmee hij aansluit (`RTE_NAME`). Leeg: de naam van de release |
-| `builder.joinToken` | Een [jointoken](../runners/registration.html#join-tokens) gemaakt met de API van de app, gelezen bij de eerste start om de builder meteen goed te keuren |
+| `builder.joinToken` | Een [jointoken](../runners/list.html#join-tokens) gemaakt met de API van de app, gelezen bij de eerste start om de builder meteen goed te keuren |
 | `builder.appTlsVerify` | `false` accepteert het zelfondertekende certificaat van de app (`CONTROLLER_TLS_VERIFY=0`), alleen binnen één vertrouwd netwerk |
 | `builder.token`, `builder.existingTokenSecret` | Zijn eigen token, 16 tekens of meer, of een Secret die het bevat. Leeg: één keer gegenereerd en bewaard in `<release>-keys` |
 | `builder.buildkitHost` | Een andere BuildKit om mee te bouwen (`BUILDKIT_HOST`). Leeg: zijn eigen rootless buildkitd |
@@ -372,22 +325,15 @@ helm install builder1 ansibleforms/ansibleforms \
 | `builder.storage` | Zijn volume voor zijn spool, de bestanden van zijn builds en de cache van buildkitd: 50Gi, de standaardklasse, `ReadWriteOnce` |
 | `builder.env` | Zijn omgeving, zoals `HTTPS_PROXY`, `NO_PROXY`, `NODE_EXTRA_CA_CERTS` of `LOG_LEVEL` |
 
-Hij rendert één Deployment, `<release>-builder`, met één replica, zijn volume en de Secret `<release>-keys`. Zet onder `helm template`,
-Argo CD of Flux `builder.token` of `builder.existingTokenSecret`: de chart kan daar een gegenereerd token niet teruglezen.
-`runner.enabled` en `builder.enabled` worden samen geweigerd: installeer een Runner en een builder als twee releases. De
-[referentie van de values](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md) noemt de rest.
+Hij rendert één Deployment, `<release>-builder`, met één replica, zijn volume en de Secret `<release>-keys`. Zet onder `helm template`, Argo CD of Flux `builder.token` of `builder.existingTokenSecret`: de chart kan daar een gegenereerd token niet teruglezen. `runner.enabled` en `builder.enabled` worden samen geweigerd: installeer een Runner en een builder als twee releases. De [referentie van de values](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/VALUES.md) noemt de rest.
 
-Zonder jointoken vraagt de builder om aan te sluiten en wacht hij tot een beheerder hem goedkeurt onder **Verbindingen > Builders**. Eenmaal goedgekeurd
-meldt hij zich aan met zijn eigen `RTE_TOKEN`: bewaar de Secret `<release>-keys` samen met de release. Het [installatieprogramma](installer.html#kubernetes)
-installeert deze buildermodus ook, als je de rol Builder en Kubernetes kiest.
+Zonder jointoken vraagt de builder om aan te sluiten en wacht hij tot een beheerder hem goedkeurt onder **Verbindingen > Builders**. Eenmaal goedgekeurd meldt hij zich aan met zijn eigen `RTE_TOKEN`: bewaar de Secret `<release>-keys` samen met de release. Het [installatieprogramma](installer.html#kubernetes) installeert deze buildermodus ook, als je de rol Builder en Kubernetes kiest.
 
-Om hem te controleren zegt `kubectl logs deploy/<release>-builder` `dialing the controller at ...`, en de pod wordt Ready zodra de app hem
-verwelkomd heeft. `helm test` controleert dat de app op `builder.appUrl` antwoordt vanuit de namespace van de builder.
+Om hem te controleren zegt `kubectl logs deploy/<release>-builder` `dialing the controller at ...`, en de pod wordt Ready zodra de app hem verwelkomd heeft. `helm test` controleert dat de app op `builder.appUrl` antwoordt vanuit de namespace van de builder.
 
 ### Pod Security
 
-De builder bouwt met een eigen rootless buildkitd, die user namespaces maakt. Zijn pod draait als uid 1000, nooit als root en
-nooit privileged, maar met deze instellingen:
+De builder bouwt met een eigen rootless buildkitd, die user namespaces maakt. Zijn pod draait als uid 1000, nooit als root en nooit privileged, maar met deze instellingen:
 
 | Instelling | Waarom |
 |---|---|
@@ -396,10 +342,7 @@ nooit privileged, maar met deze instellingen:
 | `allowPrivilegeEscalation: true` | newuidmap en newgidmap krijgen hun file capabilities alleen hiermee |
 | `capabilities: drop ALL, add SETUID SETGID` | De twee capabilities van die file capabilities, geen andere |
 
-Ze breken de Pod Security Standards **baseline** en **restricted**, dus alleen een namespace op **privileged** laat de pod toe; elders
-meldt zijn ReplicaSet `violates PodSecurity` en start er geen pod. Nodes op Ubuntu 23.10 of later beperken ook unprivileged user namespaces
-via AppArmor: zet `kernel.apparmor_restrict_unprivileged_userns=0` op de nodes die de builder draaien. Als `builder.buildkitHost`
-in plaats daarvan een BuildKit noemt die hij bereikt, start de builder geen buildkitd, en draait zijn pod zoals **restricted** vraagt.
+Ze breken de Pod Security Standards **baseline** en **restricted**, dus alleen een namespace op **privileged** laat de pod toe; elders meldt zijn ReplicaSet `violates PodSecurity` en start er geen pod. Nodes op Ubuntu 23.10 of later beperken ook unprivileged user namespaces via AppArmor: zet `kernel.apparmor_restrict_unprivileged_userns=0` op de nodes die de builder draaien. Als `builder.buildkitHost` in plaats daarvan een BuildKit noemt die hij bereikt, start de builder geen buildkitd, en draait zijn pod zoals **restricted** vraagt.
 
 ---
 
@@ -411,11 +354,7 @@ in plaats daarvan een BuildKit noemt die hij bereikt, start de builder geen buil
 helm uninstall ansibleforms --namespace ansibleforms
 ```
 
-Hij laat elke PersistentVolumeClaim staan die de chart heeft gemaakt, de Secret `<release>-keys`, en de Secret `<release>-secrets` als de
-chart die heeft gegenereerd (`secrets.generate`). Installeer je dezelfde release opnieuw in dezelfde namespace, dan neemt hij ze terug
-precies zoals ze waren: dezelfde database, dezelfde versleutelingssleutel, en voor een Runner of een builder hetzelfde `RTE_TOKEN` waarmee de app
-hem heeft goedgekeurd. Dit is `keepOnUninstall`, standaard aan; zet het op `false` voordat je installeert, en `helm uninstall` verwijdert
-ze dan samen met de rest van de release.
+Hij laat elke PersistentVolumeClaim staan die de chart heeft gemaakt, de Secret `<release>-keys`, en de Secret `<release>-secrets` als de chart die heeft gegenereerd (`secrets.generate`). Installeer je dezelfde release opnieuw in dezelfde namespace, dan neemt hij ze terug precies zoals ze waren: dezelfde database, dezelfde versleutelingssleutel, en voor een Runner of een builder hetzelfde `RTE_TOKEN` waarmee de app hem heeft goedgekeurd. Dit is `keepOnUninstall`, standaard aan; zet het op `false` voordat je installeert, en `helm uninstall` verwijdert ze dan samen met de rest van de release.
 
 Om te verwijderen wat bewaard is, zodra je zeker weet dat de gegevens weg mogen:
 
@@ -423,8 +362,7 @@ Om te verwijderen wat bewaard is, zodra je zeker weet dat de gegevens weg mogen:
 kubectl delete pvc,secret -l app.kubernetes.io/instance=<release> -n <namespace>
 ```
 
-Wie de namespace verwijdert, verwijdert ook alles erin. Een volume waarvan de StorageClass de reclaim policy `Retain` heeft, blijft als
-PersistentVolume bestaan nadat zijn claim weg is: verwijder het met `kubectl delete pv` als je dat wilt.
+Wie de namespace verwijdert, verwijdert ook alles erin. Een volume waarvan de StorageClass de reclaim policy `Retain` heeft, blijft als PersistentVolume bestaan nadat zijn claim weg is: verwijder het met `kubectl delete pv` als je dat wilt.
 
 ---
 
@@ -433,8 +371,8 @@ PersistentVolume bestaan nadat zijn claim weg is: verwijder het met `kubectl del
 De [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibleforms) van de chart behandelt de rest van de configuratie:
 
 * **Je eigen database** : zet `mysql.enabled: false` en laat AnsibleForms naar een bestaande MySQL-server wijzen
-* **Formulieren uit ConfigMaps** : lever `config.yaml` en de formulierbestanden aan via ConfigMaps
+* **Formulieren uit ConfigMaps** : lever de basisconfiguratie en de formulierbestanden aan via ConfigMaps
 * **HTTPS achter een ingress**, resources, plaatsing op nodes en private registries
-* **De RTE** : het token, een eigen RTE-image, of helemaal geen RTE
+* **De runner naast de app** : het token, een eigen runtime-omgeving, of helemaal geen
 
 Om naar een nieuwere release te gaan, zie [Upgraden op Kubernetes](../upgrading/kubernetes.html).

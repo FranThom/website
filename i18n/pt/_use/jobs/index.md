@@ -7,7 +7,7 @@ has_toc: false
 redirect_from:
   - /jobs.html
 permalink: /jobs/
-translated_from: 9089e0adbb2b0d6e9dcb28ca17e289dde6a206dc
+translated_from: 106ffba0b5b344a65d3db65b4441679e372d310e
 ---
 
 # Tarefas
@@ -24,9 +24,7 @@ Para todos os que lançam formulários: o que é uma tarefa, onde a encontrar e 
 
 ## O que é uma tarefa
 
-Uma tarefa é uma execução de um formulário: o AnsibleForms regista-a com o seu estado, extravars e resultado assim que o formulário é submetido.
-
-Cada tarefa guarda:
+Uma tarefa é uma execução de um formulário: o AnsibleForms regista-a com o seu estado, extravars e resultado assim que o formulário é submetido. Cada tarefa guarda:
 
 * o **formulário** que executou e o **utilizador** que a lançou (com o tipo de utilizador, como `local` ou `ldap`);
 * o seu **tipo de tarefa** e **estado**, e a sua **hora de início** e **hora de fim**;
@@ -40,8 +38,7 @@ As mesmas tarefas podem ser lançadas, acompanhadas e geridas através da [API R
 
 ## A página Tarefas
 
-A ligação **Tarefas** no cabeçalho abre a lista de todas as tarefas, das mais recentes para as mais antigas (`/jobs/all`). A página e a sua ligação são mostradas aos utilizadores
-cuja função define a [opção de função](../config/roles.html#role-options) `showJobs`.
+A ligação **Tarefas** no cabeçalho abre a lista de todas as tarefas, das mais recentes para as mais antigas (`/jobs/all`). A página e a sua ligação são mostradas aos utilizadores cuja função define a [opção de função](../repositories/roles.html#role-options) `showJobs`.
 
 ![A lista de tarefas](../assets/screenshots/job-log.jpg)
 
@@ -65,23 +62,16 @@ O menu não tem nenhuma entrada para todas as tarefas: a ligação **Tarefas** d
 
 Por cima da tabela, na linha do título:
 
-* a **caixa de pesquisa** mantém as tarefas cujas colunas visíveis contêm o texto (sem distinguir maiúsculas de minúsculas), ou que tenham um passo com esse texto como id
-  ou destino;
+* a **caixa de pesquisa** mantém as tarefas cujas colunas visíveis contêm o texto (sem distinguir maiúsculas de minúsculas), ou que tenham um passo com esse texto como id ou destino;
 * **Eliminar** (com o número de tarefas marcadas) elimina em conjunto as tarefas marcadas na primeira coluna;
-* **Colunas** mostra ou oculta as colunas `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` e `user`;
-  a duração de uma tarefa em execução vai aumentando;
+* **Colunas** mostra ou oculta as colunas `id`, `form`, `job type`, `status`, `start time`, `end time`, `duration` e `user`; a duração de uma tarefa em execução vai aumentando;
 * **Atualizar** recarrega a lista.
 
-A lista carrega as tarefas mais recentes, tantas quantas indica a definição [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE)
-(**Definições > Sistema > Geral**, separador **Tarefas**, `1000` por predefinição); as suas páginas, a pesquisa e os filtros abrangem essas tarefas.
+A lista carrega as tarefas mais recentes, tantas quantas indica a definição [`JOBS_LIST_SIZE`](../customization/features.html#env_JOBS_LIST_SIZE) (**Definições > Sistema > Geral**, separador **Tarefas**, `1000` por predefinição); as suas páginas, a pesquisa e os filtros abrangem essas tarefas.
 
-Cada coluna pode ser ordenada e tem o seu próprio campo de filtro. Uma tarefa multistep tem uma seta mesmo antes do seu `form` que expande
-os seus passos; um clique no resto de uma linha abre a tarefa.
+Cada coluna pode ser ordenada e tem o seu próprio campo de filtro. Uma tarefa multistep tem uma seta mesmo antes do seu `form` que expande os seus passos; um clique no resto de uma linha abre a tarefa.
 
-O sino do cabeçalho conta as tarefas que aguardam a sua aprovação e abre a lista em **À espera de aprovação**. Para os utilizadores que podem ver
-os runners, conta também os [runners a aguardar aprovação](../runners/registration.html#approving-an-rte), RTE que pediram para se juntar,
-e abre **Ligações > Runners** quando só há runners à espera. Com ambos à espera, abre um menu, **Trabalhos a aguardar aprovação** e
-**Runners a aguardar aprovação**, cada um com a sua contagem.
+O sino do cabeçalho conta as tarefas que aguardam a sua aprovação e abre a lista em **À espera de aprovação**. Para os utilizadores que podem ver os runners, conta também os [runners a aguardar aprovação](../runners/list.html#approving-a-runner), runners que pediram para se juntar, e abre **Ligações > Runners** quando só há runners à espera. Com ambos à espera, abre um menu, **Trabalhos a aguardar aprovação** e **Runners a aguardar aprovação**, cada um com a sua contagem.
 
 ---
 
@@ -96,9 +86,7 @@ As tarefas que um utilizador vê dependem das suas funções:
 | Opção de função `manageAllJobs` (a partir da 7.3.0) | Todas as tarefas, e pode interrompê-las, eliminá-las e relançá-las |
 | Qualquer outro utilizador | As suas próprias tarefas, e as tarefas que aguardam uma aprovação que indique uma das suas funções |
 
-Até à 7.2, qualquer utilizador podia abrir qualquer tarefa à espera de aprovação, incluindo as suas extravars e o seu resultado; a partir da 7.3.0 só o seu dono e os seus
-aprovadores o podem fazer. Ver uma tarefa não concede todas as ações sobre ela: interromper, eliminar e relançar a tarefa de outro utilizador exige ser administrador ou
-ter `manageAllJobs`, e `showAllJobLogs` só mostra as tarefas. Eliminar também precisa de `allowJobDeletion` e relançar de `allowJobRelaunch`.
+Até à 7.2, qualquer utilizador podia abrir qualquer tarefa à espera de aprovação, incluindo as suas extravars e o seu resultado; a partir da 7.3.0 só o seu dono e os seus aprovadores o podem fazer. Ver uma tarefa não concede todas as ações sobre ela: interromper, eliminar e relançar a tarefa de outro utilizador exige ser administrador ou ter `manageAllJobs`, e `showAllJobLogs` só mostra as tarefas. Eliminar também precisa de `allowJobDeletion` e relançar de `allowJobRelaunch`.
 
 ---
 

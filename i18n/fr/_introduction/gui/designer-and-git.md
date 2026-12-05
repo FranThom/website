@@ -7,7 +7,7 @@ redirect_from:
   - /gui/builtin-designer.html
   - /gui/git-repositories.html
   - /gui/git-repository-editor.html
-translated_from: cac87e4a1cca1fbbaa06fb153104a3964d578f25
+translated_from: 76d8ae301ce83f5f267051544ae9eee629d83e21
 ---
 
 # Concepteur et git
@@ -23,8 +23,7 @@ Modifier des formulaires et les garder dans git
 
 ## Concepteur intégré
 
-Modifiez les formulaires, les catégories, les constantes, les fichiers de variables, les playbooks, les inventaires et les workflows, chacun en YAML, avec des champs (Visuel)
-et en aperçu. Les pages du [Concepteur](../designer/) décrivent chaque section.
+Modifiez les formulaires, les catégories, les constantes, les fichiers de variables, les playbooks, les inventaires et les workflows, chacun en YAML, avec des champs (Visuel) et en aperçu. Les pages du [Concepteur](../designer/) décrivent chaque section.
 
 ![Concepteur intégré](../assets/screenshots/designer.jpg)
 

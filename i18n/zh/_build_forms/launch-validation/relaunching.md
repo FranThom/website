@@ -3,7 +3,7 @@ layout: default
 title: 重新运行
 parent: 运行验证
 nav_order: 6
-translated_from: d804c76a45c5bf42e5155f93911ab982faea9433
+translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
 ---
 
 # 重新运行
@@ -17,8 +17,7 @@ translated_from: d804c76a45c5bf42e5155f93911ab982faea9433
 
 ---
 
-作业可以通过两种方式重新运行。重新运行如何检查，取决于采用哪一种方式，以及运行验证
-模式。
+作业可以通过两种方式重新运行。重新运行如何检查，取决于采用哪一种方式，以及运行验证模式。
 
 ---
 
@@ -26,8 +25,7 @@ translated_from: d804c76a45c5bf42e5155f93911ab982faea9433
 
 这两种方式的区别在于调用方是否发送新的值：
 
-* **按原样**：“重新运行”按钮、不带请求体的 `POST /api/v2/job/{id}/relaunch` ，或者不带
-  `values` 的 `relaunch_job` 。
+* **按原样**：“重新运行”按钮、不带请求体的 `POST /api/v2/job/{id}/relaunch` ，或者不带 `values` 的 `relaunch_job` 。
 * **带修改**：同样的调用，但附带新的值，叠加在作业已保存的字段值之上：
 
 ```bash
@@ -47,14 +45,11 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
 | **按原样** | 重放作业已保存的 extravars，包括密码 | 根据已保存的字段值进行完整检查 |
 | **带修改** | 在叠加了修改的已保存值上进行完整检查 | 同样进行完整检查 |
 
-`enforce` 下有一个例外：由管理员级调度运行的作业没有自己的字段值，因此按原样重新运行时，
-会为管理员或拥有 `allowScheduledJobs` 角色选项的用户重放该调度已保存的 extravars。
+`enforce` 下有一个例外：由管理员级调度运行的作业没有自己的字段值，因此按原样重新运行时，会为管理员或拥有 `allowScheduledJobs` 角色选项的用户重放该调度已保存的 extravars。
 
 经过检查的重新运行（参见[记录与强制](log-and-enforce.html)）会以调用方的名义启动一个新作业。
 
-从 7.7.0 起，[在失败的主机上](../jobs/actions.html#relaunch-on-the-failed-hosts)或
-[从失败的节点](../jobs/actions.html#relaunch-from-the-failed-node)的重新运行，按其本身的类型（按原样或带修改）进行检查。
-服务器在检查之后再加入这些主机，或要沿用的节点。
+从 7.7.0 起，[在失败的主机上](../jobs/actions.html#relaunch-on-the-failed-hosts)或 [从失败的节点](../jobs/actions.html#relaunch-from-the-failed-node)的重新运行，按其本身的类型（按原样或带修改）进行检查。服务器在检查之后再加入这些主机，或要沿用的节点。
 
 ---
 
@@ -78,5 +73,4 @@ curl -X POST https://af.example.com/api/v2/job/42/relaunch \
 * 拥有 `allowJobRelaunch` 角色选项；
 * 用户是**作业的所有者**、管理员，或拥有 `manageAllJobs` 角色选项的用户。
 
-能看到所有作业（ `showAllJobLogs` ）并不足以重新运行其他用户的作业。审批人可以看到等待其
-审批的作业，但同样不能重新运行它。
+能看到所有作业（ `showAllJobLogs` ）并不足以重新运行其他用户的作业。审批人可以看到等待其审批的作业，但同样不能重新运行它。

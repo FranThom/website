@@ -3,7 +3,7 @@ layout: default
 title: Attività di sistema
 parent: Job
 nav_order: 7
-translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
+translated_from: 1131958f4beac4eb0f93abb51d84d8523fe4b4ca
 ---
 
 # Attività di sistema
@@ -28,7 +28,7 @@ Il server esegue queste attività da solo, ciascuna su un cron nel fuso orario d
 | Attività | Esecuzione predefinita | Cosa fa |
 |---|---|---|
 | **Termina i job abbandonati** | Ogni ora | Termina i job che hanno girato un giorno senza output e che nessun runner ha preso (vedi [Job abbandonati](cleanup.html#abandoned-jobs)) |
-| **Libera i nodi fermati** | Ogni minuto | Libera i job, le prenotazioni e i runner tenuti dai nodi AnsibleForms e dagli RTE che hanno smesso di rispondere |
+| **Libera i nodi fermati** | Ogni minuto | Libera i job, le prenotazioni e i runner tenuti dai nodi che hanno smesso di rispondere: processi AnsibleForms o runner |
 | **Interrompi i job in pausa scaduti** | Ogni 5 minuti | Interrompe i job [in pausa](pausing.html#the-pause-time-limit) da più di `JOB_PAUSE_MAX_HOURS`, e rimuove i checkpoint dei playbook terminati |
 | **Termina le pianificazioni concluse** | Ogni minuto | Disattiva o rimuove le [pianificazioni](schedules.html) arrivate alla loro fine |
 | **Sincronizza le pianificazioni** | Ogni 5 minuti | Rilegge dal database le pianificazioni e i pull dei repository, nel caso sia sfuggito un avviso di modifica |
@@ -39,19 +39,17 @@ Il server esegue queste attività da solo, ciascuna su un cron nel fuso orario d
 | **Rimuovi i job salvati inutilizzati** | Ogni giorno alle 04:00 | Rimuove i job salvati scaduti o inutilizzati da `STORED_JOB_UNUSED_DAYS`, e dimentica i nodi spariti da un giorno |
 | **Riapplica il config seed** | Ogni minuto | Applica di nuovo il [config seed](../seed/reloading.html) quando il suo file è cambiato |
 
-Le impostazioni di conservazione sono descritte in [Backup e conservazione](../customization/retention.html), e i backup in
-[Backup](../production/backups.html). L'attività **Riapplica il config seed** è disattivata senza [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+Le impostazioni di conservazione sono descritte in [Backup e conservazione](../customization/retention.html), e i backup in [Backup](../production/backups.html). L'attività **Riapplica il config seed** è disattivata senza [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
 Il limite di tempo della pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), è di 24 ore per impostazione predefinita; a `0` l'attività non interrompe alcun job.
 
-Queste attività girano sul nodo che fa il lavoro in background: il processo senza `AF_ROLE`, o il `worker` che detiene il lock del worker
-quando l'app è divisa su più nodi (vedi [Scalabilità](../production/scaling.html#roles)).
+Queste attività girano sul nodo che fa il lavoro in background: il processo senza `AF_ROLE`, o il `worker` che detiene il lock del worker quando l'app è divisa su più nodi (vedi [Scalabilità](../production/scaling.html#roles)).
 
 ---
 
 ## I cicli dell'hub dei runner
 
-L'hub dei runner consegna i job agli RTE, e tre suoi cicli girano ogni pochi secondi invece che su un cron:
+L'hub dei runner consegna i job ai runner AnsibleForms, e tre suoi cicli girano ogni pochi secondi invece che su un cron:
 
 | Ciclo | Esecuzione predefinita | Cosa fa |
 |---|---|---|
@@ -59,16 +57,13 @@ L'hub dei runner consegna i job agli RTE, e tre suoi cicli girano ogni pochi sec
 | **Chiama i runner in entrata** | Ogni 10 secondi | Chiama i runner [in entrata](../rte/modes.html#inbound) che questo nodo può tenere, di nuovo per uno che ha perso il socket |
 | **Pulisci i job runner obsoleti** | Ogni 60 secondi | Rilascia ciò che questo nodo teneva dei job terminati su un altro nodo |
 
-I cicli girano su ogni nodo che esegue l'app web, quindi con più nodi app ognuno ha i propri. Un minuto, il passo più piccolo di un
-cron, è troppo grossolano per loro: ognuno gira ogni tanti secondi.
+I cicli girano su ogni nodo che esegue l'app web, quindi con più nodi app ognuno ha i propri. Un minuto, il passo più piccolo di un cron, è troppo grossolano per loro: ognuno gira ogni tanti secondi.
 
 ---
 
 ## L'elenco Sistema
 
-La pagina [Job](./) elenca le attività sotto **Futuro**, come **Sistema**, con il numero di attività, per gli admin (opzione di ruolo `showSettings`).
-
-L'elenco ha una riga per attività e per ciclo, e viene riletto ogni minuto:
+La pagina [Job](./) elenca le attività sotto **Futuro**, come **Sistema**, con il numero di attività, per gli admin (opzione di ruolo `showSettings`). L'elenco ha una riga per attività e per ciclo, e viene riletto ogni minuto:
 
 | Colonna | Mostra |
 |---|---|
@@ -78,8 +73,7 @@ L'elenco ha una riga per attività e per ciclo, e viene riletto ogni minuto:
 | **Prossima esecuzione** | Quando gira la prossima volta |
 | **Stato** | Com'è andata l'ultima esecuzione: `success` o `failed` |
 
-**Colonne** offre anche **Descrizione**, cosa fa ogni attività. Un clic su una riga apre la pagina dell'attività. Le attività sono quelle
-dell'app: non si possono aggiungere né eliminare.
+**Colonne** offre anche **Descrizione**, cosa fa ogni attività. Un clic su una riga apre la pagina dell'attività. Le attività sono quelle dell'app: non si possono aggiungere né eliminare.
 
 ---
 
@@ -93,19 +87,14 @@ La pagina di un'attività ha tre schede, con **Esegui ora** e **Salva** sopra di
 | **Pianificazione** | Quando gira: un cron per un'attività, un **Intervallo** in secondi per un ciclo |
 | **Esecuzioni** | Ogni esecuzione registrata, la più recente per prima |
 
-**Impostazione applicata** indica la variabile e il suo valore, ad esempio `JOB_RETENTION_DAYS` 90, con **Modificala nelle Impostazioni** per aprire
-la scheda delle impostazioni che la modifica. Un'attività senza una tale impostazione mostra un trattino.
+**Impostazione applicata** indica la variabile e il suo valore, ad esempio `JOB_RETENTION_DAYS` 90, con **Modificala nelle Impostazioni** per aprire la scheda delle impostazioni che la modifica. Un'attività senza una tale impostazione mostra un trattino.
 
 ### La scheda Pianificazione
 {: .no_toc }
 
-Il cron di un'attività si modifica nello stesso editor di quello di una pianificazione: preimpostazioni, l'espressione a parole e le prossime tre
-esecuzioni, nel fuso orario del server. Accetta 5 campi (minuto, ora, giorno, mese e giorno della settimana) e deve ripetersi. Un ciclo accetta
-un numero intero di secondi, entro i suoi limiti, che la riga sotto il campo indica.
+Il cron di un'attività si modifica nello stesso editor di quello di una pianificazione: preimpostazioni, l'espressione a parole e le prossime tre esecuzioni, nel fuso orario del server. Accetta 5 campi (minuto, ora, giorno, mese e giorno della settimana) e deve ripetersi. Un ciclo accetta un numero intero di secondi, entro i suoi limiti, che la riga sotto il campo indica.
 
-**Salva** scrive il valore nel file delle impostazioni gestito, come fanno le pagine delle impostazioni, e lo applica subito su ogni nodo, senza
-riavvio. Un valore impostato nell'ambiente del processo, o qualsiasi valore con [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`,
-appare in sola lettura, con la riga *Impostato dalla variabile d'ambiente* e il suo nome.
+**Salva** scrive il valore nel file delle impostazioni gestito, come fanno le pagine delle impostazioni, e lo applica subito su ogni nodo, senza riavvio. Un valore impostato nell'ambiente del processo, o qualsiasi valore con [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, appare in sola lettura, con la riga *Impostato dalla variabile d'ambiente* e il suo nome.
 
 ### La scheda Esecuzioni
 {: .no_toc }
@@ -131,11 +120,9 @@ Un ciclo gira troppo spesso per una riga per passaggio. La sua scheda **Esecuzio
 ### Esegui ora
 {: .no_toc }
 
-**Esegui ora** esegue l'attività subito, sul nodo che esegue le attività, e registra l'esecuzione con il tuo nome. È disattivato mentre
-un'esecuzione dell'attività è in corso, e per un'attività **Disattivata**. Un'esecuzione lunga, come il backup notturno, prosegue dopo la risposta della pagina.
+**Esegui ora** esegue l'attività subito, sul nodo che esegue le attività, e registra l'esecuzione con il tuo nome. È disattivato mentre un'esecuzione dell'attività è in corso, e per un'attività **Disattivata**. Un'esecuzione lunga, come il backup notturno, prosegue dopo la risposta della pagina.
 
-**Esegui ora** di un ciclo esegue un passaggio sul nodo che serve la pagina, e viene rifiutato dove l'hub dei runner non gira. Ogni **Esegui ora**
-viene scritto nel log di audit come `system.task.run`.
+**Esegui ora** di un ciclo esegue un passaggio sul nodo che serve la pagina, e viene rifiutato dove l'hub dei runner non gira. Ogni **Esegui ora** viene scritto nel log di audit come `system.task.run`.
 
 ---
 
@@ -165,9 +152,7 @@ Un valore che non è un cron valido, o secondi fuori dai limiti, impostato a man
 ### CONFIG_SEED_RELOAD_SECONDS
 {: .no_toc }
 
-Prima della 7.8.0 il config seed veniva controllato ogni [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS).
-Questa variabile è deprecata dalla 7.8.0, a favore di `CONFIG_SEED_RELOAD_CRON`, e sarà rimossa nella 8.0. Finché
-`CONFIG_SEED_RELOAD_CRON` non è impostata, viene ancora letta come un cron, con un avviso nel log all'avvio:
+Prima della 7.8.0 il config seed veniva controllato ogni [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS). Questa variabile è deprecata dalla 7.8.0, a favore di `CONFIG_SEED_RELOAD_CRON`, e sarà rimossa nella 8.0. Finché `CONFIG_SEED_RELOAD_CRON` non è impostata, viene ancora letta come un cron, con un avviso nel log all'avvio:
 
 | `CONFIG_SEED_RELOAD_SECONDS` | Letta come |
 |---|---|
@@ -177,5 +162,4 @@ Questa variabile è deprecata dalla 7.8.0, a favore di `CONFIG_SEED_RELOAD_CRON`
 | `0` | La ricarica è disattivata |
 | Qualsiasi altro numero | Il più vicino di questi, che il log indica |
 
-La scheda **Pianificazione** dell'attività mostra quel cron con la riga *Da CONFIG_SEED_RELOAD_SECONDS, deprecata; un cron salvato qui la
-sostituisce.* **Salva** scrive `CONFIG_SEED_RELOAD_CRON`, che da quel momento prevale sulla vecchia variabile.
+La scheda **Pianificazione** dell'attività mostra quel cron con la riga *Da CONFIG_SEED_RELOAD_SECONDS, deprecata; un cron salvato qui la sostituisce.* **Salva** scrive `CONFIG_SEED_RELOAD_CRON`, che da quel momento prevale sulla vecchia variabile.

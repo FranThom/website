@@ -2,7 +2,7 @@
 layout: default
 title: Twój pierwszy formularz
 nav_order: 2
-translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # Twój pierwszy formularz
@@ -30,7 +30,7 @@ Domyślne konto to `admin` / `AnsibleForms!123` (lub Twoje wartości [`ADMIN_*`]
 
 ---
 
-## 2. Napisz playbook
+## 2. Napisz playbook Ansible
 
 Formularz `ansible` uruchamia playbook z folderu playbooków, więc najpierw potrzebny jest playbook. Zapisz to jako `hello.yaml`:
 
@@ -48,8 +48,7 @@ Formularz `ansible` uruchamia playbook z folderu playbooków, więc najpierw pot
 
 Playbook odczytuje cztery zmienne. Formularz, który zbudujesz w następnym kroku, wysyła je jako extravars, po jednej na pole.
 
-Umieść plik w folderze `playbooks` folderu trwałego
-([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); utwórz folder, jeśli jeszcze nie istnieje:
+Umieść plik w folderze `playbooks` folderu trwałego ([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); utwórz folder, jeśli jeszcze nie istnieje:
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -101,8 +100,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Gdy repozytorium git ma włączoną opcję **Używać do playbooków?**, playbooki są uruchamiane z tego repozytorium:
-> zatwierdź (commit) tam `hello.yaml`. Zobacz [Projektant i git](gui/designer-and-git.html).
+> Gdy repozytorium git ma włączoną opcję **Używać do playbooków?**, playbooki są uruchamiane z tego repozytorium: zatwierdź (commit) tam `hello.yaml`. Zobacz [Projektant i git](gui/designer-and-git.html).
 
 ---
 
@@ -111,10 +109,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Formularze to pliki YAML w folderze formularzy. Projektant edytuje je w przeglądarce i sprawdza przed zapisem.
 
 1. Kliknij **Projektant** w górnym menu, a potem **Formularze** w menu po lewej.
-2. Kliknij przełącznik w prawym górnym rogu (**Uruchom projektanta**). Blokuje on konfigurację, aby nikt inny nie edytował jej w tym samym
-   czasie, i wtedy pokazuje **Zablokowany przeze mnie**.
-3. Kliknij **Nowy plik**, pierwszy przycisk paska narzędzi, i wpisz nazwę pliku `hello-world.yaml`. Projektant dodaje do niego formularz
-   o nazwie `New Form`.
+2. Kliknij przełącznik w prawym górnym rogu (**Uruchom projektanta**). Blokuje on konfigurację, aby nikt inny nie edytował jej w tym samym czasie, i wtedy pokazuje **Zablokowany przeze mnie**.
+3. Kliknij **Nowy plik**, pierwszy przycisk paska narzędzi, i wpisz nazwę pliku `hello-world.yaml`. Projektant dodaje do niego formularz o nazwie `New Form`.
 4. Zastąp YAML w edytorze tym formularzem:
 
 ```yaml
@@ -171,8 +167,7 @@ Formularz używa czterech typów pól:
 
 `vm_size` pokazuje obie kolumny, `size` i `cpus`, i wysyła `size`, pierwszą z nich; `valueColumn` wybiera inną.
 
-`roles: [default]` pozwala każdemu zalogowanemu użytkownikowi uruchomić formularz, a `categories: [Default]` umieszcza go w kategorii, którą definiuje domyślny
-`config.yaml`.
+`roles: [default]` pozwala każdemu zalogowanemu użytkownikowi uruchomić formularz, a `categories: [Default]` umieszcza go w [kategorii `Default`](repositories/categories.html#category-fields), która zawsze istnieje.
 
 {: .note }
 > Możesz też skopiować `hello-world.yaml` do [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) i [zweryfikować go w VS Code](faq.html#vs-code-validation-for-form-files).
@@ -183,8 +178,7 @@ Formularz używa czterech typów pól:
 
 Otwórz formularz ze strony **Formularze**: kliknij **Formularze** w górnym menu i wybierz **Hello world** w kategorii **Default**.
 
-Wpisz swoje imię i, jeśli chcesz, zmień pozostałe pola. Kliknij **Pokaż extravars**, aby zobaczyć, co otrzyma
-playbook, a potem kliknij **Wyślij**:
+Wpisz swoje imię i, jeśli chcesz, zmień pozostałe pola. Kliknij **Pokaż extravars**, aby zobaczyć, co otrzyma playbook, a potem kliknij **Wyślij**:
 
 ![Formularz](assets/screenshots/form.jpg)
 
@@ -206,8 +200,7 @@ Ostrzeżenie o niejawnym localhost jest spodziewane, gdy nie ma inwentarza; praw
 
 Każde uruchomienie jest zapisywane jako zadanie. Kliknij **Zadania** w górnym menu: nowe zadanie jest na górze listy **Wszystkie zadania**.
 
-Kliknij zadanie, aby ponownie zobaczyć jego wynik, a **Pokaż extravars**, aby zobaczyć, co zostało wysłane. Ikony przed każdym zadaniem
-uruchamiają je ponownie lub je usuwają:
+Kliknij zadanie, aby ponownie zobaczyć jego wynik, a **Pokaż extravars**, aby zobaczyć, co zostało wysłane. Ikony przed każdym zadaniem uruchamiają je ponownie lub je usuwają:
 
 ![Historia zadań](assets/screenshots/job-output.jpg)
 
@@ -220,5 +213,5 @@ Rozbuduj ten formularz, korzystając ze stron referencyjnych:
 * **[Formularze](forms/)** : każda właściwość formularza, szablony na runnerach, formularze workflow, punkty zatwierdzenia i powiadomienia
 * **[Pola formularzy](formfields/)** : wszystkie typy pól, z walidacją, zależnościami i układem
 * **[Wyrażenia](expressions/)** : wypełnianie pól z API REST, baz danych i plików
-* **[Role](config/roles.html)** i **[kategorie](config/categories.html)** w `config.yaml` : decydują, kto widzi który formularz
+* **[Role](repositories/roles.html)** i **[kategorie](repositories/categories.html)** : decydują, kto widzi który formularz i gdzie
 * **[Jak to działa](how-it-works.html)** : co dzieje się za uruchomieniem i gdzie wszystko jest przechowywane

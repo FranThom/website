@@ -3,7 +3,7 @@ layout: default
 title: Dodawanie repozytorium
 parent: Repozytoria git
 nav_order: 1
-translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
+translated_from: 1a9675b7d6f448fc564170d122cedda1da002d71
 ---
 
 # Dodawanie repozytorium
@@ -19,21 +19,18 @@ Strona Repozytoria, każde pole repozytorium i deklarowanie go w config seed
 
 ## Strona Repozytoria
 
-Repozytoriami zarządza się w **Ustawienia > Połączenia > Repozytoria**, co wymaga [opcji roli](../config/roles.html#role-options) `showSettings` lub, od wersji 7.3.0,
-`showConnectionsSettings`. Niektóre zmiany może wprowadzać tylko administrator, zobacz [niżej](#who-may-change-a-repository).
+Repozytoriami zarządza się w **Ustawienia > Połączenia > Repozytoria**, co wymaga [opcji roli](../repositories/roles.html#role-options) `showSettings` lub, od wersji 7.3.0, `showConnectionsSettings`. Niektóre zmiany może wprowadzać tylko administrator, zobacz [niżej](#who-may-change-a-repository).
 
 ![Repozytoria](../assets/screenshots/git.jpg)
 
-Lista pokazuje **Włączone** (od 7.9.0), **Nazwa**, **Gałąź**, **Head** (skrócony hash wybranego commita), **Opis**,
-**Pull** i **Push**. Karta **Szczegóły** repozytorium pokazuje te same odznaki Pull i Push nad jego head:
+Lista pokazuje **Włączone** (od 7.9.0), **Nazwa**, **Gałąź**, **Head** (skrócony hash wybranego commita), **Opis**, **Pull** i **Push**. Karta **Szczegóły** repozytorium pokazuje te same odznaki Pull i Push nad jego head:
 
 | Kolumna | Co oznacza |
 |---|---|
 | **Pull** | Ostatnie klonowanie, pull lub reset: **Uruchomione**, gdy git pracuje, potem **Zakończone powodzeniem** lub **Nieudane**; myślnik przed pierwszym |
 | **Push** | **Nieudane**, gdy ostatni push się nie powiódł; **Oczekujące zmiany**, gdy zmiany zapisane tutaj, przez projektanta, nie zostały jeszcze wypchnięte do repozytorium zdalnego; **Zakończone powodzeniem**, gdy nic nie czeka; myślnik przed pierwszym pushem |
 
-**Zakończone powodzeniem** w kolumnie Push oznacza tylko, że nic nie czeka na wypchnięcie: repozytorium zdalne może nadal zawierać nowsze commity, które
-przyniesie pull. Menu każdego wiersza zawiera następujące akcje:
+**Zakończone powodzeniem** w kolumnie Push oznacza tylko, że nic nie czeka na wypchnięcie: repozytorium zdalne może nadal zawierać nowsze commity, które przyniesie pull. Menu każdego wiersza zawiera następujące akcje:
 
 | Akcja | Co robi |
 |---|---|
@@ -47,18 +44,15 @@ przyniesie pull. Menu każdego wiersza zawiera następujące akcje:
 | **Pokaż wynik ostatniego push** | Pokazuje wynik git z ostatniego pushu, z zamaskowanym hasłem |
 | **Usuń** | Usuwa rekord i jego kopię roboczą w `REPO_PATH`; tylko administrator |
 
-**Pull wszystkich** nad listą wykonuje pull wszystkich repozytoriów naraz, z pominięciem wyłączonych. Od wersji 7.9.0 każdy wiersz ma pole wyboru:
-zaznaczone wiersze są usuwane razem, z wyjątkiem repozytorium, które zawiera obiekty aplikacji, bo jego usunięcie zadaje własne pytanie z jego wiersza.
+**Pull wszystkich** nad listą wykonuje pull wszystkich repozytoriów naraz, z pominięciem wyłączonych. Od wersji 7.9.0 każdy wiersz ma pole wyboru: zaznaczone wiersze są usuwane razem, z wyjątkiem repozytorium, które zawiera obiekty aplikacji, bo jego usunięcie zadaje własne pytanie z jego wiersza.
 
-Na repozytorium działa naraz tylko jedna operacja git. Druga jest odrzucana z komunikatem
-`Repository '<name>' not found or already running, try again later`.
+Na repozytorium działa naraz tylko jedna operacja git. Druga jest odrzucana z komunikatem `Repository '<name>' not found or already running, try again later`.
 
 ---
 
 ## Dodawanie repozytorium
 
-Kliknij **Dodaj repozytorium**: kreator prosi o pola w czterech krokach (**Repozytorium**, **Poświadczenia**, **Zastosowanie**, **Harmonogram
-pull**), a AnsibleForms rozpoczyna klonowanie w tle, gdy tylko zapiszesz.
+Kliknij **Dodaj repozytorium**: kreator prosi o pola w czterech krokach (**Repozytorium**, **Poświadczenia**, **Zastosowanie**, **Harmonogram pull**), a AnsibleForms rozpoczyna klonowanie w tle, gdy tylko zapiszesz.
 
 ![Edycja repozytorium](../assets/screenshots/git-edit.jpg)
 
@@ -76,8 +70,7 @@ pull**), a AnsibleForms rozpoczyna klonowanie w tle, gdy tylko zapiszesz.
 | **Pull przy starcie aplikacji** | nie | Klonuje repozytorium lub wykonuje jego pull przy każdym starcie AnsibleForms |
 | **Włączone** | nie | Od 7.9.0, na końcu **Szczegółów** jego strony, domyślnie włączone: zobacz [Wyłączanie repozytorium](#turning-a-repository-off) |
 
-Zmiana nazwy repozytorium przenosi jego kopię roboczą do nowego folderu, a razem z nią jego harmonogram pull. Repozytorium sprzed
-wersji 7, które nadal ma własnego użytkownika, informuje o tym na swojej karcie **Poświadczenia**: wybierz poświadczenie, które go zastąpi.
+Zmiana nazwy repozytorium przenosi jego kopię roboczą do nowego folderu, a razem z nią jego harmonogram pull. Repozytorium sprzed wersji 7, które nadal ma własnego użytkownika, informuje o tym na swojej karcie **Poświadczenia**: wybierz poświadczenie, które go zastąpi.
 
 ---
 
@@ -85,8 +78,7 @@ wersji 7, które nadal ma własnego użytkownika, informuje o tym na swojej karc
 
 Od wersji 7.10.0 repozytorium może czytać jeden ze swoich folderów tak, jakby był całym repozytorium: jego pole **Folder** (`path` w seedzie).
 
-Dzięki temu kilka instancji współdzieli jedno repozytorium konfiguracji i jedną gałąź, a każda czyta swój folder. Na przykład instancja
-dev i prod, każda z własnym runnerem, poświadczeniami, dostawcą SSO, etykietą i harmonogramami:
+Dzięki temu kilka instancji współdzieli jedno repozytorium konfiguracji i jedną gałąź, a każda czyta swój folder. Na przykład instancja dev i prod, każda z własnym runnerem, poświadczeniami, dostawcą SSO, etykietą i harmonogramami:
 
 ```
 dev/
@@ -105,8 +97,7 @@ prod/
   schedules/patching.yaml         # controller_schedules: the recurring jobs
 ```
 
-Repozytorium instancji dev ma folder `dev`, repozytorium instancji prod `prod`. Promocja to wtedy zwykły pull request, który kopiuje
-zmianę z `dev/` do `prod/`, bez gałęzi dla każdego środowiska. Z ustawionym folderem:
+Repozytorium instancji dev ma folder `dev`, repozytorium instancji prod `prod`. Promocja to wtedy zwykły pull request, który kopiuje zmianę z `dev/` do `prod/`, bez gałęzi dla każdego środowiska. Z ustawionym folderem:
 
 | Co | Jak to działa |
 |---|---|
@@ -117,8 +108,7 @@ zmianę z `dev/` do `prod/`, bez gałęzi dla każdego środowiska. Z ustawionym
 | **Brak folderu** | Pull gałęzi bez tego folderu kończy się błędem, opisanym w wyniku pull; nic nie jest czytane, a obiekty, które zawiera, zostają bez zmian |
 | **Zmiana folderu** | Czyta repozytorium ponownie z nowego folderu, jak reset: obiekt, który daje nowy folder, zostaje przejęty, a brakujący odłączony i zachowany w aplikacji. Odrzucana, dopóki repozytorium ma niewypchnięte zmiany |
 
-Folder jest względny wobec repozytorium: `dev` lub `envs/prod`, litery, cyfry, kropki, myślniki i podkreślenia, bez `/` na początku,
-`..`, `//` ani ukrytych folderów. Końcowy `/` jest usuwany. Tak jak **Uri** i **Gałąź**, zmienia go tylko admin.
+Folder jest względny wobec repozytorium: `dev` lub `envs/prod`, litery, cyfry, kropki, myślniki i podkreślenia, bez `/` na początku, `..`, `//` ani ukrytych folderów. Końcowy `/` jest usuwany. Tak jak **Uri** i **Gałąź**, zmienia go tylko admin.
 
 Folder musi już istnieć w gałęzi: aplikacja go nie tworzy, więc najpierw zrób jego commit w git.
 
@@ -128,17 +118,13 @@ Folder musi już istnieć w gałęzi: aplikacja go nie tworzy, więc najpierw zr
 
 Od wersji 7.9.0 wyłączone repozytorium zachowuje swoje ustawienia i kopię roboczą, ale aplikacja ani nie wykonuje jego pull, ani go nie czyta.
 
-Wyłącz je przez **Wyłącz** w menu jego wiersza, od razu, albo przełącznikiem **Włączone** na końcu karty **Szczegóły**, zapisywanym przez
-**Zapisz**. Gdy jest wyłączone:
+Wyłącz je przez **Wyłącz** w menu jego wiersza, od razu, albo przełącznikiem **Włączone** na końcu karty **Szczegóły**, zapisywanym przez **Zapisz**. Gdy jest wyłączone:
 
-- nie jest pobierane: ani według harmonogramu, ani przy starcie, ani przez **Pull wszystkich**, a jego **Pull**, **Push** lub **Resetuj** są odrzucane
-  z komunikatem `The repository '<name>' is disabled`;
-- nic się z niego nie czyta: jego formularze, playbooki, inwentarze, workflowy, role, kategorie, stałe, środowiska uruchomieniowe i
-  obiekty jego typów zastosowania są pomijane, jakby go nie było;
+- nie jest pobierane: ani według harmonogramu, ani przy starcie, ani przez **Pull wszystkich**, a jego **Pull**, **Push** lub **Resetuj** są odrzucane z komunikatem `The repository '<name>' is disabled`;
+- nic się z niego nie czyta: jego formularze, playbooki, inwentarze, workflowy, role, kategorie, stałe, środowiska uruchomieniowe i obiekty jego typów zastosowania są pomijane, jakby go nie było;
 - nic się do niego nie zapisuje: zapis projektanta lub obiektu, który zawiera, jest odrzucany z taką informacją.
 
-Po ponownym włączeniu jest od razu pobierane w tle lub klonowane, jeśli nigdy nie było. Repozytorium dodane jako wyłączone nie jest klonowane,
-dopóki go nie włączysz.
+Po ponownym włączeniu jest od razu pobierane w tle lub klonowane, jeśli nigdy nie było. Repozytorium dodane jako wyłączone nie jest klonowane, dopóki go nie włączysz.
 
 ---
 
@@ -150,8 +136,7 @@ Zawartość repozytorium staje się tym, co AnsibleForms ładuje i uruchamia, wi
 - zmieniać jego **Uri**, **Gałąź** ani, od wersji 7.10.0, **Folder**;
 - zaznaczać ani odznaczać żadnego z jego typów zastosowania.
 
-Nadal może zmieniać jego opis, harmonogram pull i poświadczenie oraz wykonywać jego pull, push lub reset. Poświadczenia używanego przez runner,
-połączenie lub logowanie nie może wybrać; odmowa wskazuje je z nazwy i nie mówi nic o jego zawartości.
+Nadal może zmieniać jego opis, harmonogram pull i poświadczenie oraz wykonywać jego pull, push lub reset. Poświadczenia używanego przez runner, połączenie lub logowanie nie może wybrać; odmowa wskazuje je z nazwy i nie mówi nic o jego zawartości.
 
 ---
 
@@ -175,13 +160,9 @@ repositories:
       cron: "*/15 * * * *"
 ```
 
-Pola są takie same jak na stronie, łącznie z `credential` (poświadczenie z seed lub z aplikacji), `rebase_on_start` (**Pull przy starcie
-aplikacji**) i `cron` (harmonogram pull); `user` i `password` są nadal akceptowane zamiast poświadczenia.
-Repozytorium z seed jest w interfejsie tylko do odczytu i jest ponownie klonowane przy starcie, gdy brakuje jego kopii roboczej; zobacz
-[Obiekty zarządzane](../seed/managed-objects.html).
+Pola są takie same jak na stronie, łącznie z `credential` (poświadczenie z seed lub z aplikacji), `rebase_on_start` (**Pull przy starcie aplikacji**) i `cron` (harmonogram pull); `user` i `password` są nadal akceptowane zamiast poświadczenia. Repozytorium z seed jest w interfejsie tylko do odczytu i jest ponownie klonowane przy starcie, gdy brakuje jego kopii roboczej; zobacz [Obiekty zarządzane](../seed/managed-objects.html).
 
-Od wersji 7.10.0 `path` to **Folder**. Z folderem seed jest wszystkim, co instancja trzyma poza repozytorium. Instancja prod z przykładu
-powyżej deklaruje:
+Od wersji 7.10.0 `path` to **Folder**. Z folderem seed jest wszystkim, co instancja trzyma poza repozytorium. Instancja prod z przykładu powyżej deklaruje:
 
 ```yaml
 repositories:
@@ -202,6 +183,4 @@ repositories:
       cron: "*/5 * * * *"
 ```
 
-Repozytorium z `enabled: false` jest wyłączone, a wpis `controller_repositories:` repozytorium zapisuje to, gdy jest wyłączone.
-Każdy typ zastosowania to flaga `use_for_<type>`, na przykład `use_for_credentials`. Od wersji 7.8.0 `use_for_config` jest przestarzałym aliasem
-`use_for_roles`, `use_for_categories` i `use_for_constants`, nadal odczytywanym z ostrzeżeniem i usuniętym w 8.0.
+Repozytorium z `enabled: false` jest wyłączone, a wpis `controller_repositories:` repozytorium zapisuje to, gdy jest wyłączone. Każdy typ zastosowania to flaga `use_for_<type>`, na przykład `use_for_credentials`. Od wersji 7.8.0 `use_for_config` jest przestarzałym aliasem `use_for_roles`, `use_for_categories` i `use_for_constants`, nadal odczytywanym z ostrzeżeniem i usuniętym w 8.0.

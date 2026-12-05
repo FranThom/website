@@ -3,7 +3,7 @@ layout: default
 title: A partir do código-fonte
 parent: Atualizar
 nav_order: 3
-translated_from: f01384ded41bf8e1913196bb78e7ea1a6532989c
+translated_from: 03e6c582234e8e1b56d993a61d93d3f511a2834c
 ---
 
 # A partir do código-fonte
@@ -17,9 +17,7 @@ Atualize uma instalação compilada a partir do código-fonte
 
 ---
 
-Uma instalação compilada a partir do código-fonte é atualizada fazendo checkout da nova versão, compilando-a novamente e reiniciando a
-aplicação. As suas definições, formulários, playbooks, certificados e registos ficam guardados em `server/persistent`, que o Git e a
-compilação não alteram.
+Uma instalação compilada a partir do código-fonte é atualizada fazendo checkout da nova versão, compilando-a novamente e reiniciando a aplicação. As suas definições, formulários, playbooks, certificados e registos ficam guardados em `server/persistent`, que o Git e a compilação não alteram.
 
 ---
 
@@ -36,8 +34,7 @@ Prepare a atualização para poder voltar atrás se algo correr mal:
 
 ## 1. Obtenha a nova versão
 
-Obtenha as tags das versões e faça checkout da versão que pretende. As tags das versões têm o número da versão, e `git tag` lista-as;
-o ramo `main` pode conter alterações ainda não lançadas:
+Obtenha as tags das versões e faça checkout da versão que pretende. As tags das versões têm o número da versão, e `git tag` lista-as; o ramo `main` pode conter alterações ainda não lançadas:
 
 ```bash
 cd /srv/apps/ansibleforms
@@ -78,17 +75,15 @@ Compare o `.env.example`, na raiz do repositório, com o seu `persistent/.env` p
 
 ## 3. Reinicie
 
-Reinicie a aplicação e o seu RTE para carregar o novo código. O esquema da base de dados é atualizado no primeiro arranque:
+Reinicie a aplicação e o seu runner, o [runner Node](../rte/run.html) (o mesmo servidor com `AF_ROLE=rte`), para carregar o novo código. O esquema da base de dados é atualizado no primeiro arranque:
 
 ```bash
 pm2 restart ansibleforms ansibleforms-rte
 ```
 
-Se vem da 7.2, o RTE corria em modo base de dados, com as definições da base de dados e `RTE_URL`, descontinuado na 7.3.0 e removido na 8.0.0.
-Inicie-o novamente em modo inbound e declare o seu runner com uma credencial de RTE no seed ou em **Ligações → Runners**, como mostra a
-[instalação](../installation/from-source.html#run): `pm2 delete ansibleforms-rte`, e depois o seu comando `pm2 start`.
+Se vem da 7.2, o runner corria em modo base de dados, com as definições da base de dados e `RTE_URL`, descontinuado na 7.3.0 e removido na 8.0.0. Inicie-o novamente em modo inbound e declare-o com uma credencial AnsibleForms no seed ou em **Ligações → Runners**, como mostra a [instalação](../installation/from-source.html#run): `pm2 delete ansibleforms-rte`, e depois o seu comando `pm2 start`.
 
-Se executa a aplicação sem PM2, pare o `npm run start` e volte a iniciá-lo.
+Se executa a aplicação sem PM2, pare o `npm run start` e o processo do runner, e volte a iniciá-los.
 
 ---
 
@@ -100,13 +95,10 @@ Acompanhe o registo da aplicação enquanto arranca:
 pm2 logs ansibleforms
 ```
 
-No AnsibleForms, **Ajuda → Acerca de** mostra a versão em execução, e **Definições → Estado** mostra a saúde da
-base de dados, do esquema e dos outros sistemas de que o AnsibleForms depende.
+No AnsibleForms, **Ajuda → Acerca de** mostra a versão em execução, e **Definições → Estado** mostra a saúde da base de dados, do esquema e dos outros sistemas de que o AnsibleForms depende.
 
 ---
 
 ## Reverter
 
-Para voltar à versão que executava antes, a que **Ajuda → Acerca de** mostrava antes da atualização, faça checkout da sua tag com
-`git checkout <version>`, e depois compile e reinicie como nos passos 2 e 3. Se essa versão não arrancar na base de dados atualizada, restaure a cópia de segurança que fez em
-**Definições → Cópias de segurança**.
+Para voltar à versão que executava antes, a que **Ajuda → Acerca de** mostrava antes da atualização, faça checkout da sua tag com `git checkout <version>`, e depois compile e reinicie como nos passos 2 e 3. Se essa versão não arrancar na base de dados atualizada, restaure a cópia de segurança que fez em **Definições → Cópias de segurança**.

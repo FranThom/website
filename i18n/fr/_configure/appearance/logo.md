@@ -3,7 +3,7 @@ layout: default
 title: Logo
 parent: Apparence
 nav_order: 3
-translated_from: 758fef67f2f704714e58065380b77f000000317f
+translated_from: 8628cf063f31188cd96373a324e3e55323e02fa5
 ---
 
 # Logo
@@ -20,5 +20,4 @@ Votre propre logo dans l'en-tête
 | Taille maximale du fichier | 900 Ko |
 | Taille dans l'en-tête | Au plus 200 × 33 px, proportions conservées |
 
-Choisissez un fichier sous **Nouveau logo** pour l'apercevoir, puis cliquez sur **Télécharger**. **Logo actuel** montre le logo utilisé et la taille
-à laquelle l'en-tête l'affiche. **Supprimer le logo personnalisé** rétablit le logo par défaut, qui suit le thème.
+Choisissez un fichier sous **Nouveau logo** pour l'apercevoir, puis cliquez sur **Télécharger**. **Logo actuel** montre le logo utilisé et la taille à laquelle l'en-tête l'affiche. **Supprimer le logo personnalisé** rétablit le logo par défaut, qui suit le thème.

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 审批点
-parent: 表单
+parent: "表单类型"
 nav_order: 8
-translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
+translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
 ---
 
 # 审批点
@@ -32,8 +32,7 @@ translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
 
 ## 批准自己的作业
 
-从 7.3.0 起，运行作业的用户不能批准该作业，即使拥有该审批的某个角色也不行，因此需要第二个人；管理员始终可以批准，包括自己的作业。
-运行者仍然可以拒绝（撤回）自己的作业。如果也允许运行者批准，请设置 `allowSelf: true` ，例如在测试表单中：
+从 7.3.0 起，运行作业的用户不能批准该作业，即使拥有该审批的某个角色也不行，因此需要第二个人；管理员始终可以批准，包括自己的作业。运行者仍然可以拒绝（撤回）自己的作业。如果也允许运行者批准，请设置 `allowSelf: true` ，例如在测试表单中：
 
 ```yaml
 approval:

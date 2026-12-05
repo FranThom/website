@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 0312d064ef52498600338c2db720a4c928aed953
+translated_from: c1d6a3808c3505b06818cb3777840370f5e45811
 ---
 
 # Aktualisieren
@@ -34,10 +34,6 @@ Das Vorgehen beim Aktualisieren hängt davon ab, wie Sie AnsibleForms installier
 | [Kubernetes](kubernetes.html) | Das Chart-Repository aktualisieren und `helm upgrade` mit Ihren Values ausführen |
 
 {: .note }
-> **Zuerst ein Backup** Erstellen Sie vor der Aktualisierung ein Backup (**Einstellungen → Backups**). Das Datenbankschema wird beim ersten
-> Start der neuen Version aktualisiert, daher ist das Backup Ihr Rückkehrpunkt, falls etwas schiefgeht. Ab 7.3.0 erstellt der Worker auch
-> selbst eines, bevor er von einer älteren Version aktualisiert, benannt nach der Version, sofern
-> [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) nicht `0` ist.
+> **Zuerst ein Backup** Erstellen Sie vor der Aktualisierung ein Backup (**Einstellungen → Backups**). Das Datenbankschema wird beim ersten Start der neuen Version aktualisiert, daher ist das Backup Ihr Rückkehrpunkt, falls etwas schiefgeht. Ab 7.3.0 erstellt der Worker auch selbst eines, bevor er von einer älteren Version aktualisiert, benannt nach der Version, sofern [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) nicht `0` ist.
 
-Welche Version Sie erhalten, hängt vom Image-Tag ab, das Sie betreiben: `latest` folgt der neuesten Hauptversion, während ein Tag wie `7`
-bei dieser Hauptversion bleibt. Alle Tags sind unter [Image-Tags](../installation/#image-tags) aufgeführt.
+Welche Version Sie erhalten, hängt vom Image-Tag ab, das Sie betreiben: `latest` folgt der neuesten Hauptversion, während ein Tag wie `7` bei dieser Hauptversion bleibt. Alle Tags sind unter [Image-Tags](../installation/#image-tags) aufgeführt.

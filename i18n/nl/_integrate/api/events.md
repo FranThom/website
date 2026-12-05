@@ -3,7 +3,7 @@ layout: default
 title: Live events
 parent: REST API
 nav_order: 4
-translated_from: 2dcfc48df93271c0e13e05c67682a3b02e6e7e97
+translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
 ---
 
 # Live events
@@ -23,8 +23,7 @@ De server vertelt zijn clients wat er verandert, op het moment dat het verandert
 
 ## De stream
 
-`GET /api/v2/events` is een stream van [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
-die open blijft. Elke aangemelde gebruiker mag hem openen, met het gebruikelijke bearer token:
+`GET /api/v2/events` is een stream van [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) die open blijft. Elke aangemelde gebruiker mag hem openen, met het gebruikelijke bearer token:
 
 ```bash
 curl -N https://af.example.com/api/v2/events -H "Authorization: Bearer <token>"
@@ -48,10 +47,9 @@ Een event bevat alleen een naam, nooit gegevens, dus het verraadt niets wat de g
 | `jobs` | Een job: gestart, de status of uitvoer ervan, verwijderd |
 | `appearance` | De instellingen die de kopbalk toont: het thema, de naam, een aankondiging, een omgevingsvariabele |
 | `designer` | Een vergrendeling van de designer, genomen of vrijgegeven |
-| `runners` | Een runner (vanaf 7.3.0): een RTE heeft verbinding gemaakt of verbroken, gevraagd om aan te sluiten, is goedgekeurd of afgewezen, of heeft zijn modus of instellingen gewijzigd |
+| `runners` | Een runner (vanaf 7.3.0): een AnsibleForms-runner heeft verbinding gemaakt of verbroken, gevraagd om aan te sluiten, is goedgekeurd of afgewezen, of heeft zijn modus of instellingen gewijzigd |
 
-Als je een naam hoort, lees je wat je toont opnieuw via de normale API (bijvoorbeeld `GET /api/v2/job/42`), met je eigen
-rechten. Een drukke naam wordt hooguit één keer per seconde verstuurd.
+Als je een naam hoort, lees je wat je toont opnieuw via de normale API (bijvoorbeeld `GET /api/v2/job/42`), met je eigen rechten. Een drukke naam wordt hooguit één keer per seconde verstuurd.
 
 ---
 
@@ -68,5 +66,4 @@ De stream is gebouwd om proxy's en load balancers te overleven, en een client ma
 
 ## Health en metrics
 
-De liveness- en readiness-probes (`/api/v2/live`, `/api/v2/ready`) en de Prometheus-metrics (`/api/v2/metrics`) zijn
-bedoeld voor monitoringtools, niet voor scripts die als gebruiker handelen. Zie [Monitoring](../production/monitoring.html).
+De liveness- en readiness-probes (`/api/v2/live`, `/api/v2/ready`) en de Prometheus-metrics (`/api/v2/metrics`) zijn bedoeld voor monitoringtools, niet voor scripts die als gebruiker handelen. Zie [Monitoring](../production/monitoring.html).

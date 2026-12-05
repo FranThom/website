@@ -3,7 +3,7 @@ layout: default
 title: Permessi
 parent: Il tuo profilo
 nav_order: 4
-translated_from: 08770187a1159539d1d450cf7dddf80c6943cfed
+translated_from: 4b4c3615347ecd60a833486e25a20b81cae729d8
 ---
 
 # Permessi
@@ -24,9 +24,6 @@ Le opzioni di ruolo sono raggruppate in schede, ognuna con il numero di opzioni 
 | **Impostazioni** | Le pagine delle impostazioni, i log, il registro di audit e i backup |
 | **Altro** | Un'opzione impostata a mano in un ruolo che non rientra in nessun'altra scheda; sempre l'ultima scheda |
 
-Le altre schede sono in ordine alfabetico. Ogni scheda è una tabella con le colonne **Impostazione** (l'opzione), **Descrizione**
-(cosa fa) e **Il tuo accesso**: **Consentito** o **Non consentito**. Un'opzione che vale a causa di un'altra lo dice
-sotto la sua descrizione: **Incluso in** un'opzione che hai la attiva, e **Richiede** un'opzione che non hai la tiene disattivata.
+Le altre schede sono in ordine alfabetico. Ogni scheda è una tabella con le colonne **Impostazione** (l'opzione), **Descrizione** (cosa fa) e **Il tuo accesso**: **Consentito** o **Non consentito**. Un'opzione che vale a causa di un'altra lo dice sotto la sua descrizione: **Incluso in** un'opzione che hai la attiva, e **Richiede** un'opzione che non hai la tiene disattivata.
 
-Le opzioni vengono dalle `options` dei tuoi ruoli in `config.yaml`; la pagina [Ruoli](../config/roles.html) spiega come
-si combinano.
+Le opzioni vengono dalle `options` dei tuoi ruoli; la pagina [Ruoli](../repositories/roles.html#role-options) spiega come si combinano.

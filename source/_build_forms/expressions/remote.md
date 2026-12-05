@@ -19,8 +19,7 @@ Server-side functions for dates, networks, files, SSH and numbered names
 The following examples run with the field property `runLocal: false` (default).  
 They are evaluated on the server side.
 
-Because evaluating code on the server is a security risk, the expression is sanitized and limited to the functions that
-come with AnsibleForms and the [functions you add yourself](#your-own-functions).  
+Because evaluating code on the server is a security risk, the expression is sanitized and limited to the functions that come with AnsibleForms and the [functions you add yourself](#your-own-functions).  
 Server-side expressions are meant to retrieve information from data sources such as files, REST APIs and SSH commands.
 
 {: .important }
@@ -92,7 +91,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## List Files in a Directory
 
-List the files of a directory on the AnsibleForms server, optionally recursively and filtered:
+List the files of a directory on the controller, optionally recursively and filtered:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
@@ -127,9 +126,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-The page is fetched under [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) and
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), like the REST functions. Unlike them, it ignores
-`REST_IGNORE_CERTS` and `REST_TIMEOUT_SECONDS`: it always checks the certificate and waits at most 30 seconds.
+The page is fetched under [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) and [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), like the REST functions. Unlike them, it ignores `REST_IGNORE_CERTS` and `REST_TIMEOUT_SECONDS`: it always checks the certificate and waits at most 30 seconds.
 
 ---
 
@@ -199,8 +196,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-On the server, `fn.fnGetNumberedName` fails with an error when the first argument is not an array. The local expression
-(without `fn.`) returns the default instead.
+On the server, `fn.fnGetNumberedName` fails with an error when the first argument is not an array. The local expression (without `fn.`) returns the default instead.
 
 ---
 
@@ -234,8 +230,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-In the same way, `jq.custom.definitions` holds jq definitions of your own. They are put in front of every jq query the
-server runs, so the [jq queries](jq.html) of every function can use them.
+In the same way, `jq.custom.definitions` holds jq definitions of your own. They are put in front of every jq query the server runs, so the [jq queries](jq.html) of every function can use them.
 
 In a container, map both files over the ones in the image, and restart; they are read when the server starts:
 
@@ -246,6 +241,4 @@ volumes:
 ```
 
 {: .warning }
-> A custom function runs inside the server process, with its rights, each time an expression calls it. The
-> [sanitizer](index.html#security-concerns) checks that the expression only calls `fn.` and `fnc.` functions; what a
-> function does with its arguments is up to you.
+> A custom function runs inside the server process, with its rights, each time an expression calls it. The [sanitizer](index.html#security-concerns) checks that the expression only calls `fn.` and `fnc.` functions; what a function does with its arguments is up to you.

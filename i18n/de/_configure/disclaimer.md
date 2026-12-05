@@ -5,7 +5,7 @@ nav_order: 8
 has_children: true
 has_toc: false
 permalink: /disclaimer.html
-translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
+translated_from: 6e80133922c4a136a222cf928eac8bee5a73d323
 ---
 
 # Haftungsausschluss
@@ -21,8 +21,7 @@ Bedingungen, die jeder Benutzer einmal akzeptiert, bevor er die App verwendet, s
 
 Für Administratoren: Lassen Sie jeden Benutzer Nutzungsbedingungen akzeptieren, unter **Einstellungen > Zugriff > Haftungsausschluss**, mit der Rollenoption `showSettings`.
 
-Ab 7.3.0 listet die Seite jede Version des Haftungsausschlusses auf, und jede Version öffnet sich auf einer eigenen Seite mit ihren Zustimmungen.
-Bis 7.2 hatte die Seite stattdessen drei Tabs (**Allgemein**, **Versionen** und **Zustimmungen**); das Upgrade behält jede Version.
+Ab 7.3.0 listet die Seite jede Version des Haftungsausschlusses auf, und jede Version öffnet sich auf einer eigenen Seite mit ihren Zustimmungen. Bis 7.2 hatte die Seite stattdessen drei Tabs (**Allgemein**, **Versionen** und **Zustimmungen**); das Upgrade behält jede Version.
 
 ---
 
@@ -46,11 +45,7 @@ Ist eine Version aktiviert, erhält jeder Benutzer, der sich anmeldet, sie vor a
 
 Ab 7.3.0 ist die Seite hinter dem Dialog unscharf, bis er antwortet.
 
-Ein Benutzer akzeptiert jede Version einmal: Bei seiner nächsten Anmeldung wird er nicht erneut gefragt, sondern nur, wenn eine neue Version kommt, wenn
-ein Admin einen geänderten Text mit [Alle erneut fragen](disclaimer/versions.html#changing-the-text) speichert oder wenn ein Admin
-[Erneut anfragen](disclaimer/acceptances.html#asking-users-again) auf seine Zustimmung anwendet.
+Ein Benutzer akzeptiert jede Version einmal: Bei seiner nächsten Anmeldung wird er nicht erneut gefragt, sondern nur, wenn eine neue Version kommt, wenn ein Admin einen geänderten Text mit [Alle erneut fragen](disclaimer/versions.html#changing-the-text) speichert oder wenn ein Admin [Erneut anfragen](disclaimer/acceptances.html#asking-users-again) auf seine Zustimmung anwendet.
 
-Bis er akzeptiert, beantwortet die API jeden Aufruf seiner Sitzung mit dem Status `403` und dem Code `disclaimer_required`,
-außer den Aufrufen unter `/api/v2/disclaimer` und `/api/v2/profile` sowie den Live-Ereignissen, denen der Browser folgt.
-Ein [API-Token](profile/api-token.html) wird nie gefragt, da bei einem Skript niemand klicken kann.
+Bis er akzeptiert, beantwortet die API jeden Aufruf seiner Sitzung mit dem Status `403` und dem Code `disclaimer_required`, außer den Aufrufen unter `/api/v2/disclaimer` und `/api/v2/profile` sowie den Live-Ereignissen, denen der Browser folgt. Ein [API-Token](profile/api-token.html) wird nie gefragt, da bei einem Skript niemand klicken kann.
 

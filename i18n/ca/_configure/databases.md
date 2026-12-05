@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
+translated_from: 132dcc0a641567551257171dbc8b5f85965dafb5
 ---
 
 # Bases de dades
@@ -35,8 +35,7 @@ Per a administradors: anomena les bases de dades que consulten els formularis, t
 
 ## Com funciona
 
-Des de la 7.5.0 una **base de dades** és una connexió pròpia, que s'afegeix a **Connexions > Bases de dades**, entre **Magatzems de secrets** i **Runners**.
-Té tres coses:
+Des de la 7.5.0 una **base de dades** és una connexió pròpia, que s'afegeix a **Connexions > Bases de dades**, entre **Magatzems de secrets** i **Runners**. Té tres coses:
 
 | Camp | Què és |
 |---|---|
@@ -44,9 +43,7 @@ Té tres coses:
 | Descripció | Per a què serveix |
 | Credencial | La credencial de [Connexions > Credencials](credentials.html), de tipus **Base de dades**, amb què es connecta |
 
-La credencial conserva tot el que fa referència a la connexió, com abans: el tipus de base de dades (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB),
-el host i el port, el nom de la base de dades, el TLS, i l'usuari i la contrasenya, desats xifrats o llegits d'un [magatzem de secrets](secret-stores/).
-Una base de dades no té cap adreça ni cap secret propis, així que una base de dades i un runner trien la seva credencial de la mateixa manera.
+La credencial conserva tot el que fa referència a la connexió, com abans: el tipus de base de dades (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB), el host i el port, el nom de la base de dades, el TLS, i l'usuari i la contrasenya, desats xifrats o llegits d'un [magatzem de secrets](secret-stores/). Una base de dades no té cap adreça ni cap secret propis, així que una base de dades i un runner trien la seva credencial de la mateixa manera.
 
 Un camp consulta una base de dades nomenant-la al `dbConfig`:
 
@@ -57,8 +54,7 @@ Un camp consulta una base de dades nomenant-la al `dbConfig`:
   query: select name from cmdb.city
 ```
 
-Un nom que no és cap base de dades es busca com una credencial de tipus base de dades, com abans de la 7.5.0, de manera que els formularis més antics
-continuen funcionant sense canvis (vegeu [Bases de dades als formularis](databases/in-forms.html)).
+Un nom que no és cap base de dades es busca com una credencial de tipus base de dades, com abans de la 7.5.0, de manera que els formularis més antics continuen funcionant sense canvis (vegeu [Bases de dades als formularis](databases/in-forms.html)).
 
 ---
 
@@ -66,10 +62,7 @@ continuen funcionant sense canvis (vegeu [Bases de dades als formularis](databas
 
 Des de la 7.9.0 una base de dades té un interruptor **Activat**, activat per defecte: desactivada, es conserva tal com és, però cap formulari la consulta.
 
-Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'interruptor **Activat** al final de la seva pestanya **Detalls**, escrit amb
-**Desa**. Mentre és desactivada, un camp el `dbConfig` del qual la nomena falla, amb `The database '<name>' is disabled`, i també la seva
-**Prova la connexió**. Una credencial del mateix nom no en pren el lloc. La [llavor de configuració](seed/) i les entrades
-`controller_databases:` d'un repositori accepten `enabled: false` per a una de desactivada.
+Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'interruptor **Activat** al final de la seva pestanya **Detalls**, escrit amb **Desa**. Mentre és desactivada, un camp el `dbConfig` del qual la nomena falla, amb `The database '<name>' is disabled`, i també la seva **Prova la connexió**. Una credencial del mateix nom no en pren el lloc. La [llavor de configuració](seed/) i les entrades `controller_databases:` d'un repositori accepten `enabled: false` per a una de desactivada.
 
 ---
 
@@ -77,12 +70,9 @@ Es desactiva amb **Desactiva** al menú de la seva fila, a l'instant, o amb l'in
 
 L'actualització omple **Connexions > Bases de dades** una sola vegada, perquè els formularis que tens continuïn funcionant sense cap canvi.
 
-Crea una base de dades per a cada credencial de tipus base de dades, amb el nom i la descripció de la credencial, que es connecta amb aquesta
-credencial. Un formulari el `dbConfig` del qual nomena la credencial ara troba la base de dades del mateix nom, que es connecta amb la mateixa
-credencial: el resultat és el mateix. Les credencials conserven tots els seus camps.
+Crea una base de dades per a cada credencial de tipus base de dades, amb el nom i la descripció de la credencial, que es connecta amb aquesta credencial. Un formulari el `dbConfig` del qual nomena la credencial ara troba la base de dades del mateix nom, que es connecta amb la mateixa credencial: el resultat és el mateix. Les credencials conserven tots els seus camps.
 
-L'actualització només s'executa una vegada: una base de dades suprimida després no es torna a crear, i una credencial de base de dades afegida més tard
-no té cap base de dades fins que n'afegeixes una.
+L'actualització només s'executa una vegada: una base de dades suprimida després no es torna a crear, i una credencial de base de dades afegida més tard no té cap base de dades fins que n'afegeixes una.
 
 ---
 
@@ -90,8 +80,7 @@ no té cap base de dades fins que n'afegeixes una.
 
 Una credencial amb què es connecta una base de dades està en ús, com la credencial amb què inicia sessió un runner.
 
-No es pot suprimir ni reanomenar mentre una base de dades la nomena, i la pestanya **Usat per** de la seva pàgina llista les bases de dades (vegeu
-[Credencials en ús](credentials.html#credentials-in-use)). Suprimir una base de dades deixa la seva credencial tal com està.
+No es pot suprimir ni reanomenar mentre una base de dades la nomena, i la pestanya **Usat per** de la seva pàgina llista les bases de dades (vegeu [Credencials en ús](credentials.html#credentials-in-use)). Suprimir una base de dades deixa la seva credencial tal com està.
 
 ---
 
@@ -99,11 +88,7 @@ No es pot suprimir ni reanomenar mentre una base de dades la nomena, i la pestan
 
 Les bases de dades segueixen les opcions de rol de les credencials que nomenen.
 
-La llista, la pàgina d'una base de dades i la seva API necessiten l'opció de rol `showSettings` o `showConnectionsSettings`, com les credencials.
-Només un admin pot fer que una base de dades es connecti amb una credencial que només un admin pot nomenar, com ara una que llegeix la seva
-contrasenya d'un magatzem de secrets (vegeu [Qui pot canviar una credencial](credentials.html#who-may-change-a-credential)): els formularis que la
-consulten es connectarien amb aquesta credencial, i **Prova la connexió** enviaria el seu secret al seu servidor. Un altre usuari pot tornar a desar una
-base de dades amb la credencial que ja nomena.
+La llista, la pàgina d'una base de dades i la seva API necessiten l'opció de rol `showSettings` o `showConnectionsSettings`, com les credencials. Només un admin pot fer que una base de dades es connecti amb una credencial que només un admin pot nomenar, com ara una que llegeix la seva contrasenya d'un magatzem de secrets (vegeu [Qui pot canviar una credencial](credentials.html#who-may-change-a-credential)): els formularis que la consulten es connectarien amb aquesta credencial, i **Prova la connexió** enviaria el seu secret al seu servidor. Un altre usuari pot tornar a desar una base de dades amb la credencial que ja nomena.
 
 Una base de dades declarada a la [llavor de configuració](seed/) és només de lectura a la seva pàgina: canvia-la al fitxer de la llavor.
 
@@ -113,8 +98,7 @@ Una base de dades declarada a la [llavor de configuració](seed/) és només de 
 
 Una llavor declara les seves bases de dades en una secció `databases:`, després de les credencials que nomenen.
 
-Cada element té un `name`, una `credential` de tipus base de dades i, opcionalment, una `description`. La credencial pot venir de la secció
-`credentials` de la mateixa llavor o ser una creada a l'aplicació:
+Cada element té un `name`, una `credential` de tipus base de dades i, opcionalment, una `description`. La credencial pot venir de la secció `credentials` de la mateixa llavor o ser una creada a l'aplicació:
 
 ```yaml
 credentials:

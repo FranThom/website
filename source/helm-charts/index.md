@@ -19,9 +19,7 @@ The Helm repository of AnsibleForms
 
 ---
 
-This repository holds the chart that runs AnsibleForms and its MySQL database on Kubernetes, or, with `runner.enabled`, only a
-Runner for an AnsibleForms installed elsewhere. Each chart version deploys one AnsibleForms release, and the same charts are pushed
-to the GitHub Container Registry as OCI artifacts.
+This repository holds the chart that runs AnsibleForms and its MySQL database on Kubernetes, or, with `runner.enabled`, only a Runner for an AnsibleForms installed elsewhere. Each chart version deploys one AnsibleForms release, and the same charts are pushed to the GitHub Container Registry as OCI artifacts.
 
 ---
 

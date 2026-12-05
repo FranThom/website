@@ -4,7 +4,7 @@ title: Startseite
 nav_order: 1
 description: "AnsibleForms: dynamische, datengetriebene Formulare für die Automatisierung mit Ansible erstellen"
 permalink: /
-translated_from: 99aee5157823eac7674a411d032a7a133bb0ba5e
+translated_from: 96c08d39f1703adaa5ec223a372d51c1cbac6ea9
 ---
 
 <div class="af-hero">
@@ -35,7 +35,7 @@ Was AnsibleForms Ihrer Ansible-Umgebung bringt und was ein einzelnes Formular ka
     <ul class="af-feature-list">
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Automatisierungsplattformen</strong><span>Playbooks auf RTEs, Vorlagen auf Ascender, Semaphore und mehr</span></span>
+        <span class="af-feature-text"><strong>Automatisierungsplattformen</strong><span>Playbooks in Containern, Vorlagen auf Ascender, Semaphore und mehr</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>

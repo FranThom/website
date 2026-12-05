@@ -2,13 +2,13 @@
 layout: default
 title: 什么是 AnsibleForms
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: 7d3a45b87ecc1551d3f791a047eb14614947a3e2
 ---
 
 # 什么是 AnsibleForms
 {: .no_toc }
 
-位于 Ansible 和 AWX 之前的自助服务表单，以及何时需要它们
+位于 Ansible、AWX、Ascender、Semaphore、Rundeck… 之前的自助服务表单
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,11 +18,9 @@ translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
 
 ## 它做什么
 
-AnsibleForms 在 playbook、工作流，或 AWX、AAP、Ascender、Semaphore、Rundeck
-或 Jenkins 上的模板或作业之前放置一个 Web 表单，让人们无需命令行即可运行自动化。
+AnsibleForms 在 playbook、工作流，或 AWX、AAP、Ascender、Semaphore、Rundeck或 Jenkins 上的模板或作业之前放置一个 Web 表单，让人们无需命令行即可运行自动化。
 
-表单收集输入、检查输入、将其整理为 extravars 并启动作业。表单中的数据可以来自数据库、
-REST API、文件和其他字段，每次启动及其输出都会记录在作业历史中。
+表单收集输入、检查输入、将其整理为 extravars 并启动作业。表单中的数据可以来自数据库、REST API、文件和其他字段，每次启动及其输出都会记录在作业历史中。
 
 ---
 
@@ -38,7 +36,7 @@ REST API、文件和其他字段，每次启动及其输出都会记录在作业
 
 ---
 
-## AnsibleForms 还是 AWX survey？
+## AnsibleForms 还是 AWX/Ascender/AAP survey？
 
 AWX、AAP 和 Ascender 有它们自己的 survey。选择哪一个，取决于启动作业的人需要什么。
 
@@ -55,8 +53,7 @@ AWX、AAP 和 Ascender 有它们自己的 survey。选择哪一个，取决于�
 * 作业需要审批点、调度，或者需要从一个表单串联 playbook、模板和审批的工作流
 * 用户完全不应该看到 AWX，或者您还要在没有 AWX 的情况下运行 playbook
 
-AnsibleForms 可以启动 AWX、AAP 和 Ascender 模板，因此二者可以协同工作：表单收集并整理输入，
-AWX 继续负责运行作业。
+AnsibleForms 可以启动 AWX、AAP 和 Ascender 模板，因此二者可以协同工作：表单收集并整理输入，AWX 继续负责运行作业。
 
 ---
 

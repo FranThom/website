@@ -3,7 +3,7 @@ layout: default
 title: LDAP
 parent: Autenticação
 nav_order: 2
-translated_from: a4089d681ad976e31e7ddefb29588bd3ca334dab
+translated_from: 26dd399624a7238b86bcc50b5a664ae27d63f4a2
 ---
 
 # LDAP
@@ -19,17 +19,14 @@ Deixe os utilizadores do diretório iniciar sessão com a sua própria palavra-p
 
 ## Como funciona
 
-O AnsibleForms liga-se ao diretório com uma conta de bind, procura o utilizador e depois faz bind como esse utilizador para verificar
-a palavra-passe:
+O AnsibleForms liga-se ao diretório com uma conta de bind, procura o utilizador e depois faz bind como esse utilizador para verificar a palavra-passe:
 
 1. O utilizador inicia sessão com nome de utilizador e palavra-passe. Quando nenhum utilizador **local** tem esse nome, tenta-se o LDAP.
-2. O AnsibleForms faz bind com a conta de bind da credencial do diretório, e procura em **Base de pesquisa** uma entrada cujo
-   **Atributo do nome de utilizador** seja igual ao nome de utilizador.
+2. O AnsibleForms faz bind com a conta de bind da credencial do diretório, e procura em **Base de pesquisa** uma entrada cujo **Atributo do nome de utilizador** seja igual ao nome de utilizador.
 3. Faz bind como a entrada encontrada, com a palavra-passe que foi escrita.
 4. Os grupos são lidos da entrada (ou de uma pesquisa de grupos), filtrados e prefixados com `ldap/`.
 
-Um nome de utilizador em formato UPN (`jdoe@example.com`) que não encontra nenhum utilizador é tentado de novo uma vez com a parte antes do `@`, para que os utilizadores
-possam iniciar sessão com qualquer das formas, mesmo quando o Atributo do nome de utilizador contém o nome curto. Uma palavra-passe errada nunca é tentada de novo.
+Um nome de utilizador em formato UPN (`jdoe@example.com`) que não encontra nenhum utilizador é tentado de novo uma vez com a parte antes do `@`, para que os utilizadores possam iniciar sessão com qualquer das formas, mesmo quando o Atributo do nome de utilizador contém o nome curto. Uma palavra-passe errada nunca é tentada de novo.
 
 Um único conjunto de definições serve o Active Directory, o OpenLDAP e outros; a partir da 7.3.0 pode haver [vários diretórios](#several-directories).
 
@@ -80,9 +77,7 @@ A credencial `ldap` contém como se chega ao diretório e com que conta se pesqu
 | DN do utilizador de bind | O DN da conta de serviço que pesquisa o diretório |
 | Palavra-passe do utilizador de bind | A sua palavra-passe, guardada cifrada ou lida de um [cofre de segredos](../secret-stores/) |
 
-Só um admin pode adicionar ou alterar uma credencial `ldap`, consulte [Quem pode alterar uma credencial](../credentials.html#who-may-change-a-credential).
-Até à 7.2.0, os servidores, o TLS e a conta de bind eram campos das definições LDAP. A atualização para a 7.3.0 move-os para uma credencial,
-consulte [Endereços nas credenciais](../credentials/types.html#addresses-in-credentials):
+Só um admin pode adicionar ou alterar uma credencial `ldap`, consulte [Quem pode alterar uma credencial](../credentials.html#who-may-change-a-credential). Até à 7.2.0, os servidores, o TLS e a conta de bind eram campos das definições LDAP. A atualização para a 7.3.0 move-os para uma credencial, consulte [Endereços nas credenciais](../credentials/types.html#addresses-in-credentials):
 
 | O diretório antes da atualização | Para onde vão os seus servidores |
 |---|---|
@@ -98,18 +93,13 @@ Um nome já ocupado recebe `-2`, `-3` e assim sucessivamente. Um diretório do c
 
 Os grupos vêm de um de dois sítios, e o **Atributo de grupos** decide qual se usa:
 
-- **Um atributo da entrada do utilizador**, normalmente `memberOf`. É a configuração habitual no Active Directory, e no
-  OpenLDAP com o overlay `memberof`.
-- **Uma pesquisa de grupos**, para diretórios sem `memberOf`. Só corre quando **Base de pesquisa de grupos** e **Classe de grupo**
-  estão ambos definidos: o AnsibleForms procura então grupos dessa classe cujo **Atributo de membro do grupo** contém o
-  **Atributo de Utilizador do Membro do Grupo** do utilizador, e guarda o resultado no atributo `groups`. Defina **Atributo de grupos** como `groups`
-  para a usar.
+- **Um atributo da entrada do utilizador**, normalmente `memberOf`. É a configuração habitual no Active Directory, e no OpenLDAP com o overlay `memberof`.
+- **Uma pesquisa de grupos**, para diretórios sem `memberOf`. Só corre quando **Base de pesquisa de grupos** e **Classe de grupo** estão ambos definidos: o AnsibleForms procura então grupos dessa classe cujo **Atributo de membro do grupo** contém o **Atributo de Utilizador do Membro do Grupo** do utilizador, e guarda o resultado no atributo `groups`. Defina **Atributo de grupos** como `groups` para a usar.
 
 {: .note }
 > Com **Atributo de grupos** `memberOf`, uma pesquisa de grupos configurada corre, mas o seu resultado não é usado para as funções.
 
-Cada grupo é um DN, e o AnsibleForms fica com o seu primeiro CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` passa a `AF-Admins`.
-O **Filtro de grupos** aplica-se depois a esse nome, e os grupos que restam recebem o prefixo `ldap/`: `ldap/AF-Admins`.
+Cada grupo é um DN, e o AnsibleForms fica com o seu primeiro CN: `CN=AF-Admins,OU=Groups,DC=example,DC=com` passa a `AF-Admins`. O **Filtro de grupos** aplica-se depois a esse nome, e os grupos que restam recebem o prefixo `ldap/`: `ldap/AF-Admins`.
 
 Em diretórios grandes, o filtro mantém pequenos os tokens e as tarefas; uma expressão regular inválida mantém todos os grupos e fica registada.
 
@@ -117,10 +107,10 @@ Em diretórios grandes, o filtro mantém pequenos os tokens e as tarefas; uma ex
 
 ## Mapeamento para funções
 
-No config.yaml, um grupo LDAP é `ldap/<group CN>` e um utilizador LDAP é `ldap/<username>`, ambos sensíveis a maiúsculas e minúsculas:
+Numa [função](../repositories/roles.html), um grupo LDAP é `ldap/<group CN>` e um utilizador LDAP é `ldap/<username>`, ambos sensíveis a maiúsculas e minúsculas:
 
 ```yaml
-roles:
+controller_roles:
   - name: admin
     groups:
       - local/admins
@@ -132,8 +122,7 @@ roles:
       - ldap/jdoe
 ```
 
-O nome de utilizador é o valor do **Atributo do nome de utilizador** tal como o diretório o devolve, não como o utilizador o escreveu.
-Consulte [Funções](../config/roles.html) para as opções de função.
+O nome de utilizador é o valor do **Atributo do nome de utilizador** tal como o diretório o devolve, não como o utilizador o escreveu. Consulte [Funções](../repositories/roles.html) para as opções de função.
 
 ---
 
@@ -146,26 +135,19 @@ A partir da 7.3.0 pode haver vários diretórios, cada um com os seus servidores
 | `main` | `jdoe` | `ldap/AF-Admins` | `ldap/jdoe`, `ldap/AF-Admins` |
 | Qualquer outro, como `corp` | `corp/jdoe` | `ldap/corp/AF-Admins` | `ldap/corp/jdoe`, `ldap/corp/AF-Admins` |
 
-Um utilizador nomeia o diretório ao iniciar sessão como `corp\jdoe` ou `corp/jdoe`, ou inicia sessão com um endereço de um domínio que o diretório
-detém. Um nome de utilizador simples é tentado em todos os diretórios ativados, pela sua ordem, tal como um nome como `other\jdoe` quando nenhum
-diretório se chama `other`: nesse caso é procurado tal como foi escrito.
+Um utilizador nomeia o diretório ao iniciar sessão como `corp\jdoe` ou `corp/jdoe`, ou inicia sessão com um endereço de um domínio que o diretório detém. Um nome de utilizador simples é tentado em todos os diretórios ativados, pela sua ordem, tal como um nome como `other\jdoe` quando nenhum diretório se chama `other`: nesse caso é procurado tal como foi escrito.
 
-O primeiro diretório que conhece o utilizador decide: uma palavra-passe errada aí é a resposta, e o diretório seguinte não é
-tentado, já que pode conter outra pessoa com esse nome. Um diretório que não está acessível é ignorado.
+O primeiro diretório que conhece o utilizador decide: uma palavra-passe errada aí é a resposta, e o diretório seguinte não é tentado, já que pode conter outra pessoa com esse nome. Um diretório que não está acessível é ignorado.
 
-O diretório chamado `default` até à 7.2.0 chama-se `main` a partir da 7.3.0: a atualização renomeia-o, e uma instalação nova começa
-com `main`. Os seus membros mantêm os nomes curtos, por isso as funções que os nomeiam não precisam de alterações. O diretório `main` não pode ser
-renomeado, e um nome de diretório só contém letras, dígitos, `-` e `_`.
+O diretório chamado `default` até à 7.2.0 chama-se `main` a partir da 7.3.0: a atualização renomeia-o, e uma instalação nova começa com `main`. Os seus membros mantêm os nomes curtos, por isso as funções que os nomeiam não precisam de alterações. O diretório `main` não pode ser renomeado, e um nome de diretório só contém letras, dígitos, `-` e `_`.
 
 ---
 
 ## Testar a ligação
 
-**Testar ligação** pede um nome de utilizador e uma palavra-passe de teste, e tenta um início de sessão com as definições que estão no ecrã, guardadas ou não.
-Se correr bem, mostra a entrada do utilizador no diretório, que indica os nomes exatos dos atributos e os DN dos grupos a usar.
+**Testar ligação** pede um nome de utilizador e uma palavra-passe de teste, e tenta um início de sessão com as definições que estão no ecrã, guardadas ou não. Se correr bem, mostra a entrada do utilizador no diretório, que indica os nomes exatos dos atributos e os DN dos grupos a usar.
 
-Um utilizador de teste que não existe também dá sucesso: a ligação e a conta de bind funcionam, só o utilizador não é
-encontrado. Erros típicos:
+Um utilizador de teste que não existe também dá sucesso: a ligação e a conta de bind funcionam, só o utilizador não é encontrado. Erros típicos:
 
 | Mensagem | Causa |
 |---|---|
@@ -216,8 +198,7 @@ Este exemplo usa uma pesquisa de grupos em entradas `groupOfNames`, por isso fun
 | Atributo de membro do grupo | `member` |
 | Atributo de Utilizador do Membro do Grupo | `dn` |
 
-Um utilizador listado em `cn=af-admins,ou=groups,dc=example,dc=com` recebe o grupo `ldap/af-admins`. Para grupos `posixGroup`,
-use **Atributo de membro do grupo** `memberUid` e **Atributo de Utilizador do Membro do Grupo** `uid`.
+Um utilizador listado em `cn=af-admins,ou=groups,dc=example,dc=com` recebe o grupo `ldap/af-admins`. Para grupos `posixGroup`, use **Atributo de membro do grupo** `memberUid` e **Atributo de Utilizador do Membro do Grupo** `uid`.
 
 Com o overlay `memberof`, deixe vazios os campos da pesquisa de grupos e defina **Atributo de grupos** como `memberOf`.
 
@@ -230,11 +211,8 @@ A maior parte dos problemas de LDAP reduz-se a um destes:
 - **Um utilizador local com o mesmo nome.** Os utilizadores locais são verificados primeiro, por isso o diretório nunca é consultado para esse nome.
 - **Sem grupos, ou com os errados.** O Atributo de grupos tem de existir (`groups` com uma pesquisa de grupos); `memberOf` ignora o aninhamento.
 - **Nomes de grupo que não correspondem.** Use `ldap/<CN>` com as mesmas maiúsculas e minúsculas, e verifique se o Filtro de grupos mantém o grupo.
-- **DN de grupos que não começam por um CN.** Só o primeiro valor `CN=` é usado como nome do grupo, por isso todos os DN de grupo
-  têm de começar por `CN=` (ou `cn=`).
+- **DN de grupos que não começam por um CN.** Só o primeiro valor `CN=` é usado como nome do grupo, por isso todos os DN de grupo têm de começar por `CN=` (ou `cn=`).
 - **Certificados.** O TLS precisa dos dois campos de certificado da credencial e de um nome de servidor que corresponda; Ignorar certificados é só para testes.
-- **Definições que não podem ser guardadas.** Quando um diretório vem do [config seed](../seed/managed-objects.html), a sua página
-  é só de leitura: altere antes o ficheiro de seed.
+- **Definições que não podem ser guardadas.** Quando um diretório vem do [config seed](../seed/managed-objects.html), a sua página é só de leitura: altere antes o ficheiro de seed.
 
-Um início de sessão falhado mostra uma mensagem genérica. O motivo é registado pelo servidor e guardado no registo de auditoria, e no Active
-Directory é traduzido a partir do código do diretório, ex. `Wrong password`, `Account locked` ou `Password expired`.
+Um início de sessão falhado mostra uma mensagem genérica. O motivo é registado pelo servidor e guardado no registo de auditoria, e no Active Directory é traduzido a partir do código do diretório, ex. `Wrong password`, `Account locked` ou `Password expired`.

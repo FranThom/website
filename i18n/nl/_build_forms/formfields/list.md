@@ -3,7 +3,7 @@ layout: default
 title: List
 parent: Formuliervelden
 nav_order: 13
-translated_from: c0b80c51afc1dcf1c4c5646e304f881cc43f7d1d
+translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
 ---
 
 # Veld List
@@ -244,9 +244,7 @@ Vanaf 7.6.0 noemt een lijst met `readonlyColumns` de velden van het subformulier
     - city
 ```
 
-Bij het bewerken van een bestaande rij staan die velden uitgeschakeld met een slotje, en houdt de rij hun waarden; een nieuwe rij vult ze in
-zoals elk ander veld, en de validatie blijft gelden. De eigenschap staat op de lijst, niet op het subformulier, zodat één subformulier in de
-ene lijst alleen-lezen en in een andere bewerkbaar kan zijn. Ze vervangt de `readonlyColumns` van het oude veld `table`.
+Bij het bewerken van een bestaande rij staan die velden uitgeschakeld met een slotje, en houdt de rij hun waarden; een nieuwe rij vult ze in zoals elk ander veld, en de validatie blijft gelden. De eigenschap staat op de lijst, niet op het subformulier, zodat één subformulier in de ene lijst alleen-lezen en in een andere bewerkbaar kan zijn. Ze vervangt de `readonlyColumns` van het oude veld `table`.
 
 ### Rijen vooraf vullen
 
@@ -304,8 +302,7 @@ Rijen die uit een databasequery worden geladen:
   query: SELECT hostname, role FROM servers WHERE active = 1
 ```
 
-`dbConfig` noemt een [database](../databases.html) uit **Verbindingen > Databases** (vanaf 7.5.0), of anders een referentie van het type database,
-zoals voorheen (zie [Databases in formulieren](../databases/in-forms.html)).
+`dbConfig` noemt een [database](../databases.html) uit **Verbindingen > Databases** (vanaf 7.5.0), of anders een referentie van het type database, zoals voorheen (zie [Databases in formulieren](../databases/in-forms.html)).
 
 #### Uit een lokale expressie (`runLocal`)
 

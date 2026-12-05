@@ -3,7 +3,7 @@ layout: default
 title: "Die Seite eines Anmeldedaten-Eintrags"
 parent: Anmeldedaten
 nav_order: 3
-translated_from: 131e4170dbd8383291c1d849a7659eab851ae162
+translated_from: 7e251c0b3ab677a0041bf7d12978a9a6d8c3634a
 ---
 
 # Die Seite eines Anmeldedaten-Eintrags
@@ -22,15 +22,9 @@ Die Seite eines Anmeldedaten-Eintrags zeigt die Schritte seines Dialogs als Tabs
 | Speicher | Datenbank oder Secret Store sowie der Store und die Referenz. Nicht für CyberArk und HashiCorp Vault. |
 | Verwendet von | Alles, was diese Anmeldedaten nennt: Secret Stores, Benachrichtigungskanäle, Repositories, LDAP-Verzeichnisse, SSO-Anbieter, Runner, [Datenbanken](../databases.html) (ab 7.5.0), [Registries](../registries.html) (ab 7.9.0), der Chat-Assistent, Formulare und die Workflows des Designers. Eine Zeile öffnet das Element. |
 
-Das Passwort wird im Tab **Anmeldung** eingegeben und nach dem Speichern nie wieder angezeigt: Leer gelassen bleibt das gespeicherte erhalten.
-Dasselbe gilt für den Client-Schlüssel von CyberArk-Anmeldedaten und ab 7.6.0 für den privaten Schlüssel und die Passphrase von
-SSH-Anmeldedaten.
+Das Passwort wird im Tab **Anmeldung** eingegeben und nach dem Speichern nie wieder angezeigt: Leer gelassen bleibt das gespeicherte erhalten. Dasselbe gilt für den Client-Schlüssel von CyberArk-Anmeldedaten und ab 7.6.0 für den privaten Schlüssel und die Passphrase von SSH-Anmeldedaten.
 
-Ab 7.6.0 gilt das nur, solange die Anmeldeart gleich bleibt. Geändert (SSH **Privater Schlüssel** auf **Passwort** und zurück, SMTP
-**Keine Anmeldung** auf **Anmeldung**, Entra ID **Zertifikat** auf **Geheimnis** und zurück, **Token** auf **Passwort** und zurück), passt
-nichts Gespeichertes mehr: Das neue Geheimnis ist erforderlich, und **Speichern** verlangt es. SSH-Anmeldedaten, die auf **Passwort** geändert
-werden, verwerfen beim **Speichern** den gespeicherten privaten Schlüssel und die Passphrase, wie der Tab unter der Auswahl sagt. Mit **In einen
-Schlüssel schreiben** im Tab **Speicher** gibt es nur die Auswahlen mit Passwort, siehe [Wie sich Anmeldedaten anmelden](types.html#how-a-credential-signs-in).
+Ab 7.6.0 gilt das nur, solange die Anmeldeart gleich bleibt. Geändert (SSH **Privater Schlüssel** auf **Passwort** und zurück, SMTP **Keine Anmeldung** auf **Anmeldung**, Entra ID **Zertifikat** auf **Geheimnis** und zurück, **Token** auf **Passwort** und zurück), passt nichts Gespeichertes mehr: Das neue Geheimnis ist erforderlich, und **Speichern** verlangt es. SSH-Anmeldedaten, die auf **Passwort** geändert werden, verwerfen beim **Speichern** den gespeicherten privaten Schlüssel und die Passphrase, wie der Tab unter der Auswahl sagt. Mit **In einen Schlüssel schreiben** im Tab **Speicher** gibt es nur die Auswahlen mit Passwort, siehe [Wie sich Anmeldedaten anmelden](types.html#how-a-credential-signs-in).
 
 Oben rechts befinden sich **Verbindung testen** (nur bei Datenbank-Anmeldedaten), **Löschen** und **Speichern**.
 

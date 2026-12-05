@@ -3,7 +3,7 @@ layout: default
 title: Monitorización
 parent: En producción
 nav_order: 5
-translated_from: b2bf7ba817910d15cd4fe5c5eb5881dba1ebacd5
+translated_from: 1bc327c87208f2f6b8ecfffb1d5600d69674963f
 ---
 
 # Monitorización
@@ -19,8 +19,7 @@ Sondas de salud para un balanceador de carga o Kubernetes, métricas de Promethe
 
 ## Sondas de salud
 
-Dos endpoints indican a un balanceador de carga, al healthcheck de un contenedor o a Kubernetes si un proceso puede recibir tráfico.
-Ninguno necesita inicio de sesión, y ninguno devuelve nada sobre la configuración:
+Dos endpoints indican a un balanceador de carga, al healthcheck de un contenedor o a Kubernetes si un proceso puede recibir tráfico. Ninguno necesita inicio de sesión, y ninguno devuelve nada sobre la configuración:
 
 | Endpoint | Responde | Úsalo para |
 |----------|---------|------------|
@@ -31,22 +30,15 @@ Un proceso está listo cuando se cumple todo esto:
 
 * no se está apagando (`stopping`)
 * la base de datos responde (`database unreachable`)
-* el esquema existe (`schema not provisioned`) y está completo, con todas las tablas, columnas e índices de esta versión
-  (`schema not upgraded`); esta última comprobación se guarda en caché durante 30 segundos, así que una sonda cada pocos segundos sigue siendo barata
+* el esquema existe (`schema not provisioned`) y está completo, con todas las tablas, columnas e índices de esta versión (`schema not upgraded`); esta última comprobación se guarda en caché durante 30 segundos, así que una sonda cada pocos segundos sigue siendo barata
 
-Bajo un [`BASE_URL`](../customization/server.html#env_BASE_URL) las rutas empiezan por él, por ejemplo
-`/ansibleforms/api/v2/ready`. Un entorno de ejecución (RTE) responde a las mismas sondas en `/live` y `/ready`, sin la
-comprobación de que el esquema esté completo; no está listo mientras vacía sus trabajos al apagarse, así que no se le envía ningún trabajo nuevo. Un RTE saliente
-tampoco está listo (`not connected to the app`) hasta que su socket hacia la aplicación está abierto.
-Un proceso arrancado con `AF_ROLE=worker` no tiene interfaz web: solo responde a `/api/v2/version` y a `/health` para el
-healthcheck de su contenedor. Consulta [Escalado](scaling.html) para los roles.
+Bajo un [`BASE_URL`](../customization/server.html#env_BASE_URL) las rutas empiezan por él, por ejemplo `/ansibleforms/api/v2/ready`. El [runner](../rte/runner/) propio de AnsibleForms, el Runner en Go o el runner de Node, responde a las mismas sondas en `/live` y `/ready`, sin la comprobación de que el esquema esté completo; no está listo mientras vacía sus trabajos al apagarse, así que no se le envía ningún trabajo nuevo. Un runner saliente tampoco está listo (`not connected to the controller`) hasta que su socket hacia el controlador está abierto. Un proceso arrancado con `AF_ROLE=worker` no tiene interfaz web: solo responde a `/api/v2/version` y a `/health` para el healthcheck de su contenedor. Consulta [Escalado](scaling.html) para los roles.
 
 ---
 
 ## Métricas de Prometheus
 
-Define [`METRICS_TOKEN`](../customization/features.html#env_METRICS_TOKEN) como una cadena aleatoria larga para servir métricas de Prometheus.
-Un proceso que sirve la aplicación web responde en `/api/v2/metrics`, y un RTE en `/metrics`:
+Define [`METRICS_TOKEN`](../customization/features.html#env_METRICS_TOKEN) como una cadena aleatoria larga para servir métricas de Prometheus. Un proceso que sirve la aplicación web responde en `/api/v2/metrics`, un [runner de Node](../rte/run.html) en `/metrics`; el Runner en Go no sirve métricas:
 
 ```yaml
 scrape_configs:
@@ -59,8 +51,7 @@ scrape_configs:
       - targets: ['forms01.example.com:8000']
 ```
 
-Sin `METRICS_TOKEN` los endpoints responden `404`, como si no existieran, y una petición sin la cabecera
-`Authorization: Bearer <token>` correcta recibe `401`. Cada proceso informa de sus propias cifras, así que recoge las de todos:
+Sin `METRICS_TOKEN` los endpoints responden `404`, como si no existieran, y una petición sin la cabecera `Authorization: Bearer <token>` correcta recibe `401`. Cada proceso informa de sus propias cifras, así que recoge las de todos:
 
 | Métrica | Qué mide |
 |--------|------------------|
@@ -71,18 +62,16 @@ Sin `METRICS_TOKEN` los endpoints responden `404`, como si no existieran, y una 
 | `af_jobs_ended_24h{status}` | Los trabajos que terminaron en las últimas 24 horas, por estado |
 | `af_nodes{role,alive}` | Los procesos registrados en la base de datos, por rol, vivos o no |
 | `af_login_failures_total`, `af_login_lockouts_total` | Los inicios de sesión fallidos y los bloqueos de cuenta |
-| `af_rte_running_jobs`, `af_rte_max_jobs` | En un RTE: los playbooks que ejecuta ahora, y cuántos puede ejecutar a la vez |
-| `af_rte_socket_connected` | En un RTE en modo socket: `1` mientras su socket hacia la aplicación está abierto, `0` cuando no |
+| `af_rte_running_jobs`, `af_rte_max_jobs` | En un runner de Node: los playbooks que ejecuta ahora, y cuántos puede ejecutar a la vez |
+| `af_rte_socket_connected` | En un runner de Node en un modo socket: `1` mientras su socket está abierto, `0` cuando no |
 
-Las cifras de trabajos y de nodos se leen de la base de datos en cada recogida. Cuando la base de datos no responde se
-omiten, y la recogida se completa igualmente con las demás métricas.
+Las cifras de trabajos y de nodos se leen de la base de datos en cada recogida. Cuando la base de datos no responde se omiten, y la recogida se completa igualmente con las demás métricas.
 
 ---
 
 ## La página Estado
 
-La página **Estado**, en **Configuración > Sistema**, muestra a los usuarios con la opción de rol `showSettings` cómo va la instancia.
-Solo lee, así que actualizarla nunca envía correo ni lanza un trabajo. Tiene dos pestañas, y el número de problemas aparece en la etiqueta de la pestaña **Comprobaciones**.
+La página **Estado**, en **Configuración > Sistema**, muestra a los usuarios con la opción de rol `showSettings` cómo va la instancia. Solo lee, así que actualizarla nunca envía correo ni lanza un trabajo. Tiene dos pestañas, y el número de problemas aparece en la etiqueta de la pestaña **Comprobaciones**.
 
 ### Comprobaciones
 
@@ -102,7 +91,7 @@ Cada comprobación está en verde (correcta), ámbar (requiere atención) o rojo
 | Repositorios | Rojo cuando un repositorio falló o no tiene copia de trabajo en disco |
 | Seed de configuración | El archivo de la [semilla de configuración](../seed/) se puede leer y analizar, y su última recarga funcionó |
 | Almacenes de secretos | Todos los almacenes de secretos responden, en ámbar cuando el token de un HashiCorp Vault caduca pronto |
-| Runners | Todos los runners responden, en ámbar cuando no hay ninguno o no hay un RTE predeterminado |
+| Runners | Todos los runners responden, en ámbar cuando no hay ninguno o no hay un runner de AnsibleForms predeterminado |
 | Expresiones del servidor | Ámbar cuando [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) vale `legacy` |
 | Secretos | Ámbar cuando `ENCRYPTION_SECRET` es el valor público predeterminado o `ACCESS_TOKEN_SECRET` no está definido |
 | LDAP | El servidor LDAP es accesible y su certificado TLS es válido, sin iniciar sesión en él |
@@ -112,10 +101,6 @@ Cada comprobación está en verde (correcta), ámbar (requiere atención) o rojo
 
 ### Información
 
-Datos de la instancia que no llevan veredicto, lo primero que se pide en una conversación de soporte: la versión de
-AnsibleForms, la URL base, la versión y el host de la base de datos, el origen de la configuración, la semilla de configuración, los ajustes
-de retención, los métodos de autenticación, el servidor del [canal de correo](../notification-channels.html) activo, el nivel
-y la ruta del log, el tiempo en marcha, la zona horaria, la versión de Node.js y la plataforma.
+Datos de la instancia que no llevan veredicto, lo primero que se pide en una conversación de soporte: la versión de AnsibleForms, la URL base, la versión y el host de la base de datos, el origen de la configuración, la semilla de configuración, los ajustes de retención, los métodos de autenticación, el servidor del [canal de correo](../notification-channels.html) activo, el nivel y la ruta del log, el tiempo en marcha, la zona horaria, la versión de Node.js y la plataforma.
 
-La página lee `/api/v2/health`, que requiere un usuario con sesión iniciada y `showSettings`. Para un sistema de monitorización, usa
-las sondas y las métricas descritas arriba.
+La página lee `/api/v2/health`, que requiere un usuario con sesión iniciada y `showSettings`. Para un sistema de monitorización, usa las sondas y las métricas descritas arriba.

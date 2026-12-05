@@ -5,7 +5,7 @@ parent: Segurança
 nav_order: 2
 redirect_from:
   - /production/https.html
-translated_from: 2d8601a66c8f664c1cf762e7829e2c1251248a19
+translated_from: df54aa3e3f4a5bc00ab529b615a11ed1dddb90fc
 ---
 
 # HTTPS
@@ -41,28 +41,21 @@ Três variáveis controlam o HTTPS na aplicação:
 | [`HTTPS_KEY`](../customization/server.html#env_HTTPS_KEY) | `%PERSISTENT_FOLDER%/certificates/key.pem` | A chave privada, PEM |
 | [`HTTPS_CERT`](../customization/server.html#env_HTTPS_CERT) | `%PERSISTENT_FOLDER%/certificates/cert.pem` | O certificado do servidor, PEM |
 
-Na imagem do contentor, a pasta persistente é `/app/dist/persistent`, por isso os ficheiros predefinidos são
-`/app/dist/persistent/certificates/key.pem` e `cert.pem`. Com o projeto docker-compose, isso corresponde a `data/certificates/`
-no host.
+Na imagem do contentor, a pasta persistente é `/app/dist/persistent`, por isso os ficheiros predefinidos são `/app/dist/persistent/certificates/key.pem` e `cert.pem`. Com o projeto docker-compose, isso corresponde a `data/certificates/` no host.
 
 ---
 
 ## O certificado de exemplo
 
-Quando `HTTPS=1` e um dos ficheiros falta no arranque, o AnsibleForms regista `httpsKey or httpsCert not found, copying from
-templates` e copia uma chave e um certificado de exemplo da imagem para os caminhos configurados. Se essa cópia falhar, a
-aplicação para.
+Quando `HTTPS=1` e um dos ficheiros falta no arranque, o AnsibleForms regista `httpsKey or httpsCert not found, copying from templates` e copia uma chave e um certificado de exemplo da imagem para os caminhos configurados. Se essa cópia falhar, a aplicação para.
 
-Esse certificado é autoassinado para `CN=ansibleforms`, e é **o mesmo em todas as instalações**: a sua chave privada
-vem dentro da imagem pública. Serve para uma primeira experiência, mas os navegadores avisam sobre ele e qualquer pessoa pode decifrar o tráfego
-que ele protege. Substitua-o antes de a instância conter credenciais reais.
+Esse certificado é autoassinado para `CN=ansibleforms`, e é **o mesmo em todas as instalações**: a sua chave privada vem dentro da imagem pública. Serve para uma primeira experiência, mas os navegadores avisam sobre ele e qualquer pessoa pode decifrar o tráfego que ele protege. Substitua-o antes de a instância conter credenciais reais.
 
 ---
 
 ## Substituir o certificado
 
-Use um certificado emitido para o nome de host que os utilizadores escrevem, pela sua CA ou por um cliente ACME, em formato PEM.
-O ficheiro do certificado pode conter a cadeia completa: o certificado do servidor primeiro, depois os intermédios.
+Use um certificado emitido para o nome de host que os utilizadores escrevem, pela sua CA ou por um cliente ACME, em formato PEM. O ficheiro do certificado pode conter a cadeia completa: o certificado do servidor primeiro, depois os intermédios.
 
 1. Copie os ficheiros para a pasta persistente, ou para qualquer sítio onde a aplicação os possa ler:
 
@@ -88,10 +81,6 @@ openssl req -x509 -newkey rsa:4096 -nodes -days 825 \
 
 ## Renovar sem reiniciar
 
-Alterar `HTTPS_KEY` ou `HTTPS_CERT` nas páginas de definições recarrega a chave e o certificado no servidor em execução.
-As ligações novas recebem o certificado novo, as abertas mantêm o antigo. Se os ficheiros novos não puderem ser lidos ou não formarem um par
-válido, o certificado atual mantém-se e é registado um aviso.
+Alterar `HTTPS_KEY` ou `HTTPS_CERT` nas páginas de definições recarrega a chave e o certificado no servidor em execução. As ligações novas recebem o certificado novo, as abertas mantêm o antigo. Se os ficheiros novos não puderem ser lidos ou não formarem um par válido, o certificado atual mantém-se e é registado um aviso.
 
-Isto só funciona quando as páginas de definições podem escrever o ambiente ([`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)
-é `1`) e a variável não está definida no ambiente real. Quando uma renovação substitui os ficheiros nos mesmos
-caminhos, reinicie a aplicação.
+Isto só funciona quando as páginas de definições podem escrever o ambiente ([`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT) é `1`) e a variável não está definida no ambiente real. Quando uma renovação substitui os ficheiros nos mesmos caminhos, reinicie a aplicação.

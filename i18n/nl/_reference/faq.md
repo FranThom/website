@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
+translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
 ---
 
 # Veelgestelde vragen
@@ -20,32 +20,23 @@ Veelgestelde vragen en antwoorden over AnsibleForms
 
 ### Deploymenttopologie: één container of meerdere nodes
 
-Standaard draait één AnsibleForms-container de webapplicatie en het achtergrondwerk in één proces, naast een RTE-container die
-de playbooks uitvoert. Draai hem met een restart policy (bijvoorbeeld `restart: unless-stopped` in Docker), en maak een back-up van zowel de database als
-het persistente volume.
+Standaard draait één AnsibleForms-container de webapplicatie en het achtergrondwerk in één proces, naast een [AnsibleForms-runner](rte/runner/) die elk playbook in een eigen container uitvoert. Draai hem met een restart policy (bijvoorbeeld `restart: unless-stopped` in Docker), en maak een back-up van zowel de database als het persistente volume.
 
 Om meerdere replica's achter een load balancer te draaien, splits je het proces met `AF_ROLE`:
 
 - `controller`-nodes (`app` vóór 7.8.0, nog gelezen tot 8.0) bieden de webinterface en de API aan: draai er zoveel als je wilt, elk met hetzelfde `ACCESS_TOKEN_SECRET`
-- een `worker` voert het achtergrondwerk uit: het schema en de upgrades ervan, de config seed, de planningen, de nachtelijke back-up, de synchronisatie
-  van repositories en de opruimtaken. Er werkt één worker tegelijk, met een vergrendeling in de database; een tweede wacht en neemt het over als de eerste stopt
-- `rte`-containers voeren de playbooks uit: draai er meer om meer playbooks tegelijk uit te voeren
+- een `worker` voert het achtergrondwerk uit: het schema en de upgrades ervan, de config seed, de planningen, de nachtelijke back-up, de synchronisatie van repositories en de opruimtaken. Er werkt één worker tegelijk, met een vergrendeling in de database; een tweede wacht en neemt het over als de eerste stopt
+- `rte` start de verouderde [Node-runner](rte/run.html); de [AnsibleForms-runner](rte/runner/) is een eigen image
 
-De controller-nodes en de worker delen de database, het persistente volume en `ENCRYPTION_SECRET`. Een RTE in een socketmodus (uitgaand of
-inkomend, zie [Modi](rte/modes.html)) heeft de database noch `ENCRYPTION_SECRET` nodig. De chat-assistent heeft sticky sessions nodig, en
-elke node houdt zijn eigen log bij. Zie [Schalen](production/scaling.html) en de opzet in
-[scale](https://github.com/ansibleforms/docker/tree/main/scale).
+De controller-nodes en de worker delen de database, het persistente volume en `ENCRYPTION_SECRET`. Een runner in een socketmodus (uitgaand of inkomend, zie [Modi](rte/modes.html)) heeft de database noch `ENCRYPTION_SECRET` nodig. De chat-assistent heeft sticky sessions nodig, en elke node houdt zijn eigen log bij. Zie [Schalen](production/scaling.html) en de opzet in [scale](https://github.com/ansibleforms/docker/tree/main/scale).
 
 ### Formulieren beheren over meerdere repositories
 
-Formulieren uit elke Git-repository met het gebruikstype **Formulieren** worden automatisch samengevoegd; bij dubbele formuliernamen wint
-de eerste en wordt een waarschuwing gelogd. De rollen, de categorieën en de constanten komen elk uit één repository, die met dat
-gebruikstype. Zie [Git-repositories](repositories/).
+Formulieren uit elke Git-repository met het gebruikstype **Formulieren** worden automatisch samengevoegd; bij dubbele formuliernamen wint de eerste en wordt een waarschuwing gelogd. De rollen, de categorieën en de constanten komen elk uit één repository, die met dat gebruikstype. Zie [Git-repositories](repositories/).
 
 ### Over repositories
 
-AnsibleForms clonet en pullt Git-repositories onder het pad voor repositories (`REPO_PATH`), beheerd onder **Instellingen > Repositories**.
-De gebruikstypen van een repository bepalen wat hij bevat: formulieren, playbooks, rollen, inloggegevens en elke andere instelling die in git wordt bewaard. Zie [Git-repositories](repositories/).
+AnsibleForms clonet en pullt Git-repositories onder het pad voor repositories (`REPO_PATH`), beheerd onder **Instellingen > Repositories**. De gebruikstypen van een repository bepalen wat hij bevat: formulieren, playbooks, rollen, inloggegevens en elke andere instelling die in git wordt bewaard. Zie [Git-repositories](repositories/).
 
 ### VS Code-validatie voor formulierbestanden
 
@@ -79,8 +70,7 @@ VS Code markeert onbekende eigenschappen, ontbrekende verplichte velden en onjui
 
 ### Een job opnieuw starten met vooraf ingevulde gegevens
 
-De knop voor opnieuw starten opent het formulier, vooraf ingevuld met de waarden van de eerdere job; wachtwoordvelden worden nooit opgeslagen.
-Daarvoor is de rol-optie `allowJobRelaunch` nodig, en een formulier kan het uitschakelen met `allowRelaunch: false`. Zie [Een job opnieuw starten](jobs/actions.html#relaunch-a-job).
+De knop voor opnieuw starten opent het formulier, vooraf ingevuld met de waarden van de eerdere job; wachtwoordvelden worden nooit opgeslagen. Daarvoor is de rol-optie `allowJobRelaunch` nodig, en een formulier kan het uitschakelen met `allowRelaunch: false`. Zie [Een job opnieuw starten](jobs/actions.html#relaunch-a-job).
 
 ### Logbestand van een job
 
@@ -89,12 +79,11 @@ Volg de voortgang via een logbestand per job (v6.1.2).
 AnsibleForms kan een **logbestand per job** naast de Ansible-uitvoer tonen. Zo kun je de voortgang volgen van langlopende custom modules die tijdens de uitvoering anders geen zichtbare feedback geven.
 
 {: .note }
-> Deze functie werkt alleen voor playbooks die op een RTE draaien. Templates en jobs op AWX, AAP, Ascender, Semaphore, Rundeck of
-> Jenkins hebben geen logbestand.
+> Deze functie werkt alleen voor playbooks die op een AnsibleForms-runner draaien. Templates en jobs op AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins hebben geen logbestand.
 
 **Hoe het werkt:**
-- Tijdens een jobrun let de RTE op een logbestand op een vast pad binnen de map van het playbook
-- Elke twee seconden kopieert de RTE, als het bestand is gewijzigd, de inhoud ervan naar de job, en nog één keer als het playbook eindigt
+- Tijdens een jobrun let de runner op een logbestand op een vast pad binnen de map van het playbook
+- Elke twee seconden kopieert de runner, als het bestand is gewijzigd, de inhoud ervan naar de job, en nog één keer als het playbook eindigt
 - Het logbestand wordt getoond in een sectie **Logbestand** van de uitvoer van de job, genummerd zoals de regels van de uitvoer: de tijdstempel en het niveau (ERROR, WARNING, INFO, DEBUG) van een logregel worden gelezen en gekleurd zoals die van de uitvoer, en ANSI-kleuren worden ondersteund
 
 **Conventie voor het pad van het logbestand:**
@@ -119,7 +108,7 @@ Geef deze variabele door aan elke rol of custom module die voortgang naar het be
 - **Maak** het logbestand (en de map `.joblogs/` ervan) aan het begin van de bewerking aan
 - **Schrijf** zinvolle voortgangsberichten terwijl de bewerking verloopt
 
-De RTE verwijdert het bestand zodra het playbook eindigt en de laatste inhoud bij de job is opgeslagen.
+De runner verwijdert het bestand zodra het playbook eindigt en de laatste inhoud bij de job is opgeslagen.
 
 **ANSI-kleurcodes worden ondersteund.**  
 Standaard ANSI-escapecodes (bijvoorbeeld `\033[92m` voor groen en `\033[91m` voor rood) in je logberichten worden in de UI als kleuren weergegeven, zodat je succes, waarschuwingen en fouten in één oogopslag onderscheidt.
@@ -131,8 +120,7 @@ Een custom Python-module voor Ansible die een lange reeks API-aanroepen of gegev
 
 Wat AnsibleForms het playbook over de job vertelt.
 
-Sinds 7.9.0 krijgt elke job `__ansibleforms__` in zijn extravars; er is geen configuratie nodig. De server bouwt het altijd
-zelf op: een waarde met die naam in het formulier, het verzoek of de extra vars van een planning wordt vervangen.
+Sinds 7.9.0 krijgt elke job `__ansibleforms__` in zijn extravars; er is geen configuratie nodig. De server bouwt het altijd zelf op: een waarde met die naam in het formulier, het verzoek of de extra vars van een planning wordt vervangen.
 
 {% raw %}
 ```yaml
@@ -157,9 +145,7 @@ __ansibleforms__:
 ```
 {% endraw %}
 
-`job.launch` zegt hoe de job werd gestart: `form` (gestart vanuit het formulier), `stored` (vanuit een opgeslagen job), `schedule`,
-`relaunch`, `mcp` (door een AI-assistent via de MCP-server) of `step` (een stap van een multistep of een workflow, die het
-formulier en de gebruiker van zijn bovenliggende job krijgt).
+`job.launch` zegt hoe de job werd gestart: `form` (gestart vanuit het formulier), `stored` (vanuit een opgeslagen job), `schedule`, `relaunch`, `mcp` (door een AI-assistent via de MCP-server) of `step` (een stap van een multistep of een workflow, die het formulier en de gebruiker van zijn bovenliggende job krijgt).
 
 ### Jobid
 
@@ -174,15 +160,12 @@ AnsibleForms stuurt het huidige job-ID automatisch mee in de extravars als `__an
 
 Geef de huidige gebruiker mee.
 
-AnsibleForms stuurt de gebruikersinformatie automatisch mee in de extravars als `__ansibleforms__.user`; er is geen configuratie nodig.
-Bij opnieuw starten blijft de gebruiker die de job indiende behouden.
+AnsibleForms stuurt de gebruikersinformatie automatisch mee in de extravars als `__ansibleforms__.user`; er is geen configuratie nodig. Bij opnieuw starten blijft de gebruiker die de job indiende behouden.
 
 {: .note }
 > `ansibleforms_user` wordt nog steeds meegestuurd en is verouderd: lees `__ansibleforms__.user`.
 
-Je kunt kiezen hoeveel ervan wordt verstuurd. `EXTRAVARS_USER_FIELDS` neemt een kommagescheiden lijst van sleutels op het hoogste niveau
-(`username,email,type`), of `none` om niets te versturen; een formulier kan dit overschrijven met zijn eigen eigenschap `userExtravars`.
-De standaard is het hele object, zoals voorheen. De `__user__` aan de formulierkant die hieronder wordt beschreven, komt uit het aanmeldtoken en wordt nooit beïnvloed.
+Je kunt kiezen hoeveel ervan wordt verstuurd. `EXTRAVARS_USER_FIELDS` neemt een kommagescheiden lijst van sleutels op het hoogste niveau (`username,email,type`), of `none` om niets te versturen; een formulier kan dit overschrijven met zijn eigen eigenschap `userExtravars`. De standaard is het hele object, zoals voorheen. De `__user__` aan de formulierkant die hieronder wordt beschreven, komt uit het aanmeldtoken en wordt nooit beïnvloed.
 
 ### Gebruikersinformatie in het formulier
 
@@ -435,14 +418,12 @@ Een **wizard** en een **workflow** werken allebei in stappen, maar ze werken op 
 **Belangrijkste les:** een workflow gaat over *wat er draait en in welke volgorde*; `wizard` gaat over *hoe de gebruiker het formulier invult*.
 
 {: .note }
-> Het formuliertype `multistep`, met zijn `steps`, deed vóór 7 het uitvoeringsdeel. Het is verouderd sinds 7 en wordt verwijderd in
-> 8: een workflow doet alles wat een multistep doet, zie [Multistep-formulieren](forms/multistep.html).
+> Het formuliertype `multistep`, met zijn `steps`, deed vóór 7 het uitvoeringsdeel. Het is verouderd sinds 7 en wordt verwijderd in 8: een workflow doet alles wat een multistep doet, zie [Multistep-formulieren](forms/multistep.html).
 
 #### Alleen een workflow
 {: .no_toc }
 
-Een formulier met `type: workflow` voert een van de workflows van de designer uit. De gebruiker vult één pagina met velden in en drukt op Verzenden,
-en de workflow voert zijn nodes uit, elk met de waarden van het formulier als extra vars:
+Een formulier met `type: workflow` voert een van de workflows van de designer uit. De gebruiker vult één pagina met velden in en drukt op Verzenden, en de workflow voert zijn nodes uit, elk met de waarden van het formulier als extra vars:
 
 ```yaml
 - name: Provision host
@@ -492,9 +473,7 @@ Een alleen-lezen controlepagina wordt automatisch als laatste wizardpagina toege
 #### Gecombineerd (een wizard boven op een workflow)
 {: .no_toc }
 
-Een wizard kan boven op een workflowformulier worden gelegd. De gebruiker vult de wizardpagina's in en drukt op Verzenden, en **daarna**
-start de workflow. Door de `defaultModel` van een wizardstap te laten overeenkomen met de
-[`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) van een node, kun je **één wizardpagina naar één node** sturen:
+Een wizard kan boven op een workflowformulier worden gelegd. De gebruiker vult de wizardpagina's in en drukt op Verzenden, en **daarna** start de workflow. Door de `defaultModel` van een wizardstap te laten overeenkomen met de [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) van een node, kun je **één wizardpagina naar één node** sturen:
 
 ```yaml
 - name: Provision and verify host
@@ -514,7 +493,7 @@ start de workflow. Door de `defaultModel` van een wizardstap te laten overeenkom
 En de workflow `provision-host`, in een workflowbestand van de designer:
 
 ```yaml
-workflow_job_templates:
+controller_workflows:
   - name: provision-host
     related:
       workflow_nodes:
@@ -733,21 +712,15 @@ REST_DENIED_HOSTS=169.254.169.254,127.0.0.0/8,internal-admin.example
 ```
 
 {: .warning }
-> **Deze bescherming geldt alleen voor het Node.js-proces van AnsibleForms.** Zodra een playbook draait, kan Ansible zelf alles bereiken vanaf de host, buiten de controle van AnsibleForms. Gebruik deze lijsten om te voorkomen dat formulierauteurs expressies tot een proxy voor metadataservices of interne UI's maken; vertrouw er niet op als netwerkfirewall.
+> **Deze bescherming geldt alleen voor het Node.js-proces van AnsibleForms.** Zodra een playbook draait, kan Ansible zelf alles bereiken wat de container van zijn job kan bereiken, buiten de controle van AnsibleForms. Gebruik deze lijsten om te voorkomen dat formulierauteurs expressies tot een proxy voor metadataservices of interne UI's maken; vertrouw er niet op als netwerkfirewall.
 
-Sinds 7.3.0 controleren de REST-helpers het TLS-certificaat van het endpoint, zoals elke andere verbinding dat doet, en geven ze het op na
-[`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) (standaard `60`). Vertrouw een private CA met
-`NODE_EXTRA_CA_CERTS`, of zet [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) alleen op `1` voor endpoints met een
-zelfondertekend certificaat.
+Sinds 7.3.0 controleren de REST-helpers het TLS-certificaat van het endpoint, zoals elke andere verbinding dat doet, en geven ze het op na [`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) (standaard `60`). Vertrouw een private CA met `NODE_EXTRA_CA_CERTS`, of zet [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) alleen op `1` voor endpoints met een zelfondertekend certificaat.
 
 ### Integratie met HashiCorp Vault
 
-Referenties kunnen hun gebruiker en wachtwoord uit HashiCorp Vault lezen, ingesteld als
-**secret store**. Zie [Secret stores](secret-stores). De omgevingsvariabelen `VAULT_*`
-van eerdere versies worden bij de eerste start van 7.x één keer geïmporteerd als de store `vault`.
+Referenties kunnen hun gebruiker en wachtwoord uit HashiCorp Vault lezen, ingesteld als **secret store**. Zie [Secret stores](secret-stores). De omgevingsvariabelen `VAULT_*` van eerdere versies worden bij de eerste start van 7.x één keer geïmporteerd als de store `vault`.
 
-Voor secrets die alleen binnen één playbook worden gebruikt, kun je ook de lookup-plugin `community.hashi_vault`
-gebruiken, die rechtstreeks uit Vault leest en AnsibleForms omzeilt.
+Voor secrets die alleen binnen één playbook worden gebruikt, kun je ook de lookup-plugin `community.hashi_vault` gebruiken, die rechtstreeks uit Vault leest en AnsibleForms omzeilt.
 
 ---
 
@@ -757,9 +730,7 @@ gebruiken, die rechtstreeks uit Vault leest en AnsibleForms omzeilt.
 
 Vraag informatie op uit AWX of Ansible Automation Platform.
 
-Om keuzelijsten te vullen met gegevens uit AWX of Tower, gebruik je `fn.fnRestBasic` of `fn.fnRestJwtSecure`. Sinds 7.3.0 controleren deze helpers
-het certificaat van het AWX-adres: bij een zelfondertekend certificaat vertrouw je de CA ervan met `NODE_EXTRA_CA_CERTS`, of zet je
-[`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) op `1`.
+Om keuzelijsten te vullen met gegevens uit AWX of Tower, gebruik je `fn.fnRestBasic` of `fn.fnRestJwtSecure`. Sinds 7.3.0 controleren deze helpers het certificaat van het AWX-adres: bij een zelfondertekend certificaat vertrouw je de CA ervan met `NODE_EXTRA_CA_CERTS`, of zet je [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) op `1`.
 
 ```yaml
 name: Query awx
@@ -859,8 +830,7 @@ Zie https://carvel.dev/ytt/ voor meer informatie over ytt.
 > Deze functie is niet uitgebreid getest, en sinds ze als verbetering is toegevoegd, is er geen feedback over binnengekomen.  
 > Als je ytt gebruikt, moet je de designer uitschakelen: de designer zet de YAML-bestanden om naar tussenliggende JSON en laat daarbij de ytt-syntaxis (die uit YAML-commentaar bestaat) vallen.
 
-Er moet een map `lib` in de hoofdmap staan; die wordt automatisch meegenomen in de aanroep van ytt.
-Gegevens kunnen globaal worden aangeleverd door omgevingsvariabelen met een voorvoegsel in te stellen:  
+Er moet een map `lib` in de hoofdmap staan; die wordt automatisch meegenomen in de aanroep van ytt. Gegevens kunnen globaal worden aangeleverd door omgevingsvariabelen met een voorvoegsel in te stellen:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -891,7 +861,7 @@ demo: {}
 De geladen gegevens kunnen dan worden gebruikt:
 
 ```yaml
-# config.yaml
+# the base configuration (CONFIG_PATH)
 #@ load("@ytt:data", "data")
 #@ load("@ytt:library", "library")
 #@ demo = library.get("demo")
@@ -914,8 +884,7 @@ constants:
 
 ### Hoe beperk ik wat gebruikers kunnen doen (rol-opties)?
 
-Naast het beperken van welke formulieren een rol kan zien, schakelen de `options` van een rol UI-functies aan of uit voor de leden ervan.
-Zie [Rol-opties](config/roles.html#role-options) voor elke optie, de standaardwaarde en hoe opties over rollen heen worden gecombineerd.
+Naast het beperken van welke formulieren een rol kan zien, schakelen de `options` van een rol UI-functies aan of uit voor de leden ervan. Zie [Rol-opties](repositories/roles.html#role-options) voor elke optie, de standaardwaarde en hoe opties over rollen heen worden gecombineerd.
 
 ### Hoe bouw ik eigen RBAC-logica in mijn playbooks of formulieren?
 
@@ -972,11 +941,7 @@ De identiteit van de gebruiker maakt patronen als de volgende mogelijk:
 - **Autorisatie in het playbook**: controleer met een assert dat `__ansibleforms__.user.groups` een vereiste groep bevat voordat het playbook verdergaat, als extra verdedigingslaag die losstaat van de lijst `roles` van het formulier
 
 {: .note }
-> Het object hierboven is wat standaard wordt verstuurd. Als de instantie `EXTRAVARS_USER_FIELDS` instelt,
-> of het formulier `userExtravars` instelt, worden alleen de sleutels verstuurd die daar staan, dus een playbook dat
-> een assert doet op `__ansibleforms__.user.groups` vereist dat `groups` daar een van is. Vóór 7.9.0 heet het object `ansibleforms_user`, dat nog steeds wordt meegestuurd en verouderd is.
-> Het frontendveld
-> `__user__` komt uit het aanmeldtoken en wordt door geen van beide instellingen ingekort.
+> Het object hierboven is wat standaard wordt verstuurd. Als de instantie `EXTRAVARS_USER_FIELDS` instelt, of het formulier `userExtravars` instelt, worden alleen de sleutels verstuurd die daar staan, dus een playbook dat een assert doet op `__ansibleforms__.user.groups` vereist dat `groups` daar een van is. Vóór 7.9.0 heet het object `ansibleforms_user`, dat nog steeds wordt meegestuurd en verouderd is. Het frontendveld `__user__` komt uit het aanmeldtoken en wordt door geen van beide instellingen ingekort.
 
 ---
 
@@ -984,8 +949,7 @@ De identiteit van de gebruiker maakt patronen als de volgende mogelijk:
 
 ### Hoe plan ik een formulier om automatisch te draaien?
 
-Open de keuzelijst naast **Verzenden** en kies **Schedule (terugkerend)** of **Later uitvoeren (eenmalig)**; daarvoor zijn de rol-opties
-`allowScheduledJobs` (beheerdersniveau) en `allowPlannedJobs` nodig. Zie [Planningen](jobs/schedules.html).
+Open de keuzelijst naast **Verzenden** en kies **Schedule (terugkerend)** of **Later uitvoeren (eenmalig)**; daarvoor zijn de rol-opties `allowScheduledJobs` (beheerdersniveau) en `allowPlannedJobs` nodig. Zie [Planningen](jobs/schedules.html).
 
 ### Welke cron-expressies kan ik gebruiken?
 
@@ -1004,17 +968,12 @@ Een terugkerende planning neemt een standaard cron-expressie met 5 velden (minuu
 | `0 6 * * 1#1` | Om 06:00 op de eerste maandag van elke maand |
 | `*/30 * * * * *` | Elke 30 seconden (een optioneel zesde veld vooraan is de seconde) |
 
-Als zowel de dag van de maand als de dag van de week zijn ingesteld, draait de planning wanneer een van beide overeenkomt: `0 0 13 * 5` draait op
-de 13e en op elke vrijdag. De server weigert een expressie die hij niet kan uitvoeren, of een die nooit kan voorkomen (`0 0 30 2 *`).
+Als zowel de dag van de maand als de dag van de week zijn ingesteld, draait de planning wanneer een van beide overeenkomt: `0 0 13 * 5` draait op de 13e en op elke vrijdag. De server weigert een expressie die hij niet kan uitvoeren, of een die nooit kan voorkomen (`0 0 30 2 *`).
 
-Op de pagina **Planner** beschrijft de cron-editor de expressie en toont hij een voorbeeld van de volgende runs. Hij accepteert geen bijnamen
-zoals `@daily`, het jokerteken `?` of de modifier `W` (dichtstbijzijnde werkdag), dus houd je aan de vormen in de tabel.
+Op de pagina **Planner** beschrijft de cron-editor de expressie en toont hij een voorbeeld van de volgende runs. Hij accepteert geen bijnamen zoals `@daily`, het jokerteken `?` of de modifier `W` (dichtstbijzijnde werkdag), dus houd je aan de vormen in de tabel.
 
 {: .note }
-> **Tijdzone** Cron-planningen draaien in de tijdzone van de server, ingesteld met [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (standaard `UTC`), niet in de tijdzone van je profiel of je browser. `0 2 * * *` met `LOG_TZ=Europe/Madrid` draait het hele jaar om 02:00
-> tijd in Madrid, en volgt de zomertijd. De cron-editor toont de volgende runs in diezelfde zone. Pull-planningen van repositories
-> gebruiken dezelfde zone.
+> **Tijdzone** Cron-planningen draaien in de tijdzone van de server, ingesteld met [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (standaard `UTC`), niet in de tijdzone van je profiel of je browser. `0 2 * * *` met `LOG_TZ=Europe/Madrid` draait het hele jaar om 02:00 tijd in Madrid, en volgt de zomertijd. De cron-editor toont de volgende runs in diezelfde zone. Pull-planningen van repositories gebruiken dezelfde zone.
 
 ---
 
@@ -1022,8 +981,7 @@ zoals `@daily`, het jokerteken `?` of de modifier `W` (dichtstbijzijnde werkdag)
 
 ### Hoe sla ik formuliergegevens op en laad ik ze opnieuw zonder een job uit te voeren?
 
-Kies **Store** in de keuzelijst naast **Verzenden** om de veldwaarden op te slaan, en daarna **Laden uit opslag** om ze later terug te zetten.
-Wachtwoordvelden worden nooit opgeslagen. Daarvoor is de rol-optie `allowStoredJobs` nodig. Zie [Opgeslagen jobs](jobs/stored-jobs.html).
+Kies **Store** in de keuzelijst naast **Verzenden** om de veldwaarden op te slaan, en daarna **Laden uit opslag** om ze later terug te zetten. Wachtwoordvelden worden nooit opgeslagen. Daarvoor is de rol-optie `allowStoredJobs` nodig. Zie [Opgeslagen jobs](jobs/stored-jobs.html).
 
 ---
 

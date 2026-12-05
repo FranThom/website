@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Moduli multistep
-parent: Moduli
+parent: "Tipi di modulo"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 ---
 
 # Moduli multistep
@@ -15,8 +15,7 @@ Eseguire più playbook o template in sequenza da un solo modulo
 ---
 
 {: .warning }
-> `multistep` è deprecato dalla 7 e rimosso nella 8: usa invece un [workflow](workflow.html). Un workflow fa tutto ciò che fa
-> un multistep, con condizioni, valori propri per ogni nodo, nodi di approvazione e rami che girano in parallelo.
+> `multistep` è deprecato dalla 7 e rimosso nella 8: usa invece un [workflow](workflow.html). Un workflow fa tutto ciò che fa un multistep, con condizioni, valori propri per ogni nodo, nodi di approvazione e rami che girano in parallelo.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

@@ -3,7 +3,7 @@ layout: default
 title: CyberArk
 parent: Secret Stores
 nav_order: 2
-translated_from: 2c82742312515c87bc1c83fea368929c0a32bfb3
+translated_from: a3d8c833d408cd7e7f9e3bc97eb224616408e3ce
 ---
 
 # CyberArk
@@ -44,20 +44,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- Erlaubte Schlüssel: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`,
-  `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
-- `Query=` übergibt den Rest der Referenz als native CCP-Abfrage, mit `QueryFormat=Exact`,
-  sofern Sie nichts anderes setzen.
+- Erlaubte Schlüssel: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`, `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
+- `Query=` übergibt den Rest der Referenz als native CCP-Abfrage, mit `QueryFormat=Exact`, sofern Sie nichts anderes setzen.
 - Eine `AppID` in der Referenz wird ignoriert: Es wird immer die AppID des Stores verwendet.
-- Das Passwort des Kontos (`Content`) wird zum Passwort; `UserName`, `Address`, `Port` und
-  `Database` füllen Benutzer, Host, Port und Datenbankname.
+- Das Passwort des Kontos (`Content`) wird zum Passwort; `UserName`, `Address`, `Port` und `Database` füllen Benutzer, Host, Port und Datenbankname.
 
 ---
 
 ## Anmeldedaten schreiben
 
-Ab 7.6.0 können Benutzer und Passwort von Anmeldedaten beim **Speichern** in CyberArk geschrieben werden (siehe [Anmeldedaten schreiben](./#writing-credentials)).
-Das CCP liest nur, daher schreibt AnsibleForms über die PVWA-REST-API, angemeldet mit eigenen Anmeldedaten.
+Ab 7.6.0 können Benutzer und Passwort von Anmeldedaten beim **Speichern** in CyberArk geschrieben werden (siehe [Anmeldedaten schreiben](./#writing-credentials)). Das CCP liest nur, daher schreibt AnsibleForms über die PVWA-REST-API, angemeldet mit eigenen Anmeldedaten.
 
 Schalten Sie **Schreiben erlauben** in den **Optionen** des Stores ein, und füllen Sie dann aus:
 

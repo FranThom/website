@@ -17,5 +17,4 @@ The Account view shows who you are signed in as and what determines your access:
 
 - **Username** and **Login type**: a local account, LDAP, Microsoft Entra ID or OpenID Connect.
 - **Groups**: the groups that come with your login, such as `local/admins` or `ldap/Domain Admins`.
-- **Roles**: the roles in `config.yaml` that match those groups and your user. They determine
-  which forms you see and which options you have.
+- **Roles**: the [roles](../repositories/roles.html) that match those groups and your user. They determine which forms you see and which options you have.

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 15ee9e7ed707905ec0b9c4004cd241952e1afcb9
+translated_from: 2afc79947b8f048419489d12a4fdcdc73ea3eea8
 ---
 
 # Dissenyador
@@ -21,14 +21,7 @@ Edita formularis, playbooks, inventaris i workflows al navegador
 
 Per als autors de formularis: les seccions del dissenyador, i què mostra cadascuna de les seves pestanyes.
 
-El dissenyador necessita l'[opció de rol](../config/roles.html#role-options) `showDesigner`. Edita un element alhora, un
-formulari, un playbook o un fitxer de workflow, amb les seves seccions al menú de l'esquerra. Cada tipus de fitxer també necessita la seva pròpia opció, totes
-activades per defecte: `allowPlaybookDesign` per als **Playbooks**, `allowWorkflowDesign` per als **Fluxos de treball**,
-`allowInventoryDesign` per als **Inventaris** i `allowVarsFileDesign` per als **Fitxers de variables**. Sense l'opció, la seva secció és
-de només lectura i el servidor es nega a desar, crear, treure o fer push dels seus fitxers; els formularis i els workflows encara els poden triar. Els
-**Formularis**, les **Categories** i les **Constants** necessiten `allowFormDesign` de la mateixa manera: sense aquesta opció són de només lectura, i el servidor
-es nega a desar-los, fer-ne pull o fer-ne push. Només edita una persona alhora: vegeu [El bloqueig del dissenyador](lock.html).
-Un rol també pot amagar els formularis, playbooks i workflows d'altres equips: vegeu [Dissenyadors limitats](#limited-designers).
+El dissenyador necessita l'[opció de rol](../repositories/roles.html#role-options) `showDesigner`. Edita un element alhora, un formulari, un playbook o un fitxer de workflow, amb les seves seccions al menú de l'esquerra. Cada tipus de fitxer també necessita la seva pròpia opció, totes activades per defecte: `allowPlaybookDesign` per als **Playbooks**, `allowWorkflowDesign` per als **Fluxos de treball**, `allowInventoryDesign` per als **Inventaris** i `allowVarsFileDesign` per als **Fitxers de variables**. Sense l'opció, la seva secció és de només lectura i el servidor es nega a desar, crear, treure o fer push dels seus fitxers; els formularis i els workflows encara els poden triar. Els **Formularis**, les **Categories** i les **Constants** necessiten `allowFormDesign` de la mateixa manera: sense aquesta opció són de només lectura, i el servidor es nega a desar-los, fer-ne pull o fer-ne push. Només edita una persona alhora: vegeu [El bloqueig del dissenyador](lock.html). Un rol també pot amagar els formularis, playbooks i workflows d'altres equips: vegeu [Dissenyadors limitats](#limited-designers).
 
 ---
 
@@ -45,7 +38,7 @@ Cada secció edita un tipus de fitxer, desat localment o en un [repositori](../r
 | **Playbooks** | Els playbooks que executen els formularis i els workflows: els del primer repositori de playbooks, i després cada altre en una carpeta amb el seu nom |
 | **Inventaris** | Els inventaris: `inventory.yaml`, `group_vars` i `host_vars` |
 | **Fluxos de treball** | Els fitxers de [workflow](../workflows/) |
-| **Entorns d'execució** | Els [entorns d'execució](../rte/images.html#build-it-in-the-designer) que construeix un builder, des de la 7.9.0 |
+| **Entorns d'execució** | Els [entorns d'execució](../rte/designer.html#build-it-in-the-designer) que construeix un builder, des de la 7.9.0 |
 
 Cada secció mostra els seus fitxers en un explorador de fitxers al costat del seu editor i obre el primer; una secció que encara no té fitxers ho indica.
 
@@ -62,12 +55,9 @@ Des de la 7.9.0 l'explorador de fitxers de cada secció funciona igual, amb els 
 | **Cerca** | La lupa obre un quadre que filtra els fitxers pel nom |
 | **Carpeta nova**, **Fitxer nou** | Una carpeta o un fitxer al camí que escriguis. A Formularis, Categories, Constants, Playbooks, Fitxers de variables i Fluxos de treball |
 
-El fitxer clicat és el que obre l'editor, i un fitxer se suprimeix amb la **×** vermella de la seva fila, després d'una pregunta que el nomena. Una
-carpeta es conserva un cop s'hi desa un fitxer. Els Inventaris llisten cada inventari amb els seus fitxers `group_vars` i `host_vars`, i els
-Entorns d'execució cada definició, amb **Nou entorn d'execució** a la capçalera.
+El fitxer clicat és el que obre l'editor, i un fitxer se suprimeix amb la **×** vermella de la seva fila, després d'una pregunta que el nomena. Una carpeta es conserva un cop s'hi desa un fitxer. Els Inventaris llisten cada inventari amb els seus fitxers `group_vars` i `host_vars`, i els Entorns d'execució cada definició, amb **Nou entorn d'execució** a la capçalera.
 
-El quadre de cerca de la línia del títol troba un text al YAML que està obert: marca tots els llocs on apareix. Funciona a la pestanya
-**YAML**, un cop tens el bloqueig del dissenyador.
+El quadre de cerca de la línia del títol troba un text al YAML que està obert: marca tots els llocs on apareix. Funciona a la pestanya **YAML**, un cop tens el bloqueig del dissenyador.
 
 ---
 
@@ -97,9 +87,7 @@ Quan el YAML no es pot llegir, les pestanyes Visual i Previsualització diuen pe
 
 ## La barra d'eines
 
-Des de la 7.9.0 totes les seccions tenen la mateixa barra d'eines: la mateixa acció té la mateixa icona, al mateix lloc, a totes les seccions.
-
-Un botó que té una secció sempre es mostra, i es posa en gris mentre no pot actuar, com **Push** abans que hi hagi res a enviar.
+Des de la 7.9.0 totes les seccions tenen la mateixa barra d'eines: la mateixa acció té la mateixa icona, al mateix lloc, a totes les seccions. Un botó que té una secció sempre es mostra, i es posa en gris mentre no pot actuar, com **Push** abans que hi hagi res a enviar.
 
 | Botó | Què fa |
 |---|---|
@@ -113,8 +101,7 @@ Un botó que té una secció sempre es mostra, i es posa en gris mentre no pot a
 | **Torna a carregar** | Un a cada secció. Formularis, Categories i Constants fan primer pull dels seus repositoris quan en tenen (**Carrega (repositori)**), si no es tornen a llegir; les altres seccions tornen a llegir els seus fitxers |
 | **Reverteix** | Torna al fitxer tal com es va desar per última vegada |
 
-La pestanya YAML afegeix els botons de l'editor de text a cada secció, també als Entorns d'execució: desfés, refés, retalla, copia, enganxa,
-format, cerca i substitueix, els canvis des de l'últim desat, i **Baixa el YAML**.
+La pestanya YAML afegeix els botons de l'editor de text a cada secció, també als Entorns d'execució: desfés, refés, retalla, copia, enganxa, format, cerca i substitueix, els canvis des de l'últim desat, i **Baixa el YAML**.
 
 ---
 
@@ -141,32 +128,21 @@ Des de la 7.9.0 cada secció pot tornar una versió anterior del que està obert
 | **Entorns d'execució** | L'historial de git del fitxer que conté la definició, cada versió amb l'entrada d'aquesta definició |
 | **Formularis**, **Categories**, **Constants** | Les còpies de seguretat de la configuració, com abans (només sense repositori de formularis, o amb la configuració a la base de dades) |
 
-**Restaura una versió anterior** llista les versions, la més nova primer. Una versió triada mostra en què difereix del text obert, sota
-**El que canvia Restaura**; **Restaura** la posa a l'editor, sense desar, de manera que **Desa** la conserva i **Reverteix** la descarta. Una versió del fitxer d'un
-entorn d'execució sense la seva entrada mostra tot el fitxer, i no es pot restaurar. Les instantànies locals es guarden en una
-carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Restaura una versió anterior** llista les versions, la més nova primer. Una versió triada mostra en què difereix del text obert, sota **El que canvia Restaura**; **Restaura** la posa a l'editor, sense desar, de manera que **Desa** la conserva i **Reverteix** la descarta. Una versió del fitxer d'un entorn d'execució sense la seva entrada mostra tot el fitxer, i no es pot restaurar. Les instantànies locals es guarden en una carpeta oculta de [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 
 ## Inventaris locals
 
-Des de la 7.9.0 **Inventari nou** crea l'inventari primer a la carpeta d'inventaris locals, de manera que no cal cap repositori per començar-ne un.
+Des de la 7.9.0 **Inventari nou** crea l'inventari primer a la carpeta d'inventaris locals, de manera que no cal cap repositori per començar-ne un. Primer demana el nom de l'inventari, comprovat mentre s'escriu: lletres, xifres, punts, guions i guions baixos, i que encara no hi hagi cap inventari amb aquest nom. L'inventari és llavors una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) amb el seu `inventory.yaml` i `group_vars/all.yaml`, i un formulari el nomena amb `inventory:` com qualsevol altre.
 
-Primer demana el nom de l'inventari, comprovat mentre s'escriu: lletres, xifres, punts, guions i guions baixos, i que encara no hi hagi cap inventari amb aquest
-nom. L'inventari és llavors una carpeta de [`INVENTORY_PATH`](../customization/paths.html#env_INVENTORY_PATH) amb el seu
-`inventory.yaml` i `group_vars/all.yaml`, i un formulari el nomena amb `inventory:` com qualsevol altre.
-
-El seu **Push**, en taronja un cop desat, el desa a git: cada repositori d'inventaris és un inventari, de manera que sempre va a un
-repositori nou. S'obre el diàleg **Nou** dels repositoris, amb el nom de l'inventari i l'ús **Inventaris** marcat; un cop
-clonat el repositori, l'inventari s'hi mou i se n'envia. Cal `allowInventoryDesign` i accés a
-**Configuració > Repositoris**.
+El seu **Push**, en taronja un cop desat, el desa a git: cada repositori d'inventaris és un inventari, de manera que sempre va a un repositori nou. S'obre el diàleg **Nou** dels repositoris, amb el nom de l'inventari i l'ús **Inventaris** marcat; un cop clonat el repositori, l'inventari s'hi mou i se n'envia. Cal `allowInventoryDesign` i accés a **Configuració > Repositoris**.
 
 ---
 
 ## Dissenyadors limitats
 
-Des de la 7.5.0 tres opcions de rol limiten quins formularis, playbooks i workflows mostra el dissenyador, perquè cada equip dissenyi els seus.
-Totes tres estan activades per defecte i sempre activades per als admins:
+Des de la 7.5.0 tres opcions de rol limiten quins formularis, playbooks i workflows mostra el dissenyador, perquè cada equip dissenyi els seus. Totes tres estan activades per defecte i sempre activades per als admins:
 
 | Opció | Desactivada, el dissenyador mostra només |
 |---|---|
@@ -174,23 +150,13 @@ Totes tres estan activades per defecte i sempre activades per als admins:
 | `designAllPlaybooks` (**Editar Tots els Playbooks**) | Els playbooks que executen els formularis de l'usuari, i els que cap formulari fa servir encara |
 | `designAllWorkflows` (**Editar Tots els Fluxos de treball**) | Els fitxers de workflow que executen els formularis de l'usuari, inclosos els imbricats, i els que cap formulari fa servir encara |
 
-Un formulari executa un playbook amb el seu `playbook`, els seus passos d'ansible i els workflows que executa, comptat amb el
-repositori que indica (`playbookRepository`, des de la 7.8.0, on `__self__` és aquell on és el formulari): `playbooks/site.yml` d'un repositori no és `site.yml` d'un altre.
-Vegeu [Un repositori amb l'estructura pròpia d'Ansible](../repositories/ansible-layout.html). El que un dissenyador limitat no pot fer:
+Un formulari executa un playbook amb el seu `playbook`, els seus passos d'ansible i els workflows que executa, comptat amb el repositori que indica (`playbookRepository`, des de la 7.8.0, on `__self__` és aquell on és el formulari): `playbooks/site.yml` d'un repositori no és `site.yml` d'un altre. Vegeu [Un repositori amb l'estructura pròpia d'Ansible](../repositories/ansible-layout.html). El que un dissenyador limitat no pot fer:
 
-- **Veure un fitxer amagat.** Mai no es llista ni s'anomena: obrir-ne un respon com un fitxer que no existeix, i un fitxer nou amb el seu nom
-  com un fitxer que ja existeix.
-- **Apuntar-hi.** Un formulari que anomena un formulari amagat com a subformulari no en mostra res, i es rebutja un formulari o un fitxer de
-  workflow que anomena un playbook o un workflow amagat.
-- **Canviar un subformulari compartit.** Un subformulari que també fa servir un formulari amagat és de només lectura, i un formulari desat ha
-  de conservar un dels rols de l'usuari.
-- **Tocar els formularis amagats d'un fitxer.** Un fitxer amb diversos formularis conserva els amagats tal com són en desar, i es rebutja
-  restaurar una còpia de seguretat dels formularis.
-- **Afegir codi que executa el servidor.** Un formulari desat no pot guanyar cap expressió ni cap consulta que executi el servidor, i la
-  previsualització d'un formulari encara no desat no executa cap expressió pròpia.
+- **Veure un fitxer amagat.** Mai no es llista ni s'anomena: obrir-ne un respon com un fitxer que no existeix, i un fitxer nou amb el seu nom com un fitxer que ja existeix.
+- **Apuntar-hi.** Un formulari que anomena un formulari amagat com a subformulari no en mostra res, i es rebutja un formulari o un fitxer de workflow que anomena un playbook o un workflow amagat.
+- **Canviar un subformulari compartit.** Un subformulari que també fa servir un formulari amagat és de només lectura, i un formulari desat ha de conservar un dels rols de l'usuari.
+- **Tocar els formularis amagats d'un fitxer.** Un fitxer amb diversos formularis conserva els amagats tal com són en desar, i es rebutja restaurar una còpia de seguretat dels formularis.
+- **Afegir codi que executa el servidor.** Un formulari desat no pot guanyar cap expressió ni cap consulta que executi el servidor, i la previsualització d'un formulari encara no desat no executa cap expressió pròpia.
 - **Llegir noms de fitxer a la sortida de git.** La sortida d'un pull o d'un push omet les línies que anomenen fitxers.
 
-`allowFormDesign`, `allowPlaybookDesign` i `allowWorkflowDesign` continuen decidint si els fitxers mostrats es poden canviar.
-Els inventaris, els fitxers de variables, les categories i les constants continuen visibles per a tot dissenyador. Un usuari amb només una part
-de la configuració veu només els seus propis formularis i fitxers de workflow a les pestanyes **Formularis** de les pàgines de configuració i a
-la pestanya **Usat per** d'una credencial.
+`allowFormDesign`, `allowPlaybookDesign` i `allowWorkflowDesign` continuen decidint si els fitxers mostrats es poden canviar. Els inventaris, els fitxers de variables, les categories i les constants continuen visibles per a tot dissenyador. Un usuari amb només una part de la configuració veu només els seus propis formularis i fitxers de workflow a les pestanyes **Formularis** de les pàgines de configuració i a la pestanya **Usat per** d'una credencial.

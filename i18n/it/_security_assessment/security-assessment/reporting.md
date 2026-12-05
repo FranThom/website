@@ -2,7 +2,7 @@
 layout: default
 title: Segnalare una vulnerabilità
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 0ca41296736e956670a0c3e5fbdc536141f44c3f
 ---
 
 # Segnalare una vulnerabilità
@@ -21,9 +21,7 @@ Come segnalare in privato un problema di sicurezza, e cosa succede dopo
 AnsibleForms custodisce credenziali e token di vault, quindi non segnalare mai un problema di sicurezza in una issue pubblica:
 
 1. Apri **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: un advisory privato visibile solo ai maintainer.
-2. Se quella pagina non è disponibile per te, apri una normale issue che dica soltanto che hai una segnalazione di sicurezza e chieda
-   un canale privato: nessun dettaglio, nessun modo per riprodurlo, nessun numero di versione. Un maintainer apre un advisory privato e
-   ti invita.
+2. Se quella pagina non è disponibile per te, apri una normale issue che dica soltanto che hai una segnalazione di sicurezza e chieda un canale privato: nessun dettaglio, nessun modo per riprodurlo, nessun numero di versione. Un maintainer apre un advisory privato e ti invita.
 
 La policy completa è il [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) del repository.
 
@@ -36,7 +34,7 @@ Più di queste informazioni contiene una segnalazione, più velocemente viene co
 * Cosa ottiene un attaccante: i dati di un altro utente, un playbook che non potrebbe eseguire, l'host, o diritti di amministratore.
 * La versione, e come è distribuita: Docker, Kubernetes, o installata in modo nativo.
 * Un modo per riprodurlo, o la richiesta che lo innesca.
-* Se richiede un utente autenticato, e con quali [opzioni di ruolo](../config/roles.html).
+* Se richiede un utente autenticato, e con quali [opzioni di ruolo](../repositories/roles.html).
 
 ---
 

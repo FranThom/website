@@ -2,13 +2,13 @@
 layout: default
 title: O que é o AnsibleForms
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: 7d3a45b87ecc1551d3f791a047eb14614947a3e2
 ---
 
 # O que é o AnsibleForms
 {: .no_toc }
 
-Formulários self-service à frente do Ansible e do AWX, e quando precisa deles
+Formulários self-service à frente do Ansible, AWX, Ascender, Semaphore, Rundeck…
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,11 +18,9 @@ Formulários self-service à frente do Ansible e do AWX, e quando precisa deles
 
 ## O que faz
 
-O AnsibleForms coloca um formulário web à frente de um playbook, de um workflow, ou de um template ou job no AWX, AAP, Ascender, Semaphore, Rundeck
-ou Jenkins, para que as pessoas possam executar automação sem a linha de comandos.
+O AnsibleForms coloca um formulário web à frente de um playbook, de um workflow, ou de um template ou job no AWX, AAP, Ascender, Semaphore, Rundeck ou Jenkins, para que as pessoas possam executar automação sem a linha de comandos.
 
-Um formulário recolhe os dados, verifica-os, transforma-os em extravars e lança a tarefa. Os dados de um formulário podem vir de bases de dados,
-APIs REST, ficheiros e outros campos, e cada lançamento fica registado no histórico de tarefas com a sua saída.
+Um formulário recolhe os dados, verifica-os, transforma-os em extravars e lança a tarefa. Os dados de um formulário podem vir de bases de dados, APIs REST, ficheiros e outros campos, e cada lançamento fica registado no histórico de tarefas com a sua saída.
 
 ---
 
@@ -38,7 +36,7 @@ As equipas usam o AnsibleForms para entregar a automação de rotina às pessoas
 
 ---
 
-## AnsibleForms ou surveys do AWX?
+## AnsibleForms ou surveys do AWX/Ascender/AAP?
 
 O AWX, o AAP e o Ascender têm surveys próprios. Qual se adequa depende do que as pessoas que lançam as tarefas precisam.
 
@@ -55,8 +53,7 @@ O **AnsibleForms** ajuda quando:
 * as tarefas precisam de pontos de aprovação, de agendamento ou de um workflow que encadeie playbooks, templates e aprovações a partir de um formulário
 * os utilizadores não devem ver o AWX de todo, ou também executa playbooks sem o AWX
 
-O AnsibleForms lança templates do AWX, AAP e Ascender, por isso os dois funcionam em conjunto: os formulários recolhem e moldam os dados, e
-o AWX continua a executar as tarefas.
+O AnsibleForms lança templates do AWX, AAP e Ascender, por isso os dois funcionam em conjunto: os formulários recolhem e moldam os dados, e o AWX continua a executar as tarefas.
 
 ---
 

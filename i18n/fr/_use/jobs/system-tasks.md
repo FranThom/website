@@ -3,7 +3,7 @@ layout: default
 title: Tâches système
 parent: Jobs
 nav_order: 7
-translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
+translated_from: 1131958f4beac4eb0f93abb51d84d8523fe4b4ca
 ---
 
 # Tâches système
@@ -28,7 +28,7 @@ Le serveur exécute ces tâches de lui-même, chacune selon un cron dans le fuse
 | Tâche | Exécution par défaut | Ce qu'elle fait |
 |---|---|---|
 | **Terminer les jobs abandonnés** | Toutes les heures | Termine les jobs qui ont tourné un jour sans sortie et qu'aucun runner n'a pris (voir [Jobs abandonnés](cleanup.html#abandoned-jobs)) |
-| **Libérer les nœuds arrêtés** | Toutes les minutes | Libère les jobs, les réservations et les runners tenus par les nœuds AnsibleForms et les RTE qui ont cessé de répondre |
+| **Libérer les nœuds arrêtés** | Toutes les minutes | Libère les jobs, les réservations et les runners tenus par les nœuds qui ont cessé de répondre : processus AnsibleForms ou runners |
 | **Interrompre les pauses expirées** | Toutes les 5 minutes | Arrête les jobs [en pause](pausing.html#the-pause-time-limit) depuis plus de `JOB_PAUSE_MAX_HOURS`, et supprime les points de reprise des playbooks terminés |
 | **Terminer les planifications échues** | Toutes les minutes | Désactive ou supprime les [planifications](schedules.html) arrivées à leur fin |
 | **Synchroniser les planifications** | Toutes les 5 minutes | Relit dans la base de données les planifications et les pulls de dépôts, au cas où un avis de changement aurait été manqué |
@@ -39,19 +39,17 @@ Le serveur exécute ces tâches de lui-même, chacune selon un cron dans le fuse
 | **Purger les jobs enregistrés** | Chaque jour à 04:00 | Supprime les jobs enregistrés dont l'échéance est passée ou inutilisés depuis `STORED_JOB_UNUSED_DAYS`, et oublie les nœuds partis depuis un jour |
 | **Réappliquer le config seed** | Toutes les minutes | Applique de nouveau le [config seed](../seed/reloading.html) quand son fichier a changé |
 
-Les paramètres de conservation sont décrits dans [Sauvegardes et conservation](../customization/retention.html), et les sauvegardes dans
-[Sauvegardes](../production/backups.html). La tâche **Réappliquer le config seed** est désactivée sans [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+Les paramètres de conservation sont décrits dans [Sauvegardes et conservation](../customization/retention.html), et les sauvegardes dans [Sauvegardes](../production/backups.html). La tâche **Réappliquer le config seed** est désactivée sans [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
 La durée maximale de pause, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), est de 24 heures par défaut ; à `0`, la tâche n'arrête aucun job.
 
-Ces tâches s'exécutent sur le nœud qui fait le travail de fond : le processus sans `AF_ROLE`, ou le `worker` qui détient le verrou du worker
-quand l'application est répartie sur plusieurs nœuds (voir [Mise à l'échelle](../production/scaling.html#roles)).
+Ces tâches s'exécutent sur le nœud qui fait le travail de fond : le processus sans `AF_ROLE`, ou le `worker` qui détient le verrou du worker quand l'application est répartie sur plusieurs nœuds (voir [Mise à l'échelle](../production/scaling.html#roles)).
 
 ---
 
 ## Les boucles du hub des runners
 
-Le hub des runners remet les jobs aux RTE, et trois boucles qui lui sont propres s'exécutent toutes les quelques secondes au lieu d'un cron :
+Le hub des runners remet les jobs aux runners AnsibleForms, et trois boucles qui lui sont propres s'exécutent toutes les quelques secondes au lieu d'un cron :
 
 | Boucle | Exécution par défaut | Ce qu'elle fait |
 |---|---|---|
@@ -59,16 +57,13 @@ Le hub des runners remet les jobs aux RTE, et trois boucles qui lui sont propres
 | **Appeler les runners entrants** | Toutes les 10 secondes | Appelle les runners [entrants](../rte/modes.html#inbound) que ce nœud peut tenir, de nouveau pour celui qui a perdu son socket |
 | **Purger les jobs runner périmés** | Toutes les 60 secondes | Libère ce que ce nœud gardait des jobs terminés sur un autre nœud |
 
-Les boucles s'exécutent sur chaque nœud qui exécute l'application web : avec plusieurs nœuds d'application, chacun a les siennes. Une minute, le
-plus petit pas d'un cron, est trop grossière pour elles : chacune s'exécute toutes les tant de secondes.
+Les boucles s'exécutent sur chaque nœud qui exécute l'application web : avec plusieurs nœuds d'application, chacun a les siennes. Une minute, le plus petit pas d'un cron, est trop grossière pour elles : chacune s'exécute toutes les tant de secondes.
 
 ---
 
 ## La liste Système
 
-La page [Jobs](./) liste les tâches sous **Futur**, comme **Système**, avec le nombre de tâches, pour les admins (option de rôle `showSettings`).
-
-La liste a une ligne par tâche et par boucle, et est relue toutes les minutes :
+La page [Jobs](./) liste les tâches sous **Futur**, comme **Système**, avec le nombre de tâches, pour les admins (option de rôle `showSettings`). La liste a une ligne par tâche et par boucle, et est relue toutes les minutes :
 
 | Colonne | Affiche |
 |---|---|
@@ -78,8 +73,7 @@ La liste a une ligne par tâche et par boucle, et est relue toutes les minutes :
 | **Prochaine exécution** | Quand elle s'exécute ensuite |
 | **Statut** | Comment s'est passée la dernière exécution : `success` ou `failed` |
 
-**Colonnes** propose aussi **Description**, ce que fait chaque tâche. Un clic sur une ligne ouvre la page de la tâche. Les tâches sont
-celles de l'application : elles ne peuvent être ni ajoutées ni supprimées.
+**Colonnes** propose aussi **Description**, ce que fait chaque tâche. Un clic sur une ligne ouvre la page de la tâche. Les tâches sont celles de l'application : elles ne peuvent être ni ajoutées ni supprimées.
 
 ---
 
@@ -93,19 +87,14 @@ La page d'une tâche a trois onglets, avec **Exécuter maintenant** et **Enregis
 | **Planification** | Quand elle s'exécute : un cron pour une tâche, un **Intervalle** en secondes pour une boucle |
 | **Exécutions** | Chaque exécution enregistrée, la plus récente en premier |
 
-**Paramètre appliqué** nomme la variable et sa valeur, par exemple `JOB_RETENTION_DAYS` 90, avec **À modifier dans les Paramètres** pour ouvrir
-l'onglet de paramètres qui la modifie. Une tâche sans un tel paramètre affiche un tiret.
+**Paramètre appliqué** nomme la variable et sa valeur, par exemple `JOB_RETENTION_DAYS` 90, avec **À modifier dans les Paramètres** pour ouvrir l'onglet de paramètres qui la modifie. Une tâche sans un tel paramètre affiche un tiret.
 
 ### L'onglet Planification
 {: .no_toc }
 
-Le cron d'une tâche se modifie dans le même éditeur que celui d'une planification : préréglages, l'expression en mots et les trois prochaines
-exécutions, dans le fuseau horaire du serveur. Il prend 5 champs (minute, heure, jour, mois et jour de la semaine) et doit se répéter. Une boucle
-prend un nombre entier de secondes, dans ses bornes, que la ligne sous le champ indique.
+Le cron d'une tâche se modifie dans le même éditeur que celui d'une planification : préréglages, l'expression en mots et les trois prochaines exécutions, dans le fuseau horaire du serveur. Il prend 5 champs (minute, heure, jour, mois et jour de la semaine) et doit se répéter. Une boucle prend un nombre entier de secondes, dans ses bornes, que la ligne sous le champ indique.
 
-**Enregistrer** écrit la valeur dans le fichier de paramètres géré, comme le font les pages de paramètres, et l'applique aussitôt sur chaque nœud,
-sans redémarrage. Une valeur définie dans l'environnement du processus, ou toute valeur avec [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`,
-s'affiche en lecture seule, avec la ligne *Défini par la variable d'environnement* et son nom.
+**Enregistrer** écrit la valeur dans le fichier de paramètres géré, comme le font les pages de paramètres, et l'applique aussitôt sur chaque nœud, sans redémarrage. Une valeur définie dans l'environnement du processus, ou toute valeur avec [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, s'affiche en lecture seule, avec la ligne *Défini par la variable d'environnement* et son nom.
 
 ### L'onglet Exécutions
 {: .no_toc }
@@ -131,12 +120,9 @@ Une boucle s'exécute bien trop souvent pour une ligne par passage. Son onglet *
 ### Exécuter maintenant
 {: .no_toc }
 
-**Exécuter maintenant** exécute la tâche tout de suite, sur le nœud qui exécute les tâches, et enregistre l'exécution avec votre nom. Le bouton est
-désactivé tant qu'une exécution de la tâche est en cours, et pour une tâche **Désactivée**. Une longue exécution, comme la sauvegarde nocturne,
-continue après la réponse de la page.
+**Exécuter maintenant** exécute la tâche tout de suite, sur le nœud qui exécute les tâches, et enregistre l'exécution avec votre nom. Le bouton est désactivé tant qu'une exécution de la tâche est en cours, et pour une tâche **Désactivée**. Une longue exécution, comme la sauvegarde nocturne, continue après la réponse de la page.
 
-L'**Exécuter maintenant** d'une boucle exécute un passage sur le nœud qui sert la page, et il est refusé là où le hub des runners ne tourne pas. Chaque
-**Exécuter maintenant** est écrit dans le journal d'audit comme `system.task.run`.
+L'**Exécuter maintenant** d'une boucle exécute un passage sur le nœud qui sert la page, et il est refusé là où le hub des runners ne tourne pas. Chaque **Exécuter maintenant** est écrit dans le journal d'audit comme `system.task.run`.
 
 ---
 
@@ -166,9 +152,7 @@ Une valeur qui n'est pas un cron valide, ou des secondes hors bornes, définie �
 ### CONFIG_SEED_RELOAD_SECONDS
 {: .no_toc }
 
-Avant la 7.8.0, le config seed était vérifié toutes les [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS).
-Cette variable est obsolète depuis la 7.8.0, au profit de `CONFIG_SEED_RELOAD_CRON`, et sera supprimée dans la 8.0. Tant que
-`CONFIG_SEED_RELOAD_CRON` n'est pas défini, elle est encore lue comme un cron, avec un avertissement dans le journal au démarrage :
+Avant la 7.8.0, le config seed était vérifié toutes les [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS). Cette variable est obsolète depuis la 7.8.0, au profit de `CONFIG_SEED_RELOAD_CRON`, et sera supprimée dans la 8.0. Tant que `CONFIG_SEED_RELOAD_CRON` n'est pas défini, elle est encore lue comme un cron, avec un avertissement dans le journal au démarrage :
 
 | `CONFIG_SEED_RELOAD_SECONDS` | Lue comme |
 |---|---|
@@ -178,5 +162,4 @@ Cette variable est obsolète depuis la 7.8.0, au profit de `CONFIG_SEED_RELOAD_C
 | `0` | Le rechargement est désactivé |
 | Tout autre nombre | Le plus proche de ceux-ci, ce que le journal indique |
 
-L'onglet **Planification** de la tâche affiche ce cron avec la ligne *De CONFIG_SEED_RELOAD_SECONDS, obsolète ; un cron enregistré ici la
-remplace.* **Enregistrer** écrit `CONFIG_SEED_RELOAD_CRON`, qui l'emporte dès lors sur l'ancienne variable.
+L'onglet **Planification** de la tâche affiche ce cron avec la ligne *De CONFIG_SEED_RELOAD_SECONDS, obsolète ; un cron enregistré ici la remplace.* **Enregistrer** écrit `CONFIG_SEED_RELOAD_CRON`, qui l'emporte dès lors sur l'ancienne variable.

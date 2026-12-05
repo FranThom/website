@@ -3,7 +3,7 @@ layout: default
 title: 远程表达式
 parent: 表达式
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # 远程表达式
@@ -20,8 +20,7 @@ translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
 以下示例使用字段属性 `runLocal: false` （默认）运行。  
 它们在服务器端求值。
 
-由于在服务器上执行代码存在安全风险，表达式会经过清理，并且只能使用
-AnsibleForms 自带的函数以及[您自己添加的函数](#your-own-functions)。  
+由于在服务器上执行代码存在安全风险，表达式会经过清理，并且只能使用AnsibleForms 自带的函数以及[您自己添加的函数](#your-own-functions)。  
 服务器端表达式用于从文件、REST API 和 SSH 命令等数据源获取信息。
 
 {: .important }
@@ -93,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## 列出目录中的文件
 
-列出 AnsibleForms 服务器上某个目录中的文件，可选择递归并进行筛选：
+列出 控制器上某个目录中的文件，可选择递归并进行筛选：
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-页面的获取受 [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) 和
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) 约束，与 REST 函数相同。但与它们不同的是，它忽略
-`REST_IGNORE_CERTS` 和 `REST_TIMEOUT_SECONDS` ：它始终校验证书，最多等待 30 秒。
+页面的获取受 [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) 和 [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) 约束，与 REST 函数相同。但与它们不同的是，它忽略 `REST_IGNORE_CERTS` 和 `REST_TIMEOUT_SECONDS` ：它始终校验证书，最多等待 30 秒。
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-在服务器上，当第一个参数不是数组时， `fn.fnGetNumberedName` 会报错失败。而本地表达式
-（不带 `fn.` ）则返回默认值。
+在服务器上，当第一个参数不是数组时， `fn.fnGetNumberedName` 会报错失败。而本地表达式（不带 `fn.` ）则返回默认值。
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-同样， `jq.custom.definitions` 存放您自己的 jq 定义。服务器运行的每个 jq 查询前面都会加上这些定义，
-因此每个函数的 [jq 查询](jq.html)都可以使用它们。
+同样， `jq.custom.definitions` 存放您自己的 jq 定义。服务器运行的每个 jq 查询前面都会加上这些定义，因此每个函数的 [jq 查询](jq.html)都可以使用它们。
 
 在容器中，把这两个文件映射覆盖镜像中的同名文件，然后重启；服务器启动时会读取它们：
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> 每当表达式调用自定义函数时，它都会在服务器进程内以该进程的权限运行。
-> [清理器](index.html#security-concerns)只检查表达式是否只调用了 `fn.` 和 `fnc.` 函数；至于
-> 函数如何处理其参数，则由您负责。
+> 每当表达式调用自定义函数时，它都会在服务器进程内以该进程的权限运行。 [清理器](index.html#security-concerns)只检查表达式是否只调用了 `fn.` 和 `fnc.` 函数；至于函数如何处理其参数，则由您负责。

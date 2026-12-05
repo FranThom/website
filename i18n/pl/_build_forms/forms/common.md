@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Wspólne właściwości
-parent: Formularze
+parent: "Typy formularzy"
 nav_order: 1
-translated_from: ce05875209a1cab9ae70d0168723f3aa615e6635
+translated_from: 90e55ac72a709df82ae5568f5134874effdcda17
 ---
 
 # Wspólne właściwości formularzy
@@ -14,8 +14,7 @@ Właściwości wspólne dla wszystkich typów formularzy
 
 ---
 
-Te właściwości dotyczą **wszystkich typów formularzy**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`,
-`workflow`, `multistep` (przestarzały) i `subform`.
+Te właściwości dotyczą **wszystkich typów formularzy**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `workflow`, `multistep` (przestarzały) i `subform`.
 
 Wszystkie pozostałe właściwości zależą od typu i są opisane na stronie odpowiedniego typu formularza.
 

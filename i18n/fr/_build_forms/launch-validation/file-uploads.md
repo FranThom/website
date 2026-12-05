@@ -3,7 +3,7 @@ layout: default
 title: Envois de fichiers
 parent: Validation au lancement
 nav_order: 4
-translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
+translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
 ---
 
 # Envois de fichiers
@@ -17,8 +17,7 @@ Comment les champs fichier sont validés
 
 ---
 
-Un champ fichier ne fait jamais confiance à ce que la requête de lancement dit d'un fichier. La validation au lancement vérifie le fichier lui-même, sur le
-disque du serveur.
+Un champ fichier ne fait jamais confiance à ce que la requête de lancement dit d'un fichier. La validation au lancement vérifie le fichier lui-même, sur le disque du serveur.
 
 ---
 
@@ -59,5 +58,4 @@ Les règles d'un champ fichier sont vérifiées sur l'envoi réel, avec des tail
     description: Upload a .bin firmware image
 ```
 
-`minSize` et `maxSize` comparent la taille réelle du fichier, et `regex` son nom. Indépendamment de tout formulaire,
-`UPLOAD_MAX_GB` plafonne la taille d'un envoi (10 Go par défaut).
+`minSize` et `maxSize` comparent la taille réelle du fichier, et `regex` son nom. Indépendamment de tout formulaire, `UPLOAD_MAX_GB` plafonne la taille d'un envoi (10 Go par défaut).

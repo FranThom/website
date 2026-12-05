@@ -3,7 +3,7 @@ layout: default
 title: Aggiungere un repository
 parent: Repository Git
 nav_order: 1
-translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
+translated_from: 1a9675b7d6f448fc564170d122cedda1da002d71
 ---
 
 # Aggiungere un repository
@@ -19,21 +19,18 @@ La pagina Repository, ogni campo di un repository, e come dichiararne uno nel co
 
 ## La pagina Repository
 
-I repository si gestiscono in **Impostazioni > Connessioni > Repository**, che richiede l'[opzione di ruolo](../config/roles.html#role-options) `showSettings` o, dalla 7.3.0,
-`showConnectionsSettings`. Alcune modifiche sono riservate a un amministratore, vedi [sotto](#who-may-change-a-repository).
+I repository si gestiscono in **Impostazioni > Connessioni > Repository**, che richiede l'[opzione di ruolo](../repositories/roles.html#role-options) `showSettings` o, dalla 7.3.0, `showConnectionsSettings`. Alcune modifiche sono riservate a un amministratore, vedi [sotto](#who-may-change-a-repository).
 
 ![Repository](../assets/screenshots/git.jpg)
 
-L'elenco mostra **Abilitato** (dalla 7.9.0), **Nome**, **Branch**, **Head** (l'hash breve del commit su cui è fatto il checkout), **Descrizione**,
-**Pull** e **Push**. La scheda **Dettagli** di un repository mostra gli stessi badge Pull e Push sopra il suo head:
+L'elenco mostra **Abilitato** (dalla 7.9.0), **Nome**, **Branch**, **Head** (l'hash breve del commit su cui è fatto il checkout), **Descrizione**, **Pull** e **Push**. La scheda **Dettagli** di un repository mostra gli stessi badge Pull e Push sopra il suo head:
 
 | Colonna | Cosa dice |
 |---|---|
 | **Pull** | L'ultimo clone, pull o reset: **In esecuzione** mentre git lavora, poi **Riuscito** o **Fallito**; un trattino prima del primo |
 | **Push** | **Fallito** quando l'ultimo push non è riuscito; **Modifiche in sospeso** quando le modifiche salvate qui, dal designer, non sono ancora state inviate al remoto; **Riuscito** quando non c'è nulla in attesa; un trattino prima del primo push |
 
-**Riuscito** nella colonna Push significa solo che non c'è nulla in attesa di push: il remoto potrebbe comunque contenere commit più recenti che un
-pull porta dentro. Il menu di ogni riga contiene queste azioni:
+**Riuscito** nella colonna Push significa solo che non c'è nulla in attesa di push: il remoto potrebbe comunque contenere commit più recenti che un pull porta dentro. Il menu di ogni riga contiene queste azioni:
 
 | Azione | Cosa fa |
 |---|---|
@@ -47,18 +44,15 @@ pull porta dentro. Il menu di ogni riga contiene queste azioni:
 | **Mostra output dell'ultimo push** | Mostra l'output di git dell'ultimo push, con la password mascherata |
 | **Elimina** | Rimuove il record e la sua copia di lavoro sotto `REPO_PATH`; riservato a un amministratore |
 
-**Pull di tutti**, sopra l'elenco, fa il pull di tutti i repository in una volta, esclusi quelli disattivati. Dalla 7.9.0 ogni riga ha una casella di controllo: le
-righe spuntate vengono eliminate insieme, tranne un repository che contiene oggetti dell'app, il cui elimina pone la propria domanda dalla sua riga.
+**Pull di tutti**, sopra l'elenco, fa il pull di tutti i repository in una volta, esclusi quelli disattivati. Dalla 7.9.0 ogni riga ha una casella di controllo: le righe spuntate vengono eliminate insieme, tranne un repository che contiene oggetti dell'app, il cui elimina pone la propria domanda dalla sua riga.
 
-Su un repository gira una sola operazione git alla volta. Una seconda viene rifiutata con
-`Repository '<name>' not found or already running, try again later`.
+Su un repository gira una sola operazione git alla volta. Una seconda viene rifiutata con `Repository '<name>' not found or already running, try again later`.
 
 ---
 
 ## Aggiungere un repository
 
-Fai clic su **Aggiungi repository**: un wizard chiede i campi in quattro passi (**Repository**, **Credenziali**, **Utilizzo**, **Pianificazione
-del pull**), e AnsibleForms avvia il clone in background appena salvi.
+Fai clic su **Aggiungi repository**: un wizard chiede i campi in quattro passi (**Repository**, **Credenziali**, **Utilizzo**, **Pianificazione del pull**), e AnsibleForms avvia il clone in background appena salvi.
 
 ![Modifica repository](../assets/screenshots/git-edit.jpg)
 
@@ -76,17 +70,13 @@ del pull**), e AnsibleForms avvia il clone in background appena salvi.
 | **Pull all'avvio dell'app** | no | Clona il repository, o ne fa il pull, ogni volta che AnsibleForms si avvia |
 | **Abilitato** | no | Dalla 7.9.0, in fondo ai **Dettagli** della sua pagina, attivo per impostazione predefinita: vedi [Disattivare un repository](#turning-a-repository-off) |
 
-Rinominare un repository sposta la sua copia di lavoro nella nuova cartella e sposta con essa la sua pianificazione del pull. Un repository di
-prima della 7 che ha ancora un proprio utente lo segnala nella sua scheda **Credenziali**: scegli una credenziale per sostituirlo.
+Rinominare un repository sposta la sua copia di lavoro nella nuova cartella e sposta con essa la sua pianificazione del pull. Un repository di prima della 7 che ha ancora un proprio utente lo segnala nella sua scheda **Credenziali**: scegli una credenziale per sostituirlo.
 
 ---
 
 ## Una cartella come radice
 
-Dalla 7.10.0 un repository può leggere una delle sue cartelle come se fosse l'intero repository: il suo campo **Cartella** (`path` nel seed).
-
-Così più istanze condividono un repository di configurazione e un branch, ognuna leggendo la propria cartella. Per esempio un'istanza
-di dev e una di prod, ognuna con il proprio runner, le proprie credenziali, il proprio provider SSO, la propria etichetta e le proprie pianificazioni:
+Dalla 7.10.0 un repository può leggere una delle sue cartelle come se fosse l'intero repository: il suo campo **Cartella** (`path` nel seed). Così più istanze condividono un repository di configurazione e un branch, ognuna leggendo la propria cartella. Per esempio un'istanza di dev e una di prod, ognuna con il proprio runner, le proprie credenziali, il proprio provider SSO, la propria etichetta e le proprie pianificazioni:
 
 ```
 dev/
@@ -105,8 +95,7 @@ prod/
   schedules/patching.yaml         # controller_schedules: the recurring jobs
 ```
 
-Il repository dell'istanza di dev ha la cartella `dev`, quello dell'istanza di prod `prod`. Una promozione è allora una semplice pull
-request che copia una modifica da `dev/` a `prod/`, senza un branch per ambiente. Con una cartella:
+Il repository dell'istanza di dev ha la cartella `dev`, quello dell'istanza di prod `prod`. Una promozione è allora una semplice pull request che copia una modifica da `dev/` a `prod/`, senza un branch per ambiente. Con una cartella:
 
 | Cosa | Come funziona |
 |---|---|
@@ -117,8 +106,7 @@ request che copia una modifica da `dev/` a `prod/`, senza un branch per ambiente
 | **Cartella mancante** | Il pull di un branch senza la cartella fallisce, dicendolo nel suo output; non si legge nulla e gli oggetti che contiene restano come sono |
 | **Cambiarla** | Rilegge il repository dalla nuova cartella, come una reimpostazione: un oggetto che la nuova cartella dà viene ripreso, uno che le manca viene scollegato e tenuto nell'app. Rifiutato finché il repository ha modifiche non ancora inviate |
 
-La cartella è relativa al repository: `dev` o `envs/prod`, lettere, cifre, punti, trattini e trattini bassi, senza `/` iniziale, `..`,
-`//` né cartelle nascoste. Un `/` finale viene tolto. Come l'**URI** e il **Branch**, la cambia solo un admin.
+La cartella è relativa al repository: `dev` o `envs/prod`, lettere, cifre, punti, trattini e trattini bassi, senza `/` iniziale, `..`, `//` né cartelle nascoste. Un `/` finale viene tolto. Come l'**URI** e il **Branch**, la cambia solo un admin.
 
 La cartella deve già esistere nel branch: l'app non la crea, quindi fatene prima il commit in git.
 
@@ -126,19 +114,13 @@ La cartella deve già esistere nel branch: l'app non la crea, quindi fatene prim
 
 ## Disattivare un repository
 
-Dalla 7.9.0 un repository disattivato conserva le sue impostazioni e la sua copia di lavoro, ma l'app non ne fa il pull né lo legge.
+Dalla 7.9.0 un repository disattivato conserva le sue impostazioni e la sua copia di lavoro, ma l'app non ne fa il pull né lo legge. Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo alla scheda **Dettagli**, scritto da **Salva**. Finché è disattivato:
 
-Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo alla scheda **Dettagli**, scritto da
-**Salva**. Finché è disattivato:
-
-- non ne viene fatto il pull: non secondo la sua pianificazione, non all'avvio, non con **Pull di tutti**, e un **Pull**, **Push** o **Reimposta** su di
-  esso viene rifiutato con `The repository '<name>' is disabled`;
-- non si legge nulla da esso: i suoi moduli, playbook, inventari, workflow, ruoli, categorie, costanti, ambienti di esecuzione e gli
-  oggetti dei suoi tipi di utilizzo sono esclusi, come se non ci fosse;
+- non ne viene fatto il pull: non secondo la sua pianificazione, non all'avvio, non con **Pull di tutti**, e un **Pull**, **Push** o **Reimposta** su di esso viene rifiutato con `The repository '<name>' is disabled`;
+- non si legge nulla da esso: i suoi moduli, playbook, inventari, workflow, ruoli, categorie, costanti, ambienti di esecuzione e gli oggetti dei suoi tipi di utilizzo sono esclusi, come se non ci fosse;
 - non vi si salva nulla: un salvataggio del Designer o di un oggetto che contiene viene rifiutato, dicendolo.
 
-Riattivato, ne viene fatto subito il pull in background, o il clone se non è mai stato clonato. Un repository aggiunto disattivato non viene clonato
-finché non viene attivato.
+Riattivato, ne viene fatto subito il pull in background, o il clone se non è mai stato clonato. Un repository aggiunto disattivato non viene clonato finché non viene attivato.
 
 ---
 
@@ -150,8 +132,7 @@ Il contenuto di un repository diventa ciò che AnsibleForms carica ed esegue, qu
 - cambiarne l'**URI**, il **Branch** o, dalla 7.10.0, la **Cartella**;
 - spuntare o togliere la spunta a uno qualsiasi dei suoi tipi di utilizzo.
 
-Può comunque cambiarne la descrizione, la pianificazione del pull e la credenziale, e farne il pull, il push o il reset. Una credenziale usata da un runner,
-una connessione o un metodo di accesso non può essere scelta da lui; il rifiuto la nomina, e non dice nulla di ciò che contiene.
+Può comunque cambiarne la descrizione, la pianificazione del pull e la credenziale, e farne il pull, il push o il reset. Una credenziale usata da un runner, una connessione o un metodo di accesso non può essere scelta da lui; il rifiuto la nomina, e non dice nulla di ciò che contiene.
 
 ---
 
@@ -175,13 +156,9 @@ repositories:
       cron: "*/15 * * * *"
 ```
 
-I campi sono quelli della pagina, compresi `credential` (una credenziale del seed o dell'app), `rebase_on_start` (**Pull all'avvio
-dell'app**) e `cron` (la pianificazione del pull); `user` e `password` sono ancora accettati al posto di una credenziale. Un
-repository del seed è in sola lettura nell'interfaccia, e viene clonato di nuovo all'avvio quando manca la sua copia di lavoro; vedi
-[Oggetti gestiti](../seed/managed-objects.html).
+I campi sono quelli della pagina, compresi `credential` (una credenziale del seed o dell'app), `rebase_on_start` (**Pull all'avvio dell'app**) e `cron` (la pianificazione del pull); `user` e `password` sono ancora accettati al posto di una credenziale. Un repository del seed è in sola lettura nell'interfaccia, e viene clonato di nuovo all'avvio quando manca la sua copia di lavoro; vedi [Oggetti gestiti](../seed/managed-objects.html).
 
-Dalla 7.10.0 `path` è la **Cartella**. Con una cartella, il seed è tutto ciò che un'istanza tiene fuori dal repository. L'istanza di
-prod dell'esempio sopra dichiara:
+Dalla 7.10.0 `path` è la **Cartella**. Con una cartella, il seed è tutto ciò che un'istanza tiene fuori dal repository. L'istanza di prod dell'esempio sopra dichiara:
 
 ```yaml
 repositories:
@@ -202,6 +179,4 @@ repositories:
       cron: "*/5 * * * *"
 ```
 
-Un repository con `enabled: false` è disattivato, e la voce `controller_repositories:` di un repository lo scrive quando è disattivato.
-Ogni tipo di utilizzo è un flag `use_for_<type>`, come `use_for_credentials`. Dalla 7.8.0 `use_for_config` è un alias deprecato di
-`use_for_roles`, `use_for_categories` e `use_for_constants`, ancora letto con un avviso e rimosso nella 8.0.
+Un repository con `enabled: false` è disattivato, e la voce `controller_repositories:` di un repository lo scrive quando è disattivato. Ogni tipo di utilizzo è un flag `use_for_<type>`, come `use_for_credentials`. Dalla 7.8.0 `use_for_config` è un alias deprecato di `use_for_roles`, `use_for_categories` e `use_for_constants`, ancora letto con un avviso e rimosso nella 8.0.

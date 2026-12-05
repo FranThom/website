@@ -16,8 +16,7 @@ How file fields are validated
 
 ---
 
-A file field never trusts what the launch request says about a file. Launch validation checks the file itself, on the
-server's disk.
+A file field never trusts what the launch request says about a file. Launch validation checks the file itself, on the server's disk.
 
 ---
 
@@ -58,5 +57,4 @@ The rules of a file field are checked against the real upload, with sizes in byt
     description: Upload a .bin firmware image
 ```
 
-`minSize` and `maxSize` compare the file's real size, and `regex` its file name. Independently of any form,
-`UPLOAD_MAX_GB` caps the size of a single upload (10 GB by default).
+`minSize` and `maxSize` compare the file's real size, and `regex` its file name. Independently of any form, `UPLOAD_MAX_GB` caps the size of a single upload (10 GB by default).

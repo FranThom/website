@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
+translated_from: 132dcc0a641567551257171dbc8b5f85965dafb5
 ---
 
 # Bases de données
@@ -35,8 +35,7 @@ Pour les administrateurs : nommez les bases de données qu'interrogent vos formu
 
 ## Fonctionnement
 
-Depuis la 7.5.0, une **base de données** est une connexion à part entière, ajoutée dans **Connexions > Bases de données**, entre **Coffres de secrets** et **Runners**.
-Elle comporte trois éléments :
+Depuis la 7.5.0, une **base de données** est une connexion à part entière, ajoutée dans **Connexions > Bases de données**, entre **Coffres de secrets** et **Runners**. Elle comporte trois éléments :
 
 | Champ | Ce que c'est |
 |---|---|
@@ -44,9 +43,7 @@ Elle comporte trois éléments :
 | Description | À quoi elle sert |
 | Identifiant | L'identifiant de [Connexions > Identifiants](credentials.html), de type **Base de données**, avec lequel elle se connecte |
 
-L'identifiant conserve tout ce qui concerne la connexion, comme avant : le type de base de données (MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB),
-l'hôte et le port, le nom de la base, TLS, et l'utilisateur et le mot de passe, conservés chiffrés ou lus depuis un [coffre de secrets](secret-stores/).
-Une base de données n'a ni adresse ni secret propres, si bien qu'une base de données et un runner choisissent leur identifiant de la même façon.
+L'identifiant conserve tout ce qui concerne la connexion, comme avant : le type de base de données (MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB), l'hôte et le port, le nom de la base, TLS, et l'utilisateur et le mot de passe, conservés chiffrés ou lus depuis un [coffre de secrets](secret-stores/). Une base de données n'a ni adresse ni secret propres, si bien qu'une base de données et un runner choisissent leur identifiant de la même façon.
 
 Un champ interroge une base de données en la nommant dans `dbConfig` :
 
@@ -57,8 +54,7 @@ Un champ interroge une base de données en la nommant dans `dbConfig` :
   query: select name from cmdb.city
 ```
 
-Un nom qui n'est pas une base de données est cherché comme un identifiant de type base de données, comme avant la 7.5.0, si bien que les
-anciens formulaires fonctionnent toujours sans changement (voir [Les bases de données dans les formulaires](databases/in-forms.html)).
+Un nom qui n'est pas une base de données est cherché comme un identifiant de type base de données, comme avant la 7.5.0, si bien que les anciens formulaires fonctionnent toujours sans changement (voir [Les bases de données dans les formulaires](databases/in-forms.html)).
 
 ---
 
@@ -66,10 +62,7 @@ anciens formulaires fonctionnent toujours sans changement (voir [Les bases de do
 
 Depuis la 7.9.0, une base de données a un interrupteur **Activé**, activé par défaut : désactivée, elle est conservée telle quelle, mais aucun formulaire ne l'interroge.
 
-Désactivez-la avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin de son onglet **Détails**, écrit par
-**Enregistrer**. Tant qu'elle est désactivée, un champ dont le `dbConfig` la nomme échoue, avec `The database '<name>' is disabled`, de même que son
-**Tester la connexion**. Un identifiant du même nom n'est pas pris à sa place. Le [seed de configuration](seed/) et les entrées
-`controller_databases:` d'un dépôt acceptent `enabled: false` pour une base désactivée.
+Désactivez-la avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin de son onglet **Détails**, écrit par **Enregistrer**. Tant qu'elle est désactivée, un champ dont le `dbConfig` la nomme échoue, avec `The database '<name>' is disabled`, de même que son **Tester la connexion**. Un identifiant du même nom n'est pas pris à sa place. Le [seed de configuration](seed/) et les entrées `controller_databases:` d'un dépôt acceptent `enabled: false` pour une base désactivée.
 
 ---
 
@@ -77,12 +70,9 @@ Désactivez-la avec **Désactiver** dans le menu de sa ligne, à l'instant, ou a
 
 La mise à jour remplit **Connexions > Bases de données** une seule fois, si bien que vos formulaires fonctionnent toujours sans aucun changement.
 
-Elle crée une base de données pour chaque identifiant de type base de données, avec le nom et la description de l'identifiant, qui se connecte
-avec cet identifiant. Un formulaire dont le `dbConfig` nomme l'identifiant trouve désormais la base de données du même nom, qui se connecte avec
-le même identifiant : le résultat est le même. Les identifiants conservent tous leurs champs.
+Elle crée une base de données pour chaque identifiant de type base de données, avec le nom et la description de l'identifiant, qui se connecte avec cet identifiant. Un formulaire dont le `dbConfig` nomme l'identifiant trouve désormais la base de données du même nom, qui se connecte avec le même identifiant : le résultat est le même. Les identifiants conservent tous leurs champs.
 
-La mise à jour ne s'exécute qu'une fois : une base de données supprimée ensuite n'est pas recréée, et un identifiant de base de données ajouté
-plus tard ne reçoit aucune base de données tant que vous n'en ajoutez pas une.
+La mise à jour ne s'exécute qu'une fois : une base de données supprimée ensuite n'est pas recréée, et un identifiant de base de données ajouté plus tard ne reçoit aucune base de données tant que vous n'en ajoutez pas une.
 
 ---
 
@@ -90,8 +80,7 @@ plus tard ne reçoit aucune base de données tant que vous n'en ajoutez pas une.
 
 Un identifiant avec lequel se connecte une base de données est utilisé, comme celui avec lequel un runner se connecte.
 
-Il ne peut être ni supprimé ni renommé tant qu'une base de données le nomme, et l'onglet **Utilisé par** de sa page liste les bases de données (voir
-[Identifiants utilisés](credentials.html#credentials-in-use)). Supprimer une base de données laisse son identifiant tel quel.
+Il ne peut être ni supprimé ni renommé tant qu'une base de données le nomme, et l'onglet **Utilisé par** de sa page liste les bases de données (voir [Identifiants utilisés](credentials.html#credentials-in-use)). Supprimer une base de données laisse son identifiant tel quel.
 
 ---
 
@@ -99,11 +88,7 @@ Il ne peut être ni supprimé ni renommé tant qu'une base de données le nomme,
 
 Les bases de données suivent les options de rôle des identifiants qu'elles nomment.
 
-La liste, la page d'une base de données et son API nécessitent l'option de rôle `showSettings` ou `showConnectionsSettings`, comme les identifiants.
-Seul un admin peut faire se connecter une base de données avec un identifiant que seul un admin peut nommer, comme un identifiant qui lit son mot
-de passe depuis un coffre de secrets (voir [Qui peut modifier un identifiant](credentials.html#who-may-change-a-credential)) : les formulaires qui
-l'interrogent se connecteraient avec cet identifiant, et **Tester la connexion** enverrait son secret à son serveur. Un autre utilisateur peut
-enregistrer à nouveau une base de données avec l'identifiant qu'elle nomme déjà.
+La liste, la page d'une base de données et son API nécessitent l'option de rôle `showSettings` ou `showConnectionsSettings`, comme les identifiants. Seul un admin peut faire se connecter une base de données avec un identifiant que seul un admin peut nommer, comme un identifiant qui lit son mot de passe depuis un coffre de secrets (voir [Qui peut modifier un identifiant](credentials.html#who-may-change-a-credential)) : les formulaires qui l'interrogent se connecteraient avec cet identifiant, et **Tester la connexion** enverrait son secret à son serveur. Un autre utilisateur peut enregistrer à nouveau une base de données avec l'identifiant qu'elle nomme déjà.
 
 Une base de données déclarée dans le [seed de configuration](seed/) est en lecture seule sur sa page : modifiez-la plutôt dans le fichier seed.
 
@@ -113,8 +98,7 @@ Une base de données déclarée dans le [seed de configuration](seed/) est en le
 
 Un seed déclare ses bases de données dans une section `databases:`, après les identifiants qu'elles nomment.
 
-Chaque élément a un `name`, un `credential` de type base de données et, facultativement, une `description`. L'identifiant peut venir de la
-section `credentials` du même seed ou être un identifiant créé dans l'application :
+Chaque élément a un `name`, un `credential` de type base de données et, facultativement, une `description`. L'identifiant peut venir de la section `credentials` du même seed ou être un identifiant créé dans l'application :
 
 ```yaml
 credentials:

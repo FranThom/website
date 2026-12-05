@@ -21,14 +21,9 @@ A credential's page shows the steps of its dialog as tabs, plus what uses it:
 | Store | Database or Secret store, and the store and reference. Not for CyberArk nor HashiCorp Vault. |
 | Used by | Everything that names this credential: secret stores, notification channels, repositories, LDAP directories, SSO providers, runners, [databases](../databases.html) (from 7.5.0), [registries](../registries.html) (from 7.9.0), the chat assistant, forms and the designer's workflows. A row opens it. |
 
-The password is typed in the **Login** tab, and is never shown again once saved: left empty, the stored one stays. The same goes
-for a CyberArk credential's client key, and from 7.6.0 for an SSH credential's private key and passphrase.
+The password is typed in the **Login** tab, and is never shown again once saved: left empty, the stored one stays. The same goes for a CyberArk credential's client key, and from 7.6.0 for an SSH credential's private key and passphrase.
 
-From 7.6.0 that holds only while the sign-in choice stays the same. Changed (an SSH **Private key** to **Password** and back, an
-SMTP **No login** to **Login**, an Entra ID **Certificate** to **Secret** and back, a **Token** to a **Password** and back), nothing
-stored fits it: the new secret it needs is required, and **Save** asks for it. An SSH credential changed to **Password** drops its
-stored private key and passphrase on **Save**, as the tab says under the choice. With **Write to a key** on the **Store** tab, only
-the choices with a password are offered, see [How a credential signs in](types.html#how-a-credential-signs-in).
+From 7.6.0 that holds only while the sign-in choice stays the same. Changed (an SSH **Private key** to **Password** and back, an SMTP **No login** to **Login**, an Entra ID **Certificate** to **Secret** and back, a **Token** to a **Password** and back), nothing stored fits it: the new secret it needs is required, and **Save** asks for it. An SSH credential changed to **Password** drops its stored private key and passphrase on **Save**, as the tab says under the choice. With **Write to a key** on the **Store** tab, only the choices with a password are offered, see [How a credential signs in](types.html#how-a-credential-signs-in).
 
 Top right are **Test connection** (database credentials only), **Delete** and **Save**.
 

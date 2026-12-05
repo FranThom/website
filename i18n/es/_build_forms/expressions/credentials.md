@@ -3,7 +3,7 @@ layout: default
 title: Credenciales
 parent: Expresiones
 nav_order: 4
-translated_from: e599378365aae2598c5e3ec20f8808b995863764
+translated_from: a200b151122a935be2e1df9ebf60f8e669f92102
 ---
 
 # Credenciales
@@ -30,25 +30,20 @@ Desde la 7.6.0 una credencial Usuario y contraseña o API también puede llevar 
 
 #### Limitado por rol
 
-Cuando uno de los roles del usuario incluye `credentials` en `config.yaml`, `fn.fnCredentials` solo devuelve una credencial que ese rol
-permita: los patrones del rol se comparan con el nombre de la credencial encontrada (por nombre, expresión regular o alternativa),
-y cualquier otra se rechaza. Los roles sin la lista no la limitan, y un administrador nunca está limitado.
+Cuando uno de los [roles](../repositories/roles.html#role-fields) del usuario incluye `credentials`, `fn.fnCredentials` solo devuelve una credencial que ese rol permita: los patrones del rol se comparan con el nombre de la credencial encontrada (por nombre, expresión regular o alternativa), y cualquier otra se rechaza. Los roles sin la lista no la limitan, y un administrador nunca está limitado.
 
 #### Credenciales de un almacén de secretos
 
-Una credencial que indica un [almacén de secretos](../secret-stores) obtiene su `user` y su `password`
-de ese almacén en tiempo de ejecución. `fn.fnCredentials('myapp')` sigue funcionando sin cambios.
+Una credencial que indica un [almacén de secretos](../secret-stores) obtiene su `user` y su `password` de ese almacén en tiempo de ejecución. `fn.fnCredentials('myapp')` sigue funcionando sin cambios.
 
-Un secreto también se puede leer sin una fila de credencial, allí donde se acepte un nombre de credencial
-(incluidos `fnRestBasic`, `fnRestJwtSecure` y las sustituciones de cabeceras de `fnRestAdvanced`):
+Un secreto también se puede leer sin una fila de credencial, allí donde se acepte un nombre de credencial (incluidos `fnRestBasic`, `fnRestJwtSecure` y las sustituciones de cabeceras de `fnRestAdvanced`):
 
 ```javascript
 fn.fnCredentials('secret:vault:secret/ontap')   // secret:<store>:<reference>
 fn.fnCredentials('vault:secret/ontap')          // the store named `vault`
 ```
 
-Las claves del secreto se asignan como se describe en [Nombres de clave](../secret-stores#key-names).
-Un secreto con otra forma se transforma con una expresión `jq` como tercer argumento:
+Las claves del secreto se asignan como se describe en [Nombres de clave](../secret-stores#key-names). Un secreto con otra forma se transforma con una expresión `jq` como tercer argumento:
 
 ```javascript
 // secret: { "creds": { "u": "admin", "p": "Netapp12" } }

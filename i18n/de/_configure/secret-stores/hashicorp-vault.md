@@ -3,7 +3,7 @@ layout: default
 title: HashiCorp Vault
 parent: Secret Stores
 nav_order: 1
-translated_from: 1134189481b234cb2b18edbabd74427e37d2f43c
+translated_from: a50a6b9ec3736013b63a88cdc8523555c39c6d98
 ---
 
 # HashiCorp Vault
@@ -28,8 +28,7 @@ Zusätzlich zu den [Feldern, die jeder Store hat](./#adding-a-store), hat ein Ha
 | KV-Version | `2` (Standard) oder `1`. |
 | Standard-Mount | Wird für eine Referenz ohne Schrägstrich verwendet, z. B. wird `myapp` zu `secret/data/myapp`. |
 
-Die Secret-Referenz ist der Pfad, z. B. `secret/myapp/prod`. Bei KV v2 wird das Segment `/data/`
-eingefügt, wenn Sie es weglassen.
+Die Secret-Referenz ist der Pfad, z. B. `secret/myapp/prod`. Bei KV v2 wird das Segment `/data/` eingefügt, wenn Sie es weglassen.
 
 ---
 
@@ -44,8 +43,7 @@ Schalten Sie **Schreiben erlauben** in den **Optionen** des Stores ein, und lege
 | Schreiben erlauben | Erlaubt Anmeldedaten, beim **Speichern** Benutzer und Passwort in diesen Store zu schreiben. Standardmäßig aus. |
 | Schreibpräfix | Der Pfad, an oder unter dem Anmeldedaten geschrieben werden, z. B. `secret/ansibleforms`. Ein Mount allein, z. B. `secret`, erlaubt den ganzen Mount. Bei eingeschaltetem Schreiben erforderlich. |
 
-Das Secret wird als `username` und `password` geschrieben, in KV v2 oder v1, wie die **KV-Version** des Stores es angibt. Das Token braucht die
-Fähigkeiten read, create und update unterhalb des Präfixes; read prüft, ob dort schon ein Secret liegt. Für KV v2 und das Präfix `secret/ansibleforms`:
+Das Secret wird als `username` und `password` geschrieben, in KV v2 oder v1, wie die **KV-Version** des Stores es angibt. Das Token braucht die Fähigkeiten read, create und update unterhalb des Präfixes; read prüft, ob dort schon ein Secret liegt. Für KV v2 und das Präfix `secret/ansibleforms`:
 
 ```hcl
 path "secret/data/ansibleforms/*" {
@@ -59,9 +57,7 @@ Der Pfad einer Engine für dynamische Secrets, z. B. `database/creds/readonly`, 
 
 ## Dynamische Datenbank-Anmeldedaten
 
-Eine Referenz der Form `<mount>/creds/<role>`, z. B. `database/creds/readonly`, liest aus einer
-Engine für dynamische Secrets wie der Datenbank-Engine von Vault. Vault erstellt dann bei jedem Lesen ein neues
-Datenbankkonto, gültig für die Dauer des Leases.
+Eine Referenz der Form `<mount>/creds/<role>`, z. B. `database/creds/readonly`, liest aus einer Engine für dynamische Secrets wie der Datenbank-Engine von Vault. Vault erstellt dann bei jedem Lesen ein neues Datenbankkonto, gültig für die Dauer des Leases.
 
 - Ein Konto wird für 80 % seines Leases wiederverwendet, nicht für die Cache-Zeit; mit Cache `0` liest jede Abfrage ein neues.
 - Vault gibt nur Benutzer und Passwort zurück: Tragen Sie den Rest der Verbindung in die Anmeldedaten-Zeile ein.

@@ -3,7 +3,7 @@ layout: default
 title: "Strona poświadczenia"
 parent: Poświadczenia
 nav_order: 3
-translated_from: 131e4170dbd8383291c1d849a7659eab851ae162
+translated_from: 7e251c0b3ab677a0041bf7d12978a9a6d8c3634a
 ---
 
 # Strona poświadczenia
@@ -22,14 +22,9 @@ Strona poświadczenia pokazuje kroki jego okna jako karty, a do tego to, co go u
 | Magazyn | Baza danych lub Magazyn sekretów oraz magazyn i odwołanie. Nie dotyczy CyberArk ani HashiCorp Vault. |
 | Używane przez | Wszystko, co wskazuje to poświadczenie: magazyny sekretów, kanały powiadomień, repozytoria, katalogi LDAP, dostawcy SSO, runnery, [bazy danych](../databases.html) (od wersji 7.5.0), [rejestry](../registries.html) (od 7.9.0), asystent czatu, formularze i workflowy projektanta. Wiersz je otwiera. |
 
-Hasło wpisuje się na karcie **Logowanie** i po zapisaniu nigdy nie jest już pokazywane: pozostawione puste, zapisane hasło zostaje. To samo
-dotyczy klucza klienta poświadczenia CyberArk, a od wersji 7.6.0 klucza prywatnego i hasła klucza poświadczenia SSH.
+Hasło wpisuje się na karcie **Logowanie** i po zapisaniu nigdy nie jest już pokazywane: pozostawione puste, zapisane hasło zostaje. To samo dotyczy klucza klienta poświadczenia CyberArk, a od wersji 7.6.0 klucza prywatnego i hasła klucza poświadczenia SSH.
 
-Od wersji 7.6.0 obowiązuje to tylko, dopóki wybór logowania się nie zmienia. Po zmianie (**Klucz prywatny** SSH na **Hasło** i z powrotem,
-**Bez logowania** SMTP na **Logowanie**, **Certyfikat** Entra ID na **Sekret** i z powrotem, **Token** na **Hasło** i z powrotem) nic
-zapisanego do niego nie pasuje: nowy potrzebny sekret jest wymagany, a **Zapisz** o niego prosi. Poświadczenie SSH zmienione na **Hasło**
-usuwa przy **Zapisz** zapisany klucz prywatny i jego hasło, jak mówi karta pod wyborem. Przy **Zapisz w kluczu** na karcie **Magazyn**
-oferowane są tylko wybory z hasłem, zobacz [Jak poświadczenie się loguje](types.html#how-a-credential-signs-in).
+Od wersji 7.6.0 obowiązuje to tylko, dopóki wybór logowania się nie zmienia. Po zmianie (**Klucz prywatny** SSH na **Hasło** i z powrotem, **Bez logowania** SMTP na **Logowanie**, **Certyfikat** Entra ID na **Sekret** i z powrotem, **Token** na **Hasło** i z powrotem) nic zapisanego do niego nie pasuje: nowy potrzebny sekret jest wymagany, a **Zapisz** o niego prosi. Poświadczenie SSH zmienione na **Hasło** usuwa przy **Zapisz** zapisany klucz prywatny i jego hasło, jak mówi karta pod wyborem. Przy **Zapisz w kluczu** na karcie **Magazyn** oferowane są tylko wybory z hasłem, zobacz [Jak poświadczenie się loguje](types.html#how-a-credential-signs-in).
 
 W prawym górnym rogu są **Testuj połączenie** (tylko poświadczenia bazy danych), **Usuń** i **Zapisz**.
 

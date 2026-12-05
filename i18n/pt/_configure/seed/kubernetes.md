@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Config seed
 nav_order: 4
-translated_from: d0af2f85ca01d9d785f4333aafd1ca0ae9f2ef9d
+translated_from: e5b669440abc5d4e1bec69c5f05cb5e09e817cc6
 ---
 
 # Kubernetes
@@ -75,16 +75,8 @@ spec:
 ```
 
 {: .note }
-> **Um pod, com `AF_ROLE` por definir.** Este pod corre a aplicação web e o worker num só processo. Os agendamentos, a cópia de segurança
-> noturna e o resto do trabalho em segundo plano só correm no processo que detém o bloqueio do worker na base de dados, o bloqueio do designer
-> é uma tabela da base de dados, e os playbooks correm num RTE, não neste pod. Mantenha mesmo assim `replicas: 1` com a estratégia
-> `Recreate`: numa atualização, o pod novo espera que o worker atualize o esquema, e o pod antigo mantém o
-> bloqueio do worker até parar. Para correr vários nós web, divida-os em nós `AF_ROLE=app` e um worker, como descreve
-> [Escalabilidade](../production/scaling.html).
+> **Um pod, com `AF_ROLE` por definir.** Este pod corre a aplicação web e o worker num só processo. Os agendamentos, a cópia de segurança noturna e o resto do trabalho em segundo plano só correm no processo que detém o bloqueio do worker na base de dados, o bloqueio do designer é uma tabela da base de dados, e os playbooks correm num [runner](../rte/runner/), não neste pod. Mantenha mesmo assim `replicas: 1` com a estratégia `Recreate`: numa atualização, o pod novo espera que o worker atualize o esquema, e o pod antigo mantém o bloqueio do worker até parar. Para correr vários nós web, divida-os em nós `AF_ROLE=controller` e um worker, como descreve [Escalabilidade](../production/scaling.html).
 
-`ENCRYPTION_SECRET` tem de estar definida antes de qualquer credencial ser introduzida. Quando as credenciais vêm
-do seed, a base de dados passa na prática a ser uma cache, por isso rodá-la significa voltar a aplicar o
-seed em vez de voltar a introduzir tudo à mão.
+`ENCRYPTION_SECRET` tem de estar definida antes de qualquer credencial ser introduzida. Quando as credenciais vêm do seed, a base de dados passa na prática a ser uma cache, por isso rodá-la significa voltar a aplicar o seed em vez de voltar a introduzir tudo à mão.
 
-As duas sondas não precisam de início de sessão. Com um [`BASE_URL`](../customization/server.html#env_BASE_URL), os seus caminhos começam por ele, e
-[Monitorização](../production/monitoring.html) descreve o que cada uma verifica.
+As duas sondas não precisam de início de sessão. Com um [`BASE_URL`](../customization/server.html#env_BASE_URL), os seus caminhos começam por ele, e [Monitorização](../production/monitoring.html) descreve o que cada uma verifica.

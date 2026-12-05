@@ -50,8 +50,7 @@ The response holds the new job's ID:
 { "id": 42 }
 ```
 
-To run the job in verbose mode, add `"__verbose__": true` to the extravars. It needs the `allowVerboseMode` role option,
-or the launch answers `403`.
+To run the job in verbose mode, add `"__verbose__": true` to the extravars. It needs the `allowVerboseMode` role option, or the launch answers `403`.
 
 ---
 
@@ -71,8 +70,7 @@ The answer describes the stored upload:
   "destination": "<UPLOAD_PATH>", "filename": "3f9c...", "path": "<UPLOAD_PATH>/3f9c...", "size": 1048576 }
 ```
 
-Pass it unchanged in the launch's `files`, under the name of the file field: `"files": { "firmware": { ... } }`. The server
-checks it against its own disk (see [File uploads](../launch-validation/file-uploads.html)).
+Pass it unchanged in the launch's `files`, under the name of the file field: `"files": { "firmware": { ... } }`. The server checks it against its own disk (see [File uploads](../launch-validation/file-uploads.html)).
 
 ---
 
@@ -84,8 +82,7 @@ Read the job by its ID:
 curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 ```
 
-The job holds its `status`, its `extravars` (also as `payload`, the same object), its `subjobs` and its `output`. The
-output is HTML with the colors of the job page; add `?text=true` for plain text, which suits a script or a log:
+The job holds its `status`, its `extravars` (also as `payload`, the same object), its `subjobs` and its `output`. The output is HTML with the colors of the job page; add `?text=true` for plain text, which suits a script or a log:
 
 ```bash
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
@@ -135,9 +132,7 @@ A record of the job list holds `paused_at`, `paused_seconds` and `ran_before_pau
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-A user sees their own jobs and the jobs that wait for an approval one of their roles may give. An admin, or a role with the
-`showAllJobLogs` or `manageAllJobs` option, sees every job. A record holds the job's summary (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); read
-the job itself for its extravars and output.
+A user sees their own jobs and the jobs that wait for an approval one of their roles may give. An admin, or a role with the `showAllJobLogs` or `manageAllJobs` option, sees every job. A record holds the job's summary (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); read the job itself for its extravars and output.
 
 `GET /api/v2/job/approvals` answers with a number: how many jobs wait for an approval the user may give.
 
@@ -150,7 +145,7 @@ These endpoints read more of one job:
 | Call | What it returns |
 |---|---|
 | `GET /api/v2/job/{id}/rawformdata` | The field values the job was launched with, as the form held them. The same permissions as a relaunch apply: your own job (or every job for an admin or a role with `manageAllJobs`), a form that allows relaunch, and the `allowJobRelaunch` role option. |
-| `GET /api/v2/job/{id}/events` | A playbook job's structured events (from 7.3.0, for a playbook on an RTE of 7.3.0 or later): each play, task, host result and the recap, with their `order`, `type`, `play`, `task`, `host`, `duration` and `time` |
+| `GET /api/v2/job/{id}/events` | A playbook job's structured events (from 7.3.0, for a playbook on an AnsibleForms runner of 7.3.0 or later): each play, task, host result and the recap, with their `order`, `type`, `play`, `task`, `host`, `duration` and `time` |
 | `GET /api/v2/job/{id}/events/{order}` | One of those events with its whole `result`, as the **Task result** dialog shows it; `400` when `order` is not a whole number, `404` when the job has no such event |
 | `GET /api/v2/job/{id}/node/{nodeId}` | One node of a workflow job: `{ "node", "job", "extravars", "artifacts" }`, where `job` is the ID of the node's own job, or `null` when the node did not run. |
 | `GET /api/v2/job/{id}/relaunch-options` | From 7.7.0, what a relaunch can be besides the full one: `{ "failedHosts", "fromFailedNode" }` (see below); `403` for a user who may not relaunch the job |
@@ -178,8 +173,7 @@ Abort, approve, reject and delete answer with a message, and a relaunch also wit
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Add `?verbose=true` to a relaunch to run the new job in verbose mode, with the `allowVerboseMode` role option. A job that
-is in the wrong state for the action, for example an abort of a job that already ended, answers `409`.
+Add `?verbose=true` to a relaunch to run the new job in verbose mode, with the `allowVerboseMode` role option. A job that is in the wrong state for the action, for example an abort of a job that already ended, answers `409`.
 
 ### Relaunch part of a job
 
@@ -196,8 +190,7 @@ Either flag goes with or without `values`. A re-run on the failed hosts also ans
 { "message": "Job 44 re-runs the 2 failed host(s)", "id": 44, "failedHosts": ["web07", "web19"] }
 ```
 
-A job without failed hosts to re-run, or one that cannot be relaunched from its failed node, answers `400` with the reason. Both flags
-together answer `400` too.
+A job without failed hosts to re-run, or one that cannot be relaunched from its failed node, answers `400` with the reason. Both flags together answer `400` too.
 
 To know beforehand which flag a job accepts, `GET /api/v2/job/{id}/relaunch-options` answers as the job page reads it:
 
@@ -205,9 +198,7 @@ To know beforehand which flag a job accepts, `GET /api/v2/job/{id}/relaunch-opti
 { "failedHosts": ["web07", "web19"], "fromFailedNode": false }
 ```
 
-`failedHosts` is `null` when the job offers no re-run on its failed hosts, also when it failed on every host, and `fromFailedNode` is
-`true` for a failed workflow job that can run again from its failed node. `GET /api/v2/job/{id}` holds the same answer as
-`relaunchOptions` for a job that has ended, `null` for a user who may not relaunch it.
+`failedHosts` is `null` when the job offers no re-run on its failed hosts, also when it failed on every host, and `fromFailedNode` is `true` for a failed workflow job that can run again from its failed node. `GET /api/v2/job/{id}` holds the same answer as `relaunchOptions` for a job that has ended, `null` for a user who may not relaunch it.
 
 ### Pause and resume
 
@@ -218,8 +209,7 @@ curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Beare
 curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
 ```
 
-A pause answers once it is asked: the job finishes its task (a playbook) or its running nodes (a workflow), then its `status`
-reads `paused`. A resume sent before then takes the pause back, and its answer says so with `withdrawn`:
+A pause answers once it is asked: the job finishes its task (a playbook) or its running nodes (a workflow), then its `status` reads `paused`. A resume sent before then takes the pause back, and its answer says so with `withdrawn`:
 
 ```json
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
@@ -236,5 +226,4 @@ They refuse with these answers:
 | `409` on a pause | The job cannot pause, is not running, or a pause or an abort is asked already |
 | `409` on a resume | The job is not paused, or cannot go on: the message says why, and only an abort is left |
 
-Only a playbook on an AnsibleForms runner and a workflow job of its own can pause. A job of AWX, AAP, Ascender, Semaphore, Rundeck
-or Jenkins, a multistep and a workflow nested in another answer `409`: abort them instead.
+Only a playbook on an AnsibleForms runner and a workflow job of its own can pause. A job of AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins, a multistep and a workflow nested in another answer `409`: abort them instead.

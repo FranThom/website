@@ -3,7 +3,7 @@ layout: default
 title: Ogólne
 parent: Zastrzeżenie
 nav_order: 1
-translated_from: 5545e95acf978130082fcb459c917894e7a5286a
+translated_from: ab7bc6d869dd3c2ee188d3ffa9e5e4173f6be133
 ---
 
 # Ogólne
@@ -50,9 +50,6 @@ Wszystkie trzy są wymagane. Wersja włączona do tej pory pozostaje tą, któr�
 
 ## Włączanie wersji
 
-**Włącz** w menu wiersza albo przełącznik **Włączona** na stronie wersji czyni tę wersję tą, którą akceptują użytkownicy, i wyłącza
-pozostałe.
+**Włącz** w menu wiersza albo przełącznik **Włączona** na stronie wersji czyni tę wersję tą, którą akceptują użytkownicy, i wyłącza pozostałe.
 
-Użytkownicy, którzy już zaakceptowali tę wersję, nie są pytani ponownie, więc wcześniejszą wersję można włączyć ponownie bez pytania wszystkich.
-**Wyłącz** na włączonej wersji wyłącza zastrzeżenie, dopóki jakaś wersja nie zostanie ponownie włączona; wersje i akceptacje zostają.
-Usunięcie wersji usuwa też jej akceptacje, a usunięcie włączonej wyłącza zastrzeżenie.
+Użytkownicy, którzy już zaakceptowali tę wersję, nie są pytani ponownie, więc wcześniejszą wersję można włączyć ponownie bez pytania wszystkich. **Wyłącz** na włączonej wersji wyłącza zastrzeżenie, dopóki jakaś wersja nie zostanie ponownie włączona; wersje i akceptacje zostają. Usunięcie wersji usuwa też jej akceptacje, a usunięcie włączonej wyłącza zastrzeżenie.

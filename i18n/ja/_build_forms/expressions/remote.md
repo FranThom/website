@@ -3,7 +3,7 @@ layout: default
 title: リモート式
 parent: 式
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # リモート式
@@ -20,8 +20,7 @@ translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
 次の例は、フィールドのプロパティ `runLocal: false` (既定) で実行されます。  
 サーバー側で評価されます。
 
-サーバーでコードを評価することはセキュリティ上のリスクになるため、式はサニタイズされ、AnsibleForms に付属する関数と
-[自分で追加した関数](#your-own-functions) に制限されます。  
+サーバーでコードを評価することはセキュリティ上のリスクになるため、式はサニタイズされ、AnsibleForms に付属する関数と [自分で追加した関数](#your-own-functions) に制限されます。  
 サーバー側の式は、ファイル、REST API、SSH コマンドなどのデータソースから情報を取得するためのものです。
 
 {: .important }
@@ -93,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## ディレクトリ内のファイルを一覧表示する
 
-AnsibleForms サーバー上のディレクトリのファイルを一覧表示します。必要に応じて再帰的に、絞り込んで表示できます。
+コントローラー上のディレクトリのファイルを一覧表示します。必要に応じて再帰的に、絞り込んで表示できます。
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-ページは REST 関数と同じく、 [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) と
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) の制約のもとで取得されます。REST 関数とは異なり、
-`REST_IGNORE_CERTS` と `REST_TIMEOUT_SECONDS` は無視され、常に証明書をチェックし、最大 30 秒待ちます。
+ページは REST 関数と同じく、 [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) と [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS) の制約のもとで取得されます。REST 関数とは異なり、 `REST_IGNORE_CERTS` と `REST_TIMEOUT_SECONDS` は無視され、常に証明書をチェックし、最大 30 秒待ちます。
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-サーバーでは、最初の引数が配列でない場合、 `fn.fnGetNumberedName` はエラーで失敗します。ローカル式
-( `fn.` なし) の場合は、代わりに既定値を返します。
+サーバーでは、最初の引数が配列でない場合、 `fn.fnGetNumberedName` はエラーで失敗します。ローカル式( `fn.` なし) の場合は、代わりに既定値を返します。
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-同じように、 `jq.custom.definitions` には独自の jq の定義を置きます。これらはサーバーが実行するすべての jq クエリの先頭に
-追加されるため、どの関数の [jq クエリ](jq.html) からも使えます。
+同じように、 `jq.custom.definitions` には独自の jq の定義を置きます。これらはサーバーが実行するすべての jq クエリの先頭に追加されるため、どの関数の [jq クエリ](jq.html) からも使えます。
 
 コンテナーでは、両方のファイルをイメージ内のファイルの上にマップして再起動します。これらはサーバーの起動時に読み込まれます。
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> カスタム関数は、式から呼び出されるたびに、サーバープロセスの中でその権限で実行されます。
-> [サニタイザー](index.html#security-concerns) は、式が `fn.` と `fnc.` の関数だけを呼び出していることをチェックしますが、
-> 関数が引数をどう扱うかはお客様次第です。
+> カスタム関数は、式から呼び出されるたびに、サーバープロセスの中でその権限で実行されます。 [サニタイザー](index.html#security-concerns) は、式が `fn.` と `fnc.` の関数だけを呼び出していることをチェックしますが、関数が引数をどう扱うかはお客様次第です。

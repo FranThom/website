@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
+translated_from: 226fdb40f75153172a129a32001366a25c5e1a5a
 ---
 
 # Secret Stores
@@ -25,16 +25,12 @@ Für Administratoren: Binden Sie einen Secret Manager an, und lassen Sie Anmelde
 
 ## Funktionsweise
 
-Ein **Secret Store** ist eine Verbindung zu einem Secret Manager, angelegt unter
-**Verbindungen > Secret Stores**. **Anmeldedaten** können dann einen Store und eine Stelle darin nennen
-(die *Secret-Referenz*). Wenn ein Formular, ein Playbook oder ein Ausdruck diese Anmeldedaten verwendet:
+Ein **Secret Store** ist eine Verbindung zu einem Secret Manager, angelegt unter **Verbindungen > Secret Stores**. **Anmeldedaten** können dann einen Store und eine Stelle darin nennen (die *Secret-Referenz*). Wenn ein Formular, ein Playbook oder ein Ausdruck diese Anmeldedaten verwendet:
 
 - werden **Benutzer** und **Passwort** jedes Mal aus dem Store gelesen (innerhalb der Cache-Zeit des Stores);
-- bleiben **Host**, **Port** und **Datenbank** die der Anmeldedaten-Zeile. Lässt die Zeile
-  eines davon leer und das Secret enthält es, wird der Wert aus dem Secret verwendet.
+- bleiben **Host**, **Port** und **Datenbank** die der Anmeldedaten-Zeile. Lässt die Zeile eines davon leer und das Secret enthält es, wird der Wert aus dem Secret verwendet.
 
-Formulare verweisen weiterhin über den Namen auf die Anmeldedaten, daher ändert das Verschieben eines Passworts in einen Store
-nichts an Ihren Formularen.
+Formulare verweisen weiterhin über den Namen auf die Anmeldedaten, daher ändert das Verschieben eines Passworts in einen Store nichts an Ihren Formularen.
 
 | Store-Typ | Status |
 |---|---|
@@ -59,11 +55,9 @@ Ab 7.3.0 kann nur ein Admin einen Store hinzufügen, ändern oder löschen, da s
 | Zusätzliche Optionen (JSON) | Typspezifische Optionen als JSON-Objekt. |
 | Aktiviert | Ab 7.9.0, standardmäßig an: Ausgeschaltet wird der Store nichts gefragt, siehe [Einen Store ausschalten](#turning-a-store-off). |
 
-Bis 7.2.0 waren Adresse, Token und TLS-Einstellungen Felder des Stores. Das Upgrade auf 7.3.0 verschiebt sie in seine
-Anmeldedaten namens `<store>-token` (oder `<store>-appid` bei CyberArk), siehe [Adressen in Anmeldedaten](../credentials/types.html#addresses-in-credentials).
+Bis 7.2.0 waren Adresse, Token und TLS-Einstellungen Felder des Stores. Das Upgrade auf 7.3.0 verschiebt sie in seine Anmeldedaten namens `<store>-token` (oder `<store>-appid` bei CyberArk), siehe [Adressen in Anmeldedaten](../credentials/types.html#addresses-in-credentials).
 
-**Verbindung testen** prüft den Zugriff, ohne ein Secret zu lesen. Die Seite **Status** prüft jeden Store und warnt 7 Tage
-bevor ein Vault-Token abläuft.
+**Verbindung testen** prüft den Zugriff, ohne ein Secret zu lesen. Die Seite **Status** prüft jeden Store und warnt 7 Tage bevor ein Vault-Token abläuft.
 
 Jeder Secret Manager hat eine eigene Seite:
 
@@ -78,10 +72,7 @@ Jeder Secret Manager hat eine eigene Seite:
 
 Ab 7.9.0 bleibt ein ausgeschalteter Store mit seinen Einstellungen erhalten, wird aber nichts gefragt, bis er wieder eingeschaltet wird.
 
-Schalten Sie ihn mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Schalter **Aktiviert** am Ende der **Details** seiner Seite, der erst mit
-**Speichern** geschrieben wird. Solange er aus ist, lösen sich die darin gehaltenen Anmeldedaten nicht auf: Jede Verwendung wird abgelehnt mit der Meldung
-`The secret store '<name>' is disabled`, ebenso sein **Verbindung testen**. Der [Config-Seed](../seed/) und die Einträge
-`controller_secret_stores:` eines Repositorys nehmen `enabled: false` für einen ausgeschalteten Store.
+Schalten Sie ihn mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Schalter **Aktiviert** am Ende der **Details** seiner Seite, der erst mit **Speichern** geschrieben wird. Solange er aus ist, lösen sich die darin gehaltenen Anmeldedaten nicht auf: Jede Verwendung wird abgelehnt mit der Meldung `The secret store '<name>' is disabled`, ebenso sein **Verbindung testen**. Der [Config-Seed](../seed/) und die Einträge `controller_secret_stores:` eines Repositorys nehmen `enabled: false` für einen ausgeschalteten Store.
 
 ---
 
@@ -89,13 +80,11 @@ Schalten Sie ihn mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Sc
 
 ### In Anmeldedaten
 
-Wählen Sie unter **Verbindungen > Anmeldedaten** im Schritt **Speicher** der Anmeldedaten **Secret Store** und **Auf einen Schlüssel verweisen**,
-wählen Sie dann den **Secret Store** und füllen Sie die **Referenz** aus. Benutzer und Passwort werden dann aus dem Store gelesen, nicht eingegeben.
+Wählen Sie unter **Verbindungen > Anmeldedaten** im Schritt **Speicher** der Anmeldedaten **Secret Store** und **Auf einen Schlüssel verweisen**, wählen Sie dann den **Secret Store** und füllen Sie die **Referenz** aus. Benutzer und Passwort werden dann aus dem Store gelesen, nicht eingegeben.
 
 ### Inline, ohne Anmeldedaten-Zeile
 
-Überall, wo ein Name von Anmeldedaten akzeptiert wird, können Sie stattdessen direkt auf einen Store verweisen (`fnCredentials`, `fnRestBasic`,
-die `credentials:` eines Formulars, die `dbConfig` einer Abfrage).
+Überall, wo ein Name von Anmeldedaten akzeptiert wird, können Sie stattdessen direkt auf einen Store verweisen (`fnCredentials`, `fnRestBasic`, die `credentials:` eines Formulars, die `dbConfig` einer Abfrage).
 
 ```javascript
 fn.fnCredentials('secret:vault:secret/myapp/prod')   // secret:<store>:<reference>
@@ -109,8 +98,7 @@ fn.fnCredentials('vault:secret/myapp/prod')          // the store named `vault`
   dbConfig: secret:vault:secret/cmdb/db
 ```
 
-Ab 7.5.0 nennt eine `dbConfig` zuerst eine [Datenbank](../databases.html); ein Verweis wie dieser ist keine Datenbank und wird daher weiterhin
-aus dem Store gelesen. Auch eine Datenbank kann ihre Anmeldung aus einem Store lesen, über Anmeldedaten vom Typ Datenbank, die einen verwenden.
+Ab 7.5.0 nennt eine `dbConfig` zuerst eine [Datenbank](../databases.html); ein Verweis wie dieser ist keine Datenbank und wird daher weiterhin aus dem Store gelesen. Auch eine Datenbank kann ihre Anmeldung aus einem Store lesen, über Anmeldedaten vom Typ Datenbank, die einen verwenden.
 
 Ohne Anmeldedaten-Zeile braucht ein Datenbank-Secret mindestens einen `db_type` und einen Host, zum Beispiel:
 
@@ -134,11 +122,9 @@ Ein Secret wird mit diesen Aliasen auf Anmeldedaten abgebildet. Andere Schlüsse
 | `db_name` | `db_name`, `database` |
 | `db_type`, `secure` | gleicher Name (nur bei Inline-Secrets) |
 
-Bei einer Anmeldedaten-Zeile werden Host, Port und Datenbankname aus dem Secret nur verwendet, wo die
-Zeile sie leer lässt.
+Bei einer Anmeldedaten-Zeile werden Host, Port und Datenbankname aus dem Secret nur verwendet, wo die Zeile sie leer lässt.
 
-Ein Secret mit einer anderen Struktur lässt sich mit einem `jq`-Ausdruck umformen, der als drittes Argument von
-`fnCredentials` übergeben wird:
+Ein Secret mit einer anderen Struktur lässt sich mit einem `jq`-Ausdruck umformen, der als drittes Argument von `fnCredentials` übergeben wird:
 
 ```javascript
 // secret: { "creds": { "u": "admin", "p": "Netapp12" } }
@@ -151,8 +137,7 @@ fn.fnCredentials('vault:secret/weird', '', '.creds | { user: .u, password: .p }'
 
 Ab 7.6.0 können Benutzer und Passwort von Anmeldedaten beim Speichern in einen Store geschrieben werden, sie müssen also nie zuerst dort abgelegt werden.
 
-Wählen Sie im Schritt **Speicher** der Anmeldedaten **Secret Store** und **In einen Schlüssel schreiben**, wählen Sie den Store und füllen Sie die **Referenz** aus.
-Der Schritt **Anmeldung** fragt dann Benutzer und Passwort ab, und **Speichern** schreibt sie in den Store; AnsibleForms behält nur Store und Referenz.
+Wählen Sie im Schritt **Speicher** der Anmeldedaten **Secret Store** und **In einen Schlüssel schreiben**, wählen Sie den Store und füllen Sie die **Referenz** aus. Der Schritt **Anmeldung** fragt dann Benutzer und Passwort ab, und **Speichern** schreibt sie in den Store; AnsibleForms behält nur Store und Referenz.
 
 - Angeboten wird nur ein Store, bei dem **Schreiben erlauben** in seinen **Optionen** eingeschaltet ist, und er schreibt nur, wo seine Optionen es erlauben.
 - Ein Schlüssel, der schon ein Secret enthält, wird nur ersetzt, wenn **Ein vorhandenes Geheimnis überschreiben** angehakt ist; sonst wird nichts geschrieben oder gespeichert.
@@ -193,17 +178,13 @@ credentials:
       is_database: true
 ```
 
-Der Store meldet sich mit seinen Anmeldedaten an: `vault`-Anmeldedaten enthalten die Adresse des Vault in `url` und das Token als Passwort, `cyberark`-Anmeldedaten
-die AppID und die Adresse des CCP. Ohne Anmeldedaten werden `url` und `token` des Stores selbst verwendet.
-Ein Store, der Schreiben erlaubt, setzt `write_enabled: true` und `write_prefix` (bei CyberArk seine Safes), und CyberArk zusätzlich `pvwa_url`,
-`pvwa_credential`, `pvwa_auth` und `platform_id`. Details finden Sie unter [Config-Seed](../seed).
+Der Store meldet sich mit seinen Anmeldedaten an: `vault`-Anmeldedaten enthalten die Adresse des Vault in `url` und das Token als Passwort, `cyberark`-Anmeldedaten die AppID und die Adresse des CCP. Ohne Anmeldedaten werden `url` und `token` des Stores selbst verwendet. Ein Store, der Schreiben erlaubt, setzt `write_enabled: true` und `write_prefix` (bei CyberArk seine Safes), und CyberArk zusätzlich `pvwa_url`, `pvwa_credential`, `pvwa_auth` und `platform_id`. Details finden Sie unter [Config-Seed](../seed).
 
 ---
 
 ## Upgrade von den VAULT_*-Variablen
 
-Vor 7 war der einzige Store ein HashiCorp Vault, konfiguriert mit
-`VAULT_*`-Umgebungsvariablen, und Anmeldedaten verwiesen mit **Vault-Pfad** darauf.
+Vor 7 war der einzige Store ein HashiCorp Vault, konfiguriert mit `VAULT_*`-Umgebungsvariablen, und Anmeldedaten verwiesen mit **Vault-Pfad** darauf.
 
 - **Die Variablen werden einmal importiert**, als Store namens `vault`; entfernen Sie sie danach.
 - **Anmeldedaten mit einem `vault_path`** verwenden jetzt diesen Store; `vault_path` entfällt in 8.

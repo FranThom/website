@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Formularios de varios pasos
-parent: Formularios
+parent: "Tipos de formulario"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 ---
 
 # Formularios de varios pasos
@@ -15,8 +15,7 @@ Ejecuta varios playbooks o plantillas en secuencia desde un solo formulario
 ---
 
 {: .warning }
-> `multistep` está obsoleto desde la 7 y se elimina en la 8: usa un [workflow](workflow.html) en su lugar. Un workflow hace todo lo que
-> hace un multistep, con condiciones, valores propios por nodo, nodos de aprobación y ramas que se ejecutan en paralelo.
+> `multistep` está obsoleto desde la 7 y se elimina en la 8: usa un [workflow](workflow.html) en su lugar. Un workflow hace todo lo que hace un multistep, con condiciones, valores propios por nodo, nodos de aprobación y ramas que se ejecutan en paralelo.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

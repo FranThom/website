@@ -2,13 +2,13 @@
 layout: default
 title: AnsibleForms とは
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: 7d3a45b87ecc1551d3f791a047eb14614947a3e2
 ---
 
 # AnsibleForms とは
 {: .no_toc }
 
-Ansible と AWX の前に置くセルフサービスのフォームと、それが必要になる場面
+Ansible、AWX、Ascender、Semaphore、Rundeck… の前に置くセルフサービスのフォーム
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,11 +18,9 @@ Ansible と AWX の前に置くセルフサービスのフォームと、それ�
 
 ## できること
 
-AnsibleForms は、プレイブック、ワークフロー、または AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins のテンプレートやジョブの前に
-Web フォームを置き、コマンドラインを使わずに自動化を実行できるようにします。
+AnsibleForms は、プレイブック、ワークフロー、または AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins のテンプレートやジョブの前にWeb フォームを置き、コマンドラインを使わずに自動化を実行できるようにします。
 
-フォームは入力を集めてチェックし、extravars の形に整えてジョブを起動します。フォームのデータは、データベース、
-REST API、ファイル、ほかのフィールドから取得でき、すべての起動はその出力とともにジョブ履歴に記録されます。
+フォームは入力を集めてチェックし、extravars の形に整えてジョブを起動します。フォームのデータは、データベース、REST API、ファイル、ほかのフィールドから取得でき、すべての起動はその出力とともにジョブ履歴に記録されます。
 
 ---
 
@@ -38,7 +36,7 @@ REST API、ファイル、ほかのフィールドから取得でき、すべて
 
 ---
 
-## AnsibleForms か、AWX のサーベイか
+## AnsibleForms か、AWX/Ascender/AAP のサーベイか
 
 AWX、AAP、Ascender には独自のサーベイがあります。どちらが合うかは、ジョブを起動する人に何が必要かによります。
 
@@ -55,8 +53,7 @@ AWX、AAP、Ascender には独自のサーベイがあります。どちらが�
 * ジョブに承認ポイント、スケジュール、または 1 つのフォームからプレイブック、テンプレート、承認をつなげるワークフローが必要
 * ユーザーに AWX をまったく見せたくない、または AWX なしでもプレイブックを実行する
 
-AnsibleForms は AWX、AAP、Ascender のテンプレートを起動するので、両者は一緒に使えます。フォームが入力を集めて整え、
-AWX は引き続きジョブを実行します。
+AnsibleForms は AWX、AAP、Ascender のテンプレートを起動するので、両者は一緒に使えます。フォームが入力を集めて整え、AWX は引き続きジョブを実行します。
 
 ---
 

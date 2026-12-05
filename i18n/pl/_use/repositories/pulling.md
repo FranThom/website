@@ -3,7 +3,7 @@ layout: default
 title: Pobieranie zmian
 parent: Repozytoria git
 nav_order: 3
-translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
+translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 ---
 
 # Pobieranie zmian
@@ -19,8 +19,7 @@ Pull zaplanowany, ręczny i przez API oraz zmiany lokalne
 
 ## Pobieranie zmian
 
-Pull repozytorium jest wykonywany według jego harmonogramu, przy starcie, ze strony lub przez API; nie ma punktu końcowego webhooka. Od wersji 7.9.0
-wyłączone repozytorium nie jest pobierane przez żaden z nich (zobacz [Wyłączanie repozytorium](adding.html#turning-a-repository-off)).
+Pull repozytorium jest wykonywany według jego harmonogramu, przy starcie, ze strony lub przez API; nie ma punktu końcowego webhooka. Od wersji 7.9.0 wyłączone repozytorium nie jest pobierane przez żaden z nich (zobacz [Wyłączanie repozytorium](adding.html#turning-a-repository-off)).
 
 | Wyzwalacz | Jak |
 |---|---|
@@ -38,17 +37,13 @@ AnsibleForms nie ma dedykowanego odbiornika webhooków, ale zadanie CI lub webho
 curl -X POST -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/repository/forms/pull
 ```
 
-Utwórz token zgodnie z opisem w [Tokeny API](../profile/api-token.html), dla użytkownika, którego rola ma `showSettings` lub
-`showConnectionsSettings`. `/api/v2/forms-repos/pull/<name>` wymaga zamiast tego `showDesigner` i `allowFormDesign`, przy włączonym
-projektancie ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` zwraca
-`head`, `status` i `output`, więc potok może sprawdzić, na którym commicie działa instancja po pull.
+Utwórz token zgodnie z opisem w [Tokeny API](../profile/api-token.html), dla użytkownika, którego rola ma `showSettings` lub `showConnectionsSettings`. `/api/v2/forms-repos/pull/<name>` wymaga zamiast tego `showDesigner` i `allowFormDesign`, przy włączonym projektancie ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` zwraca `head`, `status` i `output`, więc potok może sprawdzić, na którym commicie działa instancja po pull.
 
 ### Zmiany lokalne
 
 Pull nigdy nie nadpisuje pracy, która nie została jeszcze wypchnięta, więc zaplanowany pull sprawdza kopię roboczą przed uruchomieniem.
 
-Zaplanowany pull jest pomijany, gdy kopia robocza ma niezatwierdzone zmiany lub niewypchnięte commity, oraz gdy projektant
-trzyma blokadę projektanta. Ręczny pull kopii roboczej ze zmianami powodującymi konflikt kończy się błędem:
+Zaplanowany pull jest pomijany, gdy kopia robocza ma niezatwierdzone zmiany lub niewypchnięte commity, oraz gdy projektant trzyma blokadę projektanta. Ręczny pull kopii roboczej ze zmianami powodującymi konflikt kończy się błędem:
 
 ```
 Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.

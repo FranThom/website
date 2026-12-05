@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 2b822a743098b34a076163694c0b025e02ba166e
+translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
 ---
 
 # Config seed
@@ -25,12 +25,11 @@ Dla administratorów, którzy wdrażają z gita: zadeklaruj obiekty administracy
 
 ## Co obejmuje
 
-Ustaw `CONFIG_SEED_PATH` na plik YAML, a AnsibleForms zastosuje go przy starcie. Plik deklaruje obiekty i ustawienia, które
-inaczej istnieją tylko w bazie danych:
+Ustaw `CONFIG_SEED_PATH` na plik YAML, a AnsibleForms zastosuje go przy starcie. Plik deklaruje obiekty i ustawienia, które inaczej istnieją tylko w bazie danych:
 
 | Sekcja             | Co deklaruje                                                                      |
 |--------------------|-----------------------------------------------------------------------------------|
-| `runners`          | Gdzie działają zadania: RTE, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins    |
+| `runners`          | Gdzie działają zadania: AnsibleForms, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins    |
 | `secret_stores`    | Magazyny sekretów (HashiCorp Vault, ...)                                          |
 | `credentials`      | Poświadczenia                                                                     |
 | `registries`       | Rejestry kontenerów środowisk uruchomieniowych, od wersji 7.9.0                   |
@@ -55,24 +54,19 @@ inaczej istnieją tylko w bazie danych:
 | `ssh`              | Prywatny klucz SSH aplikacji i jej znane hosty, od wersji 7.8.0                   |
 | `awx`              | Przestarzałe od wersji 7, usunięte w 8: użyj `runners` z `type: awx`              |
 
-[Przykład](example.html) pokazuje każdą sekcję, a [Obiekty zarządzane](managed-objects.html), w jakim stopniu seed przejmuje to, co każda
-deklaruje: większość sekcji czyni swoje obiekty tylko do odczytu w aplikacji, kilka tylko je tworzy lub zmienia.
+[Przykład](example.html) pokazuje każdą sekcję, a [Obiekty zarządzane](managed-objects.html), w jakim stopniu seed przejmuje to, co każda deklaruje: większość sekcji czyni swoje obiekty tylko do odczytu w aplikacji, kilka tylko je tworzy lub zmienia.
 
-Seed napisany przed wersją 7 nadal działa: każdy element jego sekcji `awx` jest stosowany jako runner typu `awx`, a dziennik
-ostrzega przy każdym zastosowaniu. Przed aktualizacją do 8 przenieś te elementy do `runners` z `type: awx`.
+Seed napisany przed wersją 7 nadal działa: każdy element jego sekcji `awx` jest stosowany jako runner typu `awx`, a dziennik ostrzega przy każdym zastosowaniu. Przed aktualizacją do 8 przenieś te elementy do `runners` z `type: awx`.
 
-Seed to **nie** to samo co `config.yaml` (`CONFIG_PATH`), konfiguracja bazowa kategorii, ról i stałych. Zamiast niej może je
-przechowywać repozytorium, a to repozytorium jest jednym z obiektów deklarowanych przez seed, więc seed nie może znajdować się w nim.
+Seed **nie** zawiera ról, kategorii ani stałych: przechowuje je repozytorium jako [konfigurację jako kod](../repositories/config-as-code.html), a w przeciwnym razie konfiguracja bazowa (`CONFIG_PATH`) i jej lokalne foldery. To repozytorium jest jednym z obiektów deklarowanych przez seed, więc seed nie może znajdować się w nim.
 
-Pierwszy admin nadal pochodzi z `ADMIN_USERNAME` / `ADMIN_PASSWORD`, a użytkownicy LDAP lub SSO z ich katalogu przy logowaniu.
-Od wersji 7.8.0 sekcje `users` i `groups` mogą dodawać lokalnych użytkowników i grupy oraz blokować użytkownika katalogu, zanim się zaloguje.
+Pierwszy admin nadal pochodzi z `ADMIN_USERNAME` / `ADMIN_PASSWORD`, a użytkownicy LDAP lub SSO z ich katalogu przy logowaniu. Od wersji 7.8.0 sekcje `users` i `groups` mogą dodawać lokalnych użytkowników i grupy oraz blokować użytkownika katalogu, zanim się zaloguje.
 
 ---
 
 ## Przemianowane sekcje
 
-Od wersji 7.8.0 cztery sekcje nazywają się tak jak klucze, pod którymi [repozytorium git](../repositories/) przechowuje te same obiekty, bez
-`controller_` (`sso:` dla `controller_sso:`):
+Od wersji 7.8.0 cztery sekcje nazywają się tak jak klucze, pod którymi [repozytorium git](../repositories/) przechowuje te same obiekty, bez `controller_` (`sso:` dla `controller_sso:`):
 
 | Przed wersją 7.8.0        | Od wersji 7.8.0    |
 |---------------------------|--------------------|
@@ -81,9 +75,7 @@ Od wersji 7.8.0 cztery sekcje nazywają się tak jak klucze, pod którymi [repoz
 | `notification_channels:`  | `notifications:`   |
 | `chat:`                   | `chat_assistant:`  |
 
-Ich elementy się nie zmieniają. Stare nazwy są nadal odczytywane, przestarzałe od wersji 7.8.0 i usunięte w 8: każda zastosowana zapisuje
-ostrzeżenie w dzienniku serwera, podając nową nazwę. Seed, który podaje jedną sekcję pod obiema nazwami, jest odrzucany. Zmień ich nazwy w
-pliku przed aktualizacją do 8.
+Ich elementy się nie zmieniają. Stare nazwy są nadal odczytywane, przestarzałe od wersji 7.8.0 i usunięte w 8: każda zastosowana zapisuje ostrzeżenie w dzienniku serwera, podając nową nazwę. Seed, który podaje jedną sekcję pod obiema nazwami, jest odrzucany. Zmień ich nazwy w pliku przed aktualizacją do 8.
 
 ---
 

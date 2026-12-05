@@ -1,9 +1,9 @@
 ---
 layout: default
 title: マルチステップフォーム
-parent: フォーム
+parent: "フォームの種類"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 ---
 
 # マルチステップフォーム
@@ -15,8 +15,7 @@ translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
 ---
 
 {: .warning }
-> `multistep` はバージョン 7 から非推奨で、8 で削除されます。代わりに [ワークフロー](workflow.html) を使ってください。ワークフローは、
-> マルチステップでできることをすべて行え、さらに条件、ノードごとの独自の値、承認ノード、並行して実行される分岐も使えます。
+> `multistep` はバージョン 7 から非推奨で、8 で削除されます。代わりに [ワークフロー](workflow.html) を使ってください。ワークフローは、マルチステップでできることをすべて行え、さらに条件、ノードごとの独自の値、承認ノード、並行して実行される分岐も使えます。
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

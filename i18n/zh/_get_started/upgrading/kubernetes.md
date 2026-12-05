@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: 升级
 nav_order: 4
-translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
+translated_from: fa2d66055d3b9129c2c23753cd54bd4f646cb3ad
 ---
 
 # Kubernetes
@@ -17,8 +17,7 @@ translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
 
 ---
 
-每个 chart 版本部署一个 AnsibleForms 版本。升级会用您现有的 values 安装更新的 chart 版本；
-持久卷上的数据会被保留。没有任何变化的升级不会触碰 pod。
+每个 chart 版本部署一个 AnsibleForms 版本。升级会用您现有的 values 安装更新的 chart 版本；持久卷上的数据会被保留。没有任何变化的升级不会触碰 pod。
 
 ---
 
@@ -31,36 +30,29 @@ translated_from: d799566cd6fb8a85b5fed9b6d6ecf1326043ba84
 * **要迁移到新的主版本？** 请先遵循 [升级到 v7](../upgrade-7.html)。
 * **阅读 chart 的 [更新日志](https://github.com/ansibleforms/helm-charts/blob/main/charts/ansibleforms/CHANGELOG.md)**，了解 values 的变化。
 * **使用生成的凭据时**（`secrets.generate`），请备份 `<release>-secrets` Secret：`ENCRYPTION_SECRET` 无法找回。
-* **从 7.2 升级？** server pod 中的 RTE 会改变模式：参见 [从 7.2 到 7.3](#from-72-to-73)。
-* **从 7.8 升级？** RTE 在各自独立的 pod 中运行每个作业：参见 [从 7.8 到 7.9](#from-78-to-79)。
+* **从 7.2 升级？** server pod 中的运行器会改变模式：参见 [从 7.2 到 7.3](#from-72-to-73)。
+* **从 7.8 升级？** 运行器在各自独立的 pod 中运行每个作业：参见 [从 7.8 到 7.9](#from-78-to-79)。
 
 ---
 
 ## 从 7.2 到 7.3
 
-chart 7.3.0 让应用旁边的 RTE 脱离数据库模式，该模式在 7.3.0 中弃用，并在 8.0.0 中移除。应用通过
-`127.0.0.1` 连接它并保持一条 WebSocket 连接（`RTE_MODE=inbound`，参见 [模式](../rte/modes.html)）：
+chart 7.3.0 让应用旁边的运行器（在 chart 7.9.0 之前是 Node 运行器）脱离数据库模式，该模式在 7.3.0 中弃用，并在 8.0.0 中移除。应用通过 `127.0.0.1` 连接它并保持一条 WebSocket 连接（`RTE_MODE=inbound`，参见 [模式](../rte/modes.html)）：
 
-* RTE 容器不再获得 `DB_HOST`、`DB_USER`、`DB_PASSWORD`、`ENCRYPTION_SECRET` 或 `RTE_URL`，并从
-  共享卷获取作业的文件（`RTE_FILES=local`）
-* chart 的配置种子声明一个包含令牌和地址的 RTE 凭据，以及使用该凭据登录的运行器（`rte_mode: inbound`）。
-  使用 chart 的种子时，无需做任何事
-* 设置了 `containers.rte.seedRunner: false`，或使用您自己的配置种子（`CONFIG_SEED_PATH`）时，RTE 不再把自己添加为运行器。
-  请自行声明它，在您的种子中或在 **连接 → 运行器** 下：一个包含 `http://127.0.0.1:<port>` 和令牌的 RTE 凭据，
-  以及一个引用它、带有 `rte_mode: inbound` 的 RTE 类型运行器。Helm 在升级后打印的说明会告诉您如何操作
+* `rte` 容器不再获得 `DB_HOST`、`DB_USER`、`DB_PASSWORD`、`ENCRYPTION_SECRET` 或 `RTE_URL`，并从共享卷获取作业的文件（`RTE_FILES=local`）
+* chart 的配置种子声明一个包含令牌和地址的 AnsibleForms 凭据，以及使用该凭据登录的运行器（`rte_mode: inbound`）。使用 chart 的种子时，无需做任何事
+* 设置了 `containers.rte.seedRunner: false`，或使用您自己的配置种子（`CONFIG_SEED_PATH`）时，运行器不再添加它自己。请自行声明它，在您的种子中或在 **连接 → 运行器** 下：一个包含 `http://127.0.0.1:<port>` 和令牌的 AnsibleForms 凭据，以及一个引用它、带有 `rte_mode: inbound` 的 AnsibleForms 类型运行器。Helm 在升级后打印的说明会告诉您如何操作
 
-从 7.3.0 起，chart 还可以通过 `runner.enabled` 单独安装一个运行器（参见
-[Kubernetes 上的运行器](../installation/kubernetes.html#a-runner-on-kubernetes)）。
+从 7.3.0 起，chart 还可以通过 `runner.enabled` 单独安装一个运行器（参见 [Kubernetes 上的运行器](../installation/kubernetes.html#a-runner-on-kubernetes)）。
 
 ---
 
 ## 从 7.8 到 7.9
 
-chart 7.9.0 以 Go 编写的 [RTE Runner](../rte/runner/) 运行 RTE，每个作业在独立的 pod 中运行（参见
-[选择 RTE 镜像](../installation/kubernetes.html#4-choose-the-rte-image)）：
+chart 7.9.0 用 Go 编写的 [Runner](../rte/runner/) 取代 Node 运行器，每个作业在独立的 pod 中运行（参见 [选择 RTE 镜像](../installation/kubernetes.html#4-choose-the-rte-image)）：
 
 * playbook 从共享卷读取的文件须放入其仓库，或列在 `containers.rte.podPerJob.mounts` 中
-* `containers.rte.podPerJob.enabled: false` 保留 Node 的 RTE，每个作业像以前一样在其容器中运行
+* `containers.rte.podPerJob.enabled: false` 保留 Node 运行器，每个作业像以前一样在其容器中运行
 * `keepOnUninstall` 在 `helm uninstall` 时保留卷和密钥，参见 [卸载](../installation/kubernetes.html#uninstalling)
 
 ### 使用卷中角色或集合的 playbook
@@ -74,7 +66,7 @@ containers:
   rte:
     podPerJob:
       mounts:
-        - path: /app/dist/persistent/ansible/roles          # 在 RTE 容器中
+        - path: /app/dist/persistent/ansible/roles          # 在 rte 容器中
           mountPath: /etc/ansible/roles                     # 在每个作业的 pod 中
         - path: /app/dist/persistent/ansible/collections
           mountPath: /etc/ansible/collections
@@ -119,8 +111,7 @@ kubectl -n ansibleforms get pods -w
 helm test ansibleforms --namespace ansibleforms --logs
 ```
 
-在 AnsibleForms 中，**帮助 → 关于** 显示正在运行的版本，**设置 → 状态** 显示
-数据库、schema 以及 AnsibleForms 所依赖的其他系统的健康状况。
+在 AnsibleForms 中，**帮助 → 关于** 显示正在运行的版本，**设置 → 状态** 显示数据库、schema 以及 AnsibleForms 所依赖的其他系统的健康状况。
 
 ---
 

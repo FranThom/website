@@ -3,7 +3,7 @@ layout: default
 title: Reverse proxy
 parent: Draaien in productie
 nav_order: 1
-translated_from: 13348b4571edb1aa56a0c0015a9691f81c1d412f
+translated_from: 0d0b1f089a612aa8dcc2ba23d7da81e0a4b65a8c
 ---
 
 # Reverse proxy
@@ -50,8 +50,7 @@ Registreer voor Entra ID of OIDC het openbare adres als omleidings-URI, met het 
 
 ## Aanbieden onder een subpad
 
-`BASE_URL` koppelt de hele applicatie onder het subpad; de proxy moet het pad **ongewijzigd** doorsturen.
-Met `BASE_URL=/ansibleforms`:
+`BASE_URL` koppelt de hele applicatie onder het subpad; de proxy moet het pad **ongewijzigd** doorsturen. Met `BASE_URL=/ansibleforms`:
 
 * worden de interface, `/api/v2/...` en de Swagger-interface allemaal onder `/ansibleforms/` aangeboden
 * wordt de `<base href>` van de interface bij het opstarten herschreven, zodat assets en API-aanroepen onder het subpad worden opgelost
@@ -65,29 +64,21 @@ De pagina **Status** toont de geldende basis-URL.
 
 ## Time-outs, uploads en live uitvoer
 
-De jobpagina en de jobtellers horen van wijzigingen via één langlevende stroom server-sent events,
-[`/api/v2/events`](../api/events.html), die per browser open wordt gehouden. De stroom stuurt headers die proxybuffering uitschakelen
-(`X-Accel-Buffering: no`) en elke 15 seconden een keep-alive-regel, zodat de gebruikelijke leestime-out van 60 seconden hem open houdt;
-als een proxy hem toch sluit, maakt de browser zelf opnieuw verbinding. De uitvoer onder een formulier, direct na een start, wordt
-in plaats daarvan elke twee seconden gelezen. Het starten van een job keert terug zodra de job is aangemaakt, zodat een lang playbook
-geen verzoek open houdt.
+De jobpagina en de jobtellers horen van wijzigingen via één langlevende stroom server-sent events, [`/api/v2/events`](../api/events.html), die per browser open wordt gehouden. De stroom stuurt headers die proxybuffering uitschakelen (`X-Accel-Buffering: no`) en elke 15 seconden een keep-alive-regel, zodat de gebruikelijke leestime-out van 60 seconden hem open houdt; als een proxy hem toch sluit, maakt de browser zelf opnieuw verbinding. De uitvoer onder een formulier, direct na een start, wordt in plaats daarvan elke twee seconden gelezen. Het starten van een job keert terug zodra de job is aangemaakt, zodat een lang playbook geen verzoek open houdt.
 
 De verzoeken die lang kunnen duren, zijn:
 
-* **back-up en terugzetten** vanaf de pagina **Back-ups**, die wachten tot de dump- of terugzetopdracht klaar is, tot
-  [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) (standaard 3600)
+* **back-up en terugzetten** vanaf de pagina **Back-ups**, die wachten tot de dump- of terugzetopdracht klaar is, tot [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) (standaard 3600)
 * **grote uploads** via een bestandsveld, die het hele bestand in één verzoek streamen
 * **chatberichten**, als de [chat-assistent](../chat/) is ingeschakeld, die wachten tot de modelprovider antwoordt
 
-Proxy's hebben vaak een time-out na 60 seconden en begrenzen de verzoekbody (Nginx accepteert standaard 1 MB). Verhoog beide voor
-de AnsibleForms-routes, zoals in de voorbeelden hieronder.
+Proxy's hebben vaak een time-out na 60 seconden en begrenzen de verzoekbody (Nginx accepteert standaard 1 MB). Verhoog beide voor de AnsibleForms-routes, zoals in de voorbeelden hieronder.
 
 ---
 
 ## Runner-WebSockets
 
-Vanaf 7.3.0 belt een [uitgaande Runner](../rte/modes.html#outbound) de applicatie en houdt één WebSocket open op
-`<BASE_URL>/api/v2/rte/socket`. De proxy moet de upgrade doorgeven, anders maakt de Runner nooit verbinding en blijft hij bellen:
+Vanaf 7.3.0 belt een [uitgaande Runner](../rte/modes.html#outbound) de applicatie en houdt één WebSocket open op `<BASE_URL>/api/v2/rte/socket`. De proxy moet de upgrade doorgeven, anders maakt de Runner nooit verbinding en blijft hij bellen:
 
 | Proxy | Wat de WebSocket nodig heeft |
 |-------|--------------------------|
@@ -101,9 +92,7 @@ Beide kanten sturen elke 20 seconden een ping, zodat de gebruikelijke leestime-o
 
 ## Grootte van verzoekheaders
 
-Elk verzoek draagt het aanmeldtoken in de header `Authorization`, naast cookies en de headers die de proxy toevoegt.
-Zowel de proxy als de applicatie begrenzen de grootte van de verzoekheaders, en weigeren een verzoek boven de grens voordat
-AnsibleForms het ziet, dus er komt niets in het serverlog. De standaardwaarden:
+Elk verzoek draagt het aanmeldtoken in de header `Authorization`, naast cookies en de headers die de proxy toevoegt. Zowel de proxy als de applicatie begrenzen de grootte van de verzoekheaders, en weigeren een verzoek boven de grens voordat AnsibleForms het ziet, dus er komt niets in het serverlog. De standaardwaarden:
 
 | Component | Limiet | Standaard | Geweigerd met |
 |-----------|-------|---------|--------------|
@@ -113,26 +102,18 @@ AnsibleForms het ziet, dus er komt niets in het serverlog. De standaardwaarden:
 | HAProxy | `tune.bufsize` in de sectie `global`, het hele headerblok, min de reserve `tune.maxrewrite` (1024 bytes) | 16384 bytes: 15360 bytes aan headers | 400 |
 | Apache | `LimitRequestFieldSize`, per headerveld | 8190 bytes | 400 |
 
-Tot en met 7.0.3 droeg het aanmeldtoken elke groep van een single sign-on-gebruiker, en kon het deze limieten ontgroeien, zie
-[Lege formulieren en jobs na een single sign-on](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
-Vanaf 7.1.0 blijft het token klein, en volstaan de standaardwaarden. Als iets anders de headers groot maakt, zoals
-cookies van andere applicaties op hetzelfde domein of een single sign-on-gateway ervoor, verhoog de limieten dan samen:
+Tot en met 7.0.3 droeg het aanmeldtoken elke groep van een single sign-on-gebruiker, en kon het deze limieten ontgroeien, zie [Lege formulieren en jobs na een single sign-on](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431). Vanaf 7.1.0 blijft het token klein, en volstaan de standaardwaarden. Als iets anders de headers groot maakt, zoals cookies van andere applicaties op hetzelfde domein of een single sign-on-gateway ervoor, verhoog de limieten dan samen:
 
-* AnsibleForms: `MAX_HTTP_HEADER_SIZE=65536`, of vóór 7.1.0 `NODE_OPTIONS=--max-http-header-size=65536`; beide worden
-  bij het starten gelezen, dus herstart de applicatie na een wijziging
+* AnsibleForms: `MAX_HTTP_HEADER_SIZE=65536`, of vóór 7.1.0 `NODE_OPTIONS=--max-http-header-size=65536`; beide worden bij het starten gelezen, dus herstart de applicatie na een wijziging
 * Nginx: `large_client_header_buffers 4 32k;` in het blok `http` of `server`
-* HAProxy: `tune.bufsize 65536` in de sectie `global`; elke stream krijgt een buffer van die grootte, dus HAProxy raadt aan
-  de globale `maxconn` met dezelfde factor te verlagen, en HTTP/2 heeft minstens de standaard 16384 nodig
+* HAProxy: `tune.bufsize 65536` in de sectie `global`; elke stream krijgt een buffer van die grootte, dus HAProxy raadt aan de globale `maxconn` met dezelfde factor te verlagen, en HTTP/2 heeft minstens de standaard 16384 nodig
 * Apache: `LimitRequestFieldSize 32768` in de serverconfiguratie of de virtual host
 
 ---
 
 ## Clientadressen
 
-Achter een proxy komt elke verbinding van de proxy. Zonder [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY)
-legt het audittrail voor elke actie het adres van de proxy vast, en tellen de
-[aanmeldlimieten](../security/hardening.html#sign-in-limits-and-passwords) per adres alle clients als één adres.
-`TRUST_PROXY` zegt welke proxy's de applicatie mag geloven als ze de client in `X-Forwarded-For` melden:
+Achter een proxy komt elke verbinding van de proxy. Zonder [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY) legt het audittrail voor elke actie het adres van de proxy vast, en tellen de [aanmeldlimieten](../security/hardening.html#sign-in-limits-and-passwords) per adres alle clients als één adres. `TRUST_PROXY` zegt welke proxy's de applicatie mag geloven als ze de client in `X-Forwarded-For` melden:
 
 | Waarde | Clientadres |
 |-------|----------------|
@@ -141,23 +122,17 @@ legt het audittrail voor elke actie het adres van de proxy vast, en tellen de
 | Een lijst, bijv. `10.0.0.5,172.16.0.0/12` | Vertrouwt de proxy's op deze adressen en CIDR-bereiken. De presets `loopback`, `linklocal` en `uniquelocal` worden ook geaccepteerd. |
 | `true` | Vertrouwt elke hop: het meest linkse adres van `X-Forwarded-For` wordt gebruikt. |
 
-De applicatie loopt `X-Forwarded-For` van rechts af, slaat de vertrouwde proxy's over, en neemt het eerste adres dat
-er geen van is. Gebruik het exacte aantal proxy's, of hun adressen:
+De applicatie loopt `X-Forwarded-For` van rechts af, slaat de vertrouwde proxy's over, en neemt het eerste adres dat er geen van is. Gebruik het exacte aantal proxy's, of hun adressen:
 
-* `X-Forwarded-For` is een gewone verzoekheader die elke client kan sturen. Een te hoog getal, of `true`, laat een
-  client kiezen welk adres het audittrail vastlegt. `true` is alleen veilig als de applicatie uitsluitend via
-  de proxy bereikbaar is, en de server logt bij het starten een waarschuwing `[SECURITY]` als het is ingesteld.
-* De proxy moet het adres toevoegen waarvan hij de verbinding ontving, zoals de voorbeelden hieronder doen
-  (`$proxy_add_x_forwarded_for` in Nginx; Traefik en Apache `mod_proxy` voegen het standaard toe).
-* Een ongeldige waarde wordt op de instellingenpagina geweigerd; ingesteld in de omgeving wordt ze bij het starten als fout gelogd en
-  wordt geen enkele proxy vertrouwd. Een wijziging die op de instellingenpagina is opgeslagen, geldt zonder herstart.
+* `X-Forwarded-For` is een gewone verzoekheader die elke client kan sturen. Een te hoog getal, of `true`, laat een client kiezen welk adres het audittrail vastlegt. `true` is alleen veilig als de applicatie uitsluitend via de proxy bereikbaar is, en de server logt bij het starten een waarschuwing `[SECURITY]` als het is ingesteld.
+* De proxy moet het adres toevoegen waarvan hij de verbinding ontving, zoals de voorbeelden hieronder doen (`$proxy_add_x_forwarded_for` in Nginx; Traefik en Apache `mod_proxy` voegen het standaard toe).
+* Een ongeldige waarde wordt op de instellingenpagina geweigerd; ingesteld in de omgeving wordt ze bij het starten als fout gelogd en wordt geen enkele proxy vertrouwd. Een wijziging die op de instellingenpagina is opgeslagen, geldt zonder herstart.
 
 ---
 
 ## Voorbeelden
 
-Elk voorbeeld publiceert AnsibleForms op `https://forms.example.com/ansibleforms/`, met TLS afgehandeld door de proxy en
-de applicatie draaiend met `HTTPS=0`, `PORT=8000`, `BASE_URL=/ansibleforms` en `TRUST_PROXY=1`:
+Elk voorbeeld publiceert AnsibleForms op `https://forms.example.com/ansibleforms/`, met TLS afgehandeld door de proxy en de applicatie draaiend met `HTTPS=0`, `PORT=8000`, `BASE_URL=/ansibleforms` en `TRUST_PROXY=1`:
 
 <div class="af-tabs" data-tab-group="proxy">
 <div class="af-tab-list" role="tablist">
@@ -260,5 +235,4 @@ Proxy zonder subpad `/` naar `http://10.0.0.20:8000/` en laat `BASE_URL` leeg.
 </div>
 </div>
 
-Om het traject tussen proxy en applicatie versleuteld te houden, draai je de applicatie met `HTTPS=1`, laat je de proxy naar
-`https://` wijzen, en geef je de applicatie een certificaat dat de proxy vertrouwt, zie [HTTPS](../security/https.html).
+Om het traject tussen proxy en applicatie versleuteld te houden, draai je de applicatie met `HTTPS=1`, laat je de proxy naar `https://` wijzen, en geef je de applicatie een certificaat dat de proxy vertrouwt, zie [HTTPS](../security/https.html).

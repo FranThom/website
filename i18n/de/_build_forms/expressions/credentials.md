@@ -3,7 +3,7 @@ layout: default
 title: Anmeldedaten
 parent: Ausdrücke
 nav_order: 4
-translated_from: e599378365aae2598c5e3ec20f8808b995863764
+translated_from: a200b151122a935be2e1df9ebf60f8e669f92102
 ---
 
 # Anmeldedaten
@@ -30,25 +30,20 @@ Ab 7.6.0 können auch Anmeldedaten vom Typ Benutzer und Passwort oder API einen 
 
 #### Durch Rollen begrenzt
 
-Wenn eine der Rollen des Benutzers in `config.yaml` die Liste `credentials` enthält, gibt `fn.fnCredentials` nur Anmeldedaten zurück, die eine solche Rolle
-erlaubt: Die Muster der Rolle werden mit dem Namen der gefundenen Anmeldedaten verglichen (per Name, regulärem Ausdruck oder Alternative),
-und alle anderen werden abgelehnt. Rollen ohne diese Liste begrenzen nichts, und ein Admin wird nie begrenzt.
+Wenn eine der [Rollen](../repositories/roles.html#role-fields) des Benutzers die Liste `credentials` enthält, gibt `fn.fnCredentials` nur Anmeldedaten zurück, die eine solche Rolle erlaubt: Die Muster der Rolle werden mit dem Namen der gefundenen Anmeldedaten verglichen (per Name, regulärem Ausdruck oder Alternative), und alle anderen werden abgelehnt. Rollen ohne diese Liste begrenzen nichts, und ein Admin wird nie begrenzt.
 
 #### Anmeldedaten aus einem Secret Store
 
-Anmeldedaten, die einen [Secret Store](../secret-stores) angeben, erhalten ihren `user` und ihr `password`
-zur Laufzeit aus diesem Store. `fn.fnCredentials('myapp')` funktioniert unverändert weiter.
+Anmeldedaten, die einen [Secret Store](../secret-stores) angeben, erhalten ihren `user` und ihr `password` zur Laufzeit aus diesem Store. `fn.fnCredentials('myapp')` funktioniert unverändert weiter.
 
-Ein Secret lässt sich auch ohne Anmeldedaten-Eintrag lesen, überall dort, wo ein Name von Anmeldedaten akzeptiert wird
-(auch in `fnRestBasic`, `fnRestJwtSecure` und den Header-Ersetzungen von `fnRestAdvanced`):
+Ein Secret lässt sich auch ohne Anmeldedaten-Eintrag lesen, überall dort, wo ein Name von Anmeldedaten akzeptiert wird (auch in `fnRestBasic`, `fnRestJwtSecure` und den Header-Ersetzungen von `fnRestAdvanced`):
 
 ```javascript
 fn.fnCredentials('secret:vault:secret/ontap')   // secret:<store>:<reference>
 fn.fnCredentials('vault:secret/ontap')          // the store named `vault`
 ```
 
-Die Schlüssel des Secrets werden wie unter [Schlüsselnamen](../secret-stores#key-names) beschrieben zugeordnet.
-Ein Secret mit anderer Struktur wird mit einem `jq`-Ausdruck als drittem Argument umgeformt:
+Die Schlüssel des Secrets werden wie unter [Schlüsselnamen](../secret-stores#key-names) beschrieben zugeordnet. Ein Secret mit anderer Struktur wird mit einem `jq`-Ausdruck als drittem Argument umgeformt:
 
 ```javascript
 // secret: { "creds": { "u": "admin", "p": "Netapp12" } }

@@ -2,7 +2,7 @@
 layout: default
 title: Ihr erstes Formular
 nav_order: 2
-translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # Ihr erstes Formular
@@ -22,15 +22,13 @@ Dieses Tutorial geht von einer frischen Installation aus, siehe [Installation](i
 
 ## 1. Anmelden
 
-Öffnen Sie AnsibleForms im Browser und melden Sie sich als Administrator an.
-
-Das Standardkonto ist `admin` / `AnsibleForms!123` (oder Ihre [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)-Werte); die Seite **Formulare** öffnet sich:
+Öffnen Sie AnsibleForms im Browser und melden Sie sich als Administrator an. Das Standardkonto ist `admin` / `AnsibleForms!123` (oder Ihre [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)-Werte); die Seite **Formulare** öffnet sich:
 
 ![Die Seite Formulare mit Beispielformularen](assets/screenshots/dashboard.jpg)
 
 ---
 
-## 2. Das Playbook schreiben
+## 2. Das Ansible-Playbook schreiben
 
 Ein `ansible`-Formular führt ein Playbook aus dem Playbook-Ordner aus, daher kommt das Playbook zuerst. Speichern Sie dies als `hello.yaml`:
 
@@ -48,8 +46,7 @@ Ein `ansible`-Formular führt ein Playbook aus dem Playbook-Ordner aus, daher ko
 
 Das Playbook liest vier Variablen. Das Formular, das Sie als Nächstes bauen, sendet sie als Extravars, eine pro Feld.
 
-Legen Sie die Datei in den Ordner `playbooks` des persistenten Ordners
-([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); legen Sie den Ordner an, falls er noch nicht existiert:
+Legen Sie die Datei in den Ordner `playbooks` des persistenten Ordners ([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)); legen Sie den Ordner an, falls er noch nicht existiert:
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -101,8 +98,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Wenn bei einem Git-Repository **Für Playbooks verwenden?** eingeschaltet ist, werden die Playbooks stattdessen aus diesem Repository ausgeführt:
-> committen Sie `hello.yaml` dort. Siehe [Designer und Git](gui/designer-and-git.html).
+> Wenn bei einem Git-Repository **Für Playbooks verwenden?** eingeschaltet ist, werden die Playbooks stattdessen aus diesem Repository ausgeführt: committen Sie `hello.yaml` dort. Siehe [Designer und Git](gui/designer-and-git.html).
 
 ---
 
@@ -111,10 +107,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Formulare sind YAML-Dateien im Formularordner. Der Designer bearbeitet sie im Browser und prüft sie vor dem Speichern.
 
 1. Klicken Sie im oberen Menü auf **Designer** und dann im linken Menü auf **Formulare**.
-2. Klicken Sie auf den Schalter oben rechts (**Designer starten**). Er sperrt die Konfiguration, damit niemand anderes sie gleichzeitig
-   bearbeitet, und zeigt danach **Von mir gesperrt**.
-3. Klicken Sie auf **Neue Datei**, die erste Schaltfläche der Werkzeugleiste, und geben Sie den Dateinamen `hello-world.yaml` ein. Der Designer fügt
-   ihr ein Formular namens `New Form` hinzu.
+2. Klicken Sie auf den Schalter oben rechts (**Designer starten**). Er sperrt die Konfiguration, damit niemand anderes sie gleichzeitig bearbeitet, und zeigt danach **Von mir gesperrt**.
+3. Klicken Sie auf **Neue Datei**, die erste Schaltfläche der Werkzeugleiste, und geben Sie den Dateinamen `hello-world.yaml` ein. Der Designer fügt ihr ein Formular namens `New Form` hinzu.
 4. Ersetzen Sie das YAML im Editor durch dieses Formular:
 
 ```yaml
@@ -171,8 +165,7 @@ Das Formular verwendet vier Feldtypen:
 
 `vm_size` zeigt beide Spalten, `size` und `cpus`, und sendet `size`, die erste; `valueColumn` wählt eine andere.
 
-`roles: [default]` erlaubt jedem angemeldeten Benutzer, das Formular auszuführen, und `categories: [Default]` legt es in die Kategorie, die die Standard-`config.yaml`
-definiert.
+`roles: [default]` erlaubt jedem angemeldeten Benutzer, das Formular auszuführen, und `categories: [Default]` legt es in die [Kategorie `Default`](repositories/categories.html#category-fields), die es immer gibt.
 
 {: .note }
 > Sie können `hello-world.yaml` auch nach [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH) kopieren und [in VS Code validieren](faq.html#vs-code-validation-for-form-files).
@@ -181,10 +174,7 @@ definiert.
 
 ## 4. Starten
 
-Öffnen Sie das Formular über die Seite **Formulare**: klicken Sie im oberen Menü auf **Formulare** und wählen Sie **Hello world** in der Kategorie **Default**.
-
-Geben Sie Ihren Namen ein und ändern Sie die anderen Felder nach Belieben. Klicken Sie auf **Extra-Variablen anzeigen**, um zu sehen, was das Playbook
-erhält, und dann auf **Senden**:
+Öffnen Sie das Formular über die Seite **Formulare**: klicken Sie im oberen Menü auf **Formulare** und wählen Sie **Hello world** in der Kategorie **Default**. Geben Sie Ihren Namen ein und ändern Sie die anderen Felder nach Belieben. Klicken Sie auf **Extra-Variablen anzeigen**, um zu sehen, was das Playbook erhält, und dann auf **Senden**:
 
 ![Ein Formular](assets/screenshots/form.jpg)
 
@@ -206,8 +196,7 @@ Die Warnung zum impliziten localhost ist ohne Inventar zu erwarten; ein echtes F
 
 Jeder Start wird als Job aufbewahrt. Klicken Sie im oberen Menü auf **Jobs**: der neue Job steht ganz oben unter **Alle Jobs**.
 
-Klicken Sie auf den Job, um seine Ausgabe erneut zu sehen, und auf **Extra-Variablen anzeigen**, um zu sehen, was gesendet wurde. Die Symbole vor jedem Job
-starten ihn erneut oder löschen ihn:
+Klicken Sie auf den Job, um seine Ausgabe erneut zu sehen, und auf **Extra-Variablen anzeigen**, um zu sehen, was gesendet wurde. Die Symbole vor jedem Job starten ihn erneut oder löschen ihn:
 
 ![Die Job-Historie](assets/screenshots/job-output.jpg)
 
@@ -220,5 +209,5 @@ Bauen Sie mit den Referenzseiten auf diesem Formular auf:
 * **[Formulare](forms/)** : alle Formulareigenschaften, Vorlagen auf Runnern, Workflow-Formulare, Genehmigungspunkte und Benachrichtigungen
 * **[Formularfelder](formfields/)** : alle Feldtypen, mit Validierung, Abhängigkeiten und Layout
 * **[Ausdrücke](expressions/)** : Felder aus REST-APIs, Datenbanken und Dateien füllen
-* **[Rollen](config/roles.html)** und **[Kategorien](config/categories.html)** in `config.yaml` : festlegen, wer welches Formular sieht
+* **[Rollen](repositories/roles.html)** und **[Kategorien](repositories/categories.html)** : festlegen, wer welches Formular sieht
 * **[Wie es funktioniert](how-it-works.html)** : was hinter einem Start passiert und wo alles gespeichert wird

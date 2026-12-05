@@ -6,7 +6,7 @@ description: Twoje konto, preferencje, hasło, uprawnienia i tokeny API
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: f2ec61e6df09174e802478963ba70ff7dee51098
+translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
 ---
 
 # Twój profil
@@ -28,8 +28,7 @@ Profil otwierasz z awatara w prawym górnym rogu: **Profil**.
 
 ## Otwieranie widoku
 
-Lewe menu wymienia widoki profilu w kolejności alfabetycznej. Każdy widok ma własny adres,
-więc możesz linkować do niego bezpośrednio:
+Lewe menu wymienia widoki profilu w kolejności alfabetycznej. Każdy widok ma własny adres, więc możesz linkować do niego bezpośrednio:
 
 | Widok | Adres |
 |---|---|
@@ -39,8 +38,7 @@ więc możesz linkować do niego bezpośrednio:
 | Uprawnienia | `/profile/permissions` |
 | Preferencje | `/profile/preferences` |
 
-Sam `/profile` otwiera pierwszy widok menu. Widoki, na które nie pozwalają twoje role, są ukryte; ich adres otwiera wtedy pierwszy
-widok. **Tokeny API** są widoczne tylko wtedy, gdy jedna z twoich ról ma opcję roli `allowApiTokens`.
+Sam `/profile` otwiera pierwszy widok menu. Widoki, na które nie pozwalają twoje role, są ukryte; ich adres otwiera wtedy pierwszy widok. **Tokeny API** są widoczne tylko wtedy, gdy jedna z twoich ról ma opcję roli `allowApiTokens`.
 
 ---
 

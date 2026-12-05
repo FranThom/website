@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 52d74e32540fba4dfa5078c8976147b39a2ad2cf
+translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
 ---
 
 # Espressioni
@@ -30,9 +30,7 @@ L'attributo `expression` è disponibile su diversi tipi di campo:
 - campo `html`: per costruirne il contenuto HTML
 - campi `yaml` e `list`: per riempirne i dati
 
-Le espressioni JavaScript vengono valutate **lato server** (predefinito) oppure **lato client**, in base alla proprietà `runLocal` del campo.
-Un campo `html`, e i tipi di campo `local`, `local_out` e `credential`, eseguono sempre la loro espressione nel browser, qualunque cosa dica
-`runLocal`.
+Le espressioni JavaScript vengono valutate **lato server** (predefinito) oppure **lato client**, in base alla proprietà `runLocal` del campo. Un campo `html`, e i tipi di campo `local`, `local_out` e `credential`, eseguono sempre la loro espressione nel browser, qualunque cosa dica `runLocal`.
 
 - **Lato server** (`runLocal: false`, il valore predefinito): funzioni predefinite che recuperano dati da API, file e database.
 - **Lato client** (`runLocal: true`): il codice sfrutta l'intero motore JavaScript nella sandbox del browser per calcoli, trasformazioni e manipolazioni.
@@ -43,12 +41,10 @@ Un campo `html`, e i tipi di campo `local`, `local_out` e `credential`, eseguono
 
 Poiché le espressioni vengono valutate con la funzione JavaScript `eval`, l'iniezione di codice è un rischio potenziale:
 
-- **Le espressioni lato server** passano prima da un sanitizzatore: ogni chiamata deve essere una funzione `fn.` o `fnc.`, e vengono rifiutati le righe multiple,
-  `;`, i template literal, `process.env` e i modi per uscire da `eval` (`import`, `require`, `constructor`, ...).
+- **Le espressioni lato server** passano prima da un sanitizzatore: ogni chiamata deve essere una funzione `fn.` o `fnc.`, e vengono rifiutati le righe multiple, `;`, i template literal, `process.env` e i modi per uscire da `eval` (`import`, `require`, `constructor`, ...).
 - **Le espressioni lato client** vengono valutate nella sandbox del browser e si possono considerare sicure.
 
-Quanto è severo il sanitizzatore dipende da
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
+Quanto è severo il sanitizzatore dipende da [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
 
 | Valore | Espressioni lato server |
 |---|---|

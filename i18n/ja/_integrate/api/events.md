@@ -3,7 +3,7 @@ layout: default
 title: ライブイベント
 parent: REST API
 nav_order: 4
-translated_from: 2dcfc48df93271c0e13e05c67682a3b02e6e7e97
+translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
 ---
 
 # ライブイベント
@@ -23,8 +23,7 @@ translated_from: 2dcfc48df93271c0e13e05c67682a3b02e6e7e97
 
 ## ストリーム
 
-`GET /api/v2/events` は、開いたままになる [Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
-のストリームです。サインインしているユーザーなら誰でも、通常の Bearer トークンで開けます。
+`GET /api/v2/events` は、開いたままになる [Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) のストリームです。サインインしているユーザーなら誰でも、通常の Bearer トークンで開けます。
 
 ```bash
 curl -N https://af.example.com/api/v2/events -H "Authorization: Bearer <token>"
@@ -48,10 +47,9 @@ data: {"name":"jobs"}
 | `jobs` | ジョブ。起動、ステータスや出力の変化、削除 |
 | `appearance` | ヘッダーに表示される設定。テーマ、名前、お知らせ、環境変数 |
 | `designer` | デザイナーのロックの取得または解放 |
-| `runners` | ランナー（7.3.0 以降）。RTE の接続または切断、参加の要求、承認または拒否、モードや設定の変更 |
+| `runners` | ランナー（7.3.0 以降）。AnsibleForms ランナーの接続または切断、参加の要求、承認または拒否、モードや設定の変更 |
 
-名前を受け取ったら、表示しているものを通常の API（たとえば `GET /api/v2/job/42` ）で、自分の権限で読み直します。
-頻繁に変わる名前は、最大でも 1 秒に 1 回しか送られません。
+名前を受け取ったら、表示しているものを通常の API（たとえば `GET /api/v2/job/42` ）で、自分の権限で読み直します。頻繁に変わる名前は、最大でも 1 秒に 1 回しか送られません。
 
 ---
 
@@ -68,5 +66,4 @@ data: {"name":"jobs"}
 
 ## ヘルスとメトリクス
 
-liveness と readiness のプローブ（ `/api/v2/live` 、 `/api/v2/ready` ）と Prometheus のメトリクス（ `/api/v2/metrics` ）は、
-ユーザーとして動作するスクリプトではなく、監視ツール向けのものです。 [監視](../production/monitoring.html) を参照してください。
+liveness と readiness のプローブ（ `/api/v2/live` 、 `/api/v2/ready` ）と Prometheus のメトリクス（ `/api/v2/metrics` ）は、ユーザーとして動作するスクリプトではなく、監視ツール向けのものです。 [監視](../production/monitoring.html) を参照してください。

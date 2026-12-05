@@ -2,8 +2,8 @@
 layout: default
 title: Ansible 標準のレイアウト
 parent: Git リポジトリ
-nav_order: 6
-translated_from: ea915eac819df2b716a2a5bdb21e4884d44c6ca4
+nav_order: 9
+translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
 ---
 
 # Ansible 標準のレイアウトのリポジトリ
@@ -41,16 +41,14 @@ infra/
     └── webserver/
 ```
 
-playbook は `playbooks/`、ロールは `roles/` にあるため、Ansible はルートの `ansible.cfg` を通じてロールを見つけます。
-`ansible-playbook` がそのフォルダーで起動した場合にだけ、Ansible はこのファイルを読み込みます。
+playbook は `playbooks/`、ロールは `roles/` にあるため、Ansible はルートの `ansible.cfg` を通じてロールを見つけます。`ansible-playbook` がそのフォルダーで起動した場合にだけ、Ansible はこのファイルを読み込みます。
 
 ```ini
 [defaults]
 roles_path = ./roles
 ```
 
-`ansible.cfg` 内の相対パスは、そのファイルがあるフォルダーから解決されるため、 `collections_path = ./collections` も同じように
-機能します。AWX はプロジェクトの playbook をプロジェクトのルートから実行し、7.8.0 以降はフォームも同じことができます。
+`ansible.cfg` 内の相対パスは、そのファイルがあるフォルダーから解決されるため、 `collections_path = ./collections` も同じように機能します。AWX はプロジェクトの playbook をプロジェクトのルートから実行し、7.8.0 以降はフォームも同じことができます。
 
 ---
 
@@ -77,12 +75,9 @@ roles:
 | 相対パスの `inventory` または `__inventory__` | ルート: `inventories/production/hosts.yaml` |
 | `playbookSubPath` | 引き続き実行フォルダーを移動します。基準はルートになります |
 
-名前で指定したインベントリ (`inventory: production`) は、これまでどおりデザイナーの
-[インベントリ](../designer/) の 1 つです。リポジトリには **Playbook** の用途タイプが必要です。playbook に使用するリポジトリでない
-名前を指定すると、ジョブは `playbookRepository '<name>' is not a repository used for playbooks` で失敗します。
+名前で指定したインベントリ (`inventory: production`) は、これまでどおりデザイナーの [インベントリ](../designer/) の 1 つです。リポジトリには **Playbook** の用途タイプが必要です。playbook に使用するリポジトリでない名前を指定すると、ジョブは `playbookRepository '<name>' is not a repository used for playbooks` で失敗します。
 
-[マルチステップフォーム](../forms/multistep.html) の `ansible` ステップは自分の `playbookRepository` を指定し、
-[ワークフロー](../workflows/file.html#ansibleforms-own-keys) の playbook ノードは `playbook_repository` として指定します。
+[マルチステップフォーム](../forms/multistep.html) の `ansible` ステップは自分の `playbookRepository` を指定し、[ワークフロー](../workflows/file.html#ansibleforms-own-keys) の playbook ノードは `playbook_repository` として指定します。
 
 ---
 
@@ -98,12 +93,9 @@ playbook: playbooks/site.yml
 inventory: inventories/production/hosts.yaml
 ```
 
-`__self__` はフォームの読み込み元のリポジトリで、フォームが指定するほかのリポジトリと同じく **Playbook** の用途タイプが必要です。
-ワークフローの playbook ノードでは、 `playbook_repository: __self__` はワークフローファイルがあるリポジトリです。
+`__self__` はフォームの読み込み元のリポジトリで、フォームが指定するほかのリポジトリと同じく **Playbook** の用途タイプが必要です。ワークフローの playbook ノードでは、 `playbook_repository: __self__` はワークフローファイルがあるリポジトリです。
 
-ローカルのフォームフォルダーにあるフォームはどのリポジトリにもないため、その `__self__` はどのリポジトリも指しません。
-フォームにはそのフォームを名指しする読み込みエラー `Form '<name>': playbookRepository __self__ names the repository the form is in, and the form is in none` が出て、
-起動は理由を示して拒否されます。ローカルのワークフローフォルダーのファイルにあるノードの `__self__` は、そのノードのジョブを失敗させます。
+ローカルのフォームフォルダーにあるフォームはどのリポジトリにもないため、その `__self__` はどのリポジトリも指しません。フォームにはそのフォームを名指しする読み込みエラー `Form '<name>': playbookRepository __self__ names the repository the form is in, and the form is in none` が出て、起動は理由を示して拒否されます。ローカルのワークフローフォルダーのファイルにあるノードの `__self__` は、そのノードのジョブを失敗させます。
 
 ---
 
@@ -116,8 +108,7 @@ inventory: inventories/production/hosts.yaml
 | `playbookRepository` なし | 追加された順で最初の playbook リポジトリ: その `playbooks` フォルダー、なければルート。7.8.0 より前とまったく同じです |
 | `playbookRepository: <name>` あり | そのリポジトリのルート (最初のリポジトリも含む) |
 
-したがって、最初のリポジトリを指定したフォームはそのルートから実行され、 `playbook` もルートから指定します
-(`playbooks/site.yml`)。リポジトリを指定しないフォームは、これまでどおり実行されます。
+したがって、最初のリポジトリを指定したフォームはそのルートから実行され、 `playbook` もルートから指定します (`playbooks/site.yml`)。リポジトリを指定しないフォームは、これまでどおり実行されます。
 
 ---
 
@@ -132,22 +123,27 @@ inventory: inventories/production/hosts.yaml
 | ワークフローの playbook ノード | **実行のしかた** タブに同じ **リポジトリ** フィールド ( `__self__` には **このワークフローのリポジトリ (name)** )、 **実行するもの** にそのリポジトリの playbook |
 | **Playbook** セクション | 最初のリポジトリの playbook (その `playbooks` フォルダー、なければルートから)、続いてほかの各リポジトリ全体を、その名前のフォルダーに |
 
-[**すべての playbook を編集**](../designer/#limited-designers) ロールオプションは、playbook をリポジトリとパスで数えます。
-`infra` の `playbooks/site.yml` を実行するフォームはそのファイルを使い、最初のリポジトリの `site.yml` ではありません。
+[**すべての playbook を編集**](../designer/#limited-designers) ロールオプションは、playbook をリポジトリとパスで数えます。`infra` の `playbooks/site.yml` を実行するフォームはそのファイルを使い、最初のリポジトリの `site.yml` ではありません。
 
 ---
 
-## RTE ランナーでは
+## AnsibleForms ランナーでは
 
-[RTE](../rte/) は、どちらの [ファイルモード](../rte/modes.html) でも、ジョブが指定したリポジトリを受け取ります。
+[AnsibleForms ランナー](../rte/runner/) は、どちらの [ファイルモード](../rte/modes.html) でも、ジョブが指定したリポジトリを受け取ります。
 
-- `RTE_FILES=transfer` (既定) では、アプリは最初のリポジトリの `playbooks` フォルダーではなく、フォームが指定したリポジトリ全体を
-  パックして送ります。
-- `RTE_FILES=local` では、RTE は `REPO_PATH` の下にある、そのリポジトリの自身のクローンから実行します。
+- `RTE_FILES=transfer` (既定) では、アプリは最初のリポジトリの `playbooks` フォルダーではなく、フォームが指定したリポジトリ全体をパックして送ります。
+- `RTE_FILES=local` では、ランナーは `REPO_PATH` の下にある、そのリポジトリの自身のクローンから受け取ります。
 
-リポジトリを指定したフォームを実行するには、RTE が 7.8.0 以降である必要があります。AWX、Semaphore、Rundeck、Jenkins の
-ランナーは自身のテンプレートとジョブを実行します。 `playbookRepository` はそれらのフォームのキーではなく、そのようなランナー上の
-ワークフローノードにもありません。
+リポジトリを指定したフォームを実行するには、ランナーが 7.8.0 以降である必要があります。AWX、Semaphore、Rundeck、Jenkins のランナーは自身のテンプレートとジョブを実行します。 `playbookRepository` はそれらのフォームのキーではなく、そのようなランナー上のワークフローノードにもありません。
+
+リポジトリにないコレクション、ロール、 `ansible.cfg` は、playbook が実行される場所から取得されます。
+
+| ランナー | 取得元 |
+|---|---|
+| Go の [Runner](../rte/runner/) | ジョブのイメージ（ [ランタイム環境](../runtime-environments.html) ）と、 [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) が各ジョブに渡すファイル |
+| [Node ランナー](../rte/run.html) | ランナー自身のコンテナー。そのイメージと、 `/etc/ansible/collections` 、 `/etc/ansible/roles` 、 `/etc/ansible/ansible.cfg` にマウントされたもの |
+
+[Docker Compose](../installation/docker-compose.html) プロジェクトは、 `RTE_JOB_MOUNTS` を通じて、アプリの `ansible.cfg` 、ロール、コレクションを `/etc/ansible` で各ジョブに渡します。Ansible が読み込む `ansible.cfg` は最初に見つけた一つだけなので、リポジトリのルートにある `ansible.cfg` が `/etc/ansible` のものより優先されます。
 
 ---
 
@@ -179,8 +175,7 @@ fields:
     hide: true
 ```
 
-`__inventory__` フィールドは、 **production** の場合にインベントリ `inventories/production/hosts.yaml` を返し、これは `infra` の
-ルートから、横にある `group_vars` とともに読み込まれます。 `site.yml` のロールは、 `ansible.cfg` の `roles_path` を通じて `roles/` から読み込まれます。
+`__inventory__` フィールドは、 **production** の場合にインベントリ `inventories/production/hosts.yaml` を返し、これは `infra` のルートから、横にある `group_vars` とともに読み込まれます。 `site.yml` のロールは、 `ansible.cfg` の `roles_path` を通じて `roles/` から読み込まれます。
 
 ---
 
@@ -214,8 +209,6 @@ fields:
 
 - 届くのは playbook に使用する最初のリポジトリだけなので、Ansible のレイアウトはそのリポジトリでなければなりませんでした。
 - デザイナーの playbook 一覧は `playbooks` フォルダーからの `site.yml` を表示するため、 `playbooks/site.yml` は手で入力していました。
-- `RTE_FILES=transfer` (既定) では、RTE は `playbooks` フォルダーだけを受け取るため、 `../` は `ansible.cfg`、ロール、
-  インベントリに届きませんでした。 `RTE_FILES=local` でしか機能しませんでした。
+- `RTE_FILES=transfer` (既定) では、ランナーは `playbooks` フォルダーだけを受け取っていたため、 `../` は `ansible.cfg`、ロール、インベントリに届きませんでした。 `RTE_FILES=local` でしか機能しませんでした。
 
-そのようなフォームを 7.8.0 に移行するには、 `playbookSubPath: ../` を `playbookRepository: <name>` に置き換えます。
-`playbook` と `__inventory__` はそのままです。
+そのようなフォームを 7.8.0 に移行するには、 `playbookSubPath: ../` を `playbookRepository: <name>` に置き換えます。`playbook` と `__inventory__` はそのままです。

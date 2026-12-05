@@ -3,7 +3,7 @@ layout: default
 title: Processos del sistema
 parent: Tasques
 nav_order: 7
-translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
+translated_from: 1131958f4beac4eb0f93abb51d84d8523fe4b4ca
 ---
 
 # Processos del sistema
@@ -28,7 +28,7 @@ El servidor executa aquests processos sol, cadascun amb un cron a la zona horàr
 | Procés | S'executa per defecte | Què fa |
 |---|---|---|
 | **Acabar les tasques abandonades** | Cada hora | Acaba les tasques que han funcionat un dia sense sortida i que cap runner no ha agafat (vegeu [Tasques abandonades](cleanup.html#abandoned-jobs)) |
-| **Alliberar els nodes aturats** | Cada minut | Allibera les tasques, les reserves i els runners que tenien els nodes d'AnsibleForms i els RTE que han deixat de respondre |
+| **Alliberar els nodes aturats** | Cada minut | Allibera les tasques, les reserves i els runners que tenien els nodes que han deixat de respondre: processos d'AnsibleForms o runners |
 | **Avortar tasques en pausa vençudes** | Cada 5 minuts | Avorta les tasques [en pausa](pausing.html#the-pause-time-limit) més temps que `JOB_PAUSE_MAX_HOURS`, i elimina els punts de control dels playbooks acabats |
 | **Acabar programacions vençudes** | Cada minut | Desactiva o elimina les [programacions](schedules.html) que han arribat al seu final |
 | **Sincronitzar les programacions** | Cada 5 minuts | Torna a llegir de la base de dades les programacions i els pulls dels repositoris, per si s'ha perdut un avís de canvi |
@@ -39,19 +39,17 @@ El servidor executa aquests processos sol, cadascun amb un cron a la zona horàr
 | **Netejar tasques desades** | Cada dia a les 04:00 | Elimina les tasques desades caducades o sense ús durant `STORED_JOB_UNUSED_DAYS`, i oblida els nodes absents des de fa un dia |
 | **Tornar a aplicar el config seed** | Cada minut | Torna a aplicar la [llavor de configuració](../seed/reloading.html) quan el seu fitxer ha canviat |
 
-Els ajustos de retenció es descriuen a [Còpies de seguretat i retenció](../customization/retention.html), i les còpies a
-[Còpies de seguretat](../production/backups.html). El procés **Tornar a aplicar el config seed** està desactivat sense [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+Els ajustos de retenció es descriuen a [Còpies de seguretat i retenció](../customization/retention.html), i les còpies a [Còpies de seguretat](../production/backups.html). El procés **Tornar a aplicar el config seed** està desactivat sense [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
 El límit de temps de la pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), és de 24 hores per defecte; amb `0` el procés no avorta cap tasca.
 
-Aquests processos s'executen al node que fa la feina de fons: el procés sense `AF_ROLE`, o el `worker` que té el bloqueig de worker
-quan l'app es reparteix en diversos nodes (vegeu [Escalat](../production/scaling.html#roles)).
+Aquests processos s'executen al node que fa la feina de fons: el procés sense `AF_ROLE`, o el `worker` que té el bloqueig de worker quan l'app es reparteix en diversos nodes (vegeu [Escalat](../production/scaling.html#roles)).
 
 ---
 
 ## Els bucles del hub de runners
 
-El hub de runners lliura les tasques als RTE, i tres bucles propis s'executen cada pocs segons en lloc de fer-ho amb un cron:
+El hub de runners lliura les tasques als runners d'AnsibleForms, i tres bucles propis s'executen cada pocs segons en lloc de fer-ho amb un cron:
 
 | Bucle | S'executa per defecte | Què fa |
 |---|---|---|
@@ -59,16 +57,13 @@ El hub de runners lliura les tasques als RTE, i tres bucles propis s'executen ca
 | **Trucar als runners entrants** | Cada 10 segons | Truca els runners [entrants](../rte/modes.html#inbound) que aquest node pot tenir, de nou per a un que ha perdut el sòcol |
 | **Purgar tasques de runner velles** | Cada 60 segons | Deixa anar el que aquest node conservava de tasques que han acabat en un altre node |
 
-Els bucles s'executen a cada node que executa l'app web, de manera que amb diversos nodes d'app cadascun té els seus. Un minut, el pas
-més petit d'un cron, és massa gruixut per a ells: cadascun s'executa cada tants segons.
+Els bucles s'executen a cada node que executa l'app web, de manera que amb diversos nodes d'app cadascun té els seus. Un minut, el pas més petit d'un cron, és massa gruixut per a ells: cadascun s'executa cada tants segons.
 
 ---
 
 ## La llista Sistema
 
-La pàgina [Tasques](./) mostra els processos a **Futur**, com a **Sistema**, amb el nombre de processos, per als administradors (opció de rol `showSettings`).
-
-La llista té una fila per procés i bucle, i es torna a llegir cada minut:
+La pàgina [Tasques](./) mostra els processos a **Futur**, com a **Sistema**, amb el nombre de processos, per als administradors (opció de rol `showSettings`). La llista té una fila per procés i bucle, i es torna a llegir cada minut:
 
 | Columna | Mostra |
 |---|---|
@@ -78,8 +73,7 @@ La llista té una fila per procés i bucle, i es torna a llegir cada minut:
 | **Propera execució** | Quan s'executa la propera vegada |
 | **Estat** | Com va anar la darrera execució: `success` o `failed` |
 
-**Columnes** també ofereix **Descripció**, què fa cada procés. Un clic en una fila obre la pàgina del procés. Els processos són de
-l'app mateixa: no es poden afegir ni suprimir.
+**Columnes** també ofereix **Descripció**, què fa cada procés. Un clic en una fila obre la pàgina del procés. Els processos són de l'app mateixa: no es poden afegir ni suprimir.
 
 ---
 
@@ -93,19 +87,14 @@ La pàgina d'un procés té tres pestanyes, amb **Executa ara** i **Desa** a sob
 | **Programació** | Quan s'executa: un cron per a un procés, un **Interval** en segons per a un bucle |
 | **Execucions** | Cada execució registrada, la més recent primer |
 
-**Paràmetre aplicat** indica la variable i el seu valor, com ara `JOB_RETENTION_DAYS` 90, amb **Canvia-ho a Configuració** per obrir
-la pestanya de configuració que la canvia. Un procés sense aquest ajust mostra un guió.
+**Paràmetre aplicat** indica la variable i el seu valor, com ara `JOB_RETENTION_DAYS` 90, amb **Canvia-ho a Configuració** per obrir la pestanya de configuració que la canvia. Un procés sense aquest ajust mostra un guió.
 
 ### La pestanya Programació
 {: .no_toc }
 
-El cron d'un procés s'edita amb el mateix editor que el d'una programació: valors predefinits, l'expressió en paraules i les tres
-execucions següents, a la zona horària del servidor. Pren 5 camps (minut, hora, dia, mes i dia de la setmana) i s'ha de tornar a
-executar. Un bucle pren un nombre enter de segons, dins dels seus límits, que indica la línia sota el camp.
+El cron d'un procés s'edita amb el mateix editor que el d'una programació: valors predefinits, l'expressió en paraules i les tres execucions següents, a la zona horària del servidor. Pren 5 camps (minut, hora, dia, mes i dia de la setmana) i s'ha de tornar a executar. Un bucle pren un nombre enter de segons, dins dels seus límits, que indica la línia sota el camp.
 
-**Desa** escriu el valor al fitxer de configuració gestionat, com fan les pàgines de configuració, i l'aplica de seguida a cada node,
-sense reiniciar. Un valor definit a l'entorn del procés, o qualsevol valor amb [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`,
-es mostra només de lectura, amb la línia *Definit per la variable d'entorn* i el seu nom.
+**Desa** escriu el valor al fitxer de configuració gestionat, com fan les pàgines de configuració, i l'aplica de seguida a cada node, sense reiniciar. Un valor definit a l'entorn del procés, o qualsevol valor amb [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, es mostra només de lectura, amb la línia *Definit per la variable d'entorn* i el seu nom.
 
 ### La pestanya Execucions
 {: .no_toc }
@@ -131,12 +120,9 @@ Un bucle s'executa massa sovint per tenir una fila per passada. La seva pestanya
 ### Executa ara
 {: .no_toc }
 
-**Executa ara** executa el procés de seguida, al node que executa els processos, i registra l'execució amb el teu nom. Està
-desactivat mentre una execució del procés està en curs, i per a un procés **Desactivat**. Una execució llarga, com ara la còpia
-nocturna, continua després que la pàgina respongui.
+**Executa ara** executa el procés de seguida, al node que executa els processos, i registra l'execució amb el teu nom. Està desactivat mentre una execució del procés està en curs, i per a un procés **Desactivat**. Una execució llarga, com ara la còpia nocturna, continua després que la pàgina respongui.
 
-**Executa ara** d'un bucle executa una passada al node que serveix la pàgina, i es rebutja on el hub de runners no s'executa. Cada
-**Executa ara** s'escriu al registre d'auditoria com a `system.task.run`.
+**Executa ara** d'un bucle executa una passada al node que serveix la pàgina, i es rebutja on el hub de runners no s'executa. Cada **Executa ara** s'escriu al registre d'auditoria com a `system.task.run`.
 
 ---
 
@@ -166,9 +152,7 @@ Un valor que no és un cron vàlid, o uns segons fora dels límits, definit a m�
 ### CONFIG_SEED_RELOAD_SECONDS
 {: .no_toc }
 
-Abans de la 7.8.0 la llavor de configuració es comprovava cada [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS).
-Aquesta variable és obsoleta des de la 7.8.0, en favor de `CONFIG_SEED_RELOAD_CRON`, i s'eliminarà a la 8.0. Mentre
-`CONFIG_SEED_RELOAD_CRON` no estigui definida, encara es llegeix com un cron, amb un avís al registre en arrencar:
+Abans de la 7.8.0 la llavor de configuració es comprovava cada [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS). Aquesta variable és obsoleta des de la 7.8.0, en favor de `CONFIG_SEED_RELOAD_CRON`, i s'eliminarà a la 8.0. Mentre `CONFIG_SEED_RELOAD_CRON` no estigui definida, encara es llegeix com un cron, amb un avís al registre en arrencar:
 
 | `CONFIG_SEED_RELOAD_SECONDS` | Es llegeix com |
 |---|---|
@@ -178,5 +162,4 @@ Aquesta variable és obsoleta des de la 7.8.0, en favor de `CONFIG_SEED_RELOAD_C
 | `0` | La recàrrega està desactivada |
 | Qualsevol altre nombre | El més proper d'aquests, cosa que indica el registre |
 
-La pestanya **Programació** del procés mostra aquest cron amb la línia *De CONFIG_SEED_RELOAD_SECONDS, obsoleta; un cron desat aquí
-la substitueix.* **Desa** escriu `CONFIG_SEED_RELOAD_CRON`, que a partir d'aleshores té prioritat sobre la variable antiga.
+La pestanya **Programació** del procés mostra aquest cron amb la línia *De CONFIG_SEED_RELOAD_SECONDS, obsoleta; un cron desat aquí la substitueix.* **Desa** escriu `CONFIG_SEED_RELOAD_CRON`, que a partir d'aleshores té prioritat sobre la variable antiga.

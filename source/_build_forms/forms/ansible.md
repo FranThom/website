@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Ansible forms
-parent: Forms
+parent: "Form types"
 nav_order: 2
 ---
 
@@ -34,29 +34,17 @@ Forms that run a local Ansible playbook
 
 ## The repository a playbook runs from
 
-Since 7.8.0 a form may name the repository its playbook runs from, with `playbookRepository`.
+Since 7.8.0 a form may name the repository its playbook runs from, with `playbookRepository`. Without it, the playbook runs from the first repository used for playbooks, from its `playbooks` folder (else its root), as before. With it, the playbook runs from the root of the repository named, so that repository's `ansible.cfg`, `roles/` and relative inventory paths apply, and `playbook` is given from the root (`playbooks/site.yml`). The layout and a full example are in [A repository in Ansible's own layout](../repositories/ansible-layout.html).
 
-Without it, the playbook runs from the first repository used for playbooks, from its `playbooks` folder (else its root), as
-before. With it, the playbook runs from the root of the repository named, so that repository's `ansible.cfg`, `roles/` and
-relative inventory paths apply, and `playbook` is given from the root (`playbooks/site.yml`). The layout and a full example
-are in [A repository in Ansible's own layout](../repositories/ansible-layout.html).
+`playbookRepository: __self__` names the repository the form itself is read from, so a form kept with its playbook never names its repository. A form in no repository (the local forms folder) cannot use it: its launch is refused. See [The repository the form is in](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-`playbookRepository: __self__` names the repository the form itself is read from, so a form kept with its playbook never
-names its repository. A form in no repository (the local forms folder) cannot use it: its launch is refused. See
-[The repository the form is in](../repositories/ansible-layout.html#the-repository-the-form-is-in).
-
-Since 7.9.0 the playbook receives the name of the form that started it as `__ansibleforms__.form.name`, so a playbook
-shared by several forms can tell which one it was launched from. See
-[AnsibleForms info](../faq.html#ansibleforms-info) for what else `__ansibleforms__` holds. It is reserved: no
-field of a form may take that name.
+Since 7.9.0 the playbook receives the name of the form that started it as `__ansibleforms__.form.name`, so a playbook shared by several forms can tell which one it was launched from. See [AnsibleForms info](../faq.html#ansibleforms-info) for what else `__ansibleforms__` holds. It is reserved: no field of a form may take that name.
 
 ---
 
 ## Its runtime environment
 
-Since 7.9.0 an ansible form may name the image its jobs run in, with `executionEnvironment` (**Runtime environment** in the Designer).
-
-It takes one of these names, which the Designer's dropdown offers:
+Since 7.9.0 an ansible form may name the image its jobs run in, with `executionEnvironment` (**Runtime environment** in the Designer). It takes one of these names, which the Designer's dropdown offers:
 
 | Name | The image |
 |---|---|
@@ -71,14 +59,9 @@ runner: zone-a
 executionEnvironment: rte-netapp
 ```
 
-It needs a runner that runs each job in a container of its own, the [RTE Runner](../rte/runner/) written in Go. A Node RTE runs every
-job in its own image: a job that names an image there fails, saying so, and under the field the Designer warns
-`Runner <name> runs every job in its own image: name a runner written in Go.` A name that is no image a job may run in, such as a
-runtime environment never built, fails the job too.
+It needs a runner that runs each job in a container of its own, the [Runner](../rte/runner/) written in Go. The [Node runner](../rte/run.html) runs every job in its own image: a job that names an image there fails, saying so, and under the field the Designer warns `Runner <name> runs every job in its own image: name a runner written in Go.` A name that is no image a job may run in, such as a runtime environment never built, fails the job too.
 
-Without it, the job runs in the runner's **Default image**, set on the RTE tab of [its page](../runners/runner-page.html#an-rtes-settings),
-else in the Runner's own `RTE_IMAGE`. The job's page shows the image it ran in, as **Image**. A field named
-`__executionEnvironment__` sets it at launch, and an ansible step of a [multistep form](multistep.html) may name its own.
+Without it, the job runs in the runner's **Default image**, set on the Settings tab of [its page](../runners/runner-page.html#the-settings-tab), else in the Runner's own `RTE_IMAGE`. The job's page shows the image it ran in, as **Image**. A field named `__executionEnvironment__` sets it at launch, and an ansible step of a [multistep form](multistep.html) may name its own.
 
 ---
 

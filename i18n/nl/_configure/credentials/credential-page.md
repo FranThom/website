@@ -3,7 +3,7 @@ layout: default
 title: "De pagina van een referentie"
 parent: Inloggegevens
 nav_order: 3
-translated_from: 131e4170dbd8383291c1d849a7659eab851ae162
+translated_from: 7e251c0b3ab677a0041bf7d12978a9a6d8c3634a
 ---
 
 # De pagina van een referentie
@@ -22,14 +22,9 @@ De pagina van een referentie toont de stappen van haar dialoogvenster als tabbla
 | Opslag | Database of Geheimenkluis, en de store en de referentie. Niet voor CyberArk of HashiCorp Vault. |
 | Gebruikt door | Alles wat deze referentie noemt: secret stores, meldingskanalen, repositories, LDAP-directory's, SSO-providers, runners, [databases](../databases.html) (vanaf 7.5.0), [registries](../registries.html) (vanaf 7.9.0), de chat-assistent, formulieren en de workflows van de designer. Een rij opent het. |
 
-Het wachtwoord wordt in het tabblad **Aanmelding** getypt en wordt na het opslaan nooit meer getoond: leeg gelaten blijft het opgeslagen wachtwoord staan. Hetzelfde geldt
-voor de clientsleutel van een CyberArk-referentie, en vanaf 7.6.0 voor de privésleutel en de wachtwoordzin van een SSH-referentie.
+Het wachtwoord wordt in het tabblad **Aanmelding** getypt en wordt na het opslaan nooit meer getoond: leeg gelaten blijft het opgeslagen wachtwoord staan. Hetzelfde geldt voor de clientsleutel van een CyberArk-referentie, en vanaf 7.6.0 voor de privésleutel en de wachtwoordzin van een SSH-referentie.
 
-Vanaf 7.6.0 geldt dat alleen zolang de aanmeldkeuze gelijk blijft. Gewijzigd (een SSH-**Privésleutel** naar **Wachtwoord** en terug, een
-SMTP-**Geen aanmelding** naar **Aanmelding**, een Entra ID-**Certificaat** naar **Geheim** en terug, een **Token** naar een **Wachtwoord** en
-terug) past niets opgeslagens erbij: het nieuwe geheim dat ze nodig heeft is verplicht, en **Opslaan** vraagt erom. Een SSH-referentie die
-naar **Wachtwoord** gaat, wist bij **Opslaan** haar opgeslagen privésleutel en wachtwoordzin, zoals het tabblad onder de keuze zegt. Met
-**Schrijven naar een sleutel** in het tabblad **Opslag** worden alleen de keuzes met een wachtwoord aangeboden, zie [Hoe een referentie zich aanmeldt](types.html#how-a-credential-signs-in).
+Vanaf 7.6.0 geldt dat alleen zolang de aanmeldkeuze gelijk blijft. Gewijzigd (een SSH-**Privésleutel** naar **Wachtwoord** en terug, een SMTP-**Geen aanmelding** naar **Aanmelding**, een Entra ID-**Certificaat** naar **Geheim** en terug, een **Token** naar een **Wachtwoord** en terug) past niets opgeslagens erbij: het nieuwe geheim dat ze nodig heeft is verplicht, en **Opslaan** vraagt erom. Een SSH-referentie die naar **Wachtwoord** gaat, wist bij **Opslaan** haar opgeslagen privésleutel en wachtwoordzin, zoals het tabblad onder de keuze zegt. Met **Schrijven naar een sleutel** in het tabblad **Opslag** worden alleen de keuzes met een wachtwoord aangeboden, zie [Hoe een referentie zich aanmeldt](types.html#how-a-credential-signs-in).
 
 Rechtsboven staan **Verbinding testen** (alleen voor databasereferenties), **Verwijderen** en **Opslaan**.
 

@@ -5,7 +5,7 @@ parent: セキュリティ
 nav_order: 2
 redirect_from:
   - /production/https.html
-translated_from: 2d8601a66c8f664c1cf762e7829e2c1251248a19
+translated_from: df54aa3e3f4a5bc00ab529b615a11ed1dddb90fc
 ---
 
 # HTTPS
@@ -41,27 +41,21 @@ TLS は三つの場所のいずれかで終端でき、このページの設定�
 | [`HTTPS_KEY`](../customization/server.html#env_HTTPS_KEY) | `%PERSISTENT_FOLDER%/certificates/key.pem` | 秘密鍵（PEM） |
 | [`HTTPS_CERT`](../customization/server.html#env_HTTPS_CERT) | `%PERSISTENT_FOLDER%/certificates/cert.pem` | サーバー証明書（PEM） |
 
-コンテナーイメージでは永続フォルダーは `/app/dist/persistent` なので、既定のファイルは
-`/app/dist/persistent/certificates/key.pem` と `cert.pem` です。docker-compose プロジェクトでは、ホストの `data/certificates/` です。
+コンテナーイメージでは永続フォルダーは `/app/dist/persistent` なので、既定のファイルは `/app/dist/persistent/certificates/key.pem` と `cert.pem` です。docker-compose プロジェクトでは、ホストの `data/certificates/` です。
 
 ---
 
 ## サンプル証明書
 
-`HTTPS=1` で、起動時にいずれかのファイルがない場合、AnsibleForms は `httpsKey or httpsCert not found, copying from
-templates` とログに記録し、イメージからサンプルのキーと証明書を設定されたパスにコピーします。そのコピーに失敗すると、
-アプリケーションは停止します。
+`HTTPS=1` で、起動時にいずれかのファイルがない場合、AnsibleForms は `httpsKey or httpsCert not found, copying from templates` とログに記録し、イメージからサンプルのキーと証明書を設定されたパスにコピーします。そのコピーに失敗すると、アプリケーションは停止します。
 
-この証明書は `CN=ansibleforms` の自己署名証明書で、 **すべてのインストールで同じ** です。その秘密鍵は公開されているイメージに
-含まれています。最初に試すには問題ありませんが、ブラウザーは警告を表示し、誰でもそれで保護された通信を復号できます。
-インスタンスが実際の認証情報を保持する前に置き換えてください。
+この証明書は `CN=ansibleforms` の自己署名証明書で、 **すべてのインストールで同じ** です。その秘密鍵は公開されているイメージに含まれています。最初に試すには問題ありませんが、ブラウザーは警告を表示し、誰でもそれで保護された通信を復号できます。インスタンスが実際の認証情報を保持する前に置き換えてください。
 
 ---
 
 ## 証明書の置き換え
 
-ユーザーが入力するホスト名向けに、自社の CA または ACME クライアントが発行した PEM 形式の証明書を使います。
-証明書ファイルにはフルチェーンを含めることができます。サーバー証明書を先に、その後に中間証明書を置きます。
+ユーザーが入力するホスト名向けに、自社の CA または ACME クライアントが発行した PEM 形式の証明書を使います。証明書ファイルにはフルチェーンを含めることができます。サーバー証明書を先に、その後に中間証明書を置きます。
 
 1. ファイルを永続フォルダー、またはアプリケーションが読めるどこかにコピーします。
 
@@ -87,10 +81,6 @@ openssl req -x509 -newkey rsa:4096 -nodes -days 825 \
 
 ## 再起動なしの更新
 
-設定ページで `HTTPS_KEY` または `HTTPS_CERT` を変更すると、実行中のサーバーでキーと証明書が再読み込みされます。
-新しい接続には新しい証明書が使われ、開いている接続は古いもののままです。新しいファイルを読めないか、有効な組み合わせに
-ならない場合は、現在の証明書がそのまま使われ、警告がログに記録されます。
+設定ページで `HTTPS_KEY` または `HTTPS_CERT` を変更すると、実行中のサーバーでキーと証明書が再読み込みされます。新しい接続には新しい証明書が使われ、開いている接続は古いもののままです。新しいファイルを読めないか、有効な組み合わせにならない場合は、現在の証明書がそのまま使われ、警告がログに記録されます。
 
-これが機能するのは、設定ページが環境に書き込める（ [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)
-が `1` ）場合で、かつ変数が実際の環境で設定されていない場合だけです。更新で同じパスのファイルを置き換える場合は、
-アプリケーションを再起動してください。
+これが機能するのは、設定ページが環境に書き込める（ [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT) が `1` ）場合で、かつ変数が実際の環境で設定されていない場合だけです。更新で同じパスのファイルを置き換える場合は、アプリケーションを再起動してください。

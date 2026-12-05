@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Common properties
-parent: Forms
+parent: "Form types"
 nav_order: 1
 ---
 
@@ -13,8 +13,7 @@ Properties shared by every form type
 
 ---
 
-These properties apply to **all form types**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`,
-`workflow`, `multistep` (deprecated) and `subform`.
+These properties apply to **all form types**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `workflow`, `multistep` (deprecated) and `subform`.
 
 All other properties are type-specific and documented on the page of the respective form type.
 

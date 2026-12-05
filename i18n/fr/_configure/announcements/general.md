@@ -3,7 +3,7 @@ layout: default
 title: Général
 parent: Annonces
 nav_order: 1
-translated_from: e5c14d608eacfef0f3aa1a322d0ac0275b55f91e
+translated_from: 50047c135c66bdc550e4ce42d9274c64afff09a9
 ---
 
 # Général
@@ -21,8 +21,7 @@ L'interrupteur Activée de chaque annonce, qui a remplacé l'interrupteur commun
 
 Depuis la 7.3.0, chaque annonce s'active ou se désactive séparément, avec son interrupteur **Activée**.
 
-Une nouvelle annonce est activée. **Désactiver** dans le menu de sa ligne, ou l'interrupteur **Activée** sur sa page, la masque sous l'en-tête et la garde
-dans la liste, et **Activer** l'affiche à nouveau de sa date de début à sa date de fin. L'interrupteur est enregistré immédiatement.
+Une nouvelle annonce est activée. **Désactiver** dans le menu de sa ligne, ou l'interrupteur **Activée** sur sa page, la masque sous l'en-tête et la garde dans la liste, et **Activer** l'affiche à nouveau de sa date de début à sa date de fin. L'interrupteur est enregistré immédiatement.
 
 ---
 

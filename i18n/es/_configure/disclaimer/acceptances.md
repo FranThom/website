@@ -3,7 +3,7 @@ layout: default
 title: Aceptaciones
 parent: Aviso legal
 nav_order: 3
-translated_from: 952000db809a111ac98ba2850a5eb8b31e7a96f5
+translated_from: bc92a57370ab6a0f50e770b852d6f61eca6a0725
 ---
 
 # Aceptaciones
@@ -35,7 +35,6 @@ Cada aceptación se registra con el usuario y la versión, y la pestaña **Acept
 
 Desde la 7.3.0 se puede pedir a los usuarios que elijas que vuelvan a aceptar una versión, sin pedírselo a todos.
 
-**Volver a pedir**, en el menú de una fila o sobre las filas marcadas en la lista, borra esas aceptaciones tras una confirmación: esos
-usuarios vuelven a ver el aviso legal en su siguiente petición, sin tener que iniciar sesión de nuevo. La lista también se puede exportar, como cualquier tabla.
+**Volver a pedir**, en el menú de una fila o sobre las filas marcadas en la lista, borra esas aceptaciones tras una confirmación: esos usuarios vuelven a ver el aviso legal en su siguiente petición, sin tener que iniciar sesión de nuevo. La lista también se puede exportar, como cualquier tabla.
 
 El [registro de auditoría](../production/logs.html#audit-trail) también guarda cada aceptación, cada rechazo y cada cambio del aviso legal.

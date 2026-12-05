@@ -3,7 +3,7 @@ layout: default
 title: Servidor e base de dados
 parent: Variáveis de ambiente
 nav_order: 1
-translated_from: 0e4bba71dd8dd8efdf5ed7ff9c9644b1c0a89185
+translated_from: 416b776131c2fdc3746efdd57de711a372ba2012
 ---
 
 # Servidor e base de dados
@@ -36,9 +36,7 @@ Atrás de um reverse proxy que termina o TLS, em `/ansibleforms`, com um MySQL e
       - DB_PASSWORD=change-me
 ```
 
-Estas substituem as linhas `DB_*` e `PORT` que o ficheiro compose já tem aí, que prevalecem sobre os mesmos nomes no `.env`. Remova
-o serviço `mysqldb` e o `depends_on` que espera por ele, e mapeie a porta 8000 em `ports`. O lado do proxy está descrito na página
-[Reverse proxy](../production/reverse-proxy.html).
+Estas substituem as linhas `DB_*` e `PORT` que o ficheiro compose já tem aí, que prevalecem sobre os mesmos nomes no `.env`. Remova o serviço `mysqldb` e o `depends_on` que espera por ele, e mapeie a porta 8000 em `ports`. O lado do proxy está descrito na página [Reverse proxy](../production/reverse-proxy.html).
 
 ---
 

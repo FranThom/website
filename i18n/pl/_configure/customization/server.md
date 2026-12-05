@@ -3,7 +3,7 @@ layout: default
 title: Serwer i baza danych
 parent: Zmienne środowiskowe
 nav_order: 1
-translated_from: 0e4bba71dd8dd8efdf5ed7ff9c9644b1c0a89185
+translated_from: 416b776131c2fdc3746efdd57de711a372ba2012
 ---
 
 # Serwer i baza danych
@@ -36,9 +36,7 @@ Za reverse proxy, które terminuje TLS, pod `/ansibleforms`, z zewnętrzną baz�
       - DB_PASSWORD=change-me
 ```
 
-Zastępują one linie `DB_*` i `PORT`, które plik compose już tam ma i które wygrywają z tymi samymi nazwami w `.env`. Usuń
-usługę `mysqldb` i `depends_on`, które na nią czeka, a w `ports` zmapuj port 8000. Konfigurację po stronie proxy opisuje
-strona [Reverse proxy](../production/reverse-proxy.html).
+Zastępują one linie `DB_*` i `PORT`, które plik compose już tam ma i które wygrywają z tymi samymi nazwami w `.env`. Usuń usługę `mysqldb` i `depends_on`, które na nią czeka, a w `ports` zmapuj port 8000. Konfigurację po stronie proxy opisuje strona [Reverse proxy](../production/reverse-proxy.html).
 
 ---
 

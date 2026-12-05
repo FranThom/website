@@ -3,7 +3,7 @@ layout: default
 title: Monitorização
 parent: Em produção
 nav_order: 5
-translated_from: b2bf7ba817910d15cd4fe5c5eb5881dba1ebacd5
+translated_from: 1bc327c87208f2f6b8ecfffb1d5600d69674963f
 ---
 
 # Monitorização
@@ -19,8 +19,7 @@ Sondas de saúde para um balanceador de carga ou para o Kubernetes, métricas do
 
 ## Sondas de saúde
 
-Dois endpoints dizem a um balanceador de carga, a um healthcheck de contentor ou ao Kubernetes se um processo pode receber tráfego.
-Nenhum precisa de início de sessão, e nenhum devolve nada sobre a configuração:
+Dois endpoints dizem a um balanceador de carga, a um healthcheck de contentor ou ao Kubernetes se um processo pode receber tráfego. Nenhum precisa de início de sessão, e nenhum devolve nada sobre a configuração:
 
 | Endpoint | Responde | Use-o para |
 |----------|---------|------------|
@@ -31,22 +30,15 @@ Um processo está pronto quando se verifica tudo isto:
 
 * não está a encerrar (`stopping`)
 * a base de dados responde (`database unreachable`)
-* o esquema existe (`schema not provisioned`) e está completo, com todas as tabelas, colunas e índices desta versão
-  (`schema not upgraded`); esta última verificação fica em cache durante 30 segundos, por isso uma sonda a cada poucos segundos continua barata
+* o esquema existe (`schema not provisioned`) e está completo, com todas as tabelas, colunas e índices desta versão (`schema not upgraded`); esta última verificação fica em cache durante 30 segundos, por isso uma sonda a cada poucos segundos continua barata
 
-Com um [`BASE_URL`](../customization/server.html#env_BASE_URL), os caminhos começam por ele, por exemplo
-`/ansibleforms/api/v2/ready`. Um ambiente de execução (RTE) responde às mesmas sondas em `/live` e `/ready`, sem a
-verificação de esquema completo; não está pronto enquanto esvazia as suas tarefas no encerramento, para que não lhe seja enviada nenhuma tarefa nova. Um RTE de saída
-também não está pronto (`not connected to the app`) até o seu socket para a aplicação estar aberto.
-Um processo iniciado com `AF_ROLE=worker` não tem interface web: responde só a `/api/v2/version` e `/health` para o
-healthcheck do seu contentor. Consulte [Escalabilidade](scaling.html) para as funções.
+Com um [`BASE_URL`](../customization/server.html#env_BASE_URL), os caminhos começam por ele, por exemplo `/ansibleforms/api/v2/ready`. O [runner](../rte/runner/) próprio do AnsibleForms, o Runner em Go ou o runner Node, responde às mesmas sondas em `/live` e `/ready`, sem a verificação de esquema completo; não está pronto enquanto esvazia as suas tarefas no encerramento, para que não lhe seja enviada nenhuma tarefa nova. Um runner de saída também não está pronto (`not connected to the controller`) até o seu socket para o controlador estar aberto. Um processo iniciado com `AF_ROLE=worker` não tem interface web: responde só a `/api/v2/version` e `/health` para o healthcheck do seu contentor. Consulte [Escalabilidade](scaling.html) para as funções.
 
 ---
 
 ## Métricas do Prometheus
 
-Defina [`METRICS_TOKEN`](../customization/features.html#env_METRICS_TOKEN) com uma string aleatória longa para servir métricas do Prometheus.
-Um processo que serve a aplicação web responde em `/api/v2/metrics`, um RTE em `/metrics`:
+Defina [`METRICS_TOKEN`](../customization/features.html#env_METRICS_TOKEN) com uma string aleatória longa para servir métricas do Prometheus. Um processo que serve a aplicação web responde em `/api/v2/metrics`, um [runner Node](../rte/run.html) em `/metrics`; o Runner em Go não serve métricas:
 
 ```yaml
 scrape_configs:
@@ -59,8 +51,7 @@ scrape_configs:
       - targets: ['forms01.example.com:8000']
 ```
 
-Sem `METRICS_TOKEN` os endpoints respondem `404`, como se não existissem, e um pedido sem o cabeçalho
-`Authorization: Bearer <token>` correto recebe `401`. Cada processo reporta os seus próprios valores, por isso recolha cada um:
+Sem `METRICS_TOKEN` os endpoints respondem `404`, como se não existissem, e um pedido sem o cabeçalho `Authorization: Bearer <token>` correto recebe `401`. Cada processo reporta os seus próprios valores, por isso recolha cada um:
 
 | Métrica | O que mede |
 |--------|------------------|
@@ -71,18 +62,16 @@ Sem `METRICS_TOKEN` os endpoints respondem `404`, como se não existissem, e um 
 | `af_jobs_ended_24h{status}` | Tarefas que terminaram nas últimas 24 horas, por estado |
 | `af_nodes{role,alive}` | Os processos registados na base de dados, por função, vivos ou não |
 | `af_login_failures_total`, `af_login_lockouts_total` | Inícios de sessão falhados e bloqueios de conta |
-| `af_rte_running_jobs`, `af_rte_max_jobs` | Num RTE: os playbooks que corre agora, e quantos pode correr ao mesmo tempo |
-| `af_rte_socket_connected` | Num RTE em modo socket: `1` enquanto o seu socket para a aplicação está aberto, `0` quando não está |
+| `af_rte_running_jobs`, `af_rte_max_jobs` | Num runner Node: os playbooks que corre agora, e quantos pode correr ao mesmo tempo |
+| `af_rte_socket_connected` | Num runner Node num modo socket: `1` enquanto o seu socket está aberto, `0` quando não está |
 
-Os valores das tarefas e dos nós são lidos da base de dados em cada recolha. Quando a base de dados não responde ficam
-de fora, e a recolha continua a ter sucesso com as outras métricas.
+Os valores das tarefas e dos nós são lidos da base de dados em cada recolha. Quando a base de dados não responde ficam de fora, e a recolha continua a ter sucesso com as outras métricas.
 
 ---
 
 ## A página Estado
 
-A página **Estado**, em **Definições > Sistema**, mostra aos utilizadores com a opção de função `showSettings` como está a instância.
-Só lê, por isso atualizá-la nunca envia emails nem lança uma tarefa. Tem dois separadores, e o número de problemas aparece na etiqueta do separador **Verificações**.
+A página **Estado**, em **Definições > Sistema**, mostra aos utilizadores com a opção de função `showSettings` como está a instância. Só lê, por isso atualizá-la nunca envia emails nem lança uma tarefa. Tem dois separadores, e o número de problemas aparece na etiqueta do separador **Verificações**.
 
 ### Verificações
 
@@ -102,7 +91,7 @@ Cada verificação está verde (saudável), âmbar (requer atenção) ou vermelh
 | Repositórios | Vermelho quando um repositório falhou ou não tem working tree em disco |
 | Config seed | O ficheiro do [config seed](../seed/) é legível e válido, e o seu último recarregamento funcionou |
 | Cofres de segredos | Todos os cofres de segredos respondem, âmbar quando o token de um HashiCorp Vault expira em breve |
-| Runners | Todos os runners respondem, âmbar quando não há nenhum ou não há um RTE predefinido |
+| Runners | Todos os runners respondem, âmbar quando não há nenhum ou não há um runner AnsibleForms predefinido |
 | Expressões do servidor | Âmbar quando [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) é `legacy` |
 | Segredos | Âmbar quando `ENCRYPTION_SECRET` é a predefinição pública ou `ACCESS_TOKEN_SECRET` não está definida |
 | LDAP | O servidor LDAP está acessível e o seu certificado TLS é válido, sem iniciar sessão nele |
@@ -112,10 +101,6 @@ Cada verificação está verde (saudável), âmbar (requer atenção) ou vermelh
 
 ### Informação
 
-Factos sobre a instância que não têm veredicto, as primeiras coisas que se pedem num pedido de suporte: a versão do
-AnsibleForms, o URL base, a versão e o host da base de dados, a origem da configuração, o config seed, as definições de
-retenção, os métodos de autenticação, o servidor do [canal de email](../notification-channels.html) ativo, o nível e o caminho
-do registo, o tempo de atividade, o fuso horário, a versão do Node.js e a plataforma.
+Factos sobre a instância que não têm veredicto, as primeiras coisas que se pedem num pedido de suporte: a versão do AnsibleForms, o URL base, a versão e o host da base de dados, a origem da configuração, o config seed, as definições de retenção, os métodos de autenticação, o servidor do [canal de email](../notification-channels.html) ativo, o nível e o caminho do registo, o tempo de atividade, o fuso horário, a versão do Node.js e a plataforma.
 
-A página lê `/api/v2/health`, que precisa de um utilizador com sessão iniciada e `showSettings`. Para um sistema de monitorização, use em vez disso as
-sondas e as métricas acima.
+A página lê `/api/v2/health`, que precisa de um utilizador com sessão iniciada e `showSettings`. Para um sistema de monitorização, use em vez disso as sondas e as métricas acima.

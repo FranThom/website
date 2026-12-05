@@ -84,8 +84,7 @@ All jobs with their status and times, filtered by status from the left menu.
 
 ## Multi Step
 
-A multistep job, with the output of each step under the main job. Multistep forms are deprecated since 7: a
-[workflow](../workflows/) chains playbooks, templates and approvals instead.
+A multistep job, with the output of each step under the main job. Multistep forms are deprecated since 7: a [workflow](../workflows/) chains playbooks, templates and approvals instead.
 
 ![Multi Step Form](../assets/screenshots/multistep.jpg)
 
@@ -93,7 +92,6 @@ A multistep job, with the output of each step under the main job. Multistep form
 
 ## Schedules
 
-Schedule forms to run at specific times or intervals. The [cron examples](../faq.html#which-cron-expressions-can-i-use) list common
-expressions, and explain which time zone a schedule runs in.
+Schedule forms to run at specific times or intervals. The [cron examples](../faq.html#which-cron-expressions-can-i-use) list common expressions, and explain which time zone a schedule runs in.
 
 ![Schedules](../assets/screenshots/schedules.jpg)

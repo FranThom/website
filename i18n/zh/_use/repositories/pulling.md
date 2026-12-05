@@ -3,7 +3,7 @@ layout: default
 title: 拉取更改
 parent: Git 仓库
 nav_order: 3
-translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
+translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 ---
 
 # 拉取更改
@@ -19,8 +19,7 @@ translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
 
 ## 拉取更改
 
-仓库可以按计划拉取、在启动时拉取、从页面拉取，或者通过 API 拉取；没有 webhook 端点。自 7.9.0 起，已关闭的
-仓库不会被其中任何一种方式拉取（参见[停用仓库](adding.html#turning-a-repository-off)）。
+仓库可以按计划拉取、在启动时拉取、从页面拉取，或者通过 API 拉取；没有 webhook 端点。自 7.9.0 起，已关闭的仓库不会被其中任何一种方式拉取（参见[停用仓库](adding.html#turning-a-repository-off)）。
 
 | 触发方式 | 方法 |
 |---|---|
@@ -38,17 +37,13 @@ AnsibleForms 没有专门的 webhook 接收端，但 CI 作业或 git 服务器�
 curl -X POST -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/repository/forms/pull
 ```
 
-按照 [API 令牌](../profile/api-token.html)中的说明创建令牌，用户的角色需要拥有 `showSettings` 或
-`showConnectionsSettings` 。 `/api/v2/forms-repos/pull/<name>` 则需要 `showDesigner` 和 `allowFormDesign` ，并且设计器
-已开启（ [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER) ）。 `GET /api/v2/repository/<name>` 会返回
-`head` 、 `status` 和 `output` ，因此流水线可以在拉取后检查实例运行的是哪个提交。
+按照 [API 令牌](../profile/api-token.html)中的说明创建令牌，用户的角色需要拥有 `showSettings` 或 `showConnectionsSettings` 。 `/api/v2/forms-repos/pull/<name>` 则需要 `showDesigner` 和 `allowFormDesign` ，并且设计器已开启（ [`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER) ）。 `GET /api/v2/repository/<name>` 会返回 `head` 、 `status` 和 `output` ，因此流水线可以在拉取后检查实例运行的是哪个提交。
 
 ### 本地更改
 
 拉取从不会覆盖尚未推送的工作，因此定时拉取会在运行前检查工作树。
 
-当工作树中有未提交的更改或未推送的提交时，以及当有设计器持有设计器锁时，定时拉取会被跳过。
-对含有冲突更改的工作树进行手动拉取会失败，并提示：
+当工作树中有未提交的更改或未推送的提交时，以及当有设计器持有设计器锁时，定时拉取会被跳过。对含有冲突更改的工作树进行手动拉取会失败，并提示：
 
 ```
 Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.

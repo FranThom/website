@@ -27,8 +27,7 @@ Open your profile from the avatar at the top right: **Profile**.
 
 ## Opening a view
 
-The left menu lists the profile's views in alphabetical order. Each view has its own address,
-so you can link to it directly:
+The left menu lists the profile's views in alphabetical order. Each view has its own address, so you can link to it directly:
 
 | View | Address |
 |---|---|
@@ -38,8 +37,7 @@ so you can link to it directly:
 | Permissions | `/profile/permissions` |
 | Preferences | `/profile/preferences` |
 
-`/profile` alone opens the first view of the menu. Views your roles do not allow are hidden; their address opens the first
-view instead. **API tokens** is shown only when one of your roles has the `allowApiTokens` role option.
+`/profile` alone opens the first view of the menu. Views your roles do not allow are hidden; their address opens the first view instead. **API tokens** is shown only when one of your roles has the `allowApiTokens` role option.
 
 ---
 

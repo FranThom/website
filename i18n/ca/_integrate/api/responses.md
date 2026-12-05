@@ -3,7 +3,7 @@ layout: default
 title: Respostes i errors
 parent: API REST
 nav_order: 3
-translated_from: 2687f844abe74f8c0e76c8685a1bd57151edc933
+translated_from: 70457075ade5df9fce61c3eceb61374057042d92
 ---
 
 # Respostes i errors
@@ -53,8 +53,7 @@ El codi d'estat indica què ha anat malament:
 | `429` | Massa peticions als endpoints d'inici de sessió i de tokens, o massa inicis de sessió fallits (consulta [Autenticació](authentication.html)) |
 | `500` | El servidor ha fallat; el registre del servidor té el motiu |
 
-Per a una tasca, un `409` vol dir que és en un estat que no correspon a l'acció: avortar una tasca que no s'està executant (o que ja s'ha demanat avortar),
-rellançar una tasca que encara s'està executant, o aprovar o rebutjar una tasca que ja no espera cap aprovació.
+Per a una tasca, un `409` vol dir que és en un estat que no correspon a l'acció: avortar una tasca que no s'està executant (o que ja s'ha demanat avortar), rellançar una tasca que encara s'està executant, o aprovar o rebutjar una tasca que ja no espera cap aprovació.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Expressions remotes
 parent: Expressions
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Expressions remotes
@@ -20,8 +20,7 @@ Funcions del costat del servidor per a dates, xarxes, fitxers, SSH i noms numera
 Els exemples següents s'executen amb la propietat del camp `runLocal: false` (per defecte).  
 S'avaluen al costat del servidor.
 
-Com que avaluar codi al servidor és un risc de seguretat, l'expressió se saneja i es limita a les funcions que
-porta AnsibleForms i a les [funcions que hi afegeixis tu](#your-own-functions).  
+Com que avaluar codi al servidor és un risc de seguretat, l'expressió se saneja i es limita a les funcions que porta AnsibleForms i a les [funcions que hi afegeixis tu](#your-own-functions).  
 Les expressions del costat del servidor estan pensades per obtenir informació de fonts de dades com ara fitxers, API REST i ordres SSH.
 
 {: .important }
@@ -93,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Llistar els fitxers d'un directori
 
-Llista els fitxers d'un directori del servidor d'AnsibleForms, opcionalment de manera recursiva i filtrats:
+Llista els fitxers d'un directori del controlador, opcionalment de manera recursiva i filtrats:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-La pàgina s'obté sota [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) i
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), com les funcions REST. A diferència d'aquestes, ignora
-`REST_IGNORE_CERTS` i `REST_TIMEOUT_SECONDS`: sempre comprova el certificat i espera com a màxim 30 segons.
+La pàgina s'obté sota [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) i [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), com les funcions REST. A diferència d'aquestes, ignora `REST_IGNORE_CERTS` i `REST_TIMEOUT_SECONDS`: sempre comprova el certificat i espera com a màxim 30 segons.
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Al servidor, `fn.fnGetNumberedName` falla amb un error quan el primer argument no és una matriu. L'expressió local
-(sense `fn.`) retorna el valor per defecte.
+Al servidor, `fn.fnGetNumberedName` falla amb un error quan el primer argument no és una matriu. L'expressió local (sense `fn.`) retorna el valor per defecte.
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-De la mateixa manera, `jq.custom.definitions` conté definicions jq pròpies. S'afegeixen al davant de cada consulta jq que
-executa el servidor, de manera que les [consultes jq](jq.html) de qualsevol funció les poden fer servir.
+De la mateixa manera, `jq.custom.definitions` conté definicions jq pròpies. S'afegeixen al davant de cada consulta jq que executa el servidor, de manera que les [consultes jq](jq.html) de qualsevol funció les poden fer servir.
 
 En un contenidor, munta tots dos fitxers per sobre dels de la imatge i reinicia; es llegeixen quan s'inicia el servidor:
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> Una funció personalitzada s'executa dins del procés del servidor, amb els seus permisos, cada vegada que una expressió la crida. El
-> [sanejador](index.html#security-concerns) comprova que l'expressió només cridi funcions `fn.` i `fnc.`; el que una
-> funció fa amb els seus arguments és cosa teva.
+> Una funció personalitzada s'executa dins del procés del servidor, amb els seus permisos, cada vegada que una expressió la crida. El [sanejador](index.html#security-concerns) comprova que l'expressió només cridi funcions `fn.` i `fnc.`; el que una funció fa amb els seus arguments és cosa teva.

@@ -2,7 +2,7 @@
 layout: default
 title: Eine Schwachstelle melden
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 0ca41296736e956670a0c3e5fbdc536141f44c3f
 ---
 
 # Eine Schwachstelle melden
@@ -21,9 +21,7 @@ Wie Sie ein Sicherheitsproblem vertraulich melden und was danach passiert
 AnsibleForms verwahrt Zugangsdaten und Vault-Tokens, melden Sie ein Sicherheitsproblem also nie in einem öffentlichen Issue:
 
 1. Öffnen Sie **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: ein privates Advisory, das nur die Maintainer sehen.
-2. Steht Ihnen diese Seite nicht zur Verfügung, öffnen Sie ein normales Issue, das nur sagt, dass Sie eine Sicherheitsmeldung haben, und
-   um einen privaten Kanal bittet: keine Details, kein Reproduktionsbeispiel, keine Versionsnummern. Ein Maintainer öffnet ein privates Advisory und
-   lädt Sie dazu ein.
+2. Steht Ihnen diese Seite nicht zur Verfügung, öffnen Sie ein normales Issue, das nur sagt, dass Sie eine Sicherheitsmeldung haben, und um einen privaten Kanal bittet: keine Details, kein Reproduktionsbeispiel, keine Versionsnummern. Ein Maintainer öffnet ein privates Advisory und lädt Sie dazu ein.
 
 Die vollständige Richtlinie ist die [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) des Repositorys.
 
@@ -36,7 +34,7 @@ Je mehr davon eine Meldung enthält, desto schneller wird das Problem behoben:
 * Was ein Angreifer gewinnt: die Daten eines anderen Benutzers, ein Playbook, das er nicht ausführen darf, den Host oder Admin-Rechte.
 * Die Version und wie sie bereitgestellt ist: Docker, Kubernetes oder nativ installiert.
 * Ein Reproduktionsbeispiel oder die Anfrage, die das Problem auslöst.
-* Ob ein angemeldeter Benutzer nötig ist, und mit welchen [Rollenoptionen](../config/roles.html).
+* Ob ein angemeldeter Benutzer nötig ist, und mit welchen [Rollenoptionen](../repositories/roles.html).
 
 ---
 

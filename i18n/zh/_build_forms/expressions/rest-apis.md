@@ -3,7 +3,7 @@ layout: default
 title: REST API
 parent: 表达式
 nav_order: 3
-translated_from: e4ceac62125b53a88d479bf7f2a0e7230edce2b2
+translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
 ---
 
 # REST API
@@ -144,15 +144,11 @@ fn.fnRestAdvanced(
 
 ## 证书和超时
 
-从 7.3.0 起，每个 REST 辅助函数（ `fnRestBasic` 、 `fnRestAdvanced` 、 `fnRestJwt` 、 `fnRestJwtSecure` ）都会校验端点的 TLS
-证书，并在设定时间后停止等待：
+从 7.3.0 起，每个 REST 辅助函数（ `fnRestBasic` 、 `fnRestAdvanced` 、 `fnRestJwt` 、 `fnRestJwtSecure` ）都会校验端点的 TLS证书，并在设定时间后停止等待：
 
 | 设置 | 作用 |
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` 跳过证书校验。在 7.2.0 及之前从不校验证书；请保持为 `0` ，改用 `NODE_EXTRA_CA_CERTS` 信任私有 CA |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | 调用等待响应的时长，默认 60 秒；端点一直不响应时，字段会失败，而不是一直挂起 |
 
-从 7.3.0 起，如果字段的端点使用自签名证书，在设置这两项之一之前，该字段会因证书错误而失败。
-[REST 调用和 jq](../customization/security.html#rest-calls-and-jq) 介绍了这两项设置，以及如何一次性让所有 REST 调用信任私有 CA。
-[`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) 不是 REST 辅助函数：它忽略这两项设置，始终校验
-证书，最多等待 30 秒。
+从 7.3.0 起，如果字段的端点使用自签名证书，在设置这两项之一之前，该字段会因证书错误而失败。 [REST 调用和 jq](../customization/security.html#rest-calls-and-jq) 介绍了这两项设置，以及如何一次性让所有 REST 调用信任私有 CA。 [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) 不是 REST 辅助函数：它忽略这两项设置，始终校验证书，最多等待 30 秒。

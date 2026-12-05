@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Formulários de AWX
-parent: Formulários
+parent: "Tipos de formulário"
 nav_order: 3
-translated_from: f5e3e7166f35525eb66bcbd7e085776f44d37c33
+translated_from: 9efbffdd6167ae80f1398791035e126b8954c225
 ---
 
 # Formulários de AWX

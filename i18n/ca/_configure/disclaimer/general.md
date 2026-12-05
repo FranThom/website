@@ -3,7 +3,7 @@ layout: default
 title: General
 parent: Avís legal
 nav_order: 1
-translated_from: 5545e95acf978130082fcb459c917894e7a5286a
+translated_from: ab7bc6d869dd3c2ee188d3ffa9e5e4173f6be133
 ---
 
 # General
@@ -50,9 +50,6 @@ Tots tres són obligatoris. La versió activada fins aleshores continua sent la 
 
 ## Activar una versió
 
-**Activa** al menú d'una fila, o l'interruptor **Activat** a la pàgina de la versió, converteix aquesta versió en la que accepten els usuaris i desactiva
-les altres.
+**Activa** al menú d'una fila, o l'interruptor **Activat** a la pàgina de la versió, converteix aquesta versió en la que accepten els usuaris i desactiva les altres.
 
-Als usuaris que ja havien acceptat aquesta versió no se'ls torna a demanar, així que pots tornar a activar una versió anterior sense demanar-ho a tothom.
-**Desactiva** a la versió activada desactiva l'avís legal fins que es torni a activar una versió; les versions i les acceptacions es conserven.
-Suprimir una versió també en suprimeix les acceptacions, i suprimir l'activada desactiva l'avís legal.
+Als usuaris que ja havien acceptat aquesta versió no se'ls torna a demanar, així que pots tornar a activar una versió anterior sense demanar-ho a tothom. **Desactiva** a la versió activada desactiva l'avís legal fins que es torni a activar una versió; les versions i les acceptacions es conserven. Suprimir una versió també en suprimeix les acceptacions, i suprimir l'activada desactiva l'avís legal.

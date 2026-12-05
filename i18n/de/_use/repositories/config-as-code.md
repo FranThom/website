@@ -3,7 +3,9 @@ layout: default
 title: Konfiguration in git
 parent: Git-Repositories
 nav_order: 5
-translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
+redirect_from:
+  - /config/
+translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 ---
 
 # Konfiguration in git
@@ -23,11 +25,7 @@ Für Admins, die die Einstellungen, die Benutzer und die Verbindungen von Ansibl
 
 ## Die Verwendungstypen
 
-Der Schritt **Verwendung** eines Repositorys, in seinem Assistenten und auf dem Tab **Verwendung** seiner Seite, sagt, was die App daraus übernimmt.
-
-Die Typen sind unter sechs Überschriften gruppiert, jede mit der Zahl der Typen, die sie enthält, zum Beispiel **Designer (7)**. Jeder Typ hat sein
-eigenes Kontrollkästchen und eine kurze Zeile, die sagt, was das Repository dafür enthält; das Kästchen einer Überschrift hakt jeden Typ dieser
-Überschrift an oder ab, der angehakt werden kann.
+Der Schritt **Verwendung** eines Repositorys, in seinem Assistenten und auf dem Tab **Verwendung** seiner Seite, sagt, was die App daraus übernimmt. Die Typen sind unter sechs Überschriften gruppiert, jede mit der Zahl der Typen, die sie enthält, zum Beispiel **Designer (7)**. Jeder Typ hat sein eigenes Kontrollkästchen und eine kurze Zeile, die sagt, was das Repository dafür enthält; das Kästchen einer Überschrift hakt jeden Typ dieser Überschrift an oder ab, der angehakt werden kann.
 
 | Überschrift | Verwendungstypen (Flag) |
 |---|---|
@@ -38,52 +36,36 @@ eigenes Kontrollkästchen und eine kurze Zeile, die sagt, was das Repository daf
 | **Zugriff** | **Haftungsausschluss** (`use_for_disclaimer`), **Benutzer** (`use_for_users`), **Gruppen** (`use_for_groups`), **Rollen** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Verbindungen** | **Repositories** (`use_for_repositories`), **Anmeldedaten** (`use_for_credentials`), **Secret Stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, ab 7.9.0), **Datenbanken** (`use_for_databases`), **Runner** (`use_for_runners`), **SSH** (`use_for_ssh`), **Benachrichtigungen** (`use_for_notifications`), **Chat-Assistent** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
-**Formulare**, **Inventare**, **Playbooks** und **Workflows** dürfen bei mehreren Repositories angehakt sein. Ein Formular führt die
-Playbooks des ersten **Playbooks**-Repositorys aus, außer es nennt mit `playbookRepository` sein eigenes. Jeder andere Typ gehört höchstens einem Repository, und
-ein zweites wird von der API und vom Config-Seed abgelehnt. Ein Typ, den ein anderes Repository hält, erscheint grau angehakt und deaktiviert,
-mit einem Tooltip, der dieses Repository nennt: `Bereits vom Repository „platform“ verwaltet`.
+**Formulare**, **Inventare**, **Playbooks** und **Workflows** dürfen bei mehreren Repositories angehakt sein. Ein Formular führt die Playbooks des ersten **Playbooks**-Repositorys aus, außer es nennt mit `playbookRepository` sein eigenes. Jeder andere Typ gehört höchstens einem Repository, und ein zweites wird von der API und vom Config-Seed abgelehnt. Ein Typ, den ein anderes Repository hält, erscheint grau angehakt und deaktiviert, mit einem Tooltip, der dieses Repository nennt: `Bereits vom Repository „platform“ verwaltet`.
 
-Einen Verwendungstyp ein- oder auszuschalten ist allein eine Änderung für Admins, wie die **URI** und der **Branch** (siehe
-[Wer ein Repository ändern darf](adding.html#who-may-change-a-repository)).
+Einen Verwendungstyp ein- oder auszuschalten ist allein eine Änderung für Admins, wie die **URI** und der **Branch** (siehe [Wer ein Repository ändern darf](adding.html#who-may-change-a-repository)).
 
 ---
 
 ## Wo ein Repository sie aufbewahrt
 
-Ein Repository hält einen Typ in einer beliebigen YAML-Datei, mit beliebigem Namen in beliebigem Ordner: Der Schlüssel der obersten Ebene sagt, welchen Typ sie hält.
-
-Dieser Schlüssel ist immer `controller_` und der Schlüssel des Typs: `controller_credentials:`, `controller_roles:`, `controller_defaults:`.
-Jede `.yaml`- oder `.yml`-Datei des Repositorys wird betrachtet, in jeder Tiefe, versteckte Dateien und Ordner ausgenommen. Eine Datei kann
-mehrere Typen enthalten, und ein Typ kann über viele Dateien verteilt sein.
+Ein Repository hält einen Typ in einer beliebigen YAML-Datei, mit beliebigem Namen in beliebigem Ordner: Der Schlüssel der obersten Ebene sagt, welchen Typ sie hält. Dieser Schlüssel ist immer `controller_` und der Schlüssel des Typs: `controller_credentials:`, `controller_roles:`, `controller_defaults:`. Jede `.yaml`- oder `.yml`-Datei des Repositorys wird betrachtet, in jeder Tiefe, versteckte Dateien und Ordner ausgenommen. Eine Datei kann mehrere Typen enthalten, und ein Typ kann über viele Dateien verteilt sein.
 
 | Schlüssel | Enthält |
 |---|---|
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | eine Map, für das, wovon die App eines hat; höchstens eine Datei liefert sie |
 | `controller_users:` | eine Liste von Benutzern, jeder an seinem `type` (lokal, wenn weggelassen) und seinem `username` erkannt |
 | `controller_disclaimer:` | eine Liste von Versionen, jede an ihrer `version` erkannt |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | die Rollen, die Kategorien und die Konstanten, in ihrem üblichen Format |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | die Rollen und die Kategorien als Listen, die Konstanten als eine Map: siehe [Rollen](roles.html), [Kategorien](categories.html), [Konstanten](constants.html) |
 | jeder andere `controller_`-Schlüssel | eine Liste von Einträgen, jeder an seinem `name` erkannt |
 
-Ein Objekt wird an seinem Namen innerhalb seines Typs erkannt, nie an seiner Datei: Ein in eine andere Datei verschobener Eintrag behält sein Objekt.
-Ein einfacher Schlüssel (`credentials:`, das `roles:` einer Galaxy-Requirements-Datei, das `labels:` einer Variablendatei) gehört keinem Typ, und die
-App liest oder schreibt ihn nie. Ein Formular ist nie die Datei eines Typs, und der Schlüssel eines Typs, für den das Repository nicht verwendet wird,
-bleibt unberührt, mit einem Hinweis in der Pull-Ausgabe.
+Ein Objekt wird an seinem Namen innerhalb seines Typs erkannt, nie an seiner Datei: Ein in eine andere Datei verschobener Eintrag behält sein Objekt. Ein einfacher Schlüssel (`credentials:`, das `roles:` einer Galaxy-Requirements-Datei, das `labels:` einer Variablendatei) gehört keinem Typ, und die App liest oder schreibt ihn nie. Ein Formular ist nie die Datei eines Typs, und der Schlüssel eines Typs, für den das Repository nicht verwendet wird, bleibt unberührt, mit einem Hinweis in der Pull-Ausgabe.
 
 ### Rollen, Kategorien und Konstanten
 
-Diese drei behalten das Format von `config.yaml`, jetzt jeweils unter einem eigenen Schlüssel, in einem eigenen Verwendungstyp (je ein Repository).
+Jeder der drei ist ein eigener Verwendungstyp, den höchstens ein Repository hält, und hat eine eigene Seite: [Rollen](roles.html), [Kategorien](categories.html) und [Konstanten](constants.html).
 
-Jeder wird aus den Dateien seines Repositorys gelesen, die seinen Schlüssel auf oberster Ebene liefern, mit beliebigem Namen in beliebigem Ordner;
-eine Datei kann alle drei liefern. Jeder kann auf mehrere Dateien verteilt sein, wobei jede Rolle, Kategorie oder Konstante einmal vorkommt: Der Designer
-zeigt die Dateien der Kategorien und der Konstanten neben ihren Editoren, wo Sie einen Ordner oder eine Datei hinzufügen und eine löschen. Ohne
-Repository gehen ihre Dateien in den lokalen Formularordner. Liefert keine Datei ihn, wird die `config.yaml` des Repositorys noch gelesen, mit ihren einfachen Schlüsseln
-`roles:`, `categories:` und `constants:`: Das ist seit 7.8.0 veraltet und wird ab 8.0 nicht mehr gelesen, und das Serverprotokoll, die Pull-Ausgabe
-und die Seite des Repositorys weisen darauf hin. Verschieben Sie jeden Schlüssel in eine eigene Datei, zum Beispiel `roles.yaml` mit `controller_roles:`.
+Jeder wird aus den Dateien seines Repositorys gelesen, die seinen Schlüssel auf oberster Ebene liefern, mit beliebigem Namen in beliebigem Ordner; eine Datei kann alle drei liefern. Jeder kann auf mehrere Dateien verteilt sein, wobei jede Rolle, Kategorie oder Konstante einmal vorkommt: Der Designer zeigt die Dateien der Kategorien und der Konstanten neben ihren Editoren, wo Sie einen Ordner oder eine Datei hinzufügen und eine löschen. Ein Schlüssel, den kein Repository hält, bleibt lokal: die Rollen in der Basiskonfiguration, ihrer Kopie in der Datenbank oder der Datei unter [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), und die Kategorien und die Konstanten in Dateien ihrer lokalen Ordner, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) und [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-Ein Schlüssel, den kein Repository hält, kommt wie bisher aus der Basiskonfiguration: ihrer Kopie in der Datenbank oder der Datei unter
-[`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). Den früheren Schalter **Für Konfiguration verwenden** gibt es nicht mehr: Eine
-aktualisierte Instanz gibt **Rollen**, **Kategorien** und **Konstanten** dem Repository, das ihn hatte. Der Config-Seed, die Einträge
-`controller_repositories:` eines Repositorys und die API nehmen `use_for_config` noch als veralteten Alias der drei an, mit einer Warnung.
+{: .note }
+> Die kombinierte Datei von früher eines Repositorys, mit einfachen Schlüsseln `roles:`, `categories:` und `constants:`, wird in 7.x noch für einen Schlüssel gelesen, den keine Datei liefert: seit 7.8.0 veraltet und ab 8.0 nicht mehr gelesen, wie das Serverprotokoll, die Pull-Ausgabe und die Seite des Repositorys sagen. Verschieben Sie jeden Schlüssel in eine eigene Datei, zum Beispiel `roles.yaml` mit `controller_roles:`. Ab 7.9.0 gibt die Basiskonfiguration ihre Kategorien und Konstanten beim Start an ihre lokalen Ordner ab und behält die Rollen, die kein Repository hält.
+
+Den früheren Schalter **Für Konfiguration verwenden** gibt es nicht mehr: Eine aktualisierte Instanz gibt **Rollen**, **Kategorien** und **Konstanten** dem Repository, das ihn hatte. Der Config-Seed, die Einträge `controller_repositories:` eines Repositorys und die API nehmen `use_for_config` noch als veralteten Alias der drei an, mit einer Warnung.
 
 ---
 
@@ -96,9 +78,7 @@ Ein Repository, das für einen Typ verwendet wird, wird in beide Richtungen mit 
 | Von git zur App | Nach jedem Pull, Clone oder Reset des Repositorys und beim Start des Servers werden seine Dateien eingelesen: Ein neuer Name legt ein Objekt an, ein geänderter Eintrag ändert es, ein entfernter Eintrag entfernt es |
 | Von der App zu git | Ein Speichern in der App schreibt in die Datei des Eintrags zurück: nur die geänderten Felder, wobei Kommentare, andere Schlüssel und andere Einträge der Datei erhalten bleiben. Ein neues Objekt kommt ans Ende der ersten Datei mit dem Schlüssel des Typs, sonst in eine neu angelegte `<key>.yaml` im Stammverzeichnis (`credentials.yaml`); ein Löschen entfernt seinen Eintrag. Es wartet auf den **Push** des Repositorys |
 
-Ein ungültiger Eintrag wird allein abgelehnt, mit seiner Stelle und dem Grund, und das Objekt seines Namens bleibt, wie es war. Ein Eintrag, der ein
-noch nicht vorhandenes Objekt nennt (ein Runner und seine Anmeldedaten), wartet und wird erneut gelesen, wenn dieser Typ das nächste Mal gepullt wird.
-Eine Umbenennung in git wird verfolgt, wenn ein Name eine Datei verlässt und ein neuer Name darin erscheint, während der Rest gleich bleibt.
+Ein ungültiger Eintrag wird allein abgelehnt, mit seiner Stelle und dem Grund, und das Objekt seines Namens bleibt, wie es war. Ein Eintrag, der ein noch nicht vorhandenes Objekt nennt (ein Runner und seine Anmeldedaten), wartet und wird erneut gelesen, wenn dieser Typ das nächste Mal gepullt wird. Eine Umbenennung in git wird verfolgt, wenn ein Name eine Datei verlässt und ein neuer Name darin erscheint, während der Rest gleich bleibt.
 
 ### Eine Verwendung ein- oder ausschalten
 
@@ -110,9 +90,7 @@ Wird ein Repository mit einem ein- oder ausgeschalteten Typ gespeichert, fragt e
 | Aus | **Anmeldedaten ausschalten**: `platform nicht mehr für Anmeldedaten verwenden?` | Das Repository wird noch einmal gepullt, dann werden seine Objekte gelöst: Sie bleiben unverändert in der App, und die Dateien in git bleiben, wie sie sind |
 | Mehrere | **Verwendung ändern**: `Ändern, wofür platform verwendet wird?` | Eine Frage, ein Abschnitt pro Typ, bestätigt mit **Verwendung speichern** |
 
-Die Frage listet auch auf, was in der App bleibt: die Objekte des Config-Seeds, Runner, die ein RTE selbst registriert hat, und solche, die auf
-Genehmigung warten. Eine Meldung sagt dann, was jeder Typ übernommen hat, zum Beispiel
-`Anmeldedaten: 2 aus seinen Dateien gelesen, 3 ins Repository geschrieben (warten auf Push), 1 durch git ersetzt, 0 in dieser App behalten.`
+Die Frage listet auch auf, was in der App bleibt: die Objekte des Config-Seeds, Runner, die sich im Datenbankmodus [selbst registriert](../runners/list.html#registration-in-database-mode) haben, und solche, die auf Genehmigung warten. Eine Meldung sagt dann, was jeder Typ übernommen hat, zum Beispiel `Anmeldedaten: 2 aus seinen Dateien gelesen, 3 ins Repository geschrieben (warten auf Push), 1 durch git ersetzt, 0 in dieser App behalten.`
 
 ### Was die Pull-Ausgabe sagt
 
@@ -125,39 +103,27 @@ Renamed prod-db to main-db (its secrets kept)
 Not in git, their secrets kept from the database: smtp-login
 ```
 
-Ein in einem Repository aufbewahrtes Objekt zeigt auf seiner Seite **Repository: platform** (den Namen seines Repositorys), mit der Datei seines Eintrags
-im Tooltip. Ein Speichern schreibt diese Datei, und der **Push** des Repositorys sendet sie an git.
+Ein in einem Repository aufbewahrtes Objekt zeigt auf seiner Seite **Repository: platform** (den Namen seines Repositorys), mit der Datei seines Eintrags im Tooltip. Ein Speichern schreibt diese Datei, und der **Push** des Repositorys sendet sie an git.
 
 ---
 
 ## Geheimnisse
 
-Git enthält nie ein Geheimnis im Klartext: Ein geheimes Feld eines Eintrags ist nur ein `${ENV}`-Verweis, aus der Umgebung aufgelöst.
+Git enthält nie ein Geheimnis im Klartext: Ein geheimes Feld eines Eintrags ist nur ein `${ENV}`-Verweis, aus der Umgebung aufgelöst. Passwörter, Tokens, Client-Secrets und Schlüssel werden als `${SEED_RTE_TOKEN}` geschrieben, wie im [Config-Seed](../seed/). Ein Eintrag mit einem Geheimnis im Klartext oder mit einer Variablen, die nicht gesetzt ist, wird abgelehnt und in der Pull-Ausgabe genannt; ebenso eine Variable des Servers selbst (`DB_*`, `ACCESS_TOKEN_*`, `ENCRYPTION_*`, `ADMIN_*` ...). Ein in einem Eintrag weggelassenes Geheimnis behält das aus der Datenbank der App, und die App schreibt ihre eigenen Objekte ohne ihre Geheimnisse nach git.
 
-Passwörter, Tokens, Client-Secrets und Schlüssel werden als `${SEED_RTE_TOKEN}` geschrieben, wie im [Config-Seed](../seed/). Ein Eintrag mit einem
-Geheimnis im Klartext oder mit einer Variablen, die nicht gesetzt ist, wird abgelehnt und in der Pull-Ausgabe genannt; ebenso eine Variable des
-Servers selbst (`DB_*`, `ACCESS_TOKEN_*`, `ENCRYPTION_*`, `ADMIN_*` ...). Ein in einem Eintrag weggelassenes Geheimnis behält das aus der Datenbank
-der App, und die App schreibt ihre eigenen Objekte ohne ihre Geheimnisse nach git.
-
-Ein in der App eingegebenes Geheimnis für ein Objekt, dessen Eintrag es als `${ENV}`-Verweis liefert, wird abgelehnt: Ändern Sie die Variable oder
-den Eintrag in git.
+Ein in der App eingegebenes Geheimnis für ein Objekt, dessen Eintrag es als `${ENV}`-Verweis liefert, wird abgelehnt: Ändern Sie die Variable oder den Eintrag in git.
 
 ---
 
 ## Der Designer und diese Dateien
 
-Der Designer hält sich aus den Dateien heraus, die den Verwendungstypen gehören, damit eine Formularänderung nie eine Einstellung ändert.
-
-Er listet, liest, schreibt und löscht nie eine Datei, die den Schlüssel eines Typs liefert, den sein Repository hält, noch die Bilder, die eine solche
-Datei nennt. Er lehnt es auch ab, eine Datei zu schreiben, deren Inhalt den Schlüssel eines Typs liefern würde, und das Laden der Formulare liest eine solche Datei nie als Formular.
+Der Designer hält sich aus den Dateien heraus, die den Verwendungstypen gehören, damit eine Formularänderung nie eine Einstellung ändert. Er listet, liest, schreibt und löscht nie eine Datei, die den Schlüssel eines Typs liefert, den sein Repository hält, noch die Bilder, die eine solche Datei nennt. Er lehnt es auch ab, eine Datei zu schreiben, deren Inhalt den Schlüssel eines Typs liefern würde, und das Laden der Formulare liest eine solche Datei nie als Formular.
 
 ---
 
 ## Jeder Typ, mit einem Beispiel
 
-Die Einträge jedes Typs haben das Format des Config-Seeds, sodass ein Seed-Element und ein Repository-Eintrag austauschbar sind.
-
-Die Dateinamen unten sind Beispiele: Jeder Name und jeder Ordner wäre ebenso möglich.
+Die Einträge jedes Typs haben das Format des Config-Seeds, sodass ein Seed-Element und ein Repository-Eintrag austauschbar sind. Die Dateinamen unten sind Beispiele: Jeder Name und jeder Ordner wäre ebenso möglich.
 
 ### Kategorien, Konstanten und Rollen
 
@@ -187,13 +153,11 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Jede Rolle wird für sich geprüft: Eine ungültige wird allein abgelehnt, und die anderen werden bereitgestellt. Die Rollen können über mehrere Dateien
-verteilt sein und werden in der Reihenfolge ihrer Dateien bereitgestellt. Siehe [Rollen](../config/roles.html).
+Jede Rolle wird für sich geprüft: Eine ungültige wird allein abgelehnt, und die anderen werden bereitgestellt. Die Rollen können über mehrere Dateien verteilt sein und werden in der Reihenfolge ihrer Dateien bereitgestellt. Siehe [Rollen](roles.html), [Kategorien](categories.html) und [Konstanten](constants.html) für ihre Felder.
 
 ### Zeitpläne
 
-Die Zeitpläne sind eine Liste `controller_schedules:`, jeder Eintrag nennt das Formular, das er ausführt, und wird durch genau eines von `cron`,
-`rrule` oder `one_time_run` getaktet.
+Die Zeitpläne sind eine Liste `controller_schedules:`, jeder Eintrag nennt das Formular, das er ausführt, und wird durch genau eines von `cron`, `rrule` oder `one_time_run` getaktet.
 
 ```yaml
 controller_schedules:
@@ -220,8 +184,7 @@ controller_general:
   metrics_token: ${METRICS_TOKEN}
 ```
 
-Nur die Variablen, die die Seite Allgemein ändert, werden übernommen; ein Schlüssel in Großbuchstaben oder eine in der echten Umgebung gesetzte
-Variable wird abgelehnt. Eine Variable, deren Name auf `_PASSWORD`, `_SECRET` oder `_TOKEN` endet, ist nur ein `${ENV}`-Verweis.
+Nur die Variablen, die die Seite Allgemein ändert, werden übernommen; ein Schlüssel in Großbuchstaben oder eine in der echten Umgebung gesetzte Variable wird abgelehnt. Eine Variable, deren Name auf `_PASSWORD`, `_SECRET` oder `_TOKEN` endet, ist nur ein `${ENV}`-Verweis.
 
 ### Standardwerte, Logo, Symbol, Name und Links
 
@@ -252,8 +215,7 @@ controller_links:
       newTab: true
 ```
 
-Das Logo und das Symbol sind Bilder des Repositorys, relativ zu der Datei benannt, die sie nennt. Ein Feld, das der Config-Seed deklariert, bleibt
-das des Seeds.
+Das Logo und das Symbol sind Bilder des Repositorys, relativ zu der Datei benannt, die sie nennt. Ein Feld, das der Config-Seed deklariert, bleibt das des Seeds.
 
 ### Labels und Ankündigungen
 
@@ -314,8 +276,7 @@ controller_users:
     description: Left on 2026-10-31
 ```
 
-Das `password` eines lokalen Benutzers ist nur ein `${ENV}`-Verweis, beim Lesen gehasht. Ein Benutzer eines Verzeichnisses (`ldap`, `entraid`,
-`oidc`) liefert nur seine `description` und `blocked`. Der eingebaute Admin wird nie aus git gelesen noch nach git geschrieben.
+Das `password` eines lokalen Benutzers ist nur ein `${ENV}`-Verweis, beim Lesen gehasht. Ein Benutzer eines Verzeichnisses (`ldap`, `entraid`, `oidc`) liefert nur seine `description` und `blocked`. Der eingebaute Admin wird nie aus git gelesen noch nach git geschrieben.
 
 ### LDAP und SSO
 
@@ -350,8 +311,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-Das Repository, das sie enthält, steht nie in seinen eigenen Dateien, ein Eintrag setzt nie `use_for_repositories`, und ein Benutzer oder ein Token
-in der `uri` wird abgelehnt: Nennen Sie stattdessen Anmeldedaten. Ein entfernter Eintrag löscht sein Repository, außer es hat noch nicht gepushte Änderungen.
+Das Repository, das sie enthält, steht nie in seinen eigenen Dateien, ein Eintrag setzt nie `use_for_repositories`, und ein Benutzer oder ein Token in der `uri` wird abgelehnt: Nennen Sie stattdessen Anmeldedaten. Ein entfernter Eintrag löscht sein Repository, außer es hat noch nicht gepushte Änderungen.
 
 ### Anmeldedaten, Secret Stores und Datenbanken
 
@@ -397,8 +357,7 @@ controller_registries:
     tls_verify: false
 ```
 
-Die `url` einer Registry ist ihr Host, mit Port und Pfad, falls vorhanden. Ihre `credential` entfällt bei einer öffentlichen Registry, und `tls_verify`
-ist an, wenn nichts anderes steht. Ein Eintrag, den noch eine Laufzeitumgebung nennt (`registry: { name: ghcr }`), kann nicht entfernt werden.
+Die `url` einer Registry ist ihr Host, mit Port und Pfad, falls vorhanden. Ihre `credential` entfällt bei einer öffentlichen Registry, und `tls_verify` ist an, wenn nichts anderes steht. Ein Eintrag, den noch eine Laufzeitumgebung nennt (`registry: { name: ghcr }`), kann nicht entfernt werden.
 
 ### Runner
 
@@ -415,14 +374,13 @@ controller_runners:
     enabled: true
 ```
 
-Ein Runner, den ein RTE selbst registriert hat, oder einer, der auf Genehmigung wartet, bleibt in der App.
+Ein Runner, der sich im Datenbankmodus [selbst registriert](../runners/list.html#registration-in-database-mode) hat, oder einer, der auf Genehmigung wartet, bleibt in der App.
 
 ### Ausgeschaltet
 
 Ab 7.9.0 sagt der Eintrag eines Repositorys, von Anmeldedaten, eines Secret Stores, einer Datenbank oder einer Registry, die ausgeschaltet ist, `enabled: false`.
 
-Die App schreibt es nur für einen ausgeschalteten Eintrag, und ein Eintrag ohne es ist an. Siehe
-[Ein Repository ausschalten](adding.html#turning-a-repository-off) und [Anmeldedaten ausschalten](../credentials.html#turning-a-credential-off).
+Die App schreibt es nur für einen ausgeschalteten Eintrag, und ein Eintrag ohne es ist an. Siehe [Ein Repository ausschalten](adding.html#turning-a-repository-off) und [Anmeldedaten ausschalten](../credentials.html#turning-a-credential-off).
 
 ### SSH
 
@@ -435,8 +393,7 @@ controller_ssh:
     - git.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
 ```
 
-`private_key` ist nur ein `${ENV}`-Verweis und wird nie nach git geschrieben: Wird er weggelassen, behält die App ihren eigenen. `known_hosts` enthält
-eine known_hosts-Zeile pro Server, und eine leere Liste löscht sie.
+`private_key` ist nur ein `${ENV}`-Verweis und wird nie nach git geschrieben: Wird er weggelassen, behält die App ihren eigenen. `known_hosts` enthält eine known_hosts-Zeile pro Server, und eine leere Liste löscht sie.
 
 ### Benachrichtigungen und Syslog
 
@@ -477,5 +434,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` und die MCP-Schlüssel sind Namen von Umgebungsvariablen in Kleinbuchstaben. Eine in der echten Umgebung gesetzte Variable wird nie
-geschrieben, und eine Map, die sie liefert, wird abgelehnt. `api_key` ist nur ein `${ENV}`-Verweis oder wird weggelassen.
+`enable_chat` und die MCP-Schlüssel sind Namen von Umgebungsvariablen in Kleinbuchstaben. Eine in der echten Umgebung gesetzte Variable wird nie geschrieben, und eine Map, die sie liefert, wird abgelehnt. `api_key` ist nur ein `${ENV}`-Verweis oder wird weggelassen.

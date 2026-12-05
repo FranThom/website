@@ -3,7 +3,7 @@ layout: default
 title: Typy poświadczeń
 parent: Poświadczenia
 nav_order: 1
-translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
+translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
 ---
 
 # Typy poświadczeń
@@ -33,7 +33,7 @@ Typ mówi, do czego służy poświadczenie. Decyduje, o które pola pyta okno i 
 | LDAP | Serwery katalogu, port, TLS i certyfikaty oraz jego bind DN i hasło | [Katalog LDAP](../authentication/ldap.html) |
 | Microsoft Entra ID | Rejestracja aplikacji: tenant ID, client ID, client secret lub certyfikat oraz identyfikator URI przekierowania | [Dostawca Entra ID](../authentication/entra-id.html); kanał pocztowy wysyłający przez [Microsoft 365](../notification-channels/microsoft-365.html) |
 | Open ID | Klient dostawcy: wystawca, client ID, client secret i identyfikator URI przekierowania | [Dostawca OIDC](../authentication/oidc.html) |
-| RTE | Token (`RTE_TOKEN`) i adres RTE | [Runner](../runners.html) RTE |
+| AnsibleForms | Token (`RTE_TOKEN`) i adres runnera AnsibleForms | [Runner](../runners.html) AnsibleForms |
 | AWX, AAP, Ascender | Token lub login oraz adres tej platformy | Runner tego typu |
 | Semaphore, Rundeck | Token API i adres tego produktu | Runner tego typu |
 | Jenkins | Użytkownik, jego token API i adres Jenkinsa | Runner Jenkins |
@@ -41,14 +41,9 @@ Typ mówi, do czego służy poświadczenie. Decyduje, o które pola pyta okno i 
 | Rejestr kontenerów | Użytkownik i jego hasło lub token, bez adresu: ten ma rejestr. Od 7.9.0 | [Rejestr](../registries.html), do którego builder wypycha środowiska uruchomieniowe, a runner je z niego pobiera |
 | Klucz podpisu | Prywatny klucz cosign i jego hasło. Od 7.9.0 | `sign` środowiska uruchomieniowego, którym [builder](../rte/builder.html) podpisuje swój obraz |
 
-Poświadczenie bazy danych może być typu MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB. Od wersji 7.5.0 wybiera je baza danych z
-[Połączenia > Bazy danych](../databases.html), a aktualizacja do 7.5.0 tworzy jedną bazę danych dla każdego z nich, o tej samej nazwie.
+Poświadczenie bazy danych może być typu MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB. Od wersji 7.5.0 wybiera je baza danych z [Połączenia > Bazy danych](../databases.html), a aktualizacja do 7.5.0 tworzy jedną bazę danych dla każdego z nich, o tej samej nazwie.
 
-W API i w [config seed](../seed/) typy to `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`,
-`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, a od 7.9.0
-`registry` i `signing_key`. Aktualizacja z wersji 6
-nadaje każdemu poświadczeniu typ `userpass` albo `database` dla poświadczenia bazy danych: formularz używa go tak jak w 6. Zmień go na SSH dla
-logowania, którym łączy się playbook węzła workflow, albo na API dla API REST.
+W API i w [config seed](../seed/) typy to `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, a od 7.9.0 `registry` i `signing_key`. Aktualizacja z wersji 6 nadaje każdemu poświadczeniu typ `userpass` albo `database` dla poświadczenia bazy danych: formularz używa go tak jak w 6. Zmień go na SSH dla logowania, którym łączy się playbook węzła workflow, albo na API dla API REST.
 
 ---
 
@@ -64,11 +59,9 @@ Od wersji 7.6.0 krok **Logowanie** tych typów najpierw pyta, jak poświadczenie
 | SMTP | **Logowanie za pomocą**: **Bez logowania** lub **Logowanie** | Bez logowania, dla przekaźnika: tylko **Serwer poczty**, **Port poczty** i **Używaj TLS**. Logowanie: te pola oraz użytkownik i jego hasło |
 | Microsoft Entra ID | **Logowanie za pomocą**: **Sekret** lub **Certyfikat** | Sekret: **Client secret**. Certyfikat: **Certyfikat** PEM i jego klucz prywatny, do poczty przez Microsoft 365, oraz opcjonalny **Client secret** zachowywany do logowania SSO |
 
-Poświadczenie zachowuje tylko to, czego wymaga jego wybór: poświadczenie SSH nigdy nie ma jednocześnie hasła i klucza, drugie jest usuwane
-przy zapisie. Przy **Zapisz w kluczu** w kroku **Magazyn** oferowane są tylko wybory z hasłem, bez **Klucz prywatny**, **Bez logowania** i **Certyfikat**.
+Poświadczenie zachowuje tylko to, czego wymaga jego wybór: poświadczenie SSH nigdy nie ma jednocześnie hasła i klucza, drugie jest usuwane przy zapisie. Przy **Zapisz w kluczu** w kroku **Magazyn** oferowane są tylko wybory z hasłem, bez **Klucz prywatny**, **Bez logowania** i **Certyfikat**.
 
-Pozostałe typy logują się w jeden sposób. Poświadczenie typu Użytkownik i hasło lub API ma po haśle przełącznik **Dodaj host i port**, zobacz
-[Host i port logowania](#host-and-port-of-a-login). Okno nazywa hasło bind LDAP **Hasło**, token RTE **Token**, a typ bazy danych **Silnik**.
+Pozostałe typy logują się w jeden sposób. Poświadczenie typu Użytkownik i hasło lub API ma po haśle przełącznik **Dodaj host i port**, zobacz [Host i port logowania](#host-and-port-of-a-login). Okno nazywa hasło bind LDAP **Hasło**, token runnera AnsibleForms **Token**, a typ bazy danych **Silnik**.
 
 ---
 
@@ -84,20 +77,13 @@ Od wersji 7.3.0 dane logowania, które działają na jednym serwerze, zawierają
 | Magazyn sekretów | Jego adres i TLS oraz token (`<store>-token`) lub AppID i certyfikat CyberArk (`<store>-appid`) |
 | Kanał pocztowy | Jego serwer, port i TLS, do jego poświadczenia `smtp` lub nowego o nazwie `<channel>-smtp` |
 
-Aktualizacja do 7.3.0 wykonuje te przeniesienia raz. Rekord, który już wskazywał poświadczenie, zachowuje je i dostaje jego kopię, gdy
-inny rekord używał tych samych danych logowania z innym serwerem. Rekordy zadeklarowane w [config seed](../seed/) pozostają takie, jak w seedzie.
-Poświadczenia połączeń i logowań może zmienić tylko admin, zobacz [Kto może zmienić poświadczenie](../credentials.html#who-may-change-a-credential).
+Aktualizacja do 7.3.0 wykonuje te przeniesienia raz. Rekord, który już wskazywał poświadczenie, zachowuje je i dostaje jego kopię, gdy inny rekord używał tych samych danych logowania z innym serwerem. Rekordy zadeklarowane w [config seed](../seed/) pozostają takie, jak w seedzie. Poświadczenia połączeń i logowań może zmienić tylko admin, zobacz [Kto może zmienić poświadczenie](../credentials.html#who-may-change-a-credential).
 
 ---
 
 ## Host i port logowania
 
-Od wersji 7.6.0 poświadczenie typu Użytkownik i hasło lub API może też zawierać **Host** i **Port**, oba opcjonalne: w kroku
-**Logowanie** pokazuje je przełącznik **Dodaj host i port** po haśle.
-
-Trafiają one do playbooka i do wyrażeń razem z poświadczeniem, jako `host` i `port`, obok `user` i `password`: przez `credentials`
-formularza i [`fn.fnCredentials`](../expressions/credentials.html). Poświadczenie odczytane z magazynu sekretów zachowuje własny host
-i port, a z sekretu bierze je tylko tam, gdzie zostawia je puste. Poświadczenia SSH i bazy danych zawsze je miały.
+Od wersji 7.6.0 poświadczenie typu Użytkownik i hasło lub API może też zawierać **Host** i **Port**, oba opcjonalne: w kroku **Logowanie** pokazuje je przełącznik **Dodaj host i port** po haśle. Trafiają one do playbooka i do wyrażeń razem z poświadczeniem, jako `host` i `port`, obok `user` i `password`: przez `credentials` formularza i [`fn.fnCredentials`](../expressions/credentials.html). Poświadczenie odczytane z magazynu sekretów zachowuje własny host i port, a z sekretu bierze je tylko tam, gdzie zostawia je puste. Poświadczenia SSH i bazy danych zawsze je miały.
 
 ---
 
@@ -110,15 +96,10 @@ Od wersji 7.6.0 poświadczenie SSH może logować się kluczem prywatnym zamiast
 | Klucz prywatny | Klucz prywatny PEM lub OpenSSH, którym loguje się playbook. Przechowywany zaszyfrowany, nigdy więcej nie pokazywany: pozostawiony pusty, zapisany zostaje. |
 | Hasło klucza | Hasło klucza, jeśli je ma. Przechowywane zaszyfrowane. |
 
-Loguje się jednym albo drugim, nigdy obydwoma: przy zapisie klucz usuwa zapisane hasło, a **Hasło** usuwa zapisany klucz i jego
-hasło, jak mówi strona poświadczenia. Klucz i jego hasło nigdy nie są zwracane przez API i są maskowane w wyniku zadania.
+Loguje się jednym albo drugim, nigdy obydwoma: przy zapisie klucz usuwa zapisane hasło, a **Hasło** usuwa zapisany klucz i jego hasło, jak mówi strona poświadczenia. Klucz i jego hasło nigdy nie są zwracane przez API i są maskowane w wyniku zadania.
 
-Gdy formularz wskazuje poświadczenie w `ansibleCredentials`, RTE zapisuje klucz do prywatnego pliku tymczasowego (we własnym folderze,
-czytelnym tylko dla jego użytkownika) i przekazuje go playbookowi jako `ansible_ssh_private_key_file`. Klucz z hasłem jest ładowany do
-`ssh-agent` uruchomionego tylko dla tego zadania, a plik jest usuwany zaraz po załadowaniu. Plik i agent znikają, gdy zadanie się kończy,
-także nieudane lub przerwane, więc na RTE nie zostaje żaden klucz.
+Gdy formularz wskazuje poświadczenie w `ansibleCredentials`, runner zapisuje klucz, w kontenerze, w którym działa playbook, do prywatnego pliku tymczasowego (we własnym folderze, czytelnym tylko dla jego użytkownika) i przekazuje go playbookowi jako `ansible_ssh_private_key_file`. Klucz z hasłem jest ładowany do `ssh-agent` uruchomionego tylko dla tego zadania, a plik jest usuwany zaraz po załadowaniu. Plik i agent znikają, gdy zadanie się kończy, także nieudane lub przerwane, więc nie zostaje żaden klucz.
 
-Obrazy RTE mają `ssh-agent` i `ssh-add`; własne RTE bez nich kończy błędem zadanie, którego klucz ma hasło, i podaje tego przyczynę.
+[Obrazy RTE](../rte/images.html) mają `ssh-agent` i `ssh-add`; własny obraz bez nich kończy błędem zadanie, którego klucz ma hasło, i podaje tego przyczynę.
 
-`credentials` formularza, które wskazuje poświadczenie SSH, przekazuje playbookowi klucz jako `private_key`, a jego hasło jako
-`private_key_passphrase`. W [config seed](../seed/) klucz to `client_key` poświadczenia, a jego hasło to `key_passphrase`.
+`credentials` formularza, które wskazuje poświadczenie SSH, przekazuje playbookowi klucz jako `private_key`, a jego hasło jako `private_key_passphrase`. W [config seed](../seed/) klucz to `client_key` poświadczenia, a jego hasło to `key_passphrase`.

@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
+translated_from: d923db975c9b3889befd2d3386dc7cd95042c1ac
 ---
 
 # Środowisko produkcyjne
@@ -21,9 +21,7 @@ Publikuj, zabezpieczaj kopiami i monitoruj instancję, od której zależą ludzi
 
 ## Zanim uruchomisz produkcję
 
-Wartości domyślne pozwalają szybko uruchomić instancję, ale kilka z nich służy tylko do pierwszego zapoznania się. AnsibleForms
-zapisuje przy starcie ostrzeżenie `[SECURITY]`, gdy `ENCRYPTION_SECRET` lub `ACCESS_TOKEN_SECRET` nie jest ustawione, a
-strona **Stan** raportuje kopie zapasowe, ustawienia retencji i sanitizer wyrażeń.
+Wartości domyślne pozwalają szybko uruchomić instancję, ale kilka z nich służy tylko do pierwszego zapoznania się. AnsibleForms zapisuje przy starcie ostrzeżenie `[SECURITY]`, gdy `ENCRYPTION_SECRET` lub `ACCESS_TOKEN_SECRET` nie jest ustawione, a strona **Stan** raportuje kopie zapasowe, ustawienia retencji i sanitizer wyrażeń.
 
 ---
 
@@ -55,5 +53,5 @@ Każdy temat ma własną stronę; zabezpieczanie instancji opisuje sekcja [Bezpi
 | [Reverse proxy](reverse-proxy.html) | Publikowanie AnsibleForms za Nginx, Traefik lub Apache, w katalogu głównym lub pod podścieżką |
 | [Kopie zapasowe](backups.html) | Nocne kopie zapasowe, ich zawartość, przywracanie i co jeszcze warto zachować |
 | [Dzienniki](logs.html) | Pliki dziennika, syslog, ślad audytu oraz retencja zadań i wpisów audytu |
-| [Skalowanie](scaling.html) | Kilka węzłów aplikacji z workerem; RTE ma własną sekcję, [Środowiska uruchomieniowe](../rte/) |
+| [Skalowanie](scaling.html) | Kilka węzłów aplikacji z workerem; runner ma własną sekcję, [Runner AnsibleForms](../rte/runner/) |
 | [Monitorowanie](monitoring.html) | Sondy stanu, metryki Prometheus i strona Stan |

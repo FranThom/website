@@ -3,7 +3,7 @@ layout: default
 title: 占位符
 parent: 表达式
 nav_order: 0.5
-translated_from: 5544c0ca0fe71364116c2f176fa945cced931f96
+translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
 ---
 
 # 占位符
@@ -21,9 +21,7 @@ translated_from: 5544c0ca0fe71364116c2f176fa945cced931f96
 
 占位符是写成 `$(reference)` 形式的引用。在使用包含它的文本之前，它会被替换成一个值。
 
-占位符可用于字段的 `expression` 、 `query` 和 `default` （通过 `evalDefault` 求值），也可用于其 `label` 、
-`help` 和 `placeholder` 。包含占位符的字段依赖于它所引用的字段：它会等到那个字段有了
-值才求值，并且每次那个值变化时都会重新求值。级联下拉框就是这样构建的。
+占位符可用于字段的 `expression` 、 `query` 和 `default` （通过 `evalDefault` 求值），也可用于其 `label` 、 `help` 和 `placeholder` 。包含占位符的字段依赖于它所引用的字段：它会等到那个字段有了值才求值，并且每次那个值变化时都会重新求值。级联下拉框就是这样构建的。
 
 ```yaml
 - name: city
@@ -44,7 +42,7 @@ translated_from: 5544c0ca0fe71364116c2f176fa945cced931f96
 | 引用 | 内容 |
 |---|---|
 | `$(field)` | 表单中另一个字段的值 |
-| `$(name)` ，常量 | `config.yaml` 中的[常量](../config/constants.html)，或表单 `varsFiles` 中的值 |
+| `$(name)` ，常量 | [常量](../repositories/constants.html)，或表单 `varsFiles` 中的值 |
 | `$(__user__)` | 已登录用户： `username` 、 `type` 、 `groups` 、 `roles` |
 | `$(__repository__)` | 读取表单的仓库（自 7.8.0 起）： `name` ，以及 `path` ，即它在服务器上的文件夹 |
 | `$(__parent__.field)` | 在[子表单](../forms/subform.html)中（列表行、向导步骤），父表单的某个值 |
@@ -55,9 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-借助 `__repository__`，表单无需指定仓库或其文件夹即可读取保存在其仓库中的文件。其[子表单](../forms/subform.html)（列表行、
-向导步骤）读取的是表单的值，不在任何仓库中的表单（本地表单文件夹）读取到的 `name` 和 `path` 均为空。服务器端表达式从服务器
-加载的表单中获取它，从不取自浏览器。`__user__` 和 `__repository__` 是保留名称：表单的任何字段都不能使用这两个名称。
+借助 `__repository__`，表单无需指定仓库或其文件夹即可读取保存在其仓库中的文件。其[子表单](../forms/subform.html)（列表行、向导步骤）读取的是表单的值，不在任何仓库中的表单（本地表单文件夹）读取到的 `name` 和 `path` 均为空。服务器端表达式从服务器加载的表单中获取它，从不取自浏览器。`__user__` 和 `__repository__` 是保留名称：表单的任何字段都不能使用这两个名称。
 
 ---
 
@@ -106,17 +102,13 @@ expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_var
 | 表达式中，位于更长的字符串内 | `'$(dir)/vars'` | 文本，并按该字符串进行转义 |
 | 查询、标签、帮助文本 | `where city='$(city)'` | 文本 |
 
-如果字段中的占位符尚未全部解析，该字段不会被求值；设置 `ignoreIncomplete: true` 后，缺失的值会
-以 `undefined` 写入。
+如果字段中的占位符尚未全部解析，该字段不会被求值；设置 `ignoreIncomplete: true` 后，缺失的值会以 `undefined` 写入。
 
 ### 值中的反引号和 `${`
 
-从 7.3.0 起，服务器把字段值写入表达式时（远程表达式、运行
-验证、MCP 和聊天），该值不能作为代码执行。值中的反引号或 `${` 会写成 unicode 转义（ `\u0060` 、 `\u0024{` ），因此即使在模板字符串中也仍然是
-文本。服务器端表达式完全拒绝模板字符串；需要时请使用 `runLocal` 。
+从 7.3.0 起，服务器把字段值写入表达式时（远程表达式、运行验证、MCP 和聊天），该值不能作为代码执行。值中的反引号或 `${` 会写成 unicode 转义（ `\u0060` 、 `\u0024{` ），因此即使在模板字符串中也仍然是文本。服务器端表达式完全拒绝模板字符串；需要时请使用 `runLocal` 。
 
-在浏览器中求值的 `runLocal` 表达式按上表写入值，不做这种转义，所以在那里不要把
-占位符放进模板字符串中。
+在浏览器中求值的 `runLocal` 表达式按上表写入值，不做这种转义，所以在那里不要把占位符放进模板字符串中。
 
 ---
 

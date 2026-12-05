@@ -3,7 +3,7 @@ layout: default
 title: Réponses et erreurs
 parent: API REST
 nav_order: 3
-translated_from: 2687f844abe74f8c0e76c8685a1bd57151edc933
+translated_from: 70457075ade5df9fce61c3eceb61374057042d92
 ---
 
 # Réponses et erreurs
@@ -53,8 +53,7 @@ Le code de statut indique ce qui n'a pas fonctionné :
 | `429` | Trop de requêtes vers les endpoints de connexion et de jeton, ou trop d'échecs de connexion (voir [Authentification](authentication.html)) |
 | `500` | Le serveur a échoué ; le journal du serveur en donne la raison |
 
-Pour un job, un `409` signifie qu'il n'est pas dans le bon état pour l'action : interrompre un job qui ne tourne pas (ou dont l'interruption a déjà été demandée),
-relancer un job encore en cours, ou approuver ou rejeter un job qui n'attend plus d'approbation.
+Pour un job, un `409` signifie qu'il n'est pas dans le bon état pour l'action : interrompre un job qui ne tourne pas (ou dont l'interruption a déjà été demandée), relancer un job encore en cours, ou approuver ou rejeter un job qui n'attend plus d'approbation.
 
 ---
 

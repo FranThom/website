@@ -3,6 +3,8 @@ layout: default
 title: Configuration in git
 parent: Git repositories
 nav_order: 5
+redirect_from:
+  - /config/
 ---
 
 # Configuration in git
@@ -22,11 +24,7 @@ For admins who want the settings, the users and the connections of AnsibleForms 
 
 ## The usage types
 
-A repository's **Usage** step, in its wizard and on the **Usage** tab of its page, says what the app takes from it.
-
-The types are grouped under six headings, each with the number of types it holds, for example **Designer (7)**. Every type has
-its own checkbox and a short line saying what the repository holds for it; the box on a heading ticks or unticks every type of
-that heading that can be ticked.
+A repository's **Usage** step, in its wizard and on the **Usage** tab of its page, says what the app takes from it. The types are grouped under six headings, each with the number of types it holds, for example **Designer (7)**. Every type has its own checkbox and a short line saying what the repository holds for it; the box on a heading ticks or unticks every type of that heading that can be ticked.
 
 | Heading | Usage types (flag) |
 |---|---|
@@ -37,52 +35,36 @@ that heading that can be ticked.
 | **Access** | **Disclaimer** (`use_for_disclaimer`), **Users** (`use_for_users`), **Groups** (`use_for_groups`), **Roles** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Connections** | **Repositories** (`use_for_repositories`), **Credentials** (`use_for_credentials`), **Secret stores** (`use_for_secret_stores`), **Registries** (`use_for_registries`, from 7.9.0), **Databases** (`use_for_databases`), **Runners** (`use_for_runners`), **SSH** (`use_for_ssh`), **Notifications** (`use_for_notifications`), **Chat assistant** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
-**Forms**, **Inventories**, **Playbooks** and **Workflows** may be ticked on several repositories. A form runs the playbooks
-of the first **Playbooks** repository, unless it names its own with `playbookRepository`. Every other type belongs to one repository at
-most, and a second one is refused by the API and by the config seed. A type another repository holds shows ticked in grey and
-disabled, its tooltip naming that repository: `Already managed by the "platform" repository`.
+**Forms**, **Inventories**, **Playbooks** and **Workflows** may be ticked on several repositories. A form runs the playbooks of the first **Playbooks** repository, unless it names its own with `playbookRepository`. Every other type belongs to one repository at most, and a second one is refused by the API and by the config seed. A type another repository holds shows ticked in grey and disabled, its tooltip naming that repository: `Already managed by the "platform" repository`.
 
-Turning a usage type on or off is an admin's change only, as the **Uri** and the **Branch** are (see
-[Who may change a repository](adding.html#who-may-change-a-repository)).
+Turning a usage type on or off is an admin's change only, as the **Uri** and the **Branch** are (see [Who may change a repository](adding.html#who-may-change-a-repository)).
 
 ---
 
 ## Where a repository keeps them
 
-A repository holds a type in any YAML file, of any name, in any folder: the file's top-level key says which type it holds.
-
-That key is always `controller_` and the type's key: `controller_credentials:`, `controller_roles:`, `controller_defaults:`.
-Every `.yaml` or `.yml` file of the repository is looked at, at any depth, hidden files and folders left out. A file may hold
-several types, and a type may be spread over many files.
+A repository holds a type in any YAML file, of any name, in any folder: the file's top-level key says which type it holds. That key is always `controller_` and the type's key: `controller_credentials:`, `controller_roles:`, `controller_defaults:`. Every `.yaml` or `.yml` file of the repository is looked at, at any depth, hidden files and folders left out. A file may hold several types, and a type may be spread over many files.
 
 | Key | Holds |
 |---|---|
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | one map, for what the app has one of; one file at most gives it |
 | `controller_users:` | a list of users, each found by its `type` (local when left out) and its `username` |
 | `controller_disclaimer:` | a list of versions, each found by its `version` |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | the roles, the categories and the constants, in their usual format |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | the roles and the categories as lists, the constants as one map: see [Roles](roles.html), [Categories](categories.html), [Constants](constants.html) |
 | every other `controller_` key | a list of entries, each found by its `name` |
 
-An object is found by its name within its type, never by its file: an entry moved to another file keeps its object. A plain key
-(`credentials:`, a Galaxy requirements file's `roles:`, a vars file's `labels:`) is no type's, and the app never reads nor writes
-it. A form is never a type's file, and a key of a type the repository is not used for is left alone, with a hint in the pull
-output.
+An object is found by its name within its type, never by its file: an entry moved to another file keeps its object. A plain key (`credentials:`, a Galaxy requirements file's `roles:`, a vars file's `labels:`) is no type's, and the app never reads nor writes it. A form is never a type's file, and a key of a type the repository is not used for is left alone, with a hint in the pull output.
 
 ### Roles, categories and constants
 
-These three keep the format of `config.yaml`, now each under its own key, in a usage type of its own (one repository each).
+Each of the three is a usage type of its own, held by one repository at most, and has a page of its own: [Roles](roles.html), [Categories](categories.html) and [Constants](constants.html).
 
-Each is read from the files of its repository that give its key at the top level, any name and any folder; one file may give
-all three. Each may be spread over several files, each role, category or constant given once: the Designer shows the
-categories' and the constants' files beside their editors, where you add a folder or a file and delete one. Without a
-repository, their files go to the local forms folder. When no file gives it, the repository's `config.yaml` is still read, with its plain `roles:`, `categories:` and
-`constants:` keys: this is deprecated since 7.8.0 and no longer read in 8.0, and the server log, the pull output and the
-repository's page say so. Move each key to a file of its own, `roles.yaml` holding `controller_roles:` for instance.
+Each is read from the files of its repository that give its key at the top level, any name and any folder; one file may give all three. Each may be spread over several files, each role, category or constant given once: the Designer shows the categories' and the constants' files beside their editors, where you add a folder or a file and delete one. A key no repository holds stays local: the roles in the base configuration, its copy in the database or the file at [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), and the categories and the constants in files of their local folders, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) and [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-A key no repository holds comes from the base configuration, as before: its copy in the database, or the file at
-[`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). The **Use for config** switch of before is gone: an upgraded
-instance gives **Roles**, **Categories** and **Constants** to the repository that had it. The config seed, a repository's
-`controller_repositories:` entries and the API still take `use_for_config` as a deprecated alias of the three, with a warning.
+{: .note }
+> A repository's combined file of before, with plain `roles:`, `categories:` and `constants:` keys, is still read in 7.x for a key no file gives: deprecated since 7.8.0 and no longer read in 8.0, as the server log, the pull output and the repository's page say. Move each key to a file of its own, `roles.yaml` holding `controller_roles:` for instance. From 7.9.0 the base configuration gives its categories and constants to their local folders at the start, and keeps the roles no repository holds.
+
+The **Use for config** switch of before is gone: an upgraded instance gives **Roles**, **Categories** and **Constants** to the repository that had it. The config seed, a repository's `controller_repositories:` entries and the API still take `use_for_config` as a deprecated alias of the three, with a warning.
 
 ---
 
@@ -95,9 +77,7 @@ A repository used for a type is kept in step with the app in both directions, th
 | Git to the app | After each pull, clone or reset of the repository, and when the server starts, its files are read in: a new name makes an object, a changed entry changes it, a removed entry removes it |
 | The app to git | A save in the app writes back into the file of the entry: only the fields it changed, the file's comments, other keys and other entries kept. A new object goes at the end of the first file giving the type's key, else into `<key>.yaml` at the root (`credentials.yaml`), made; a delete removes its entry. It waits for the repository's **Push** |
 
-An entry that is not valid is refused alone, with its place and why, and the object of its name stays as it was. An entry that
-names an object not there yet (a runner and its credential) waits, and is read again when that type is next pulled. A rename
-in git is followed when one name leaves a file and one new name appears in it, the rest unchanged.
+An entry that is not valid is refused alone, with its place and why, and the object of its name stays as it was. An entry that names an object not there yet (a runner and its credential) waits, and is read again when that type is next pulled. A rename in git is followed when one name leaves a file and one new name appears in it, the rest unchanged.
 
 ### Turning a usage on or off
 
@@ -109,9 +89,7 @@ Saving a repository with a type turned on or off first asks what to do, and show
 | Off | **Turn off Credentials**: `Stop using platform for Credentials?` | The repository is pulled once more, then its objects are unlinked: they stay in the app as they are, and the files in git are left alone |
 | Several | **Change the usage**: `Change what platform is used for?` | One question, a section per type, confirmed with **Save the usage** |
 
-The question also lists what stays in the app: the objects of the config seed, runners an RTE registered itself, and those
-waiting for approval. A message then says what each type took, for example
-`Credentials: 2 read in from its files, 3 written to the repository (waiting for Push), 1 replaced by git, 0 kept in this app.`
+The question also lists what stays in the app: the objects of the config seed, runners that [registered themselves](../runners/list.html#registration-in-database-mode) in database mode, and those waiting for approval. A message then says what each type took, for example `Credentials: 2 read in from its files, 3 written to the repository (waiting for Push), 1 replaced by git, 0 kept in this app.`
 
 ### What the pull output says
 
@@ -124,39 +102,27 @@ Renamed prod-db to main-db (its secrets kept)
 Not in git, their secrets kept from the database: smtp-login
 ```
 
-An object kept in a repository shows **Repository: platform** on its page (its repository's name), the file of its entry in its tooltip. A save of
-it writes that file, and the repository's **Push** sends it to git.
+An object kept in a repository shows **Repository: platform** on its page (its repository's name), the file of its entry in its tooltip. A save of it writes that file, and the repository's **Push** sends it to git.
 
 ---
 
 ## Secrets
 
-Git never holds a plain secret: a secret field of an entry is only an `${ENV}` reference, resolved from the environment.
+Git never holds a plain secret: a secret field of an entry is only an `${ENV}` reference, resolved from the environment. Passwords, tokens, client secrets and keys are written as `${SEED_RTE_TOKEN}`, as in the [config seed](../seed/). An entry with a plain secret, or naming a variable that is not set, is refused and named in the pull output; so is a variable of the server itself (`DB_*`, `ACCESS_TOKEN_*`, `ENCRYPTION_*`, `ADMIN_*` …). A secret left out of an entry keeps the one in the app's database, and the app writes its own objects to git without their secrets.
 
-Passwords, tokens, client secrets and keys are written as `${SEED_RTE_TOKEN}`, as in the [config seed](../seed/). An entry with
-a plain secret, or naming a variable that is not set, is refused and named in the pull output; so is a variable of the server
-itself (`DB_*`, `ACCESS_TOKEN_*`, `ENCRYPTION_*`, `ADMIN_*` …). A secret left out of an entry keeps the one in the app's
-database, and the app writes its own objects to git without their secrets.
-
-A secret typed in the app for an object whose entry gives it as an `${ENV}` reference is refused: change the variable, or the
-entry in git.
+A secret typed in the app for an object whose entry gives it as an `${ENV}` reference is refused: change the variable, or the entry in git.
 
 ---
 
 ## The designer and these files
 
-The designer keeps out of the files the usage types own, so a form edit never changes a setting.
-
-It never lists, reads, writes nor deletes a file giving the key of a type its repository holds, nor the images such a file
-names. It also refuses to write a file whose content would give a type's key, and its forms load never reads such a file as a form.
+The designer keeps out of the files the usage types own, so a form edit never changes a setting. It never lists, reads, writes nor deletes a file giving the key of a type its repository holds, nor the images such a file names. It also refuses to write a file whose content would give a type's key, and its forms load never reads such a file as a form.
 
 ---
 
 ## Every type, with an example
 
-Each type's entries are in the config seed's format, so a seed item and a repository entry are interchangeable.
-
-The file names below are examples: any name and any folder would do.
+Each type's entries are in the config seed's format, so a seed item and a repository entry are interchangeable. The file names below are examples: any name and any folder would do.
 
 ### Categories, constants and roles
 
@@ -186,13 +152,11 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Each role is checked on its own: one that is not valid is refused alone, and the others are served. The roles may be spread
-over several files, served in the order of their files. See [Roles](../config/roles.html).
+Each role is checked on its own: one that is not valid is refused alone, and the others are served. The roles may be spread over several files, served in the order of their files. See [Roles](roles.html), [Categories](categories.html) and [Constants](constants.html) for their fields.
 
 ### Schedules
 
-The schedules are a `controller_schedules:` list, each entry naming the form it runs and timed by exactly one of `cron`,
-`rrule` or `one_time_run`.
+The schedules are a `controller_schedules:` list, each entry naming the form it runs and timed by exactly one of `cron`, `rrule` or `one_time_run`.
 
 ```yaml
 controller_schedules:
@@ -219,8 +183,7 @@ controller_general:
   metrics_token: ${METRICS_TOKEN}
 ```
 
-Only the variables the General page changes are taken; a key in upper case, or a variable set in the real environment, is
-refused. A variable whose name ends in `_PASSWORD`, `_SECRET` or `_TOKEN` is only an `${ENV}` reference.
+Only the variables the General page changes are taken; a key in upper case, or a variable set in the real environment, is refused. A variable whose name ends in `_PASSWORD`, `_SECRET` or `_TOKEN` is only an `${ENV}` reference.
 
 ### Defaults, logo, icon, name and links
 
@@ -251,8 +214,7 @@ controller_links:
       newTab: true
 ```
 
-The logo and the icon are images of the repository, named relative to the file naming them. A field the config seed declares
-stays the seed's.
+The logo and the icon are images of the repository, named relative to the file naming them. A field the config seed declares stays the seed's.
 
 ### Labels and announcements
 
@@ -313,8 +275,7 @@ controller_users:
     description: Left on 2026-10-31
 ```
 
-A local user's `password` is only an `${ENV}` reference, hashed when read. A user of a directory (`ldap`, `entraid`, `oidc`) gives
-only its `description` and `blocked`. The built-in admin is never read from nor written to git.
+A local user's `password` is only an `${ENV}` reference, hashed when read. A user of a directory (`ldap`, `entraid`, `oidc`) gives only its `description` and `blocked`. The built-in admin is never read from nor written to git.
 
 ### LDAP and SSO
 
@@ -349,8 +310,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-The repository holding them is never in its own files, an entry never sets `use_for_repositories`, and a user or a token in
-the `uri` is refused: name a credential instead. An entry removed deletes its repository, unless it has changes not pushed yet.
+The repository holding them is never in its own files, an entry never sets `use_for_repositories`, and a user or a token in the `uri` is refused: name a credential instead. An entry removed deletes its repository, unless it has changes not pushed yet.
 
 ### Credentials, secret stores and databases
 
@@ -396,8 +356,7 @@ controller_registries:
     tls_verify: false
 ```
 
-A registry's `url` is its host, with its port and path if any. Its `credential` is left out for a public registry, and `tls_verify`
-is on unless said. An entry still named by a runtime environment (`registry: { name: ghcr }`) cannot be removed.
+A registry's `url` is its host, with its port and path if any. Its `credential` is left out for a public registry, and `tls_verify` is on unless said. An entry still named by a runtime environment (`registry: { name: ghcr }`) cannot be removed.
 
 ### Runners
 
@@ -414,14 +373,13 @@ controller_runners:
     enabled: true
 ```
 
-A runner an RTE registered itself, or one waiting for approval, stays in the app.
+A runner that [registered itself](../runners/list.html#registration-in-database-mode) in database mode, or one waiting for approval, stays in the app.
 
 ### Turned off
 
 From 7.9.0 an entry of a repository, a credential, a secret store, a database or a registry that is turned off says `enabled: false`.
 
-The app writes it only for one that is off, and an entry without it is on. See
-[Turning a repository off](adding.html#turning-a-repository-off) and [Turning a credential off](../credentials.html#turning-a-credential-off).
+The app writes it only for one that is off, and an entry without it is on. See [Turning a repository off](adding.html#turning-a-repository-off) and [Turning a credential off](../credentials.html#turning-a-credential-off).
 
 ### SSH
 
@@ -434,8 +392,7 @@ controller_ssh:
     - git.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
 ```
 
-`private_key` is only an `${ENV}` reference, never written to git: left out, the app keeps its own. `known_hosts` holds one
-known_hosts line per server, and an empty list clears them.
+`private_key` is only an `${ENV}` reference, never written to git: left out, the app keeps its own. `known_hosts` holds one known_hosts line per server, and an empty list clears them.
 
 ### Notifications and syslog
 
@@ -476,5 +433,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` and the MCP keys are environment variable names in lower case. A variable set in the real environment is never
-written, and a map giving it is refused. `api_key` is only an `${ENV}` reference, or left out.
+`enable_chat` and the MCP keys are environment variable names in lower case. A variable set in the real environment is never written, and a map giving it is refused. `api_key` is only an `${ENV}` reference, or left out.

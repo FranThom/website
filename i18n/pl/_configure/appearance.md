@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 8dacce30ad7f7530858b04514b1edbbf19ea73d2
+translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
 ---
 
 # Wygląd
@@ -19,12 +19,9 @@ Wartości domyślne, nazwa, logo, ikona przeglądarki, linki nagłówka i etykie
 
 ---
 
-Dla administratorów: dopasuj wygląd instancji do swojej organizacji w **Ustawienia > Wygląd**, z opcją roli `showSettings`.
-Sama opcja roli `showAppearanceSettings` też otwiera te strony, razem z ogłoszeniami, bez reszty ustawień.
+Dla administratorów: dopasuj wygląd instancji do swojej organizacji w **Ustawienia > Wygląd**, z opcją roli `showSettings`. Sama opcja roli `showAppearanceSettings` też otwiera te strony, razem z ogłoszeniami, bez reszty ustawień.
 
-Strony tej grupy to **Wartości domyślne**, **Nazwa**, **Logo**, **Ikona**, **Linki**, **Etykiety** i **Ogłoszenia**;
-ogłoszenia mają własną stronę, [Ogłoszenia](announcements.html). Zapisana wartość domyślna, nazwa, link lub etykieta
-pojawia się od razu w każdej otwartej przeglądarce.
+Strony tej grupy to **Wartości domyślne**, **Nazwa**, **Logo**, **Ikona**, **Linki**, **Etykiety** i **Ogłoszenia**; ogłoszenia mają własną stronę, [Ogłoszenia](announcements.html). Zapisana wartość domyślna, nazwa, link lub etykieta pojawia się od razu w każdej otwartej przeglądarce.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: 实时事件
 parent: REST API
 nav_order: 4
-translated_from: 2dcfc48df93271c0e13e05c67682a3b02e6e7e97
+translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
 ---
 
 # 实时事件
@@ -23,8 +23,7 @@ translated_from: 2dcfc48df93271c0e13e05c67682a3b02e6e7e97
 
 ## 事件流
 
-`GET /api/v2/events` 是一个保持打开的 [服务器发送事件](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
-流。任何已登录的用户都可以用通常的 bearer 令牌打开它：
+`GET /api/v2/events` 是一个保持打开的 [服务器发送事件](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) 流。任何已登录的用户都可以用通常的 bearer 令牌打开它：
 
 ```bash
 curl -N https://af.example.com/api/v2/events -H "Authorization: Bearer <token>"
@@ -48,10 +47,9 @@ data: {"name":"jobs"}
 | `jobs` | 作业：被启动、其状态或输出变化、被删除 |
 | `appearance` | 页眉显示的设置：主题、名称、公告、环境变量 |
 | `designer` | 设计器的锁被获取或释放 |
-| `runners` | 运行器（从 7.3.0 起）：RTE 连接或断开、请求加入、被批准或拒绝，或者改变了其模式或设置 |
+| `runners` | 运行器（从 7.3.0 起）：AnsibleForms 运行器连接或断开、请求加入、被批准或拒绝，或者改变了其模式或设置 |
 
-收到某个名称后，请通过常规 API 以您自己的权限重新读取您显示的内容（例如 `GET /api/v2/job/42`）。
-频繁变化的名称每秒最多发送一次。
+收到某个名称后，请通过常规 API 以您自己的权限重新读取您显示的内容（例如 `GET /api/v2/job/42`）。频繁变化的名称每秒最多发送一次。
 
 ---
 
@@ -68,5 +66,4 @@ data: {"name":"jobs"}
 
 ## 健康检查和指标
 
-存活和就绪探针（`/api/v2/live`、`/api/v2/ready`）以及 Prometheus 指标（`/api/v2/metrics`）
-面向监控工具，而不是以用户身份执行操作的脚本。参见 [监控](../production/monitoring.html)。
+存活和就绪探针（`/api/v2/live`、`/api/v2/ready`）以及 Prometheus 指标（`/api/v2/metrics`）面向监控工具，而不是以用户身份执行操作的脚本。参见 [监控](../production/monitoring.html)。

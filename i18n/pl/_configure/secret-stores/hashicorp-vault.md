@@ -3,7 +3,7 @@ layout: default
 title: HashiCorp Vault
 parent: Magazyny sekretów
 nav_order: 1
-translated_from: 1134189481b234cb2b18edbabd74427e37d2f43c
+translated_from: a50a6b9ec3736013b63a88cdc8523555c39c6d98
 ---
 
 # HashiCorp Vault
@@ -28,8 +28,7 @@ Oprócz [pól, które ma każdy magazyn](./#adding-a-store), magazyn HashiCorp V
 | Wersja KV | `2` (domyślnie) lub `1`. |
 | Domyślny punkt montowania | Używany dla odwołania bez ukośnika, np. `myapp` staje się `secret/data/myapp`. |
 
-Odwołanie do sekretu to ścieżka, np. `secret/myapp/prod`. Dla KV v2 segment `/data/`
-jest wstawiany, gdy go pominiesz.
+Odwołanie do sekretu to ścieżka, np. `secret/myapp/prod`. Dla KV v2 segment `/data/` jest wstawiany, gdy go pominiesz.
 
 ---
 
@@ -44,8 +43,7 @@ Włącz **Zezwól na zapis** w **Opcjach** magazynu i wskaż, gdzie może zapisy
 | Zezwól na zapis | Pozwala poświadczeniu zapisać użytkownika i hasło w tym magazynie przy **Zapisie**. Domyślnie wyłączone. |
 | Prefiks zapisu | Ścieżka, w której lub pod którą zapisywane są poświadczenia, np. `secret/ansibleforms`. Sam punkt montowania, np. `secret`, zezwala na cały punkt montowania. Wymagany przy włączonym zapisie. |
 
-Sekret jest zapisywany jako `username` i `password`, w KV v2 lub v1 zgodnie z **Wersją KV** magazynu. Token potrzebuje uprawnień
-read, create i update pod prefiksem; read sprawdza, czy sekret już tam jest. Dla KV v2 i prefiksu `secret/ansibleforms`:
+Sekret jest zapisywany jako `username` i `password`, w KV v2 lub v1 zgodnie z **Wersją KV** magazynu. Token potrzebuje uprawnień read, create i update pod prefiksem; read sprawdza, czy sekret już tam jest. Dla KV v2 i prefiksu `secret/ansibleforms`:
 
 ```hcl
 path "secret/data/ansibleforms/*" {
@@ -59,9 +57,7 @@ path "secret/data/ansibleforms/*" {
 
 ## Dynamiczne poświadczenia bazy danych
 
-Odwołanie w postaci `<mount>/creds/<role>`, np. `database/creds/readonly`, odczytuje z
-silnika sekretów dynamicznych, takiego jak silnik bazy danych Vault. Vault tworzy wtedy nowe konto bazy danych
-przy każdym odczycie, ważne przez czas dzierżawy (lease).
+Odwołanie w postaci `<mount>/creds/<role>`, np. `database/creds/readonly`, odczytuje z silnika sekretów dynamicznych, takiego jak silnik bazy danych Vault. Vault tworzy wtedy nowe konto bazy danych przy każdym odczycie, ważne przez czas dzierżawy (lease).
 
 - Konto jest ponownie używane przez 80% swojej dzierżawy, a nie przez czas pamięci podręcznej; przy pamięci podręcznej `0` każde zapytanie odczytuje nowe.
 - Vault zwraca tylko użytkownika i hasło: resztę połączenia umieść w wierszu poświadczenia.

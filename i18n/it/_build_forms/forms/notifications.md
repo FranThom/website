@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Notifiche
-parent: Moduli
+parent: "Tipi di modulo"
 nav_order: 9
-translated_from: cdd8855e144abc9154af9c3a32871667ed30fe5d
+translated_from: 67dce06ee363bad38c9438ad736529d2167b5e6a
 ---
 
 # Notifiche
@@ -16,12 +16,8 @@ Inviare un'email o un messaggio su un canale quando un job termina o gli succede
 
 Le `notifications` di un modulo indicano chi viene informato dei suoi job, e quando:
 
-- **Chi**: `recipients`, indirizzi email, e `channels`, i nomi dei
-  [canali di notifica](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, un webhook). È obbligatorio
-  almeno uno dei due.
-- **Quando**: `onStatus`, quando un job termina (`success`, `failed`, `aborted`, `warning` - un job che
-  [richiede attenzione](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), e `onEvent`, quando
-  succede qualcosa a un job (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
+- **Chi**: `recipients`, indirizzi email, e `channels`, i nomi dei [canali di notifica](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, un webhook). È obbligatorio almeno uno dei due.
+- **Quando**: `onStatus`, quando un job termina (`success`, `failed`, `aborted`, `warning` - un job che [richiede attenzione](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), e `onEvent`, quando succede qualcosa a un job (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
 
 ```yaml
 notifications:

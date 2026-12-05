@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Formularis multipas
-parent: Formularis
+parent: "Tipus de formulari"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 ---
 
 # Formularis multipas
@@ -15,8 +15,7 @@ Executa diversos playbooks o plantilles en seqüència des d'un sol formulari
 ---
 
 {: .warning }
-> `multistep` està obsolet des de la 7 i s'elimina a la 8: fes servir un [workflow](workflow.html) en el seu lloc. Un workflow fa tot el que
-> fa un multistep, amb condicions, valors propis per a cada node, nodes d'aprovació i branques que s'executen en paral·lel.
+> `multistep` està obsolet des de la 7 i s'elimina a la 8: fes servir un [workflow](workflow.html) en el seu lloc. Un workflow fa tot el que fa un multistep, amb condicions, valors propis per a cada node, nodes d'aprovació i branques que s'executen en paral·lel.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Ansible フォーム
-parent: フォーム
+parent: "フォームの種類"
 nav_order: 2
-translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
+translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
 ---
 
 # Ansible フォーム
@@ -35,28 +35,17 @@ translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
 
 ## playbook を実行するリポジトリ
 
-7.8.0 以降、フォームは `playbookRepository` で playbook を実行するリポジトリを指定できます。
+7.8.0 以降、フォームは `playbookRepository` で playbook を実行するリポジトリを指定できます。指定しない場合、playbook はこれまでどおり、playbook に使用する最初のリポジトリの `playbooks` フォルダー (なければルート) から実行されます。指定した場合、playbook は指定したリポジトリのルートから実行されるため、そのリポジトリの `ansible.cfg`、 `roles/`、相対パスのインベントリが適用され、 `playbook` はルートから指定します (`playbooks/site.yml`)。レイアウトと完全な例は [Ansible 標準のレイアウトのリポジトリ](../repositories/ansible-layout.html) にあります。
 
-指定しない場合、playbook はこれまでどおり、playbook に使用する最初のリポジトリの `playbooks` フォルダー (なければルート) から
-実行されます。指定した場合、playbook は指定したリポジトリのルートから実行されるため、そのリポジトリの `ansible.cfg`、 `roles/`、
-相対パスのインベントリが適用され、 `playbook` はルートから指定します (`playbooks/site.yml`)。レイアウトと完全な例は
-[Ansible 標準のレイアウトのリポジトリ](../repositories/ansible-layout.html) にあります。
+`playbookRepository: __self__` はフォーム自身の読み込み元のリポジトリを指すため、playbook と一緒に置かれたフォームはリポジトリを名前で指定する必要がありません。どのリポジトリにもないフォーム (ローカルのフォームフォルダー) では使えず、起動は拒否されます。[フォームがあるリポジトリ](../repositories/ansible-layout.html#the-repository-the-form-is-in) を参照してください。
 
-`playbookRepository: __self__` はフォーム自身の読み込み元のリポジトリを指すため、playbook と一緒に置かれたフォームは
-リポジトリを名前で指定する必要がありません。どのリポジトリにもないフォーム (ローカルのフォームフォルダー) では使えず、起動は拒否されます。
-[フォームがあるリポジトリ](../repositories/ansible-layout.html#the-repository-the-form-is-in) を参照してください。
-
-7.9.0 からは、playbook は起動したフォームの名前を `__ansibleforms__.form.name` として受け取るため、複数のフォームで共有している
-playbook でも、どのフォームから起動されたかを判別できます。 `__ansibleforms__` にほかに何が入っているかは
-[AnsibleForms 情報](../faq.html#ansibleforms-info) を参照してください。この名前は予約されており、フォームのフィールドには使えません。
+7.9.0 からは、playbook は起動したフォームの名前を `__ansibleforms__.form.name` として受け取るため、複数のフォームで共有している playbook でも、どのフォームから起動されたかを判別できます。 `__ansibleforms__` にほかに何が入っているかは [AnsibleForms 情報](../faq.html#ansibleforms-info) を参照してください。この名前は予約されており、フォームのフィールドには使えません。
 
 ---
 
 ## ランタイム環境
 
-7.9.0 からは、ansible フォームで `executionEnvironment` （デザイナーでは **ランタイム環境** ）を使って、ジョブを実行するイメージを指定できます。
-
-指定できるのは次のいずれかの名前で、デザイナーのドロップダウンにも表示されます。
+7.9.0 からは、ansible フォームで `executionEnvironment` （デザイナーでは **ランタイム環境** ）を使って、ジョブを実行するイメージを指定できます。指定できるのは次のいずれかの名前で、デザイナーのドロップダウンにも表示されます。
 
 | 名前 | イメージ |
 |---|---|
@@ -71,14 +60,9 @@ runner: zone-a
 executionEnvironment: rte-netapp
 ```
 
-各ジョブを専用のコンテナーで実行するランナー、つまり Go で書かれた [RTE Runner](../rte/runner/) が必要です。Node RTE はすべての
-ジョブを自身のイメージで実行するため、そこでイメージを指定したジョブはその旨を示して失敗し、デザイナーはフィールドの下に
-`Runner <name> runs every job in its own image: name a runner written in Go.` と警告します。ビルドされていないランタイム環境のように、
-ジョブが実行できるイメージではない名前を指定した場合も、ジョブは失敗します。
+各ジョブを専用のコンテナーで実行するランナー、つまり Go で書かれた [Runner](../rte/runner/) が必要です。 [Node ランナー](../rte/run.html) はすべてのジョブを自身のイメージで実行するため、そこでイメージを指定したジョブはその旨を示して失敗し、デザイナーはフィールドの下に `Runner <name> runs every job in its own image: name a runner written in Go.` と警告します。ビルドされていないランタイム環境のように、ジョブが実行できるイメージではない名前を指定した場合も、ジョブは失敗します。
 
-指定しない場合、ジョブはランナーの **既定のイメージ** （ [ランナーのページ](../runners/runner-page.html#an-rtes-settings) の RTE タブで設定）で実行され、
-それもなければ Runner 自身の `RTE_IMAGE` で実行されます。ジョブのページには、実行したイメージが **イメージ** として表示されます。
-`__executionEnvironment__` という名前のフィールドで起動時に指定でき、 [マルチステップフォーム](multistep.html) の ansible ステップはそれぞれ独自に指定できます。
+指定しない場合、ジョブはランナーの **既定のイメージ** （ [ランナーのページ](../runners/runner-page.html#the-settings-tab) の設定タブで設定）で実行され、それもなければ Runner 自身の `RTE_IMAGE` で実行されます。ジョブのページには、実行したイメージが **イメージ** として表示されます。`__executionEnvironment__` という名前のフィールドで起動時に指定でき、 [マルチステップフォーム](multistep.html) の ansible ステップはそれぞれ独自に指定できます。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Jobs pausieren
 parent: Jobs
 nav_order: 3.5
-translated_from: f1b19f0af666a9d41469e7b55f74a2df8e9451ca
+translated_from: 91a2130642f25e7f03d73d9ee3a1a5176db287e5
 ---
 
 # Jobs pausieren
@@ -61,20 +61,15 @@ Ein pausierbarer Job zeigt eine orange Schaltfläche zwischen **Läuft** und **A
 * **Nach dem aktuellen Task pausieren** bei einem Playbook;
 * **Nach dem aktuellen Schritt pausieren** bei einem Workflow.
 
-Danach zeigt die Schaltfläche **Pause angefordert**, bis der Job seine Pause erreicht. Er hat dann den Status `paused`, seine Zeit
-steht still, und seine Seite öffnet sich am Ende der Ausgabe, mit **Fortsetzen** in Orange.
+Danach zeigt die Schaltfläche **Pause angefordert**, bis der Job seine Pause erreicht. Er hat dann den Status `paused`, seine Zeit steht still, und seine Seite öffnet sich am Ende der Ausgabe, mit **Fortsetzen** in Orange.
 
-Die Titelzeile der Seite des Jobs bietet auch **Job pausieren** und **Job fortsetzen**. Über die API sind es
-`POST /api/v2/job/{id}/pause` und `POST /api/v2/job/{id}/resume`; ein Fortsetzen vor Erreichen der Pause nimmt sie zurück.
+Die Titelzeile der Seite des Jobs bietet auch **Job pausieren** und **Job fortsetzen**. Über die API sind es `POST /api/v2/job/{id}/pause` und `POST /api/v2/job/{id}/resume`; ein Fortsetzen vor Erreichen der Pause nimmt sie zurück.
 
 ---
 
 ## Die Liste Pausiert
 
-Das Menü **Jobs** listet sie unter **Gegenwart** als **Pausiert** (`/jobs/paused`), die Anzahl orange, solange einer wartet.
-
-Angehakte Jobs werden gemeinsam mit **Fortsetzen** fortgesetzt oder mit **Abbrechen** abgebrochen, nach einer Rückfrage. Das
-Zeilenmenü (⋮) eines pausierten Jobs bietet auch **Fortsetzen** und **Abbrechen**.
+Das Menü **Jobs** listet sie unter **Gegenwart** als **Pausiert** (`/jobs/paused`), die Anzahl orange, solange einer wartet. Angehakte Jobs werden gemeinsam mit **Fortsetzen** fortgesetzt oder mit **Abbrechen** abgebrochen, nach einer Rückfrage. Das Zeilenmenü (⋮) eines pausierten Jobs bietet auch **Fortsetzen** und **Abbrechen**.
 
 ---
 
@@ -87,20 +82,15 @@ Ein zu lange pausierter Job wird abgebrochen, denn ein pausiertes Playbook beleg
 | [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS) | `24` | Die Stunden, die ein Job pausiert bleiben darf; `0` bricht nie ab |
 | [`PAUSED_JOBS_CRON`](../customization/system-tasks.html#env_PAUSED_JOBS_CRON) | `*/5 * * * *` | Wann die Prüfung läuft |
 
-Die [Systemaufgabe](system-tasks.html) **Abgelaufene Pausen-Jobs abbrechen** prüft alle 5 Minuten die pausierten Jobs und bricht
-die über dem Limit ab, was ihre Ausgabe sagt. Das Limit steht unter **Einstellungen > System > Allgemein**, Tab **Jobs**.
+Die [Systemaufgabe](system-tasks.html) **Abgelaufene Pausen-Jobs abbrechen** prüft alle 5 Minuten die pausierten Jobs und bricht die über dem Limit ab, was ihre Ausgabe sagt. Das Limit steht unter **Einstellungen > System > Allgemein**, Tab **Jobs**.
 
 ---
 
 ## Fortsetzen nach einem Neustart des Runners
 
-Ein Playbook legt beim Laufen Checkpoints an, damit ein Neustart seines Runners es nicht als verwaist beendet.
+Ein Playbook legt beim Laufen Checkpoints an, damit ein Neustart seines Runners es nicht als verwaist beendet. Nach jedem Task speichert der Runner die Facts jedes Hosts, die registrierten Ergebnisse, die Werte von `set_fact` und `include_vars` und den ersten unfertigen Task, verschlüsselt in der Datenbank, bis zum Ende des Jobs.
 
-Nach jedem Task speichert der Runner die Facts jedes Hosts, die registrierten Ergebnisse, die Werte von `set_fact` und `include_vars`
-und den ersten unfertigen Task, verschlüsselt in der Datenbank, bis zum Ende des Jobs.
-
-Kam der Runner ohne das Playbook wieder, wird es pausiert statt verwaist, und die Ausgabe sagt, wo es stehen blieb. **Fortsetzen**
-startet es bei seinem ersten unfertigen Task, mit Facts und Variablen, ohne fehlgeschlagene Hosts.
+Kam der Runner ohne das Playbook wieder, wird es pausiert statt verwaist, und die Ausgabe sagt, wo es stehen blieb. **Fortsetzen** startet es bei seinem ersten unfertigen Task, mit Facts und Variablen, ohne fehlgeschlagene Hosts.
 
 Ein Playbook lässt sich gut fortsetzen, wenn:
 
@@ -109,8 +99,7 @@ Ein Playbook lässt sich gut fortsetzen, wenn:
 * seine Tasks idempotent sind: Der beim Stopp laufende Task läuft auf jedem Host erneut;
 * seine Plays mit der Strategie `linear` laufen, ohne `serial` oder `vars_prompt`.
 
-Ein Fortsetzen wird abgelehnt, wo nichts wiederherzustellen ist, etwa in einem Block mit `rescue` oder `always` oder solange ein
-Handler aussteht. Die Seite verbirgt dann **Fortsetzen**, die Ausgabe sagt warum, und nur **Abbrechen** bleibt.
+Ein Fortsetzen wird abgelehnt, wo nichts wiederherzustellen ist, etwa in einem Block mit `rescue` oder `always` oder solange ein Handler aussteht. Die Seite verbirgt dann **Fortsetzen**, die Ausgabe sagt warum, und nur **Abbrechen** bleibt.
 
 ---
 
@@ -120,10 +109,9 @@ Das Pausieren erfordert einen Runner ab 7.10.0, die Checkpoints einen Runner in 
 
 | Runner | Pausieren und fortsetzen | Fortsetzen nach einem Neustart |
 |---|---|---|
-| Node-RTE, Modus `outbound` oder `inbound` | Ja | Ja |
-| Node-RTE, veralteter Modus `database` | Ja | Nein: Der Job endet als verwaist |
-| [RTE Runner in Go](../rte/runner/#pause-and-resume) | Ja, auf Docker, Podman und Kubernetes | Ja |
+| [Node-Runner](../rte/run.html), Modus `outbound` oder `inbound` | Ja | Ja |
+| Node-Runner, veralteter Modus `database` | Ja | Nein: Der Job endet als verwaist |
+| [Runner](../rte/runner/#pause-and-resume), in Go | Ja, auf Docker, Podman und Kubernetes | Ja |
 | AWX, AAP, Ascender, Semaphore, Rundeck, Jenkins | Nein | Nein |
 
-Auf Kubernetes lässt sich ein Job, den der Go-Runner vor seinem Upgrade auf 7.10.0 startete, nicht pausieren: Der Runner
-protokolliert die Pause, der Job läuft weiter. Ein Playbook von vor 7.10.0 hat keine Checkpoints.
+Auf Kubernetes lässt sich ein Job, den der Runner vor seinem Upgrade auf 7.10.0 startete, nicht pausieren: Er protokolliert die Pause, der Job läuft weiter. Ein Playbook von vor 7.10.0 hat keine Checkpoints.

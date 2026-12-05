@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Formulários de vários passos
-parent: Formulários
+parent: "Tipos de formulário"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 ---
 
 # Formulários de vários passos
@@ -15,8 +15,7 @@ Executar vários playbooks ou templates em sequência a partir de um só formul�
 ---
 
 {: .warning }
-> `multistep` está obsoleto desde a 7 e é removido na 8: use antes um [workflow](workflow.html). Um workflow faz tudo o que
-> um multistep faz, com condições, valores próprios por nó, nós de aprovação e ramos que correm lado a lado.
+> `multistep` está obsoleto desde a 7 e é removido na 8: use antes um [workflow](workflow.html). Um workflow faz tudo o que um multistep faz, com condições, valores próprios por nó, nós de aprovação e ramos que correm lado a lado.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

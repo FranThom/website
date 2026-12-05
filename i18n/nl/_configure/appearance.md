@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 8dacce30ad7f7530858b04514b1edbbf19ea73d2
+translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
 ---
 
 # Uiterlijk
@@ -19,12 +19,9 @@ De standaardwaarden, de naam, het logo, het browserpictogram, de links in de kop
 
 ---
 
-Voor beheerders: geef de instantie je eigen uiterlijk, onder **Instellingen > Uiterlijk**, met de rolinstelling `showSettings`.
-Alleen de rolinstelling `showAppearanceSettings` opent deze pagina's ook, aankondigingen inbegrepen, zonder de rest van de instellingen.
+Voor beheerders: geef de instantie je eigen uiterlijk, onder **Instellingen > Uiterlijk**, met de rolinstelling `showSettings`. Alleen de rolinstelling `showAppearanceSettings` opent deze pagina's ook, aankondigingen inbegrepen, zonder de rest van de instellingen.
 
-De pagina's van deze groep zijn **Standaardwaarden**, **Naam**, **Logo**, **Pictogram**, **Links**, **Labels** en **Aankondigingen**;
-aankondigingen hebben een eigen pagina, [Aankondigingen](announcements.html). Een opgeslagen standaardwaarde, naam, link of label
-verschijnt meteen in alle geopende browsers.
+De pagina's van deze groep zijn **Standaardwaarden**, **Naam**, **Logo**, **Pictogram**, **Links**, **Labels** en **Aankondigingen**; aankondigingen hebben een eigen pagina, [Aankondigingen](announcements.html). Een opgeslagen standaardwaarde, naam, link of label verschijnt meteen in alle geopende browsers.
 
 ---
 

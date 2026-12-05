@@ -11,8 +11,7 @@ nav_order: 4
 A JSON request to any HTTP endpoint
 {: .fs-6 .fw-300 }
 
-A webhook channel sends a JSON request to any HTTP endpoint. Its **Endpoint** step says where and how, and its
-**Credentials** step holds the **Bearer token**:
+A webhook channel sends a JSON request to any HTTP endpoint. Its **Endpoint** step says where and how, and its **Credentials** step holds the **Bearer token**:
 
 | Field | Meaning |
 |---|---|
@@ -22,8 +21,7 @@ A webhook channel sends a JSON request to any HTTP endpoint. Its **Endpoint** st
 | Check the TLS certificate | On by default; turn it off only for an endpoint with a self-signed certificate. |
 
 {% raw %}
-Its **Payload** step holds **Headers**, extra headers as a JSON object such as `{ "X-Source": "ansibleforms" }`, and the
-**Payload**, the JSON template of the body. These placeholders are filled in:
+Its **Payload** step holds **Headers**, extra headers as a JSON object such as `{ "X-Source": "ansibleforms" }`, and the **Payload**, the JSON template of the body. These placeholders are filled in:
 
 | Placeholder | Value |
 |---|---|
@@ -37,8 +35,7 @@ Its **Payload** step holds **Headers**, extra headers as a JSON object such as `
 | `{{user}}` | The user who started the job |
 | `{{link}}` | The link to the job |
 
-A placeholder that is a whole JSON string (`"{{text}}"`) is replaced by the value as JSON; inside a longer string, its
-text is escaped for JSON. An unknown placeholder is left as written. An empty payload sends this template:
+A placeholder that is a whole JSON string (`"{{text}}"`) is replaced by the value as JSON; inside a longer string, its text is escaped for JSON. An unknown placeholder is left as written. An empty payload sends this template:
 
 ```json
 {

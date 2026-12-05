@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
+translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
 ---
 
 # Najczęściej zadawane pytania
@@ -20,32 +20,23 @@ Typowe pytania i odpowiedzi dotyczące AnsibleForms
 
 ### Topologia wdrożenia: jeden kontener czy kilka węzłów
 
-Domyślnie jeden kontener AnsibleForms uruchamia aplikację webową i pracę w tle w jednym procesie, obok kontenera RTE, który
-uruchamia playbooki. Uruchamiaj go z polityką restartu (na przykład `restart: unless-stopped` w Dockerze) i twórz kopie zapasowe zarówno bazy danych, jak i
-wolumenu trwałego.
+Domyślnie jeden kontener AnsibleForms uruchamia aplikację webową i pracę w tle w jednym procesie, obok [runnera AnsibleForms](rte/runner/), który uruchamia każdy playbook we własnym kontenerze. Uruchamiaj go z polityką restartu (na przykład `restart: unless-stopped` w Dockerze) i twórz kopie zapasowe zarówno bazy danych, jak i wolumenu trwałego.
 
 Aby uruchomić kilka replik za load balancerem, podziel proces za pomocą `AF_ROLE`:
 
 - węzły `controller` (`app` przed wersją 7.8.0, nadal odczytywane do wersji 8.0) obsługują interfejs webowy i API: uruchom ich tyle, ile chcesz, każdy z tym samym `ACCESS_TOKEN_SECRET`
-- `worker` wykonuje pracę w tle: schemat i jego aktualizacje, config seed, harmonogramy, nocną kopię zapasową, synchronizację
-  repozytoriów i porządki. Naraz pracuje jeden worker, trzymając blokadę w bazie danych; drugi czeka i przejmuje pracę, gdy pierwszy się zatrzyma
-- kontenery `rte` uruchamiają playbooki: uruchom ich więcej, aby uruchamiać więcej playbooków jednocześnie
+- `worker` wykonuje pracę w tle: schemat i jego aktualizacje, config seed, harmonogramy, nocną kopię zapasową, synchronizację repozytoriów i porządki. Naraz pracuje jeden worker, trzymając blokadę w bazie danych; drugi czeka i przejmuje pracę, gdy pierwszy się zatrzyma
+- `rte` uruchamia przestarzały [runner Node](rte/run.html); [runner AnsibleForms](rte/runner/) to osobny obraz
 
-Węzły kontrolera i worker współdzielą bazę danych, wolumen trwały i `ENCRYPTION_SECRET`. RTE w trybie gniazda (wychodzącym lub
-przychodzącym, zobacz [Tryby](rte/modes.html)) nie potrzebuje ani bazy danych, ani `ENCRYPTION_SECRET`. Asystent czatu wymaga sesji sticky, a
-każdy węzeł prowadzi własny dziennik. Zobacz [Skalowanie](production/scaling.html) i konfigurację
-[scale](https://github.com/ansibleforms/docker/tree/main/scale).
+Węzły kontrolera i worker współdzielą bazę danych, wolumen trwały i `ENCRYPTION_SECRET`. Runner w trybie gniazda (wychodzącym lub przychodzącym, zobacz [Tryby](rte/modes.html)) nie potrzebuje ani bazy danych, ani `ENCRYPTION_SECRET`. Asystent czatu wymaga sesji sticky, a każdy węzeł prowadzi własny dziennik. Zobacz [Skalowanie](production/scaling.html) i konfigurację [scale](https://github.com/ansibleforms/docker/tree/main/scale).
 
 ### Zarządzanie formularzami z wielu repozytoriów
 
-Formularze z każdego repozytorium Git z typem zastosowania **Formularze** są scalane automatycznie; przy powtarzających się nazwach formularzy wygrywa
-pierwszy, a w dzienniku zapisywane jest ostrzeżenie. Role, kategorie i stałe pochodzą każde z jednego repozytorium, tego z tym
-typem zastosowania. Zobacz [Repozytoria git](repositories/).
+Formularze z każdego repozytorium Git z typem zastosowania **Formularze** są scalane automatycznie; przy powtarzających się nazwach formularzy wygrywa pierwszy, a w dzienniku zapisywane jest ostrzeżenie. Role, kategorie i stałe pochodzą każde z jednego repozytorium, tego z tym typem zastosowania. Zobacz [Repozytoria git](repositories/).
 
 ### O repozytoriach
 
-AnsibleForms klonuje i pobiera repozytoria Git w ścieżce repozytoriów (`REPO_PATH`), zarządzane w **Ustawienia > Repozytoria**.
-Jego typy zastosowania określają, co ono zawiera: formularze, playbooki, role, poświadczenia i wszystkie inne ustawienia przechowywane w git. Zobacz [Repozytoria git](repositories/).
+AnsibleForms klonuje i pobiera repozytoria Git w ścieżce repozytoriów (`REPO_PATH`), zarządzane w **Ustawienia > Repozytoria**. Jego typy zastosowania określają, co ono zawiera: formularze, playbooki, role, poświadczenia i wszystkie inne ustawienia przechowywane w git. Zobacz [Repozytoria git](repositories/).
 
 ### Walidacja plików formularzy w VS Code
 
@@ -79,8 +70,7 @@ VS Code podczas pisania podświetla nieznane właściwości, brakujące wymagane
 
 ### Ponowne uruchamianie zadania z wypełnionymi danymi
 
-Przycisk ponownego uruchomienia otwiera formularz wypełniony wartościami z wcześniejszego zadania; pola haseł nigdy nie są zapisywane.
-Wymaga opcji roli `allowJobRelaunch`, a formularz może to wyłączyć przez `allowRelaunch: false`. Zobacz [Ponowne uruchamianie zadania](jobs/actions.html#relaunch-a-job).
+Przycisk ponownego uruchomienia otwiera formularz wypełniony wartościami z wcześniejszego zadania; pola haseł nigdy nie są zapisywane. Wymaga opcji roli `allowJobRelaunch`, a formularz może to wyłączyć przez `allowRelaunch: false`. Zobacz [Ponowne uruchamianie zadania](jobs/actions.html#relaunch-a-job).
 
 ### Plik dziennika zadania
 
@@ -89,12 +79,11 @@ Wymaga opcji roli `allowJobRelaunch`, a formularz może to wyłączyć przez `al
 AnsibleForms może wyświetlać **plik dziennika danego zadania** obok wyniku Ansible. Pozwala to śledzić postęp długo działających modułów własnych, które w przeciwnym razie nie dawałyby podczas wykonywania żadnej widocznej informacji zwrotnej.
 
 {: .note }
-> Ta funkcja działa tylko dla playbooków uruchamianych na RTE. Szablony i joby w AWX, AAP, Ascender, Semaphore, Rundeck lub
-> Jenkins nie mają pliku dziennika.
+> Ta funkcja działa tylko dla playbooków uruchamianych na runnerze AnsibleForms. Szablony i joby w AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins nie mają pliku dziennika.
 
 **Jak to działa:**
-- Podczas działania zadania RTE obserwuje plik dziennika w znanej ścieżce wewnątrz folderu playbooka
-- Co dwie sekundy, jeśli plik się zmienił, RTE kopiuje jego zawartość do zadania, i jeszcze raz, gdy playbook się kończy
+- Podczas działania zadania runner obserwuje plik dziennika w znanej ścieżce wewnątrz folderu playbooka
+- Co dwie sekundy, jeśli plik się zmienił, runner kopiuje jego zawartość do zadania, i jeszcze raz, gdy playbook się kończy
 - Plik dziennika jest wyświetlany w sekcji **Plik dziennika** wyniku zadania, z numeracją jak wiersze wyniku: znacznik czasu i poziom wiersza dziennika (ERROR, WARNING, INFO, DEBUG) są odczytywane i kolorowane tak jak w wyniku, a kolory ANSI są obsługiwane
 
 **Konwencja ścieżki pliku dziennika:**
@@ -119,7 +108,7 @@ Przekaż tę zmienną do każdej roli lub modułu własnego, który ma zapisywa�
 - **Utworzyć** plik dziennika (i jego katalog `.joblogs/`) na początku operacji
 - **Zapisywać** sensowne komunikaty o postępie w miarę trwania operacji
 
-RTE usuwa plik, gdy playbook się kończy, a ostatnia zawartość zostaje zapisana w zadaniu.
+Runner usuwa plik, gdy playbook się kończy, a ostatnia zawartość zostaje zapisana w zadaniu.
 
 **Kolorowanie ANSI jest obsługiwane.**  
 Standardowe sekwencje ucieczki ANSI (na przykład `\033[92m` dla zielonego i `\033[91m` dla czerwonego) w komunikatach dziennika są wyświetlane w interfejsie jako kolory, więc stany sukcesu, ostrzeżenia i błędu można odróżnić na pierwszy rzut oka.
@@ -131,8 +120,7 @@ Własny moduł Ansible w Pythonie, który wykonuje długą sekwencję wywołań 
 
 Co AnsibleForms przekazuje playbookowi o zadaniu.
 
-Od wersji 7.9.0 każde zadanie otrzymuje `__ansibleforms__` w swoich extravars; konfiguracja nie jest wymagana. Serwer zawsze
-buduje je sam: wartość o tej nazwie w formularzu, w żądaniu lub w extra vars harmonogramu jest zastępowana.
+Od wersji 7.9.0 każde zadanie otrzymuje `__ansibleforms__` w swoich extravars; konfiguracja nie jest wymagana. Serwer zawsze buduje je sam: wartość o tej nazwie w formularzu, w żądaniu lub w extra vars harmonogramu jest zastępowana.
 
 {% raw %}
 ```yaml
@@ -157,9 +145,7 @@ __ansibleforms__:
 ```
 {% endraw %}
 
-`job.launch` mówi, jak zadanie zostało uruchomione: `form` (z formularza), `stored` (z zapisanego zadania), `schedule`,
-`relaunch`, `mcp` (przez asystenta AI za pośrednictwem serwera MCP) lub `step` (krok multistepu lub workflow, który otrzymuje
-formularz i użytkownika swojego zadania nadrzędnego).
+`job.launch` mówi, jak zadanie zostało uruchomione: `form` (z formularza), `stored` (z zapisanego zadania), `schedule`, `relaunch`, `mcp` (przez asystenta AI za pośrednictwem serwera MCP) lub `step` (krok multistepu lub workflow, który otrzymuje formularz i użytkownika swojego zadania nadrzędnego).
 
 ### Jobid
 
@@ -174,15 +160,12 @@ AnsibleForms automatycznie wysyła ID bieżącego zadania w extravars jako `__an
 
 Przekazywanie bieżącego użytkownika.
 
-AnsibleForms automatycznie wysyła informacje o użytkowniku w extravars jako `__ansibleforms__.user`; konfiguracja nie jest wymagana.
-Ponowne uruchomienie zachowuje użytkownika, który przesłał zadanie.
+AnsibleForms automatycznie wysyła informacje o użytkowniku w extravars jako `__ansibleforms__.user`; konfiguracja nie jest wymagana. Ponowne uruchomienie zachowuje użytkownika, który przesłał zadanie.
 
 {: .note }
 > `ansibleforms_user` jest nadal wysyłane i jest przestarzałe: odczytuj `__ansibleforms__.user`.
 
-Możesz wybrać, ile z tych informacji jest wysyłane. `EXTRAVARS_USER_FIELDS` przyjmuje listę kluczy najwyższego poziomu oddzielonych przecinkami
-(`username,email,type`) lub `none`, aby nic nie wysyłać; formularz może to nadpisać własną właściwością `userExtravars`.
-Domyślnie wysyłany jest cały obiekt, jak wcześniej. Opisany niżej `__user__` po stronie formularza pochodzi z tokenu logowania i nigdy nie podlega temu ustawieniu.
+Możesz wybrać, ile z tych informacji jest wysyłane. `EXTRAVARS_USER_FIELDS` przyjmuje listę kluczy najwyższego poziomu oddzielonych przecinkami (`username,email,type`) lub `none`, aby nic nie wysyłać; formularz może to nadpisać własną właściwością `userExtravars`. Domyślnie wysyłany jest cały obiekt, jak wcześniej. Opisany niżej `__user__` po stronie formularza pochodzi z tokenu logowania i nigdy nie podlega temu ustawieniu.
 
 ### Informacje o użytkowniku w formularzu
 
@@ -435,14 +418,12 @@ Aby wartość domyślna była dynamiczna, oparta na wyrażeniu, użyj jednej z d
 **Najważniejsze:** workflow dotyczy tego, *co jest uruchamiane i w jakiej kolejności*; `wizard` dotyczy tego, *jak użytkownik wypełnia formularz*.
 
 {: .note }
-> Typ formularza `multistep`, z jego `steps`, realizował część wykonawczą przed wersją 7. Jest przestarzały od wersji 7 i zostanie usunięty w
-> 8: workflow robi wszystko, co multistep, zobacz [Formularze wieloetapowe](forms/multistep.html).
+> Typ formularza `multistep`, z jego `steps`, realizował część wykonawczą przed wersją 7. Jest przestarzały od wersji 7 i zostanie usunięty w 8: workflow robi wszystko, co multistep, zobacz [Formularze wieloetapowe](forms/multistep.html).
 
 #### Tylko workflow
 {: .no_toc }
 
-Formularz `type: workflow` uruchamia jeden z workflow projektanta. Użytkownik wypełnia jedną stronę pól i naciska Wyślij,
-a workflow uruchamia swoje węzły, każdy z wartościami formularza jako extra vars:
+Formularz `type: workflow` uruchamia jeden z workflow projektanta. Użytkownik wypełnia jedną stronę pól i naciska Wyślij, a workflow uruchamia swoje węzły, każdy z wartościami formularza jako extra vars:
 
 ```yaml
 - name: Provision host
@@ -492,9 +473,7 @@ Strona przeglądu tylko do odczytu jest dołączana automatycznie jako ostatnia 
 #### Połączenie (kreator nad workflow)
 {: .no_toc }
 
-Kreator można nałożyć na formularz workflow. Użytkownik wypełnia strony kreatora i naciska Wyślij, a **dopiero potem**
-uruchamia się workflow. Dopasowując `defaultModel` kroku kreatora do
-[`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) węzła, możesz skierować **jedną stronę kreatora do jednego węzła**:
+Kreator można nałożyć na formularz workflow. Użytkownik wypełnia strony kreatora i naciska Wyślij, a **dopiero potem** uruchamia się workflow. Dopasowując `defaultModel` kroku kreatora do [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) węzła, możesz skierować **jedną stronę kreatora do jednego węzła**:
 
 ```yaml
 - name: Provision and verify host
@@ -514,7 +493,7 @@ uruchamia się workflow. Dopasowując `defaultModel` kroku kreatora do
 A workflow `provision-host`, w pliku workflow projektanta:
 
 ```yaml
-workflow_job_templates:
+controller_workflows:
   - name: provision-host
     related:
       workflow_nodes:
@@ -733,21 +712,15 @@ REST_DENIED_HOSTS=169.254.169.254,127.0.0.0/8,internal-admin.example
 ```
 
 {: .warning }
-> **Ta ochrona chroni tylko proces Node.js AnsibleForms.** Gdy playbook już działa, sam Ansible może sięgnąć z hosta do czegokolwiek, poza kontrolą AnsibleForms. Używaj tych list, aby autorzy formularzy nie zamieniali wyrażeń w proxy do usług metadanych lub wewnętrznych interfejsów; nie traktuj ich jak sieciowej zapory.
+> **Ta ochrona chroni tylko proces Node.js AnsibleForms.** Gdy playbook już działa, sam Ansible może sięgnąć do wszystkiego, do czego sięga kontener jego zadania, poza kontrolą AnsibleForms. Używaj tych list, aby autorzy formularzy nie zamieniali wyrażeń w proxy do usług metadanych lub wewnętrznych interfejsów; nie traktuj ich jak sieciowej zapory.
 
-Od wersji 7.3.0 funkcje pomocnicze REST sprawdzają certyfikat TLS punktu końcowego, tak jak każde inne połączenie, i rezygnują po
-[`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) (domyślnie `60`). Zaufaj prywatnemu CA przez
-`NODE_EXTRA_CA_CERTS` lub ustaw [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) na `1` tylko dla punktów końcowych z
-certyfikatem samopodpisanym.
+Od wersji 7.3.0 funkcje pomocnicze REST sprawdzają certyfikat TLS punktu końcowego, tak jak każde inne połączenie, i rezygnują po [`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) (domyślnie `60`). Zaufaj prywatnemu CA przez `NODE_EXTRA_CA_CERTS` lub ustaw [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) na `1` tylko dla punktów końcowych z certyfikatem samopodpisanym.
 
 ### Integracja z HashiCorp Vault
 
-Poświadczenia mogą odczytywać użytkownika i hasło z HashiCorp Vault, skonfigurowanego jako
-**magazyn sekretów**. Zobacz [Magazyny sekretów](secret-stores). Zmienne środowiskowe `VAULT_*`
-z wcześniejszych wersji są importowane raz jako magazyn `vault` przy pierwszym uruchomieniu 7.x.
+Poświadczenia mogą odczytywać użytkownika i hasło z HashiCorp Vault, skonfigurowanego jako **magazyn sekretów**. Zobacz [Magazyny sekretów](secret-stores). Zmienne środowiskowe `VAULT_*` z wcześniejszych wersji są importowane raz jako magazyn `vault` przy pierwszym uruchomieniu 7.x.
 
-W przypadku sekretów używanych tylko w jednym playbooku możesz też użyć pluginu lookup `community.hashi_vault`,
-który odczytuje dane bezpośrednio z Vault, z pominięciem AnsibleForms.
+W przypadku sekretów używanych tylko w jednym playbooku możesz też użyć pluginu lookup `community.hashi_vault`, który odczytuje dane bezpośrednio z Vault, z pominięciem AnsibleForms.
 
 ---
 
@@ -757,9 +730,7 @@ który odczytuje dane bezpośrednio z Vault, z pominięciem AnsibleForms.
 
 Pobieranie informacji z AWX lub Ansible Automation Platform.
 
-Aby wypełniać listy rozwijane danymi z AWX lub Tower, użyj `fn.fnRestBasic` lub `fn.fnRestJwtSecure`. Od wersji 7.3.0 te funkcje sprawdzają
-certyfikat adresu AWX: przy certyfikacie samopodpisanym zaufaj jego CA przez `NODE_EXTRA_CA_CERTS` lub ustaw
-[`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) na `1`.
+Aby wypełniać listy rozwijane danymi z AWX lub Tower, użyj `fn.fnRestBasic` lub `fn.fnRestJwtSecure`. Od wersji 7.3.0 te funkcje sprawdzają certyfikat adresu AWX: przy certyfikacie samopodpisanym zaufaj jego CA przez `NODE_EXTRA_CA_CERTS` lub ustaw [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) na `1`.
 
 ```yaml
 name: Query awx
@@ -859,8 +830,7 @@ Więcej informacji o ytt znajdziesz na https://carvel.dev/ytt/.
 > Ta funkcja nie została gruntownie przetestowana i od czasu dodania jej jako usprawnienia nie otrzymano żadnych opinii.  
 > Używając ytt, musisz wyłączyć projektanta: projektant konwertuje pliki YAML do pośredniego JSON i usuwa składnię ytt (która składa się z komentarzy YAML).
 
-W katalogu głównym musi istnieć katalog `lib`; jest on automatycznie dołączany do wywołania ytt.
-Dane można dostarczyć globalnie, ustawiając zmienne środowiskowe z prefiksem:  
+W katalogu głównym musi istnieć katalog `lib`; jest on automatycznie dołączany do wywołania ytt. Dane można dostarczyć globalnie, ustawiając zmienne środowiskowe z prefiksem:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -891,7 +861,7 @@ demo: {}
 Wczytanych danych można następnie użyć:
 
 ```yaml
-# config.yaml
+# konfiguracja bazowa (CONFIG_PATH)
 #@ load("@ytt:data", "data")
 #@ load("@ytt:library", "library")
 #@ demo = library.get("demo")
@@ -914,9 +884,7 @@ constants:
 
 ### Jak ograniczyć, co mogą robić użytkownicy (opcje ról)?
 
-Poza ograniczaniem tego, które formularze widzi rola, `options` roli włączają lub wyłączają funkcje interfejsu dla jej członków.
-
-Wszystkie opcje, ich wartości domyślne i sposób łączenia opcji z różnych ról opisuje [Opcje ról](config/roles.html#role-options).
+Poza ograniczaniem tego, które formularze widzi rola, `options` roli włączają lub wyłączają funkcje interfejsu dla jej członków. Wszystkie opcje, ich wartości domyślne i sposób łączenia opcji z różnych ról opisuje [Opcje ról](repositories/roles.html#role-options).
 
 ### Jak zaimplementować własną logikę RBAC w playbookach lub formularzach?
 
@@ -973,11 +941,7 @@ Tożsamość użytkownika umożliwia wzorce takie jak:
 - **Autoryzacja po stronie playbooka**: sprawdź, czy `__ansibleforms__.user.groups` zawiera wymaganą grupę, zanim playbook będzie kontynuował, jako dodatkową warstwę ochrony niezależną od listy `roles` formularza
 
 {: .note }
-> Powyższy obiekt jest wysyłany domyślnie. Jeśli instancja ustawia `EXTRAVARS_USER_FIELDS`
-> lub formularz ustawia `userExtravars`, wysyłane są tylko wymienione tam klucze, więc playbook, który
-> sprawdza `__ansibleforms__.user.groups`, wymaga, aby `groups` był jednym z nich. Przed wersją 7.9.0 obiektem jest `ansibleforms_user`, nadal wysyłany i przestarzały.
-> Pole frontendu
-> `__user__` pochodzi z tokenu logowania i nigdy nie jest przycinane przez żadne z tych ustawień.
+> Powyższy obiekt jest wysyłany domyślnie. Jeśli instancja ustawia `EXTRAVARS_USER_FIELDS` lub formularz ustawia `userExtravars`, wysyłane są tylko wymienione tam klucze, więc playbook, który sprawdza `__ansibleforms__.user.groups`, wymaga, aby `groups` był jednym z nich. Przed wersją 7.9.0 obiektem jest `ansibleforms_user`, nadal wysyłany i przestarzały. Pole frontendu `__user__` pochodzi z tokenu logowania i nigdy nie jest przycinane przez żadne z tych ustawień.
 
 ---
 
@@ -985,8 +949,7 @@ Tożsamość użytkownika umożliwia wzorce takie jak:
 
 ### Jak zaplanować automatyczne uruchamianie formularza?
 
-Otwórz listę rozwijaną obok **Wyślij** i wybierz **Harmonogram (cykliczny)** lub **Uruchom później (jednorazowo)**; wymagają one opcji
-roli `allowScheduledJobs` (na poziomie administratora) i `allowPlannedJobs`. Zobacz [Harmonogramy](jobs/schedules.html).
+Otwórz listę rozwijaną obok **Wyślij** i wybierz **Harmonogram (cykliczny)** lub **Uruchom później (jednorazowo)**; wymagają one opcji roli `allowScheduledJobs` (na poziomie administratora) i `allowPlannedJobs`. Zobacz [Harmonogramy](jobs/schedules.html).
 
 ### Jakich wyrażeń cron mogę używać?
 
@@ -1005,17 +968,12 @@ Harmonogram cykliczny przyjmuje standardowe 5-polowe wyrażenie cron (minuta, go
 | `0 6 * * 1#1` | O 06:00 w pierwszy poniedziałek każdego miesiąca |
 | `*/30 * * * * *` | Co 30 sekund (opcjonalne szóste pole na początku to sekunda) |
 
-Gdy ustawione są zarówno dzień miesiąca, jak i dzień tygodnia, harmonogram uruchamia się, gdy pasuje którykolwiek z nich: `0 0 13 * 5` uruchamia się
-13. dnia miesiąca i w każdy piątek. Serwer odrzuca wyrażenie, którego nie potrafi wykonać, lub takie, które nigdy nie może wystąpić (`0 0 30 2 *`).
+Gdy ustawione są zarówno dzień miesiąca, jak i dzień tygodnia, harmonogram uruchamia się, gdy pasuje którykolwiek z nich: `0 0 13 * 5` uruchamia się 13. dnia miesiąca i w każdy piątek. Serwer odrzuca wyrażenie, którego nie potrafi wykonać, lub takie, które nigdy nie może wystąpić (`0 0 30 2 *`).
 
-Na stronie **Harmonogramy** edytor cron opisuje wyrażenie i pokazuje podgląd jego następnych uruchomień. Nie akceptuje skrótów
-takich jak `@daily`, symbolu wieloznacznego `?` ani modyfikatora `W` (najbliższy dzień roboczy), więc trzymaj się postaci z tabeli.
+Na stronie **Harmonogramy** edytor cron opisuje wyrażenie i pokazuje podgląd jego następnych uruchomień. Nie akceptuje skrótów takich jak `@daily`, symbolu wieloznacznego `?` ani modyfikatora `W` (najbliższy dzień roboczy), więc trzymaj się postaci z tabeli.
 
 {: .note }
-> **Strefa czasowa** Harmonogramy cron działają w strefie czasowej serwera, ustawianej przez [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (domyślnie `UTC`), a nie w strefie czasowej Twojego profilu lub przeglądarki. `0 2 * * *` z `LOG_TZ=Europe/Madrid` uruchamia się o 02:00
-> czasu madryckiego przez cały rok, z uwzględnieniem czasu letniego. Edytor cron pokazuje podgląd następnych uruchomień w tej samej strefie. Harmonogramy
-> pobierania repozytoriów używają tej samej strefy.
+> **Strefa czasowa** Harmonogramy cron działają w strefie czasowej serwera, ustawianej przez [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (domyślnie `UTC`), a nie w strefie czasowej Twojego profilu lub przeglądarki. `0 2 * * *` z `LOG_TZ=Europe/Madrid` uruchamia się o 02:00 czasu madryckiego przez cały rok, z uwzględnieniem czasu letniego. Edytor cron pokazuje podgląd następnych uruchomień w tej samej strefie. Harmonogramy pobierania repozytoriów używają tej samej strefy.
 
 ---
 
@@ -1023,8 +981,7 @@ takich jak `@daily`, symbolu wieloznacznego `?` ani modyfikatora `W` (najbliższ
 
 ### Jak zapisać i ponownie wczytać dane formularza bez uruchamiania zadania?
 
-Wybierz **Zapisz** z listy rozwijanej obok **Wyślij**, aby zapisać wartości pól, a później **Wczytaj zapisany formularz**, aby je przywrócić.
-Pola haseł nigdy nie są zapisywane. Wymaga to opcji roli `allowStoredJobs`. Zobacz [Zapisane zadania](jobs/stored-jobs.html).
+Wybierz **Zapisz** z listy rozwijanej obok **Wyślij**, aby zapisać wartości pól, a później **Wczytaj zapisany formularz**, aby je przywrócić. Pola haseł nigdy nie są zapisywane. Wymaga to opcji roli `allowStoredJobs`. Zobacz [Zapisane zadania](jobs/stored-jobs.html).
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Semilla de configuración
 nav_order: 4
-translated_from: d0af2f85ca01d9d785f4333aafd1ca0ae9f2ef9d
+translated_from: e5b669440abc5d4e1bec69c5f05cb5e09e817cc6
 ---
 
 # Kubernetes
@@ -75,16 +75,8 @@ spec:
 ```
 
 {: .note }
-> **Un pod, sin `AF_ROLE`.** Este pod ejecuta la aplicación web y el worker en un solo proceso. Las programaciones, la copia de seguridad
-> nocturna y el resto del trabajo en segundo plano se ejecutan solo en el proceso que tiene el bloqueo del worker en la base de datos, el bloqueo
-> del diseñador es una tabla de la base de datos, y los playbooks se ejecutan en un RTE, no en este pod. Aun así, mantén `replicas: 1` con la estrategia
-> `Recreate`: en una actualización el pod nuevo espera a que el worker parchee el esquema, y el pod antiguo conserva el
-> bloqueo del worker hasta que se detiene. Para ejecutar varios nodos web, sepáralos en nodos `AF_ROLE=app` y un worker, como
-> describe [Escalado](../production/scaling.html).
+> **Un pod, sin `AF_ROLE`.** Este pod ejecuta la aplicación web y el worker en un solo proceso. Las programaciones, la copia de seguridad nocturna y el resto del trabajo en segundo plano se ejecutan solo en el proceso que tiene el bloqueo del worker en la base de datos, el bloqueo del diseñador es una tabla de la base de datos, y los playbooks se ejecutan en un [runner](../rte/runner/), no en este pod. Aun así, mantén `replicas: 1` con la estrategia `Recreate`: en una actualización el pod nuevo espera a que el worker parchee el esquema, y el pod antiguo conserva el bloqueo del worker hasta que se detiene. Para ejecutar varios nodos web, sepáralos en nodos `AF_ROLE=controller` y un worker, como describe [Escalado](../production/scaling.html).
 
-`ENCRYPTION_SECRET` debe estar definido antes de introducir ninguna credencial. Una vez que las credenciales vienen
-de la semilla, la base de datos es en la práctica una caché, así que rotarla significa volver a aplicar la
-semilla en lugar de volver a introducirlo todo a mano.
+`ENCRYPTION_SECRET` debe estar definido antes de introducir ninguna credencial. Una vez que las credenciales vienen de la semilla, la base de datos es en la práctica una caché, así que rotarla significa volver a aplicar la semilla en lugar de volver a introducirlo todo a mano.
 
-Las dos sondas no necesitan inicio de sesión. Con un [`BASE_URL`](../customization/server.html#env_BASE_URL) sus rutas empiezan por él, y
-[Monitorización](../production/monitoring.html) describe qué comprueba cada una.
+Las dos sondas no necesitan inicio de sesión. Con un [`BASE_URL`](../customization/server.html#env_BASE_URL) sus rutas empiezan por él, y [Monitorización](../production/monitoring.html) describe qué comprueba cada una.

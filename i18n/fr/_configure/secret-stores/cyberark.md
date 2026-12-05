@@ -3,7 +3,7 @@ layout: default
 title: CyberArk
 parent: Coffres de secrets
 nav_order: 2
-translated_from: 2c82742312515c87bc1c83fea368929c0a32bfb3
+translated_from: a3d8c833d408cd7e7f9e3bc97eb224616408e3ce
 ---
 
 # CyberArk
@@ -44,20 +44,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- Clés autorisées : `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`,
-  `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
-- `Query=` transmet le reste de la référence comme une requête CCP native, avec `QueryFormat=Exact`
-  sauf si vous le définissez autrement.
+- Clés autorisées : `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`, `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
+- `Query=` transmet le reste de la référence comme une requête CCP native, avec `QueryFormat=Exact` sauf si vous le définissez autrement.
 - Un `AppID` dans la référence est ignoré : c'est toujours l'AppID du coffre qui est utilisé.
-- Le mot de passe du compte (`Content`) devient le mot de passe ; `UserName`, `Address`, `Port` et
-  `Database` remplissent l'utilisateur, l'hôte, le port et le nom de la base de données.
+- Le mot de passe du compte (`Content`) devient le mot de passe ; `UserName`, `Address`, `Port` et `Database` remplissent l'utilisateur, l'hôte, le port et le nom de la base de données.
 
 ---
 
 ## Écrire des identifiants
 
-Depuis 7.6.0, l'utilisateur et le mot de passe d'un identifiant peuvent être écrits dans CyberArk à l'**Enregistrement** (voir [Écrire des identifiants](./#writing-credentials)).
-Le CCP ne fait que lire, AnsibleForms écrit donc via l'API REST du PVWA, connecté avec un identifiant à lui.
+Depuis 7.6.0, l'utilisateur et le mot de passe d'un identifiant peuvent être écrits dans CyberArk à l'**Enregistrement** (voir [Écrire des identifiants](./#writing-credentials)). Le CCP ne fait que lire, AnsibleForms écrit donc via l'API REST du PVWA, connecté avec un identifiant à lui.
 
 Activez **Autoriser l'écriture** dans les **Options** du coffre, puis remplissez :
 

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Job Status Actions
-parent: Forms
+parent: "Form types"
 nav_order: 10
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Geral
 parent: Anúncios
 nav_order: 1
-translated_from: e5c14d608eacfef0f3aa1a322d0ac0275b55f91e
+translated_from: 50047c135c66bdc550e4ce42d9274c64afff09a9
 ---
 
 # Geral
@@ -21,8 +21,7 @@ O interruptor Ativado de cada anúncio, que substituiu o interruptor de todos el
 
 A partir da 7.3.0, cada anúncio é ativado ou desativado individualmente, com o seu interruptor **Ativado**.
 
-Um anúncio novo fica ativado. **Desativar** no menu da sua linha, ou o interruptor **Ativado** na sua página, oculta-o sob o cabeçalho e mantém-no
-na lista, e **Ativar** volta a mostrá-lo desde a sua data de início até à sua data de fim. O interruptor é guardado de imediato.
+Um anúncio novo fica ativado. **Desativar** no menu da sua linha, ou o interruptor **Ativado** na sua página, oculta-o sob o cabeçalho e mantém-no na lista, e **Ativar** volta a mostrá-lo desde a sua data de início até à sua data de fim. O interruptor é guardado de imediato.
 
 ---
 

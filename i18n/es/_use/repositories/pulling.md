@@ -3,7 +3,7 @@ layout: default
 title: Traer cambios
 parent: Repositorios git
 nav_order: 3
-translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
+translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 ---
 
 # Traer cambios
@@ -19,8 +19,7 @@ Pulls programados, manuales y por API, y cambios locales
 
 ## Traer cambios
 
-Se hace pull de un repositorio según su programación, al iniciar, desde la página o a través de la API; no hay endpoint de webhook. Desde la 7.9.0 un
-repositorio desactivado no se trae por ninguno de ellos (consulta [Desactivar un repositorio](adding.html#turning-a-repository-off)).
+Se hace pull de un repositorio según su programación, al iniciar, desde la página o a través de la API; no hay endpoint de webhook. Desde la 7.9.0 un repositorio desactivado no se trae por ninguno de ellos (consulta [Desactivar un repositorio](adding.html#turning-a-repository-off)).
 
 | Disparador | Cómo |
 |---|---|
@@ -38,17 +37,13 @@ AnsibleForms no tiene un receptor de webhooks propio, pero un job de CI o un web
 curl -X POST -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/repository/forms/pull
 ```
 
-Crea el token como se describe en [Tokens de API](../profile/api-token.html), para un usuario cuyo rol tenga `showSettings` o
-`showConnectionsSettings`. `/api/v2/forms-repos/pull/<name>` necesita en cambio `showDesigner` y `allowFormDesign`, con el diseñador
-activado ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` devuelve
-`head`, `status` y `output`, para que un pipeline pueda comprobar qué commit ejecuta la instancia tras un pull.
+Crea el token como se describe en [Tokens de API](../profile/api-token.html), para un usuario cuyo rol tenga `showSettings` o `showConnectionsSettings`. `/api/v2/forms-repos/pull/<name>` necesita en cambio `showDesigner` y `allowFormDesign`, con el diseñador activado ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` devuelve `head`, `status` y `output`, para que un pipeline pueda comprobar qué commit ejecuta la instancia tras un pull.
 
 ### Cambios locales
 
 Un pull nunca sobrescribe trabajo que aún no se ha enviado, así que un pull programado comprueba el árbol de trabajo antes de ejecutarse.
 
-Un pull programado se omite mientras el árbol de trabajo tiene cambios sin commit o commits sin enviar, y mientras un diseñador
-tiene el bloqueo del diseñador. Un pull manual de un árbol de trabajo con cambios en conflicto falla con:
+Un pull programado se omite mientras el árbol de trabajo tiene cambios sin commit o commits sin enviar, y mientras un diseñador tiene el bloqueo del diseñador. Un pull manual de un árbol de trabajo con cambios en conflicto falla con:
 
 ```
 Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.

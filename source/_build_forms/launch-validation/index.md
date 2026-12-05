@@ -20,28 +20,20 @@ Check every launch of a form on the server
 
 For administrators and form authors: have the server check every launch, its rules and its extravars, whoever sends it.
 
-The check applies regardless of who or what launches the form: the browser, a script calling the REST API,
-or an AI agent through the MCP server.
+The check applies regardless of who or what launches the form: the browser, a script calling the REST API, or an AI agent through the MCP server.
 
 ---
 
 ## Why it exists
 
-A form's rules (`required`, `regex`, `minValue`, `sameAs`, ...) have always been checked
-in the browser. The browser then sends two things to `POST /api/v2/job`:
+A form's rules (`required`, `regex`, `minValue`, `sameAs`, ...) have always been checked in the browser. The browser then sends two things to `POST /api/v2/job`:
 
 - `rawFormData`: the field values as the user filled them in;
 - `extravars`: what the playbook receives, built from those values in the browser.
 
-Without launch validation, the server trusts both. Anyone with a valid token can call that
-endpoint directly and send any extravars, with no regex, required field or list rule
-applied. For a form that is only ever used in the browser, that may be acceptable; for a
-form that other systems launch over REST, it means the form's rules are not enforced at all.
+Without launch validation, the server trusts both. Anyone with a valid token can call that endpoint directly and send any extravars, with no regex, required field or list rule applied. For a form that is only ever used in the browser, that may be acceptable; for a form that other systems launch over REST, it means the form's rules are not enforced at all.
 
-The server also has no way to distinguish a request from the browser from one sent by a
-script: both use the same endpoint, the same token and the same body, and users can modify
-any request their own browser sends. A check can only be trusted on the server, and launch
-validation is that check.
+The server also has no way to distinguish a request from the browser from one sent by a script: both use the same endpoint, the same token and the same body, and users can modify any request their own browser sends. A check can only be trusted on the server, and launch validation is that check.
 
 ---
 
@@ -56,9 +48,7 @@ How a launch is validated depends on how it arrives and on the launch validation
 | **Browser** or **REST API**, launch validation `log` | on the server, refusals only logged | the ones sent; differences logged |
 | **Browser** or **REST API**, launch validation `enforce` | on the server, refused when invalid | **built by the server** |
 
-The browser, the MCP server and launch validation use the same code for the rules (the
-shared form engine): the same rules, in the same order, with the same messages. An error the
-browser shows is refused by the server with the same text.
+The browser, the MCP server and launch validation use the same code for the rules (the shared form engine): the same rules, in the same order, with the same messages. An error the browser shows is refused by the server with the same text.
 
 ---
 

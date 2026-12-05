@@ -2,7 +2,7 @@
 layout: default
 title: Een kwetsbaarheid melden
 nav_order: 4
-translated_from: 382775f2312f05fd6dcd85154cb81c2709000d69
+translated_from: 0ca41296736e956670a0c3e5fbdc536141f44c3f
 ---
 
 # Een kwetsbaarheid melden
@@ -21,9 +21,7 @@ Hoe je een beveiligingsprobleem vertrouwelijk meldt, en wat er daarna gebeurt
 AnsibleForms bewaart inloggegevens en vault-tokens, dus meld een beveiligingsprobleem nooit in een openbaar issue:
 
 1. Open **[Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new)**: een vertrouwelijke advisory die alleen de maintainers zien.
-2. Is die pagina voor jou niet beschikbaar, open dan een gewoon issue waarin je alleen zegt dat je een beveiligingsmelding hebt en vraagt
-   om een vertrouwelijk kanaal: geen details, geen reproductie, geen versienummers. Een maintainer opent een vertrouwelijke advisory en
-   nodigt je daarvoor uit.
+2. Is die pagina voor jou niet beschikbaar, open dan een gewoon issue waarin je alleen zegt dat je een beveiligingsmelding hebt en vraagt om een vertrouwelijk kanaal: geen details, geen reproductie, geen versienummers. Een maintainer opent een vertrouwelijke advisory en nodigt je daarvoor uit.
 
 Het volledige beleid staat in [SECURITY.md](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) van de repository.
 
@@ -36,7 +34,7 @@ Hoe meer hiervan een melding bevat, hoe sneller het wordt opgelost:
 * Wat een aanvaller wint: de gegevens van een andere gebruiker, een playbook dat hij niet mag uitvoeren, de host, of adminrechten.
 * De versie, en hoe die is uitgerold: Docker, Kubernetes, of native geïnstalleerd.
 * Een reproductie, of het verzoek dat het probleem veroorzaakt.
-* Of er een aangemelde gebruiker voor nodig is, en met welke [rolopties](../config/roles.html).
+* Of er een aangemelde gebruiker voor nodig is, en met welke [rolopties](../repositories/roles.html).
 
 ---
 

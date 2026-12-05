@@ -2,7 +2,7 @@
 layout: default
 title: FAQ
 nav_order: 2
-translated_from: 1f9083eb7408cc5b13b439b87c25d7a525518f7f
+translated_from: aaa0879d60912cf36bfc1b570e1552e1a680ae36
 ---
 
 # Häufig gestellte Fragen
@@ -20,32 +20,23 @@ Häufige Fragen und Antworten zu AnsibleForms
 
 ### Bereitstellungstopologie: ein Container oder mehrere Knoten
 
-Standardmäßig betreibt ein AnsibleForms-Container die Webanwendung und die Hintergrundarbeit in einem Prozess, neben einem RTE-Container, der
-die Playbooks ausführt. Betreiben Sie ihn mit einer Neustart-Richtlinie (zum Beispiel `restart: unless-stopped` in Docker) und sichern Sie sowohl die Datenbank als auch
-das persistente Volume.
+Standardmäßig betreibt ein AnsibleForms-Container die Webanwendung und die Hintergrundarbeit in einem Prozess, neben einem [AnsibleForms-Runner](rte/runner/), der jedes Playbook in einem eigenen Container ausführt. Betreiben Sie ihn mit einer Neustart-Richtlinie (zum Beispiel `restart: unless-stopped` in Docker) und sichern Sie sowohl die Datenbank als auch das persistente Volume.
 
 Um mehrere Replikas hinter einem Load Balancer zu betreiben, teilen Sie den Prozess mit `AF_ROLE` auf:
 
 - `controller`-Knoten (vor 7.8.0 `app`, bis 8.0 weiterhin gelesen) stellen die Weboberfläche und die API bereit: betreiben Sie so viele, wie Sie möchten, jeden mit demselben `ACCESS_TOKEN_SECRET`
-- ein `worker` erledigt die Hintergrundarbeit: das Schema und seine Aktualisierungen, den Konfigurations-Seed, die Zeitpläne, das nächtliche Backup, die Repository-
-  Synchronisierungen und die Aufräumarbeiten. Ein Worker arbeitet gleichzeitig und hält dabei eine Datenbanksperre; ein zweiter wartet und übernimmt, wenn der erste stoppt
-- `rte`-Container führen die Playbooks aus: betreiben Sie mehr davon, um mehr Playbooks gleichzeitig auszuführen
+- ein `worker` erledigt die Hintergrundarbeit: das Schema und seine Aktualisierungen, den Konfigurations-Seed, die Zeitpläne, das nächtliche Backup, die Repository- Synchronisierungen und die Aufräumarbeiten. Ein Worker arbeitet gleichzeitig und hält dabei eine Datenbanksperre; ein zweiter wartet und übernimmt, wenn der erste stoppt
+- `rte` startet den veralteten [Node-Runner](rte/run.html); der [AnsibleForms-Runner](rte/runner/) ist ein eigenes Image
 
-Die Controller-Knoten und der Worker teilen sich die Datenbank, das persistente Volume und `ENCRYPTION_SECRET`. Eine RTE in einem Socket-Modus (ausgehend oder
-eingehend, siehe [Modi](rte/modes.html)) braucht weder die Datenbank noch `ENCRYPTION_SECRET`. Der Chat-Assistent braucht Sticky Sessions, und
-jeder Knoten führt sein eigenes Protokoll. Siehe [Skalierung](production/scaling.html) und das Setup
-[scale](https://github.com/ansibleforms/docker/tree/main/scale).
+Die Controller-Knoten und der Worker teilen sich die Datenbank, das persistente Volume und `ENCRYPTION_SECRET`. Ein Runner in einem Socket-Modus (ausgehend oder eingehend, siehe [Modi](rte/modes.html)) braucht weder die Datenbank noch `ENCRYPTION_SECRET`. Der Chat-Assistent braucht Sticky Sessions, und jeder Knoten führt sein eigenes Protokoll. Siehe [Skalierung](production/scaling.html) und das Setup [scale](https://github.com/ansibleforms/docker/tree/main/scale).
 
 ### Formulare aus mehreren Repositories verwalten
 
-Formulare aus jedem Git-Repository mit dem Verwendungstyp **Formulare** werden automatisch zusammengeführt; bei doppelten Formularnamen gewinnt das erste,
-und eine Warnung wird protokolliert. Die Rollen, die Kategorien und die Konstanten kommen jeweils aus einem Repository, dem mit diesem
-Verwendungstyp. Siehe [Git-Repositories](repositories/).
+Formulare aus jedem Git-Repository mit dem Verwendungstyp **Formulare** werden automatisch zusammengeführt; bei doppelten Formularnamen gewinnt das erste, und eine Warnung wird protokolliert. Die Rollen, die Kategorien und die Konstanten kommen jeweils aus einem Repository, dem mit diesem Verwendungstyp. Siehe [Git-Repositories](repositories/).
 
 ### Über Repositories
 
-AnsibleForms klont und pullt Git-Repositories unter dem Repository-Pfad (`REPO_PATH`), verwaltet unter **Einstellungen > Repositories**.
-Die Verwendungstypen eines Repositorys legen fest, was es enthält: Formulare, Playbooks, Rollen, Anmeldedaten und jede andere in git aufbewahrte Einstellung. Siehe [Git-Repositories](repositories/).
+AnsibleForms klont und pullt Git-Repositories unter dem Repository-Pfad (`REPO_PATH`), verwaltet unter **Einstellungen > Repositories**. Die Verwendungstypen eines Repositorys legen fest, was es enthält: Formulare, Playbooks, Rollen, Anmeldedaten und jede andere in git aufbewahrte Einstellung. Siehe [Git-Repositories](repositories/).
 
 ### VS-Code-Validierung für Formulardateien
 
@@ -79,8 +70,7 @@ VS Code hebt unbekannte Eigenschaften, fehlende Pflichtfelder und falsche Typen 
 
 ### Job erneut starten mit vorausgefüllten Daten
 
-Die Schaltfläche zum erneuten Start öffnet das Formular, vorausgefüllt mit den Werten des früheren Jobs; Passwortfelder werden nie gespeichert.
-Sie erfordert die Rollenoption `allowJobRelaunch`, und ein Formular kann sie mit `allowRelaunch: false` abschalten. Siehe [Einen Job erneut starten](jobs/actions.html#relaunch-a-job).
+Die Schaltfläche zum erneuten Start öffnet das Formular, vorausgefüllt mit den Werten des früheren Jobs; Passwortfelder werden nie gespeichert. Sie erfordert die Rollenoption `allowJobRelaunch`, und ein Formular kann sie mit `allowRelaunch: false` abschalten. Siehe [Einen Job erneut starten](jobs/actions.html#relaunch-a-job).
 
 ### Logdatei eines Jobs
 
@@ -89,12 +79,11 @@ Den Fortschritt über eine jobspezifische Logdatei verfolgen (v6.1.2).
 AnsibleForms kann neben der Ansible-Ausgabe eine **jobspezifische Logdatei** anzeigen. So lässt sich der Fortschritt lang laufender eigener Module verfolgen, die während der Ausführung sonst keine sichtbare Rückmeldung liefern würden.
 
 {: .note }
-> Diese Funktion funktioniert nur für Playbooks, die auf einer RTE laufen. Vorlagen und Jobs auf AWX, AAP, Ascender, Semaphore, Rundeck oder
-> Jenkins haben keine Logdatei.
+> Diese Funktion funktioniert nur für Playbooks, die auf einem AnsibleForms-Runner laufen. Vorlagen und Jobs auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins haben keine Logdatei.
 
 **Wie es funktioniert:**
-- Während eines Joblaufs beobachtet die RTE eine Logdatei unter einem bekannten Pfad im Playbook-Ordner
-- Alle zwei Sekunden, wenn sich die Datei geändert hat, kopiert die RTE ihren Inhalt in den Job, und noch einmal, wenn das Playbook endet
+- Während eines Joblaufs beobachtet der Runner eine Logdatei unter einem bekannten Pfad im Playbook-Ordner
+- Alle zwei Sekunden, wenn sich die Datei geändert hat, kopiert der Runner ihren Inhalt in den Job, und noch einmal, wenn das Playbook endet
 - Die Logdatei wird in einem Abschnitt **Logdatei** der Job-Ausgabe angezeigt, nummeriert wie die Zeilen der Ausgabe : Zeitstempel und Stufe einer Logzeile (ERROR, WARNING, INFO, DEBUG) werden gelesen und wie in der Ausgabe eingefärbt, und ANSI-Farben werden unterstützt
 
 **Konvention für den Pfad der Logdatei:**
@@ -119,20 +108,19 @@ job_log_path: "{{ vars['playbook_dir'] }}/.joblogs/job_log_{{ __ansibleforms__.j
 - **Anlegen** der Logdatei (und ihres Verzeichnisses `.joblogs/`) zu Beginn des Vorgangs
 - **Schreiben** aussagekräftiger Fortschrittsmeldungen, während der Vorgang läuft
 
-Die RTE löscht die Datei, sobald das Playbook endet und der letzte Inhalt im Job gespeichert ist.
+Der Runner löscht die Datei, sobald das Playbook endet und der letzte Inhalt im Job gespeichert ist.
 
-**ANSI-Farbcodes werden unterstützt.**
+**ANSI-Farbcodes werden unterstützt.**  
 Standard-ANSI-Escape-Codes (zum Beispiel `\033[92m` für Grün und `\033[91m` für Rot) in Ihren Logmeldungen werden in der Oberfläche als Farben dargestellt, sodass sich Erfolg, Warnung und Fehler auf einen Blick unterscheiden lassen.
 
-**Typischer Anwendungsfall:**
+**Typischer Anwendungsfall:**  
 Ein eigenes Python-Modul für Ansible, das eine lange Folge von API-Aufrufen oder Datenoperationen ausführt (zum Beispiel einen SnapMirror-DR-Workflow), kann pro Schritt eine Zeile an die Logdatei anhängen. Ein Bediener, der den Job in AnsibleForms beobachtet, sieht dann im Abschnitt Logdatei den Fortschritt live, während die Job-Seite den Job verfolgt.
 
 ### AnsibleForms-Info
 
 Was AnsibleForms dem Playbook über den Job mitteilt.
 
-Seit 7.9.0 erhält jeder Job `__ansibleforms__` in seinen Extravars; es ist keine Konfiguration nötig. Der Server baut es immer
-selbst: Ein Wert mit diesem Namen im Formular, in der Anfrage oder in den Extra-Vars eines Zeitplans wird ersetzt.
+Seit 7.9.0 erhält jeder Job `__ansibleforms__` in seinen Extravars; es ist keine Konfiguration nötig. Der Server baut es immer selbst: Ein Wert mit diesem Namen im Formular, in der Anfrage oder in den Extra-Vars eines Zeitplans wird ersetzt.
 
 {% raw %}
 ```yaml
@@ -157,9 +145,7 @@ __ansibleforms__:
 ```
 {% endraw %}
 
-`job.launch` sagt, wie der Job gestartet wurde: `form` (aus dem Formular gestartet), `stored` (aus einem gespeicherten Job), `schedule`,
-`relaunch`, `mcp` (von einem KI-Assistenten über den MCP-Server) oder `step` (ein Schritt eines Multistep oder eines Workflows, der
-das Formular und den Benutzer seines übergeordneten Jobs erhält).
+`job.launch` sagt, wie der Job gestartet wurde: `form` (aus dem Formular gestartet), `stored` (aus einem gespeicherten Job), `schedule`, `relaunch`, `mcp` (von einem KI-Assistenten über den MCP-Server) oder `step` (ein Schritt eines Multistep oder eines Workflows, der das Formular und den Benutzer seines übergeordneten Jobs erhält).
 
 ### Jobid
 
@@ -174,15 +160,12 @@ AnsibleForms sendet die aktuelle Job-ID automatisch in den Extravars als `__ansi
 
 Den aktuellen Benutzer übergeben.
 
-AnsibleForms sendet die Benutzerinformationen automatisch in den Extravars als `__ansibleforms__.user`; es ist keine Konfiguration nötig.
-Ein erneuter Start behält den Benutzer bei, der den Job abgeschickt hat.
+AnsibleForms sendet die Benutzerinformationen automatisch in den Extravars als `__ansibleforms__.user`; es ist keine Konfiguration nötig. Ein erneuter Start behält den Benutzer bei, der den Job abgeschickt hat.
 
 {: .note }
 > `ansibleforms_user` wird weiterhin gesendet und ist veraltet: Lesen Sie `__ansibleforms__.user`.
 
-Sie können wählen, wie viel davon gesendet wird. `EXTRAVARS_USER_FIELDS` nimmt eine kommagetrennte Liste von Schlüsseln der obersten Ebene
-(`username,email,type`) oder `none`, um nichts zu senden; ein Formular kann es mit seiner eigenen Eigenschaft `userExtravars` überschreiben.
-Der Standard ist das ganze Objekt, wie bisher. Das unten beschriebene `__user__` auf Formularseite kommt aus dem Login-Token und ist davon nie betroffen.
+Sie können wählen, wie viel davon gesendet wird. `EXTRAVARS_USER_FIELDS` nimmt eine kommagetrennte Liste von Schlüsseln der obersten Ebene (`username,email,type`) oder `none`, um nichts zu senden; ein Formular kann es mit seiner eigenen Eigenschaft `userExtravars` überschreiben. Der Standard ist das ganze Objekt, wie bisher. Das unten beschriebene `__user__` auf Formularseite kommt aus dem Login-Token und ist davon nie betroffen.
 
 ### Benutzerinfo im Formular
 
@@ -205,13 +188,12 @@ expression: $(__user__.roles)
 
 Kaskadierende Auswahllisten bauen.
 
-`enum`-Felder (Auswahllisten) können in ihrer Eigenschaft `query` oder `expression` Platzhalter enthalten, im Format `$(another_field)` oder `$(another_field[0].name)`.
-Sobald sich das referenzierte Feld ändert, wird das referenzierende Feld neu ausgewertet, was dynamische, kaskadierende Auswahllisten ergibt.
+`enum`-Felder (Auswahllisten) können in ihrer Eigenschaft `query` oder `expression` Platzhalter enthalten, im Format `$(another_field)` oder `$(another_field[0].name)`.  
+Sobald sich das referenzierte Feld ändert, wird das referenzierende Feld neu ausgewertet, was dynamische, kaskadierende Auswahllisten ergibt.  
 Die Client-Webanwendung wertet Felder alle 100 ms neu aus; mit aktuellen Prozessoren und der Chromium-Engine ergibt das ein nahtloses Erlebnis.
 
 {: .note }
-> Eine Referenz auf ein anderes Enum-Feld gibt die ausgewählten Werte zurück, **nicht** die ganze Auswahlliste. Verwenden Sie die Eigenschaft `placeholderColumn` oder die Punktnotation wie `$(city.name)`.
-> **Neu in v4.0.20**: wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
+> Eine Referenz auf ein anderes Enum-Feld gibt die ausgewählten Werte zurück, **nicht** die ganze Auswahlliste. Verwenden Sie die Eigenschaft `placeholderColumn` oder die Punktnotation wie `$(city.name)`. **Neu in v4.0.20**: wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
 
 Die Beispiele fragen `CONN1` ab, eine [Datenbank](databases.html) unter Verbindungen > Datenbanken (ab 7.5.0) oder Anmeldedaten vom Typ Datenbank.
 
@@ -277,15 +259,14 @@ Die Beispiele fragen `CONN1` ab, eine [Datenbank](databases.html) unter Verbindu
 
 Auf den Wert eines anderen Felds verweisen.
 
-Platzhalter sind Verweise auf andere Felder im Formular.
-Ein Platzhalter hat immer das Format `$(reference)`, und sowohl Ausdrücke als auch Abfragen können Platzhalter enthalten.
-Ein Platzhalter, der auf ein einfaches Feld (Text, Zahl, Passwort) zeigt, enthält den Wert dieses Felds.
-Ein Platzhalter, der auf ein objektbasiertes Enum-Feld zeigt, muss entweder die Eigenschaft `placeholderColumn` oder die Punktnotation wie `$(city.name)` verwenden.
+Platzhalter sind Verweise auf andere Felder im Formular.  
+Ein Platzhalter hat immer das Format `$(reference)`, und sowohl Ausdrücke als auch Abfragen können Platzhalter enthalten.  
+Ein Platzhalter, der auf ein einfaches Feld (Text, Zahl, Passwort) zeigt, enthält den Wert dieses Felds.  
+Ein Platzhalter, der auf ein objektbasiertes Enum-Feld zeigt, muss entweder die Eigenschaft `placeholderColumn` oder die Punktnotation wie `$(city.name)` verwenden.  
 Ein Platzhalter, der auf ein Ausdrucksfeld zeigt, gibt das ganze Objekt zurück, oder Sie verwenden einen fortgeschrittenen, JavaScript-ähnlichen Verweis wie `$(myarray[0].name)`.
 
 {: .important }
-> Der Platzhalter wird ersetzt, **bevor** der Ausdruck ausgewertet wird. Wenn Sie als Ergebnis einen String erwarten, müssen Sie ihn in Anführungszeichen setzen.
-> **Neu in v4.0.20**: wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
+> Der Platzhalter wird ersetzt, **bevor** der Ausdruck ausgewertet wird. Wenn Sie als Ergebnis einen String erwarten, müssen Sie ihn in Anführungszeichen setzen. **Neu in v4.0.20**: wird placeholderColumn auf "*" gesetzt, wird der ganze Datensatz statt einer einzelnen Spalte ausgegeben.
 
 ```yaml
 - name: field1
@@ -435,14 +416,12 @@ Ein **Wizard** und ein **Workflow** kommen beide in Schritten, arbeiten aber auf
 **Kernaussage:** bei einem Workflow geht es darum, *was läuft und in welcher Reihenfolge*; bei `wizard` darum, *wie der Benutzer das Formular ausfüllt*.
 
 {: .note }
-> Der Formulartyp `multistep` übernahm mit seinen `steps` vor 7 den Teil der Ausführung. Er ist seit 7 veraltet und wird in
-> 8 entfernt: ein Workflow kann alles, was ein Multistep kann, siehe [Multistep-Formulare](forms/multistep.html).
+> Der Formulartyp `multistep` übernahm mit seinen `steps` vor 7 den Teil der Ausführung. Er ist seit 7 veraltet und wird in 8 entfernt: ein Workflow kann alles, was ein Multistep kann, siehe [Multistep-Formulare](forms/multistep.html).
 
 #### Nur Workflow
 {: .no_toc }
 
-Ein Formular mit `type: workflow` führt einen der Workflows des Designers aus. Der Benutzer füllt eine einzige Seite mit Feldern aus und drückt Senden,
-und der Workflow führt seine Knoten aus, jeden mit den Werten des Formulars als Extra-Variablen:
+Ein Formular mit `type: workflow` führt einen der Workflows des Designers aus. Der Benutzer füllt eine einzige Seite mit Feldern aus und drückt Senden, und der Workflow führt seine Knoten aus, jeden mit den Werten des Formulars als Extra-Variablen:
 
 ```yaml
 - name: Provision host
@@ -492,9 +471,7 @@ Eine schreibgeschützte Übersichtsseite wird automatisch als letzte Seite des W
 #### Kombiniert (Wizard über einem Workflow)
 {: .no_toc }
 
-Ein Wizard lässt sich über ein Workflow-Formular legen. Der Benutzer füllt die Seiten des Wizards aus und drückt Senden, und **dann** startet der
-Workflow. Indem Sie das `defaultModel` eines Wizard-Schritts mit dem
-[`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) eines Knotens in Übereinstimmung bringen, können Sie **eine Seite des Wizards an einen Knoten** leiten:
+Ein Wizard lässt sich über ein Workflow-Formular legen. Der Benutzer füllt die Seiten des Wizards aus und drückt Senden, und **dann** startet der Workflow. Indem Sie das `defaultModel` eines Wizard-Schritts mit dem [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys) eines Knotens in Übereinstimmung bringen, können Sie **eine Seite des Wizards an einen Knoten** leiten:
 
 ```yaml
 - name: Provision and verify host
@@ -514,7 +491,7 @@ Workflow. Indem Sie das `defaultModel` eines Wizard-Schritts mit dem
 Und der Workflow `provision-host`, in einer Workflow-Datei des Designers:
 
 ```yaml
-workflow_job_templates:
+controller_workflows:
   - name: provision-host
     related:
       workflow_nodes:
@@ -733,21 +710,15 @@ REST_DENIED_HOSTS=169.254.169.254,127.0.0.0/8,internal-admin.example
 ```
 
 {: .warning }
-> **Dieser Schutz schützt nur den Node.js-Prozess von AnsibleForms.** Sobald ein Playbook läuft, kann Ansible selbst alles vom Host aus erreichen, außerhalb der Kontrolle von AnsibleForms. Verwenden Sie diese Listen, um zu verhindern, dass Formularautoren Ausdrücke in einen Proxy für Metadatendienste oder interne Oberflächen verwandeln; verlassen Sie sich nicht auf sie als Netzwerk-Firewall.
+> **Dieser Schutz schützt nur den Node.js-Prozess von AnsibleForms.** Sobald ein Playbook läuft, kann Ansible selbst alles erreichen, was der Container seines Jobs erreichen kann, außerhalb der Kontrolle von AnsibleForms. Verwenden Sie diese Listen, um zu verhindern, dass Formularautoren Ausdrücke in einen Proxy für Metadatendienste oder interne Oberflächen verwandeln; verlassen Sie sich nicht auf sie als Netzwerk-Firewall.
 
-Seit 7.3.0 prüfen die REST-Hilfsfunktionen das TLS-Zertifikat des Endpunkts, wie jede andere Verbindung auch, und geben nach
-[`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) auf (standardmäßig `60`). Vertrauen Sie einer privaten CA mit
-`NODE_EXTRA_CA_CERTS`, oder setzen Sie [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) nur für Endpunkte mit einem
-selbstsignierten Zertifikat auf `1`.
+Seit 7.3.0 prüfen die REST-Hilfsfunktionen das TLS-Zertifikat des Endpunkts, wie jede andere Verbindung auch, und geben nach [`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) auf (standardmäßig `60`). Vertrauen Sie einer privaten CA mit `NODE_EXTRA_CA_CERTS`, oder setzen Sie [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) nur für Endpunkte mit einem selbstsignierten Zertifikat auf `1`.
 
 ### Anbindung an HashiCorp Vault
 
-Anmeldedaten können ihren Benutzer und ihr Passwort aus HashiCorp Vault lesen, konfiguriert als
-**Secret Store**. Siehe [Secret Stores](secret-stores). Die `VAULT_*`-Umgebungsvariablen
-früherer Versionen werden beim ersten Start von 7.x einmalig als Store `vault` importiert.
+Anmeldedaten können ihren Benutzer und ihr Passwort aus HashiCorp Vault lesen, konfiguriert als **Secret Store**. Siehe [Secret Stores](secret-stores). Die `VAULT_*`-Umgebungsvariablen früherer Versionen werden beim ersten Start von 7.x einmalig als Store `vault` importiert.
 
-Für Secrets, die nur innerhalb eines Playbooks verwendet werden, können Sie auch das Lookup-Plugin `community.hashi_vault`
-verwenden, das direkt aus Vault liest und AnsibleForms umgeht.
+Für Secrets, die nur innerhalb eines Playbooks verwendet werden, können Sie auch das Lookup-Plugin `community.hashi_vault` verwenden, das direkt aus Vault liest und AnsibleForms umgeht.
 
 ---
 
@@ -757,9 +728,7 @@ verwenden, das direkt aus Vault liest und AnsibleForms umgeht.
 
 Informationen aus AWX oder der Ansible Automation Platform abfragen.
 
-Um Auswahllisten mit Daten aus AWX oder Tower zu füllen, verwenden Sie `fn.fnRestBasic` oder `fn.fnRestJwtSecure`. Seit 7.3.0 prüfen diese Hilfsfunktionen
-das Zertifikat der AWX-Adresse: bei einem selbstsignierten vertrauen Sie seiner CA mit `NODE_EXTRA_CA_CERTS`, oder setzen Sie
-[`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) auf `1`.
+Um Auswahllisten mit Daten aus AWX oder Tower zu füllen, verwenden Sie `fn.fnRestBasic` oder `fn.fnRestJwtSecure`. Seit 7.3.0 prüfen diese Hilfsfunktionen das Zertifikat der AWX-Adresse: bei einem selbstsignierten vertrauen Sie seiner CA mit `NODE_EXTRA_CA_CERTS`, oder setzen Sie [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) auf `1`.
 
 ```yaml
 name: Query awx
@@ -831,9 +800,9 @@ fields:
 
 AnsibleForms anpassen.
 
-AnsibleForms ist eine Webanwendung. Wenn Sie es nativ in Node.js betreiben, können Sie seine Dateien ersetzen oder ändern.
-Empfohlen ist jedoch, es als Docker-Image zu betreiben und Volume- oder Datei-Mappings hinzuzufügen. Die Docker-Compose-Projekte mappen bereits Verzeichnisse, damit Datenbank, Playbooks, Protokolle, Zertifikate und SSH-Schlüssel persistent bleiben, und Sie können weitere Mappings hinzufügen. Ein eigenes Logo wird auf der Einstellungsseite **Logo** hochgeladen.
-Die Datei `custom.js` enthält Ihre eigenen JavaScript-Funktionen zur Verwendung in Ausdrücken. Die eingebauten Funktionen verwenden das Präfix `fn.` (zum Beispiel fn.fnRestBasic); eigene Funktionen verwenden das Präfix `fnc.`.
+AnsibleForms ist eine Webanwendung. Wenn Sie es nativ in Node.js betreiben, können Sie seine Dateien ersetzen oder ändern.  
+Empfohlen ist jedoch, es als Docker-Image zu betreiben und Volume- oder Datei-Mappings hinzuzufügen. Die Docker-Compose-Projekte mappen bereits Verzeichnisse, damit Datenbank, Playbooks, Protokolle, Zertifikate und SSH-Schlüssel persistent bleiben, und Sie können weitere Mappings hinzufügen. Ein eigenes Logo wird auf der Einstellungsseite **Logo** hochgeladen.  
+Die Datei `custom.js` enthält Ihre eigenen JavaScript-Funktionen zur Verwendung in Ausdrücken. Die eingebauten Funktionen verwenden das Präfix `fn.` (zum Beispiel fn.fnRestBasic); eigene Funktionen verwenden das Präfix `fnc.`.  
 Auf dieselbe Weise können Sie eigene jq-Definitionen in der Datei `jq.custom.definitions` hinzufügen.
 
 ```yaml
@@ -852,15 +821,14 @@ volumes:
 
 ytt aktivieren.
 
-Um ytt zu verwenden, setzen Sie `USE_YTT=1`.
+Um ytt zu verwenden, setzen Sie `USE_YTT=1`.  
 Mehr Informationen über ytt finden Sie unter https://carvel.dev/ytt/.
 
-{: .important }
-> Diese Funktion wurde nicht umfassend getestet, und seit sie als Erweiterung hinzugefügt wurde, kam keine Rückmeldung dazu.
+{: .important }  
+> Diese Funktion wurde nicht umfassend getestet, und seit sie als Erweiterung hinzugefügt wurde, kam keine Rückmeldung dazu.  
 > Wenn Sie ytt verwenden, müssen Sie den Designer deaktivieren: der Designer wandelt die YAML-Dateien in zwischengeschaltetes JSON um und verwirft dabei die ytt-Syntax (die aus YAML-Kommentaren besteht).
 
-Im Wurzelverzeichnis muss ein Verzeichnis `lib` existieren; es wird automatisch in den ytt-Aufruf einbezogen.
-Daten lassen sich global bereitstellen, indem man Umgebungsvariablen mit Präfix setzt:
+Im Wurzelverzeichnis muss ein Verzeichnis `lib` existieren; es wird automatisch in den ytt-Aufruf einbezogen. Daten lassen sich global bereitstellen, indem man Umgebungsvariablen mit Präfix setzt:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -891,7 +859,7 @@ demo: {}
 Die geladenen Daten lassen sich dann verwenden:
 
 ```yaml
-# config.yaml
+# die Basiskonfiguration (CONFIG_PATH)
 #@ load("@ytt:data", "data")
 #@ load("@ytt:library", "library")
 #@ demo = library.get("demo")
@@ -914,8 +882,7 @@ constants:
 
 ### Wie schränke ich ein, was Benutzer tun können (Rollenoptionen)?
 
-Über die Einschränkung hinaus, welche Formulare eine Rolle sehen kann, schalten die `options` einer Rolle Funktionen der Oberfläche für ihre Mitglieder ein oder aus.
-Siehe [Rollenoptionen](config/roles.html#role-options) für jede Option, ihren Standard und wie sich Optionen über Rollen hinweg kombinieren.
+Über die Einschränkung hinaus, welche Formulare eine Rolle sehen kann, schalten die `options` einer Rolle Funktionen der Oberfläche für ihre Mitglieder ein oder aus. Siehe [Rollenoptionen](repositories/roles.html#role-options) für jede Option, ihren Standard und wie sich Optionen über Rollen hinweg kombinieren.
 
 ### Wie setze ich eigene RBAC-Logik in meinen Playbooks oder Formularen um?
 
@@ -972,11 +939,7 @@ Die Benutzeridentität unterstützt Muster wie die folgenden:
 - **Autorisierung im Playbook**: stellen Sie sicher, dass `__ansibleforms__.user.groups` eine erforderliche Gruppe enthält, bevor das Playbook fortfährt, als zusätzliche Prüfung unabhängig von der `roles`-Liste des Formulars
 
 {: .note }
-> Das obige Objekt wird standardmäßig gesendet. Wenn die Instanz `EXTRAVARS_USER_FIELDS` setzt
-> oder das Formular `userExtravars` setzt, werden nur die dort genannten Schlüssel gesendet, daher braucht ein Playbook, das
-> auf `__ansibleforms__.user.groups` prüft, `groups` unter diesen Schlüsseln. Vor 7.9.0 heißt das Objekt `ansibleforms_user`, das weiterhin gesendet wird und veraltet ist.
-> Das Feld `__user__` im Frontend
-> kommt aus dem Login-Token und wird von keiner der beiden Einstellungen gekürzt.
+> Das obige Objekt wird standardmäßig gesendet. Wenn die Instanz `EXTRAVARS_USER_FIELDS` setzt oder das Formular `userExtravars` setzt, werden nur die dort genannten Schlüssel gesendet, daher braucht ein Playbook, das auf `__ansibleforms__.user.groups` prüft, `groups` unter diesen Schlüsseln. Vor 7.9.0 heißt das Objekt `ansibleforms_user`, das weiterhin gesendet wird und veraltet ist. Das Feld `__user__` im Frontend kommt aus dem Login-Token und wird von keiner der beiden Einstellungen gekürzt.
 
 ---
 
@@ -984,8 +947,7 @@ Die Benutzeridentität unterstützt Muster wie die folgenden:
 
 ### Wie plane ich ein Formular so ein, dass es automatisch läuft?
 
-Öffnen Sie die Auswahl neben **Senden** und wählen Sie **Planen (wiederkehrend)** oder **Später ausführen (einmalig)**; sie erfordern die Rollen-
-optionen `allowScheduledJobs` (Admin-Ebene) und `allowPlannedJobs`. Siehe [Zeitpläne](jobs/schedules.html).
+Öffnen Sie die Auswahl neben **Senden** und wählen Sie **Planen (wiederkehrend)** oder **Später ausführen (einmalig)**; sie erfordern die Rollenoptionen `allowScheduledJobs` (Admin-Ebene) und `allowPlannedJobs`. Siehe [Zeitpläne](jobs/schedules.html).
 
 ### Welche Cron-Ausdrücke kann ich verwenden?
 
@@ -1004,17 +966,12 @@ Ein wiederkehrender Zeitplan nimmt einen Standard-Cron-Ausdruck mit 5 Feldern (M
 | `0 6 * * 1#1` | Um 06:00 am ersten Montag jedes Monats |
 | `*/30 * * * * *` | Alle 30 Sekunden (ein optionales sechstes Feld vorn ist die Sekunde) |
 
-Wenn sowohl der Tag des Monats als auch der Wochentag gesetzt sind, läuft der Zeitplan, sobald eines davon passt: `0 0 13 * 5` läuft am 13.
-und an jedem Freitag. Der Server lehnt einen Ausdruck ab, den er nicht ausführen kann, oder einen, der nie eintreten kann (`0 0 30 2 *`).
+Wenn sowohl der Tag des Monats als auch der Wochentag gesetzt sind, läuft der Zeitplan, sobald eines davon passt: `0 0 13 * 5` läuft am 13. und an jedem Freitag. Der Server lehnt einen Ausdruck ab, den er nicht ausführen kann, oder einen, der nie eintreten kann (`0 0 30 2 *`).
 
-Auf der Seite **Zeitpläne** beschreibt der Cron-Editor den Ausdruck und zeigt eine Vorschau seiner nächsten Läufe. Er akzeptiert keine Kurznamen
-wie `@daily`, keinen Platzhalter `?` und keinen Modifikator `W` (nächster Werktag), halten Sie sich daher an die Formen in der Tabelle.
+Auf der Seite **Zeitpläne** beschreibt der Cron-Editor den Ausdruck und zeigt eine Vorschau seiner nächsten Läufe. Er akzeptiert keine Kurznamen wie `@daily`, keinen Platzhalter `?` und keinen Modifikator `W` (nächster Werktag), halten Sie sich daher an die Formen in der Tabelle.
 
 {: .note }
-> **Zeitzone** Cron-Zeitpläne laufen in der Zeitzone des Servers, gesetzt mit [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (Standard `UTC`), nicht in der Zeitzone Ihres Profils oder Ihres Browsers. `0 2 * * *` mit `LOG_TZ=Europe/Madrid` läuft das ganze Jahr um 02:00
-> Madrider Zeit und folgt dabei der Sommerzeit. Der Cron-Editor zeigt die Vorschau der nächsten Läufe in derselben Zone. Pull-Zeitpläne für Repositories
-> verwenden dieselbe Zone.
+> **Zeitzone** Cron-Zeitpläne laufen in der Zeitzone des Servers, gesetzt mit [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (Standard `UTC`), nicht in der Zeitzone Ihres Profils oder Ihres Browsers. `0 2 * * *` mit `LOG_TZ=Europe/Madrid` läuft das ganze Jahr um 02:00 Madrider Zeit und folgt dabei der Sommerzeit. Der Cron-Editor zeigt die Vorschau der nächsten Läufe in derselben Zone. Pull-Zeitpläne für Repositories verwenden dieselbe Zone.
 
 ---
 
@@ -1022,8 +979,7 @@ wie `@daily`, keinen Platzhalter `?` und keinen Modifikator `W` (nächster Werkt
 
 ### Wie speichere und lade ich Formulardaten, ohne einen Job auszuführen?
 
-Wählen Sie **Speichern** in der Auswahl neben **Senden**, um die Feldwerte zu speichern, und später **Aus Speicher laden**, um sie wiederherzustellen.
-Passwortfelder werden nie gespeichert. Das erfordert die Rollenoption `allowStoredJobs`. Siehe [Gespeicherte Jobs](jobs/stored-jobs.html).
+Wählen Sie **Speichern** in der Auswahl neben **Senden**, um die Feldwerte zu speichern, und später **Aus Speicher laden**, um sie wiederherzustellen. Passwortfelder werden nie gespeichert. Das erfordert die Rollenoption `allowStoredJobs`. Siehe [Gespeicherte Jobs](jobs/stored-jobs.html).
 
 ---
 

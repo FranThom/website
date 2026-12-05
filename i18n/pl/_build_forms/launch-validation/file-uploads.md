@@ -3,7 +3,7 @@ layout: default
 title: Przesyłanie plików
 parent: Weryfikacja uruchomienia
 nav_order: 4
-translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
+translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
 ---
 
 # Przesyłanie plików
@@ -17,8 +17,7 @@ Jak weryfikowane są pola plików
 
 ---
 
-Pole pliku nigdy nie ufa temu, co żądanie uruchomienia mówi o pliku. Weryfikacja uruchomienia sprawdza sam plik, na
-dysku serwera.
+Pole pliku nigdy nie ufa temu, co żądanie uruchomienia mówi o pliku. Weryfikacja uruchomienia sprawdza sam plik, na dysku serwera.
 
 ---
 
@@ -59,5 +58,4 @@ Reguły pola pliku są sprawdzane względem faktycznie przesłanego pliku, z roz
     description: Upload a .bin firmware image
 ```
 
-`minSize` i `maxSize` porównują rzeczywisty rozmiar pliku, a `regex` jego nazwę. Niezależnie od formularza
-`UPLOAD_MAX_GB` ogranicza rozmiar pojedynczego przesłania (domyślnie 10 GB).
+`minSize` i `maxSize` porównują rzeczywisty rozmiar pliku, a `regex` jego nazwę. Niezależnie od formularza `UPLOAD_MAX_GB` ogranicza rozmiar pojedynczego przesłania (domyślnie 10 GB).

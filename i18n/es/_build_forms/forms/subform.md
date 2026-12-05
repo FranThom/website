@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Subform
-parent: Formularios
+parent: "Tipos de formulario"
 nav_order: 4
-translated_from: 25524e14dc072b76c778d7f92adbfbc5f82d3519
+translated_from: 307b739f41b4652aca70da57b46962a459e1a913
 ---
 
 # Subform

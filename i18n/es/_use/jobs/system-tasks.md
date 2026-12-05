@@ -3,7 +3,7 @@ layout: default
 title: Tareas del sistema
 parent: Trabajos
 nav_order: 7
-translated_from: 4b9dfdf24493d0d81e6f62002b4e50a89e6fc405
+translated_from: 1131958f4beac4eb0f93abb51d84d8523fe4b4ca
 ---
 
 # Tareas del sistema
@@ -28,7 +28,7 @@ El servidor ejecuta estas tareas por sí solo, cada una con un cron en la zona h
 | Tarea | Se ejecuta por defecto | Qué hace |
 |---|---|---|
 | **Terminar trabajos abandonados** | Cada hora | Termina los trabajos que llevan un día sin salida y que ningún runner tomó (consulta [Trabajos abandonados](cleanup.html#abandoned-jobs)) |
-| **Liberar nodos detenidos** | Cada minuto | Libera los trabajos, las reclamaciones y los runners que tenían los nodos de AnsibleForms y los RTE que dejaron de responder |
+| **Liberar nodos detenidos** | Cada minuto | Libera los trabajos, las reclamaciones y los runners que tenían los nodos que dejaron de responder: procesos de AnsibleForms o runners |
 | **Abortar trabajos en pausa vencidos** | Cada 5 minutos | Aborta los trabajos [en pausa](pausing.html#the-pause-time-limit) más tiempo que `JOB_PAUSE_MAX_HOURS`, y elimina los puntos de control de los playbooks terminados |
 | **Terminar programaciones vencidas** | Cada minuto | Desactiva o elimina las [programaciones](schedules.html) que llegaron a su fin |
 | **Sincronizar programaciones** | Cada 5 minutos | Vuelve a leer de la base de datos las programaciones y los pulls de repositorios, por si se perdió un aviso de cambio |
@@ -39,19 +39,17 @@ El servidor ejecuta estas tareas por sí solo, cada una con un cron en la zona h
 | **Purgar trabajos guardados sin uso** | Cada día a las 04:00 | Elimina los trabajos guardados caducados o sin usar durante `STORED_JOB_UNUSED_DAYS`, y olvida los nodos desaparecidos hace un día |
 | **Reaplicar el config seed** | Cada minuto | Vuelve a aplicar la [semilla de configuración](../seed/reloading.html) cuando su archivo ha cambiado |
 
-Los ajustes de retención se describen en [Copias de seguridad y retención](../customization/retention.html), y las copias en
-[Copias de seguridad](../production/backups.html). La tarea **Reaplicar el config seed** está desactivada sin [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
+Los ajustes de retención se describen en [Copias de seguridad y retención](../customization/retention.html), y las copias en [Copias de seguridad](../production/backups.html). La tarea **Reaplicar el config seed** está desactivada sin [`CONFIG_SEED_PATH`](../customization/configuration.html#env_CONFIG_SEED_PATH).
 
 El límite de tiempo de pausa, [`JOB_PAUSE_MAX_HOURS`](../customization/features.html#env_JOB_PAUSE_MAX_HOURS), es de 24 horas por defecto; con `0` la tarea no aborta ningún trabajo.
 
-Estas tareas se ejecutan en el nodo que hace el trabajo de fondo: el proceso sin `AF_ROLE`, o el `worker` que tiene el bloqueo del worker
-cuando la aplicación se reparte en varios nodos (consulta [Escalado](../production/scaling.html#roles)).
+Estas tareas se ejecutan en el nodo que hace el trabajo de fondo: el proceso sin `AF_ROLE`, o el `worker` que tiene el bloqueo del worker cuando la aplicación se reparte en varios nodos (consulta [Escalado](../production/scaling.html#roles)).
 
 ---
 
 ## Los bucles del hub de runners
 
-El hub de runners entrega los trabajos a los RTE, y tres bucles propios se ejecutan cada pocos segundos en lugar de con un cron:
+El hub de runners entrega los trabajos a los runners de AnsibleForms, y tres bucles propios se ejecutan cada pocos segundos en lugar de con un cron:
 
 | Bucle | Se ejecuta por defecto | Qué hace |
 |---|---|---|
@@ -59,16 +57,13 @@ El hub de runners entrega los trabajos a los RTE, y tres bucles propios se ejecu
 | **Llamar a runners entrantes** | Cada 10 segundos | Llama a los runners [entrantes](../rte/modes.html#inbound) que este nodo puede tener, de nuevo para uno que perdió su socket |
 | **Purgar trabajos de runner caducos** | Cada 60 segundos | Suelta lo que este nodo guardaba de trabajos que terminaron en otro nodo |
 
-Los bucles se ejecutan en cada nodo que ejecuta la aplicación web, así que con varios nodos de aplicación cada uno tiene los suyos. Un minuto,
-el paso más pequeño de un cron, es demasiado grueso para ellos: cada uno se ejecuta cada tantos segundos.
+Los bucles se ejecutan en cada nodo que ejecuta la aplicación web, así que con varios nodos de aplicación cada uno tiene los suyos. Un minuto, el paso más pequeño de un cron, es demasiado grueso para ellos: cada uno se ejecuta cada tantos segundos.
 
 ---
 
 ## La lista Sistema
 
-La página [Trabajos](./) lista las tareas en **Futuro**, como **Sistema**, con el número de tareas, para los administradores (opción de rol `showSettings`).
-
-La lista tiene una fila por tarea y por bucle, y se vuelve a leer cada minuto:
+La página [Trabajos](./) lista las tareas en **Futuro**, como **Sistema**, con el número de tareas, para los administradores (opción de rol `showSettings`). La lista tiene una fila por tarea y por bucle, y se vuelve a leer cada minuto:
 
 | Columna | Muestra |
 |---|---|
@@ -78,8 +73,7 @@ La lista tiene una fila por tarea y por bucle, y se vuelve a leer cada minuto:
 | **Próxima ejecución** | Cuándo se ejecuta la próxima vez |
 | **Estado** | Cómo fue la última ejecución: `success` o `failed` |
 
-**Columnas** ofrece también **Descripción**, lo que hace cada tarea. Un clic en una fila abre la página de la tarea. Las tareas son de la
-propia aplicación: no se pueden añadir ni eliminar.
+**Columnas** ofrece también **Descripción**, lo que hace cada tarea. Un clic en una fila abre la página de la tarea. Las tareas son de la propia aplicación: no se pueden añadir ni eliminar.
 
 ---
 
@@ -93,19 +87,14 @@ La página de una tarea tiene tres pestañas, con **Ejecutar ahora** y **Guardar
 | **Programación** | Cuándo se ejecuta: un cron para una tarea, un **Intervalo** en segundos para un bucle |
 | **Ejecuciones** | Cada ejecución registrada, la más reciente primero |
 
-**Ajuste aplicado** nombra la variable y su valor, como `JOB_RETENTION_DAYS` 90, con **Cámbialo en Configuración** para abrir
-la pestaña de configuración que lo cambia. Una tarea sin ese ajuste muestra un guion.
+**Ajuste aplicado** nombra la variable y su valor, como `JOB_RETENTION_DAYS` 90, con **Cámbialo en Configuración** para abrir la pestaña de configuración que lo cambia. Una tarea sin ese ajuste muestra un guion.
 
 ### La pestaña Programación
 {: .no_toc }
 
-El cron de una tarea se edita en el mismo editor que el de una programación: preajustes, la expresión en palabras y las tres próximas
-ejecuciones, en la zona horaria del servidor. Admite 5 campos (minuto, hora, día, mes y día de la semana) y debe volver a ejecutarse. Un
-bucle admite un número entero de segundos, dentro de sus límites, que indica la línea bajo el campo.
+El cron de una tarea se edita en el mismo editor que el de una programación: preajustes, la expresión en palabras y las tres próximas ejecuciones, en la zona horaria del servidor. Admite 5 campos (minuto, hora, día, mes y día de la semana) y debe volver a ejecutarse. Un bucle admite un número entero de segundos, dentro de sus límites, que indica la línea bajo el campo.
 
-**Guardar** escribe el valor en el archivo de ajustes gestionado, como hacen las páginas de configuración, y lo aplica a la vez en todos los
-nodos, sin reiniciar. Un valor definido en el entorno del proceso, o cualquier valor con [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`,
-se muestra de solo lectura, con la línea *Definido por la variable de entorno* y su nombre.
+**Guardar** escribe el valor en el archivo de ajustes gestionado, como hacen las páginas de configuración, y lo aplica a la vez en todos los nodos, sin reiniciar. Un valor definido en el entorno del proceso, o cualquier valor con [`ALLOW_ENV_EDIT`](../customization/configuration.html#env_ALLOW_ENV_EDIT)`=0`, se muestra de solo lectura, con la línea *Definido por la variable de entorno* y su nombre.
 
 ### La pestaña Ejecuciones
 {: .no_toc }
@@ -131,11 +120,9 @@ Un bucle se ejecuta demasiado a menudo para una fila por pasada. Su pestaña **E
 ### Ejecutar ahora
 {: .no_toc }
 
-**Ejecutar ahora** ejecuta la tarea de inmediato, en el nodo que ejecuta las tareas, y registra la ejecución con tu nombre. Está desactivado
-mientras hay una ejecución de la tarea en curso, y para una tarea **Desactivada**. Una ejecución larga, como la copia nocturna, sigue después de que la página responda.
+**Ejecutar ahora** ejecuta la tarea de inmediato, en el nodo que ejecuta las tareas, y registra la ejecución con tu nombre. Está desactivado mientras hay una ejecución de la tarea en curso, y para una tarea **Desactivada**. Una ejecución larga, como la copia nocturna, sigue después de que la página responda.
 
-**Ejecutar ahora** en un bucle ejecuta una pasada en el nodo que sirve la página, y se rechaza donde no se ejecuta el hub de runners. Cada
-**Ejecutar ahora** se escribe en el registro de auditoría como `system.task.run`.
+**Ejecutar ahora** en un bucle ejecuta una pasada en el nodo que sirve la página, y se rechaza donde no se ejecuta el hub de runners. Cada **Ejecutar ahora** se escribe en el registro de auditoría como `system.task.run`.
 
 ---
 
@@ -165,9 +152,7 @@ Un valor que no es un cron válido, o unos segundos fuera de los límites, defin
 ### CONFIG_SEED_RELOAD_SECONDS
 {: .no_toc }
 
-Antes de la 7.8.0 la semilla de configuración se comprobaba cada [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS).
-Esa variable está obsoleta desde la 7.8.0, en favor de `CONFIG_SEED_RELOAD_CRON`, y se eliminará en la 8.0. Mientras
-`CONFIG_SEED_RELOAD_CRON` no esté definida, se sigue leyendo como un cron, con un aviso en el registro al arrancar:
+Antes de la 7.8.0 la semilla de configuración se comprobaba cada [`CONFIG_SEED_RELOAD_SECONDS`](../customization/configuration.html#env_CONFIG_SEED_RELOAD_SECONDS). Esa variable está obsoleta desde la 7.8.0, en favor de `CONFIG_SEED_RELOAD_CRON`, y se eliminará en la 8.0. Mientras `CONFIG_SEED_RELOAD_CRON` no esté definida, se sigue leyendo como un cron, con un aviso en el registro al arrancar:
 
 | `CONFIG_SEED_RELOAD_SECONDS` | Se lee como |
 |---|---|
@@ -177,5 +162,4 @@ Esa variable está obsoleta desde la 7.8.0, en favor de `CONFIG_SEED_RELOAD_CRON
 | `0` | La recarga está desactivada |
 | Cualquier otro número | El más cercano de estos, que indica el registro |
 
-La pestaña **Programación** de la tarea muestra ese cron con la línea *De CONFIG_SEED_RELOAD_SECONDS, obsoleta; un cron guardado aquí
-la sustituye.* **Guardar** escribe `CONFIG_SEED_RELOAD_CRON`, que a partir de entonces prevalece sobre la variable antigua.
+La pestaña **Programación** de la tarea muestra ese cron con la línea *De CONFIG_SEED_RELOAD_SECONDS, obsoleta; un cron guardado aquí la sustituye.* **Guardar** escribe `CONFIG_SEED_RELOAD_CRON`, que a partir de entonces prevalece sobre la variable antigua.

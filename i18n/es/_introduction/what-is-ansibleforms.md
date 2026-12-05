@@ -2,13 +2,13 @@
 layout: default
 title: Qué es AnsibleForms
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: 7d3a45b87ecc1551d3f791a047eb14614947a3e2
 ---
 
 # Qué es AnsibleForms
 {: .no_toc }
 
-Formularios de autoservicio delante de Ansible y AWX, y cuándo los necesitas
+Formularios de autoservicio delante de Ansible, AWX, Ascender, Semaphore, Rundeck…
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,11 +18,9 @@ Formularios de autoservicio delante de Ansible y AWX, y cuándo los necesitas
 
 ## Qué hace
 
-AnsibleForms pone un formulario web delante de un playbook, un workflow, o una plantilla o un job en AWX, AAP, Ascender, Semaphore, Rundeck
-o Jenkins, para que la gente pueda ejecutar automatizaciones sin la línea de comandos.
+AnsibleForms pone un formulario web delante de un playbook, un workflow, o una plantilla o un job en AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins, para que la gente pueda ejecutar automatizaciones sin la línea de comandos.
 
-Un formulario recoge los datos, los comprueba, les da forma de extravars y lanza el trabajo. Los datos de un formulario pueden venir de bases de datos,
-APIs REST, archivos y otros campos, y cada lanzamiento queda registrado en el historial de trabajos con su salida.
+Un formulario recoge los datos, los comprueba, les da forma de extravars y lanza el trabajo. Los datos de un formulario pueden venir de bases de datos, APIs REST, archivos y otros campos, y cada lanzamiento queda registrado en el historial de trabajos con su salida.
 
 ---
 
@@ -38,7 +36,7 @@ Los equipos usan AnsibleForms para poner la automatización rutinaria en manos d
 
 ---
 
-## ¿AnsibleForms o encuestas de AWX?
+## ¿AnsibleForms o encuestas de AWX/Ascender/AAP?
 
 AWX, AAP y Ascender tienen sus propias encuestas (surveys). Cuál encaja mejor depende de lo que necesiten las personas que lanzan los trabajos.
 
@@ -55,8 +53,7 @@ Una **encuesta** basta cuando:
 * los trabajos necesitan puntos de aprobación, programación o un workflow que encadene playbooks, plantillas y aprobaciones desde un solo formulario
 * los usuarios no deberían ver AWX en absoluto, o también ejecutas playbooks sin AWX
 
-AnsibleForms lanza plantillas de AWX, AAP y Ascender, así que ambos trabajan juntos: los formularios recogen los datos y les dan forma, y
-AWX sigue ejecutando los trabajos.
+AnsibleForms lanza plantillas de AWX, AAP y Ascender, así que ambos trabajan juntos: los formularios recogen los datos y les dan forma, y AWX sigue ejecutando los trabajos.
 
 ---
 

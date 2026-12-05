@@ -5,7 +5,7 @@ nav_order: 10
 has_children: true
 has_toc: false
 permalink: /notification-channels.html
-translated_from: 2ba98629fd821adaae42643b8cc9f3f3293b3172
+translated_from: 86e9b0335b4b828bed2e2841738c4c9f93717a40
 ---
 
 # Canals de notificació
@@ -40,8 +40,7 @@ Per a administradors: afegeix els servidors de correu i els canals de xat als qu
 
 ## Com funciona
 
-Un **canal de notificació** és un lloc on van les notificacions, que s'afegeix a **Connexions > Notificacions**. Cada canal és
-d'un d'aquests tipus:
+Un **canal de notificació** és un lloc on van les notificacions, que s'afegeix a **Connexions > Notificacions**. Cada canal és d'un d'aquests tipus:
 
 | Tipus | Què envia |
 |---|---|
@@ -51,8 +50,7 @@ d'un d'aquests tipus:
 | Telegram | Un missatge d'un bot en un xat de Telegram, amb un enllaç a la tasca. |
 | Webhook | Una petició JSON a qualsevol endpoint HTTP, construïda a partir d'una plantilla. |
 
-Un formulari nomena els seus canals a les seves [notificacions](forms/notifications.html) i a la seva [aprovació](forms/approval.html),
-amb `channels:`. Una notificació que no es pot enviar s'escriu al registre; mai no fa fallar la tasca ni l'aprovació.
+Un formulari nomena els seus canals a les seves [notificacions](forms/notifications.html) i a la seva [aprovació](forms/approval.html), amb `channels:`. Una notificació que no es pot enviar s'escriu al registre; mai no fa fallar la tasca ni l'aprovació.
 
 ---
 
@@ -67,18 +65,11 @@ La pàgina de **Connexions > Notificacions** llista tots els canals amb aquestes
 | Tipus | Correu, Slack, Microsoft Teams, Telegram o Webhook. El canal de correu predeterminat mostra una etiqueta **Predeterminat** després del seu tipus. |
 | Descripció | Per a què serveix el canal. |
 
-**Afegeix un canal de notificació** obre un diàleg: **Canal** (nom i descripció), **Tipus** i després els passos del tipus
-triat. El tipus es fixa quan es crea el canal i ja no canvia. Una fila obre la pàgina pròpia del canal, amb els mateixos passos com a
-pestanyes després de **Detalls**, i **Envia una prova**, **Suprimeix** i **Desa** a dalt a la dreta. El menú de la fila ofereix
-**Edita**, **Activa** o **Desactiva** (segons correspongui), **Fes-lo predeterminat** (correu), **Envia una prova** i **Suprimeix**.
+**Afegeix un canal de notificació** obre un diàleg: **Canal** (nom i descripció), **Tipus** i després els passos del tipus triat. El tipus es fixa quan es crea el canal i ja no canvia. Una fila obre la pàgina pròpia del canal, amb els mateixos passos com a pestanyes després de **Detalls**, i **Envia una prova**, **Suprimeix** i **Desa** a dalt a la dreta. El menú de la fila ofereix **Edita**, **Activa** o **Desactiva** (segons correspongui), **Fes-lo predeterminat** (correu), **Envia una prova** i **Suprimeix**.
 
-La pestanya **Detalls** de la pàgina d'un canal conté l'interruptor **Activat**, que es desa a l'instant, i per al correu l'interruptor
-**Predeterminat**, que es desa amb **Desa**.
+La pestanya **Detalls** de la pàgina d'un canal conté l'interruptor **Activat**, que es desa a l'instant, i per al correu l'interruptor **Predeterminat**, que es desa amb **Desa**.
 
-Un usuari que obre aquestes pàgines amb `showConnectionsSettings` però sense el rol d'admin no pot triar una credencial que només
-pot nomenar un admin, vegeu [Qui pot canviar una credencial](credentials.html#who-may-change-a-credential). Quan un usuari així canvia
-on envia un canal (la url d'un webhook o la seva comprovació del certificat, l'adreça de la Bot API de Telegram), el canal perd la
-credencial que nomenava, tret que en triï una en el mateix canvi.
+Un usuari que obre aquestes pàgines amb `showConnectionsSettings` però sense el rol d'admin no pot triar una credencial que només pot nomenar un admin, vegeu [Qui pot canviar una credencial](credentials.html#who-may-change-a-credential). Quan un usuari així canvia on envia un canal (la url d'un webhook o la seva comprovació del certificat, l'adreça de la Bot API de Telegram), el canal perd la credencial que nomenava, tret que en triï una en el mateix canvi.
 
 Un canal declarat a la [llavor de configuració](seed/) és només de lectura en aquesta pàgina, i tot i així es pot provar.
 

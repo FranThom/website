@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
+translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
 ---
 
 # Administracja
@@ -27,10 +27,7 @@ Menu Ustawienia: system, wygląd, dostęp, połączenia i dzienniki
 
 ## Menu Ustawienia
 
-**Ustawienia** w nagłówku otwierają strony administracyjne, pogrupowane w menu po lewej w sekcjach **System**, **Wygląd**,
-**Dostęp**, **Połączenia** i **Dzienniki**. Każda pozycja jest widoczna tylko dla użytkownika z opcją roli, której wymaga jej strona:
-`allowBackupOps` dla **Kopie zapasowe**, `showLogs` dla **Dziennik serwera** i `showSettings` dla wszystkich pozostałych stron.
-Od wersji 7.3.0 trzy opcje otwierają część z nich bez reszty:
+**Ustawienia** w nagłówku otwierają strony administracyjne, pogrupowane w menu po lewej w sekcjach **System**, **Wygląd**, **Dostęp**, **Połączenia** i **Dzienniki**. Każda pozycja jest widoczna tylko dla użytkownika z opcją roli, której wymaga jej strona: `allowBackupOps` dla **Kopie zapasowe**, `showLogs` dla **Dziennik serwera** i `showSettings` dla wszystkich pozostałych stron. Od wersji 7.3.0 trzy opcje otwierają część z nich bez reszty:
 
 | Opcja roli | Otwiera |
 |---|---|
@@ -38,7 +35,7 @@ Od wersji 7.3.0 trzy opcje otwierają część z nich bez reszty:
 | `showConnectionsSettings` | Strony **Połączenia**, z wyjątkiem **Syslog**; repozytoria, magazyny sekretów i chronione poświadczenia może zmieniać tylko administrator |
 | `showAuditLog` | **Dziennik audytu** |
 
-Opcje ról opisuje strona [Role](../config/roles.html#role-options).
+Opcje ról opisuje strona [Role](../repositories/roles.html#role-options).
 
 ---
 
@@ -54,9 +51,7 @@ Od wersji 7.3.0 listy ustawień i strony rekordów mają wspólny układ, z elem
 | Pola wyboru | Wiersze mają je tylko tam, gdzie z zaznaczonymi wierszami można coś zrobić, a menu wiersza (⋮) oferuje tę samą akcję |
 | Menu wiersza | Krótkie etykiety, takie jak **Edytuj** i **Usuń**. Lista z kolumną **Włączony** ma ją na pierwszym miejscu i w menu każdego wiersza oferuje **Włącz** lub **Wyłącz**, w zależności od stanu |
 
-Listy z kolumną **Włączony** to dostawcy SSO, katalogi LDAP, runnery, harmonogramy, kanały
-powiadomień, serwery syslog, ogłoszenia, etykiety i wersje zastrzeżenia, a od 7.9.0 repozytoria,
-rejestry, poświadczenia, magazyny sekretów i bazy danych.
+Listy z kolumną **Włączony** to dostawcy SSO, katalogi LDAP, runnery, harmonogramy, kanały powiadomień, serwery syslog, ogłoszenia, etykiety i wersje zastrzeżenia, a od 7.9.0 repozytoria, rejestry, poświadczenia, magazyny sekretów i bazy danych.
 
 ---
 
@@ -68,7 +63,7 @@ Sama instancja: jej ustawienia, jej stan i jej kopie zapasowe.
 |---|---|
 | **Ogólne** | Zmienne środowiskowe, w kartach od Konfiguracja do Rejestrowanie. Zobacz [Zmienne środowiskowe](../customization/). |
 | **Stan** | Kondycja instancji i systemów, od których zależy, w kartach Testy i Informacje. Zobacz [Monitorowanie](../production/monitoring.html). |
-| **Kopie zapasowe** | Tworzenie, przywracanie i usuwanie kopii zapasowych bazy danych, config.yaml i formularzy. Zobacz [Kopie zapasowe](../production/backups.html). |
+| **Kopie zapasowe** | Tworzenie, przywracanie i usuwanie kopii zapasowych bazy danych, konfiguracji bazowej i formularzy. Zobacz [Kopie zapasowe](../production/backups.html). |
 
 ![Ustawienia > Ogólne, karta Konfiguracja](../assets/screenshots/settings.jpg)
 
@@ -111,7 +106,7 @@ Kto może się zalogować i co może robić po zalogowaniu.
 | **Zastrzeżenie** | Warunki, które każdy użytkownik akceptuje raz, i kto zaakceptował którą wersję. Zobacz [Zastrzeżenie](../disclaimer.html). |
 | **Użytkownicy** | Użytkownicy lokalni oraz z LDAP i jednokrotnego logowania. Zobacz [Użytkownicy i grupy](../users-and-groups.html). |
 | **Grupy** | Grupy lokalne oraz z LDAP i jednokrotnego logowania. Zobacz [Użytkownicy i grupy](../users-and-groups/local-group.html). |
-| **Role** | Role z config.yaml: kto je ma i na co pozwalają. Zobacz [Role](../config/roles.html). |
+| **Role** | Role: kto je ma i na co pozwalają. Zobacz [Role](../repositories/roles.html). |
 | **LDAP** | Logowanie przez katalog LDAP lub Active Directory. Zobacz [LDAP](../authentication/ldap.html). |
 | **SSO** | Jednokrotne logowanie przez dostawców Entra ID lub OpenID Connect. Zobacz [Uwierzytelnianie](../authentication/). |
 
@@ -130,7 +125,7 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 | **Poświadczenia** | Konta i sekrety, których używają formularze, playbooki i połączenia. Zobacz [Poświadczenia](../credentials.html). |
 | **Magazyny sekretów** | HashiCorp Vault i CyberArk, z których można odczytywać poświadczenia. Zobacz [Magazyny sekretów](../secret-stores/). |
 | **Bazy danych** | Bazy danych, które odpytują formularze, każda ze swoim poświadczeniem. Zobacz [Bazy danych](../databases.html). |
-| **Runnery** | Miejsca, w których działają zadania: kontenery RTE dla playbooków oraz AWX i podobne dla szablonów. Zobacz [Runnery](../runners.html). |
+| **Runnery** | Miejsca, w których działają zadania: runnery AnsibleForms dla playbooków oraz AWX i podobne dla szablonów. Zobacz [Runnery](../runners.html). |
 | **Buildery** | Buildery, które budują obrazy środowisk uruchomieniowych, od 7.9.0. Zobacz [Builder RTE](../rte/builder.html). |
 | **SSH** | Para kluczy, którą aplikacja łączy się z git, oraz znane hosty. Zobacz [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Powiadomienia** | Serwery SMTP, Slack, Microsoft Teams, Telegram i webhooki. Zobacz [Kanały powiadomień](../notification-channels.html). |
@@ -153,8 +148,7 @@ Co wydarzyło się na instancji.
 
 ### Dziennik serwera
 
-Ostatnie wiersze dziennika, najnowsze na dole, śledzone na bieżąco w miarę zapisywania. Pole wyszukiwania je filtruje (wyrażenie
-regularne), **Wyczyść** opróżnia widok, a nie dziennik, a **Pobierz** zapisuje cały dziennik.
+Ostatnie wiersze dziennika, najnowsze na dole, śledzone na bieżąco w miarę zapisywania. Pole wyszukiwania je filtruje (wyrażenie regularne), **Wyczyść** opróżnia widok, a nie dziennik, a **Pobierz** zapisuje cały dziennik.
 
 ![Dzienniki > Dziennik serwera](../assets/screenshots/logs.jpg)
 
@@ -162,7 +156,6 @@ regularne), **Wyczyść** opróżnia widok, a nie dziennik, a **Pobierz** zapisu
 
 ## Dokumentacja API
 
-**Dokumentacja API** w menu pomocy (znak zapytania w nagłówku) prowadzi do Swagger UI API REST pod adresem `/api/v2/docs`.
-Zobacz [API](../api/).
+**Dokumentacja API** w menu pomocy (znak zapytania w nagłówku) prowadzi do Swagger UI API REST pod adresem `/api/v2/docs`. Zobacz [API](../api/).
 
 ![Interfejs Swagger](../assets/screenshots/swagger.jpg)

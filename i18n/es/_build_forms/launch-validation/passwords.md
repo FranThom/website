@@ -3,7 +3,7 @@ layout: default
 title: Contraseñas
 parent: Validación del lanzamiento
 nav_order: 5
-translated_from: 2fc2d2e8cdd997efaf221bd8e0114df2a4ee873e
+translated_from: 9c0cd8edcd102078412d11896df3659e1e2fbcdd
 ---
 
 # Contraseñas
@@ -17,8 +17,7 @@ Cómo se validan y se guardan los campos de contraseña, y cómo se mantienen fu
 
 ---
 
-Un campo de contraseña se valida como cualquier otro campo. Sin embargo, su valor se queda en el servidor y nunca se devuelve a
-un cliente.
+Un campo de contraseña se valida como cualquier otro campo. Sin embargo, su valor se queda en el servidor y nunca se devuelve a un cliente.
 
 ---
 
@@ -37,16 +36,13 @@ La contraseña guardada solo se usa en el servidor.
 
 Ninguna API devuelve nunca una contraseña:
 
-* Un trabajo leído a través de la API REST o del `get_job` del servidor MCP enmascara todos los campos `password` de su formulario, también dentro de
-  filas de lista y subformularios YAML.
-* `MASK_EXTRAVARS_REGEX` (por defecto `password|secret|token`) enmascara además cada extravar cuyo nombre coincida, para
-  secretos que no son campos de contraseña.
+* Un trabajo leído a través de la API REST o del `get_job` del servidor MCP enmascara todos los campos `password` de su formulario, también dentro de filas de lista y subformularios YAML.
+* `MASK_EXTRAVARS_REGEX` (por defecto `password|secret|token`) enmascara además cada extravar cuyo nombre coincida, para secretos que no son campos de contraseña.
 
 ---
 
 ## Qué recibe un relanzamiento
 
-Para rellenar de antemano un relanzamiento, el navegador recibe los datos de formulario sin procesar del trabajo. Esos datos nunca contienen una contraseña, ni siquiera dentro de
-filas de lista o subformularios YAML, así que el usuario vuelve a introducir la contraseña.
+Para rellenar de antemano un relanzamiento, el navegador recibe los datos de formulario sin procesar del trabajo. Esos datos nunca contienen una contraseña, ni siquiera dentro de filas de lista o subformularios YAML, así que el usuario vuelve a introducir la contraseña.
 
 Un campo de contraseña que ocultan las dependencias del formulario no es necesario, y no hay que volver a introducirlo.

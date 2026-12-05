@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Notifications
-parent: Formulaires
+parent: "Types de formulaire"
 nav_order: 9
-translated_from: cdd8855e144abc9154af9c3a32871667ed30fe5d
+translated_from: 67dce06ee363bad38c9438ad736529d2167b5e6a
 ---
 
 # Notifications
@@ -16,12 +16,8 @@ Envoyer un e-mail ou un message sur un canal quand un job se termine ou qu'il lu
 
 Les `notifications` d'un formulaire indiquent qui est informé de ses jobs, et quand :
 
-- **Qui** : `recipients`, des adresses e-mail, et `channels`, les noms de
-  [canaux de notification](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, un webhook). Au moins l'un
-  des deux est obligatoire.
-- **Quand** : `onStatus`, quand un job se termine (`success`, `failed`, `aborted`, `warning` - un job qui
-  [requiert une attention](../jobs/statuses.html#a-job-that-needs-attention) - ou `any`), et `onEvent`, quand
-  il arrive quelque chose à un job (`launch`, `relaunch`, `delete`, `approve`, `reject` ou `any`).
+- **Qui** : `recipients`, des adresses e-mail, et `channels`, les noms de [canaux de notification](../notification-channels.html) (mail, Slack, Microsoft Teams, Telegram, un webhook). Au moins l'un des deux est obligatoire.
+- **Quand** : `onStatus`, quand un job se termine (`success`, `failed`, `aborted`, `warning` - un job qui [requiert une attention](../jobs/statuses.html#a-job-that-needs-attention) - ou `any`), et `onEvent`, quand il arrive quelque chose à un job (`launch`, `relaunch`, `delete`, `approve`, `reject` ou `any`).
 
 ```yaml
 notifications:

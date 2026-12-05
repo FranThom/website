@@ -3,7 +3,7 @@ layout: default
 title: Aceitações
 parent: Aviso legal
 nav_order: 3
-translated_from: 952000db809a111ac98ba2850a5eb8b31e7a96f5
+translated_from: bc92a57370ab6a0f50e770b852d6f61eca6a0725
 ---
 
 # Aceitações
@@ -35,7 +35,6 @@ Cada aceitação fica registada para o utilizador e a versão, e o separador **A
 
 A partir da 7.3.0, pode pedir-se a utilizadores escolhidos que aceitem uma versão de novo, sem pedir a todos.
 
-**Pedir novamente** no menu de uma linha, ou nas linhas marcadas na lista, apaga essas aceitações depois de uma confirmação: esses utilizadores recebem o
-aviso legal de novo no seu pedido seguinte, sem voltar a iniciar sessão. A lista também pode ser exportada, como qualquer tabela.
+**Pedir novamente** no menu de uma linha, ou nas linhas marcadas na lista, apaga essas aceitações depois de uma confirmação: esses utilizadores recebem o aviso legal de novo no seu pedido seguinte, sem voltar a iniciar sessão. A lista também pode ser exportada, como qualquer tabela.
 
 O [registo de auditoria](../production/logs.html#audit-trail) também regista cada aceitação, cada recusa e cada alteração do aviso legal.

@@ -3,7 +3,7 @@ layout: default
 title: Platzhalter
 parent: Ausdrücke
 nav_order: 0.5
-translated_from: 5544c0ca0fe71364116c2f176fa945cced931f96
+translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
 ---
 
 # Platzhalter
@@ -21,9 +21,7 @@ Mit `$(...)` auf ein anderes Feld, eine Konstante oder den aktuellen Benutzer ve
 
 Ein Platzhalter ist ein Verweis in der Form `$(reference)`. Er wird durch einen Wert ersetzt, bevor der Text, der ihn enthält, verwendet wird.
 
-Platzhalter funktionieren in `expression`, `query` und `default` eines Felds (ausgewertet mit `evalDefault`) sowie in seinem `label`,
-`help` und `placeholder`. Ein Feld mit einem Platzhalter hängt von dem Feld ab, das dieser nennt: Es wartet, bis dieses Feld einen
-Wert hat, und wird jedes Mal neu ausgewertet, wenn sich dieser Wert ändert. So entstehen kaskadierende Dropdown-Listen.
+Platzhalter funktionieren in `expression`, `query` und `default` eines Felds (ausgewertet mit `evalDefault`) sowie in seinem `label`, `help` und `placeholder`. Ein Feld mit einem Platzhalter hängt von dem Feld ab, das dieser nennt: Es wartet, bis dieses Feld einen Wert hat, und wird jedes Mal neu ausgewertet, wenn sich dieser Wert ändert. So entstehen kaskadierende Dropdown-Listen.
 
 ```yaml
 - name: city
@@ -44,7 +42,7 @@ Ein Platzhalter nennt ein Feld des Formulars oder eines der folgenden, die jedes
 | Verweis | Was er enthält |
 |---|---|
 | `$(field)` | den Wert eines anderen Felds des Formulars |
-| `$(name)`, eine Konstante | eine [Konstante](../config/constants.html) aus `config.yaml` oder einen Wert aus den `varsFiles` des Formulars |
+| `$(name)`, eine Konstante | eine [Konstante](../repositories/constants.html) oder einen Wert aus den `varsFiles` des Formulars |
 | `$(__user__)` | den angemeldeten Benutzer: `username`, `type`, `groups`, `roles` |
 | `$(__repository__)` | das Repository, aus dem das Formular gelesen wird (seit 7.8.0): sein `name` und sein `path`, sein Ordner auf dem Server |
 | `$(__parent__.field)` | in einem [Unterformular](../forms/subform.html) (eine Listenzeile, ein Wizard-Schritt) einen Wert des übergeordneten Formulars |
@@ -55,10 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Mit `__repository__` liest ein Formular eine Datei aus seinem Repository, ohne das Repository oder dessen Ordner zu nennen.
-Seine [Unterformulare](../forms/subform.html) (Listenzeilen, Wizard-Schritte) lesen das des Formulars, und ein Formular in keinem
-Repository (dem lokalen Formularordner) liest `name` und `path` leer. Ein Server-Ausdruck nimmt es aus dem Formular, das der
-Server geladen hat, nie vom Browser. `__user__` und `__repository__` sind reserviert: kein Feld eines Formulars darf so heißen.
+Mit `__repository__` liest ein Formular eine Datei aus seinem Repository, ohne das Repository oder dessen Ordner zu nennen. Seine [Unterformulare](../forms/subform.html) (Listenzeilen, Wizard-Schritte) lesen das des Formulars, und ein Formular in keinem Repository (dem lokalen Formularordner) liest `name` und `path` leer. Ein Server-Ausdruck nimmt es aus dem Formular, das der Server geladen hat, nie vom Browser. `__user__` und `__repository__` sind reserviert: kein Feld eines Formulars darf so heißen.
 
 ---
 
@@ -107,17 +102,13 @@ Wie ein Wert in den Text eingesetzt wird, hängt davon ab, wo der Platzhalter st
 | in einem Ausdruck, innerhalb einer längeren Zeichenkette | `'$(dir)/vars'` | dem Text, für diese Zeichenkette maskiert |
 | in einer Abfrage, einem Label, einem Hilfetext | `where city='$(city)'` | dem Text |
 
-Ein Feld, dessen Platzhalter noch nicht alle aufgelöst werden können, wird nicht ausgewertet; mit `ignoreIncomplete: true` wird ein fehlender Wert
-stattdessen als `undefined` eingesetzt.
+Ein Feld, dessen Platzhalter noch nicht alle aufgelöst werden können, wird nicht ausgewertet; mit `ignoreIncomplete: true` wird ein fehlender Wert stattdessen als `undefined` eingesetzt.
 
 ### Backticks und `${` in einem Wert
 
-Ab 7.3.0 kann ein Feldwert nicht als Code laufen, wenn der Server ihn in einen Ausdruck einsetzt (Remote-Ausdrücke, Start-Validierung,
-MCP und Chat). Ein Backtick oder `${` im Wert wird als Unicode-Escape geschrieben (```, `${`), sodass er auch innerhalb
-eines Template-Literals Text bleibt. Serverseitige Ausdrücke lehnen Template-Literale ganz ab; verwenden Sie dafür `runLocal`.
+Ab 7.3.0 kann ein Feldwert nicht als Code laufen, wenn der Server ihn in einen Ausdruck einsetzt (Remote-Ausdrücke, Start-Validierung, MCP und Chat). Ein Backtick oder `${` im Wert wird als Unicode-Escape geschrieben (```, `${`), sodass er auch innerhalb eines Template-Literals Text bleibt. Serverseitige Ausdrücke lehnen Template-Literale ganz ab; verwenden Sie dafür `runLocal`.
 
-Ein `runLocal`-Ausdruck, der im Browser ausgewertet wird, setzt den Wert so ein, wie die Tabelle oben es beschreibt, ohne dieses Escape; setzen Sie dort
-also keinen Platzhalter in ein Template-Literal.
+Ein `runLocal`-Ausdruck, der im Browser ausgewertet wird, setzt den Wert so ein, wie die Tabelle oben es beschreibt, ohne dieses Escape; setzen Sie dort also keinen Platzhalter in ein Template-Literal.
 
 ---
 

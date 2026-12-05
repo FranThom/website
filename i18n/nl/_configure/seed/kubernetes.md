@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Configuratie-seed
 nav_order: 4
-translated_from: d0af2f85ca01d9d785f4333aafd1ca0ae9f2ef9d
+translated_from: e5b669440abc5d4e1bec69c5f05cb5e09e817cc6
 ---
 
 # Kubernetes
@@ -75,16 +75,8 @@ spec:
 ```
 
 {: .note }
-> **Eén pod, met `AF_ROLE` niet ingesteld.** Deze pod draait de webapp en de worker in één proces. De planningen, de nachtelijke
-> back-up en het andere achtergrondwerk draaien alleen in het proces dat de workervergrendeling in de database vasthoudt, de designer-vergrendeling
-> is een databasetabel, en de playbooks draaien op een RTE, niet in deze pod. Houd toch `replicas: 1` met de strategie
-> `Recreate` aan: bij een upgrade wacht de nieuwe pod tot de worker het schema heeft gepatcht, en de oude pod houdt de
-> workervergrendeling vast tot hij stopt. Om meerdere webnodes te draaien, splits je ze op in `AF_ROLE=app`-nodes en een worker, zoals
-> [Schalen](../production/scaling.html) beschrijft.
+> **Eén pod, met `AF_ROLE` niet ingesteld.** Deze pod draait de webapp en de worker in één proces. De planningen, de nachtelijke back-up en het andere achtergrondwerk draaien alleen in het proces dat de workervergrendeling in de database vasthoudt, de designer-vergrendeling is een databasetabel, en de playbooks draaien op een [runner](../rte/runner/), niet in deze pod. Houd toch `replicas: 1` met de strategie `Recreate` aan: bij een upgrade wacht de nieuwe pod tot de worker het schema heeft gepatcht, en de oude pod houdt de workervergrendeling vast tot hij stopt. Om meerdere webnodes te draaien, splits je ze op in `AF_ROLE=controller`-nodes en een worker, zoals [Schalen](../production/scaling.html) beschrijft.
 
-`ENCRYPTION_SECRET` moet zijn ingesteld voordat er een referentie wordt ingevoerd. Zodra referenties uit de seed
-komen, is de database in feite een cache, dus roteren betekent de seed opnieuw toepassen
-in plaats van alles met de hand opnieuw in te voeren.
+`ENCRYPTION_SECRET` moet zijn ingesteld voordat er een referentie wordt ingevoerd. Zodra referenties uit de seed komen, is de database in feite een cache, dus roteren betekent de seed opnieuw toepassen in plaats van alles met de hand opnieuw in te voeren.
 
-De twee probes vereisen geen aanmelding. Onder een [`BASE_URL`](../customization/server.html#env_BASE_URL) beginnen hun paden daarmee, en
-[Monitoring](../production/monitoring.html) beschrijft wat elke probe controleert.
+De twee probes vereisen geen aanmelding. Onder een [`BASE_URL`](../customization/server.html#env_BASE_URL) beginnen hun paden daarmee, en [Monitoring](../production/monitoring.html) beschrijft wat elke probe controleert.

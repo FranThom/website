@@ -22,8 +22,7 @@ The server tells its clients what changes, as it changes. A script can listen to
 
 ## The stream
 
-`GET /api/v2/events` is a stream of [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
-that stays open. Any signed-in user may open it, with the usual bearer token:
+`GET /api/v2/events` is a stream of [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) that stays open. Any signed-in user may open it, with the usual bearer token:
 
 ```bash
 curl -N https://af.example.com/api/v2/events -H "Authorization: Bearer <token>"
@@ -47,10 +46,9 @@ An event carries a name only, never data, so it reveals nothing the user may not
 | `jobs` | A job: launched, its status or output, deleted |
 | `appearance` | The settings the header shows: the theme, the name, an announcement, an environment variable |
 | `designer` | A lock of the designer, taken or released |
-| `runners` | A runner (from 7.3.0): an RTE connected or disconnected, asked to join, was approved or rejected, or changed its mode or settings |
+| `runners` | A runner (from 7.3.0): an AnsibleForms runner connected or disconnected, asked to join, was approved or rejected, or changed its mode or settings |
 
-On hearing a name, re-read what you show through the normal API (for example `GET /api/v2/job/42`), with your own
-permissions. A busy name is sent at most once a second.
+On hearing a name, re-read what you show through the normal API (for example `GET /api/v2/job/42`), with your own permissions. A busy name is sent at most once a second.
 
 ---
 
@@ -67,5 +65,4 @@ The stream is built to survive proxies and load balancers, and a client reconnec
 
 ## Health and metrics
 
-The liveness and readiness probes (`/api/v2/live`, `/api/v2/ready`) and the Prometheus metrics (`/api/v2/metrics`) are
-meant for monitoring tools rather than scripts that act as a user. See [Monitoring](../production/monitoring.html).
+The liveness and readiness probes (`/api/v2/live`, `/api/v2/ready`) and the Prometheus metrics (`/api/v2/metrics`) are meant for monitoring tools rather than scripts that act as a user. See [Monitoring](../production/monitoring.html).

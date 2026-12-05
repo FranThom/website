@@ -30,10 +30,7 @@ JOB_CLEANUP_CRON="30 1 * * *"
 RUNNER_DISPATCH_SECONDS=5
 ```
 
-A `_CRON` variable takes a cron of 5 fields (minute, hour, day, month and weekday) in the server's time zone,
-[`LOG_TZ`](logging.html#env_LOG_TZ). Each task's **Schedule** tab, under **Jobs > System**, writes its variable and applies it at
-once on every node, without a restart. The config seed reload has its own,
-[`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), with the config seed's variables.
+A `_CRON` variable takes a cron of 5 fields (minute, hour, day, month and weekday) in the server's time zone, [`LOG_TZ`](logging.html#env_LOG_TZ). Each task's **Schedule** tab, under **Jobs > System**, writes its variable and applies it at once on every node, without a restart. The config seed reload has its own, [`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), with the config seed's variables.
 
 ---
 

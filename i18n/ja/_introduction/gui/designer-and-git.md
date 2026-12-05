@@ -7,7 +7,7 @@ redirect_from:
   - /gui/builtin-designer.html
   - /gui/git-repositories.html
   - /gui/git-repository-editor.html
-translated_from: cac87e4a1cca1fbbaa06fb153104a3964d578f25
+translated_from: 76d8ae301ce83f5f267051544ae9eee629d83e21
 ---
 
 # デザイナーと Git
@@ -23,8 +23,7 @@ translated_from: cac87e4a1cca1fbbaa06fb153104a3964d578f25
 
 ## 組み込みのデザイナー
 
-フォーム、カテゴリ、定数、vars ファイル、プレイブック、インベントリ、ワークフローを、YAML で、フィールド（ビジュアル）で、
-そしてプレビューで編集します。各セクションについては [デザイナー](../designer/) のページで説明しています。
+フォーム、カテゴリ、定数、vars ファイル、プレイブック、インベントリ、ワークフローを、YAML で、フィールド（ビジュアル）で、そしてプレビューで編集します。各セクションについては [デザイナー](../designer/) のページで説明しています。
 
 ![組み込みのデザイナー](../assets/screenshots/designer.jpg)
 

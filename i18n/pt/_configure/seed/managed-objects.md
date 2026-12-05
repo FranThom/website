@@ -3,7 +3,7 @@ layout: default
 title: Objetos geridos
 parent: Config seed
 nav_order: 2
-translated_from: 9dd471e444722b50088c0abc3dce6278d83ca5fc
+translated_from: 6de03eec51f16822853d5206fedd427de9ac6c2c
 ---
 
 # Objetos geridos
@@ -51,29 +51,23 @@ As credenciais também podem usar um [cofre de segredos](../secret-stores) (`sec
 
 ## Objetos geridos
 
-Um objeto das secções de lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`,
-`notifications` e `labels`) ou de uma secção de linha única que vem do seed fica marcado como **gerido**:
+Um objeto das secções de lista (`runners`, `secret_stores`, `credentials`, `registries`, `databases`, `sso`, `repositories`, `syslog`, `notifications` e `labels`) ou de uma secção de linha única que vem do seed fica marcado como **gerido**:
 
 - É imposto em **cada** arranque, para que o ficheiro continue a ser a referência.
-- É só de leitura: a API responde **403**, a interface desativa Editar e Eliminar, e a sua própria página diz que vem do ficheiro de config
-  seed e é só de leitura.
+- É só de leitura: a API responde **403**, a interface desativa Editar e Eliminar, e a sua própria página diz que vem do ficheiro de config seed e é só de leitura.
 - Só o seed pode definir ou retirar a marca.
 
-Os objetos criados à mão **nunca são tocados**, a menos que o seed declare o mesmo nome. Esse registo é então **adotado**:
-os campos declarados são impostos e passa a ser só de leitura. A adoção é registada como aviso e no registo de auditoria.
+Os objetos criados à mão **nunca são tocados**, a menos que o seed declare o mesmo nome. Esse registo é então **adotado**: os campos declarados são impostos e passa a ser só de leitura. A adoção é registada como aviso e no registo de auditoria.
 
 Aplicar o seed é idempotente: os registos que já correspondem ficam como estão, por isso um reinício normalmente indica `0 updated`.
 
-Um repositório declarado cuja working tree falta é **clonado de novo** em cada arranque, por isso um primeiro clone falhado é
-tentado de novo. A linha *Repositórios* da página Estado mostra qualquer repositório sem working tree.
+Um repositório declarado cuja working tree falta é **clonado de novo** em cada arranque, por isso um primeiro clone falhado é tentado de novo. A linha *Repositórios* da página Estado mostra qualquer repositório sem working tree.
 
-Desde a 7.8.0, um [repositório git](../repositories/) pode conter os mesmos tipos de objetos. Um objeto que um repositório contém continua a ser
-do repositório: o item do seed para ele não é aplicado, e o registo do servidor indica-o. Um repositório que o seed declara continua a ser do seed.
+Desde a 7.8.0, um [repositório git](../repositories/) pode conter os mesmos tipos de objetos. Um objeto que um repositório contém continua a ser do repositório: o item do seed para ele não é aplicado, e o registo do servidor indica-o. Um repositório que o seed declara continua a ser do seed.
 
 ### Remover um objeto
 
-Remover um objeto do ficheiro **liberta-o**: o registo fica e volta a ser editável. Eliminar uma secção inteira
-faz o mesmo.
+Remover um objeto do ficheiro **liberta-o**: o registo fica e volta a ser editável. Eliminar uma secção inteira faz o mesmo.
 
 Acrescente `prune: true` a uma secção de lista para **eliminar** os registos geridos que o ficheiro já não declara:
 
@@ -89,11 +83,9 @@ credentials:
 
 ### Desligar o seed
 
-Retirar `CONFIG_SEED_PATH` desliga o seed: o arranque seguinte liberta todos os registos e campos que o seed geria, como faria um seed
-vazio aplicado. Os registos mantêm os seus valores e voltam a ser editáveis, e o registo do servidor e o registo de auditoria indicam o que foi libertado.
+Retirar `CONFIG_SEED_PATH` desliga o seed: o arranque seguinte liberta todos os registos e campos que o seed geria, como faria um seed vazio aplicado. Os registos mantêm os seus valores e voltam a ser editáveis, e o registo do servidor e o registo de auditoria indicam o que foi libertado.
 
-Um `CONFIG_SEED_PATH` cujo ficheiro falta não liberta nada: o servidor recusa-se a arrancar, porque um ficheiro montado pode
-apenas estar atrasado.
+Um `CONFIG_SEED_PATH` cujo ficheiro falta não liberta nada: o servidor recusa-se a arrancar, porque um ficheiro montado pode apenas estar atrasado.
 
 ---
 
@@ -106,10 +98,6 @@ As secções acrescentadas na 7.8.0 são detidas de forma menos estrita do que o
 | `defaults`, `logo`, `icon`, `name`, `links`, `mcp` | Campo a campo: cada campo declarado é só de leitura na sua página, com um aviso, e a API recusa alterá-lo (403) |
 | `users`, `groups`, `announcements`, `disclaimer`, `ssh` | Criados ou alterados em cada aplicação, nunca bloqueados nem eliminados |
 
-Um campo de `defaults`, `logo`, `icon`, `name`, `links` ou `mcp` que o seed deixa de declarar é libertado, e todos o são
-quando o seed é desligado. Um logótipo ou ícone do seed não pode ser carregado nem removido na aplicação. Quando um repositório contém a mesma página,
-o seed fica com os campos que declara e o repositório contém os outros.
+Um campo de `defaults`, `logo`, `icon`, `name`, `links` ou `mcp` que o seed deixa de declarar é libertado, e todos o são quando o seed é desligado. Um logótipo ou ícone do seed não pode ser carregado nem removido na aplicação. Quando um repositório contém a mesma página, o seed fica com os campos que declara e o repositório contém os outros.
 
-Um utilizador, um grupo, um anúncio, uma versão do aviso legal ou a chave SSH e os hosts conhecidos do seed continuam editáveis na aplicação, e a
-aplicação seguinte volta a escrever os valores do seed onde diferem. Remover um item do ficheiro deixa-o na aplicação, e `prune` não elimina
-nenhum deles.
+Um utilizador, um grupo, um anúncio, uma versão do aviso legal ou a chave SSH e os hosts conhecidos do seed continuam editáveis na aplicação, e a aplicação seguinte volta a escrever os valores do seed onde diferem. Remover um item do ficheiro deixa-o na aplicação, e `prune` não elimina nenhum deles.

@@ -3,7 +3,7 @@ layout: default
 title: Webhook
 parent: Canales de notificación
 nav_order: 4
-translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
+translated_from: 20b9fa8d101e7c1b031925b9853855490f687884
 ---
 
 # Webhook
@@ -12,8 +12,7 @@ translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
 Una petición JSON a cualquier endpoint HTTP
 {: .fs-6 .fw-300 }
 
-Un canal webhook envía una petición JSON a cualquier endpoint HTTP. Su paso **Endpoint** indica adónde y cómo, y su paso
-**Credenciales** contiene el **Token bearer**:
+Un canal webhook envía una petición JSON a cualquier endpoint HTTP. Su paso **Endpoint** indica adónde y cómo, y su paso **Credenciales** contiene el **Token bearer**:
 
 | Campo | Significado |
 |---|---|
@@ -23,8 +22,7 @@ Un canal webhook envía una petición JSON a cualquier endpoint HTTP. Su paso **
 | Comprobar el certificado TLS | Activado por defecto; desactívalo solo para un endpoint con un certificado autofirmado. |
 
 {% raw %}
-Su paso **Contenido** contiene las **Cabeceras**, cabeceras adicionales como un objeto JSON, por ejemplo `{ "X-Source": "ansibleforms" }`, y el
-**Contenido**, la plantilla JSON del cuerpo. Se rellenan estos marcadores:
+Su paso **Contenido** contiene las **Cabeceras**, cabeceras adicionales como un objeto JSON, por ejemplo `{ "X-Source": "ansibleforms" }`, y el **Contenido**, la plantilla JSON del cuerpo. Se rellenan estos marcadores:
 
 | Marcador | Valor |
 |---|---|
@@ -38,8 +36,7 @@ Su paso **Contenido** contiene las **Cabeceras**, cabeceras adicionales como un 
 | `{{user}}` | El usuario que lanzó el trabajo |
 | `{{link}}` | El enlace al trabajo |
 
-Un marcador que ocupa una cadena JSON entera (`"{{text}}"`) se sustituye por el valor como JSON; dentro de una cadena más larga, su
-texto se escapa para JSON. Un marcador desconocido se deja tal cual. Un contenido vacío envía esta plantilla:
+Un marcador que ocupa una cadena JSON entera (`"{{text}}"`) se sustituye por el valor como JSON; dentro de una cadena más larga, su texto se escapa para JSON. Un marcador desconocido se deja tal cual. Un contenido vacío envía esta plantilla:
 
 ```json
 {

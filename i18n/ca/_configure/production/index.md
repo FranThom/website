@@ -5,7 +5,7 @@ nav_order: 13
 has_children: true
 has_toc: false
 permalink: /production/
-translated_from: 9f501893a2c4476707ac2f11f25e67998200e9e7
+translated_from: d923db975c9b3889befd2d3386dc7cd95042c1ac
 ---
 
 # En producció
@@ -21,9 +21,7 @@ Publica, fes còpies de seguretat i supervisa una instància de la qual depenen 
 
 ## Abans de posar-la en marxa
 
-Els valors predeterminats posen una instància en marxa ràpidament, però alguns només estan pensats per a una primera ullada. AnsibleForms
-registra un avís `[SECURITY]` en arrencar quan `ENCRYPTION_SECRET` o `ACCESS_TOKEN_SECRET` no estan definides, i la
-pàgina **Estat** informa de les còpies de seguretat, dels ajustos de retenció i del sanejador d'expressions.
+Els valors predeterminats posen una instància en marxa ràpidament, però alguns només estan pensats per a una primera ullada. AnsibleForms registra un avís `[SECURITY]` en arrencar quan `ENCRYPTION_SECRET` o `ACCESS_TOKEN_SECRET` no estan definides, i la pàgina **Estat** informa de les còpies de seguretat, dels ajustos de retenció i del sanejador d'expressions.
 
 ---
 
@@ -55,6 +53,6 @@ Cada tema té la seva pròpia pàgina; la protecció de la instància es tracta 
 | [Proxy invers](reverse-proxy.html) | Publicar AnsibleForms darrere de Nginx, Traefik o Apache, a l'arrel o sota un subcamí |
 | [Còpies de seguretat](backups.html) | Còpies nocturnes, què contenen, restauracions, i què més cal conservar |
 | [Registres](logs.html) | Fitxers de registre, syslog, el rastre d'auditoria, i la retenció de tasques i entrades d'auditoria |
-| [Escalat](scaling.html) | Diversos nodes d'aplicació amb un worker; l'RTE té la seva pròpia secció, [Entorns d'execució](../rte/) |
+| [Escalat](scaling.html) | Diversos nodes d'aplicació amb un worker; el runner té la seva pròpia secció, [Runner d'AnsibleForms](../rte/runner/) |
 | [Supervisió](monitoring.html) | Sondes de salut, mètriques de Prometheus i la pàgina Estat |
 

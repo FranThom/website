@@ -3,7 +3,7 @@ layout: default
 title: Microsoft 365
 parent: Kanały powiadomień
 nav_order: 1.5
-translated_from: 5f9f8cf37412e6aa852e9fc1d20d7acc9e14df77
+translated_from: d0ab64ee2318d7fb7c4b6f714ec8081edf599ac6
 ---
 
 # Microsoft 365
@@ -21,8 +21,7 @@ Wysyłanie poczty przez Microsoft 365 z OAuth2 zamiast hasła
 
 Microsoft domyślnie wyłącza w Exchange Online SMTP AUTH z użytkownikiem i hasłem (basic auth) z końcem grudnia 2026.
 
-Od wersji 7.6.0 kanał pocztowy może zamiast tego wysyłać przez Microsoft 365 z rejestracją aplikacji. Wskazuje wtedy poświadczenie
-**Microsoft Entra ID** zamiast poświadczenia smtp, a **Wysyłaj przez** określa, jak wysyła:
+Od wersji 7.6.0 kanał pocztowy może zamiast tego wysyłać przez Microsoft 365 z rejestracją aplikacji. Wskazuje wtedy poświadczenie **Microsoft Entra ID** zamiast poświadczenia smtp, a **Wysyłaj przez** określa, jak wysyła:
 
 | Wysyłaj przez | Jak wysyła | Czego potrzebuje Microsoft 365 |
 |---|---|---|
@@ -39,13 +38,10 @@ Oba sposoby zaczynają się od rejestracji aplikacji w centrum administracyjnym 
 
 1. **App registrations > New registration**, single tenant. Zanotuj jej **Application (client) ID** i **Directory (tenant) ID**.
 2. **Certificates & secrets**: nowy client secret (skopiuj jego *Value*, nie ID) albo certyfikat, zobacz [Certyfikat zamiast sekretu](#a-certificate-instead-of-a-secret).
-3. W AnsibleForms, w **Połączenia > Poświadczenia**, poświadczenie typu **Microsoft Entra ID** z **Tenant ID** i **Client ID**
-   oraz **Logowanie za pomocą** ustawionym na **Sekret** (wtedy wartość sekretu jako **Client secret**) lub **Certyfikat**.
+3. W AnsibleForms, w **Połączenia > Poświadczenia**, poświadczenie typu **Microsoft Entra ID** z **Tenant ID** i **Client ID** oraz **Logowanie za pomocą** ustawionym na **Sekret** (wtedy wartość sekretu jako **Client secret**) lub **Certyfikat**.
 4. W kanale pocztowym wybierz to poświadczenie i **Wysyłaj przez**.
 
-Token jest przechowywany do pięciu minut przed wygaśnięciem; zmieniony sekret lub certyfikat dostaje nowy. Chmura krajowa ustawia
-[`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) dla tokenu i
-[`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) dla Graph.
+Token jest przechowywany do pięciu minut przed wygaśnięciem; zmieniony sekret lub certyfikat dostaje nowy. Chmura krajowa ustawia [`ENTRA_AUTHORITY_URI`](../customization/security.html#env_ENTRA_AUTHORITY_URI) dla tokenu i [`ENTRA_GRAPH_URI`](../customization/security.html#env_ENTRA_GRAPH_URI) dla Graph.
 
 ---
 
@@ -54,8 +50,7 @@ Token jest przechowywany do pięciu minut przed wygaśnięciem; zmieniony sekret
 Graph wysyła z uprawnieniem aplikacji `Mail.Send`, które pozwala aplikacji wysyłać jako dowolna skrzynka, chyba że Exchange to ogranicza:
 
 1. **API permissions > Add a permission > Microsoft Graph > Application permissions > Mail.Send**, potem **Grant admin consent**.
-2. Aby ograniczyć aplikację do skrzynki nadawcy, nadaj jej to uprawnienie zamiast tego przez Exchange RBAC for Applications: usuń
-   `Mail.Send` z rejestracji aplikacji i w Exchange Online PowerShell wykonaj:
+2. Aby ograniczyć aplikację do skrzynki nadawcy, nadaj jej to uprawnienie zamiast tego przez Exchange RBAC for Applications: usuń `Mail.Send` z rejestracji aplikacji i w Exchange Online PowerShell wykonaj:
 
 ```powershell
 # the ObjectId is the one of the Enterprise application (service principal), not of the app registration
@@ -72,8 +67,7 @@ Test-ServicePrincipalAuthorization -Identity <client-id> -Resource noreply@conto
 
 SMTP z OAuth2 wymaga uprawnienia Exchange, aplikacji zarejestrowanej w Exchange i SMTP AUTH włączonego dla skrzynki nadawcy:
 
-1. W rejestracji aplikacji **API permissions > Add a permission > APIs my organization uses > Office 365 Exchange Online >
-   Application permissions > SMTP.SendAsApp**, potem **Grant admin consent**: SMTP nie potrzebuje żadnego uprawnienia Graph.
+1. W rejestracji aplikacji **API permissions > Add a permission > APIs my organization uses > Office 365 Exchange Online > Application permissions > SMTP.SendAsApp**, potem **Grant admin consent**: SMTP nie potrzebuje żadnego uprawnienia Graph.
 2. W Exchange Online PowerShell zarejestruj aplikację w Exchange, daj jej dostęp do skrzynki i włącz SMTP AUTH dla tej skrzynki:
 
 ```powershell
@@ -95,12 +89,9 @@ Poświadczenie Entra ID może logować się certyfikatem zamiast client secret, 
    ```
 
 2. Prześlij certyfikat (`ansibleforms-mail.pem`) do rejestracji aplikacji, w **Certificates & secrets > Certificates**.
-3. W poświadczeniu ustaw **Logowanie za pomocą** na **Certyfikat** i wklej **Certyfikat** oraz jego klucz prywatny, **Klucz klienta**
-   (PEM, RSA, bez hasła). Oba są sprawdzane przy **Zapisz**; klucz jest przechowywany zaszyfrowany i nigdy więcej nie jest pokazywany.
+3. W poświadczeniu ustaw **Logowanie za pomocą** na **Certyfikat** i wklej **Certyfikat** oraz jego klucz prywatny, **Klucz klienta** (PEM, RSA, bez hasła). Oba są sprawdzane przy **Zapisz**; klucz jest przechowywany zaszyfrowany i nigdy więcej nie jest pokazywany.
 
-Logowanie SSO zawsze używa client secret: gdy wybrano **Certyfikat**, poświadczenie pokazuje do tego opcjonalny **Client secret**, więc
-jedno poświadczenie może służyć i do logowania, i do poczty. W [config seed](../seed/) poświadczenie `entraid` przechowuje certyfikat w
-`client_cert`, a jego klucz w `client_key`, a kanał pocztowy przyjmuje `send_through: graph` lub `send_through: smtp`.
+Logowanie SSO zawsze używa client secret: gdy wybrano **Certyfikat**, poświadczenie pokazuje do tego opcjonalny **Client secret**, więc jedno poświadczenie może służyć i do logowania, i do poczty. W [config seed](../seed/) poświadczenie `entraid` przechowuje certyfikat w `client_cert`, a jego klucz w `client_key`, a kanał pocztowy przyjmuje `send_through: graph` lub `send_through: smtp`.
 
 ---
 

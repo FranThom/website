@@ -3,13 +3,13 @@ layout: default
 title: Docker
 parent: Installazione
 nav_order: 3
-translated_from: d178cc481311c66fba52c62ac7bf5841b5f83316
+translated_from: eea3057f4f07c8768faf7d07b1f41c4a776c8b2e
 ---
 
 # Docker
 {: .no_toc }
 
-Esegui le immagini dell'app e dell'RTE di AnsibleForms con Docker o Podman, accanto a un tuo server MySQL
+L'app e il suo runner su Docker o Podman, con un tuo MySQL
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,7 +17,7 @@ Esegui le immagini dell'app e dell'RTE di AnsibleForms con Docker o Podman, acca
 
 ---
 
-Puoi eseguire AnsibleForms con Docker o Podman come due container, l'app e l'RTE che esegue i playbook, collegati a un database MySQL.
+Puoi eseguire AnsibleForms con Docker o Podman come due container, l'app e il [runner](../rte/runner/) che avvia un container per ogni job, collegati a un database MySQL.
 
 ---
 
@@ -77,34 +77,27 @@ sudo mysql_secure_installation
 </div>
 </div>
 
-AnsibleForms si connette al database tramite la rete, come `DB_USER` con `DB_PASSWORD`. Dagli un utente tutto suo, con diritti solo
-sullo schema `AnsibleForms`, non root:
+AnsibleForms si connette al database tramite la rete, come `DB_USER` con `DB_PASSWORD`. Dagli un utente tutto suo, con diritti solo sullo schema `AnsibleForms`, non root:
 
 ```sql
 CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-È tutto ciò che serve ad AnsibleForms: con questo crea e aggiorna il suo schema e fa i suoi backup. La pagina **Stato** e il log
-avvisano quando l'utente ha diritti su tutti i database. Su Ubuntu e Debian il server ascolta solo su localhost: imposta `bind-address` nella sua
-configurazione in modo che i container possano raggiungerlo.
+È tutto ciò che serve ad AnsibleForms: con questo crea e aggiorna il suo schema e fa i suoi backup. La pagina **Stato** e il log avvisano quando l'utente ha diritti su tutti i database. Su Ubuntu e Debian il server ascolta solo su localhost: imposta `bind-address` nella sua configurazione in modo che i container possano raggiungerlo.
 
 ---
 
 ## Prepara le cartelle
 
-AnsibleForms 7 gira in due container: l'app, e l'RTE (ambiente di runtime) che esegue i playbook. Entrambi montano una cartella per
-il tuo `config.yaml`, moduli, playbook, log e certificati, e una cartella per la chiave SSH. Le immagini girano come utente `node` (uid 1000),
-quindi assegna a quell'utente entrambe le cartelle:
+AnsibleForms 7 gira in due container: l'app, e il [Runner](../rte/runner/) che esegue ogni job in un container proprio. Entrambi montano una cartella per la tua configurazione, moduli, playbook, log e certificati, e una cartella per la chiave SSH. Le immagini girano come utente `node` (uid 1000), quindi assegna a quell'utente entrambe le cartelle:
 
 ```bash
 sudo mkdir -p /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh
 sudo chown -R 1000:1000 /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh
 ```
 
-Metti le impostazioni dell'app in un file di ambiente: la connessione al database,
-[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET) prima di salvare qualsiasi credenziale, il token che l'app e
-l'RTE condividono ([`RTE_TOKEN`](../customization/server.html#env_RTE_TOKEN), almeno 16 caratteri) e il config seed che dichiara l'RTE:
+Metti le impostazioni dell'app in un file di ambiente: la connessione al database, [`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET) prima di salvare qualsiasi credenziale, il token che l'app e il runner condividono ([`RTE_TOKEN`](../customization/server.html#env_RTE_TOKEN), almeno 16 caratteri) e il config seed che dichiara il runner:
 
 ```bash
 sudo tee /srv/apps/ansibleforms/ansibleforms.env > /dev/null <<'END'
@@ -119,8 +112,7 @@ END
 sudo chmod 600 /srv/apps/ansibleforms/ansibleforms.env
 ```
 
-L'RTE riceve un file tutto suo, senza le impostazioni del database: dalla 7.3.0 l'app lo contatta e tiene aperto un WebSocket
-(`RTE_MODE=inbound`, vedi [Modalità](../rte/modes.html)), ed esegue i playbook dalle stesse cartelle (`RTE_FILES=local`):
+Il runner riceve un file tutto suo, senza le impostazioni del database. L'app lo contatta e tiene aperto un WebSocket (`RTE_MODE=inbound`, vedi [Modalità](../rte/modes.html)), e i job prendono i loro playbook dalle stesse cartelle (`RTE_FILES=local`). Ogni job gira in un container di [`ansibleforms-rte-full`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms-rte-full) (`RTE_IMAGE`), che riceve anche la chiave SSH (`RTE_JOB_MOUNTS`, vedi [Le impostazioni del runner](../rte/runner/settings.html#the-jobs)):
 
 ```bash
 sudo tee /srv/apps/ansibleforms/rte.env > /dev/null <<'END'
@@ -129,12 +121,13 @@ RTE_TOKEN=<the same token>
 RTE_FILES=local
 PORT=8000
 HTTPS=0
+RTE_IMAGE=ghcr.io/ansibleforms/ansibleforms-rte-full:7
+RTE_JOB_MOUNTS=/home/node/.ssh:/home/node/.ssh:rw
 END
 sudo chmod 600 /srv/apps/ansibleforms/rte.env
 ```
 
-Il [config seed](../seed/) dichiara una credenziale RTE con l'indirizzo dell'RTE e il suo token, e il runner predefinito `rte` che accede
-con essa:
+Il [config seed](../seed/) dichiara una credenziale AnsibleForms con l'indirizzo del runner e il suo token, e il runner predefinito `rte` che accede con essa:
 
 ```bash
 sudo tee /srv/apps/ansibleforms/persistent/seed.yaml > /dev/null <<'END'
@@ -160,13 +153,7 @@ sudo chown 1000:1000 /srv/apps/ansibleforms/persistent/seed.yaml
 
 ## Avvia i container
 
-Esegui le immagini pubblicate sul GitHub Container Registry (vedi [Tag delle immagini](./#image-tags)):
-[`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) per l'app e
-[`ghcr.io/ansibleforms/ansibleforms-rte-full`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms-rte-full) per l'RTE.
-
-Il seed aggiunge l'RTE in **Connessioni > Runner** come runner `rte`, quello predefinito, così i moduli playbook vengono eseguiti su di esso senza altra
-configurazione. L'app crea lo schema al primo avvio, e contatta l'RTE quando entrambi sono in esecuzione (un `config.yaml` di esempio si trova nel
-[progetto docker-compose](https://github.com/ansibleforms/docker/blob/main/data/config.yaml)):
+Esegui le immagini pubblicate sul GitHub Container Registry (vedi [Tag delle immagini](./#image-tags)): [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) per l'app e [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) per il runner. Il seed aggiunge il runner in **Connessioni > Runner** come `rte`, quello predefinito, così i moduli playbook vengono eseguiti su di esso senza altra configurazione. Il runner avvia il container di ogni job tramite il socket del motore, quindi monta quel socket ed entra nel suo gruppo. L'app crea lo schema al primo avvio, e contatta il runner quando entrambi sono in esecuzione:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">
@@ -184,26 +171,27 @@ docker run -d --name ansibleforms --network ansibleforms -p 8000:8000 --restart 
   -v /srv/apps/ansibleforms/ssh:/home/node/.ssh \
   ghcr.io/ansibleforms/ansibleforms:7
 
-docker run -d --name rte --network ansibleforms --restart unless-stopped --stop-timeout 30 \
+docker run -d --name rte --network ansibleforms --restart unless-stopped \
   --env-file /srv/apps/ansibleforms/rte.env \
   -v /srv/apps/ansibleforms/persistent:/app/dist/persistent \
   -v /srv/apps/ansibleforms/ssh:/home/node/.ssh \
-  ghcr.io/ansibleforms/ansibleforms-rte-full:7
+  -v /var/run/docker.sock:/var/run/docker.sock --group-add "$(stat -c %g /var/run/docker.sock)" \
+  ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
 Una volta avviati, entrambi i container compaiono nell'elenco:
 
 ```bash
 docker ps
-CONTAINER ID   IMAGE                                          COMMAND                  CREATED          STATUS                    PORTS                    NAMES
-5c0e2a91d7f4   ghcr.io/ansibleforms/ansibleforms-rte-full:7   "/usr/bin/tini -- no…"   10 seconds ago   Up 9 seconds (healthy)                             rte
-d91f7b05b67e   ghcr.io/ansibleforms/ansibleforms:7            "/usr/bin/tini -- no…"   2 minutes ago    Up 2 minutes (healthy)    0.0.0.0:8000->8000/tcp   ansibleforms
+CONTAINER ID   IMAGE                                            COMMAND                  CREATED          STATUS                    PORTS                    NAMES
+5c0e2a91d7f4   ghcr.io/ansibleforms/ansibleforms-rte-runner:7   "/sbin/tini -- ansib…"   10 seconds ago   Up 9 seconds (healthy)                             rte
+d91f7b05b67e   ghcr.io/ansibleforms/ansibleforms:7              "/usr/bin/tini -- no…"   2 minutes ago    Up 2 minutes (healthy)    0.0.0.0:8000->8000/tcp   ansibleforms
 ```
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="podman" markdown="1" hidden>
 
-Podman accetta le stesse opzioni e non richiede un servizio:
+Podman accetta le stesse opzioni e non richiede un servizio, ma il runner ha bisogno del suo socket API (`sudo systemctl enable --now podman.socket`) e di `RTE_ENGINE=podman`:
 
 ```bash
 podman network create ansibleforms
@@ -214,11 +202,12 @@ podman run -d --name ansibleforms --network ansibleforms -p 8000:8000 --restart 
   -v /srv/apps/ansibleforms/ssh:/home/node/.ssh \
   ghcr.io/ansibleforms/ansibleforms:7
 
-podman run -d --name rte --network ansibleforms --restart unless-stopped --stop-timeout 30 \
-  --env-file /srv/apps/ansibleforms/rte.env \
+podman run -d --name rte --network ansibleforms --restart unless-stopped \
+  --env-file /srv/apps/ansibleforms/rte.env -e RTE_ENGINE=podman \
   -v /srv/apps/ansibleforms/persistent:/app/dist/persistent \
   -v /srv/apps/ansibleforms/ssh:/home/node/.ssh \
-  ghcr.io/ansibleforms/ansibleforms-rte-full:7
+  -v /run/podman/podman.sock:/run/podman/podman.sock --group-add "$(stat -c %g /run/podman/podman.sock)" \
+  ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
 Una volta avviati, entrambi i container compaiono nell'elenco:
@@ -227,12 +216,14 @@ Una volta avviati, entrambi i container compaiono nell'elenco:
 podman ps
 ```
 
+Con Podman rootless, monta invece `$XDG_RUNTIME_DIR/podman/podman.sock` su `/run/podman/podman.sock`, e sostituisci `--group-add` con `--user 0`: in un container rootless, root è l'utente che esegue Podman.
+
 </div>
 </div>
 
-L'app ascolta sulla porta `8000`, in HTTP a meno che tu non imposti `HTTPS=1`. L'RTE non è pubblicato sull'host: solo l'app lo contatta, dentro
-la rete. `--stop-timeout 30` dà all'RTE il tempo di lasciar terminare i playbook in esecuzione durante uno stop (vedi
-[Eseguire un RTE](../rte/run.html) per le impostazioni dell'RTE e per creare un tuo RTE).
+L'app ascolta sulla porta `8000`, in HTTP a meno che tu non imposti `HTTPS=1`. Il runner non è pubblicato sull'host: solo l'app lo contatta, dentro la rete. Il container di un job prosegue durante un riavvio del runner, che riprende a leggere da dove si era fermato.
+
+Il socket del motore dà al runner tutti i diritti di quel motore sull'host: dedica quel server ad AnsibleForms. Vedi [Il runner su Docker e Podman](../rte/runner/docker.html) per saperne di più. Se i tuoi playbook hanno bisogno di altre collection o librerie Python, costruisci un'immagine tua e indicala come `RTE_IMAGE` (vedi [Costruire il tuo RTE](../rte/images.html#build-your-own-rte)).
 
 ---
 
@@ -242,8 +233,7 @@ Una volta avviati i container, apri AnsibleForms in un browser:
 
 * Apri `http://your_ip:8000` (o HTTPS, se hai impostato `HTTPS=1`)
 * Accedi come `admin` / `AnsibleForms!123` (o con la password che hai impostato con `ADMIN_PASSWORD`), e scegli una nuova password
-* Controlla in **Connessioni > Runner** che l'RTE sia elencato come `rte`, il runner predefinito, e che la sua pagina mostri la sua
-  **Connessione** come **Connesso**
+* Controlla in **Connessioni > Runner** che il runner sia elencato come `rte`, il runner predefinito, e che la sua pagina mostri la sua **Connessione** come **Connesso**
 * Prossimi passi:
   * Crea moduli aggiungendo file YAML alla cartella `forms` o usando il designer integrato
   * Aggiungi i tuoi playbook alla cartella `playbooks` della cartella persistente montata

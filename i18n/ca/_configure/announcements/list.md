@@ -3,7 +3,7 @@ layout: default
 title: Llista
 parent: Anuncis
 nav_order: 2
-translated_from: 3bbe4ccb28f9305a450ac85b7d99531ce28a84cd
+translated_from: 89cfd4a6ebb4c097c780cafef243ff855cebe8f1
 ---
 
 # Llista
@@ -40,5 +40,4 @@ Quan passa la seva data de final, l'anunci se suprimeix: la llista només conser
 
 Des de la 7.3.0, cada anunci s'obre a la seva pròpia pàgina, a `/settings/announcements/<id>`, amb una pestanya, **Detalls**.
 
-Conté el missatge, el tipus, les dates d'inici i de final i l'interruptor **Activat**, que es desa a l'instant; els altres camps es desen
-amb **Desa**, i **Suprimeix** elimina l'anunci. El títol de la pàgina l'anomena pels primers caràcters del seu missatge.
+Conté el missatge, el tipus, les dates d'inici i de final i l'interruptor **Activat**, que es desa a l'instant; els altres camps es desen amb **Desa**, i **Suprimeix** elimina l'anunci. El títol de la pàgina l'anomena pels primers caràcters del seu missatge.

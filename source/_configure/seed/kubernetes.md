@@ -74,16 +74,8 @@ spec:
 ```
 
 {: .note }
-> **One pod, with `AF_ROLE` unset.** This pod runs the web app and the worker in one process. The schedules, the nightly
-> backup and the other background work run only in the process that holds the worker lock in the database, the designer
-> lock is a database table, and the playbooks run on an RTE, not in this pod. Keep `replicas: 1` with the `Recreate`
-> strategy all the same: on an upgrade the new pod waits for the worker to patch the schema, and the old pod holds the
-> worker lock until it stops. To run several web nodes, split them into `AF_ROLE=app` nodes and a worker, as
-> [Scaling](../production/scaling.html) describes.
+> **One pod, with `AF_ROLE` unset.** This pod runs the web app and the worker in one process. The schedules, the nightly backup and the other background work run only in the process that holds the worker lock in the database, the designer lock is a database table, and the playbooks run on a [runner](../rte/runner/), not in this pod. Keep `replicas: 1` with the `Recreate` strategy all the same: on an upgrade the new pod waits for the worker to patch the schema, and the old pod holds the worker lock until it stops. To run several web nodes, split them into `AF_ROLE=controller` nodes and a worker, as [Scaling](../production/scaling.html) describes.
 
-`ENCRYPTION_SECRET` must be set before any credential is entered. Once credentials come
-from the seed, the database is effectively a cache, so rotating it means re-applying the
-seed rather than re-entering everything by hand.
+`ENCRYPTION_SECRET` must be set before any credential is entered. Once credentials come from the seed, the database is effectively a cache, so rotating it means re-applying the seed rather than re-entering everything by hand.
 
-The two probes need no login. Under a [`BASE_URL`](../customization/server.html#env_BASE_URL) their paths start with it, and
-[Monitoring](../production/monitoring.html) describes what each one checks.
+The two probes need no login. Under a [`BASE_URL`](../customization/server.html#env_BASE_URL) their paths start with it, and [Monitoring](../production/monitoring.html) describes what each one checks.

@@ -3,7 +3,7 @@ layout: default
 title: Jobs
 parent: REST API
 nav_order: 2
-translated_from: 9cede3c969abf97d2101b9ca1097103bfb17a434
+translated_from: b7a6dc8d6a58968b9bef710a1c005dd1e03e97f2
 ---
 
 # Jobs
@@ -51,8 +51,7 @@ Het antwoord bevat het ID van de nieuwe job:
 { "id": 42 }
 ```
 
-Om de job in verbose-modus te draaien, voeg je `"__verbose__": true` toe aan de extravars. Daarvoor is de rol-optie `allowVerboseMode` nodig,
-anders antwoordt de start `403`.
+Om de job in verbose-modus te draaien, voeg je `"__verbose__": true` toe aan de extravars. Daarvoor is de rol-optie `allowVerboseMode` nodig, anders antwoordt de start `403`.
 
 ---
 
@@ -72,8 +71,7 @@ Het antwoord beschrijft de opgeslagen upload:
   "destination": "<UPLOAD_PATH>", "filename": "3f9c...", "path": "<UPLOAD_PATH>/3f9c...", "size": 1048576 }
 ```
 
-Geef het ongewijzigd mee in de `files` van de start, onder de naam van het bestandsveld: `"files": { "firmware": { ... } }`. De server
-controleert het tegen zijn eigen schijf (zie [Bestandsuploads](../launch-validation/file-uploads.html)).
+Geef het ongewijzigd mee in de `files` van de start, onder de naam van het bestandsveld: `"files": { "firmware": { ... } }`. De server controleert het tegen zijn eigen schijf (zie [Bestandsuploads](../launch-validation/file-uploads.html)).
 
 ---
 
@@ -85,8 +83,7 @@ Lees de job via zijn ID:
 curl https://af.example.com/api/v2/job/42 -H "Authorization: Bearer <token>"
 ```
 
-De job bevat zijn `status`, zijn `extravars` (ook als `payload`, hetzelfde object), zijn `subjobs` en zijn `output`. De
-uitvoer is HTML met de kleuren van de jobpagina; voeg `?text=true` toe voor platte tekst, wat beter past bij een script of een log:
+De job bevat zijn `status`, zijn `extravars` (ook als `payload`, hetzelfde object), zijn `subjobs` en zijn `output`. De uitvoer is HTML met de kleuren van de jobpagina; voeg `?text=true` toe voor platte tekst, wat beter past bij een script of een log:
 
 ```bash
 curl "https://af.example.com/api/v2/job/42?text=true" -H "Authorization: Bearer <token>"
@@ -136,9 +133,7 @@ Een record van de jobslijst bevat ook `paused_at`, `paused_seconds` en `ran_befo
 curl "https://af.example.com/api/v2/job?records=20&user=automation" -H "Authorization: Bearer <token>"
 ```
 
-Een gebruiker ziet zijn eigen jobs en de jobs die wachten op een goedkeuring die een van zijn rollen mag geven. Een beheerder, of een rol met de
-optie `showAllJobLogs` of `manageAllJobs`, ziet elke job. Een record bevat de samenvatting van de job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lees
-de job zelf voor de extravars en de uitvoer.
+Een gebruiker ziet zijn eigen jobs en de jobs die wachten op een goedkeuring die een van zijn rollen mag geven. Een beheerder, of een rol met de optie `showAllJobLogs` of `manageAllJobs`, ziet elke job. Een record bevat de samenvatting van de job (`id`, `form`, `status`, `start`, `end`, `user`, `runner`, ...); lees de job zelf voor de extravars en de uitvoer.
 
 `GET /api/v2/job/approvals` antwoordt met een getal: hoeveel jobs wachten op een goedkeuring die de gebruiker mag geven.
 
@@ -151,7 +146,7 @@ Deze endpoints lezen meer van één job:
 | Aanroep | Wat hij teruggeeft |
 |---|---|
 | `GET /api/v2/job/{id}/rawformdata` | De veldwaarden waarmee de job is gestart, zoals het formulier ze bijhield. Dezelfde rechten als bij opnieuw starten gelden: je eigen job (of elke job voor een beheerder of een rol met `manageAllJobs`), een formulier dat opnieuw starten toestaat, en de rol-optie `allowJobRelaunch`. |
-| `GET /api/v2/job/{id}/events` | De gestructureerde events van een playbookjob (vanaf 7.3.0, voor een playbook op een RTE van 7.3.0 of later): elke play, taak, hostresultaat en de recap, met hun `order`, `type`, `play`, `task`, `host`, `duration` en `time` |
+| `GET /api/v2/job/{id}/events` | De gestructureerde events van een playbookjob (vanaf 7.3.0, voor een playbook op een AnsibleForms-runner van 7.3.0 of later): elke play, taak, hostresultaat en de recap, met hun `order`, `type`, `play`, `task`, `host`, `duration` en `time` |
 | `GET /api/v2/job/{id}/events/{order}` | Een van die events met zijn volledige `result`, zoals het venster **Resultaat van de taak** het toont; `400` als `order` geen geheel getal is, `404` als de job zo'n event niet heeft |
 | `GET /api/v2/job/{id}/node/{nodeId}` | Eén node van een workflowjob: `{ "node", "job", "extravars", "artifacts" }`, waarbij `job` het ID is van de eigen job van de node, of `null` als de node niet is uitgevoerd. |
 | `GET /api/v2/job/{id}/relaunch-options` | Vanaf 7.7.0, wat een herstart naast de volledige kan zijn: `{ "failedHosts", "fromFailedNode" }` (zie hieronder); `403` voor een gebruiker die de job niet mag herstarten |
@@ -179,8 +174,7 @@ Afbreken, goedkeuren, afwijzen en verwijderen antwoorden met een bericht, en opn
 { "message": "Job has been relaunched with job id 43", "id": 43 }
 ```
 
-Voeg `?verbose=true` toe aan het opnieuw starten om de nieuwe job in verbose-modus te draaien, met de rol-optie `allowVerboseMode`. Een job die
-in de verkeerde toestand is voor de actie, bijvoorbeeld bij het afbreken van een job die al is geëindigd, antwoordt `409`.
+Voeg `?verbose=true` toe aan het opnieuw starten om de nieuwe job in verbose-modus te draaien, met de rol-optie `allowVerboseMode`. Een job die in de verkeerde toestand is voor de actie, bijvoorbeeld bij het afbreken van een job die al is geëindigd, antwoordt `409`.
 
 ### Een deel van een job herstarten
 
@@ -197,8 +191,7 @@ Elke flag werkt met of zonder `values`. Een herstart op de mislukte hosts antwoo
 { "message": "Job 44 re-runs the 2 failed host(s)", "id": 44, "failedHosts": ["web07", "web19"] }
 ```
 
-Een job zonder mislukte hosts om te herstarten, of een die niet vanaf zijn mislukte node kan worden herstart, antwoordt `400` met de reden. Beide flags
-samen antwoorden ook `400`.
+Een job zonder mislukte hosts om te herstarten, of een die niet vanaf zijn mislukte node kan worden herstart, antwoordt `400` met de reden. Beide flags samen antwoorden ook `400`.
 
 Om vooraf te weten welke flag een job aanneemt, antwoordt `GET /api/v2/job/{id}/relaunch-options` zoals de pagina van de job het leest:
 
@@ -206,9 +199,7 @@ Om vooraf te weten welke flag een job aanneemt, antwoordt `GET /api/v2/job/{id}/
 { "failedHosts": ["web07", "web19"], "fromFailedNode": false }
 ```
 
-`failedHosts` is `null` als de job geen herstart op zijn mislukte hosts biedt, ook als hij op elke host mislukte, en `fromFailedNode` is `true` voor
-een mislukte workflowjob die opnieuw kan draaien vanaf zijn mislukte node. `GET /api/v2/job/{id}` bevat hetzelfde antwoord als `relaunchOptions` voor
-een geëindigde job, `null` voor een gebruiker die hem niet mag herstarten.
+`failedHosts` is `null` als de job geen herstart op zijn mislukte hosts biedt, ook als hij op elke host mislukte, en `fromFailedNode` is `true` voor een mislukte workflowjob die opnieuw kan draaien vanaf zijn mislukte node. `GET /api/v2/job/{id}` bevat hetzelfde antwoord als `relaunchOptions` voor een geëindigde job, `null` voor een gebruiker die hem niet mag herstarten.
 
 ### Pauzeren en hervatten
 
@@ -219,8 +210,7 @@ curl -X POST https://af.example.com/api/v2/job/42/pause -H "Authorization: Beare
 curl -X POST https://af.example.com/api/v2/job/42/resume -H "Authorization: Bearer <token>"
 ```
 
-Een pauze antwoordt zodra ze is gevraagd: de job maakt zijn taak (een playbook) of zijn lopende knooppunten (een workflow) af, daarna
-is zijn `status` `paused`. Een hervatting die eerder komt, trekt de pauze in, en het antwoord meldt dat met `withdrawn`:
+Een pauze antwoordt zodra ze is gevraagd: de job maakt zijn taak (een playbook) of zijn lopende knooppunten (een workflow) af, daarna is zijn `status` `paused`. Een hervatting die eerder komt, trekt de pauze in, en het antwoord meldt dat met `withdrawn`:
 
 ```json
 { "message": "Pause taken back: the job runs on", "id": 42, "withdrawn": true }
@@ -237,5 +227,4 @@ Ze weigeren met deze antwoorden:
 | `409` bij een pauze | De job kan niet pauzeren, draait niet, of er is al een pauze of afbreking gevraagd |
 | `409` bij een hervatting | De job is niet gepauzeerd, of kan niet verder: het bericht zegt waarom, en alleen afbreken blijft over |
 
-Alleen een playbook op een AnsibleForms-runner en een eigen workflowjob kunnen pauzeren. Een job van AWX, AAP, Ascender, Semaphore, Rundeck
-of Jenkins, een multistep en een workflow binnen een andere antwoorden `409`: breek ze in plaats daarvan af.
+Alleen een playbook op een AnsibleForms-runner en een eigen workflowjob kunnen pauzeren. Een job van AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins, een multistep en een workflow binnen een andere antwoorden `409`: breek ze in plaats daarvan af.

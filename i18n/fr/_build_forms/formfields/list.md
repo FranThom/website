@@ -3,7 +3,7 @@ layout: default
 title: List
 parent: Champs de formulaire
 nav_order: 13
-translated_from: c0b80c51afc1dcf1c4c5646e304f881cc43f7d1d
+translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
 ---
 
 # Champ List
@@ -244,9 +244,7 @@ Depuis la 7.6.0, une liste nomme avec `readonlyColumns` les champs du sous-formu
     - city
 ```
 
-La modification d'une ligne existante affiche ces champs avec un cadenas, désactivés, et la ligne garde leurs valeurs ; une nouvelle ligne les
-remplit comme n'importe quel autre champ, et la validation s'applique toujours. La propriété se trouve sur la liste, pas sur le sous-formulaire :
-un même sous-formulaire peut ainsi être en lecture seule dans une liste et modifiable dans une autre. Elle remplace le `readonlyColumns` de l'ancien champ `table`.
+La modification d'une ligne existante affiche ces champs avec un cadenas, désactivés, et la ligne garde leurs valeurs ; une nouvelle ligne les remplit comme n'importe quel autre champ, et la validation s'applique toujours. La propriété se trouve sur la liste, pas sur le sous-formulaire : un même sous-formulaire peut ainsi être en lecture seule dans une liste et modifiable dans une autre. Elle remplace le `readonlyColumns` de l'ancien champ `table`.
 
 ### Pré-remplir les lignes
 
@@ -304,8 +302,7 @@ Des lignes chargées depuis une requête de base de données :
   query: SELECT hostname, role FROM servers WHERE active = 1
 ```
 
-`dbConfig` nomme une [base de données](../databases.html) de **Connexions > Bases de données** (depuis la 7.5.0), ou sinon un identifiant de type base de données,
-comme avant (voir [Les bases de données dans les formulaires](../databases/in-forms.html)).
+`dbConfig` nomme une [base de données](../databases.html) de **Connexions > Bases de données** (depuis la 7.5.0), ou sinon un identifiant de type base de données, comme avant (voir [Les bases de données dans les formulaires](../databases/in-forms.html)).
 
 #### Depuis une expression locale (`runLocal`)
 

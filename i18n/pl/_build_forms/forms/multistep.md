@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Formularze wieloetapowe
-parent: Formularze
+parent: "Typy formularzy"
 nav_order: 5
-translated_from: b509f2f7365a2066cabfe1061fdb48c12c33ccbd
+translated_from: 112c94b8f4bf462b83dd569eecde2bce47b81608
 ---
 
 # Formularze wieloetapowe
@@ -15,8 +15,7 @@ Uruchamianie kilku playbooków lub szablonów po kolei z jednego formularza
 ---
 
 {: .warning }
-> `multistep` jest przestarzały od wersji 7 i zostanie usunięty w wersji 8: zamiast niego używaj [workflow](workflow.html). Workflow robi wszystko,
-> co multistep, a do tego ma warunki, własne wartości dla każdego węzła, węzły zatwierdzenia i gałęzie działające równolegle.
+> `multistep` jest przestarzały od wersji 7 i zostanie usunięty w wersji 8: zamiast niego używaj [workflow](workflow.html). Workflow robi wszystko, co multistep, a do tego ma warunki, własne wartości dla każdego węzła, węzły zatwierdzenia i gałęzie działające równolegle.
 
 {% assign help = site.data.help %}
 {% assign formsyaml = help | where: "link", "forms" | first %}

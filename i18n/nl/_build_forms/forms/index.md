@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Formulieren
+title: "Formuliertypen"
 nav_order: 3
 has_children: true
 has_toc: false
 permalink: /forms/
-translated_from: 71885f8772747576d2d338065109301ee3a94e75
+translated_from: ad9b243cf80182a71830b693270c28b1b6347d05
 ---
 
-# Formulieren
+# Formuliertypen
 {: .no_toc }
 
 Definieer de formulieren die je gebruikers invullen
@@ -18,9 +18,7 @@ Definieer de formulieren die je gebruikers invullen
 
 Voor formulierauteurs: hoe formulieren in YAML worden geschreven, waar ze vandaan worden geladen en de eigenschappen van elk formuliertype.
 
-Formulieren vormen de kern van AnsibleForms. Elk formulier is een webinterface die invoer van de gebruiker verzamelt en met die gegevens een
-Ansible-playbook uitvoert, een sjabloon van AWX, AAP of Ascender, een sjabloon van Semaphore, een job van Rundeck of Jenkins, of een
-[workflow](../workflows/).
+Formulieren vormen de kern van AnsibleForms. Elk formulier is een webinterface die invoer van de gebruiker verzamelt en met die gegevens een Ansible-playbook uitvoert, een sjabloon van AWX, AAP of Ascender, een sjabloon van Semaphore, een job van Rundeck of Jenkins, of een [workflow](../workflows/).
 
 Formulieren worden gedefinieerd in YAML-bestanden in de formulierenmap. Elk YAML-bestand bevat één formulier of een lijst met formulieren, en je kunt submappen gebruiken om ze te ordenen.
 
@@ -42,11 +40,9 @@ AnsibleForms laadt formulieren vanaf de volgende locaties:
    - Formulieren uit alle ingeschakelde repositories worden automatisch samengevoegd.
    - In elke repository wordt eerst gezocht naar een submap `forms/`.
    - Bestaat er geen submap `forms/`, dan wordt de root van de repository gebruikt.
-   - Formulieren die in de ontwerper zijn gemaakt en nog niet zijn gepusht, worden bewaard in een stagingmap
-     ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) en samen met de andere geladen.
+   - Formulieren die in de ontwerper zijn gemaakt en nog niet zijn gepusht, worden bewaard in een stagingmap ([`FORMS_STAGING_PATH`](../customization/paths.html#env_FORMS_STAGING_PATH)) en samen met de andere geladen.
 
-2. **UIT DE LOKALE MAP** : de lokale map `forms/`
-   ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), wanneer bij geen enkele repository "Gebruiken voor formulieren?" aanstaat
+2. **UIT DE LOKALE MAP** : de lokale map `forms/` ([`FORMS_FOLDER_PATH`](../customization/paths.html#env_FORMS_FOLDER_PATH)), wanneer bij geen enkele repository "Gebruiken voor formulieren?" aanstaat
 
 {: .warning }
 > **Let op:** staat "Gebruiken voor formulieren?" bij meerdere repositories aan, dan worden al hun formulieren samengevoegd. Formuliernamen moeten over alle repositories heen uniek zijn om conflicten te voorkomen.
@@ -94,14 +90,11 @@ De Designer toont elke kopie, met haar bereik naast haar naam. Een kopie die nie
 
 ## Waar een formulier draait
 
-Het type van een formulier bepaalt op wat voor [runner](../runners.html) zijn job draait: een RTE voor `ansible`, een AWX-runner voor `awx`,
-`aap` en `ascender`, en een runner van het eigen type voor `semaphore`, `rundeck` en `jenkins`.
+Het type van een formulier bepaalt op wat voor [runner](../runners.html) zijn job draait: een AnsibleForms-runner voor `ansible`, een AWX-runner voor `awx`, `aap` en `ascender`, en een runner van het eigen type voor `semaphore`, `rundeck` en `jenkins`.
 
 - `runner: <name>` op het formulier kiest op naam een runner van dat type; zonder die sleutel draait de job op de standaardrunner van het type.
-- Een runner die onder **Verbindingen > Runners** is uitgeschakeld, laat de job mislukken, of het formulier hem nu noemt of hij de standaard is. De job
-  valt nooit terug op een andere runner.
-- Wanneer een van de rollen van de gebruiker `runners` opsomt in `config.yaml`, mag de job alleen draaien op een runner die zo'n rol opsomt; anders wordt hij
-  geweigerd. Rollen zonder die lijst beperken het niet, en een admin wordt nooit beperkt.
+- Een runner die onder **Verbindingen > Runners** is uitgeschakeld, laat de job mislukken, of het formulier hem nu noemt of hij de standaard is. De job valt nooit terug op een andere runner.
+- Wanneer een van de [rollen](../repositories/roles.html#role-fields) van de gebruiker `runners` opsomt, mag de job alleen draaien op een runner die zo'n rol opsomt; anders wordt hij geweigerd. Rollen zonder die lijst beperken het niet, en een admin wordt nooit beperkt.
 
 ---
 

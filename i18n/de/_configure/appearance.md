@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 8dacce30ad7f7530858b04514b1edbbf19ea73d2
+translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
 ---
 
 # Erscheinungsbild
@@ -19,12 +19,9 @@ Die Standardwerte, der Name, das Logo, das Browsersymbol, die Links der Kopfzeil
 
 ---
 
-Für Administratoren: Geben Sie der Instanz Ihr eigenes Aussehen, unter **Einstellungen > Erscheinungsbild**, mit der Rollenoption `showSettings`.
-Die Rollenoption `showAppearanceSettings` allein öffnet diese Seiten ebenfalls, Ankündigungen eingeschlossen, ohne die übrigen Einstellungen.
+Für Administratoren: Geben Sie der Instanz Ihr eigenes Aussehen, unter **Einstellungen > Erscheinungsbild**, mit der Rollenoption `showSettings`. Die Rollenoption `showAppearanceSettings` allein öffnet diese Seiten ebenfalls, Ankündigungen eingeschlossen, ohne die übrigen Einstellungen.
 
-Die Seiten dieser Gruppe sind **Standardwerte**, **Name**, **Logo**, **Symbol**, **Links**, **Labels** und **Ankündigungen**;
-Ankündigungen haben eine eigene Seite, [Ankündigungen](announcements.html). Ein gespeicherter Standardwert, Name, Link oder ein gespeichertes Label
-erscheint sofort in jedem geöffneten Browser.
+Die Seiten dieser Gruppe sind **Standardwerte**, **Name**, **Logo**, **Symbol**, **Links**, **Labels** und **Ankündigungen**; Ankündigungen haben eine eigene Seite, [Ankündigungen](announcements.html). Ein gespeicherter Standardwert, Name, Link oder ein gespeichertes Label erscheint sofort in jedem geöffneten Browser.
 
 ---
 

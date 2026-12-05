@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /upgrading/
-translated_from: 0312d064ef52498600338c2db720a4c928aed953
+translated_from: c1d6a3808c3505b06818cb3777840370f5e45811
 ---
 
 # 升级
@@ -34,9 +34,6 @@ translated_from: 0312d064ef52498600338c2db720a4c928aed953
 | [Kubernetes](kubernetes.html) | 刷新 chart 仓库，并使用您的 values 运行 `helm upgrade` |
 
 {: .note }
-> **先备份** 升级前请先进行备份（**设置 → 备份**）。数据库 schema 会在新版本首次启动时升级，
-> 因此一旦出现问题，备份就是您的回滚点。从 7.3.0 起，worker 在从旧版本升级之前也会自行创建一个
-> 以版本命名的备份，除非 [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) 为 `0`。
+> **先备份** 升级前请先进行备份（**设置 → 备份**）。数据库 schema 会在新版本首次启动时升级，因此一旦出现问题，备份就是您的回滚点。从 7.3.0 起，worker 在从旧版本升级之前也会自行创建一个以版本命名的备份，除非 [`UPGRADE_BACKUP`](../customization/retention.html#env_UPGRADE_BACKUP) 为 `0`。
 
-您获得的版本取决于所运行的镜像标签：`latest` 跟随最新的主版本，而 `7` 之类的标签
-则停留在该主版本上。所有标签都列在 [镜像标签](../installation/#image-tags) 中。
+您获得的版本取决于所运行的镜像标签：`latest` 跟随最新的主版本，而 `7` 之类的标签则停留在该主版本上。所有标签都列在 [镜像标签](../installation/#image-tags) 中。

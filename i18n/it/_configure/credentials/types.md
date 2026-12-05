@@ -3,7 +3,7 @@ layout: default
 title: Tipi di credenziale
 parent: Credenziali
 nav_order: 1
-translated_from: 89406619b4d2567c3fad977d05bffb7a9d615741
+translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
 ---
 
 # Tipi di credenziale
@@ -33,7 +33,7 @@ Il tipo dice a cosa serve una credenziale. Decide quali campi chiede la finestra
 | LDAP | I server di una directory, la porta, il TLS e i certificati, e il suo bind DN e la password | Una [directory LDAP](../authentication/ldap.html) |
 | Microsoft Entra ID | Una registrazione dell'app: il tenant ID, il client ID, il client secret o il certificato, e l'URI di reindirizzamento | Un [provider Entra ID](../authentication/entra-id.html); un canale mail che invia tramite [Microsoft 365](../notification-channels/microsoft-365.html) |
 | Open ID | Il client di un provider: l'issuer, il client ID, il client secret e l'URI di reindirizzamento | Un [provider OIDC](../authentication/oidc.html) |
-| RTE | Il token (`RTE_TOKEN`) e l'indirizzo di un RTE | Un [runner](../runners.html) RTE |
+| AnsibleForms | Il token (`RTE_TOKEN`) e l'indirizzo di un runner AnsibleForms | Un [runner](../runners.html) AnsibleForms |
 | AWX, AAP, Ascender | Il token o l'accesso, e l'indirizzo, di quella piattaforma | Un runner di quel tipo |
 | Semaphore, Rundeck | Il token API e l'indirizzo di quel prodotto | Un runner di quel tipo |
 | Jenkins | Un utente, il suo token API e l'indirizzo di un Jenkins | Un runner Jenkins |
@@ -41,14 +41,9 @@ Il tipo dice a cosa serve una credenziale. Decide quali campi chiede la finestra
 | Registro di container | Un utente e la sua password o token, senza indirizzo: lo conserva il registro. Dalla 7.9.0 | Un [registro](../registries.html), in cui un builder invia gli ambienti di esecuzione e da cui un runner li scarica |
 | Chiave di firma | Una chiave privata cosign e la sua password. Dalla 7.9.0 | Il `sign` di un ambiente di esecuzione, con cui un [builder](../rte/builder.html) firma la sua immagine |
 
-Una credenziale database può essere di tipo MySQL, MSSQL, PostgreSQL, Oracle o MongoDB. Dalla 7.5.0 viene scelta da un database di
-[Connessioni > Database](../databases.html), e l'aggiornamento alla 7.5.0 crea un database per ognuna, con lo stesso nome.
+Una credenziale database può essere di tipo MySQL, MSSQL, PostgreSQL, Oracle o MongoDB. Dalla 7.5.0 viene scelta da un database di [Connessioni > Database](../databases.html), e l'aggiornamento alla 7.5.0 crea un database per ognuna, con lo stesso nome.
 
-Nell'API e nel [config seed](../seed/), i tipi sono `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`,
-`ldap`, `entraid`, `oidc`, `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e dalla 7.9.0
-`registry` e `signing_key`. L'aggiornamento dalla 6
-assegna a ogni credenziale il tipo `userpass`, o `database` a una credenziale di database: un modulo la usa come nella 6. Cambiala in SSH per un
-accesso con cui si connette il playbook di un nodo di workflow, o in API per una API REST.
+Nell'API e nel [config seed](../seed/), i tipi sono `userpass`, `ssh`, `git`, `api`, `database`, `cyberark`, `smtp`, `ldap`, `entraid`, `oidc`, `rte` (AnsibleForms), `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault`, e dalla 7.9.0 `registry` e `signing_key`. L'aggiornamento dalla 6 assegna a ogni credenziale il tipo `userpass`, o `database` a una credenziale di database: un modulo la usa come nella 6. Cambiala in SSH per un accesso con cui si connette il playbook di un nodo di workflow, o in API per una API REST.
 
 ---
 
@@ -66,9 +61,7 @@ Dalla 7.6.0 il passaggio **Accesso** di questi tipi chiede prima come accede la 
 
 Una credenziale conserva solo ciò che richiede la sua scelta: una SSH non ha mai password e chiave insieme, l'altra si elimina. Con **Scrivi in una chiave** nel passaggio **Archivio**, solo le scelte con password: non **Chiave privata**, **Nessun accesso** né **Certificato**.
 
-Gli altri tipi accedono in un solo modo. Utente e password e API hanno l'interruttore **Aggiungi host e porta** dopo la password, vedi
-[Host e porta di un accesso](#host-and-port-of-a-login). La finestra chiama la password di bind LDAP **Password**, il token RTE **Token** e
-il tipo di database **Motore**.
+Gli altri tipi accedono in un solo modo. Utente e password e API hanno l'interruttore **Aggiungi host e porta** dopo la password, vedi [Host e porta di un accesso](#host-and-port-of-a-login). La finestra chiama la password di bind LDAP **Password**, il token del runner AnsibleForms **Token** e il tipo di database **Motore**.
 
 ---
 
@@ -84,20 +77,13 @@ Dalla 7.3.0 un accesso che funziona su un server porta con sé quel server, cos�
 | Un archivio di segreti | Il suo indirizzo e il TLS, e il suo token (`<store>-token`) o l'AppID e il certificato CyberArk (`<store>-appid`) |
 | Un canale mail | Il suo server, la porta e il TLS, nella sua credenziale `smtp`, o in una nuova chiamata `<channel>-smtp` |
 
-L'aggiornamento alla 7.3.0 fa questi spostamenti una sola volta. Un record che indicava già una credenziale la mantiene, e ne riceve una copia quando
-un altro record usava lo stesso accesso con un altro server. I record dichiarati nel [config seed](../seed/) restano come li ha il seed.
-Le credenziali delle connessioni e degli accessi possono essere modificate solo da un admin, vedi [Chi può modificare una credenziale](../credentials.html#who-may-change-a-credential).
+L'aggiornamento alla 7.3.0 fa questi spostamenti una sola volta. Un record che indicava già una credenziale la mantiene, e ne riceve una copia quando un altro record usava lo stesso accesso con un altro server. I record dichiarati nel [config seed](../seed/) restano come li ha il seed. Le credenziali delle connessioni e degli accessi possono essere modificate solo da un admin, vedi [Chi può modificare una credenziale](../credentials.html#who-may-change-a-credential).
 
 ---
 
 ## Host e porta di un accesso
 
-Dalla 7.6.0 anche una credenziale Utente e password o API può avere un **Host** e una **Porta**, facoltativi: nel passaggio **Accesso**,
-li mostra l'interruttore **Aggiungi host e porta** dopo la password.
-
-Arrivano al playbook e alle espressioni con la credenziale, come `host` e `port`, accanto a `user` e `password`: tramite le
-`credentials` di un modulo e [`fn.fnCredentials`](../expressions/credentials.html). Una credenziale letta da un archivio di segreti
-mantiene il suo host e la sua porta, e prende quelli del segreto solo dove li lascia vuoti. Le credenziali SSH e database li hanno sempre avuti.
+Dalla 7.6.0 anche una credenziale Utente e password o API può avere un **Host** e una **Porta**, facoltativi: nel passaggio **Accesso**, li mostra l'interruttore **Aggiungi host e porta** dopo la password. Arrivano al playbook e alle espressioni con la credenziale, come `host` e `port`, accanto a `user` e `password`: tramite le `credentials` di un modulo e [`fn.fnCredentials`](../expressions/credentials.html). Una credenziale letta da un archivio di segreti mantiene il suo host e la sua porta, e prende quelli del segreto solo dove li lascia vuoti. Le credenziali SSH e database li hanno sempre avuti.
 
 ---
 
@@ -110,15 +96,10 @@ Dalla 7.6.0 una credenziale SSH può accedere con una chiave privata invece dell
 | Chiave privata | La chiave privata PEM o OpenSSH con cui accede il playbook. Salvata cifrata, non più mostrata: se la lasci vuota, resta quella salvata. |
 | Passphrase | La passphrase della chiave, se ne ha una. Salvata cifrata. |
 
-Accede con l'una o l'altra, mai entrambe: al salvataggio, una chiave elimina la password salvata, e **Password** la chiave e la
-passphrase salvate, come dice la pagina. La chiave e la passphrase non tornano mai dall'API, e sono mascherate nell'output del job.
+Accede con l'una o l'altra, mai entrambe: al salvataggio, una chiave elimina la password salvata, e **Password** la chiave e la passphrase salvate, come dice la pagina. La chiave e la passphrase non tornano mai dall'API, e sono mascherate nell'output del job.
 
-Quando un modulo indica la credenziale in `ansibleCredentials`, l'RTE scrive la chiave in un file temporaneo privato (in una cartella
-tutta sua, leggibile solo dal suo utente) e la passa al playbook come `ansible_ssh_private_key_file`. Una chiave con passphrase viene
-caricata in un `ssh-agent` avviato solo per quel job, e il file viene rimosso una volta caricata. Il file e l'agent spariscono alla fine
-del job, anche se fallito o interrotto, così sull'RTE non resta nessuna chiave.
+Quando un modulo indica la credenziale in `ansibleCredentials`, il runner scrive la chiave, nel container in cui gira il playbook, in un file temporaneo privato (in una cartella tutta sua, leggibile solo dal suo utente) e la passa al playbook come `ansible_ssh_private_key_file`. Una chiave con passphrase viene caricata in un `ssh-agent` avviato solo per quel job, e il file viene rimosso una volta caricata. Il file e l'agent spariscono alla fine del job, anche se fallito o interrotto, così non resta nessuna chiave.
 
-Le immagini RTE hanno `ssh-agent` e `ssh-add`; un RTE tuo che non li ha fa fallire, dicendolo, un job la cui chiave ha una passphrase.
+Le [immagini RTE](../rte/images.html) hanno `ssh-agent` e `ssh-add`; un'immagine tua che non li ha fa fallire, dicendolo, un job la cui chiave ha una passphrase.
 
-Le `credentials` di un modulo che indicano una credenziale SSH passano la chiave al playbook come `private_key`, e la sua passphrase
-come `private_key_passphrase`. Nel [config seed](../seed/), la chiave è il `client_key` della credenziale e la passphrase il `key_passphrase`.
+Le `credentials` di un modulo che indicano una credenziale SSH passano la chiave al playbook come `private_key`, e la sua passphrase come `private_key_passphrase`. Nel [config seed](../seed/), la chiave è il `client_key` della credenziale e la passphrase il `key_passphrase`.

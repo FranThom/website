@@ -2,8 +2,8 @@
 layout: default
 title: Własny układ Ansible
 parent: Repozytoria git
-nav_order: 6
-translated_from: ea915eac819df2b716a2a5bdb21e4884d44c6ca4
+nav_order: 9
+translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
 ---
 
 # Repozytorium we własnym układzie Ansible
@@ -41,16 +41,14 @@ infra/
     └── webserver/
 ```
 
-Playbooki są w `playbooks/`, a role w `roles/`, więc Ansible znajduje role przez `ansible.cfg` w katalogu głównym, który
-odczytuje tylko wtedy, gdy `ansible-playbook` startuje w tym folderze:
+Playbooki są w `playbooks/`, a role w `roles/`, więc Ansible znajduje role przez `ansible.cfg` w katalogu głównym, który odczytuje tylko wtedy, gdy `ansible-playbook` startuje w tym folderze:
 
 ```ini
 [defaults]
 roles_path = ./roles
 ```
 
-Ścieżki względne w `ansible.cfg` są odczytywane od folderu, który go zawiera, więc `collections_path = ./collections` działa
-tak samo. AWX uruchamia playbooki projektu z katalogu głównego projektu, a od 7.8.0 formularz może robić to samo.
+Ścieżki względne w `ansible.cfg` są odczytywane od folderu, który go zawiera, więc `collections_path = ./collections` działa tak samo. AWX uruchamia playbooki projektu z katalogu głównego projektu, a od 7.8.0 formularz może robić to samo.
 
 ---
 
@@ -77,12 +75,9 @@ Zadanie działa wtedy z katalogu głównego `infra`, niezależnie od tego, w kt�
 | Względne `inventory` lub `__inventory__` | Katalog główny: `inventories/production/hosts.yaml` |
 | `playbookSubPath` | Nadal przesuwa folder uruchomienia, teraz od katalogu głównego |
 
-Inwentarz wskazany nazwą (`inventory: production`) to nadal jeden z [inwentarzy](../designer/) projektanta, jak wcześniej.
-Repozytorium musi mieć typ użycia **Playbooki**: nazwa, która nie jest repozytorium używanym do playbooków, kończy zadanie
-błędem `playbookRepository '<name>' is not a repository used for playbooks`.
+Inwentarz wskazany nazwą (`inventory: production`) to nadal jeden z [inwentarzy](../designer/) projektanta, jak wcześniej. Repozytorium musi mieć typ użycia **Playbooki**: nazwa, która nie jest repozytorium używanym do playbooków, kończy zadanie błędem `playbookRepository '<name>' is not a repository used for playbooks`.
 
-Krok `ansible` [formularza wieloetapowego](../forms/multistep.html) wskazuje własne `playbookRepository`, a węzeł playbooka
-[workflowu](../workflows/file.html#ansibleforms-own-keys) wskazuje je jako `playbook_repository`.
+Krok `ansible` [formularza wieloetapowego](../forms/multistep.html) wskazuje własne `playbookRepository`, a węzeł playbooka [workflowu](../workflows/file.html#ansibleforms-own-keys) wskazuje je jako `playbook_repository`.
 
 ---
 
@@ -98,14 +93,9 @@ playbook: playbooks/site.yml
 inventory: inventories/production/hosts.yaml
 ```
 
-`__self__` to repozytorium, z którego formularz jest czytany, i musi ono mieć typ użycia **Playbooki**, jak każde repozytorium
-wskazane przez formularz. W węźle playbooka workflowu `playbook_repository: __self__` to repozytorium, w którym jest plik
-workflowu.
+`__self__` to repozytorium, z którego formularz jest czytany, i musi ono mieć typ użycia **Playbooki**, jak każde repozytorium wskazane przez formularz. W węźle playbooka workflowu `playbook_repository: __self__` to repozytorium, w którym jest plik workflowu.
 
-Formularz z lokalnego folderu formularzy nie jest w żadnym repozytorium, więc jego `__self__` nie wskazuje żadnego. Formularz
-dostaje wtedy błąd wczytania, który go wymienia, `Form '<name>': playbookRepository __self__ names the repository the form is in, and the form is in none`, a
-jego uruchomienie jest odrzucane z podaniem przyczyny. `__self__` węzła w pliku lokalnego folderu workflowów kończy zadanie
-węzła błędem.
+Formularz z lokalnego folderu formularzy nie jest w żadnym repozytorium, więc jego `__self__` nie wskazuje żadnego. Formularz dostaje wtedy błąd wczytania, który go wymienia, `Form '<name>': playbookRepository __self__ names the repository the form is in, and the form is in none`, a jego uruchomienie jest odrzucane z podaniem przyczyny. `__self__` węzła w pliku lokalnego folderu workflowów kończy zadanie węzła błędem.
 
 ---
 
@@ -118,8 +108,7 @@ Od 7.8.0 kilka repozytoriów może mieć typ użycia **Playbooki**; wcześniej u
 | Bez `playbookRepository` | Pierwsze repozytorium używane do playbooków, w kolejności dodania: jego folder `playbooks`, a w przeciwnym razie katalog główny, dokładnie jak przed 7.8.0 |
 | Z `playbookRepository: <name>` | Katalog główny tego repozytorium, łącznie z pierwszym |
 
-Formularz, który wskazuje pierwsze repozytorium, działa więc z jego katalogu głównego i podaje swój `playbook` od niego
-(`playbooks/site.yml`). Formularze, które żadnego nie wskazują, działają tak jak zawsze.
+Formularz, który wskazuje pierwsze repozytorium, działa więc z jego katalogu głównego i podaje swój `playbook` od niego (`playbooks/site.yml`). Formularze, które żadnego nie wskazują, działają tak jak zawsze.
 
 ---
 
@@ -134,22 +123,27 @@ Projektant oferuje repozytorium i odpowiadające mu playbooki, w formularzu i w 
 | Węzeł playbooka workflowu | To samo pole **Repozytorium**, na jego karcie **Jak działa**, z **Repozytorium tego workflow (name)** dla `__self__`, oraz playbooki tego repozytorium na **Co uruchamia** |
 | Sekcja **Playbooki** | Playbooki pierwszego repozytorium, z jego folderu `playbooks` (a w przeciwnym razie z katalogu głównego), a potem każde inne repozytorium w całości, w folderze nazwanym jak ono |
 
-Opcja roli [**Edytować wszystkie playbooki**](../designer/#limited-designers) liczy playbook według repozytorium i ścieżki:
-formularz uruchamiający `playbooks/site.yml` z `infra` używa tego pliku, a nie `site.yml` z pierwszego repozytorium.
+Opcja roli [**Edytować wszystkie playbooki**](../designer/#limited-designers) liczy playbook według repozytorium i ścieżki: formularz uruchamiający `playbooks/site.yml` z `infra` używa tego pliku, a nie `site.yml` z pierwszego repozytorium.
 
 ---
 
-## Na runnerze RTE
+## Na runnerze AnsibleForms
 
-[RTE](../rte/) otrzymuje repozytorium wskazane przez zadanie, w każdym ze swoich [trybów plików](../rte/modes.html).
+[Runner AnsibleForms](../rte/runner/) otrzymuje repozytorium wskazane przez zadanie, w każdym ze swoich [trybów plików](../rte/modes.html).
 
-- Przy `RTE_FILES=transfer`, domyślnym, aplikacja wysyła całe repozytorium wskazane przez formularz, spakowane, zamiast
-  folderu `playbooks` pierwszego repozytorium.
-- Przy `RTE_FILES=local` RTE działa z własnego klonu tego repozytorium, w `REPO_PATH`.
+- Przy `RTE_FILES=transfer`, domyślnym, aplikacja wysyła całe repozytorium wskazane przez formularz, spakowane, zamiast folderu `playbooks` pierwszego repozytorium.
+- Przy `RTE_FILES=local` runner bierze je z własnego klonu tego repozytorium, w `REPO_PATH`.
 
-RTE musi być w wersji 7.8.0 lub nowszej, aby uruchomić formularz wskazujący swoje repozytorium. Runnery AWX, Semaphore, Rundeck
-i Jenkins uruchamiają własne szablony i zadania: `playbookRepository` nie jest kluczem ich formularzy, a węzeł workflowu na
-takim runnerze go nie ma.
+Runner musi być w wersji 7.8.0 lub nowszej, aby uruchomić formularz wskazujący swoje repozytorium. Runnery AWX, Semaphore, Rundeck i Jenkins uruchamiają własne szablony i zadania: `playbookRepository` nie jest kluczem ich formularzy, a węzeł workflowu na takim runnerze go nie ma.
+
+Kolekcje, role i `ansible.cfg`, których repozytorium nie zawiera, pochodzą z miejsca, w którym działa playbook:
+
+| Runner | Skąd pochodzą |
+|---|---|
+| [Runner](../rte/runner/), w Go | Obraz zadania, [środowisko uruchomieniowe](../runtime-environments.html), oraz pliki, które [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) daje każdemu zadaniu |
+| [Runner Node](../rte/run.html) | Jego własny kontener: jego obraz oraz to, co jest zamontowane w `/etc/ansible/collections`, `/etc/ansible/roles` i `/etc/ansible/ansible.cfg` |
+
+Projekt [Docker Compose](../installation/docker-compose.html) daje każdemu zadaniu `ansible.cfg`, role i kolekcje aplikacji w `/etc/ansible`, przez `RTE_JOB_MOUNTS`. Ansible czyta tylko jeden `ansible.cfg`, pierwszy, który znajdzie: `ansible.cfg` w katalogu głównym repozytorium wygrywa z tym w `/etc/ansible`.
 
 ---
 
@@ -181,8 +175,7 @@ fields:
     hide: true
 ```
 
-Pole `__inventory__` daje dla **production** inwentarz `inventories/production/hosts.yaml`, odczytywany z katalogu głównego
-`infra`, z `group_vars` obok niego. Role z `site.yml` pochodzą z `roles/`, przez `roles_path` w `ansible.cfg`.
+Pole `__inventory__` daje dla **production** inwentarz `inventories/production/hosts.yaml`, odczytywany z katalogu głównego `infra`, z `group_vars` obok niego. Role z `site.yml` pochodzą z `roles/`, przez `roles_path` w `ansible.cfg`.
 
 ---
 
@@ -216,8 +209,6 @@ On też działa z katalogu głównego, z tymi ograniczeniami, które `playbookRe
 
 - Dostępne było tylko pierwsze repozytorium używane do playbooków, więc układ Ansible musiał być właśnie nim.
 - Lista playbooków projektanta pokazywała `site.yml`, z folderu `playbooks`, więc `playbooks/site.yml` wpisywało się ręcznie.
-- Przy `RTE_FILES=transfer`, domyślnym, RTE otrzymywał tylko folder `playbooks`, więc `../` nie sięgało do `ansible.cfg`,
-  ról ani inwentarzy: działało to tylko z `RTE_FILES=local`.
+- Przy `RTE_FILES=transfer`, domyślnym, runner otrzymywał tylko folder `playbooks`, więc `../` nie sięgało do `ansible.cfg`, ról ani inwentarzy: działało to tylko z `RTE_FILES=local`.
 
-Przeniesienie takiego formularza na 7.8.0 to zastąpienie `playbookSubPath: ../` przez `playbookRepository: <name>`;
-`playbook` i `__inventory__` pozostają bez zmian.
+Przeniesienie takiego formularza na 7.8.0 to zastąpienie `playbookSubPath: ../` przez `playbookRepository: <name>`; `playbook` i `__inventory__` pozostają bez zmian.

@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
+translated_from: 132dcc0a641567551257171dbc8b5f85965dafb5
 ---
 
 # Database
@@ -35,8 +35,7 @@ Per gli amministratori: dai un nome ai database che i tuoi moduli interrogano, s
 
 ## Come funziona
 
-Dalla 7.5.0 un **database** è una connessione a sé, aggiunta in **Connessioni > Database**, tra **Archivi di segreti** e **Runner**.
-Ha tre elementi:
+Dalla 7.5.0 un **database** è una connessione a sé, aggiunta in **Connessioni > Database**, tra **Archivi di segreti** e **Runner**. Ha tre elementi:
 
 | Campo | Cos'è |
 |---|---|
@@ -44,9 +43,7 @@ Ha tre elementi:
 | Descrizione | A cosa serve |
 | Credenziale | La credenziale di [Connessioni > Credenziali](credentials.html), di tipo **Database**, con cui si connette |
 
-La credenziale conserva tutto ciò che riguarda la connessione, come prima: il tipo di database (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB),
-l'host e la porta, il nome del database, il TLS, e l'utente e la password, conservati cifrati o letti da un [archivio di segreti](secret-stores/).
-Un database non ha né indirizzo né segreto propri, così un database e un runner scelgono la loro credenziale allo stesso modo.
+La credenziale conserva tutto ciò che riguarda la connessione, come prima: il tipo di database (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB), l'host e la porta, il nome del database, il TLS, e l'utente e la password, conservati cifrati o letti da un [archivio di segreti](secret-stores/). Un database non ha né indirizzo né segreto propri, così un database e un runner scelgono la loro credenziale allo stesso modo.
 
 Un campo interroga un database indicandolo nel `dbConfig`:
 
@@ -57,8 +54,7 @@ Un campo interroga un database indicandolo nel `dbConfig`:
   query: select name from cmdb.city
 ```
 
-Un nome che non è un database viene cercato come credenziale di tipo database, come prima della 7.5.0, così i moduli più vecchi continuano
-a funzionare senza modifiche (vedi [I database nei moduli](databases/in-forms.html)).
+Un nome che non è un database viene cercato come credenziale di tipo database, come prima della 7.5.0, così i moduli più vecchi continuano a funzionare senza modifiche (vedi [I database nei moduli](databases/in-forms.html)).
 
 ---
 
@@ -66,10 +62,7 @@ a funzionare senza modifiche (vedi [I database nei moduli](databases/in-forms.ht
 
 Dalla 7.9.0 un database ha un interruttore **Abilitato**, attivo per impostazione predefinita: disattivato, resta com'è, ma nessun modulo lo interroga.
 
-Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo alla scheda **Dettagli**, scritto da
-**Salva**. Finché è disattivato, un campo il cui `dbConfig` lo indica fallisce con `The database '<name>' is disabled`, e così il suo
-**Testa connessione**. Una credenziale con lo stesso nome non prende il suo posto. Il [config seed](seed/) e le voci
-`controller_databases:` di un repository accettano `enabled: false` per uno disattivato.
+Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interruttore **Abilitato** in fondo alla scheda **Dettagli**, scritto da **Salva**. Finché è disattivato, un campo il cui `dbConfig` lo indica fallisce con `The database '<name>' is disabled`, e così il suo **Testa connessione**. Una credenziale con lo stesso nome non prende il suo posto. Il [config seed](seed/) e le voci `controller_databases:` di un repository accettano `enabled: false` per uno disattivato.
 
 ---
 
@@ -77,12 +70,9 @@ Disattivalo con **Disattiva** nel menu della sua riga, subito, o con l'interrutt
 
 L'aggiornamento riempie **Connessioni > Database** una sola volta, così i moduli che hai continuano a funzionare senza modifiche.
 
-Crea un database per ogni credenziale di tipo database, con il nome e la descrizione della credenziale, connesso con quella
-credenziale. Un modulo il cui `dbConfig` indica la credenziale trova ora il database con lo stesso nome, che si connette con la stessa
-credenziale: il risultato è lo stesso. Le credenziali mantengono tutti i loro campi.
+Crea un database per ogni credenziale di tipo database, con il nome e la descrizione della credenziale, connesso con quella credenziale. Un modulo il cui `dbConfig` indica la credenziale trova ora il database con lo stesso nome, che si connette con la stessa credenziale: il risultato è lo stesso. Le credenziali mantengono tutti i loro campi.
 
-L'aggiornamento viene eseguito una sola volta: un database eliminato in seguito non viene ricreato, e una credenziale database aggiunta
-più tardi non riceve nessun database finché non ne aggiungi uno.
+L'aggiornamento viene eseguito una sola volta: un database eliminato in seguito non viene ricreato, e una credenziale database aggiunta più tardi non riceve nessun database finché non ne aggiungi uno.
 
 ---
 
@@ -90,8 +80,7 @@ più tardi non riceve nessun database finché non ne aggiungi uno.
 
 Una credenziale con cui si connette un database è in uso, come quella con cui accede un runner.
 
-Non si può eliminare né rinominare finché un database la indica, e la scheda **Usato da** della sua pagina elenca i database (vedi
-[Credenziali in uso](credentials.html#credentials-in-use)). Eliminare un database lascia la sua credenziale com'è.
+Non si può eliminare né rinominare finché un database la indica, e la scheda **Usato da** della sua pagina elenca i database (vedi [Credenziali in uso](credentials.html#credentials-in-use)). Eliminare un database lascia la sua credenziale com'è.
 
 ---
 
@@ -99,11 +88,7 @@ Non si può eliminare né rinominare finché un database la indica, e la scheda 
 
 I database seguono le opzioni di ruolo delle credenziali che indicano.
 
-La lista, la pagina di un database e la sua API richiedono l'opzione di ruolo `showSettings` o `showConnectionsSettings`, come le credenziali.
-Solo un admin può far connettere un database con una credenziale che solo un admin può indicare, come una che legge la sua password da un
-archivio di segreti (vedi [Chi può modificare una credenziale](credentials.html#who-may-change-a-credential)): i moduli che lo interrogano
-si connetterebbero con quella credenziale, e **Testa connessione** invierebbe il suo segreto al suo server. Un altro utente può salvare di
-nuovo un database con la credenziale che indica già.
+La lista, la pagina di un database e la sua API richiedono l'opzione di ruolo `showSettings` o `showConnectionsSettings`, come le credenziali. Solo un admin può far connettere un database con una credenziale che solo un admin può indicare, come una che legge la sua password da un archivio di segreti (vedi [Chi può modificare una credenziale](credentials.html#who-may-change-a-credential)): i moduli che lo interrogano si connetterebbero con quella credenziale, e **Testa connessione** invierebbe il suo segreto al suo server. Un altro utente può salvare di nuovo un database con la credenziale che indica già.
 
 Un database dichiarato nel [config seed](seed/) è in sola lettura nella sua pagina: modificalo invece nel file del seed.
 
@@ -113,8 +98,7 @@ Un database dichiarato nel [config seed](seed/) è in sola lettura nella sua pag
 
 Un seed dichiara i suoi database in una sezione `databases:`, dopo le credenziali che indicano.
 
-Ogni elemento ha un `name`, una `credential` di tipo database e, facoltativamente, una `description`. La credenziale può venire dalla
-sezione `credentials` dello stesso seed o essere una creata nell'app:
+Ogni elemento ha un `name`, una `credential` di tipo database e, facoltativamente, una `description`. La credenziale può venire dalla sezione `credentials` dello stesso seed o essere una creata nell'app:
 
 ```yaml
 credentials:

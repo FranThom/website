@@ -2,7 +2,7 @@
 # que no está en ningún grupo se lista en "Otras variables" en la página de Variables de entorno.
 - slug: server
   title: Servidor y base de datos
-  lead: el servidor web, los proxies de confianza, la conexión a MySQL, la cuenta de admin y lo que ejecuta cada proceso (controlador, worker o RTE)
+  lead: el servidor web, los proxies de confianza, la conexión a MySQL, la cuenta de admin y lo que ejecuta cada proceso (controlador, worker o runner de Node)
   vars: [NODE_ENV, PORT, BASE_URL, TRUST_PROXY, HTTPS, HTTPS_KEY, HTTPS_CERT, DEFAULT_LANGUAGE,
          DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_POOL_SIZE, ALLOW_SCHEMA_CREATION,
          ADMIN_USERNAME, ADMIN_PASSWORD, REINIT_ADMIN, API_BODY_LIMIT_MB, MAX_HTTP_HEADER_SIZE, UPLOAD_MAX_GB,
@@ -24,12 +24,12 @@
 - slug: features
   title: Funciones
   lead: el diseñador, MCP, el chat, la validación del lanzamiento, la lista de trabajos, las métricas, la API de AWX y el registro de consultas
-  vars: [SHOW_DESIGNER, ENABLE_MCP, MCP_READ_ONLY, MCP_CHAT_FORMS_ONLY, ENABLE_CHAT, LAUNCH_VALIDATION, JOBS_LIST_SIZE,
+  vars: [SHOW_DESIGNER, ENABLE_MCP, MCP_READ_ONLY, MCP_CHAT_FORMS_ONLY, ENABLE_CHAT, LAUNCH_VALIDATION, JOBS_LIST_SIZE, JOB_PAUSE_MAX_HOURS,
          METRICS_TOKEN, AWX_API_PREFIX, AWX_LOST_MINUTES, ENABLE_DB_QUERY_LOGGING]
 - slug: configuration
   title: Configuración
   lead: la semilla de configuración, dónde se guarda la configuración, git e ytt
-  vars: [CONFIG_SEED_PATH, CONFIG_SEED_RELOAD_SECONDS, ALLOW_ENV_EDIT, ENABLE_CONFIG_IN_DATABASE, GIT_CLONE_COMMAND,
+  vars: [CONFIG_SEED_PATH, CONFIG_SEED_RELOAD_CRON, CONFIG_SEED_RELOAD_SECONDS, ALLOW_ENV_EDIT, ENABLE_CONFIG_IN_DATABASE, GIT_CLONE_COMMAND,
          GIT_PULL_COMMAND, GIT_PUSH_COMMAND, USE_YTT, YTT_ALLOW_SYMLINK_DESTINATIONS,
          YTT_DANGEROUS_ALLOW_ALL_SYMLINK_DESTINATIONS, YTT_VARS_PREFIX, "YTT_LIB_DATA_{dynamic}"]
 - slug: security
@@ -52,3 +52,9 @@
   vars: [LOG_LEVEL, LOG_FORMAT, LOG_PATH, LOG_RETENTION_DAYS, LOG_CONSOLE_LEVEL, LOG_TZ, LOG_SYSLOG_HOST, LOG_SYSLOG_LEVEL, LOG_SYSLOG_PORT,
          LOG_SYSLOG_PROTOCOL, LOG_SYSLOG_PATH, LOG_SYSLOG_SOURCE, LOG_SYSLOG_TYPE, LOG_SYSLOG_APPNAME,
          LOG_COLOR_ERROR, LOG_COLOR_WARN, LOG_COLOR_NOTICE, LOG_COLOR_INFO, LOG_COLOR_DEBUG]
+- slug: system-tasks
+  title: Tareas del sistema
+  lead: cuándo se ejecutan las tareas del sistema de Trabajos, desde las limpiezas y la copia nocturnas hasta los bucles del hub de runners
+  vars: [ABANDONED_JOBS_CRON, DEAD_NODES_CRON, SCHEDULE_ENDS_CRON, SCHEDULE_RESYNC_CRON, TOKEN_CLEANUP_CRON,
+         AUDIT_CLEANUP_CRON, JOB_CLEANUP_CRON, NIGHTLY_BACKUP_CRON, STORED_JOB_CLEANUP_CRON, PAUSED_JOBS_CRON,
+         RUNNER_DISPATCH_SECONDS, RUNNER_DIAL_SECONDS, RUNNER_PRUNE_SECONDS]

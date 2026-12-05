@@ -39,8 +39,7 @@ For administrators: add the mail servers and chat channels that forms send their
 
 ## How it works
 
-A **notification channel** is a place notifications go, added under **Connections > Notifications**. Each channel has
-one of these types:
+A **notification channel** is a place notifications go, added under **Connections > Notifications**. Each channel has one of these types:
 
 | Type | What it sends |
 |---|---|
@@ -50,8 +49,7 @@ one of these types:
 | Telegram | A message from a bot in a Telegram chat, with a link to the job. |
 | Webhook | A JSON request to any HTTP endpoint, built from a template. |
 
-A form names its channels in its [notifications](forms/notifications.html) and its [approval](forms/approval.html),
-with `channels:`. A notification that cannot be sent is written to the log; it never fails the job or the approval.
+A form names its channels in its [notifications](forms/notifications.html) and its [approval](forms/approval.html), with `channels:`. A notification that cannot be sent is written to the log; it never fails the job or the approval.
 
 ---
 
@@ -66,18 +64,11 @@ The page under **Connections > Notifications** lists every channel with these co
 | Type | Mail, Slack, Microsoft Teams, Telegram or Webhook. The default mail channel shows a **Default** pill after its type. |
 | Description | What the channel is for. |
 
-**Add notification channel** opens a dialog: **Channel** (name and description), **Type**, then the steps of the type
-chosen. The type is set when the channel is made and stays. A row opens the channel's own page, with the same steps as
-tabs after **Details**, and **Send test**, **Delete** and **Save** top right. The row menu offers
-**Edit**, **Enable** or **Disable** (whichever applies), **Make default** (mail), **Send test** and **Delete**.
+**Add notification channel** opens a dialog: **Channel** (name and description), **Type**, then the steps of the type chosen. The type is set when the channel is made and stays. A row opens the channel's own page, with the same steps as tabs after **Details**, and **Send test**, **Delete** and **Save** top right. The row menu offers **Edit**, **Enable** or **Disable** (whichever applies), **Make default** (mail), **Send test** and **Delete**.
 
-The **Details** tab of a channel's page holds the **Enabled** switch, which is saved at once, and for mail the **Default**
-switch, which is saved with **Save**.
+The **Details** tab of a channel's page holds the **Enabled** switch, which is saved at once, and for mail the **Default** switch, which is saved with **Save**.
 
-A user who opens these pages with `showConnectionsSettings` but without the admin role cannot choose a credential that only
-an admin may name, see [Who may change a credential](credentials.html#who-may-change-a-credential). When such a user changes
-where a channel sends (a webhook's url or its certificate check, a Telegram Bot API address), the channel loses the
-credential it named, unless they choose one in the same change.
+A user who opens these pages with `showConnectionsSettings` but without the admin role cannot choose a credential that only an admin may name, see [Who may change a credential](credentials.html#who-may-change-a-credential). When such a user changes where a channel sends (a webhook's url or its certificate check, a Telegram Bot API address), the channel loses the credential it named, unless they choose one in the same change.
 
 A channel declared in the [config seed](seed/) is read only on this page, and can still be tested.
 

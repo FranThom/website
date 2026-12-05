@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Formularze Ansible
-parent: Formularze
+parent: "Typy formularzy"
 nav_order: 2
-translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
+translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
 ---
 
 # Formularze Ansible
@@ -35,29 +35,17 @@ Formularze, które uruchamiają lokalny playbook Ansible
 
 ## Repozytorium, z którego działa playbook
 
-Od 7.8.0 formularz może wskazać repozytorium, z którego uruchamia się jego playbook, przez `playbookRepository`.
+Od 7.8.0 formularz może wskazać repozytorium, z którego uruchamia się jego playbook, przez `playbookRepository`. Bez niego playbook działa z pierwszego repozytorium używanego do playbooków, z jego folderu `playbooks` (a w przeciwnym razie z katalogu głównego), jak wcześniej. Z nim playbook działa z katalogu głównego wskazanego repozytorium, więc obowiązują `ansible.cfg`, `roles/` i względne ścieżki inwentarzy tego repozytorium, a `playbook` podaje się od katalogu głównego (`playbooks/site.yml`). Układ i pełny przykład opisuje [Repozytorium we własnym układzie Ansible](../repositories/ansible-layout.html).
 
-Bez niego playbook działa z pierwszego repozytorium używanego do playbooków, z jego folderu `playbooks` (a w przeciwnym razie
-z katalogu głównego), jak wcześniej. Z nim playbook działa z katalogu głównego wskazanego repozytorium, więc obowiązują
-`ansible.cfg`, `roles/` i względne ścieżki inwentarzy tego repozytorium, a `playbook` podaje się od katalogu głównego
-(`playbooks/site.yml`). Układ i pełny przykład opisuje [Repozytorium we własnym układzie Ansible](../repositories/ansible-layout.html).
+`playbookRepository: __self__` wskazuje repozytorium, z którego czytany jest sam formularz, więc formularz trzymany razem ze swoim playbookiem nigdy nie podaje nazwy repozytorium. Formularz spoza repozytoriów (z lokalnego folderu formularzy) nie może go użyć: jego uruchomienie jest odrzucane. Zobacz [Repozytorium, w którym jest formularz](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-`playbookRepository: __self__` wskazuje repozytorium, z którego czytany jest sam formularz, więc formularz trzymany razem ze
-swoim playbookiem nigdy nie podaje nazwy repozytorium. Formularz spoza repozytoriów (z lokalnego folderu formularzy) nie może
-go użyć: jego uruchomienie jest odrzucane. Zobacz [Repozytorium, w którym jest formularz](../repositories/ansible-layout.html#the-repository-the-form-is-in).
-
-Od wersji 7.9.0 playbook otrzymuje nazwę formularza, który go uruchomił, jako `__ansibleforms__.form.name`, więc playbook
-współdzielony przez kilka formularzy może rozpoznać, z którego został uruchomiony. Zobacz
-[Informacje o AnsibleForms](../faq.html#ansibleforms-info), aby dowiedzieć się, co jeszcze zawiera `__ansibleforms__`. Nazwa
-jest zarezerwowana: żadne pole formularza nie może jej przyjąć.
+Od wersji 7.9.0 playbook otrzymuje nazwę formularza, który go uruchomił, jako `__ansibleforms__.form.name`, więc playbook współdzielony przez kilka formularzy może rozpoznać, z którego został uruchomiony. Zobacz [Informacje o AnsibleForms](../faq.html#ansibleforms-info), aby dowiedzieć się, co jeszcze zawiera `__ansibleforms__`. Nazwa jest zarezerwowana: żadne pole formularza nie może jej przyjąć.
 
 ---
 
 ## Środowisko uruchomieniowe
 
-Od wersji 7.9.0 formularz ansible może wskazać obraz, w którym działają jego zadania, przez `executionEnvironment` (**Środowisko uruchomieniowe** w Projektancie).
-
-Przyjmuje jedną z tych nazw, które oferuje lista rozwijana Projektanta:
+Od wersji 7.9.0 formularz ansible może wskazać obraz, w którym działają jego zadania, przez `executionEnvironment` (**Środowisko uruchomieniowe** w Projektancie). Przyjmuje jedną z tych nazw, które oferuje lista rozwijana Projektanta:
 
 | Nazwa | Obraz |
 |---|---|
@@ -72,14 +60,9 @@ runner: zone-a
 executionEnvironment: rte-netapp
 ```
 
-Wymaga runnera, który uruchamia każde zadanie w osobnym kontenerze, czyli [RTE Runnera](../rte/runner/) napisanego w Go. Node RTE uruchamia każde
-zadanie we własnym obrazie: zadanie, które tam wskazuje obraz, kończy się błędem z tą informacją, a pod polem Projektant ostrzega
-`Runner <name> runs every job in its own image: name a runner written in Go.` Nazwa, która nie jest obrazem, w którym zadanie może działać, np.
-środowisko uruchomieniowe, którego nigdy nie zbudowano, też kończy zadanie błędem.
+Wymaga runnera, który uruchamia każde zadanie w osobnym kontenerze, czyli [Runnera](../rte/runner/) napisanego w Go. [Runner Node](../rte/run.html) uruchamia każde zadanie we własnym obrazie: zadanie, które tam wskazuje obraz, kończy się błędem z tą informacją, a pod polem Projektant ostrzega `Runner <name> runs every job in its own image: name a runner written in Go.` Nazwa, która nie jest obrazem, w którym zadanie może działać, np. środowisko uruchomieniowe, którego nigdy nie zbudowano, też kończy zadanie błędem.
 
-Bez niego zadanie działa w **Obrazie domyślnym** runnera, ustawionym na karcie RTE [jego strony](../runners/runner-page.html#an-rtes-settings),
-a w przeciwnym razie we własnym `RTE_IMAGE` Runnera. Strona zadania pokazuje obraz, w którym działało, jako **Obraz**. Pole o nazwie
-`__executionEnvironment__` ustawia go przy uruchomieniu, a krok ansible [formularza wieloetapowego](multistep.html) może wskazać własny.
+Bez niego zadanie działa w **Obrazie domyślnym** runnera, ustawionym na karcie Ustawienia [jego strony](../runners/runner-page.html#the-settings-tab), a w przeciwnym razie we własnym `RTE_IMAGE` Runnera. Strona zadania pokazuje obraz, w którym działało, jako **Obraz**. Pole o nazwie `__executionEnvironment__` ustawia go przy uruchomieniu, a krok ansible [formularza wieloetapowego](multistep.html) może wskazać własny.
 
 ---
 

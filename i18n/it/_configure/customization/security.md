@@ -3,7 +3,7 @@ layout: default
 title: Variabili di sicurezza
 parent: Variabili d'ambiente
 nav_order: 6
-translated_from: af00832e0e69ea667004fbe5ebe635dd70ff3684
+translated_from: d35feae37a071b17f992cdc7e3f332153bc63cbc
 ---
 
 # Variabili di sicurezza
@@ -32,16 +32,13 @@ REST_ALLOWED_HOSTS=api.example.com,10.20.0.0/16
 MASK_EXTRAVARS_REGEX=password|secret|token|apikey
 ```
 
-Imposta `ENCRYPTION_SECRET` prima di salvare la prima credenziale. Dalla 7.3.0, impostarla o cambiarla ricifra ogni segreto
-salvato al successivo avvio, con `ENCRYPTION_SECRET_PREVIOUS` che indica la vecchia chiave quando era una tua, vedi
-[Cambiare il segreto di cifratura](../security/secrets.html#changing-the-encryption-secret).
+Imposta `ENCRYPTION_SECRET` prima di salvare la prima credenziale. Dalla 7.3.0, impostarla o cambiarla ricifra ogni segreto salvato al successivo avvio, con `ENCRYPTION_SECRET_PREVIOUS` che indica la vecchia chiave quando era una tua, vedi [Cambiare il segreto di cifratura](../security/secrets.html#changing-the-encryption-secret).
 
 ---
 
 ## Chiamate REST e jq
 
-Dalla 7.3.0 le funzioni helper REST (`fn.fnRestBasic`, `fn.fnRestAdvanced`, `fn.fnRestJwt`, `fn.fnRestJwtSecure`) verificano il
-certificato dell'endpoint che chiamano, come ogni altra connessione; fino alla 7.2.0 non lo facevano mai. Si applicano loro tre impostazioni:
+Dalla 7.3.0 le funzioni helper REST (`fn.fnRestBasic`, `fn.fnRestAdvanced`, `fn.fnRestJwt`, `fn.fnRestJwtSecure`) verificano il certificato dell'endpoint che chiamano, come ogni altra connessione; fino alla 7.2.0 non lo facevano mai. Si applicano loro tre impostazioni:
 
 | Variabile | Predefinito | Effetto |
 |---|---|---|
@@ -49,8 +46,7 @@ certificato dell'endpoint che chiamano, come ogni altra connessione; fino alla 7
 | [`REST_TIMEOUT_SECONDS`](#env_REST_TIMEOUT_SECONDS) | `60` | Quanto attende una risposta una chiamata REST prima di fallire per timeout |
 | [`JQ_TIMEOUT_SECONDS`](#env_JQ_TIMEOUT_SECONDS) | `30` | Quanto può girare un filtro jq prima di essere fermato; l'output di jq è inoltre limitato a 64 MB |
 
-Tutte e tre hanno effetto al salvataggio, senza riavvio. Per un endpoint il cui certificato è firmato da una CA privata, lascia attiva la verifica
-e fornisci invece quella CA a Node.js: imposta `NODE_EXTRA_CA_CERTS` su un file PEM che la contiene nell'ambiente dell'app, poi riavvia l'app.
+Tutte e tre hanno effetto al salvataggio, senza riavvio. Per un endpoint il cui certificato è firmato da una CA privata, lascia attiva la verifica e fornisci invece quella CA a Node.js: imposta `NODE_EXTRA_CA_CERTS` su un file PEM che la contiene nell'ambiente dell'app, poi riavvia l'app.
 
 ---
 

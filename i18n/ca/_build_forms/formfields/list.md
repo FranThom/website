@@ -3,7 +3,7 @@ layout: default
 title: List
 parent: Camps de formulari
 nav_order: 13
-translated_from: c0b80c51afc1dcf1c4c5646e304f881cc43f7d1d
+translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
 ---
 
 # Camp List
@@ -244,9 +244,7 @@ Des de la 7.6.0 una llista indica, amb `readonlyColumns`, els camps del subformu
     - city
 ```
 
-En editar una fila existent, aquests camps es mostren amb un cadenat, desactivats, i la fila en conserva els valors; una fila nova
-els emplena com qualsevol altre camp, i la validació continua aplicant-se. La propietat va a la llista, no al subformulari, així que
-un subformulari pot ser de només lectura en una llista i editable en una altra. Substitueix el `readonlyColumns` de l'antic `table`.
+En editar una fila existent, aquests camps es mostren amb un cadenat, desactivats, i la fila en conserva els valors; una fila nova els emplena com qualsevol altre camp, i la validació continua aplicant-se. La propietat va a la llista, no al subformulari, així que un subformulari pot ser de només lectura en una llista i editable en una altra. Substitueix el `readonlyColumns` de l'antic `table`.
 
 ### Emplenar les files per endavant
 
@@ -304,8 +302,7 @@ Files carregades des d'una consulta a base de dades:
   query: SELECT hostname, role FROM servers WHERE active = 1
 ```
 
-`dbConfig` nomena una [base de dades](../databases.html) de **Connexions > Bases de dades** (des de la 7.5.0), o si no una credencial de tipus base de
-dades, com abans (vegeu [Bases de dades als formularis](../databases/in-forms.html)).
+`dbConfig` nomena una [base de dades](../databases.html) de **Connexions > Bases de dades** (des de la 7.5.0), o si no una credencial de tipus base de dades, com abans (vegeu [Bases de dades als formularis](../databases/in-forms.html)).
 
 #### Des d'una expressió local (`runLocal`)
 

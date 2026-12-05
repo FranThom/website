@@ -6,7 +6,7 @@ description: El teu compte, preferències, contrasenya, permisos i tokens d'API
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: f2ec61e6df09174e802478963ba70ff7dee51098
+translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
 ---
 
 # El teu perfil
@@ -28,8 +28,7 @@ Obre el teu perfil des de l'avatar de la part superior dreta: **Perfil**.
 
 ## Obrir una vista
 
-El menú de l'esquerra mostra les vistes del perfil per ordre alfabètic. Cada vista té la seva pròpia adreça,
-de manera que hi pots enllaçar directament:
+El menú de l'esquerra mostra les vistes del perfil per ordre alfabètic. Cada vista té la seva pròpia adreça, de manera que hi pots enllaçar directament:
 
 | Vista | Adreça |
 |---|---|
@@ -39,8 +38,7 @@ de manera que hi pots enllaçar directament:
 | Permisos | `/profile/permissions` |
 | Preferències | `/profile/preferences` |
 
-`/profile` sol obre la primera vista del menú. Les vistes que els teus rols no permeten estan amagades; la seva adreça obre la primera
-vista. **Tokens d'API** només es mostra quan un dels teus rols té l'opció de rol `allowApiTokens`.
+`/profile` sol obre la primera vista del menú. Les vistes que els teus rols no permeten estan amagades; la seva adreça obre la primera vista. **Tokens d'API** només es mostra quan un dels teus rols té l'opció de rol `allowApiTokens`.
 
 ---
 

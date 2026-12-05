@@ -3,7 +3,7 @@ layout: default
 title: Account
 parent: Je profiel
 nav_order: 1
-translated_from: 35964a289ed9b27e456ace0ed3fb2f930c55f533
+translated_from: 4f966037abe9d00b655f1cd33383ce237d5e3254
 ---
 
 # Account
@@ -18,5 +18,4 @@ De weergave Account toont als wie je bent aangemeld en wat je toegang bepaalt:
 
 - **Gebruikersnaam** en **Aanmeldtype**: een lokaal account, LDAP, Microsoft Entra ID of OpenID Connect.
 - **Groepen**: de groepen die bij je aanmelding horen, zoals `local/admins` of `ldap/Domain Admins`.
-- **Rollen**: de rollen in `config.yaml` die bij die groepen en bij je gebruiker passen. Ze bepalen
-  welke formulieren je ziet en welke opties je hebt.
+- **Rollen**: de [rollen](../repositories/roles.html) die bij die groepen en bij je gebruiker passen. Ze bepalen welke formulieren je ziet en welke opties je hebt.

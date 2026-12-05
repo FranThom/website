@@ -3,7 +3,7 @@ layout: default
 title: Remote expressies
 parent: Expressies
 nav_order: 2
-translated_from: 8d0f7560216da4a428e1935ac2b6de7b5428c243
+translated_from: 50e8251b0b68ae50be9ca278b90f3f0406b2b908
 ---
 
 # Remote expressies
@@ -20,8 +20,7 @@ Functies aan de serverkant voor datums, netwerken, bestanden, SSH en genummerde 
 De volgende voorbeelden draaien met de veldeigenschap `runLocal: false` (standaard).  
 Ze worden aan de serverkant geëvalueerd.
 
-Omdat het evalueren van code op de server een beveiligingsrisico is, wordt de expressie opgeschoond en beperkt tot de functies die
-met AnsibleForms worden meegeleverd en de [functies die je zelf toevoegt](#your-own-functions).  
+Omdat het evalueren van code op de server een beveiligingsrisico is, wordt de expressie opgeschoond en beperkt tot de functies die met AnsibleForms worden meegeleverd en de [functies die je zelf toevoegt](#your-own-functions).  
 Expressies aan de serverkant zijn bedoeld om informatie op te halen uit gegevensbronnen zoals bestanden, REST API's en SSH-commando's.
 
 {: .important }
@@ -93,7 +92,7 @@ fn.fnSsh('root','172.16.0.1','ls -la')
 
 ## Bestanden in een map opsommen
 
-Som de bestanden van een map op de AnsibleForms-server op, desgewenst recursief en gefilterd:
+Som de bestanden van een map op de controller op, desgewenst recursief en gefilterd:
 
 ```javascript
 fn.fnLs('/tmp',{ recursive: true, regex: '.*\\.log$', metadata: true })
@@ -128,9 +127,7 @@ fn.fnParseHtmlWithRegex('https://ansibleguy.com','<h2.*?>(.*?)</h2>','g')
 // { fullMatch, groups (the numbered group matches), namedGroups }
 ```
 
-De pagina wordt opgehaald onder [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) en
-[`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), net als bij de REST-functies. Anders dan die negeert ze
-`REST_IGNORE_CERTS` en `REST_TIMEOUT_SECONDS`: ze controleert altijd het certificaat en wacht hooguit 30 seconden.
+De pagina wordt opgehaald onder [`REST_ALLOWED_HOSTS`](../customization/security.html#env_REST_ALLOWED_HOSTS) en [`REST_DENIED_HOSTS`](../customization/security.html#env_REST_DENIED_HOSTS), net als bij de REST-functies. Anders dan die negeert ze `REST_IGNORE_CERTS` en `REST_TIMEOUT_SECONDS`: ze controleert altijd het certificaat en wacht hooguit 30 seconden.
 
 ---
 
@@ -200,8 +197,7 @@ fn.fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Op de server mislukt `fn.fnGetNumberedName` met een fout wanneer het eerste argument geen array is. De lokale expressie
-(zonder `fn.`) geeft in dat geval de standaardwaarde terug.
+Op de server mislukt `fn.fnGetNumberedName` met een fout wanneer het eerste argument geen array is. De lokale expressie (zonder `fn.`) geeft in dat geval de standaardwaarde terug.
 
 ---
 
@@ -235,8 +231,7 @@ export default {
   expression: fnc.fnSum($(disk_count), 10)
 ```
 
-Op dezelfde manier bevat `jq.custom.definitions` je eigen jq-definities. Die worden vóór elke jq-query gezet die de
-server uitvoert, zodat de [jq-query's](jq.html) van elke functie ze kunnen gebruiken.
+Op dezelfde manier bevat `jq.custom.definitions` je eigen jq-definities. Die worden vóór elke jq-query gezet die de server uitvoert, zodat de [jq-query's](jq.html) van elke functie ze kunnen gebruiken.
 
 Koppel in een container beide bestanden over die in de image heen, en herstart; ze worden gelezen wanneer de server start:
 
@@ -247,6 +242,4 @@ volumes:
 ```
 
 {: .warning }
-> Een eigen functie draait binnen het serverproces, met de rechten daarvan, telkens als een expressie haar aanroept. De
-> [sanitizer](index.html#security-concerns) controleert dat de expressie alleen `fn.`- en `fnc.`-functies aanroept; wat een
-> functie met haar argumenten doet, is jouw verantwoordelijkheid.
+> Een eigen functie draait binnen het serverproces, met de rechten daarvan, telkens als een expressie haar aanroept. De [sanitizer](index.html#security-concerns) controleert dat de expressie alleen `fn.`- en `fnc.`-functies aanroept; wat een functie met haar argumenten doet, is jouw verantwoordelijkheid.

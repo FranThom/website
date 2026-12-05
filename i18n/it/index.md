@@ -4,7 +4,7 @@ title: Home
 nav_order: 1
 description: "AnsibleForms: crea moduli dinamici basati sui dati per l'automazione con Ansible"
 permalink: /
-translated_from: 99aee5157823eac7674a411d032a7a133bb0ba5e
+translated_from: 96c08d39f1703adaa5ec223a372d51c1cbac6ea9
 ---
 
 <div class="af-hero">
@@ -35,7 +35,7 @@ Cosa porta AnsibleForms al tuo ambiente Ansible, e cosa può fare un singolo mod
     <ul class="af-feature-list">
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
-        <span class="af-feature-text"><strong>Piattaforme di automazione</strong><span>Playbook sugli RTE, template su Ascender, Semaphore e altro</span></span>
+        <span class="af-feature-text"><strong>Piattaforme di automazione</strong><span>Playbook in container, template su Ascender, Semaphore e altro</span></span>
       </li>
       <li>
         <span class="af-feature-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>

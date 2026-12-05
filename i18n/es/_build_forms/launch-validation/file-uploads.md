@@ -3,7 +3,7 @@ layout: default
 title: Subida de archivos
 parent: Validación del lanzamiento
 nav_order: 4
-translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
+translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
 ---
 
 # Subida de archivos
@@ -17,8 +17,7 @@ Cómo se validan los campos de archivo
 
 ---
 
-Un campo de archivo nunca se fía de lo que la petición de lanzamiento dice sobre un archivo. La validación del lanzamiento comprueba el propio archivo, en el
-disco del servidor.
+Un campo de archivo nunca se fía de lo que la petición de lanzamiento dice sobre un archivo. La validación del lanzamiento comprueba el propio archivo, en el disco del servidor.
 
 ---
 
@@ -59,5 +58,4 @@ Las reglas de un campo de archivo se comprueban contra la subida real, con los t
     description: Upload a .bin firmware image
 ```
 
-`minSize` y `maxSize` comparan el tamaño real del archivo, y `regex` su nombre. Con independencia de cualquier formulario,
-`UPLOAD_MAX_GB` limita el tamaño de una sola subida (10 GB por defecto).
+`minSize` y `maxSize` comparan el tamaño real del archivo, y `regex` su nombre. Con independencia de cualquier formulario, `UPLOAD_MAX_GB` limita el tamaño de una sola subida (10 GB por defecto).

@@ -64,8 +64,7 @@ Each advisory on GitHub gives the details: the impact, the conditions, the CVSS 
 
 ## What this means for your version
 
-An advisory names the versions it affects and the first version that is fixed. The fix ships in the supported releases,
-[7.x and 6.5.x](development.html#supported-versions), and older releases are not patched: upgrading is the fix.
+An advisory names the versions it affects and the first version that is fixed. The fix ships in the supported releases, [7.x and 6.5.x](development.html#supported-versions), and older releases are not patched: upgrading is the fix.
 
 Compare the version of an instance (**About** in the help menu, or `GET /api/v2/version`) with **Affected**.
 

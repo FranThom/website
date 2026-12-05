@@ -3,7 +3,7 @@ layout: default
 title: Fer pull dels canvis
 parent: Repositoris Git
 nav_order: 3
-translated_from: cda5438134c664e4ed8f3310b7e0580ad7a24fd6
+translated_from: 7246a93090631bfacd42d33cf40e93666cf517fb
 ---
 
 # Fer pull dels canvis
@@ -19,8 +19,7 @@ Pulls programats, manuals i per API, i els canvis locals
 
 ## Fer pull dels canvis
 
-Es fa pull d'un repositori segons la seva programació, en arrencar, des de la pàgina o a través de l'API; no hi ha cap punt final de webhook. Des de la 7.9.0 un
-repositori desactivat no se'n fa pull per cap d'ells (vegeu [Desactivar un repositori](adding.html#turning-a-repository-off)).
+Es fa pull d'un repositori segons la seva programació, en arrencar, des de la pàgina o a través de l'API; no hi ha cap punt final de webhook. Des de la 7.9.0 un repositori desactivat no se'n fa pull per cap d'ells (vegeu [Desactivar un repositori](adding.html#turning-a-repository-off)).
 
 | Disparador | Com |
 |---|---|
@@ -38,17 +37,13 @@ AnsibleForms no té cap receptor de webhooks dedicat, però una tasca de CI o un
 curl -X POST -H "Authorization: Bearer $TOKEN" https://af.example.com/api/v2/repository/forms/pull
 ```
 
-Crea el token tal com es descriu a [Tokens d'API](../profile/api-token.html), per a un usuari el rol del qual tingui `showSettings` o
-`showConnectionsSettings`. `/api/v2/forms-repos/pull/<name>`, en canvi, necessita `showDesigner` i `allowFormDesign`, amb el dissenyador
-activat ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` retorna el
-`head`, l'`status` i l'`output`, de manera que un pipeline pot comprovar quin commit executa la instància després d'un pull.
+Crea el token tal com es descriu a [Tokens d'API](../profile/api-token.html), per a un usuari el rol del qual tingui `showSettings` o `showConnectionsSettings`. `/api/v2/forms-repos/pull/<name>`, en canvi, necessita `showDesigner` i `allowFormDesign`, amb el dissenyador activat ([`SHOW_DESIGNER`](../customization/features.html#env_SHOW_DESIGNER)). `GET /api/v2/repository/<name>` retorna el `head`, l'`status` i l'`output`, de manera que un pipeline pot comprovar quin commit executa la instància després d'un pull.
 
 ### Canvis locals
 
 Un pull no sobreescriu mai feina que encara no s'ha enviat, així que un pull programat comprova la còpia de treball abans d'executar-se.
 
-Un pull programat s'omet mentre la còpia de treball té canvis sense commit o commits sense push, i mentre un dissenyador
-té el bloqueig del dissenyador. Un pull manual d'una còpia de treball amb canvis en conflicte falla amb:
+Un pull programat s'omet mentre la còpia de treball té canvis sense commit o commits sense push, i mentre un dissenyador té el bloqueig del dissenyador. Un pull manual d'una còpia de treball amb canvis en conflicte falla amb:
 
 ```
 Repository '<name>' has local changes that block the pull. Use 'Save (repository)' to push them first, or discard them.

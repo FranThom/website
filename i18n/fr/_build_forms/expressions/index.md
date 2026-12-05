@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /expressions/
-translated_from: 52d74e32540fba4dfa5078c8976147b39a2ad2cf
+translated_from: 75c7080097a753edcd3796f761c2a2ed100cbef9
 ---
 
 # Expressions
@@ -30,9 +30,7 @@ L'attribut `expression` est disponible sur plusieurs types de champ :
 - champ `html` : pour construire son contenu HTML
 - champs `yaml` et `list` : pour remplir leurs données
 
-Les expressions JavaScript sont évaluées soit **côté serveur** (par défaut), soit **côté client**, selon la propriété `runLocal` du champ.
-Un champ `html`, ainsi que les types de champ `local`, `local_out` et `credential`, exécutent toujours leur expression dans le navigateur, quelle que soit
-la valeur de `runLocal`.
+Les expressions JavaScript sont évaluées soit **côté serveur** (par défaut), soit **côté client**, selon la propriété `runLocal` du champ. Un champ `html`, ainsi que les types de champ `local`, `local_out` et `credential`, exécutent toujours leur expression dans le navigateur, quelle que soit la valeur de `runLocal`.
 
 - **Côté serveur** (`runLocal: false`, la valeur par défaut) : des fonctions prédéfinies qui récupèrent des données depuis des API, des fichiers et des bases de données.
 - **Côté client** (`runLocal: true`) : le code exploite tout le moteur JavaScript dans le bac à sable du navigateur pour les calculs, transformations et manipulations.
@@ -43,12 +41,10 @@ la valeur de `runLocal`.
 
 Comme les expressions sont évaluées avec la fonction JavaScript `eval`, l'injection de code est un risque potentiel :
 
-- **Les expressions côté serveur** passent d'abord par un filtre : chaque appel doit être une fonction `fn.` ou `fnc.`, et les lignes multiples,
-  `;`, les template literals, `process.env` et les moyens de sortir d'`eval` (`import`, `require`, `constructor`, ...) sont refusés.
+- **Les expressions côté serveur** passent d'abord par un filtre : chaque appel doit être une fonction `fn.` ou `fnc.`, et les lignes multiples, `;`, les template literals, `process.env` et les moyens de sortir d'`eval` (`import`, `require`, `constructor`, ...) sont refusés.
 - **Les expressions côté client** sont évaluées dans le bac à sable du navigateur et peuvent être considérées comme sûres.
 
-La sévérité du filtre dépend de
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) :
+La sévérité du filtre dépend de [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER) :
 
 | Valeur | Expressions côté serveur |
 |---|---|

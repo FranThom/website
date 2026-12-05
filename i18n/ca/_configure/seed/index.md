@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: 2b822a743098b34a076163694c0b025e02ba166e
+translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
 ---
 
 # Llavor de configuració
@@ -25,12 +25,11 @@ Per a administradors que aprovisionen des de git: declara els objectes d'adminis
 
 ## Què cobreix
 
-Posa a `CONFIG_SEED_PATH` un fitxer YAML, i AnsibleForms l'aplica en arrencar. El fitxer declara objectes i ajustos que altrament
-només existeixen a la base de dades:
+Posa a `CONFIG_SEED_PATH` un fitxer YAML, i AnsibleForms l'aplica en arrencar. El fitxer declara objectes i ajustos que altrament només existeixen a la base de dades:
 
 | Secció             | Què declara                                                                       |
 |--------------------|-----------------------------------------------------------------------------------|
-| `runners`          | On s'executen les tasques: RTE, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins |
+| `runners`          | On s'executen les tasques: AnsibleForms, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins |
 | `secret_stores`    | Magatzems de secrets (HashiCorp Vault, ...)                                       |
 | `credentials`      | Credencials                                                                       |
 | `registries`       | Els registres de contenidors dels entorns d'execució, des de la 7.9.0              |
@@ -55,24 +54,19 @@ només existeixen a la base de dades:
 | `ssh`              | La clau privada SSH de l'aplicació i els seus amfitrions coneguts, des de la 7.8.0 |
 | `awx`              | Obsolet des de la 7, eliminat a la 8: fes servir `runners` amb `type: awx`        |
 
-L'[Exemple](example.html) mostra totes les seccions, i [Objectes gestionats](managed-objects.html) fins on és propietària la llavor del que
-declara cadascuna: la majoria de seccions fan que els seus objectes siguin només de lectura a l'aplicació, unes poques només els creen o els canvien.
+L'[Exemple](example.html) mostra totes les seccions, i [Objectes gestionats](managed-objects.html) fins on és propietària la llavor del que declara cadascuna: la majoria de seccions fan que els seus objectes siguin només de lectura a l'aplicació, unes poques només els creen o els canvien.
 
-Una llavor escrita abans de la 7 continua funcionant: cada element de la seva secció `awx` s'aplica com un runner de tipus `awx`, i el registre
-n'avisa a cada aplicació. Mou aquests elements a `runners` amb `type: awx` abans d'actualitzar a la 8.
+Una llavor escrita abans de la 7 continua funcionant: cada element de la seva secció `awx` s'aplica com un runner de tipus `awx`, i el registre n'avisa a cada aplicació. Mou aquests elements a `runners` amb `type: awx` abans d'actualitzar a la 8.
 
-La llavor **no** és el mateix que `config.yaml` (`CONFIG_PATH`), la configuració de base de les categories, els rols i les constants. Un
-repositori els pot contenir en lloc seu, i aquest repositori és un dels objectes que declara la llavor, de manera que la llavor no pot viure a dins seu.
+La llavor **no** conté els rols, ni les categories ni les constants: els conté un repositori ([configuració a git](../repositories/config-as-code.html)), i si no la configuració base (`CONFIG_PATH`) i les seves carpetes locals. Aquest repositori és un dels objectes que declara la llavor, de manera que la llavor no pot viure a dins seu.
 
-El primer admin continua venint d'`ADMIN_USERNAME` / `ADMIN_PASSWORD`, i els usuaris de LDAP o SSO del seu directori en iniciar sessió.
-Des de la 7.8.0 les seccions `users` i `groups` poden afegir usuaris i grups locals, i bloquejar un usuari d'un directori abans que iniciï sessió.
+El primer admin continua venint d'`ADMIN_USERNAME` / `ADMIN_PASSWORD`, i els usuaris de LDAP o SSO del seu directori en iniciar sessió. Des de la 7.8.0 les seccions `users` i `groups` poden afegir usuaris i grups locals, i bloquejar un usuari d'un directori abans que iniciï sessió.
 
 ---
 
 ## Seccions reanomenades
 
-Des de la 7.8.0 quatre seccions porten el nom de les claus amb què un [repositori git](../repositories/) desa els mateixos objectes, sense
-`controller_` (`sso:` per a `controller_sso:`):
+Des de la 7.8.0 quatre seccions porten el nom de les claus amb què un [repositori git](../repositories/) desa els mateixos objectes, sense `controller_` (`sso:` per a `controller_sso:`):
 
 | Abans de la 7.8.0         | Des de la 7.8.0    |
 |---------------------------|--------------------|
@@ -81,9 +75,7 @@ Des de la 7.8.0 quatre seccions porten el nom de les claus amb què un [reposito
 | `notification_channels:`  | `notifications:`   |
 | `chat:`                   | `chat_assistant:`  |
 
-Els seus elements no canvien. Els noms antics encara es llegeixen, obsolets des de la 7.8.0 i eliminats a la 8: cadascun que s'aplica
-registra un avís al registre del servidor, amb el nom nou. Una llavor que dona una mateixa secció amb tots dos noms es rebutja. Reanomena-les
-al fitxer abans d'actualitzar a la 8.
+Els seus elements no canvien. Els noms antics encara es llegeixen, obsolets des de la 7.8.0 i eliminats a la 8: cadascun que s'aplica registra un avís al registre del servidor, amb el nom nou. Una llavor que dona una mateixa secció amb tots dos noms es rebutja. Reanomena-les al fitxer abans d'actualitzar a la 8.
 
 ---
 

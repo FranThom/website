@@ -3,7 +3,7 @@ layout: default
 title: Vanuit de broncode
 parent: Upgraden
 nav_order: 3
-translated_from: f01384ded41bf8e1913196bb78e7ea1a6532989c
+translated_from: 03e6c582234e8e1b56d993a61d93d3f511a2834c
 ---
 
 # Vanuit de broncode
@@ -17,9 +17,7 @@ Upgrade een installatie die vanuit de broncode is gebouwd
 
 ---
 
-Een installatie die vanuit de broncode is gebouwd, upgrade je door de nieuwe release uit te checken, opnieuw te bouwen en de
-applicatie te herstarten. Je instellingen, formulieren, playbooks, certificaten en logs staan in `server/persistent`, dat Git en de
-build niet wijzigen.
+Een installatie die vanuit de broncode is gebouwd, upgrade je door de nieuwe release uit te checken, opnieuw te bouwen en de applicatie te herstarten. Je instellingen, formulieren, playbooks, certificaten en logs staan in `server/persistent`, dat Git en de build niet wijzigen.
 
 ---
 
@@ -36,8 +34,7 @@ Bereid de upgrade zo voor dat je terug kunt als er iets misgaat:
 
 ## 1. Haal de nieuwe release op
 
-Haal de release-tags op en check de gewenste release uit. Release-tags dragen het versienummer, en `git tag` toont
-ze; de branch `main` kan wijzigingen bevatten die nog niet zijn uitgebracht:
+Haal de release-tags op en check de gewenste release uit. Release-tags dragen het versienummer, en `git tag` toont ze; de branch `main` kan wijzigingen bevatten die nog niet zijn uitgebracht:
 
 ```bash
 cd /srv/apps/ansibleforms
@@ -78,17 +75,15 @@ Vergelijk `.env.example`, in de root van de repository, met je `persistent/.env`
 
 ## 3. Herstarten
 
-Herstart de applicatie en de RTE om de nieuwe code te laden. Het databaseschema wordt bij de eerste start geüpgraded:
+Herstart de applicatie en haar runner, de [Node-runner](../rte/run.html) (dezelfde server met `AF_ROLE=rte`), om de nieuwe code te laden. Het databaseschema wordt bij de eerste start geüpgraded:
 
 ```bash
 pm2 restart ansibleforms ansibleforms-rte
 ```
 
-Kom je van 7.2, dan draaide de RTE in databasemodus, met de database-instellingen en `RTE_URL`, verouderd in 7.3.0 en verwijderd in 8.0.0.
-Start hem opnieuw in inbound-modus, en declareer zijn runner met een RTE-referentie in de seed of onder **Verbindingen → Runners**, zoals de
-[installatie](../installation/from-source.html#run) laat zien: `pm2 delete ansibleforms-rte`, en daarna het bijbehorende `pm2 start`-commando.
+Kom je van 7.2, dan draaide de runner in databasemodus, met de database-instellingen en `RTE_URL`, verouderd in 7.3.0 en verwijderd in 8.0.0. Start hem opnieuw in inbound-modus, en declareer hem met een AnsibleForms-referentie in de seed of onder **Verbindingen → Runners**, zoals de [installatie](../installation/from-source.html#run) laat zien: `pm2 delete ansibleforms-rte`, en daarna het bijbehorende `pm2 start`-commando.
 
-Draai je de applicatie zonder PM2, stop dan `npm run start` en start het opnieuw.
+Draai je de applicatie zonder PM2, stop dan `npm run start` en het proces van de runner, en start ze opnieuw.
 
 ---
 
@@ -100,13 +95,10 @@ Volg het log van de applicatie terwijl die start:
 pm2 logs ansibleforms
 ```
 
-In AnsibleForms toont **Help → Over** de versie die draait, en **Instellingen → Status** de gezondheid van de
-database, het schema en de andere systemen waarvan AnsibleForms afhankelijk is.
+In AnsibleForms toont **Help → Over** de versie die draait, en **Instellingen → Status** de gezondheid van de database, het schema en de andere systemen waarvan AnsibleForms afhankelijk is.
 
 ---
 
 ## Terugdraaien
 
-Om terug te gaan naar de release die je eerder draaide, de versie die **Help → Over** vóór de upgrade toonde, check je de tag daarvan uit met
-`git checkout <version>`, en bouw en herstart je zoals in stap 2 en 3. Als die release niet start op de geüpgradede database, herstel je de back-up die je onder
-**Instellingen → Back-ups** hebt gemaakt.
+Om terug te gaan naar de release die je eerder draaide, de versie die **Help → Over** vóór de upgrade toonde, check je de tag daarvan uit met `git checkout <version>`, en bouw en herstart je zoals in stap 2 en 3. Als die release niet start op de geüpgradede database, herstel je de back-up die je onder **Instellingen → Back-ups** hebt gemaakt.

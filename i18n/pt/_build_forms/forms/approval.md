@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Pontos de aprovação
-parent: Formulários
+parent: "Tipos de formulário"
 nav_order: 8
-translated_from: c2784dd4ac7ac41ef7f18fafdc4a6c468575c405
+translated_from: 955c9239a8f03b8adae51c380536c7402fd2ad26
 ---
 
 # Pontos de aprovação
@@ -32,8 +32,7 @@ Um ponto de aprovação coloca a tarefa em pausa no sítio onde está no formul�
 
 ## Aprovar a sua própria tarefa
 
-A partir da 7.3.0, o utilizador que lançou uma tarefa não a pode aprovar, mesmo que tenha uma das funções da aprovação, pelo que é precisa uma segunda pessoa; um administrador pode sempre aprovar, incluindo as suas próprias tarefas.
-Quem lançou a tarefa pode ainda assim rejeitá-la (retirá-la). Defina `allowSelf: true` quando essa pessoa também a puder aprovar, por exemplo num formulário de teste:
+A partir da 7.3.0, o utilizador que lançou uma tarefa não a pode aprovar, mesmo que tenha uma das funções da aprovação, pelo que é precisa uma segunda pessoa; um administrador pode sempre aprovar, incluindo as suas próprias tarefas. Quem lançou a tarefa pode ainda assim rejeitá-la (retirá-la). Defina `allowSelf: true` quando essa pessoa também a puder aprovar, por exemplo num formulário de teste:
 
 ```yaml
 approval:

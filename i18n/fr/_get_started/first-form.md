@@ -2,7 +2,7 @@
 layout: default
 title: Votre premier formulaire
 nav_order: 2
-translated_from: 26f445060b68070d02251e1c756c6253e5cf85fb
+translated_from: fedf7ed13913481cd85fe203273c754ce42914ab
 ---
 
 # Votre premier formulaire
@@ -22,15 +22,13 @@ Ce tutoriel part d'une installation neuve, voir [Installation](installation/). I
 
 ## 1. Se connecter
 
-Ouvrez AnsibleForms dans un navigateur et connectez-vous en tant qu'administrateur.
-
-Le compte par défaut est `admin` / `AnsibleForms!123` (ou vos valeurs [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)) ; la page **Formulaires** s'ouvre :
+Ouvrez AnsibleForms dans un navigateur et connectez-vous en tant qu'administrateur. Le compte par défaut est `admin` / `AnsibleForms!123` (ou vos valeurs [`ADMIN_*`](customization/server.html#env_ADMIN_USERNAME)) ; la page **Formulaires** s'ouvre :
 
 ![La page Formulaires, avec des formulaires d'exemple](assets/screenshots/dashboard.jpg)
 
 ---
 
-## 2. Écrire le playbook
+## 2. Écrire le playbook Ansible
 
 Un formulaire `ansible` exécute un playbook du dossier des playbooks, le playbook vient donc en premier. Enregistrez ceci sous `hello.yaml` :
 
@@ -48,8 +46,7 @@ Un formulaire `ansible` exécute un playbook du dossier des playbooks, le playbo
 
 Le playbook lit quatre variables. Le formulaire que vous construisez ensuite les envoie comme extravars, une par champ.
 
-Placez le fichier dans le dossier `playbooks` du dossier persistant
-([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)) ; créez le dossier s'il n'existe pas encore :
+Placez le fichier dans le dossier `playbooks` du dossier persistant ([`ANSIBLE_PATH`](customization/paths.html#env_ANSIBLE_PATH)) ; créez le dossier s'il n'existe pas encore :
 
 <div class="af-tabs" data-tab-group="install">
 <div class="af-tab-list" role="tablist">
@@ -101,8 +98,7 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 </div>
 
 {: .note }
-> Quand un dépôt git a **Utiliser pour les playbooks ?** activé, les playbooks sont exécutés depuis ce dépôt à la place :
-> commitez-y `hello.yaml`. Voir [Concepteur et git](gui/designer-and-git.html).
+> Quand un dépôt git a **Utiliser pour les playbooks ?** activé, les playbooks sont exécutés depuis ce dépôt à la place : commitez-y `hello.yaml`. Voir [Concepteur et git](gui/designer-and-git.html).
 
 ---
 
@@ -111,10 +107,8 @@ cp hello.yaml /srv/apps/ansibleforms/server/persistent/playbooks/
 Les formulaires sont des fichiers YAML dans le dossier des formulaires. Le Concepteur les modifie dans le navigateur et les vérifie avant d'enregistrer.
 
 1. Cliquez sur **Concepteur** dans le menu du haut, puis sur **Formulaires** dans le menu de gauche.
-2. Cliquez sur l'interrupteur en haut à droite (**Démarrer le concepteur**). Il verrouille la configuration pour que personne d'autre ne la modifie en même
-   temps, puis affiche **Verrouillé par moi**.
-3. Cliquez sur **Nouveau fichier**, le premier bouton de la barre d'outils, et saisissez le nom de fichier `hello-world.yaml`. Le Concepteur y ajoute un formulaire
-   appelé `New Form`.
+2. Cliquez sur l'interrupteur en haut à droite (**Démarrer le concepteur**). Il verrouille la configuration pour que personne d'autre ne la modifie en même temps, puis affiche **Verrouillé par moi**.
+3. Cliquez sur **Nouveau fichier**, le premier bouton de la barre d'outils, et saisissez le nom de fichier `hello-world.yaml`. Le Concepteur y ajoute un formulaire appelé `New Form`.
 4. Remplacez le YAML de l'éditeur par ce formulaire :
 
 ```yaml
@@ -171,8 +165,7 @@ Le formulaire utilise quatre types de champs :
 
 `vm_size` affiche les deux colonnes, `size` et `cpus`, et envoie `size`, la première ; `valueColumn` en choisit une autre.
 
-`roles: [default]` permet à tout utilisateur connecté d'exécuter le formulaire, et `categories: [Default]` le place dans la catégorie que définit le
-`config.yaml` par défaut.
+`roles: [default]` permet à tout utilisateur connecté d'exécuter le formulaire, et `categories: [Default]` le place dans la [catégorie `Default`](repositories/categories.html#category-fields), qui existe toujours.
 
 {: .note }
 > Vous pouvez aussi copier `hello-world.yaml` dans [`FORMS_FOLDER_PATH`](customization/paths.html#env_FORMS_FOLDER_PATH), et [le valider dans VS Code](faq.html#vs-code-validation-for-form-files).
@@ -181,10 +174,7 @@ Le formulaire utilise quatre types de champs :
 
 ## 4. Le lancer
 
-Ouvrez le formulaire depuis la page **Formulaires** : cliquez sur **Formulaires** dans le menu du haut et choisissez **Hello world** dans la catégorie **Default**.
-
-Saisissez votre nom et modifiez les autres champs si vous le souhaitez. Cliquez sur **Afficher les variables supplémentaires** pour voir ce que le playbook va
-recevoir, puis cliquez sur **Soumettre** :
+Ouvrez le formulaire depuis la page **Formulaires** : cliquez sur **Formulaires** dans le menu du haut et choisissez **Hello world** dans la catégorie **Default**. Saisissez votre nom et modifiez les autres champs si vous le souhaitez. Cliquez sur **Afficher les variables supplémentaires** pour voir ce que le playbook va recevoir, puis cliquez sur **Soumettre** :
 
 ![Un formulaire](assets/screenshots/form.jpg)
 
@@ -206,8 +196,7 @@ L'avertissement sur le localhost implicite est normal sans inventaire ; un vrai 
 
 Chaque lancement est conservé comme un job. Cliquez sur **Jobs** dans le menu du haut : le nouveau job est en tête de **Tous les jobs**.
 
-Cliquez sur le job pour revoir sa sortie, et sur **Afficher les variables supplémentaires** pour voir ce qui a été envoyé. Les icônes devant chaque job
-le relancent ou le suppriment :
+Cliquez sur le job pour revoir sa sortie, et sur **Afficher les variables supplémentaires** pour voir ce qui a été envoyé. Les icônes devant chaque job le relancent ou le suppriment :
 
 ![L'historique des jobs](assets/screenshots/job-output.jpg)
 
@@ -220,5 +209,5 @@ Développez ce formulaire à l'aide des pages de référence :
 * **[Formulaires](forms/)** : chaque propriété de formulaire, les modèles sur les runners, les formulaires workflow, les points d'approbation et les notifications
 * **[Champs de formulaire](formfields/)** : tous les types de champs, avec la validation, les dépendances et la mise en page
 * **[Expressions](expressions/)** : remplir les champs depuis des API REST, des bases de données et des fichiers
-* **[Rôles](config/roles.html)** et **[catégories](config/categories.html)** dans `config.yaml` : décider qui voit quel formulaire
+* **[Rôles](repositories/roles.html)** et **[catégories](repositories/categories.html)** : décider qui voit quel formulaire, et où
 * **[Comment ça marche](how-it-works.html)** : ce qui se passe derrière un lancement, et où tout est stocké

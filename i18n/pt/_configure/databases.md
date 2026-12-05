@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
+translated_from: 132dcc0a641567551257171dbc8b5f85965dafb5
 ---
 
 # Bases de dados
@@ -35,8 +35,7 @@ Para administradores: dê nome às bases de dados que os seus formulários consu
 
 ## Como funciona
 
-A partir da 7.5.0, uma **base de dados** é uma ligação própria, adicionada em **Ligações > Bases de dados**, entre **Cofres de segredos** e
-**Runners**. Tem três coisas:
+A partir da 7.5.0, uma **base de dados** é uma ligação própria, adicionada em **Ligações > Bases de dados**, entre **Cofres de segredos** e **Runners**. Tem três coisas:
 
 | Campo | O que é |
 |---|---|
@@ -44,9 +43,7 @@ A partir da 7.5.0, uma **base de dados** é uma ligação própria, adicionada e
 | Descrição | Para que serve |
 | Credencial | A credencial de [Ligações > Credenciais](credentials.html), do tipo **Base de dados**, com que se liga |
 
-A credencial guarda tudo sobre a ligação, como antes: o tipo de base de dados (MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB),
-o host e a porta, o nome da base de dados, o TLS, e o utilizador e a palavra-passe, guardados cifrados ou lidos de um [cofre de segredos](secret-stores/).
-Uma base de dados não tem endereço nem segredo próprios, por isso uma base de dados e um runner escolhem a sua credencial da mesma forma.
+A credencial guarda tudo sobre a ligação, como antes: o tipo de base de dados (MySQL, MSSQL, PostgreSQL, Oracle ou MongoDB), o host e a porta, o nome da base de dados, o TLS, e o utilizador e a palavra-passe, guardados cifrados ou lidos de um [cofre de segredos](secret-stores/). Uma base de dados não tem endereço nem segredo próprios, por isso uma base de dados e um runner escolhem a sua credencial da mesma forma.
 
 Um campo consulta uma base de dados nomeando-a no `dbConfig`:
 
@@ -57,8 +54,7 @@ Um campo consulta uma base de dados nomeando-a no `dbConfig`:
   query: select name from cmdb.city
 ```
 
-Um nome que não é uma base de dados é procurado como uma credencial do tipo base de dados, como antes da 7.5.0, por isso os formulários mais
-antigos continuam a funcionar sem alterações (consulte [Bases de dados nos formulários](databases/in-forms.html)).
+Um nome que não é uma base de dados é procurado como uma credencial do tipo base de dados, como antes da 7.5.0, por isso os formulários mais antigos continuam a funcionar sem alterações (consulte [Bases de dados nos formulários](databases/in-forms.html)).
 
 ---
 
@@ -66,10 +62,7 @@ antigos continuam a funcionar sem alterações (consulte [Bases de dados nos for
 
 A partir da 7.9.0 uma base de dados tem um interruptor **Ativado**, ligado por predefinição: desligada, fica como está, mas nenhum formulário a consulta.
 
-Desligue-a com **Desativar** no menu da sua linha, de imediato, ou com o interruptor **Ativado** no fim do seu separador **Detalhes**, escrito por
-**Guardar**. Enquanto está desligada, um campo cujo `dbConfig` a nomeia falha, dizendo `The database '<name>' is disabled`, e o mesmo acontece com o seu
-**Testar ligação**. Uma credencial com o mesmo nome não é tomada no seu lugar. O [seed de configuração](seed/) e as entradas
-`controller_databases:` de um repositório aceitam `enabled: false` para uma que esteja desligada.
+Desligue-a com **Desativar** no menu da sua linha, de imediato, ou com o interruptor **Ativado** no fim do seu separador **Detalhes**, escrito por **Guardar**. Enquanto está desligada, um campo cujo `dbConfig` a nomeia falha, dizendo `The database '<name>' is disabled`, e o mesmo acontece com o seu **Testar ligação**. Uma credencial com o mesmo nome não é tomada no seu lugar. O [seed de configuração](seed/) e as entradas `controller_databases:` de um repositório aceitam `enabled: false` para uma que esteja desligada.
 
 ---
 
@@ -77,12 +70,9 @@ Desligue-a com **Desativar** no menu da sua linha, de imediato, ou com o interru
 
 A atualização preenche **Ligações > Bases de dados** uma vez, para que os formulários que tem continuem a funcionar sem alterações.
 
-Cria uma base de dados para cada credencial do tipo base de dados, com o nome e a descrição da credencial, ligando-se com essa
-credencial. Um formulário cujo `dbConfig` nomeia a credencial encontra agora a base de dados com o mesmo nome, que se liga com a mesma
-credencial: o resultado é o mesmo. As credenciais mantêm todos os campos que têm.
+Cria uma base de dados para cada credencial do tipo base de dados, com o nome e a descrição da credencial, ligando-se com essa credencial. Um formulário cujo `dbConfig` nomeia a credencial encontra agora a base de dados com o mesmo nome, que se liga com a mesma credencial: o resultado é o mesmo. As credenciais mantêm todos os campos que têm.
 
-A atualização corre uma única vez: uma base de dados eliminada depois não volta a ser criada, e uma credencial de base de dados adicionada
-mais tarde não recebe nenhuma base de dados até que adicione uma.
+A atualização corre uma única vez: uma base de dados eliminada depois não volta a ser criada, e uma credencial de base de dados adicionada mais tarde não recebe nenhuma base de dados até que adicione uma.
 
 ---
 
@@ -90,8 +80,7 @@ mais tarde não recebe nenhuma base de dados até que adicione uma.
 
 Uma credencial com que uma base de dados se liga está em uso, tal como uma com que um runner inicia sessão.
 
-Não pode ser eliminada nem renomeada enquanto uma base de dados a nomear, e o separador **Usado por** da sua página lista as bases de dados (consulte
-[Credenciais em uso](credentials.html#credentials-in-use)). Eliminar uma base de dados deixa a sua credencial como está.
+Não pode ser eliminada nem renomeada enquanto uma base de dados a nomear, e o separador **Usado por** da sua página lista as bases de dados (consulte [Credenciais em uso](credentials.html#credentials-in-use)). Eliminar uma base de dados deixa a sua credencial como está.
 
 ---
 
@@ -99,11 +88,7 @@ Não pode ser eliminada nem renomeada enquanto uma base de dados a nomear, e o s
 
 As bases de dados seguem as opções de função das credenciais que nomeiam.
 
-A lista, a página de uma base de dados e a sua API precisam da opção de função `showSettings` ou `showConnectionsSettings`, tal como as credenciais.
-Só um admin pode fazer uma base de dados ligar-se com uma credencial que só um admin pode nomear, como uma que lê a sua palavra-passe de um
-cofre de segredos (consulte [Quem pode alterar uma credencial](credentials.html#who-may-change-a-credential)): os formulários que a consultam
-ligar-se-iam com essa credencial, e **Testar ligação** enviaria o seu segredo para o seu servidor. Outro utilizador pode voltar a guardar uma
-base de dados com a credencial que ela já nomeia.
+A lista, a página de uma base de dados e a sua API precisam da opção de função `showSettings` ou `showConnectionsSettings`, tal como as credenciais. Só um admin pode fazer uma base de dados ligar-se com uma credencial que só um admin pode nomear, como uma que lê a sua palavra-passe de um cofre de segredos (consulte [Quem pode alterar uma credencial](credentials.html#who-may-change-a-credential)): os formulários que a consultam ligar-se-iam com essa credencial, e **Testar ligação** enviaria o seu segredo para o seu servidor. Outro utilizador pode voltar a guardar uma base de dados com a credencial que ela já nomeia.
 
 Uma base de dados declarada no [config seed](seed/) é só de leitura na sua página: altere-a antes no ficheiro de seed.
 
@@ -113,8 +98,7 @@ Uma base de dados declarada no [config seed](seed/) é só de leitura na sua pá
 
 Um seed declara as suas bases de dados numa secção `databases:`, depois das credenciais que estas nomeiam.
 
-Cada item tem um `name`, uma `credential` do tipo base de dados e, opcionalmente, uma `description`. A credencial pode vir da secção
-`credentials` do mesmo seed ou ser uma criada na aplicação:
+Cada item tem um `name`, uma `credential` do tipo base de dados e, opcionalmente, uma `description`. A credencial pode vir da secção `credentials` do mesmo seed ou ser uma criada na aplicação:
 
 ```yaml
 credentials:

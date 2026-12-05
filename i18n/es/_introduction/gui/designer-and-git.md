@@ -7,7 +7,7 @@ redirect_from:
   - /gui/builtin-designer.html
   - /gui/git-repositories.html
   - /gui/git-repository-editor.html
-translated_from: cac87e4a1cca1fbbaa06fb153104a3964d578f25
+translated_from: 76d8ae301ce83f5f267051544ae9eee629d83e21
 ---
 
 # Diseñador y git
@@ -23,8 +23,7 @@ Editar formularios y guardarlos en git
 
 ## Diseñador integrado
 
-Edita formularios, categorías, constantes, archivos de variables, playbooks, inventories y workflows, cada uno como YAML, con campos (Visual)
-y como vista previa. Las páginas del [Diseñador](../designer/) describen cada sección.
+Edita formularios, categorías, constantes, archivos de variables, playbooks, inventories y workflows, cada uno como YAML, con campos (Visual) y como vista previa. Las páginas del [Diseñador](../designer/) describen cada sección.
 
 ![Diseñador integrado](../assets/screenshots/designer.jpg)
 

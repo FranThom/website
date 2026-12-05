@@ -2,7 +2,7 @@
 layout: default
 title: Ottenere aiuto
 nav_order: 3
-translated_from: dfdabe97bba34b6e588429ab17c3c458a136c81c
+translated_from: 70c68c1385bc615a6baaf9d2591a6f445f7b0399
 ---
 
 # Ottenere aiuto
@@ -50,8 +50,7 @@ Una segnalazione riproducibile viene risolta più in fretta. Il template per i b
 * **Passi per riprodurre** : cosa hai fatto, cosa ti aspettavi, e cosa è successo invece
 * **Prove** : le righe rilevanti del log del server, e uno screenshot quando il problema è visibile
 
-Per un problema con un modulo, includi una definizione minima del modulo che lo mostri. Togli password, token, nomi host e qualsiasi
-altro dato privato da log e moduli prima di pubblicarli: issue e discussioni sono pubbliche.
+Per un problema con un modulo, includi una definizione minima del modulo che lo mostri. Togli password, token, nomi host e qualsiasi altro dato privato da log e moduli prima di pubblicarli: issue e discussioni sono pubbliche.
 
 ---
 
@@ -59,5 +58,4 @@ altro dato privato da log e moduli prima di pubblicarli: issue e discussioni son
 
 **Non aprire mai una issue pubblica per questo:** usa [Report a vulnerability](https://github.com/ansibleforms/ansibleforms/security/advisories/new), che vedono solo i maintainer.
 
-La [politica di sicurezza](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) elenca le versioni supportate e
-cosa succede dopo la segnalazione.
+La [politica di sicurezza](https://github.com/ansibleforms/ansibleforms/blob/main/SECURITY.md) elenca le versioni supportate e cosa succede dopo la segnalazione.

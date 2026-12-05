@@ -13,7 +13,7 @@ redirect_from:
   - /gui/job-logs.html
   - /gui/multi-step.html
   - /gui/schedules.html
-translated_from: 951f0d014ee94f1c1c52883277a003d7eb67a6ec
+translated_from: 479c15da3ca2892df3ddc82f0da0ba95e07f7999
 ---
 
 # Formulieren en jobs
@@ -85,8 +85,7 @@ Alle jobs met hun status en tijden, gefilterd op status via het linkermenu.
 
 ## Multistep
 
-Een multistep-job, met de uitvoer van elke stap onder de hoofdjob. Multistep-formulieren zijn verouderd sinds 7: een
-[workflow](../workflows/) rijgt in plaats daarvan playbooks, templates en goedkeuringen aan elkaar.
+Een multistep-job, met de uitvoer van elke stap onder de hoofdjob. Multistep-formulieren zijn verouderd sinds 7: een [workflow](../workflows/) rijgt in plaats daarvan playbooks, templates en goedkeuringen aan elkaar.
 
 ![Multistep-formulier](../assets/screenshots/multistep.jpg)
 
@@ -94,7 +93,6 @@ Een multistep-job, met de uitvoer van elke stap onder de hoofdjob. Multistep-for
 
 ## Planningen
 
-Plan formulieren om op specifieke tijden of met intervallen te draaien. De [cron-voorbeelden](../faq.html#which-cron-expressions-can-i-use) tonen gangbare
-expressies, en leggen uit in welke tijdzone een planning draait.
+Plan formulieren om op specifieke tijden of met intervallen te draaien. De [cron-voorbeelden](../faq.html#which-cron-expressions-can-i-use) tonen gangbare expressies, en leggen uit in welke tijdzone een planning draait.
 
 ![Planningen](../assets/screenshots/schedules.jpg)

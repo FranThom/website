@@ -5,7 +5,7 @@ nav_order: 8
 has_children: true
 has_toc: false
 permalink: /disclaimer.html
-translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
+translated_from: 6e80133922c4a136a222cf928eac8bee5a73d323
 ---
 
 # Avertissement
@@ -21,8 +21,7 @@ Des conditions que chaque utilisateur accepte une fois avant d'utiliser l'applic
 
 Pour les administrateurs : demandez à chaque utilisateur d'accepter des conditions d'utilisation, dans **Paramètres > Accès > Avertissement**, avec l'option de rôle `showSettings`.
 
-Depuis la 7.3.0, la page liste toutes les versions de l'avertissement, et chaque version s'ouvre sur sa propre page avec ses acceptations.
-Jusqu'à la 7.2, la page avait à la place trois onglets (**Général**, **Versions** et **Acceptations**) ; la mise à jour conserve toutes les versions.
+Depuis la 7.3.0, la page liste toutes les versions de l'avertissement, et chaque version s'ouvre sur sa propre page avec ses acceptations. Jusqu'à la 7.2, la page avait à la place trois onglets (**Général**, **Versions** et **Acceptations**) ; la mise à jour conserve toutes les versions.
 
 ---
 
@@ -46,11 +45,7 @@ Avec une version activée, chaque utilisateur qui se connecte la reçoit dans un
 
 Depuis la 7.3.0, la page derrière la boîte de dialogue est floutée jusqu'à sa réponse.
 
-Un utilisateur accepte chaque version une seule fois : on ne lui redemande pas à sa prochaine connexion, seulement quand une nouvelle version arrive, quand
-un admin enregistre un texte modifié avec [Redemander à tout le monde](disclaimer/versions.html#changing-the-text), ou quand un admin utilise
-[Redemander](disclaimer/acceptances.html#asking-users-again) sur son acceptation.
+Un utilisateur accepte chaque version une seule fois : on ne lui redemande pas à sa prochaine connexion, seulement quand une nouvelle version arrive, quand un admin enregistre un texte modifié avec [Redemander à tout le monde](disclaimer/versions.html#changing-the-text), ou quand un admin utilise [Redemander](disclaimer/acceptances.html#asking-users-again) sur son acceptation.
 
-Tant qu'il n'a pas accepté, l'API répond à chaque appel de sa session avec le statut `403` et le code `disclaimer_required`,
-sauf aux appels sous `/api/v2/disclaimer` et `/api/v2/profile`, et aux événements en direct que suit le navigateur.
-Un [jeton d'API](profile/api-token.html) n'est jamais sollicité, puisqu'un script n'a personne pour cliquer.
+Tant qu'il n'a pas accepté, l'API répond à chaque appel de sa session avec le statut `403` et le code `disclaimer_required`, sauf aux appels sous `/api/v2/disclaimer` et `/api/v2/profile`, et aux événements en direct que suit le navigateur. Un [jeton d'API](profile/api-token.html) n'est jamais sollicité, puisqu'un script n'a personne pour cliquer.
 

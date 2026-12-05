@@ -3,7 +3,7 @@ layout: default
 title: CyberArk
 parent: Secret stores
 nav_order: 2
-translated_from: 2c82742312515c87bc1c83fea368929c0a32bfb3
+translated_from: a3d8c833d408cd7e7f9e3bc97eb224616408e3ce
 ---
 
 # CyberArk
@@ -44,20 +44,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- Toegestane sleutels: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`,
-  `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
-- `Query=` geeft de rest van de verwijzing door als een native CCP-query, met `QueryFormat=Exact`
-  tenzij je het anders instelt.
+- Toegestane sleutels: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`, `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
+- `Query=` geeft de rest van de verwijzing door als een native CCP-query, met `QueryFormat=Exact` tenzij je het anders instelt.
 - Een `AppID` in de verwijzing wordt genegeerd: de AppID van de store wordt altijd gebruikt.
-- Het wachtwoord van het account (`Content`) wordt het wachtwoord; `UserName`, `Address`, `Port` en
-  `Database` vullen gebruiker, host, poort en databasenaam in.
+- Het wachtwoord van het account (`Content`) wordt het wachtwoord; `UserName`, `Address`, `Port` en `Database` vullen gebruiker, host, poort en databasenaam in.
 
 ---
 
 ## Referenties schrijven
 
-Vanaf 7.6.0 kunnen gebruiker en wachtwoord van een referentie bij **Opslaan** naar CyberArk worden geschreven (zie [Referenties schrijven](./#writing-credentials)).
-De CCP leest alleen, dus AnsibleForms schrijft via de REST-API van de PVWA, aangemeld met een eigen referentie.
+Vanaf 7.6.0 kunnen gebruiker en wachtwoord van een referentie bij **Opslaan** naar CyberArk worden geschreven (zie [Referenties schrijven](./#writing-credentials)). De CCP leest alleen, dus AnsibleForms schrijft via de REST-API van de PVWA, aangemeld met een eigen referentie.
 
 Zet **Schrijven toestaan** aan in de **Opties** van de kluis en vul in:
 

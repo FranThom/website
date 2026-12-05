@@ -3,7 +3,7 @@ layout: default
 title: Tâches système
 parent: Variables d'environnement
 nav_order: 8
-translated_from: d1175bbf1e4ddf30ab78994ed53cc74fc975c2e8
+translated_from: a20f463f5518c7d02d9662d9b4aea81a032756b5
 ---
 
 # Tâches système
@@ -31,10 +31,7 @@ JOB_CLEANUP_CRON="30 1 * * *"
 RUNNER_DISPATCH_SECONDS=5
 ```
 
-Une variable `_CRON` prend un cron de 5 champs (minute, heure, jour, mois et jour de la semaine) dans le fuseau horaire du serveur,
-[`LOG_TZ`](logging.html#env_LOG_TZ). L'onglet **Planification** de chaque tâche, sous **Jobs > Système**, écrit sa variable et l'applique
-aussitôt sur chaque nœud, sans redémarrage. Le rechargement du config seed a la sienne,
-[`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), avec les variables du config seed.
+Une variable `_CRON` prend un cron de 5 champs (minute, heure, jour, mois et jour de la semaine) dans le fuseau horaire du serveur, [`LOG_TZ`](logging.html#env_LOG_TZ). L'onglet **Planification** de chaque tâche, sous **Jobs > Système**, écrit sa variable et l'applique aussitôt sur chaque nœud, sans redémarrage. Le rechargement du config seed a la sienne, [`CONFIG_SEED_RELOAD_CRON`](configuration.html#env_CONFIG_SEED_RELOAD_CRON), avec les variables du config seed.
 
 ---
 

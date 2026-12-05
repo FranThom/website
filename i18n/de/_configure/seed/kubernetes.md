@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Config-Seed
 nav_order: 4
-translated_from: d0af2f85ca01d9d785f4333aafd1ca0ae9f2ef9d
+translated_from: e5b669440abc5d4e1bec69c5f05cb5e09e817cc6
 ---
 
 # Kubernetes
@@ -75,16 +75,8 @@ spec:
 ```
 
 {: .note }
-> **Ein Pod, mit nicht gesetztem `AF_ROLE`.** Dieser Pod führt die Web-App und den Worker in einem Prozess aus. Die Zeitpläne, das nächtliche
-> Backup und die übrige Hintergrundarbeit laufen nur in dem Prozess, der die Worker-Sperre in der Datenbank hält, die
-> Designer-Sperre ist eine Datenbanktabelle, und die Playbooks laufen auf einer RTE, nicht in diesem Pod. Behalten Sie trotzdem `replicas: 1` mit der
-> Strategie `Recreate`: Bei einem Upgrade wartet der neue Pod, bis der Worker das Schema gepatcht hat, und der alte Pod hält die
-> Worker-Sperre, bis er anhält. Um mehrere Web-Knoten zu betreiben, teilen Sie sie in `AF_ROLE=app`-Knoten und einen Worker auf, wie
-> [Skalierung](../production/scaling.html) beschreibt.
+> **Ein Pod, mit nicht gesetztem `AF_ROLE`.** Dieser Pod führt die Web-App und den Worker in einem Prozess aus. Die Zeitpläne, das nächtliche Backup und die übrige Hintergrundarbeit laufen nur in dem Prozess, der die Worker-Sperre in der Datenbank hält, die Designer-Sperre ist eine Datenbanktabelle, und die Playbooks laufen auf einem [Runner](../rte/runner/), nicht in diesem Pod. Behalten Sie trotzdem `replicas: 1` mit der Strategie `Recreate`: Bei einem Upgrade wartet der neue Pod, bis der Worker das Schema gepatcht hat, und der alte Pod hält die Worker-Sperre, bis er anhält. Um mehrere Web-Knoten zu betreiben, teilen Sie sie in `AF_ROLE=controller`-Knoten und einen Worker auf, wie [Skalierung](../production/scaling.html) beschreibt.
 
-`ENCRYPTION_SECRET` muss gesetzt sein, bevor Anmeldedaten eingegeben werden. Sobald die Anmeldedaten
-aus dem Seed kommen, ist die Datenbank im Grunde ein Cache, sodass ihr Austausch bedeutet, den Seed erneut
-anzuwenden, statt alles von Hand neu einzugeben.
+`ENCRYPTION_SECRET` muss gesetzt sein, bevor Anmeldedaten eingegeben werden. Sobald die Anmeldedaten aus dem Seed kommen, ist die Datenbank im Grunde ein Cache, sodass ihr Austausch bedeutet, den Seed erneut anzuwenden, statt alles von Hand neu einzugeben.
 
-Die beiden Probes brauchen keine Anmeldung. Unter einer [`BASE_URL`](../customization/server.html#env_BASE_URL) beginnen ihre Pfade mit ihr, und
-[Überwachung](../production/monitoring.html) beschreibt, was jede prüft.
+Die beiden Probes brauchen keine Anmeldung. Unter einer [`BASE_URL`](../customization/server.html#env_BASE_URL) beginnen ihre Pfade mit ihr, und [Überwachung](../production/monitoring.html) beschreibt, was jede prüft.

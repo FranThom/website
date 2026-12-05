@@ -3,7 +3,7 @@ layout: default
 title: 认证
 parent: Git 仓库
 nav_order: 2
-translated_from: 4d7f58fd454c4caacd674b861ad5a43672910b1c
+translated_from: 417248b90b0b4fa4dd9b2b8b44b356ffaf0b0e98
 ---
 
 # 认证
@@ -23,15 +23,11 @@ AnsibleForms 的认证方式取决于 **URI** 的形式。
 
 ### 使用令牌的 HTTPS
 
-对于私有的 HTTPS 远程仓库，请选择一个带有个人访问令牌或密码的**凭据**，用户名可选。从 7.6.0 起，以**令牌**登录的 Git
-凭据没有用户名：git 会随之发送用户名 `oauth2`，GitHub、GitLab 和 Azure DevOps 都接受。
+对于私有的 HTTPS 远程仓库，请选择一个带有个人访问令牌或密码的**凭据**，用户名可选。从 7.6.0 起，以**令牌**登录的 Git凭据没有用户名：git 会随之发送用户名 `oauth2`，GitHub、GitLab 和 Azure DevOps 都接受。
 
-从 7.3.0 起，git 通过 `GIT_ASKPASS` 登录：用户名和令牌会传给每个与服务器通信的 git 命令，从不写入
-URL，因此不会保存在克隆的 `.git/config` 中，修改后的令牌会在下一次拉取或推送时生效。令牌需要
-读权限才能拉取，需要写权限才能推送。公开的远程仓库不需要凭据。
+从 7.3.0 起，git 通过 `GIT_ASKPASS` 登录：用户名和令牌会传给每个与服务器通信的 git 命令，从不写入URL，因此不会保存在克隆的 `.git/config` 中，修改后的令牌会在下一次拉取或推送时生效。令牌需要读权限才能拉取，需要写权限才能推送。公开的远程仓库不需要凭据。
 
-在 7.2.0 及之前，两者都会插入到 URL 中，形如 `https://<user>:<token>@git.example.com/team/forms.git` 。当时创建的克隆会保留
-该 URL，直到下一次拉取或推送，届时其远程地址会被设回仓库自己的 **URI**。
+在 7.2.0 及之前，两者都会插入到 URL 中，形如 `https://<user>:<token>@git.example.com/team/forms.git` 。当时创建的克隆会保留该 URL，直到下一次拉取或推送，届时其远程地址会被设回仓库自己的 **URI**。
 
 ### 使用生成密钥的 SSH
 
@@ -41,12 +37,9 @@ URL，因此不会保存在克隆的 `.git/config` 中，修改后的令牌会�
 2. 在 git 服务器上添加它，作为该仓库的部署密钥（如果需要推送，请赋予写权限），或者添加给一个有访问权限的用户。
 3. 用 SSH **URI** 添加仓库，例如 `git@git.example.com:team/forms.git` ，并且不选择凭据。
 
-密钥对位于 [`HOME_PATH`](../customization/paths.html#env_HOME_PATH) 下的 `.ssh/id_rsa` 中，因此请把该文件夹放在
-持久化存储上，否则重新创建容器时密钥会改变。
+密钥对位于 [`HOME_PATH`](../customization/paths.html#env_HOME_PATH) 下的 `.ssh/id_rsa` 中，因此请把该文件夹放在持久化存储上，否则重新创建容器时密钥会改变。
 
-对于使用 `user@host:path` 形式 URI 的克隆，AnsibleForms 会先对该主机运行 `ssh-keyscan` ，并把其密钥添加到
-已知主机中。对于其他远程仓库，请在首次克隆之前，在**设置 > 连接 > SSH** 的**已知主机**选项卡上
-添加该主机。
+对于使用 `user@host:path` 形式 URI 的克隆，AnsibleForms 会先对该主机运行 `ssh-keyscan` ，并把其密钥添加到已知主机中。对于其他远程仓库，请在首次克隆之前，在**设置 > 连接 > SSH** 的**已知主机**选项卡上添加该主机。
 
 ### 自定义 git 命令
 

@@ -3,7 +3,7 @@ layout: default
 title: List
 parent: Formularfelder
 nav_order: 13
-translated_from: c0b80c51afc1dcf1c4c5646e304f881cc43f7d1d
+translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
 ---
 
 # List-Feld
@@ -244,10 +244,7 @@ Ab 7.6.0 nennt eine Liste mit `readonlyColumns` die Felder des Unterformulars, d
     - city
 ```
 
-Beim Bearbeiten einer vorhandenen Zeile erscheinen diese Felder mit einem Schloss, deaktiviert, und die Zeile behält ihre Werte; eine
-neue Zeile füllt sie wie jedes andere Feld aus, und die Validierung gilt weiterhin. Die Eigenschaft steht auf der Liste, nicht auf dem
-Unterformular, sodass ein Unterformular in einer Liste schreibgeschützt und in einer anderen bearbeitbar sein kann. Sie ersetzt die
-`readonlyColumns` des alten `table`-Felds.
+Beim Bearbeiten einer vorhandenen Zeile erscheinen diese Felder mit einem Schloss, deaktiviert, und die Zeile behält ihre Werte; eine neue Zeile füllt sie wie jedes andere Feld aus, und die Validierung gilt weiterhin. Die Eigenschaft steht auf der Liste, nicht auf dem Unterformular, sodass ein Unterformular in einer Liste schreibgeschützt und in einer anderen bearbeitbar sein kann. Sie ersetzt die `readonlyColumns` des alten `table`-Felds.
 
 ### Zeilen vorab füllen
 
@@ -305,8 +302,7 @@ Zeilen, die aus einer Datenbankabfrage geladen werden:
   query: SELECT hostname, role FROM servers WHERE active = 1
 ```
 
-`dbConfig` nennt eine [Datenbank](../databases.html) unter **Verbindungen > Datenbanken** (ab 7.5.0) oder sonst Anmeldedaten vom Typ Datenbank,
-wie bisher (siehe [Datenbanken in Formularen](../databases/in-forms.html)).
+`dbConfig` nennt eine [Datenbank](../databases.html) unter **Verbindungen > Datenbanken** (ab 7.5.0) oder sonst Anmeldedaten vom Typ Datenbank, wie bisher (siehe [Datenbanken in Formularen](../databases/in-forms.html)).
 
 #### Aus einem lokalen Ausdruck (`runLocal`)
 

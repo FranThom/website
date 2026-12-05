@@ -3,7 +3,7 @@ layout: default
 title: Versioni
 parent: Disclaimer
 nav_order: 2
-translated_from: dcab4535a8f7e4aeaff321136564ab14d61dc3fa
+translated_from: ba4e206e36639f8e60d77bfcdbc01111b77f5d81
 ---
 
 # Versioni
@@ -26,8 +26,7 @@ Dalla 7.3.0 ogni versione ha una pagina propria, in `/settings/disclaimer/<versi
 | **Dettagli** | Il titolo, il testo e l'etichetta della casella, e l'interruttore **Abilitato**, che viene salvato subito |
 | **Accettazioni** | Chi ha accettato questa versione, vedi [Accettazioni](acceptances.html) |
 
-**Anteprima** mostra la finestra di dialogo come la vedranno gli utenti, ed **Elimina** rimuove la versione con le sue accettazioni. La casella di ricerca sopra le
-schede cerca in entrambe insieme: i campi corrispondenti in **Dettagli** e le righe corrispondenti in **Accettazioni**.
+**Anteprima** mostra la finestra di dialogo come la vedranno gli utenti, ed **Elimina** rimuove la versione con le sue accettazioni. La casella di ricerca sopra le schede cerca in entrambe insieme: i campi corrispondenti in **Dettagli** e le righe corrispondenti in **Accettazioni**.
 
 ---
 

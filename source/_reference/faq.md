@@ -19,32 +19,23 @@ Common questions and answers about AnsibleForms
 
 ### Deployment topology: one container or several nodes
 
-By default, one AnsibleForms container runs the web application and the background work in one process, next to an RTE container that
-runs the playbooks. Run it with a restart policy (for example `restart: unless-stopped` in Docker), and back up both the database and
-the persistent volume.
+By default, one AnsibleForms container runs the web application and the background work in one process, next to an [AnsibleForms runner](rte/runner/) that runs each playbook in a container of its own. Run it with a restart policy (for example `restart: unless-stopped` in Docker), and back up both the database and the persistent volume.
 
 To run several replicas behind a load balancer, split the process with `AF_ROLE`:
 
 - `controller` nodes (`app` before 7.8.0, still read until 8.0) serve the web interface and the API: run as many as you like, each with the same `ACCESS_TOKEN_SECRET`
-- a `worker` runs the background work: the schema and its upgrades, the config seed, the schedules, the nightly backup, the repository
-  syncs and the cleanups. One worker works at a time, holding a database lock; a second one waits and takes over when the first stops
-- `rte` containers run the playbooks: run more of them to run more playbooks at once
+- a `worker` runs the background work: the schema and its upgrades, the config seed, the schedules, the nightly backup, the repository syncs and the cleanups. One worker works at a time, holding a database lock; a second one waits and takes over when the first stops
+- `rte` starts the deprecated [Node runner](rte/run.html); the [AnsibleForms runner](rte/runner/) is an image of its own
 
-The controller nodes and the worker share the database, the persistent volume and `ENCRYPTION_SECRET`. An RTE in a socket mode (outbound or
-inbound, see [Modes](rte/modes.html)) needs neither the database nor `ENCRYPTION_SECRET`. The chat assistant needs sticky sessions, and
-each node keeps its own log. See [Scaling](production/scaling.html) and the
-[scale](https://github.com/ansibleforms/docker/tree/main/scale) setup.
+The controller nodes and the worker share the database, the persistent volume and `ENCRYPTION_SECRET`. A runner in a socket mode (outbound or inbound, see [Modes](rte/modes.html)) needs neither the database nor `ENCRYPTION_SECRET`. The chat assistant needs sticky sessions, and each node keeps its own log. See [Scaling](production/scaling.html) and the [scale](https://github.com/ansibleforms/docker/tree/main/scale) setup.
 
 ### Multi-Repository Form Management
 
-Forms from every Git repository with the **Forms** usage type are merged automatically; on duplicate form names the first one
-wins and a warning is logged. The roles, the categories and the constants each come from one repository, the one with that
-usage type. See [Git repositories](repositories/).
+Forms from every Git repository with the **Forms** usage type are merged automatically; on duplicate form names the first one wins and a warning is logged. The roles, the categories and the constants each come from one repository, the one with that usage type. See [Git repositories](repositories/).
 
 ### About Repositories
 
-AnsibleForms clones and pulls Git repositories under the repositories path (`REPO_PATH`), managed under **Settings > Repositories**.
-Its usage types set what it holds: forms, playbooks, roles, credentials and every other setting kept in git. See [Git repositories](repositories/).
+AnsibleForms clones and pulls Git repositories under the repositories path (`REPO_PATH`), managed under **Settings > Repositories**. Its usage types set what it holds: forms, playbooks, roles, credentials and every other setting kept in git. See [Git repositories](repositories/).
 
 ### VS Code Validation for Form Files
 
@@ -78,8 +69,7 @@ VS Code highlights unknown properties, missing required fields and incorrect typ
 
 ### Job Relaunch with Pre-filled Data
 
-The relaunch button opens the form pre-filled with the values of the earlier job; password fields are never stored.
-It requires the role option `allowJobRelaunch`, and a form can turn it off with `allowRelaunch: false`. See [Relaunch a job](jobs/actions.html#relaunch-a-job).
+The relaunch button opens the form pre-filled with the values of the earlier job; password fields are never stored. It requires the role option `allowJobRelaunch`, and a form can turn it off with `allowRelaunch: false`. See [Relaunch a job](jobs/actions.html#relaunch-a-job).
 
 ### Job Log File
 
@@ -88,12 +78,11 @@ Track progress via a job-specific log file (v6.1.2).
 AnsibleForms can display a **job-specific log file** alongside the Ansible output. This lets you track the progress of long-running custom modules that would otherwise produce no visible feedback during execution.
 
 {: .note }
-> This feature only works for playbooks that run on an RTE. Templates and jobs on AWX, AAP, Ascender, Semaphore, Rundeck or
-> Jenkins have no log file.
+> This feature only works for playbooks that run on an AnsibleForms runner. Templates and jobs on AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins have no log file.
 
 **How it works:**
-- During a job run, the RTE watches for a log file at a well-known path inside the playbook folder
-- Every two seconds, when the file changed, the RTE copies its contents into the job, and once more when the playbook ends
+- During a job run, the runner watches for a log file at a well-known path inside the playbook folder
+- Every two seconds, when the file changed, the runner copies its contents into the job, and once more when the playbook ends
 - The log file is displayed in a **Log file** section of the job's output, numbered as the output's lines : a log line's timestamp and level (ERROR, WARNING, INFO, DEBUG) are read and coloured as the output's, and ANSI colours are supported
 
 **Log file path convention:**
@@ -118,7 +107,7 @@ Pass this variable to any role or custom module that should write progress to th
 - **Create** the log file (and its `.joblogs/` directory) at the start of the operation
 - **Write** meaningful progress messages as the operation proceeds
 
-The RTE deletes the file once the playbook ends and the last contents are stored on the job.
+The runner deletes the file once the playbook ends and the last contents are stored on the job.
 
 **ANSI colour coding is supported.**  
 Standard ANSI escape codes (for example, `\033[92m` for green and `\033[91m` for red) in your log messages are rendered as colours in the UI, so success, warning and error states can be distinguished at a glance.
@@ -130,8 +119,7 @@ A custom Python Ansible module that performs a long sequence of API calls or dat
 
 What AnsibleForms tells the playbook about the job.
 
-Since 7.9.0 every job gets `__ansibleforms__` in its extravars; no configuration is required. The server always builds it
-itself: a value with that name in the form, the request or a schedule's extra vars is replaced.
+Since 7.9.0 every job gets `__ansibleforms__` in its extravars; no configuration is required. The server always builds it itself: a value with that name in the form, the request or a schedule's extra vars is replaced.
 
 {% raw %}
 ```yaml
@@ -156,9 +144,7 @@ __ansibleforms__:
 ```
 {% endraw %}
 
-`job.launch` says how the job was started: `form` (launched from the form), `stored` (from a stored job), `schedule`,
-`relaunch`, `mcp` (by an AI assistant through the MCP server) or `step` (a step of a multistep or a workflow, which gets
-its parent's form and user).
+`job.launch` says how the job was started: `form` (launched from the form), `stored` (from a stored job), `schedule`, `relaunch`, `mcp` (by an AI assistant through the MCP server) or `step` (a step of a multistep or a workflow, which gets its parent's form and user).
 
 ### Jobid
 
@@ -173,15 +159,12 @@ AnsibleForms automatically sends the current job ID in the extravars as `__ansib
 
 Pass the current user.
 
-AnsibleForms automatically sends the user information in the extravars as `__ansibleforms__.user`; no configuration is required.
-A relaunch keeps the user who submitted the job.
+AnsibleForms automatically sends the user information in the extravars as `__ansibleforms__.user`; no configuration is required. A relaunch keeps the user who submitted the job.
 
 {: .note }
 > `ansibleforms_user` is still sent and is deprecated: read `__ansibleforms__.user`.
 
-You can choose how much of it is sent. `EXTRAVARS_USER_FIELDS` takes a comma-separated list of top-level keys
-(`username,email,type`), or `none` to send nothing; a form can override it with its own `userExtravars` property.
-The default is the whole object, as before. The form-side `__user__` described below comes from the login token and is never affected.
+You can choose how much of it is sent. `EXTRAVARS_USER_FIELDS` takes a comma-separated list of top-level keys (`username,email,type`), or `none` to send nothing; a form can override it with its own `userExtravars` property. The default is the whole object, as before. The form-side `__user__` described below comes from the login token and is never affected.
 
 ### Userinfo Form
 
@@ -434,14 +417,12 @@ A **wizard** and a **workflow** both come in steps, but they operate on differen
 **Key takeaway:** a workflow is about *what runs and in which order*; `wizard` is about *how the user fills in the form*.
 
 {: .note }
-> The `multistep` form type, with its `steps`, did the execution part before 7. It is deprecated since 7 and removed in
-> 8: a workflow does all a multistep does, see [Multistep forms](forms/multistep.html).
+> The `multistep` form type, with its `steps`, did the execution part before 7. It is deprecated since 7 and removed in 8: a workflow does all a multistep does, see [Multistep forms](forms/multistep.html).
 
 #### Workflow only
 {: .no_toc }
 
-A `type: workflow` form runs one of the designer's workflows. The user fills in a single page of fields and presses Submit,
-and the workflow runs its nodes, each with the form's values as extra vars:
+A `type: workflow` form runs one of the designer's workflows. The user fills in a single page of fields and presses Submit, and the workflow runs its nodes, each with the form's values as extra vars:
 
 ```yaml
 - name: Provision host
@@ -491,9 +472,7 @@ A read-only review page is appended automatically as the last wizard page; you d
 #### Combined (wizard on top of a workflow)
 {: .no_toc }
 
-A wizard can be layered on top of a workflow form. The user fills in the wizard pages and presses Submit, and **then** the
-workflow starts. By matching a wizard step's `defaultModel` with a node's
-[`extra_vars_key`](workflows/file.html#ansibleforms-own-keys), you can route **one wizard page to one node**:
+A wizard can be layered on top of a workflow form. The user fills in the wizard pages and presses Submit, and **then** the workflow starts. By matching a wizard step's `defaultModel` with a node's [`extra_vars_key`](workflows/file.html#ansibleforms-own-keys), you can route **one wizard page to one node**:
 
 ```yaml
 - name: Provision and verify host
@@ -513,7 +492,7 @@ workflow starts. By matching a wizard step's `defaultModel` with a node's
 And the workflow `provision-host`, in a workflow file of the designer:
 
 ```yaml
-workflow_job_templates:
+controller_workflows:
   - name: provision-host
     related:
       workflow_nodes:
@@ -732,21 +711,15 @@ REST_DENIED_HOSTS=169.254.169.254,127.0.0.0/8,internal-admin.example
 ```
 
 {: .warning }
-> **This guard only protects the AnsibleForms Node.js process.** Once a playbook runs, Ansible itself can reach anything from the host, outside the control of AnsibleForms. Use these lists to prevent form authors from turning expressions into a proxy for metadata services or internal UIs; do not rely on them as a network firewall.
+> **This guard only protects the AnsibleForms Node.js process.** Once a playbook runs, Ansible itself can reach anything its job's container can reach, outside the control of AnsibleForms. Use these lists to prevent form authors from turning expressions into a proxy for metadata services or internal UIs; do not rely on them as a network firewall.
 
-Since 7.3.0 the REST helpers check the TLS certificate of the endpoint, as every other connection does, and give up after
-[`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) (`60` by default). Trust a private CA with
-`NODE_EXTRA_CA_CERTS`, or set [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) to `1` only for endpoints with a
-self-signed certificate.
+Since 7.3.0 the REST helpers check the TLS certificate of the endpoint, as every other connection does, and give up after [`REST_TIMEOUT_SECONDS`](customization/security.html#env_REST_TIMEOUT_SECONDS) (`60` by default). Trust a private CA with `NODE_EXTRA_CA_CERTS`, or set [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) to `1` only for endpoints with a self-signed certificate.
 
 ### HashiCorp Vault Integration
 
-Credentials can read their user and password from HashiCorp Vault, configured as a
-**secret store**. See [Secret stores](secret-stores). The `VAULT_*` environment variables
-of earlier versions are imported once as the store `vault` at the first 7.x start.
+Credentials can read their user and password from HashiCorp Vault, configured as a **secret store**. See [Secret stores](secret-stores). The `VAULT_*` environment variables of earlier versions are imported once as the store `vault` at the first 7.x start.
 
-For secrets used only inside one playbook, you can also use the `community.hashi_vault`
-lookup plugin, which reads from Vault directly and bypasses AnsibleForms.
+For secrets used only inside one playbook, you can also use the `community.hashi_vault` lookup plugin, which reads from Vault directly and bypasses AnsibleForms.
 
 ---
 
@@ -756,9 +729,7 @@ lookup plugin, which reads from Vault directly and bypasses AnsibleForms.
 
 Query information from AWX or Ansible Automation Platform.
 
-To populate dropdown boxes with data from AWX or Tower, use `fn.fnRestBasic` or `fn.fnRestJwtSecure`. Since 7.3.0 these helpers check
-the certificate of the AWX address: with a self-signed one, trust its CA with `NODE_EXTRA_CA_CERTS`, or set
-[`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) to `1`.
+To populate dropdown boxes with data from AWX or Tower, use `fn.fnRestBasic` or `fn.fnRestJwtSecure`. Since 7.3.0 these helpers check the certificate of the AWX address: with a self-signed one, trust its CA with `NODE_EXTRA_CA_CERTS`, or set [`REST_IGNORE_CERTS`](customization/security.html#env_REST_IGNORE_CERTS) to `1`.
 
 ```yaml
 name: Query awx
@@ -858,8 +829,7 @@ For more information about ytt, see https://carvel.dev/ytt/.
 > This feature has not been extensively tested, and no feedback has been received since it was added as an enhancement.  
 > When using ytt, you must disable the designer: the designer converts the YAML files to intermediate JSON and drops the ytt syntax (which consists of YAML comments).
 
-A `lib` directory must exist in the root directory; it is automatically included in the ytt call.
-Data can be provided globally by setting prefixed environment variables:  
+A `lib` directory must exist in the root directory; it is automatically included in the ytt call. Data can be provided globally by setting prefixed environment variables:  
 
 ```bash
 YTT_VARS_PREFIX=YTT_VAR
@@ -890,7 +860,7 @@ demo: {}
 The loaded data can then be used:
 
 ```yaml
-# config.yaml
+# the base configuration (CONFIG_PATH)
 #@ load("@ytt:data", "data")
 #@ load("@ytt:library", "library")
 #@ demo = library.get("demo")
@@ -913,8 +883,7 @@ constants:
 
 ### How do I restrict what users can do (role options)?
 
-Beyond restricting which forms a role can see, the `options` of a role switch UI features on or off for its members.
-See [Role options](config/roles.html#role-options) for every option, its default and how options combine across roles.
+Beyond restricting which forms a role can see, the `options` of a role switch UI features on or off for its members. See [Role options](repositories/roles.html#role-options) for every option, its default and how options combine across roles.
 
 ### How do I implement custom RBAC logic in my playbooks or forms?
 
@@ -971,11 +940,7 @@ The user identity supports patterns such as the following:
 - **Playbook-side authorization**: assert that `__ansibleforms__.user.groups` contains a required group before the playbook proceeds, as a defence-in-depth check independent of the form's `roles` list
 
 {: .note }
-> The object above is what is sent by default. If the instance sets `EXTRAVARS_USER_FIELDS`,
-> or the form sets `userExtravars`, only the keys named there are sent, so a playbook that
-> asserts on `__ansibleforms__.user.groups` requires `groups` to be one of them. Before 7.9.0 the object is
-> `ansibleforms_user`, still sent and deprecated. The frontend
-> `__user__` field comes from the login token and is never trimmed by either setting.
+> The object above is what is sent by default. If the instance sets `EXTRAVARS_USER_FIELDS`, or the form sets `userExtravars`, only the keys named there are sent, so a playbook that asserts on `__ansibleforms__.user.groups` requires `groups` to be one of them. Before 7.9.0 the object is `ansibleforms_user`, still sent and deprecated. The frontend `__user__` field comes from the login token and is never trimmed by either setting.
 
 ---
 
@@ -983,8 +948,7 @@ The user identity supports patterns such as the following:
 
 ### How do I schedule a form to run automatically?
 
-Open the dropdown next to **Submit** and choose **Schedule (Recurring)** or **Run Later (One-time)**; they require the role
-options `allowScheduledJobs` (admin-level) and `allowPlannedJobs`. See [Schedules](jobs/schedules.html).
+Open the dropdown next to **Submit** and choose **Schedule (Recurring)** or **Run Later (One-time)**; they require the role options `allowScheduledJobs` (admin-level) and `allowPlannedJobs`. See [Schedules](jobs/schedules.html).
 
 ### Which cron expressions can I use?
 
@@ -1003,17 +967,12 @@ A recurring schedule takes a standard 5-field cron expression (minute, hour, day
 | `0 6 * * 1#1` | At 06:00 on the first Monday of every month |
 | `*/30 * * * * *` | Every 30 seconds (an optional sixth field in front is the second) |
 
-When both the day of the month and the day of the week are set, the schedule runs when either matches: `0 0 13 * 5` runs on
-the 13th and on every Friday. The server refuses an expression it cannot run, or one that can never occur (`0 0 30 2 *`).
+When both the day of the month and the day of the week are set, the schedule runs when either matches: `0 0 13 * 5` runs on the 13th and on every Friday. The server refuses an expression it cannot run, or one that can never occur (`0 0 30 2 *`).
 
-On the **Schedules** page, the cron editor describes the expression and previews its next runs. It does not accept nicknames
-such as `@daily`, the `?` wildcard or the `W` (nearest weekday) modifier, so keep to the forms in the table.
+On the **Schedules** page, the cron editor describes the expression and previews its next runs. It does not accept nicknames such as `@daily`, the `?` wildcard or the `W` (nearest weekday) modifier, so keep to the forms in the table.
 
 {: .note }
-> **Time zone** Cron schedules run in the server's time zone, set with [`LOG_TZ`](customization/logging.html#env_LOG_TZ)
-> (default `UTC`), not in the time zone of your profile or your browser. `0 2 * * *` with `LOG_TZ=Europe/Madrid` runs at 02:00
-> Madrid time all year, following daylight saving time. The cron editor previews the next runs in that same zone. Repository
-> pull schedules use the same zone.
+> **Time zone** Cron schedules run in the server's time zone, set with [`LOG_TZ`](customization/logging.html#env_LOG_TZ) (default `UTC`), not in the time zone of your profile or your browser. `0 2 * * *` with `LOG_TZ=Europe/Madrid` runs at 02:00 Madrid time all year, following daylight saving time. The cron editor previews the next runs in that same zone. Repository pull schedules use the same zone.
 
 ---
 
@@ -1021,8 +980,7 @@ such as `@daily`, the `?` wildcard or the `W` (nearest weekday) modifier, so kee
 
 ### How do I save and reload form data without running a job?
 
-Select **Store** in the dropdown next to **Submit** to save the field values, then **Load from Store** to restore them later.
-Password fields are never stored. It requires the role option `allowStoredJobs`. See [Stored jobs](jobs/stored-jobs.html).
+Select **Store** in the dropdown next to **Submit** to save the field values, then **Load from Store** to restore them later. Password fields are never stored. It requires the role option `allowStoredJobs`. See [Stored jobs](jobs/stored-jobs.html).
 
 ---
 

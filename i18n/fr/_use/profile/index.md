@@ -6,7 +6,7 @@ description: Votre compte, vos préférences, votre mot de passe, vos autorisati
 has_children: true
 has_toc: false
 permalink: /profile/
-translated_from: f2ec61e6df09174e802478963ba70ff7dee51098
+translated_from: e711bb494b5d1811f69c9fe6012a8516524ccd1b
 ---
 
 # Votre profil
@@ -28,8 +28,7 @@ Ouvrez votre profil depuis l'avatar en haut à droite : **Profil**.
 
 ## Ouvrir une vue
 
-Le menu de gauche liste les vues du profil par ordre alphabétique. Chaque vue a sa propre adresse,
-pour que vous puissiez y faire un lien direct :
+Le menu de gauche liste les vues du profil par ordre alphabétique. Chaque vue a sa propre adresse, pour que vous puissiez y faire un lien direct :
 
 | Vue | Adresse |
 |---|---|
@@ -39,8 +38,7 @@ pour que vous puissiez y faire un lien direct :
 | Autorisations | `/profile/permissions` |
 | Préférences | `/profile/preferences` |
 
-`/profile` seul ouvre la première vue du menu. Les vues que vos rôles n'autorisent pas sont masquées ; leur adresse ouvre plutôt la première
-vue. **Jetons d'API** n'est affiché que lorsque l'un de vos rôles a l'option de rôle `allowApiTokens`.
+`/profile` seul ouvre la première vue du menu. Les vues que vos rôles n'autorisent pas sont masquées ; leur adresse ouvre plutôt la première vue. **Jetons d'API** n'est affiché que lorsque l'un de vos rôles a l'option de rôle `allowApiTokens`.
 
 ---
 

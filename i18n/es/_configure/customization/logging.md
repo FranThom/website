@@ -3,7 +3,7 @@ layout: default
 title: Registro
 parent: Variables de entorno
 nav_order: 7
-translated_from: 81439c2c8adc69d31191b0a07cd9e444ff5fb2be
+translated_from: 568601a5cad931c0e8eb2f68e95c0fdb8b971720
 ---
 
 # Registro
@@ -23,8 +23,7 @@ Cambia estas variables para ajustar cuánto se registra, adónde van los archivo
 
 ## Ejemplo
 
-Registra más en los archivos que en la consola, y muestra las marcas de tiempo del log y de los trabajos en hora de Ámsterdam.
-En el `.env` del proyecto compose:
+Registra más en los archivos que en la consola, y muestra las marcas de tiempo del log y de los trabajos en hora de Ámsterdam. En el `.env` del proyecto compose:
 
 ```bash
 LOG_LEVEL=info
@@ -36,9 +35,7 @@ LOG_TZ=Europe/Amsterdam
 
 ## Syslog
 
-Los servidores syslog ya no se configuran aquí: añádelos en **Configuración > Conexiones > Syslog**, consulta [Logs](../production/logs.html#syslog).
-Las variables `LOG_SYSLOG_*` de abajo están obsoletas desde la 7. El primer arranque que encuentra `LOG_SYSLOG_HOST` definida las importa
-una vez como el servidor syslog `syslog`, que recibe el registro del servidor, y a partir de entonces las ignora.
+Los servidores syslog ya no se configuran aquí: añádelos en **Configuración > Conexiones > Syslog**, consulta [Logs](../production/logs.html#syslog). Las variables `LOG_SYSLOG_*` de abajo están obsoletas desde la 7. El primer arranque que encuentra `LOG_SYSLOG_HOST` definida las importa una vez como el servidor syslog `syslog`, que recibe el registro del servidor, y a partir de entonces las ignora.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: CyberArk
 parent: Cofres de segredos
 nav_order: 2
-translated_from: 2c82742312515c87bc1c83fea368929c0a32bfb3
+translated_from: a3d8c833d408cd7e7f9e3bc97eb224616408e3ce
 ---
 
 # CyberArk
@@ -44,20 +44,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- Chaves permitidas: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`,
-  `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
-- `Query=` passa o resto da referência como uma consulta nativa do CCP, com `QueryFormat=Exact`
-  a menos que defina outra coisa.
+- Chaves permitidas: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`, `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
+- `Query=` passa o resto da referência como uma consulta nativa do CCP, com `QueryFormat=Exact` a menos que defina outra coisa.
 - Um `AppID` na referência é ignorado: é sempre usado o AppID do cofre.
-- A palavra-passe da conta (`Content`) torna-se a palavra-passe; `UserName`, `Address`, `Port` e
-  `Database` preenchem o utilizador, o host, a porta e o nome da base de dados.
+- A palavra-passe da conta (`Content`) torna-se a palavra-passe; `UserName`, `Address`, `Port` e `Database` preenchem o utilizador, o host, a porta e o nome da base de dados.
 
 ---
 
 ## Escrever credenciais
 
-Desde 7.6.0, o utilizador e a palavra-passe de uma credencial podem ser escritos no CyberArk ao **Guardar** (ver [Escrever credenciais](./#writing-credentials)).
-O CCP só lê, por isso o AnsibleForms escreve através da API REST do PVWA, com uma credencial própria.
+Desde 7.6.0, o utilizador e a palavra-passe de uma credencial podem ser escritos no CyberArk ao **Guardar** (ver [Escrever credenciais](./#writing-credentials)). O CCP só lê, por isso o AnsibleForms escreve através da API REST do PVWA, com uma credencial própria.
 
 Ligue **Permitir escrita** nas **Opções** do cofre e preencha:
 

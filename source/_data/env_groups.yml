@@ -2,7 +2,7 @@
 # that is in no group is listed under "Other variables" on the Environment Variables page.
 - slug: server
   title: Server and database
-  lead: the web server, trusted proxies, the MySQL connection, the admin account, and what each process runs (controller, worker or RTE)
+  lead: the web server, trusted proxies, the MySQL connection, the admin account, and what each process runs (controller, worker or Node runner)
   vars: [NODE_ENV, PORT, BASE_URL, TRUST_PROXY, HTTPS, HTTPS_KEY, HTTPS_CERT, DEFAULT_LANGUAGE,
          DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_POOL_SIZE, ALLOW_SCHEMA_CREATION,
          ADMIN_USERNAME, ADMIN_PASSWORD, REINIT_ADMIN, API_BODY_LIMIT_MB, MAX_HTTP_HEADER_SIZE, UPLOAD_MAX_GB,

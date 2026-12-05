@@ -3,7 +3,7 @@ layout: default
 title: De pagina Databases
 parent: Databases
 nav_order: 1
-translated_from: 605dc2f56294583d79e7cbdacae2fbfbeda272d0
+translated_from: c183072f8cf486c5f7686026915d2058aa22ed51
 ---
 
 # De pagina Databases
@@ -29,11 +29,9 @@ De pagina onder **Verbindingen > Databases** toont elke database met deze kolomm
 | Beschrijving | Waarvoor hij dient |
 | Database | De database die zijn referentie opent |
 
-**Kolommen** voegt er nog twee toe, standaard uit: **Host**, waar zijn referentie verbinding maakt, met de poort als die er is, en **Gebruikt door**,
-hoeveel formulieren hem bevragen, met zijn naam of met die van zijn referentie (zie [Gebruikt door](database-page.html#used-by)).
+**Kolommen** voegt er nog twee toe, standaard uit: **Host**, waar zijn referentie verbinding maakt, met de poort als die er is, en **Gebruikt door**, hoeveel formulieren hem bevragen, met zijn naam of met die van zijn referentie (zie [Gebruikt door](database-page.html#used-by)).
 
-Het databasetype, de database en de host worden uit de referentie gelezen: wijzig ze op de referentie, onder
-**Verbindingen > Inloggegevens**. Geen enkele kolom toont een gebruiker of een wachtwoord.
+Het databasetype, de database en de host worden uit de referentie gelezen: wijzig ze op de referentie, onder **Verbindingen > Inloggegevens**. Geen enkele kolom toont een gebruiker of een wachtwoord.
 
 ---
 
@@ -46,8 +44,7 @@ Het databasetype, de database en de host worden uit de referentie gelezen: wijzi
 | Database | **Naam** en **Beschrijving**. De naam is verplicht, en uniek |
 | Referenties | **Inloggegevens**, verplicht: een referentie van het type **Database**. Alleen die worden aangeboden |
 
-In de stap **Referenties** opent **Referentie toevoegen** het dialoogvenster van een nieuwe referentie van het type **Database** (zie
-[De pagina met inloggegevens](../credentials/list.html)) en kiest die zodra ze is opgeslagen, zodat een database en zijn aanmelding in één keer kunnen worden toegevoegd.
+In de stap **Referenties** opent **Referentie toevoegen** het dialoogvenster van een nieuwe referentie van het type **Database** (zie [De pagina met inloggegevens](../credentials/list.html)) en kiest die zodra ze is opgeslagen, zodat een database en zijn aanmelding in één keer kunnen worden toegevoegd.
 
 ---
 
@@ -62,5 +59,4 @@ Een rij opent de eigen pagina van de database, en het menu biedt:
 | Inschakelen of Uitschakelen | Zet hem meteen aan of uit, wat van toepassing is (vanaf 7.9.0) |
 | Verwijderen | Verwijdert de database, na een bevestiging. Zijn referentie blijft |
 
-Een database verwijderen die formulieren nog noemen, laat hun query's mislukken, tenzij er een referentie met dezelfde naam overblijft om op terug
-te vallen (zie [Databases in formulieren](in-forms.html)). Controleer eerst zijn tabblad **Gebruikt door**.
+Een database verwijderen die formulieren nog noemen, laat hun query's mislukken, tenzij er een referentie met dezelfde naam overblijft om op terug te vallen (zie [Databases in formulieren](in-forms.html)). Controleer eerst zijn tabblad **Gebruikt door**.

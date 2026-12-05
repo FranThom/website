@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: e5041cb3fc7ef4fa1aaf83bc807ba21421eb079f
+translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
 ---
 
 # Administration
@@ -27,10 +27,7 @@ Le menu Paramètres : le système, son apparence, les accès, les connexions et 
 
 ## Le menu Paramètres
 
-**Paramètres** dans l'en-tête ouvre les pages d'administration, regroupées dans le menu de gauche sous **Système**, **Apparence**,
-**Accès**, **Connexions** et **Journaux**. Chaque entrée n'apparaît qu'à un utilisateur qui a l'option de rôle dont sa page a besoin :
-`allowBackupOps` pour **Sauvegardes**, `showLogs` pour **Journal du serveur**, et `showSettings` pour toutes les autres pages.
-Depuis la 7.3.0, trois options en ouvrent une partie sans le reste :
+**Paramètres** dans l'en-tête ouvre les pages d'administration, regroupées dans le menu de gauche sous **Système**, **Apparence**, **Accès**, **Connexions** et **Journaux**. Chaque entrée n'apparaît qu'à un utilisateur qui a l'option de rôle dont sa page a besoin : `allowBackupOps` pour **Sauvegardes**, `showLogs` pour **Journal du serveur**, et `showSettings` pour toutes les autres pages. Depuis la 7.3.0, trois options en ouvrent une partie sans le reste :
 
 | Option de rôle | Ouvre |
 |---|---|
@@ -38,7 +35,7 @@ Depuis la 7.3.0, trois options en ouvrent une partie sans le reste :
 | `showConnectionsSettings` | Les pages **Connexions**, sauf **Syslog** ; les dépôts, les coffres de secrets et les identifiants protégés restent modifiables par un admin seulement |
 | `showAuditLog` | Le **Journal d'audit** |
 
-Voir [Rôles](../config/roles.html#role-options) pour les options de rôle.
+Voir [Rôles](../repositories/roles.html#role-options) pour les options de rôle.
 
 ---
 
@@ -54,9 +51,7 @@ Depuis la 7.3.0, les listes des paramètres et les pages d'enregistrement partag
 | Cases à cocher | Les lignes n'en ont que là où l'on peut faire quelque chose avec les lignes cochées, et le menu de ligne (⋮) propose la même action |
 | Menu de ligne | Des libellés courts, comme **Modifier** et **Supprimer**. Une liste avec une colonne **Activé** la met en premier, et propose **Activer** ou **Désactiver** dans chaque menu de ligne, selon le cas |
 
-Les listes avec une colonne **Activé** sont les fournisseurs SSO, les annuaires LDAP, les runners, les planifications, les canaux
-de notification, les serveurs syslog, les annonces, les étiquettes et les versions de l'avertissement, et depuis la 7.9.0 les dépôts, les
-registres, les identifiants, les coffres de secrets et les bases de données.
+Les listes avec une colonne **Activé** sont les fournisseurs SSO, les annuaires LDAP, les runners, les planifications, les canaux de notification, les serveurs syslog, les annonces, les étiquettes et les versions de l'avertissement, et depuis la 7.9.0 les dépôts, les registres, les identifiants, les coffres de secrets et les bases de données.
 
 ---
 
@@ -68,7 +63,7 @@ L'instance elle-même : ses paramètres, son état de santé et ses sauvegardes.
 |---|---|
 | **Général** | Les variables d'environnement, en onglets de Configuration à Journalisation. Voir [Variables d'environnement](../customization/). |
 | **Statut** | L'état de santé de l'instance et des systèmes dont elle dépend, dans les onglets Vérifications et Informations. Voir [Supervision](../production/monitoring.html). |
-| **Sauvegardes** | Faire, restaurer et supprimer des sauvegardes de la base de données, de config.yaml et des formulaires. Voir [Sauvegardes](../production/backups.html). |
+| **Sauvegardes** | Faire, restaurer et supprimer des sauvegardes de la base de données, de la configuration de base et des formulaires. Voir [Sauvegardes](../production/backups.html). |
 
 ![Paramètres > Général, l'onglet Configuration](../assets/screenshots/settings.jpg)
 
@@ -111,7 +106,7 @@ Qui peut se connecter, et ce qu'il peut faire une fois connecté.
 | **Avertissement** | Des conditions que chaque utilisateur accepte une fois, et qui a accepté quelle version. Voir [Avertissement](../disclaimer.html). |
 | **Utilisateurs** | Les utilisateurs locaux, et ceux de LDAP et de l'authentification unique. Voir [Utilisateurs et groupes](../users-and-groups.html). |
 | **Groupes** | Les groupes locaux, et ceux de LDAP et de l'authentification unique. Voir [Utilisateurs et groupes](../users-and-groups/local-group.html). |
-| **Rôles** | Les rôles de config.yaml : qui les a et ce qu'ils permettent. Voir [Rôles](../config/roles.html). |
+| **Rôles** | Les rôles : qui les a et ce qu'ils permettent. Voir [Rôles](../repositories/roles.html). |
 | **LDAP** | La connexion avec un annuaire LDAP ou Active Directory. Voir [LDAP](../authentication/ldap.html). |
 | **SSO** | L'authentification unique avec des fournisseurs Entra ID ou OpenID Connect. Voir [Authentification](../authentication/). |
 
@@ -130,7 +125,7 @@ Les systèmes qu'AnsibleForms contacte, et ce avec quoi il s'y connecte.
 | **Identifiants** | Les comptes et les secrets qu'utilisent les formulaires, les playbooks et les connexions. Voir [Identifiants](../credentials.html). |
 | **Coffres de secrets** | HashiCorp Vault et CyberArk, où les identifiants peuvent être lus. Voir [Coffres de secrets](../secret-stores/). |
 | **Bases de données** | Les bases de données que les formulaires interrogent, chacune avec son identifiant. Voir [Bases de données](../databases.html). |
-| **Runners** | Là où les jobs s'exécutent : des conteneurs RTE pour les playbooks, et AWX et consorts pour les modèles. Voir [Runners](../runners.html). |
+| **Runners** | Là où les jobs s'exécutent : des runners AnsibleForms pour les playbooks, et AWX et consorts pour les modèles. Voir [Runners](../runners.html). |
 | **Builders** | Les builders qui construisent les images des environnements d'exécution, depuis la 7.9.0. Voir [Le builder RTE](../rte/builder.html). |
 | **SSH** | La paire de clés avec laquelle l'application se connecte à git, et les hôtes connus. Voir [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Notifications** | Serveurs SMTP, Slack, Microsoft Teams, Telegram et webhooks. Voir [Canaux de notification](../notification-channels.html). |
@@ -153,8 +148,7 @@ Ce qui s'est passé sur l'instance.
 
 ### Journal du serveur
 
-Les dernières lignes du journal, les plus récentes en bas, suivies au fur et à mesure de leur écriture. Le champ de recherche les filtre (une expression
-régulière), **Effacer** vide l'affichage, pas le journal, et **Télécharger** enregistre le journal complet.
+Les dernières lignes du journal, les plus récentes en bas, suivies au fur et à mesure de leur écriture. Le champ de recherche les filtre (une expression régulière), **Effacer** vide l'affichage, pas le journal, et **Télécharger** enregistre le journal complet.
 
 ![Journaux > Journal du serveur](../assets/screenshots/logs.jpg)
 
@@ -162,7 +156,6 @@ régulière), **Effacer** vide l'affichage, pas le journal, et **Télécharger**
 
 ## Documentation API
 
-**Documentation API** dans le menu d'aide (le point d'interrogation dans l'en-tête) mène à l'interface Swagger de l'API REST sur `/api/v2/docs`.
-Voir [API](../api/).
+**Documentation API** dans le menu d'aide (le point d'interrogation dans l'en-tête) mène à l'interface Swagger de l'API REST sur `/api/v2/docs`. Voir [API](../api/).
 
 ![Interface Swagger](../assets/screenshots/swagger.jpg)

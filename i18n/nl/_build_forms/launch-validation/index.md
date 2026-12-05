@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /launch-validation/
-translated_from: 6b86704480781edc0ab1c24c25993fc2e220abf3
+translated_from: acc5c5c727aa91072f985bd6deed490faa1aefce
 ---
 
 # Launch-validatie
@@ -21,28 +21,20 @@ Controleer elke start van een formulier op de server
 
 Voor beheerders en formulierauteurs: laat de server elke start controleren, met zijn regels en zijn extravars, wie hem ook verstuurt.
 
-De controle geldt ongeacht wie of wat het formulier start: de browser, een script dat de REST API aanroept,
-of een AI-agent via de MCP-server.
+De controle geldt ongeacht wie of wat het formulier start: de browser, een script dat de REST API aanroept, of een AI-agent via de MCP-server.
 
 ---
 
 ## Waarom het bestaat
 
-De regels van een formulier (`required`, `regex`, `minValue`, `sameAs`, ...) werden altijd al
-in de browser gecontroleerd. De browser stuurt daarna twee dingen naar `POST /api/v2/job`:
+De regels van een formulier (`required`, `regex`, `minValue`, `sameAs`, ...) werden altijd al in de browser gecontroleerd. De browser stuurt daarna twee dingen naar `POST /api/v2/job`:
 
 - `rawFormData`: de veldwaarden zoals de gebruiker ze heeft ingevuld;
 - `extravars`: wat het playbook ontvangt, in de browser opgebouwd uit die waarden.
 
-Zonder launch-validatie vertrouwt de server beide. Iedereen met een geldig token kan dat
-endpoint rechtstreeks aanroepen en willekeurige extravars sturen, zonder dat er een regex, verplicht veld of lijstregel
-wordt toegepast. Voor een formulier dat alleen ooit in de browser wordt gebruikt, kan dat acceptabel zijn; voor een
-formulier dat andere systemen via REST starten, betekent het dat de regels van het formulier helemaal niet worden afgedwongen.
+Zonder launch-validatie vertrouwt de server beide. Iedereen met een geldig token kan dat endpoint rechtstreeks aanroepen en willekeurige extravars sturen, zonder dat er een regex, verplicht veld of lijstregel wordt toegepast. Voor een formulier dat alleen ooit in de browser wordt gebruikt, kan dat acceptabel zijn; voor een formulier dat andere systemen via REST starten, betekent het dat de regels van het formulier helemaal niet worden afgedwongen.
 
-De server kan ook op geen enkele manier een verzoek uit de browser onderscheiden van een verzoek van een
-script: beide gebruiken hetzelfde endpoint, hetzelfde token en dezelfde body, en gebruikers kunnen elk verzoek
-aanpassen dat hun eigen browser verstuurt. Een controle is alleen op de server te vertrouwen, en launch-validatie
-is die controle.
+De server kan ook op geen enkele manier een verzoek uit de browser onderscheiden van een verzoek van een script: beide gebruiken hetzelfde endpoint, hetzelfde token en dezelfde body, en gebruikers kunnen elk verzoek aanpassen dat hun eigen browser verstuurt. Een controle is alleen op de server te vertrouwen, en launch-validatie is die controle.
 
 ---
 
@@ -57,9 +49,7 @@ Hoe een start wordt gevalideerd, hangt af van hoe hij binnenkomt en van de modus
 | **Browser** of **REST API**, launch-validatie `log` | op de server, weigeringen alleen gelogd | die zijn gestuurd; verschillen gelogd |
 | **Browser** of **REST API**, launch-validatie `enforce` | op de server, geweigerd als ongeldig | **door de server opgebouwd** |
 
-De browser, de MCP-server en launch-validatie gebruiken dezelfde code voor de regels (de
-gedeelde formulierengine): dezelfde regels, in dezelfde volgorde, met dezelfde meldingen. Een fout die de
-browser toont, weigert de server met dezelfde tekst.
+De browser, de MCP-server en launch-validatie gebruiken dezelfde code voor de regels (de gedeelde formulierengine): dezelfde regels, in dezelfde volgorde, met dezelfde meldingen. Een fout die de browser toont, weigert de server met dezelfde tekst.
 
 ---
 

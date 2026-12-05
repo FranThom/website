@@ -3,7 +3,7 @@ layout: default
 title: REST API's
 parent: Expressies
 nav_order: 3
-translated_from: e4ceac62125b53a88d479bf7f2a0e7230edce2b2
+translated_from: fd2eecaa9afc81183c8266d59618ac97d9ea8dbe
 ---
 
 # REST API's
@@ -144,15 +144,11 @@ fn.fnRestAdvanced(
 
 ## Certificaten en time-outs
 
-Vanaf 7.3.0 controleert elke REST-hulpfunctie (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) het TLS-certificaat
-van het endpoint en stopt ze na een ingestelde tijd met wachten:
+Vanaf 7.3.0 controleert elke REST-hulpfunctie (`fnRestBasic`, `fnRestAdvanced`, `fnRestJwt`, `fnRestJwtSecure`) het TLS-certificaat van het endpoint en stopt ze na een ingestelde tijd met wachten:
 
 | Instelling | Wat het verandert |
 |---|---|
 | [`REST_IGNORE_CERTS`](../customization/security.html#env_REST_IGNORE_CERTS) | `1` slaat de certificaatcontrole over. Tot en met 7.2.0 werd het nooit gecontroleerd; laat het op `0` staan en vertrouw in plaats daarvan een eigen CA met `NODE_EXTRA_CA_CERTS` |
 | [`REST_TIMEOUT_SECONDS`](../customization/security.html#env_REST_TIMEOUT_SECONDS) | Hoe lang een aanroep op een antwoord wacht, standaard 60 seconden; een endpoint dat nooit antwoordt, laat het veld dan mislukken in plaats van het vast te houden |
 
-Vanaf 7.3.0 mislukt een veld waarvan het endpoint een zelfondertekend certificaat heeft met een certificaatfout, tot een van de twee is ingesteld.
-[REST-aanroepen en jq](../customization/security.html#rest-calls-and-jq) beschrijft beide, en hoe je een eigen CA in één keer voor elke REST-aanroep vertrouwt.
-[`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) is geen REST-hulpfunctie: ze negeert beide instellingen, controleert altijd het
-certificaat en wacht hooguit 30 seconden.
+Vanaf 7.3.0 mislukt een veld waarvan het endpoint een zelfondertekend certificaat heeft met een certificaatfout, tot een van de twee is ingesteld. [REST-aanroepen en jq](../customization/security.html#rest-calls-and-jq) beschrijft beide, en hoe je een eigen CA in één keer voor elke REST-aanroep vertrouwt. [`fn.fnParseHtmlWithRegex`](remote.html#parse-html-page) is geen REST-hulpfunctie: ze negeert beide instellingen, controleert altijd het certificaat en wacht hooguit 30 seconden.

@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 8dacce30ad7f7530858b04514b1edbbf19ea73d2
+translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
 ---
 
 # 外观
@@ -19,12 +19,9 @@ translated_from: 8dacce30ad7f7530858b04514b1edbbf19ea73d2
 
 ---
 
-面向管理员：在 **设置 > 外观** 中让实例呈现您自己的样式，需要 `showSettings` 角色选项。
-仅有 `showAppearanceSettings` 角色选项也可以打开这些页面（包括公告），但不能打开其余设置。
+面向管理员：在 **设置 > 外观** 中让实例呈现您自己的样式，需要 `showSettings` 角色选项。仅有 `showAppearanceSettings` 角色选项也可以打开这些页面（包括公告），但不能打开其余设置。
 
-这一组页面包括 **默认值**、**名称**、**徽标**、**图标**、**链接**、**标签** 和 **公告**；
-公告有自己单独的页面，见 [公告](announcements.html)。保存后的默认值、名称、链接或标签
-会立即在所有已打开的浏览器中生效。
+这一组页面包括 **默认值**、**名称**、**徽标**、**图标**、**链接**、**标签** 和 **公告**；公告有自己单独的页面，见 [公告](announcements.html)。保存后的默认值、名称、链接或标签会立即在所有已打开的浏览器中生效。
 
 ---
 

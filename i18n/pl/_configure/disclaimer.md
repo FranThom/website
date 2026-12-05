@@ -5,7 +5,7 @@ nav_order: 8
 has_children: true
 has_toc: false
 permalink: /disclaimer.html
-translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
+translated_from: 6e80133922c4a136a222cf928eac8bee5a73d323
 ---
 
 # Zastrzeżenie
@@ -21,8 +21,7 @@ Warunki, które każdy użytkownik akceptuje raz przed użyciem aplikacji, zapis
 
 Dla administratorów: poproś każdego użytkownika o akceptację warunków korzystania w **Ustawienia > Dostęp > Zastrzeżenie**, z opcją roli `showSettings`.
 
-Od wersji 7.3.0 strona wyświetla każdą wersję zastrzeżenia, a każda wersja otwiera się na własnej stronie ze swoimi akceptacjami.
-Do wersji 7.2 strona miała zamiast tego trzy karty (**Ogólne**, **Wersje** i **Akceptacje**); aktualizacja zachowuje każdą wersję.
+Od wersji 7.3.0 strona wyświetla każdą wersję zastrzeżenia, a każda wersja otwiera się na własnej stronie ze swoimi akceptacjami. Do wersji 7.2 strona miała zamiast tego trzy karty (**Ogólne**, **Wersje** i **Akceptacje**); aktualizacja zachowuje każdą wersję.
 
 ---
 
@@ -46,11 +45,7 @@ Gdy jakaś wersja jest włączona, każdy użytkownik, który się loguje, dosta
 
 Od wersji 7.3.0 strona za oknem jest rozmyta, dopóki nie odpowiedzą.
 
-Użytkownik akceptuje każdą wersję raz: przy następnym logowaniu nie jest pytany ponownie, tylko gdy pojawi się nowa wersja, gdy
-admin zapisze zmieniony tekst z [Zapytaj wszystkich ponownie](disclaimer/versions.html#changing-the-text) albo gdy admin użyje
-[Poproś ponownie](disclaimer/acceptances.html#asking-users-again) na jego akceptacji.
+Użytkownik akceptuje każdą wersję raz: przy następnym logowaniu nie jest pytany ponownie, tylko gdy pojawi się nowa wersja, gdy admin zapisze zmieniony tekst z [Zapytaj wszystkich ponownie](disclaimer/versions.html#changing-the-text) albo gdy admin użyje [Poproś ponownie](disclaimer/acceptances.html#asking-users-again) na jego akceptacji.
 
-Dopóki nie zaakceptują, API odpowiada na każde wywołanie z ich sesji statusem `403` i kodem `disclaimer_required`,
-z wyjątkiem wywołań pod `/api/v2/disclaimer` i `/api/v2/profile` oraz zdarzeń na żywo, które śledzi przeglądarka.
-[Token API](profile/api-token.html) nigdy nie jest pytany, bo w skrypcie nie ma nikogo, kto mógłby kliknąć.
+Dopóki nie zaakceptują, API odpowiada na każde wywołanie z ich sesji statusem `403` i kodem `disclaimer_required`, z wyjątkiem wywołań pod `/api/v2/disclaimer` i `/api/v2/profile` oraz zdarzeń na żywo, które śledzi przeglądarka. [Token API](profile/api-token.html) nigdy nie jest pytany, bo w skrypcie nie ma nikogo, kto mógłby kliknąć.
 

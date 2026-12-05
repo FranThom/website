@@ -3,7 +3,7 @@ layout: default
 title: Live-Ereignisse
 parent: REST-API
 nav_order: 4
-translated_from: 2dcfc48df93271c0e13e05c67682a3b02e6e7e97
+translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
 ---
 
 # Live-Ereignisse
@@ -23,8 +23,7 @@ Der Server teilt seinen Clients mit, was sich ändert, sobald es sich ändert. A
 
 ## Der Stream
 
-`GET /api/v2/events` ist ein Stream von [Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events),
-der offen bleibt. Jeder angemeldete Benutzer darf ihn öffnen, mit dem üblichen Bearer Token:
+`GET /api/v2/events` ist ein Stream von [Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events), der offen bleibt. Jeder angemeldete Benutzer darf ihn öffnen, mit dem üblichen Bearer Token:
 
 ```bash
 curl -N https://af.example.com/api/v2/events -H "Authorization: Bearer <token>"
@@ -48,10 +47,9 @@ Ein Ereignis trägt nur einen Namen, nie Daten, daher verrät es nichts, was der
 | `jobs` | Ein Job: gestartet, sein Status oder seine Ausgabe, gelöscht |
 | `appearance` | Die Einstellungen, die die Kopfzeile zeigt: das Theme, der Name, eine Ankündigung, eine Umgebungsvariable |
 | `designer` | Eine Sperre des Designers, gesetzt oder freigegeben |
-| `runners` | Ein Runner (ab 7.3.0): eine RTE hat sich verbunden oder getrennt, um Beitritt gebeten, wurde freigegeben oder abgelehnt, oder hat ihren Modus oder ihre Einstellungen geändert |
+| `runners` | Ein Runner (ab 7.3.0): ein AnsibleForms-Runner hat sich verbunden oder getrennt, um Beitritt gebeten, wurde freigegeben oder abgelehnt, oder hat seinen Modus oder seine Einstellungen geändert |
 
-Wenn Sie einen Namen empfangen, lesen Sie das, was Sie anzeigen, über die normale API neu (zum Beispiel `GET /api/v2/job/42`), mit Ihren eigenen
-Berechtigungen. Ein häufiger Name wird höchstens einmal pro Sekunde gesendet.
+Wenn Sie einen Namen empfangen, lesen Sie das, was Sie anzeigen, über die normale API neu (zum Beispiel `GET /api/v2/job/42`), mit Ihren eigenen Berechtigungen. Ein häufiger Name wird höchstens einmal pro Sekunde gesendet.
 
 ---
 
@@ -68,5 +66,4 @@ Der Stream ist darauf ausgelegt, Proxys und Load Balancer zu überstehen, und ei
 
 ## Health und Metriken
 
-Die Liveness- und Readiness-Probes (`/api/v2/live`, `/api/v2/ready`) und die Prometheus-Metriken (`/api/v2/metrics`) sind
-für Monitoring-Werkzeuge gedacht, nicht für Skripte, die als Benutzer handeln. Siehe [Monitoring](../production/monitoring.html).
+Die Liveness- und Readiness-Probes (`/api/v2/live`, `/api/v2/ready`) und die Prometheus-Metriken (`/api/v2/metrics`) sind für Monitoring-Werkzeuge gedacht, nicht für Skripte, die als Benutzer handeln. Siehe [Monitoring](../production/monitoring.html).

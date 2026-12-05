@@ -5,7 +5,7 @@ nav_order: 14
 has_children: true
 has_toc: false
 permalink: /secret-stores/
-translated_from: b1b962aceb5ca901134b60c02bbbf3cd44cea9d2
+translated_from: 226fdb40f75153172a129a32001366a25c5e1a5a
 ---
 
 # Secret stores
@@ -25,16 +25,12 @@ Voor beheerders: koppel een geheimenbeheerder, zodat referenties er hun gebruike
 
 ## Hoe het werkt
 
-Een **secret store** is een verbinding met een secret manager, toegevoegd onder
-**Verbindingen > Secret stores**. Een **referentie** kan dan een store en een plaats daarin noemen
-(de *secret reference*). Wanneer een formulier, een playbook of een expressie die referentie gebruikt:
+Een **secret store** is een verbinding met een secret manager, toegevoegd onder **Verbindingen > Secret stores**. Een **referentie** kan dan een store en een plaats daarin noemen (de *secret reference*). Wanneer een formulier, een playbook of een expressie die referentie gebruikt:
 
 - worden **user** en **password** elke keer uit de store gelezen (binnen de cachetijd van de store);
-- blijven **host**, **port** en **database** die van de referentierij. Als de rij er een van
-  leeg laat en het geheim hem bevat, wordt de waarde uit het geheim gebruikt.
+- blijven **host**, **port** en **database** die van de referentierij. Als de rij er een van leeg laat en het geheim hem bevat, wordt de waarde uit het geheim gebruikt.
 
-Formulieren blijven op naam naar de referentie verwijzen, dus een wachtwoord naar een store verplaatsen verandert
-niets aan je formulieren.
+Formulieren blijven op naam naar de referentie verwijzen, dus een wachtwoord naar een store verplaatsen verandert niets aan je formulieren.
 
 | Type store | Status |
 |---|---|
@@ -59,11 +55,9 @@ Vanaf 7.3.0 kan alleen een admin een store toevoegen, wijzigen of verwijderen, o
 | Extra opties (JSON) | Opties die specifiek zijn voor het type, als JSON-object. |
 | Ingeschakeld | Vanaf 7.9.0, standaard aan: uitgeschakeld wordt de store niets gevraagd, zie [Een store uitschakelen](#turning-a-store-off). |
 
-Tot en met 7.2.0 waren het adres, het token en de TLS-instellingen velden van de store. De upgrade naar 7.3.0 verplaatst ze naar zijn
-referentie, met de naam `<store>-token` (of `<store>-appid` voor CyberArk), zie [Adressen in referenties](../credentials/types.html#addresses-in-credentials).
+Tot en met 7.2.0 waren het adres, het token en de TLS-instellingen velden van de store. De upgrade naar 7.3.0 verplaatst ze naar zijn referentie, met de naam `<store>-token` (of `<store>-appid` voor CyberArk), zie [Adressen in referenties](../credentials/types.html#addresses-in-credentials).
 
-**Verbinding testen** controleert de toegang zonder een geheim te lezen. De pagina **Status** controleert elke store, en waarschuwt 7 dagen
-voordat een Vault-token verloopt.
+**Verbinding testen** controleert de toegang zonder een geheim te lezen. De pagina **Status** controleert elke store, en waarschuwt 7 dagen voordat een Vault-token verloopt.
 
 Elke secret manager heeft een eigen pagina:
 
@@ -78,10 +72,7 @@ Elke secret manager heeft een eigen pagina:
 
 Vanaf 7.9.0 blijft een uitgeschakelde store met zijn instellingen bewaard, maar wordt hem niets gevraagd tot hij weer is ingeschakeld.
 
-Schakel hem uit met **Uitschakelen** in het rijmenu, meteen, of met de schakelaar **Ingeschakeld** aan het eind van **Details** van zijn pagina, die door
-**Opslaan** wordt weggeschreven. Zolang hij uit staat, worden de referenties die erin bewaard zijn niet opgelost: elk gebruik ervan wordt geweigerd, met de melding
-`The secret store '<name>' is disabled`, en zijn **Verbinding testen** ook. De [configuratie-seed](../seed/) en de
-`controller_secret_stores:`-items van een repository nemen `enabled: false` aan voor een store die uit staat.
+Schakel hem uit met **Uitschakelen** in het rijmenu, meteen, of met de schakelaar **Ingeschakeld** aan het eind van **Details** van zijn pagina, die door **Opslaan** wordt weggeschreven. Zolang hij uit staat, worden de referenties die erin bewaard zijn niet opgelost: elk gebruik ervan wordt geweigerd, met de melding `The secret store '<name>' is disabled`, en zijn **Verbinding testen** ook. De [configuratie-seed](../seed/) en de `controller_secret_stores:`-items van een repository nemen `enabled: false` aan voor een store die uit staat.
 
 ---
 
@@ -89,13 +80,11 @@ Schakel hem uit met **Uitschakelen** in het rijmenu, meteen, of met de schakelaa
 
 ### In een referentie
 
-Kies onder **Verbindingen > Inloggegevens**, in de stap **Opslag** van de referentie, **Geheimenkluis** en **Verwijzen naar een sleutel**, kies dan
-de **Geheimenkluis** en vul de **Referentie** in. Gebruiker en wachtwoord worden dan uit de kluis gelezen, niet getypt.
+Kies onder **Verbindingen > Inloggegevens**, in de stap **Opslag** van de referentie, **Geheimenkluis** en **Verwijzen naar een sleutel**, kies dan de **Geheimenkluis** en vul de **Referentie** in. Gebruiker en wachtwoord worden dan uit de kluis gelezen, niet getypt.
 
 ### Inline, zonder referentierij
 
-Overal waar een referentienaam wordt geaccepteerd, kun je in plaats daarvan rechtstreeks naar een store verwijzen (`fnCredentials`, `fnRestBasic`,
-de `credentials:` van een formulier, de `dbConfig` van een query).
+Overal waar een referentienaam wordt geaccepteerd, kun je in plaats daarvan rechtstreeks naar een store verwijzen (`fnCredentials`, `fnRestBasic`, de `credentials:` van een formulier, de `dbConfig` van een query).
 
 ```javascript
 fn.fnCredentials('secret:vault:secret/myapp/prod')   // secret:<store>:<reference>
@@ -109,8 +98,7 @@ fn.fnCredentials('vault:secret/myapp/prod')          // the store named `vault`
   dbConfig: secret:vault:secret/cmdb/db
 ```
 
-Vanaf 7.5.0 noemt een `dbConfig` eerst een [database](../databases.html); een verwijzing als deze is geen database, dus ze wordt nog steeds uit
-de store gelezen. Ook een database kan zijn aanmelding uit een store lezen, via een referentie van het type database die er een gebruikt.
+Vanaf 7.5.0 noemt een `dbConfig` eerst een [database](../databases.html); een verwijzing als deze is geen database, dus ze wordt nog steeds uit de store gelezen. Ook een database kan zijn aanmelding uit een store lezen, via een referentie van het type database die er een gebruikt.
 
 Zonder referentierij heeft een databasegeheim minstens een `db_type` en een host nodig, bijvoorbeeld:
 
@@ -134,11 +122,9 @@ Een geheim wordt met deze aliassen aan een referentie gekoppeld. Andere sleutels
 | `db_name` | `db_name`, `database` |
 | `db_type`, `secure` | dezelfde naam (alleen inline geheimen) |
 
-Voor een referentierij worden host, poort en databasenaam uit het geheim alleen gebruikt waar de
-rij ze leeg laat.
+Voor een referentierij worden host, poort en databasenaam uit het geheim alleen gebruikt waar de rij ze leeg laat.
 
-Een geheim met een andere structuur kan worden omgevormd met een `jq`-expressie, doorgegeven als derde argument van
-`fnCredentials`:
+Een geheim met een andere structuur kan worden omgevormd met een `jq`-expressie, doorgegeven als derde argument van `fnCredentials`:
 
 ```javascript
 // secret: { "creds": { "u": "admin", "p": "Netapp12" } }
@@ -151,8 +137,7 @@ fn.fnCredentials('vault:secret/weird', '', '.creds | { user: .u, password: .p }'
 
 Vanaf 7.6.0 kunnen gebruiker en wachtwoord van een referentie bij het opslaan naar een kluis worden geschreven, zodat ze daar nooit eerst hoeven te staan.
 
-Kies in de stap **Opslag** van de referentie **Geheimenkluis** en **Schrijven naar een sleutel**, kies de kluis en vul de **Referentie** in.
-De stap **Aanmelding** vraagt dan gebruiker en wachtwoord, en **Opslaan** schrijft ze naar de kluis; AnsibleForms bewaart alleen de kluis en de referentie.
+Kies in de stap **Opslag** van de referentie **Geheimenkluis** en **Schrijven naar een sleutel**, kies de kluis en vul de **Referentie** in. De stap **Aanmelding** vraagt dan gebruiker en wachtwoord, en **Opslaan** schrijft ze naar de kluis; AnsibleForms bewaart alleen de kluis en de referentie.
 
 - Alleen een kluis met **Schrijven toestaan** aan in haar **Opties** wordt aangeboden, en ze schrijft alleen waar haar opties dat toestaan.
 - Een sleutel waar al een geheim staat, wordt alleen vervangen als **Een bestaand geheim overschrijven** is aangevinkt; anders wordt niets geschreven of opgeslagen.
@@ -193,17 +178,13 @@ credentials:
       is_database: true
 ```
 
-De store meldt zich aan met zijn referentie: een `vault`-referentie bevat het adres van de Vault in `url` en het token als wachtwoord, een `cyberark`-referentie
-de AppID en het CCP-adres. Zonder referentie worden de eigen `url` en `token` van de store gebruikt.
-Een kluis die schrijven toestaat, zet `write_enabled: true` en `write_prefix` (bij CyberArk de kluizen), en een CyberArk ook `pvwa_url`,
-`pvwa_credential`, `pvwa_auth` en `platform_id`. Zie [Configuratie-seed](../seed) voor details.
+De store meldt zich aan met zijn referentie: een `vault`-referentie bevat het adres van de Vault in `url` en het token als wachtwoord, een `cyberark`-referentie de AppID en het CCP-adres. Zonder referentie worden de eigen `url` en `token` van de store gebruikt. Een kluis die schrijven toestaat, zet `write_enabled: true` en `write_prefix` (bij CyberArk de kluizen), en een CyberArk ook `pvwa_url`, `pvwa_credential`, `pvwa_auth` en `platform_id`. Zie [Configuratie-seed](../seed) voor details.
 
 ---
 
 ## Upgraden vanaf de VAULT_*-variabelen
 
-Vóór 7 was de enige store een HashiCorp Vault die met `VAULT_*`-omgevingsvariabelen werd geconfigureerd, en een referentie
-wees ernaar met **Vault path**.
+Vóór 7 was de enige store een HashiCorp Vault die met `VAULT_*`-omgevingsvariabelen werd geconfigureerd, en een referentie wees ernaar met **Vault path**.
 
 - **De variabelen worden eenmaal geïmporteerd** als een store met de naam `vault`; verwijder ze daarna.
 - **Referenties met een `vault_path`** gebruiken nu die store; `vault_path` verdwijnt in 8.

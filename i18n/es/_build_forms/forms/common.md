@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Propiedades comunes
-parent: Formularios
+parent: "Tipos de formulario"
 nav_order: 1
-translated_from: ce05875209a1cab9ae70d0168723f3aa615e6635
+translated_from: 90e55ac72a709df82ae5568f5134874effdcda17
 ---
 
 # Propiedades comunes de los formularios
@@ -14,8 +14,7 @@ Propiedades que comparten todos los tipos de formulario
 
 ---
 
-Estas propiedades se aplican a **todos los tipos de formulario**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`,
-`workflow`, `multistep` (obsoleto) y `subform`.
+Estas propiedades se aplican a **todos los tipos de formulario**: `ansible`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `workflow`, `multistep` (obsoleto) y `subform`.
 
 Las demás propiedades son específicas de cada tipo y se documentan en la página del tipo de formulario correspondiente.
 

@@ -3,7 +3,7 @@ layout: default
 title: CyberArk
 parent: 密钥库
 nav_order: 2
-translated_from: 2c82742312515c87bc1c83fea368929c0a32bfb3
+translated_from: a3d8c833d408cd7e7f9e3bc97eb224616408e3ce
 ---
 
 # CyberArk
@@ -44,19 +44,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- 允许的键：`Safe`、`Folder`、`Object`、`UserName`、`Address`、`Database`、`PolicyID`、
-  `Reason`、`Query`、`QueryFormat`、`ConnectionTimeout`、`FailRequestOnPasswordChange`。
+- 允许的键：`Safe`、`Folder`、`Object`、`UserName`、`Address`、`Database`、`PolicyID`、 `Reason`、`Query`、`QueryFormat`、`ConnectionTimeout`、`FailRequestOnPasswordChange`。
 - `Query=` 会将引用的其余部分作为原生 CCP 查询传递，除非您另行设置，否则使用 `QueryFormat=Exact`。
 - 引用中的 `AppID` 会被忽略：始终使用密钥库的 AppID。
-- 账户的密码（`Content`）成为密码；`UserName`、`Address`、`Port` 和
-  `Database` 分别填入用户、主机、端口和数据库名称。
+- 账户的密码（`Content`）成为密码；`UserName`、`Address`、`Port` 和 `Database` 分别填入用户、主机、端口和数据库名称。
 
 ---
 
 ## 写入凭据
 
-从 7.6.0 起，凭据的用户和密码可在 **保存** 时写入 CyberArk（参见 [写入凭据](./#writing-credentials)）。
-CCP 只能读取，因此 AnsibleForms 使用自己的凭据登录，通过 PVWA REST API 写入。
+从 7.6.0 起，凭据的用户和密码可在 **保存** 时写入 CyberArk（参见 [写入凭据](./#writing-credentials)）。CCP 只能读取，因此 AnsibleForms 使用自己的凭据登录，通过 PVWA REST API 写入。
 
 在存储的 **选项** 中开启 **允许写入**，然后填写：
 

@@ -3,7 +3,7 @@ layout: default
 title: Ajouter un dépôt
 parent: Dépôts git
 nav_order: 1
-translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
+translated_from: 1a9675b7d6f448fc564170d122cedda1da002d71
 ---
 
 # Ajouter un dépôt
@@ -19,21 +19,18 @@ La page Dépôts, chaque champ d'un dépôt, et la déclaration d'un dépôt dan
 
 ## La page Dépôts
 
-Les dépôts se gèrent dans **Paramètres > Connexions > Dépôts**, qui nécessite l'[option de rôle](../config/roles.html#role-options) `showSettings` ou, depuis la 7.3.0,
-`showConnectionsSettings`. Certaines modifications sont réservées à un admin, voir [ci-dessous](#who-may-change-a-repository).
+Les dépôts se gèrent dans **Paramètres > Connexions > Dépôts**, qui nécessite l'[option de rôle](../repositories/roles.html#role-options) `showSettings` ou, depuis la 7.3.0, `showConnectionsSettings`. Certaines modifications sont réservées à un admin, voir [ci-dessous](#who-may-change-a-repository).
 
 ![Dépôts](../assets/screenshots/git.jpg)
 
-La liste affiche **Activé** (depuis la 7.9.0), le **Nom**, la **Branche**, le **Head** (le hash court du commit extrait), la **Description**,
-**Pull** et **Push**. L'onglet **Détails** d'un dépôt affiche les mêmes badges Pull et Push au-dessus de son head :
+La liste affiche **Activé** (depuis la 7.9.0), le **Nom**, la **Branche**, le **Head** (le hash court du commit extrait), la **Description**, **Pull** et **Push**. L'onglet **Détails** d'un dépôt affiche les mêmes badges Pull et Push au-dessus de son head :
 
 | Colonne | Ce qu'elle indique |
 |---|---|
 | **Pull** | Le dernier clonage, pull ou réinitialisation : **En cours** pendant que git travaille, puis **Réussi** ou **Échoué** ; un tiret avant le premier |
 | **Push** | **Échoué** quand le dernier push a échoué ; **Modifications en attente** quand des modifications enregistrées ici, par le concepteur, ne sont pas encore poussées vers le dépôt distant ; **Réussi** quand rien n'attend ; un tiret avant le premier push |
 
-**Réussi** dans la colonne Push signifie seulement que rien n'attend d'être poussé : le dépôt distant peut encore contenir des commits plus récents qu'un
-pull rapatrie. Le menu de chaque ligne contient ces actions :
+**Réussi** dans la colonne Push signifie seulement que rien n'attend d'être poussé : le dépôt distant peut encore contenir des commits plus récents qu'un pull rapatrie. Le menu de chaque ligne contient ces actions :
 
 | Action | Ce qu'elle fait |
 |---|---|
@@ -47,18 +44,15 @@ pull rapatrie. Le menu de chaque ligne contient ces actions :
 | **Afficher la sortie du dernier push** | Afficher la sortie de git pour le dernier push, avec le mot de passe masqué |
 | **Supprimer** | Supprimer l'enregistrement et son arbre de travail sous `REPO_PATH` ; réservé à un admin |
 
-**Tout puller**, au-dessus de la liste, fait un pull de tous les dépôts à la fois, ceux qui sont désactivés exceptés. Depuis la 7.9.0, chaque ligne a une case à cocher : les
-lignes cochées sont supprimées ensemble, sauf un dépôt qui contient des objets de l'application, dont la suppression pose sa propre question depuis sa ligne.
+**Tout puller**, au-dessus de la liste, fait un pull de tous les dépôts à la fois, ceux qui sont désactivés exceptés. Depuis la 7.9.0, chaque ligne a une case à cocher : les lignes cochées sont supprimées ensemble, sauf un dépôt qui contient des objets de l'application, dont la suppression pose sa propre question depuis sa ligne.
 
-Une seule opération git s'exécute à la fois sur un dépôt. Une deuxième est refusée avec
-`Repository '<name>' not found or already running, try again later`.
+Une seule opération git s'exécute à la fois sur un dépôt. Une deuxième est refusée avec `Repository '<name>' not found or already running, try again later`.
 
 ---
 
 ## Ajouter un dépôt
 
-Cliquez sur **Ajouter un dépôt** : un assistant demande les champs en quatre étapes (**Dépôt**, **Identifiants**, **Utilisation**, **Planification
-du pull**), et AnsibleForms lance le clonage en arrière-plan dès que vous enregistrez.
+Cliquez sur **Ajouter un dépôt** : un assistant demande les champs en quatre étapes (**Dépôt**, **Identifiants**, **Utilisation**, **Planification du pull**), et AnsibleForms lance le clonage en arrière-plan dès que vous enregistrez.
 
 ![Modifier un dépôt](../assets/screenshots/git-edit.jpg)
 
@@ -76,17 +70,13 @@ du pull**), et AnsibleForms lance le clonage en arrière-plan dès que vous enre
 | **Pull au démarrage de l'application** | non | Cloner le dépôt, ou en faire un pull, à chaque démarrage d'AnsibleForms |
 | **Activé** | non | Depuis la 7.9.0, à la fin des **Détails** de sa page, activé par défaut : voir [Désactiver un dépôt](#turning-a-repository-off) |
 
-Renommer un dépôt déplace son arbre de travail vers le nouveau dossier, ainsi que sa planification de pull. Un dépôt d'avant
-la 7 qui a encore son propre utilisateur l'indique dans son onglet **Identifiants** : choisissez un identifiant pour le remplacer.
+Renommer un dépôt déplace son arbre de travail vers le nouveau dossier, ainsi que sa planification de pull. Un dépôt d'avant la 7 qui a encore son propre utilisateur l'indique dans son onglet **Identifiants** : choisissez un identifiant pour le remplacer.
 
 ---
 
 ## Un dossier comme racine
 
-Depuis la 7.10.0, un dépôt peut lire l'un de ses dossiers comme s'il était le dépôt entier : son champ **Dossier** (`path` dans le seed).
-
-Plusieurs instances partagent ainsi un dépôt de configuration et une branche, chacune lisant son propre dossier. Par exemple une
-instance de dev et une de prod, chacune avec son runner, ses identifiants, son fournisseur SSO, son libellé et ses planifications :
+Depuis la 7.10.0, un dépôt peut lire l'un de ses dossiers comme s'il était le dépôt entier : son champ **Dossier** (`path` dans le seed). Plusieurs instances partagent ainsi un dépôt de configuration et une branche, chacune lisant son propre dossier. Par exemple une instance de dev et une de prod, chacune avec son runner, ses identifiants, son fournisseur SSO, son libellé et ses planifications :
 
 ```
 dev/
@@ -105,8 +95,7 @@ prod/
   schedules/patching.yaml         # controller_schedules: the recurring jobs
 ```
 
-Le dépôt de l'instance de dev a le dossier `dev`, celui de l'instance de prod `prod`. Une promotion est alors une simple pull request
-qui copie une modification de `dev/` vers `prod/`, sans branche par environnement. Avec un dossier :
+Le dépôt de l'instance de dev a le dossier `dev`, celui de l'instance de prod `prod`. Une promotion est alors une simple pull request qui copie une modification de `dev/` vers `prod/`, sans branche par environnement. Avec un dossier :
 
 | Quoi | Comment cela fonctionne |
 |---|---|
@@ -117,8 +106,7 @@ qui copie une modification de `dev/` vers `prod/`, sans branche par environnemen
 | **Dossier manquant** | Un pull d'une branche sans le dossier échoue, en le disant dans sa sortie ; rien n'est lu et les objets qu'il contient restent tels quels |
 | **Le changer** | Relit le dépôt depuis le nouveau dossier, comme une réinitialisation : un objet que le nouveau dossier donne est repris, un qui lui manque est délié et gardé dans l'application. Refusé tant que le dépôt a des modifications pas encore poussées |
 
-Le dossier est relatif au dépôt : `dev` ou `envs/prod`, lettres, chiffres, points, tirets et soulignés, sans `/` au début, ni `..`,
-ni `//`, ni dossier caché. Un `/` final est retiré. Comme l'**URI** et la **Branche**, seul un admin le change.
+Le dossier est relatif au dépôt : `dev` ou `envs/prod`, lettres, chiffres, points, tirets et soulignés, sans `/` au début, ni `..`, ni `//`, ni dossier caché. Un `/` final est retiré. Comme l'**URI** et la **Branche**, seul un admin le change.
 
 Le dossier doit déjà exister dans la branche : l'app ne le crée pas, commitez-le donc d'abord dans git.
 
@@ -126,19 +114,13 @@ Le dossier doit déjà exister dans la branche : l'app ne le crée pas, commitez
 
 ## Désactiver un dépôt
 
-Depuis la 7.9.0, un dépôt désactivé garde ses paramètres et son arbre de travail, mais l'application ne le puise plus et ne le lit plus.
+Depuis la 7.9.0, un dépôt désactivé garde ses paramètres et son arbre de travail, mais l'application ne le tire plus et ne le lit plus. Désactivez-le avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin de son onglet **Détails**, écrit par **Enregistrer**. Tant qu'il est désactivé :
 
-Désactivez-le avec **Désactiver** dans le menu de sa ligne, à l'instant, ou avec l'interrupteur **Activé** à la fin de son onglet **Détails**, écrit par
-**Enregistrer**. Tant qu'il est désactivé :
-
-- il n'est pas pullé : ni selon sa planification, ni au démarrage, ni par **Tout puller**, et un **Pull**, **Push** ou **Réinitialiser** de ce dépôt est refusé,
-  avec `The repository '<name>' is disabled` ;
-- rien n'en est lu : ses formulaires, playbooks, inventaires, workflows, rôles, catégories, constantes, environnements d'exécution et les
-  objets de ses types d'usage sont ignorés, comme s'il n'existait pas ;
+- il n'est pas pullé : ni selon sa planification, ni au démarrage, ni par **Tout puller**, et un **Pull**, **Push** ou **Réinitialiser** de ce dépôt est refusé, avec `The repository '<name>' is disabled` ;
+- rien n'en est lu : ses formulaires, playbooks, inventaires, workflows, rôles, catégories, constantes, environnements d'exécution et les objets de ses types d'usage sont ignorés, comme s'il n'existait pas ;
 - rien n'y est enregistré : un enregistrement du concepteur ou d'un objet qu'il contient est refusé, en le disant.
 
-Réactivé, il est pullé aussitôt en arrière-plan, ou cloné s'il ne l'a jamais été. Un dépôt ajouté désactivé n'est pas cloné
-tant qu'il n'est pas activé.
+Réactivé, il est pullé aussitôt en arrière-plan, ou cloné s'il ne l'a jamais été. Un dépôt ajouté désactivé n'est pas cloné tant qu'il n'est pas activé.
 
 ---
 
@@ -150,8 +132,7 @@ Le contenu d'un dépôt devient ce qu'AnsibleForms charge et exécute : depuis l
 - changer son **URI**, sa **Branche** ou, depuis la 7.10.0, son **Dossier** ;
 - cocher ou décocher l'un de ses types d'usage.
 
-Il peut toujours changer sa description, sa planification de pull et son identifiant, et faire un pull, un push ou une réinitialisation. Un identifiant qu'utilise un runner,
-une connexion ou une méthode de connexion ne peut pas être choisi par lui ; le refus le nomme, et ne dit rien de ce qu'il contient.
+Il peut toujours changer sa description, sa planification de pull et son identifiant, et faire un pull, un push ou une réinitialisation. Un identifiant qu'utilise un runner, une connexion ou une méthode de connexion ne peut pas être choisi par lui ; le refus le nomme, et ne dit rien de ce qu'il contient.
 
 ---
 
@@ -175,13 +156,9 @@ repositories:
       cron: "*/15 * * * *"
 ```
 
-Les champs sont ceux de la page, `credential` (un identifiant du seed ou de l'application), `rebase_on_start` (**Pull au démarrage de
-l'application**) et `cron` (la planification du pull) compris ; `user` et `password` sont toujours acceptés à la place d'un identifiant. Un
-dépôt issu du seed est en lecture seule dans l'interface, et il est cloné de nouveau au démarrage quand son arbre de travail est absent ; voir
-[Objets gérés](../seed/managed-objects.html).
+Les champs sont ceux de la page, `credential` (un identifiant du seed ou de l'application), `rebase_on_start` (**Pull au démarrage de l'application**) et `cron` (la planification du pull) compris ; `user` et `password` sont toujours acceptés à la place d'un identifiant. Un dépôt issu du seed est en lecture seule dans l'interface, et il est cloné de nouveau au démarrage quand son arbre de travail est absent ; voir [Objets gérés](../seed/managed-objects.html).
 
-Depuis la 7.10.0, `path` est le **Dossier**. Avec un dossier, le seed est tout ce qu'une instance garde hors du dépôt. L'instance de
-prod de l'exemple ci-dessus déclare :
+Depuis la 7.10.0, `path` est le **Dossier**. Avec un dossier, le seed est tout ce qu'une instance garde hors du dépôt. L'instance de prod de l'exemple ci-dessus déclare :
 
 ```yaml
 repositories:
@@ -202,6 +179,4 @@ repositories:
       cron: "*/5 * * * *"
 ```
 
-Un dépôt avec `enabled: false` est désactivé, et l'entrée `controller_repositories:` d'un dépôt l'écrit quand il est désactivé.
-Chaque type d'usage est un drapeau `use_for_<type>`, comme `use_for_credentials`. Depuis la 7.8.0, `use_for_config` est un alias déprécié de
-`use_for_roles`, `use_for_categories` et `use_for_constants`, encore lu avec un avertissement et supprimé dans la 8.0.
+Un dépôt avec `enabled: false` est désactivé, et l'entrée `controller_repositories:` d'un dépôt l'écrit quand il est désactivé. Chaque type d'usage est un drapeau `use_for_<type>`, comme `use_for_credentials`. Depuis la 7.8.0, `use_for_config` est un alias déprécié de `use_for_roles`, `use_for_categories` et `use_for_constants`, encore lu avec un avertissement et supprimé dans la 8.0.

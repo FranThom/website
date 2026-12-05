@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Formulaires Ansible
-parent: Formulaires
+parent: "Types de formulaire"
 nav_order: 2
-translated_from: ca91d20a856f2b4755638016457f28871c80e7c8
+translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
 ---
 
 # Formulaires Ansible
@@ -35,29 +35,17 @@ Des formulaires qui exécutent un playbook Ansible local
 
 ## Le dépôt depuis lequel s'exécute un playbook
 
-Depuis 7.8.0, un formulaire peut nommer le dépôt depuis lequel son playbook s'exécute, avec `playbookRepository`.
+Depuis 7.8.0, un formulaire peut nommer le dépôt depuis lequel son playbook s'exécute, avec `playbookRepository`. Sans lui, le playbook s'exécute depuis le premier dépôt utilisé pour les playbooks, depuis son dossier `playbooks` (sinon sa racine), comme avant. Avec lui, le playbook s'exécute depuis la racine du dépôt nommé : le `ansible.cfg`, les `roles/` et les chemins d'inventaire relatifs de ce dépôt s'appliquent, et `playbook` se donne depuis la racine (`playbooks/site.yml`). La structure et un exemple complet sont dans [Un dépôt dans la structure propre à Ansible](../repositories/ansible-layout.html).
 
-Sans lui, le playbook s'exécute depuis le premier dépôt utilisé pour les playbooks, depuis son dossier `playbooks` (sinon sa
-racine), comme avant. Avec lui, le playbook s'exécute depuis la racine du dépôt nommé : le `ansible.cfg`, les `roles/` et
-les chemins d'inventaire relatifs de ce dépôt s'appliquent, et `playbook` se donne depuis la racine (`playbooks/site.yml`).
-La structure et un exemple complet sont dans [Un dépôt dans la structure propre à Ansible](../repositories/ansible-layout.html).
+`playbookRepository: __self__` nomme le dépôt depuis lequel le formulaire lui-même est lu, de sorte qu'un formulaire gardé avec son playbook ne nomme jamais son dépôt. Un formulaire qui n'est dans aucun dépôt (le dossier local des formulaires) ne peut pas l'utiliser : son lancement est refusé. Voir [Le dépôt où se trouve le formulaire](../repositories/ansible-layout.html#the-repository-the-form-is-in).
 
-`playbookRepository: __self__` nomme le dépôt depuis lequel le formulaire lui-même est lu, de sorte qu'un formulaire gardé
-avec son playbook ne nomme jamais son dépôt. Un formulaire qui n'est dans aucun dépôt (le dossier local des formulaires) ne
-peut pas l'utiliser : son lancement est refusé. Voir [Le dépôt où se trouve le formulaire](../repositories/ansible-layout.html#the-repository-the-form-is-in).
-
-Depuis la 7.9.0, le playbook reçoit le nom du formulaire qui l'a lancé dans `__ansibleforms__.form.name`, de sorte qu'un
-playbook partagé par plusieurs formulaires sait depuis lequel il a été lancé. Voir
-[AnsibleForms info](../faq.html#ansibleforms-info) pour ce que `__ansibleforms__` contient d'autre. Il est réservé : aucun
-champ d'un formulaire ne peut prendre ce nom.
+Depuis la 7.9.0, le playbook reçoit le nom du formulaire qui l'a lancé dans `__ansibleforms__.form.name`, de sorte qu'un playbook partagé par plusieurs formulaires sait depuis lequel il a été lancé. Voir [AnsibleForms info](../faq.html#ansibleforms-info) pour ce que `__ansibleforms__` contient d'autre. Il est réservé : aucun champ d'un formulaire ne peut prendre ce nom.
 
 ---
 
 ## Son environnement d'exécution
 
-Depuis la 7.9.0, un formulaire ansible peut nommer l'image dans laquelle ses tâches s'exécutent, avec `executionEnvironment` (**Environnement d'exécution** dans le Designer).
-
-Il prend l'un de ces noms, que propose la liste déroulante du Designer :
+Depuis la 7.9.0, un formulaire ansible peut nommer l'image dans laquelle ses tâches s'exécutent, avec `executionEnvironment` (**Environnement d'exécution** dans le Designer). Il prend l'un de ces noms, que propose la liste déroulante du Designer :
 
 | Nom | L'image |
 |---|---|
@@ -72,14 +60,9 @@ runner: zone-a
 executionEnvironment: rte-netapp
 ```
 
-Il faut un runner qui exécute chaque tâche dans un conteneur à part, le [RTE Runner](../rte/runner/) écrit en Go. Un RTE Node exécute chaque
-tâche dans sa propre image : une tâche qui y nomme une image échoue, en le disant, et sous le champ le Designer avertit
-`Runner <name> runs every job in its own image: name a runner written in Go.` Un nom qui n'est pas une image où une tâche peut s'exécuter, comme un
-environnement d'exécution jamais construit, fait aussi échouer la tâche.
+Il faut un runner qui exécute chaque tâche dans un conteneur à part, le [Runner](../rte/runner/) écrit en Go. Le [runner Node](../rte/run.html) exécute chaque tâche dans sa propre image : une tâche qui y nomme une image échoue, en le disant, et sous le champ le Designer avertit `Runner <name> runs every job in its own image: name a runner written in Go.` Un nom qui n'est pas une image où une tâche peut s'exécuter, comme un environnement d'exécution jamais construit, fait aussi échouer la tâche.
 
-Sans lui, la tâche s'exécute dans l'**Image par défaut** du runner, définie dans l'onglet RTE de [sa page](../runners/runner-page.html#an-rtes-settings),
-sinon dans le `RTE_IMAGE` du Runner lui-même. La page de la tâche affiche l'image dans laquelle elle s'est exécutée, comme **Image**. Un champ nommé
-`__executionEnvironment__` la définit au lancement, et une étape ansible d'un [formulaire multi-étapes](multistep.html) peut nommer la sienne.
+Sans lui, la tâche s'exécute dans l'**Image par défaut** du runner, définie dans l'onglet Paramètres de [sa page](../runners/runner-page.html#the-settings-tab), sinon dans le `RTE_IMAGE` du Runner lui-même. La page de la tâche affiche l'image dans laquelle elle s'est exécutée, comme **Image**. Un champ nommé `__executionEnvironment__` la définit au lancement, et une étape ansible d'un [formulaire multi-étapes](multistep.html) peut nommer la sienne.
 
 ---
 

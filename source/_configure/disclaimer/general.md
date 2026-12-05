@@ -49,9 +49,6 @@ All three are required. The version enabled until then stays the one users accep
 
 ## Enabling a version
 
-**Enable** in a row menu, or the **Enabled** switch on the version's page, makes that version the one users accept and turns the
-others off.
+**Enable** in a row menu, or the **Enabled** switch on the version's page, makes that version the one users accept and turns the others off.
 
-Users who already accepted that version are not asked again, so an earlier version can be enabled again without asking everyone.
-**Disable** on the enabled version turns the disclaimer off until a version is enabled again; the versions and acceptances stay.
-Deleting a version deletes its acceptances too, and deleting the enabled one turns the disclaimer off.
+Users who already accepted that version are not asked again, so an earlier version can be enabled again without asking everyone. **Disable** on the enabled version turns the disclaimer off until a version is enabled again; the versions and acceptances stay. Deleting a version deletes its acceptances too, and deleting the enabled one turns the disclaimer off.

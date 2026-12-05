@@ -3,7 +3,7 @@ layout: default
 title: Carregamento de ficheiros
 parent: Validação no lançamento
 nav_order: 4
-translated_from: 5756d90b62ddac51996f0bdb05befd6bf5589e0d
+translated_from: 48092d83c1d4b97ec1d798d781c23e162af4b23c
 ---
 
 # Carregamento de ficheiros
@@ -17,8 +17,7 @@ Como são validados os campos de ficheiro
 
 ---
 
-Um campo de ficheiro nunca confia no que o pedido de lançamento diz sobre um ficheiro. A validação no lançamento verifica o próprio ficheiro, no
-disco do servidor.
+Um campo de ficheiro nunca confia no que o pedido de lançamento diz sobre um ficheiro. A validação no lançamento verifica o próprio ficheiro, no disco do servidor.
 
 ---
 
@@ -59,5 +58,4 @@ As regras de um campo de ficheiro são verificadas sobre o ficheiro realmente ca
     description: Upload a .bin firmware image
 ```
 
-`minSize` e `maxSize` comparam o tamanho real do ficheiro, e `regex` o seu nome. Independentemente de qualquer formulário,
-`UPLOAD_MAX_GB` limita o tamanho de um único carregamento (10 GB por predefinição).
+`minSize` e `maxSize` comparam o tamanho real do ficheiro, e `regex` o seu nome. Independentemente de qualquer formulário, `UPLOAD_MAX_GB` limita o tamanho de um único carregamento (10 GB por predefinição).

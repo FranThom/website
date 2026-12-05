@@ -5,7 +5,7 @@ nav_order: 8
 has_children: true
 has_toc: false
 permalink: /disclaimer.html
-translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
+translated_from: 6e80133922c4a136a222cf928eac8bee5a73d323
 ---
 
 # Aviso legal
@@ -21,8 +21,7 @@ Condições que cada utilizador aceita uma vez antes de usar a aplicação, regi
 
 Para administradores: peça a todos os utilizadores que aceitem condições de utilização, em **Definições > Acesso > Aviso legal**, com a opção de função `showSettings`.
 
-A partir da 7.3.0, a página lista todas as versões do aviso legal, e cada versão abre numa página própria com as suas aceitações.
-Até à 7.2, a página tinha em vez disso três separadores (**Geral**, **Versões** e **Aceitações**); a atualização mantém todas as versões.
+A partir da 7.3.0, a página lista todas as versões do aviso legal, e cada versão abre numa página própria com as suas aceitações. Até à 7.2, a página tinha em vez disso três separadores (**Geral**, **Versões** e **Aceitações**); a atualização mantém todas as versões.
 
 ---
 
@@ -46,11 +45,7 @@ Com uma versão ativada, todos os utilizadores que iniciam sessão recebem-na nu
 
 A partir da 7.3.0, a página por trás da caixa de diálogo fica desfocada até responderem.
 
-Um utilizador aceita cada versão uma vez: não lhe é pedido de novo no início de sessão seguinte, só quando chega uma versão nova, quando
-um admin guarda um texto alterado com [Pedir de novo a todos](disclaimer/versions.html#changing-the-text), ou quando um admin usa
-[Pedir novamente](disclaimer/acceptances.html#asking-users-again) na sua aceitação.
+Um utilizador aceita cada versão uma vez: não lhe é pedido de novo no início de sessão seguinte, só quando chega uma versão nova, quando um admin guarda um texto alterado com [Pedir de novo a todos](disclaimer/versions.html#changing-the-text), ou quando um admin usa [Pedir novamente](disclaimer/acceptances.html#asking-users-again) na sua aceitação.
 
-Até aceitarem, a API responde a todas as chamadas da sua sessão com o estado `403` e o código `disclaimer_required`,
-exceto as chamadas em `/api/v2/disclaimer` e `/api/v2/profile`, e os eventos em direto que o navegador acompanha.
-Um [token de API](profile/api-token.html) nunca é solicitado, já que um script não tem ninguém que clique.
+Até aceitarem, a API responde a todas as chamadas da sua sessão com o estado `403` e o código `disclaimer_required`, exceto as chamadas em `/api/v2/disclaimer` e `/api/v2/profile`, e os eventos em direto que o navegador acompanha. Um [token de API](profile/api-token.html) nunca é solicitado, já que um script não tem ninguém que clique.
 

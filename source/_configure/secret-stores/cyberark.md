@@ -43,20 +43,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- Allowed keys: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`,
-  `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
-- `Query=` passes the rest of the reference as a native CCP query, with `QueryFormat=Exact`
-  unless you set it otherwise.
+- Allowed keys: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`, `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
+- `Query=` passes the rest of the reference as a native CCP query, with `QueryFormat=Exact` unless you set it otherwise.
 - An `AppID` in the reference is ignored: the store's AppID is always used.
-- The account's password (`Content`) becomes the password; `UserName`, `Address`, `Port` and
-  `Database` fill user, host, port and database name.
+- The account's password (`Content`) becomes the password; `UserName`, `Address`, `Port` and `Database` fill user, host, port and database name.
 
 ---
 
 ## Writing credentials
 
-From 7.6.0 a credential's user and password can be written to CyberArk on **Save** (see [Writing credentials](./#writing-credentials)).
-The CCP only reads, so AnsibleForms writes through the PVWA REST API, logged on with a credential of its own.
+From 7.6.0 a credential's user and password can be written to CyberArk on **Save** (see [Writing credentials](./#writing-credentials)). The CCP only reads, so AnsibleForms writes through the PVWA REST API, logged on with a credential of its own.
 
 Switch on **Allow writing** in the store's **Options**, then fill in:
 

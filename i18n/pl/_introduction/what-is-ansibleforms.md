@@ -2,13 +2,13 @@
 layout: default
 title: Czym jest AnsibleForms
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: 7d3a45b87ecc1551d3f791a047eb14614947a3e2
 ---
 
 # Czym jest AnsibleForms
 {: .no_toc }
 
-Formularze samoobsługowe przed Ansible i AWX, i kiedy ich potrzebujesz
+Formularze samoobsługowe przed Ansible, AWX, Ascender, Semaphore, Rundeck…
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,11 +18,9 @@ Formularze samoobsługowe przed Ansible i AWX, i kiedy ich potrzebujesz
 
 ## Co robi
 
-AnsibleForms stawia formularz webowy przed playbookiem, workflow albo szablonem lub jobem w AWX, AAP, Ascender, Semaphore, Rundeck
-lub Jenkins, dzięki czemu ludzie mogą uruchamiać automatyzację bez wiersza poleceń.
+AnsibleForms stawia formularz webowy przed playbookiem, workflow albo szablonem lub jobem w AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins, dzięki czemu ludzie mogą uruchamiać automatyzację bez wiersza poleceń.
 
-Formularz zbiera dane wejściowe, sprawdza je, przekształca w extravars i uruchamia zadanie. Dane w formularzu mogą pochodzić z baz danych,
-API REST, plików i innych pól, a każde uruchomienie jest zapisywane w historii zadań wraz z wynikiem.
+Formularz zbiera dane wejściowe, sprawdza je, przekształca w extravars i uruchamia zadanie. Dane w formularzu mogą pochodzić z baz danych, API REST, plików i innych pól, a każde uruchomienie jest zapisywane w historii zadań wraz z wynikiem.
 
 ---
 
@@ -38,7 +36,7 @@ Zespoły używają AnsibleForms, aby przekazać rutynową automatyzację osobom,
 
 ---
 
-## AnsibleForms czy ankiety AWX?
+## AnsibleForms czy ankiety AWX/Ascender/AAP?
 
 AWX, AAP i Ascender mają własne ankiety (surveys). Która opcja pasuje, zależy od tego, czego potrzebują osoby uruchamiające zadania.
 
@@ -55,8 +53,7 @@ AWX, AAP i Ascender mają własne ankiety (surveys). Która opcja pasuje, zależ
 * zadania wymagają punktów zatwierdzenia, harmonogramów lub workflow, który z jednego formularza łączy playbooki, szablony i zatwierdzenia
 * użytkownicy w ogóle nie powinni widzieć AWX albo uruchamiasz też playbooki bez AWX
 
-AnsibleForms uruchamia szablony AWX, AAP i Ascender, więc oba narzędzia działają razem: formularze zbierają i przygotowują dane wejściowe, a
-AWX nadal uruchamia zadania.
+AnsibleForms uruchamia szablony AWX, AAP i Ascender, więc oba narzędzia działają razem: formularze zbierają i przygotowują dane wejściowe, a AWX nadal uruchamia zadania.
 
 ---
 

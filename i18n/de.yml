@@ -21,8 +21,12 @@ just_the_docs:
       name: "Erste Schritte"
     configure:
       name: "Konfigurieren"
+    run:
+      name: "Ausführen"
     build_forms:
-      name: "Formulare erstellen"
+      name: "Formulare"
+    workflows:
+      name: "Workflows"
     use:
       name: "Benutzerhandbuch"
     integrate:

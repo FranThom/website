@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Notificacions
-parent: Formularis
+parent: "Tipus de formulari"
 nav_order: 9
-translated_from: cdd8855e144abc9154af9c3a32871667ed30fe5d
+translated_from: 67dce06ee363bad38c9438ad736529d2167b5e6a
 ---
 
 # Notificacions
@@ -16,12 +16,8 @@ Envia un correu o un missatge a un canal quan una tasca acaba o li passa alguna 
 
 Les `notifications` d'un formulari indiquen qui s'assabenta de les seves tasques, i quan:
 
-- **Qui**: `recipients`, adreces de correu electrònic, i `channels`, els noms dels
-  [canals de notificació](../notification-channels.html) (correu, Slack, Microsoft Teams, Telegram, un webhook). Cal com a mínim
-  un dels dos.
-- **Quan**: `onStatus`, quan una tasca acaba (`success`, `failed`, `aborted`, `warning` - una tasca que
-  [requereix atenció](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), i `onEvent`, quan
-  li passa alguna cosa a una tasca (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
+- **Qui**: `recipients`, adreces de correu electrònic, i `channels`, els noms dels [canals de notificació](../notification-channels.html) (correu, Slack, Microsoft Teams, Telegram, un webhook). Cal com a mínim un dels dos.
+- **Quan**: `onStatus`, quan una tasca acaba (`success`, `failed`, `aborted`, `warning` - una tasca que [requereix atenció](../jobs/statuses.html#a-job-that-needs-attention) - o `any`), i `onEvent`, quan li passa alguna cosa a una tasca (`launch`, `relaunch`, `delete`, `approve`, `reject` o `any`).
 
 ```yaml
 notifications:

@@ -3,7 +3,7 @@ layout: default
 title: Wyrażenia lokalne
 parent: Wyrażenia
 nav_order: 1
-translated_from: 77a88157a129701065cf770bf1005b4391140aa1
+translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
 ---
 
 # Wyrażenia lokalne
@@ -98,8 +98,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-Gdy pierwszy argument nie jest tablicą, funkcja lokalna zwraca wartość domyślną. Funkcja serwerowa `fn.fnGetNumberedName`
-w takim przypadku kończy się błędem.
+Gdy pierwszy argument nie jest tablicą, funkcja lokalna zwraca wartość domyślną. Funkcja serwerowa `fn.fnGetNumberedName` w takim przypadku kończy się błędem.
 
 ---
 

@@ -39,5 +39,4 @@ Once its end date passes, an announcement is deleted: the list only keeps the on
 
 From 7.3.0 each announcement opens on its own page, at `/settings/announcements/<id>`, with one tab, **Details**.
 
-It holds the message, the type, the start and end dates and the **Enabled** switch, which is saved at once; the other fields are saved
-with **Save**, and **Delete** removes the announcement. The page's title names it by the first characters of its message.
+It holds the message, the type, the start and end dates and the **Enabled** switch, which is saved at once; the other fields are saved with **Save**, and **Delete** removes the announcement. The page's title names it by the first characters of its message.

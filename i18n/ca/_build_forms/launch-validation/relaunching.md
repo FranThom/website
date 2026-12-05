@@ -3,7 +3,7 @@ layout: default
 title: Rellançament
 parent: Validació del llançament
 nav_order: 6
-translated_from: d804c76a45c5bf42e5155f93911ab982faea9433
+translated_from: 84e45b74c09cb8d733b9b09b4e3b7062d8b5499e
 ---
 
 # Rellançament
@@ -17,8 +17,7 @@ Com es valida una tasca rellançada
 
 ---
 
-Una tasca es pot rellançar de dues maneres. Com es comprova el rellançament depèn de quina es faci servir, i del mode de validació
-del llançament.
+Una tasca es pot rellançar de dues maneres. Com es comprova el rellançament depèn de quina es faci servir, i del mode de validació del llançament.
 
 ---
 
@@ -26,8 +25,7 @@ del llançament.
 
 Els dos tipus es diferencien en si qui fa la crida envia valors nous o no:
 
-* **Tal com es va executar**: el botó Rellança, `POST /api/v2/job/{id}/relaunch` sense cos, o `relaunch_job` sense
-  `values`.
+* **Tal com es va executar**: el botó Rellança, `POST /api/v2/job/{id}/relaunch` sense cos, o `relaunch_job` sense `values`.
 * **Amb canvis**: les mateixes crides amb valors nous, aplicats per sobre dels valors dels camps desats de la tasca:
 
 ```bash
@@ -47,14 +45,11 @@ El mode de validació del llançament decideix si un rellançament es reprodueix
 | **Tal com es va executar** | reprodueix les extravars desades de la tasca, contrasenyes incloses | la comprovació completa, a partir dels valors dels camps desats |
 | **Amb canvis** | la comprovació completa, sobre els valors desats amb els canvis aplicats a sobre | la comprovació completa, de la mateixa manera |
 
-Una excepció amb `enforce`: una tasca llançada per una programació de nivell d'administrador no té valors de camp propis, de manera que rellançar-la tal com es va executar
-reprodueix les extravars desades de la programació, per a un administrador o per a un usuari amb l'opció de rol `allowScheduledJobs`.
+Una excepció amb `enforce`: una tasca llançada per una programació de nivell d'administrador no té valors de camp propis, de manera que rellançar-la tal com es va executar reprodueix les extravars desades de la programació, per a un administrador o per a un usuari amb l'opció de rol `allowScheduledJobs`.
 
 Un rellançament comprovat (vegeu [Registrar i aplicar](log-and-enforce.html)) inicia una tasca nova a nom de qui fa la crida.
 
-A partir de la 7.7.0 un rellançament [en els hosts fallits](../jobs/actions.html#relaunch-on-the-failed-hosts) o
-[des del node fallit](../jobs/actions.html#relaunch-from-the-failed-node) es comprova segons el seu tipus, tal com es va executar o amb canvis. El
-servidor afegeix els hosts, o els nodes per conservar, després de la comprovació.
+A partir de la 7.7.0 un rellançament [en els hosts fallits](../jobs/actions.html#relaunch-on-the-failed-hosts) o [des del node fallit](../jobs/actions.html#relaunch-from-the-failed-node) es comprova segons el seu tipus, tal com es va executar o amb canvis. El servidor afegeix els hosts, o els nodes per conservar, després de la comprovació.
 
 ---
 
@@ -78,5 +73,4 @@ Tots dos tipus de rellançament requereixen:
 * l'opció de rol `allowJobRelaunch`;
 * que l'usuari sigui **el propietari de la tasca**, un administrador o un usuari amb l'opció de rol `manageAllJobs`.
 
-Veure totes les tasques (`showAllJobLogs`) no és suficient per rellançar la tasca d'un altre usuari. Els aprovadors poden veure una tasca que espera la seva
-aprovació, però tampoc no la poden rellançar.
+Veure totes les tasques (`showAllJobLogs`) no és suficient per rellançar la tasca d'un altre usuari. Els aprovadors poden veure una tasca que espera la seva aprovació, però tampoc no la poden rellançar.

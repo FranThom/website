@@ -5,7 +5,7 @@ nav_order: 7
 has_children: true
 has_toc: false
 permalink: /databases.html
-translated_from: 5561cb04bf1d9f24f94fcb44161424353abcfbcc
+translated_from: 132dcc0a641567551257171dbc8b5f85965dafb5
 ---
 
 # Bases de datos
@@ -35,8 +35,7 @@ Para administradores: nombra las bases de datos que consultan tus formularios, e
 
 ## Cómo funciona
 
-Desde la 7.5.0 una **base de datos** es una conexión propia, que se añade en **Conexiones > Bases de datos**, entre **Almacenes de secretos** y **Runners**.
-Tiene tres cosas:
+Desde la 7.5.0 una **base de datos** es una conexión propia, que se añade en **Conexiones > Bases de datos**, entre **Almacenes de secretos** y **Runners**. Tiene tres cosas:
 
 | Campo | Qué es |
 |---|---|
@@ -44,9 +43,7 @@ Tiene tres cosas:
 | Descripción | Para qué sirve |
 | Credencial | La credencial de [Conexiones > Credenciales](credentials.html), de tipo **Base de datos**, con la que se conecta |
 
-La credencial guarda todo lo relativo a la conexión, como antes: el tipo de base de datos (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB),
-el host y el puerto, el nombre de la base de datos, TLS, y el usuario y la contraseña, guardados cifrados o leídos de un [almacén de secretos](secret-stores/).
-Una base de datos no tiene dirección ni secreto propios, así que una base de datos y un runner eligen su credencial de la misma manera.
+La credencial guarda todo lo relativo a la conexión, como antes: el tipo de base de datos (MySQL, MSSQL, PostgreSQL, Oracle o MongoDB), el host y el puerto, el nombre de la base de datos, TLS, y el usuario y la contraseña, guardados cifrados o leídos de un [almacén de secretos](secret-stores/). Una base de datos no tiene dirección ni secreto propios, así que una base de datos y un runner eligen su credencial de la misma manera.
 
 Un campo consulta una base de datos nombrándola en `dbConfig`:
 
@@ -57,8 +54,7 @@ Un campo consulta una base de datos nombrándola en `dbConfig`:
   query: select name from cmdb.city
 ```
 
-Un nombre que no es una base de datos se busca como una credencial de tipo base de datos, como antes de la 7.5.0, así que los formularios
-antiguos siguen funcionando sin cambios (consulta [Bases de datos en los formularios](databases/in-forms.html)).
+Un nombre que no es una base de datos se busca como una credencial de tipo base de datos, como antes de la 7.5.0, así que los formularios antiguos siguen funcionando sin cambios (consulta [Bases de datos en los formularios](databases/in-forms.html)).
 
 ---
 
@@ -66,10 +62,7 @@ antiguos siguen funcionando sin cambios (consulta [Bases de datos en los formula
 
 Desde la 7.9.0 una base de datos tiene un interruptor **Habilitado**, activado por defecto: desactivada, se conserva tal como está, pero ningún formulario la consulta.
 
-Desactívala con **Desactivar** en el menú de su fila, al instante, o con el interruptor **Habilitado** al final de su pestaña **Detalles**, que escribe
-**Guardar**. Mientras está desactivada, un campo cuyo `dbConfig` la nombra falla, con el mensaje `The database '<name>' is disabled`, y lo mismo su
-**Probar conexión**. No se toma en su lugar una credencial del mismo nombre. La [semilla de configuración](seed/) y las entradas
-`controller_databases:` de un repositorio aceptan `enabled: false` para una que está desactivada.
+Desactívala con **Desactivar** en el menú de su fila, al instante, o con el interruptor **Habilitado** al final de su pestaña **Detalles**, que escribe **Guardar**. Mientras está desactivada, un campo cuyo `dbConfig` la nombra falla, con el mensaje `The database '<name>' is disabled`, y lo mismo su **Probar conexión**. No se toma en su lugar una credencial del mismo nombre. La [semilla de configuración](seed/) y las entradas `controller_databases:` de un repositorio aceptan `enabled: false` para una que está desactivada.
 
 ---
 
@@ -77,12 +70,9 @@ Desactívala con **Desactivar** en el menú de su fila, al instante, o con el in
 
 La actualización rellena **Conexiones > Bases de datos** una sola vez, así que tus formularios siguen funcionando sin ningún cambio.
 
-Crea una base de datos para cada credencial de tipo base de datos, con el nombre y la descripción de la credencial, que se conecta con esa
-credencial. Un formulario cuyo `dbConfig` nombra la credencial encuentra ahora la base de datos del mismo nombre, que se conecta con la misma
-credencial: el resultado es el mismo. Las credenciales conservan todos sus campos.
+Crea una base de datos para cada credencial de tipo base de datos, con el nombre y la descripción de la credencial, que se conecta con esa credencial. Un formulario cuyo `dbConfig` nombra la credencial encuentra ahora la base de datos del mismo nombre, que se conecta con la misma credencial: el resultado es el mismo. Las credenciales conservan todos sus campos.
 
-La actualización se ejecuta una sola vez: una base de datos eliminada después no se vuelve a crear, y una credencial de base de datos añadida
-más tarde no recibe ninguna base de datos hasta que añadas una.
+La actualización se ejecuta una sola vez: una base de datos eliminada después no se vuelve a crear, y una credencial de base de datos añadida más tarde no recibe ninguna base de datos hasta que añadas una.
 
 ---
 
@@ -90,8 +80,7 @@ más tarde no recibe ninguna base de datos hasta que añadas una.
 
 Una credencial con la que se conecta una base de datos está en uso, como una con la que inicia sesión un runner.
 
-No se puede eliminar ni renombrar mientras una base de datos la nombre, y la pestaña **Usado por** de su página lista las bases de datos (consulta
-[Credenciales en uso](credentials.html#credentials-in-use)). Eliminar una base de datos deja su credencial tal como está.
+No se puede eliminar ni renombrar mientras una base de datos la nombre, y la pestaña **Usado por** de su página lista las bases de datos (consulta [Credenciales en uso](credentials.html#credentials-in-use)). Eliminar una base de datos deja su credencial tal como está.
 
 ---
 
@@ -99,11 +88,7 @@ No se puede eliminar ni renombrar mientras una base de datos la nombre, y la pes
 
 Las bases de datos siguen las opciones de rol de las credenciales que nombran.
 
-La lista, la página de una base de datos y su API necesitan la opción de rol `showSettings` o `showConnectionsSettings`, como las credenciales.
-Solo un admin puede hacer que una base de datos se conecte con una credencial que solo un admin puede nombrar, como una que lee su contraseña
-de un almacén de secretos (consulta [Quién puede cambiar una credencial](credentials.html#who-may-change-a-credential)): los formularios que la
-consultan se conectarían con esa credencial, y **Probar conexión** enviaría su secreto a su servidor. Otro usuario puede guardar de nuevo una
-base de datos con la credencial que ya nombra.
+La lista, la página de una base de datos y su API necesitan la opción de rol `showSettings` o `showConnectionsSettings`, como las credenciales. Solo un admin puede hacer que una base de datos se conecte con una credencial que solo un admin puede nombrar, como una que lee su contraseña de un almacén de secretos (consulta [Quién puede cambiar una credencial](credentials.html#who-may-change-a-credential)): los formularios que la consultan se conectarían con esa credencial, y **Probar conexión** enviaría su secreto a su servidor. Otro usuario puede guardar de nuevo una base de datos con la credencial que ya nombra.
 
 Una base de datos declarada en la [semilla de configuración](seed/) es de solo lectura en su página: cámbiala en el archivo de la semilla.
 
@@ -113,8 +98,7 @@ Una base de datos declarada en la [semilla de configuración](seed/) es de solo 
 
 Una semilla declara sus bases de datos en una sección `databases:`, después de las credenciales que nombran.
 
-Cada entrada tiene un `name`, una `credential` de tipo base de datos y, opcionalmente, una `description`. La credencial puede venir de la
-sección `credentials` de la misma semilla o ser una creada en la aplicación:
+Cada entrada tiene un `name`, una `credential` de tipo base de datos y, opcionalmente, una `description`. La credencial puede venir de la sección `credentials` de la misma semilla o ser una creada en la aplicación:
 
 ```yaml
 credentials:

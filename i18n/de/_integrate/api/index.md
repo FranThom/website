@@ -5,7 +5,7 @@ nav_order: 3
 has_children: true
 has_toc: false
 permalink: /api/
-translated_from: e14092fbd301073c7ed9be6839530efae43d4c6b
+translated_from: e3735bc18ac6fab735496c8c19218e749c300267
 ---
 
 # REST-API
@@ -24,17 +24,12 @@ Alles, was die Weboberfläche tut, läuft über die REST-API, daher können Skri
 
 ## Überblick
 
-Die API wird auf dem AnsibleForms-Server unter `/api/v2` bereitgestellt:
+Die API wird auf dem Controller unter `/api/v2` bereitgestellt:
 
-* **Vollständige Referenz** : diese Seiten behandeln, was Skripte am häufigsten verwenden. Jeder Endpunkt ist auf der
-  eingebauten Swagger-Seite des Servers beschrieben und lässt sich dort ausprobieren, `https://<your server>/api/v2/docs`.
+* **Vollständige Referenz** : diese Seiten behandeln, was Skripte am häufigsten verwenden. Jeder Endpunkt ist auf der eingebauten Swagger-Seite des Servers beschrieben und lässt sich dort ausprobieren, `https://<your server>/api/v2/docs`.
 * **Berechtigungen** : ein Aufruf läuft als der Benutzer, dessen Token er trägt, mit den Rollen dieses Benutzers, wie im Browser.
-* **Startvalidierung** : über die API gestartete Jobs können wie Starts aus dem Browser geprüft werden
-  (siehe [Startvalidierung](../launch-validation/)).
-* **Ratenbegrenzungen** : begrenzt sind nur die Endpunkte für Anmeldung, Abmeldung, Token-Erneuerung und Single Sign-On, die Passwortänderung
-  (`PUT /api/v2/profile`) und die Endpunkte für API-Tokens (`POST` und `DELETE /api/v2/profile/tokens`) (siehe
-  [Authentifizierung](authentication.html)). Andere Aufrufe haben keine Ratenbegrenzung (der [Chat-Assistent](../chat/) hat eigene
-  Grenzen), daher sollte ein Skript sein Tempo selbst drosseln, zum Beispiel wenn es einen Job verfolgt.
+* **Startvalidierung** : über die API gestartete Jobs können wie Starts aus dem Browser geprüft werden (siehe [Startvalidierung](../launch-validation/)).
+* **Ratenbegrenzungen** : begrenzt sind nur die Endpunkte für Anmeldung, Abmeldung, Token-Erneuerung und Single Sign-On, die Passwortänderung (`PUT /api/v2/profile`) und die Endpunkte für API-Tokens (`POST` und `DELETE /api/v2/profile/tokens`) (siehe [Authentifizierung](authentication.html)). Andere Aufrufe haben keine Ratenbegrenzung (der [Chat-Assistent](../chat/) hat eigene Grenzen), daher sollte ein Skript sein Tempo selbst drosseln, zum Beispiel wenn es einen Job verfolgt.
 
 ---
 

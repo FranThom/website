@@ -3,7 +3,7 @@ layout: default
 title: Kanalen in een formulier gebruiken
 parent: Meldingskanalen
 nav_order: 5
-translated_from: ab807b79469429faf3c3838f268af1ba6c29805a
+translated_from: bf0804d4012d946761a38977a7de520135c79f95
 ---
 
 # Kanalen in een formulier gebruiken
@@ -32,10 +32,7 @@ approval:
     - approvers-teams
 ```
 
-- De chat- en webhookkanalen krijgen een kort bericht (het formulier, de job, wat er gebeurde) met een link naar de job; bij een
-  goedkeuring is de pagina van de job de plek waar die wordt goedgekeurd of afgewezen.
-- Een **mail**kanaal in de lijst verstuurt de gebruikelijke mail naar `recipients` (de `notifications`-adressen van een goedkeuring) via
-  die server in plaats van de standaardserver.
+- De chat- en webhookkanalen krijgen een kort bericht (het formulier, de job, wat er gebeurde) met een link naar de job; bij een goedkeuring is de pagina van de job de plek waar die wordt goedgekeurd of afgewezen.
+- Een **mail**kanaal in de lijst verstuurt de gebruikelijke mail naar `recipients` (de `notifications`-adressen van een goedkeuring) via die server in plaats van de standaardserver.
 - Een naam die niet bestaat, of een chat- of webhookkanaal dat is uitgeschakeld, wordt overgeslagen en in het log vermeld.
-- Een **mail**kanaal dat is uitgeschakeld, wordt niet overgeslagen: de mail gaat in plaats daarvan via het standaardmailkanaal, en het
-  log vermeldt dat.
+- Een **mail**kanaal dat is uitgeschakeld, wordt niet overgeslagen: de mail gaat in plaats daarvan via het standaardmailkanaal, en het log vermeldt dat.

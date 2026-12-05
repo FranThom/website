@@ -3,7 +3,7 @@ layout: default
 title: Mots de passe
 parent: Validation au lancement
 nav_order: 5
-translated_from: 2fc2d2e8cdd997efaf221bd8e0114df2a4ee873e
+translated_from: 9c0cd8edcd102078412d11896df3659e1e2fbcdd
 ---
 
 # Mots de passe
@@ -17,8 +17,7 @@ Comment les champs mot de passe sont validés, stockés et tenus à l'écart des
 
 ---
 
-Un champ mot de passe est validé comme n'importe quel autre champ. Sa valeur, en revanche, reste sur le serveur et n'est jamais renvoyée à
-un client.
+Un champ mot de passe est validé comme n'importe quel autre champ. Sa valeur, en revanche, reste sur le serveur et n'est jamais renvoyée à un client.
 
 ---
 
@@ -37,16 +36,13 @@ Le mot de passe stocké n'est utilisé que sur le serveur.
 
 Aucune API ne renvoie jamais un mot de passe :
 
-* Un job lu via l'API REST ou le `get_job` du serveur MCP masque tous les champs `password` de son formulaire, y compris dans
-  les lignes de liste et les sous-formulaires YAML.
-* `MASK_EXTRAVARS_REGEX` (par défaut `password|secret|token`) masque aussi toute extravar dont le nom correspond, pour
-  les secrets qui ne sont pas des champs mot de passe.
+* Un job lu via l'API REST ou le `get_job` du serveur MCP masque tous les champs `password` de son formulaire, y compris dans les lignes de liste et les sous-formulaires YAML.
+* `MASK_EXTRAVARS_REGEX` (par défaut `password|secret|token`) masque aussi toute extravar dont le nom correspond, pour les secrets qui ne sont pas des champs mot de passe.
 
 ---
 
 ## Ce que reçoit une relance
 
-Pour pré-remplir une relance, le navigateur reçoit les données brutes du formulaire du job. Ces données ne contiennent jamais de mot de passe, pas même dans
-les lignes de liste ou les sous-formulaires YAML : l'utilisateur saisit donc de nouveau le mot de passe.
+Pour pré-remplir une relance, le navigateur reçoit les données brutes du formulaire du job. Ces données ne contiennent jamais de mot de passe, pas même dans les lignes de liste ou les sous-formulaires YAML : l'utilisateur saisit donc de nouveau le mot de passe.
 
 Un champ mot de passe que les dépendances du formulaire masquent n'est pas nécessaire et n'a pas à être saisi de nouveau.

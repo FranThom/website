@@ -136,7 +136,13 @@ collections:
   configure:
     permalink: "/:path:output_ext"
     output: true
+  run:
+    permalink: "/:path:output_ext"
+    output: true
   build_forms:
+    permalink: "/:path:output_ext"
+    output: true
+  workflows:
     permalink: "/:path:output_ext"
     output: true
   use:
@@ -166,9 +172,17 @@ just_the_docs:
       name: Configure
       icon: sliders
       nav_fold: true
+    run:
+      name: Run
+      icon: play
+      nav_fold: true
     build_forms:
-      name: Build forms
-      icon: wand-magic-sparkles
+      name: Forms
+      icon: rectangle-list
+      nav_fold: true
+    workflows:
+      name: Workflows
+      icon: diagram-project
       nav_fold: true
     use:
       name: User guide

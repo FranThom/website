@@ -3,7 +3,7 @@ layout: default
 title: Reverse proxy
 parent: Em produção
 nav_order: 1
-translated_from: 13348b4571edb1aa56a0c0015a9691f81c1d412f
+translated_from: 0d0b1f089a612aa8dcc2ba23d7da81e0a4b65a8c
 ---
 
 # Reverse proxy
@@ -50,8 +50,7 @@ Para o Entra ID ou o OIDC, registe o endereço público como URI de redirecionam
 
 ## Servir num subcaminho
 
-`BASE_URL` monta toda a aplicação no subcaminho; o proxy tem de reencaminhar o caminho **sem alterações**.
-Com `BASE_URL=/ansibleforms`:
+`BASE_URL` monta toda a aplicação no subcaminho; o proxy tem de reencaminhar o caminho **sem alterações**. Com `BASE_URL=/ansibleforms`:
 
 * a interface, `/api/v2/...` e a interface Swagger são todas servidas em `/ansibleforms/`
 * o `<base href>` da interface é reescrito no arranque, para que os recursos e as chamadas à API se resolvam no subcaminho
@@ -65,29 +64,21 @@ A página **Estado** mostra o URL base em vigor.
 
 ## Tempos limite, carregamentos e saída em direto
 
-A página de tarefas e os contadores de tarefas sabem das alterações através de um único fluxo de longa duração de server-sent events,
-[`/api/v2/events`](../api/events.html), mantido aberto por navegador. O fluxo envia cabeçalhos que desligam o buffering do proxy
-(`X-Accel-Buffering: no`) e uma linha de keep-alive a cada 15 segundos, por isso o tempo limite de leitura habitual de 60 segundos mantém-no aberto;
-quando um proxy o fecha mesmo assim, o navegador volta a ligar-se sozinho. A saída por baixo de um formulário, logo após um lançamento, é
-lida em vez disso a cada dois segundos. Um lançamento de tarefa regressa assim que a tarefa é criada, por isso um playbook longo não mantém
-um pedido aberto.
+A página de tarefas e os contadores de tarefas sabem das alterações através de um único fluxo de longa duração de server-sent events, [`/api/v2/events`](../api/events.html), mantido aberto por navegador. O fluxo envia cabeçalhos que desligam o buffering do proxy (`X-Accel-Buffering: no`) e uma linha de keep-alive a cada 15 segundos, por isso o tempo limite de leitura habitual de 60 segundos mantém-no aberto; quando um proxy o fecha mesmo assim, o navegador volta a ligar-se sozinho. A saída por baixo de um formulário, logo após um lançamento, é lida em vez disso a cada dois segundos. Um lançamento de tarefa regressa assim que a tarefa é criada, por isso um playbook longo não mantém um pedido aberto.
 
 Os pedidos que podem demorar são:
 
-* **cópia de segurança e restauro** a partir da página **Cópias de segurança**, que esperam que o comando de dump ou de restauro termine, até
-  [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) (3600 por predefinição)
+* **cópia de segurança e restauro** a partir da página **Cópias de segurança**, que esperam que o comando de dump ou de restauro termine, até [`BACKUP_COMMAND_TIMEOUT_SECONDS`](../customization/retention.html#env_BACKUP_COMMAND_TIMEOUT_SECONDS) (3600 por predefinição)
 * **carregamentos grandes** através de um campo de ficheiro, que transmitem o ficheiro inteiro num só pedido
 * **mensagens de chat**, quando o [assistente de chat](../chat/) está ativado, que esperam pela resposta do fornecedor do modelo
 
-Os proxies muitas vezes dão tempo limite ao fim de 60 segundos e limitam o corpo dos pedidos (o Nginx aceita 1 MB por predefinição). Aumente ambos para
-as rotas do AnsibleForms, como nos exemplos abaixo.
+Os proxies muitas vezes dão tempo limite ao fim de 60 segundos e limitam o corpo dos pedidos (o Nginx aceita 1 MB por predefinição). Aumente ambos para as rotas do AnsibleForms, como nos exemplos abaixo.
 
 ---
 
 ## WebSockets dos runners
 
-A partir da 7.3.0, um [Runner de saída](../rte/modes.html#outbound) liga-se à aplicação e mantém um WebSocket aberto em
-`<BASE_URL>/api/v2/rte/socket`. O proxy tem de deixar passar o upgrade, ou o Runner nunca se liga e continua a tentar:
+A partir da 7.3.0, um [Runner de saída](../rte/modes.html#outbound) liga-se à aplicação e mantém um WebSocket aberto em `<BASE_URL>/api/v2/rte/socket`. O proxy tem de deixar passar o upgrade, ou o Runner nunca se liga e continua a tentar:
 
 | Proxy | O que o WebSocket precisa |
 |-------|--------------------------|
@@ -101,9 +92,7 @@ Ambos os lados enviam um ping a cada 20 segundos, por isso o tempo limite de lei
 
 ## Tamanho dos cabeçalhos do pedido
 
-Cada pedido leva o token de início de sessão no seu cabeçalho `Authorization`, ao lado dos cookies e dos cabeçalhos que o proxy adiciona.
-Tanto o proxy como a aplicação limitam o tamanho dos cabeçalhos do pedido, e recusam um pedido acima do limite antes de o
-AnsibleForms o ver, por isso nada chega ao registo do servidor. As predefinições:
+Cada pedido leva o token de início de sessão no seu cabeçalho `Authorization`, ao lado dos cookies e dos cabeçalhos que o proxy adiciona. Tanto o proxy como a aplicação limitam o tamanho dos cabeçalhos do pedido, e recusam um pedido acima do limite antes de o AnsibleForms o ver, por isso nada chega ao registo do servidor. As predefinições:
 
 | Componente | Limite | Predefinição | Recusado com |
 |-----------|-------|---------|--------------|
@@ -113,26 +102,18 @@ AnsibleForms o ver, por isso nada chega ao registo do servidor. As predefiniçõ
 | HAProxy | `tune.bufsize` na secção `global`, o bloco de cabeçalhos inteiro, menos a reserva de `tune.maxrewrite` (1024 bytes) | 16384 bytes: 15360 bytes de cabeçalhos | 400 |
 | Apache | `LimitRequestFieldSize`, por campo de cabeçalho | 8190 bytes | 400 |
 
-Até à 7.0.3, o token de início de sessão levava todos os grupos de um utilizador de início de sessão único, e podia ultrapassar estes limites, consulte
-[Formulários e tarefas vazios depois de um início de sessão único](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431).
-A partir da 7.1.0 o token mantém-se pequeno, e as predefinições chegam. Quando outra coisa torna os cabeçalhos grandes, como
-cookies de outras aplicações no mesmo domínio ou um gateway de início de sessão único à frente, aumente os limites em conjunto:
+Até à 7.0.3, o token de início de sessão levava todos os grupos de um utilizador de início de sessão único, e podia ultrapassar estes limites, consulte [Formulários e tarefas vazios depois de um início de sessão único](../troubleshooting.html#empty-forms-and-jobs-after-a-single-sign-on-http-431). A partir da 7.1.0 o token mantém-se pequeno, e as predefinições chegam. Quando outra coisa torna os cabeçalhos grandes, como cookies de outras aplicações no mesmo domínio ou um gateway de início de sessão único à frente, aumente os limites em conjunto:
 
-* AnsibleForms: `MAX_HTTP_HEADER_SIZE=65536`, ou antes da 7.1.0 `NODE_OPTIONS=--max-http-header-size=65536`; ambos são
-  lidos no arranque, por isso reinicie a aplicação depois de uma alteração
+* AnsibleForms: `MAX_HTTP_HEADER_SIZE=65536`, ou antes da 7.1.0 `NODE_OPTIONS=--max-http-header-size=65536`; ambos são lidos no arranque, por isso reinicie a aplicação depois de uma alteração
 * Nginx: `large_client_header_buffers 4 32k;` no bloco `http` ou `server`
-* HAProxy: `tune.bufsize 65536` na secção `global`; cada fluxo recebe um buffer desse tamanho, por isso o HAProxy aconselha
-  baixar o `maxconn` global no mesmo fator, e o HTTP/2 precisa de pelo menos os 16384 predefinidos
+* HAProxy: `tune.bufsize 65536` na secção `global`; cada fluxo recebe um buffer desse tamanho, por isso o HAProxy aconselha baixar o `maxconn` global no mesmo fator, e o HTTP/2 precisa de pelo menos os 16384 predefinidos
 * Apache: `LimitRequestFieldSize 32768` na configuração do servidor ou no virtual host
 
 ---
 
 ## Endereços dos clientes
 
-Atrás de um proxy, todas as ligações vêm do proxy. Sem [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY),
-o registo de auditoria regista o endereço do proxy em todas as ações, e os
-[limites de início de sessão](../security/hardening.html#sign-in-limits-and-passwords) por endereço contam todos os clientes como um só endereço.
-`TRUST_PROXY` diz em que proxies a aplicação pode acreditar quando indicam o cliente em `X-Forwarded-For`:
+Atrás de um proxy, todas as ligações vêm do proxy. Sem [`TRUST_PROXY`](../customization/server.html#env_TRUST_PROXY), o registo de auditoria regista o endereço do proxy em todas as ações, e os [limites de início de sessão](../security/hardening.html#sign-in-limits-and-passwords) por endereço contam todos os clientes como um só endereço. `TRUST_PROXY` diz em que proxies a aplicação pode acreditar quando indicam o cliente em `X-Forwarded-For`:
 
 | Valor | Endereço do cliente |
 |-------|----------------|
@@ -141,23 +122,17 @@ o registo de auditoria regista o endereço do proxy em todas as ações, e os
 | Uma lista, ex. `10.0.0.5,172.16.0.0/12` | Confia nos proxies nestes endereços e intervalos CIDR. Também são aceites os presets `loopback`, `linklocal` e `uniquelocal`. |
 | `true` | Confia em todos os saltos: é usado o endereço mais à esquerda de `X-Forwarded-For`. |
 
-A aplicação percorre `X-Forwarded-For` a partir da direita, salta os proxies de confiança, e fica com o primeiro endereço que
-não é um deles. Use o número exato de proxies, ou os seus endereços:
+A aplicação percorre `X-Forwarded-For` a partir da direita, salta os proxies de confiança, e fica com o primeiro endereço que não é um deles. Use o número exato de proxies, ou os seus endereços:
 
-* `X-Forwarded-For` é um simples cabeçalho de pedido que qualquer cliente pode enviar. Um número demasiado alto, ou `true`, deixa um
-  cliente escolher o endereço que o registo de auditoria regista. `true` só é seguro quando a aplicação só pode ser alcançada através
-  do proxy, e o servidor regista um aviso `[SECURITY]` no arranque quando está definido.
-* O proxy tem de adicionar o endereço de onde recebeu a ligação, como fazem os exemplos abaixo
-  (`$proxy_add_x_forwarded_for` no Nginx; o Traefik e o `mod_proxy` do Apache adicionam-no por predefinição).
-* Um valor inválido é recusado na página de definições; definido no ambiente, é registado como erro no arranque e
-  não se confia em nenhum proxy. Uma alteração guardada na página de definições aplica-se sem reiniciar.
+* `X-Forwarded-For` é um simples cabeçalho de pedido que qualquer cliente pode enviar. Um número demasiado alto, ou `true`, deixa um cliente escolher o endereço que o registo de auditoria regista. `true` só é seguro quando a aplicação só pode ser alcançada através do proxy, e o servidor regista um aviso `[SECURITY]` no arranque quando está definido.
+* O proxy tem de adicionar o endereço de onde recebeu a ligação, como fazem os exemplos abaixo (`$proxy_add_x_forwarded_for` no Nginx; o Traefik e o `mod_proxy` do Apache adicionam-no por predefinição).
+* Um valor inválido é recusado na página de definições; definido no ambiente, é registado como erro no arranque e não se confia em nenhum proxy. Uma alteração guardada na página de definições aplica-se sem reiniciar.
 
 ---
 
 ## Exemplos
 
-Cada exemplo publica o AnsibleForms em `https://forms.example.com/ansibleforms/`, com o TLS terminado pelo proxy e
-a aplicação a correr com `HTTPS=0`, `PORT=8000`, `BASE_URL=/ansibleforms` e `TRUST_PROXY=1`:
+Cada exemplo publica o AnsibleForms em `https://forms.example.com/ansibleforms/`, com o TLS terminado pelo proxy e a aplicação a correr com `HTTPS=0`, `PORT=8000`, `BASE_URL=/ansibleforms` e `TRUST_PROXY=1`:
 
 <div class="af-tabs" data-tab-group="proxy">
 <div class="af-tab-list" role="tablist">
@@ -260,5 +235,4 @@ Sem subcaminho, faça proxy de `/` para `http://10.0.0.20:8000/` e deixe `BASE_U
 </div>
 </div>
 
-Para manter cifrado o troço entre o proxy e a aplicação, corra a aplicação com `HTTPS=1`, aponte o proxy para
-`https://`, e dê à aplicação um certificado em que o proxy confie, consulte [HTTPS](../security/https.html).
+Para manter cifrado o troço entre o proxy e a aplicação, corra a aplicação com `HTTPS=1`, aponte o proxy para `https://`, e dê à aplicação um certificado em que o proxy confie, consulte [HTTPS](../security/https.html).

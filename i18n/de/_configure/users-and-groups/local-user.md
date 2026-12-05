@@ -3,7 +3,7 @@ layout: default
 title: Ein lokaler Benutzer
 parent: Benutzer und Gruppen
 nav_order: 1
-translated_from: 830382a6160c7dd5632ad0f8d89b7ad520d7ae52
+translated_from: 4684da9195f3659af8ecaa57753b90ef4e8397b8
 ---
 
 # Ein lokaler Benutzer
@@ -21,9 +21,7 @@ Einen lokalen Benutzer hinzufügen und die Tabs seiner Seite
 | **Gruppe** | Die lokale Gruppe, zu der der Benutzer gehört und die ihm die Rollen der Gruppe gibt |
 | **Rollen** | Die Rollen, die der Benutzer selbst erhält, jede mit **Rolle hinzufügen** ausgewählt; keine ist nötig |
 
-Der Schritt **Rollen** und das zweimal eingegebene Passwort sind neu in 7.8.0. **Speichern** im letzten Schritt erstellt den Benutzer und
-vergibt ihm dann die ausgewählten Rollen: Eine Rolle, die nicht vergeben werden konnte, wird in einer Meldung genannt, und der Benutzer wird
-trotzdem erstellt.
+Der Schritt **Rollen** und das zweimal eingegebene Passwort sind neu in 7.8.0. **Speichern** im letzten Schritt erstellt den Benutzer und vergibt ihm dann die ausgewählten Rollen: Eine Rolle, die nicht vergeben werden konnte, wird in einer Meldung genannt, und der Benutzer wird trotzdem erstellt.
 
 Die Seite eines Benutzers, `/settings/users/<id>`, hat diese Tabs:
 
@@ -39,8 +37,6 @@ Die Seite eines Benutzers, `/settings/users/<id>`, hat diese Tabs:
 | **Aktivität** | Was das Audit-Protokoll über die Aktionen des Benutzers festgehalten hat |
 | **API-Tokens** | Die API-Token des Benutzers, mit Erstellung, Ablauf und letzter Verwendung; **Widerrufen** beendet eines sofort |
 
-Ab 7.3.0 werden die Anmeldungen eines lokalen Benutzers festgehalten, wie es bei LDAP- und SSO-Benutzern bereits geschah: **Letzte Anmeldung** zeigt die neueste, und
-die Benutzerliste hat für jede Herkunft eine sortierbare Spalte **Letzte Anmeldung**, sodass ein Konto, das niemand verwendet, auffällt. Eine abgewiesene Anmeldung wird nicht
-festgehalten, und ein lokaler Benutzer, der sich seit dem Upgrade nicht angemeldet hat, zeigt `–`.
+Ab 7.3.0 werden die Anmeldungen eines lokalen Benutzers festgehalten, wie es bei LDAP- und SSO-Benutzern bereits geschah: **Letzte Anmeldung** zeigt die neueste, und die Benutzerliste hat für jede Herkunft eine sortierbare Spalte **Letzte Anmeldung**, sodass ein Konto, das niemand verwendet, auffällt. Eine abgewiesene Anmeldung wird nicht festgehalten, und ein lokaler Benutzer, der sich seit dem Upgrade nicht angemeldet hat, zeigt `–`.
 
 **Passwort ändern** und **Löschen** befinden sich oben rechts. Der Benutzer `admin` kann nie gelöscht oder umbenannt werden.

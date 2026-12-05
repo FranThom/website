@@ -3,7 +3,7 @@ layout: default
 title: Liste
 parent: Annonces
 nav_order: 2
-translated_from: 3bbe4ccb28f9305a450ac85b7d99531ce28a84cd
+translated_from: 89cfd4a6ebb4c097c780cafef243ff855cebe8f1
 ---
 
 # Liste
@@ -40,5 +40,4 @@ Une fois sa date de fin passée, une annonce est supprimée : la liste ne garde 
 
 Depuis la 7.3.0, chaque annonce s'ouvre sur sa propre page, à `/settings/announcements/<id>`, avec un seul onglet, **Détails**.
 
-Elle contient le message, le type, les dates de début et de fin et l'interrupteur **Activée**, qui est enregistré immédiatement ; les autres champs sont enregistrés
-avec **Enregistrer**, et **Supprimer** retire l'annonce. Le titre de la page la nomme par les premiers caractères de son message.
+Elle contient le message, le type, les dates de début et de fin et l'interrupteur **Activée**, qui est enregistré immédiatement ; les autres champs sont enregistrés avec **Enregistrer**, et **Supprimer** retire l'annonce. Le titre de la page la nomme par les premiers caractères de son message.

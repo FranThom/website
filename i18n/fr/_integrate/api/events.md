@@ -3,7 +3,7 @@ layout: default
 title: Événements en direct
 parent: API REST
 nav_order: 4
-translated_from: 2dcfc48df93271c0e13e05c67682a3b02e6e7e97
+translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
 ---
 
 # Événements en direct
@@ -23,8 +23,7 @@ Le serveur indique à ses clients ce qui change, au moment où cela change. Un s
 
 ## Le flux
 
-`GET /api/v2/events` est un flux de [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
-qui reste ouvert. Tout utilisateur connecté peut l'ouvrir, avec le jeton bearer habituel :
+`GET /api/v2/events` est un flux de [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) qui reste ouvert. Tout utilisateur connecté peut l'ouvrir, avec le jeton bearer habituel :
 
 ```bash
 curl -N https://af.example.com/api/v2/events -H "Authorization: Bearer <token>"
@@ -48,10 +47,9 @@ Un événement ne porte qu'un nom, jamais de données, il ne révèle donc rien 
 | `jobs` | Un job : lancé, son statut ou sa sortie, supprimé |
 | `appearance` | Les paramètres qu'affiche l'en-tête : le thème, le nom, une annonce, une variable d'environnement |
 | `designer` | Un verrou du concepteur, pris ou libéré |
-| `runners` | Un runner (depuis la 7.3.0) : un RTE connecté ou déconnecté, qui a demandé à rejoindre, a été approuvé ou rejeté, ou a changé de mode ou de paramètres |
+| `runners` | Un runner (depuis la 7.3.0) : un runner AnsibleForms connecté ou déconnecté, qui a demandé à rejoindre, a été approuvé ou rejeté, ou a changé de mode ou de paramètres |
 
-En recevant un nom, relisez ce que vous affichez via l'API normale (par exemple `GET /api/v2/job/42`), avec vos propres
-permissions. Un nom très actif est envoyé au plus une fois par seconde.
+En recevant un nom, relisez ce que vous affichez via l'API normale (par exemple `GET /api/v2/job/42`), avec vos propres permissions. Un nom très actif est envoyé au plus une fois par seconde.
 
 ---
 
@@ -68,5 +66,4 @@ Le flux est conçu pour survivre aux proxys et aux répartiteurs de charge, et u
 
 ## Santé et métriques
 
-Les sondes de liveness et de readiness (`/api/v2/live`, `/api/v2/ready`) et les métriques Prometheus (`/api/v2/metrics`) sont
-destinées aux outils de supervision plutôt qu'aux scripts qui agissent en tant qu'utilisateur. Voir [Supervision](../production/monitoring.html).
+Les sondes de liveness et de readiness (`/api/v2/live`, `/api/v2/ready`) et les métriques Prometheus (`/api/v2/metrics`) sont destinées aux outils de supervision plutôt qu'aux scripts qui agissent en tant qu'utilisateur. Voir [Supervision](../production/monitoring.html).

@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /appearance.html
-translated_from: 8dacce30ad7f7530858b04514b1edbbf19ea73d2
+translated_from: 2a23ce0ec35849111a288c3737ebe6eccbebd7f2
 ---
 
 # Apparence
@@ -19,12 +19,9 @@ Les valeurs par défaut, le nom, le logo, l'icône du navigateur, les liens de l
 
 ---
 
-Pour les administrateurs : donnez à l'instance votre image, dans **Paramètres > Apparence**, avec l'option de rôle `showSettings`.
-L'option de rôle `showAppearanceSettings` seule ouvre aussi ces pages, annonces comprises, sans le reste des paramètres.
+Pour les administrateurs : donnez à l'instance votre image, dans **Paramètres > Apparence**, avec l'option de rôle `showSettings`. L'option de rôle `showAppearanceSettings` seule ouvre aussi ces pages, annonces comprises, sans le reste des paramètres.
 
-Les pages de ce groupe sont **Valeurs par défaut**, **Nom**, **Logo**, **Icône**, **Liens**, **Étiquettes** et **Annonces** ;
-les annonces ont leur propre page, [Annonces](announcements.html). Une valeur par défaut, un nom, un lien ou une étiquette enregistrés
-s'affichent immédiatement dans tous les navigateurs ouverts.
+Les pages de ce groupe sont **Valeurs par défaut**, **Nom**, **Logo**, **Icône**, **Liens**, **Étiquettes** et **Annonces** ; les annonces ont leur propre page, [Annonces](announcements.html). Une valeur par défaut, un nom, un lien ou une étiquette enregistrés s'affichent immédiatement dans tous les navigateurs ouverts.
 
 ---
 

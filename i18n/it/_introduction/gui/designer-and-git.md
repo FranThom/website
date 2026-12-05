@@ -7,7 +7,7 @@ redirect_from:
   - /gui/builtin-designer.html
   - /gui/git-repositories.html
   - /gui/git-repository-editor.html
-translated_from: cac87e4a1cca1fbbaa06fb153104a3964d578f25
+translated_from: 76d8ae301ce83f5f267051544ae9eee629d83e21
 ---
 
 # Designer e git
@@ -23,8 +23,7 @@ Modificare i moduli e tenerli in git
 
 ## Designer integrato
 
-Modifica moduli, categorie, costanti, file di variabili, playbook, inventari e workflow, ognuno come YAML, con i campi (Visual)
-e come anteprima. Le pagine del [Designer](../designer/) descrivono ogni sezione.
+Modifica moduli, categorie, costanti, file di variabili, playbook, inventari e workflow, ognuno come YAML, con i campi (Visual) e come anteprima. Le pagine del [Designer](../designer/) descrivono ogni sezione.
 
 ![Designer integrato](../assets/screenshots/designer.jpg)
 

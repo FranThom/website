@@ -3,7 +3,7 @@ layout: default
 title: HashiCorp Vault
 parent: 密钥库
 nav_order: 1
-translated_from: 1134189481b234cb2b18edbabd74427e37d2f43c
+translated_from: a50a6b9ec3736013b63a88cdc8523555c39c6d98
 ---
 
 # HashiCorp Vault
@@ -28,8 +28,7 @@ translated_from: 1134189481b234cb2b18edbabd74427e37d2f43c
 | KV 版本 | `2`（默认）或 `1`。 |
 | 默认挂载点 | 用于不带斜杠的引用，例如 `myapp` 会变为 `secret/data/myapp`。 |
 
-密钥引用即路径，例如 `secret/myapp/prod`。对于 KV v2，如果您省略了 `/data/` 段，
-会自动插入。
+密钥引用即路径，例如 `secret/myapp/prod`。对于 KV v2，如果您省略了 `/data/` 段，会自动插入。
 
 ---
 
@@ -44,8 +43,7 @@ translated_from: 1134189481b234cb2b18edbabd74427e37d2f43c
 | 允许写入 | 允许凭据在 **保存** 时将其用户和密码写入此存储。默认关闭。 |
 | 写入前缀 | 凭据写入的路径或其下级路径，例如 `secret/ansibleforms`。只写挂载点（例如 `secret`）则允许整个挂载点。开启写入时必填。 |
 
-密钥以 `username` 和 `password` 写入，按存储的 **KV 版本** 写入 KV v2 或 v1。令牌需要在前缀下具有
-read、create 和 update 权限；read 用于检查是否已有密钥。对于 KV v2 和前缀 `secret/ansibleforms`：
+密钥以 `username` 和 `password` 写入，按存储的 **KV 版本** 写入 KV v2 或 v1。令牌需要在前缀下具有read、create 和 update 权限；read 用于检查是否已有密钥。对于 KV v2 和前缀 `secret/ansibleforms`：
 
 ```hcl
 path "secret/data/ansibleforms/*" {
@@ -59,9 +57,7 @@ path "secret/data/ansibleforms/*" {
 
 ## 动态数据库凭据
 
-形如 `<mount>/creds/<role>` 的引用（例如 `database/creds/readonly`）会从
-动态密钥引擎（例如 Vault 的数据库引擎）读取。Vault 随后会在每次读取时创建一个新的数据库
-账户，在租约期间内有效。
+形如 `<mount>/creds/<role>` 的引用（例如 `database/creds/readonly`）会从动态密钥引擎（例如 Vault 的数据库引擎）读取。Vault 随后会在每次读取时创建一个新的数据库账户，在租约期间内有效。
 
 - 账户会在其租约的 80% 时间内被复用，而不是缓存时间；缓存为 `0` 时，每次查询都会读取一个新账户。
 - Vault 只返回用户和密码：请将连接的其余信息放在凭据行中。

@@ -15,6 +15,11 @@ $mono-font-family: "JetBrains Mono", "SFMono-Regular", menlo, consolas, monospac
 $body-line-height: 1.5;
 $content-line-height: 1.7;
 
+// The menu : 3rem wider than the theme's (16.5rem, 15.5rem on a middle-sized screen), so a page's
+// title three levels in fits one line in every language
+$nav-width: 19.5rem;
+$nav-width-md: 18.5rem;
+
 // Light colours
 $body-background-color: #ffffff;
 $body-heading-color: #16181d;

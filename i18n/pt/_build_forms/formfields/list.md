@@ -3,7 +3,7 @@ layout: default
 title: List
 parent: Campos de formulário
 nav_order: 13
-translated_from: c0b80c51afc1dcf1c4c5646e304f881cc43f7d1d
+translated_from: 1f47c38c179983da7c191caf6cb27d60d1691426
 ---
 
 # Campo List
@@ -244,9 +244,7 @@ A partir da 7.6.0, uma lista indica com `readonlyColumns` os campos do subformul
     - city
 ```
 
-Ao editar uma linha existente, esses campos aparecem com um cadeado, desativados, e a linha mantém os seus valores; uma linha nova
-preenche-os como qualquer outro campo, e a validação continua a aplicar-se. A propriedade fica na lista, não no subformulário, por isso
-o mesmo subformulário pode ser só de leitura numa lista e editável noutra. Substitui o `readonlyColumns` do antigo campo `table`.
+Ao editar uma linha existente, esses campos aparecem com um cadeado, desativados, e a linha mantém os seus valores; uma linha nova preenche-os como qualquer outro campo, e a validação continua a aplicar-se. A propriedade fica na lista, não no subformulário, por isso o mesmo subformulário pode ser só de leitura numa lista e editável noutra. Substitui o `readonlyColumns` do antigo campo `table`.
 
 ### Preencher linhas antecipadamente
 
@@ -304,8 +302,7 @@ Linhas carregadas a partir de uma consulta à base de dados:
   query: SELECT hostname, role FROM servers WHERE active = 1
 ```
 
-`dbConfig` nomeia uma [base de dados](../databases.html) de **Ligações > Bases de dados** (a partir da 7.5.0), ou então uma credencial do tipo
-base de dados, como antes (consulte [Bases de dados nos formulários](../databases/in-forms.html)).
+`dbConfig` nomeia uma [base de dados](../databases.html) de **Ligações > Bases de dados** (a partir da 7.5.0), ou então uma credencial do tipo base de dados, como antes (consulte [Bases de dados nos formulários](../databases/in-forms.html)).
 
 #### A partir de uma expressão local (`runLocal`)
 

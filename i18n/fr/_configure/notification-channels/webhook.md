@@ -3,7 +3,7 @@ layout: default
 title: Webhook
 parent: Canaux de notification
 nav_order: 4
-translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
+translated_from: 20b9fa8d101e7c1b031925b9853855490f687884
 ---
 
 # Webhook
@@ -12,8 +12,7 @@ translated_from: 1a5cc40cf0c26955edbc88786cf2d916f286b30e
 Une requête JSON vers n'importe quel endpoint HTTP
 {: .fs-6 .fw-300 }
 
-Un canal webhook envoie une requête JSON vers n'importe quel endpoint HTTP. Son étape **Point de terminaison** indique où et comment, et son
-étape **Identifiants** contient le **Jeton bearer** :
+Un canal webhook envoie une requête JSON vers n'importe quel endpoint HTTP. Son étape **Point de terminaison** indique où et comment, et son étape **Identifiants** contient le **Jeton bearer** :
 
 | Champ | Signification |
 |---|---|
@@ -23,8 +22,7 @@ Un canal webhook envoie une requête JSON vers n'importe quel endpoint HTTP. Son
 | Vérifier le certificat TLS | Activé par défaut ; ne le désactivez que pour un endpoint avec un certificat auto-signé. |
 
 {% raw %}
-Son étape **Contenu** contient les **En-têtes**, des en-têtes supplémentaires sous forme d'objet JSON comme `{ "X-Source": "ansibleforms" }`, et le
-**Contenu**, le modèle JSON du corps. Ces placeholders sont remplis :
+Son étape **Contenu** contient les **En-têtes**, des en-têtes supplémentaires sous forme d'objet JSON comme `{ "X-Source": "ansibleforms" }`, et le **Contenu**, le modèle JSON du corps. Ces placeholders sont remplis :
 
 | Placeholder | Valeur |
 |---|---|
@@ -38,8 +36,7 @@ Son étape **Contenu** contient les **En-têtes**, des en-têtes supplémentaire
 | `{{user}}` | L'utilisateur qui a lancé le job |
 | `{{link}}` | Le lien vers le job |
 
-Un placeholder qui constitue une chaîne JSON entière (`"{{text}}"`) est remplacé par la valeur au format JSON ; à l'intérieur d'une chaîne plus longue, son
-texte est échappé pour JSON. Un placeholder inconnu est laissé tel quel. Un contenu vide envoie ce modèle :
+Un placeholder qui constitue une chaîne JSON entière (`"{{text}}"`) est remplacé par la valeur au format JSON ; à l'intérieur d'une chaîne plus longue, son texte est échappé pour JSON. Un placeholder inconnu est laissé tel quel. Un contenu vide envoie ce modèle :
 
 ```json
 {

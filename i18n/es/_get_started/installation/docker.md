@@ -3,13 +3,13 @@ layout: default
 title: Docker
 parent: Instalación
 nav_order: 3
-translated_from: d178cc481311c66fba52c62ac7bf5841b5f83316
+translated_from: eea3057f4f07c8768faf7d07b1f41c4a776c8b2e
 ---
 
 # Docker
 {: .no_toc }
 
-Ejecuta las imágenes de la aplicación y del RTE de AnsibleForms con Docker o Podman, junto a un servidor MySQL propio
+La aplicación y su runner en Docker o Podman, con un MySQL propio
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -17,7 +17,7 @@ Ejecuta las imágenes de la aplicación y del RTE de AnsibleForms con Docker o P
 
 ---
 
-Puedes ejecutar AnsibleForms con Docker o Podman como dos contenedores, la aplicación y el RTE que ejecuta los playbooks, conectados a una base de datos MySQL.
+Puedes ejecutar AnsibleForms con Docker o Podman como dos contenedores, la aplicación y el [runner](../rte/runner/), que arranca un contenedor para cada trabajo, conectados a una base de datos MySQL.
 
 ---
 
@@ -77,34 +77,27 @@ sudo mysql_secure_installation
 </div>
 </div>
 
-AnsibleForms se conecta a la base de datos por la red, como `DB_USER` con `DB_PASSWORD`. Dale un usuario propio, con permisos solo sobre
-el esquema `AnsibleForms`, no root:
+AnsibleForms se conecta a la base de datos por la red, como `DB_USER` con `DB_PASSWORD`. Dale un usuario propio, con permisos solo sobre el esquema `AnsibleForms`, no root:
 
 ```sql
 CREATE USER 'ansibleforms'@'%' IDENTIFIED BY '<password>';
 GRANT ALL PRIVILEGES ON `AnsibleForms`.* TO 'ansibleforms'@'%';
 ```
 
-Es todo lo que AnsibleForms necesita: con él crea y parchea su esquema y hace sus copias de seguridad. La página **Estado** y el log
-avisan cuando el usuario tiene permisos sobre todas las bases de datos. En Ubuntu y Debian el servidor solo escucha en localhost: define `bind-address` en su
-configuración para que los contenedores puedan llegar a él.
+Es todo lo que AnsibleForms necesita: con él crea y parchea su esquema y hace sus copias de seguridad. La página **Estado** y el log avisan cuando el usuario tiene permisos sobre todas las bases de datos. En Ubuntu y Debian el servidor solo escucha en localhost: define `bind-address` en su configuración para que los contenedores puedan llegar a él.
 
 ---
 
 ## Preparar las carpetas
 
-AnsibleForms 7 se ejecuta en dos contenedores: la aplicación y el RTE (entorno de ejecución) que ejecuta los playbooks. Ambos montan una carpeta para
-tu `config.yaml`, formularios, playbooks, logs y certificados, y una carpeta para la clave SSH. Las imágenes se ejecutan como el usuario `node` (uid 1000),
-así que dale a ese usuario las dos carpetas:
+AnsibleForms 7 se ejecuta en dos contenedores: la aplicación y el [Runner](../rte/runner/), que ejecuta cada trabajo en un contenedor propio. Ambos montan una carpeta para tu configuración, formularios, playbooks, logs y certificados, y una carpeta para la clave SSH. Las imágenes se ejecutan como el usuario `node` (uid 1000), así que dale a ese usuario las dos carpetas:
 
 ```bash
 sudo mkdir -p /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh
 sudo chown -R 1000:1000 /srv/apps/ansibleforms/persistent /srv/apps/ansibleforms/ssh
 ```
 
-Pon los ajustes de la aplicación en un archivo de entorno: la conexión a la base de datos,
-[`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET) antes de guardar ninguna credencial, el token que comparten la aplicación y el
-RTE ([`RTE_TOKEN`](../customization/server.html#env_RTE_TOKEN), de al menos 16 caracteres) y la semilla de configuración que declara el RTE:
+Pon los ajustes de la aplicación en un archivo de entorno: la conexión a la base de datos, [`ENCRYPTION_SECRET`](../customization/security.html#env_ENCRYPTION_SECRET) antes de guardar ninguna credencial, el token que comparten la aplicación y el runner ([`RTE_TOKEN`](../customization/server.html#env_RTE_TOKEN), de al menos 16 caracteres) y la semilla de configuración que declara el runner:
 
 ```bash
 sudo tee /srv/apps/ansibleforms/ansibleforms.env > /dev/null <<'END'
@@ -119,8 +112,7 @@ END
 sudo chmod 600 /srv/apps/ansibleforms/ansibleforms.env
 ```
 
-El RTE tiene su propio archivo, sin los ajustes de la base de datos: desde la 7.3.0 la aplicación se conecta a él y mantiene un WebSocket abierto
-(`RTE_MODE=inbound`, consulta [Modos](../rte/modes.html)), y ejecuta los playbooks desde las mismas carpetas (`RTE_FILES=local`):
+El runner tiene su propio archivo, sin los ajustes de la base de datos. La aplicación se conecta a él y mantiene un WebSocket abierto (`RTE_MODE=inbound`, consulta [Modos](../rte/modes.html)), y los trabajos toman sus playbooks de las mismas carpetas (`RTE_FILES=local`). Cada trabajo se ejecuta en un contenedor de [`ansibleforms-rte-full`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms-rte-full) (`RTE_IMAGE`), que también recibe la clave SSH (`RTE_JOB_MOUNTS`, consulta [Los ajustes del runner](../rte/runner/settings.html#the-jobs)):
 
 ```bash
 sudo tee /srv/apps/ansibleforms/rte.env > /dev/null <<'END'
@@ -129,12 +121,13 @@ RTE_TOKEN=<the same token>
 RTE_FILES=local
 PORT=8000
 HTTPS=0
+RTE_IMAGE=ghcr.io/ansibleforms/ansibleforms-rte-full:7
+RTE_JOB_MOUNTS=/home/node/.ssh:/home/node/.ssh:rw
 END
 sudo chmod 600 /srv/apps/ansibleforms/rte.env
 ```
 
-La [semilla de configuración](../seed/) declara una credencial RTE con la dirección del RTE y su token, y el runner predeterminado `rte` que inicia
-sesión con ella:
+La [semilla de configuración](../seed/) declara una credencial AnsibleForms con la dirección del runner y su token, y el runner predeterminado `rte` que inicia sesión con ella:
 
 ```bash
 sudo tee /srv/apps/ansibleforms/persistent/seed.yaml > /dev/null <<'END'
@@ -160,13 +153,7 @@ sudo chown 1000:1000 /srv/apps/ansibleforms/persistent/seed.yaml
 
 ## Arrancar los contenedores
 
-Ejecuta las imágenes publicadas del GitHub Container Registry (consulta [Etiquetas de imagen](./#image-tags)):
-[`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) para la aplicación y
-[`ghcr.io/ansibleforms/ansibleforms-rte-full`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms-rte-full) para el RTE.
-
-La semilla añade el RTE en **Conexiones > Runners** como el runner `rte`, el predeterminado, así que los formularios de playbook se ejecutan en él sin más
-configuración. La aplicación crea el esquema en su primer arranque y se conecta al RTE en cuanto ambos están en marcha (hay un `config.yaml` de ejemplo en el
-[proyecto de docker-compose](https://github.com/ansibleforms/docker/blob/main/data/config.yaml)):
+Ejecuta las imágenes publicadas del GitHub Container Registry (consulta [Etiquetas de imagen](./#image-tags)): [`ghcr.io/ansibleforms/ansibleforms`](https://github.com/ansibleforms/ansibleforms/pkgs/container/ansibleforms) para la aplicación y [`ghcr.io/ansibleforms/ansibleforms-rte-runner`](https://github.com/ansibleforms/runner/pkgs/container/ansibleforms-rte-runner) para el runner. La semilla añade el runner en **Conexiones > Runners** como `rte`, el predeterminado, así que los formularios de playbook se ejecutan en él sin más configuración. El runner arranca el contenedor de cada trabajo a través del socket del motor, así que monta ese socket y se une a su grupo. La aplicación crea el esquema en su primer arranque y se conecta al runner en cuanto ambos están en marcha:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">
@@ -184,26 +171,27 @@ docker run -d --name ansibleforms --network ansibleforms -p 8000:8000 --restart 
   -v /srv/apps/ansibleforms/ssh:/home/node/.ssh \
   ghcr.io/ansibleforms/ansibleforms:7
 
-docker run -d --name rte --network ansibleforms --restart unless-stopped --stop-timeout 30 \
+docker run -d --name rte --network ansibleforms --restart unless-stopped \
   --env-file /srv/apps/ansibleforms/rte.env \
   -v /srv/apps/ansibleforms/persistent:/app/dist/persistent \
   -v /srv/apps/ansibleforms/ssh:/home/node/.ssh \
-  ghcr.io/ansibleforms/ansibleforms-rte-full:7
+  -v /var/run/docker.sock:/var/run/docker.sock --group-add "$(stat -c %g /var/run/docker.sock)" \
+  ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
 Una vez arrancados, aparecen los dos contenedores:
 
 ```bash
 docker ps
-CONTAINER ID   IMAGE                                          COMMAND                  CREATED          STATUS                    PORTS                    NAMES
-5c0e2a91d7f4   ghcr.io/ansibleforms/ansibleforms-rte-full:7   "/usr/bin/tini -- no…"   10 seconds ago   Up 9 seconds (healthy)                             rte
-d91f7b05b67e   ghcr.io/ansibleforms/ansibleforms:7            "/usr/bin/tini -- no…"   2 minutes ago    Up 2 minutes (healthy)    0.0.0.0:8000->8000/tcp   ansibleforms
+CONTAINER ID   IMAGE                                            COMMAND                  CREATED          STATUS                    PORTS                    NAMES
+5c0e2a91d7f4   ghcr.io/ansibleforms/ansibleforms-rte-runner:7   "/sbin/tini -- ansib…"   10 seconds ago   Up 9 seconds (healthy)                             rte
+d91f7b05b67e   ghcr.io/ansibleforms/ansibleforms:7              "/usr/bin/tini -- no…"   2 minutes ago    Up 2 minutes (healthy)    0.0.0.0:8000->8000/tcp   ansibleforms
 ```
 
 </div>
 <div class="af-tab-panel" role="tabpanel" data-tab="podman" markdown="1" hidden>
 
-Podman acepta las mismas opciones y no necesita un servicio:
+Podman acepta las mismas opciones y no necesita un servicio, pero el runner necesita su socket de API (`sudo systemctl enable --now podman.socket`) y `RTE_ENGINE=podman`:
 
 ```bash
 podman network create ansibleforms
@@ -214,11 +202,12 @@ podman run -d --name ansibleforms --network ansibleforms -p 8000:8000 --restart 
   -v /srv/apps/ansibleforms/ssh:/home/node/.ssh \
   ghcr.io/ansibleforms/ansibleforms:7
 
-podman run -d --name rte --network ansibleforms --restart unless-stopped --stop-timeout 30 \
-  --env-file /srv/apps/ansibleforms/rte.env \
+podman run -d --name rte --network ansibleforms --restart unless-stopped \
+  --env-file /srv/apps/ansibleforms/rte.env -e RTE_ENGINE=podman \
   -v /srv/apps/ansibleforms/persistent:/app/dist/persistent \
   -v /srv/apps/ansibleforms/ssh:/home/node/.ssh \
-  ghcr.io/ansibleforms/ansibleforms-rte-full:7
+  -v /run/podman/podman.sock:/run/podman/podman.sock --group-add "$(stat -c %g /run/podman/podman.sock)" \
+  ghcr.io/ansibleforms/ansibleforms-rte-runner:7
 ```
 
 Una vez arrancados, aparecen los dos contenedores:
@@ -227,12 +216,14 @@ Una vez arrancados, aparecen los dos contenedores:
 podman ps
 ```
 
+Con Podman rootless, monta en su lugar `$XDG_RUNTIME_DIR/podman/podman.sock` en `/run/podman/podman.sock`, y sustituye `--group-add` por `--user 0`: en un contenedor rootless, root es el usuario que ejecuta Podman.
+
 </div>
 </div>
 
-La aplicación escucha en el puerto `8000`, por HTTP salvo que definas `HTTPS=1`. El RTE no se publica en el host: solo la aplicación se conecta a él, dentro
-de la red. `--stop-timeout 30` da tiempo al RTE para que terminen sus playbooks en ejecución al pararlo (consulta
-[Ejecutar un RTE](../rte/run.html) para los ajustes del RTE y para construir un RTE propio).
+La aplicación escucha en el puerto `8000`, por HTTP salvo que definas `HTTPS=1`. El runner no se publica en el host: solo la aplicación se conecta a él, dentro de la red. El contenedor de un trabajo sigue funcionando aunque se reinicie el runner, que retoma la lectura donde la dejó.
+
+El socket del motor da al runner todos los derechos de ese motor en el host: dedica ese servidor a AnsibleForms. Consulta [El runner en Docker y Podman](../rte/runner/docker.html) para más detalles. Si tus playbooks necesitan más colecciones o librerías de Python, construye una imagen propia e indícala como `RTE_IMAGE` (consulta [Construir tu propio RTE](../rte/images.html#build-your-own-rte)).
 
 ---
 
@@ -242,8 +233,7 @@ Cuando los contenedores estén en marcha, abre AnsibleForms en un navegador:
 
 * Abre `http://your_ip:8000` (o HTTPS, si definiste `HTTPS=1`)
 * Inicia sesión como `admin` / `AnsibleForms!123` (o con la contraseña que definiste con `ADMIN_PASSWORD`) y elige una contraseña nueva
-* Comprueba en **Conexiones > Runners** que el RTE aparece como `rte`, el runner predeterminado, y que su página muestra su
-  **Conexión** como **Conectado**
+* Comprueba en **Conexiones > Runners** que el runner aparece como `rte`, el runner predeterminado, y que su página muestra su **Conexión** como **Conectado**
 * Siguientes pasos:
   * Crea formularios añadiendo archivos YAML a la carpeta `forms` o usando el diseñador integrado
   * Añade tus playbooks a la carpeta `playbooks` de la carpeta persistente montada

@@ -3,7 +3,7 @@ layout: default
 title: HashiCorp Vault
 parent: Almacenes de secretos
 nav_order: 1
-translated_from: 1134189481b234cb2b18edbabd74427e37d2f43c
+translated_from: a50a6b9ec3736013b63a88cdc8523555c39c6d98
 ---
 
 # HashiCorp Vault
@@ -28,8 +28,7 @@ Además de los [campos que tiene todo almacén](./#adding-a-store), un almacén 
 | Versión KV | `2` (predeterminado) o `1`. |
 | Montaje predeterminado | Se usa para una referencia sin barra, p. ej. `myapp` se convierte en `secret/data/myapp`. |
 
-La referencia del secreto es la ruta, p. ej. `secret/myapp/prod`. Para KV v2 el segmento `/data/`
-se inserta si lo omites.
+La referencia del secreto es la ruta, p. ej. `secret/myapp/prod`. Para KV v2 el segmento `/data/` se inserta si lo omites.
 
 ---
 
@@ -44,8 +43,7 @@ Activa **Permitir la escritura** en las **Opciones** del almacén, e indica dón
 | Permitir la escritura | Permite que una credencial escriba su usuario y contraseña en este almacén al **Guardar**. Desactivado por defecto. |
 | Prefijo de escritura | La ruta en la que, o bajo la que, se escriben las credenciales, p. ej. `secret/ansibleforms`. Un montaje solo, p. ej. `secret`, permite todo el montaje. Obligatorio con la escritura activada. |
 
-El secreto se escribe como `username` y `password`, en KV v2 o v1 según la **Versión KV** del almacén. El token necesita las capacidades
-read, create y update bajo el prefijo; read comprueba si ya hay un secreto. Para KV v2 y el prefijo `secret/ansibleforms`:
+El secreto se escribe como `username` y `password`, en KV v2 o v1 según la **Versión KV** del almacén. El token necesita las capacidades read, create y update bajo el prefijo; read comprueba si ya hay un secreto. Para KV v2 y el prefijo `secret/ansibleforms`:
 
 ```hcl
 path "secret/data/ansibleforms/*" {
@@ -59,9 +57,7 @@ La ruta de un motor de secretos dinámicos, p. ej. `database/creds/readonly`, nu
 
 ## Credenciales dinámicas de base de datos
 
-Una referencia de la forma `<mount>/creds/<role>`, p. ej. `database/creds/readonly`, lee de un
-motor de secretos dinámicos como el motor de base de datos de Vault. Vault crea entonces una cuenta de base de datos
-nueva en cada lectura, válida durante el lease.
+Una referencia de la forma `<mount>/creds/<role>`, p. ej. `database/creds/readonly`, lee de un motor de secretos dinámicos como el motor de base de datos de Vault. Vault crea entonces una cuenta de base de datos nueva en cada lectura, válida durante el lease.
 
 - Una cuenta se reutiliza durante el 80% de su lease, no durante el tiempo de caché; con caché `0`, cada consulta lee una nueva.
 - Vault solo devuelve un usuario y una contraseña: pon el resto de la conexión en la fila de la credencial.

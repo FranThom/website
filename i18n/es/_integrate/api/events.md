@@ -3,7 +3,7 @@ layout: default
 title: Eventos en directo
 parent: API REST
 nav_order: 4
-translated_from: 2dcfc48df93271c0e13e05c67682a3b02e6e7e97
+translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
 ---
 
 # Eventos en directo
@@ -23,8 +23,7 @@ El servidor avisa a sus clientes de lo que cambia, en el momento en que cambia. 
 
 ## El stream
 
-`GET /api/v2/events` es un stream de [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
-que se mantiene abierto. Cualquier usuario que haya iniciado sesión puede abrirlo, con el bearer token habitual:
+`GET /api/v2/events` es un stream de [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) que se mantiene abierto. Cualquier usuario que haya iniciado sesión puede abrirlo, con el bearer token habitual:
 
 ```bash
 curl -N https://af.example.com/api/v2/events -H "Authorization: Bearer <token>"
@@ -48,10 +47,9 @@ Un evento solo lleva un nombre, nunca datos, así que no revela nada que el usua
 | `jobs` | Un trabajo: lanzado, su estado o su salida, eliminado |
 | `appearance` | Los ajustes que muestra la cabecera: el tema, el nombre, un anuncio, una variable de entorno |
 | `designer` | Un bloqueo del diseñador, tomado o liberado |
-| `runners` | Un runner (desde la 7.3.0): un RTE se ha conectado o desconectado, ha pedido unirse, ha sido aprobado o rechazado, o ha cambiado su modo o sus ajustes |
+| `runners` | Un runner (desde la 7.3.0): un runner de AnsibleForms se ha conectado o desconectado, ha pedido unirse, ha sido aprobado o rechazado, o ha cambiado su modo o sus ajustes |
 
-Al recibir un nombre, vuelve a leer lo que muestras a través de la API normal (por ejemplo `GET /api/v2/job/42`), con tus propios
-permisos. Un nombre con mucha actividad se envía como máximo una vez por segundo.
+Al recibir un nombre, vuelve a leer lo que muestras a través de la API normal (por ejemplo `GET /api/v2/job/42`), con tus propios permisos. Un nombre con mucha actividad se envía como máximo una vez por segundo.
 
 ---
 
@@ -68,5 +66,4 @@ El stream está hecho para sobrevivir a proxies y balanceadores de carga, y un c
 
 ## Salud y métricas
 
-Las sondas de liveness y readiness (`/api/v2/live`, `/api/v2/ready`) y las métricas de Prometheus (`/api/v2/metrics`) están
-pensadas para herramientas de monitorización más que para scripts que actúan como un usuario. Consulta [Monitorización](../production/monitoring.html).
+Las sondas de liveness y readiness (`/api/v2/live`, `/api/v2/ready`) y las métricas de Prometheus (`/api/v2/metrics`) están pensadas para herramientas de monitorización más que para scripts que actúan como un usuario. Consulta [Monitorización](../production/monitoring.html).

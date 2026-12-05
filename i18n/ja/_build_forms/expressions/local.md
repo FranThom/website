@@ -3,7 +3,7 @@ layout: default
 title: ローカル式
 parent: 式
 nav_order: 1
-translated_from: 77a88157a129701065cf770bf1005b4391140aa1
+translated_from: e6881feb37d5fe010a5dd0f7593fe4c9cf7727bb
 ---
 
 # ローカル式
@@ -98,8 +98,7 @@ fnGetNumberedName($(fieldlist),'server###','server001',true)
 // - fillgaps : a boolean to indicate it can fill gaps in the numbers, 1,2,3,6 => 4
 ```
 
-最初の引数が配列でない場合、ローカルの関数は既定値を返します。サーバーの関数 `fn.fnGetNumberedName` の場合は、
-代わりにエラーで失敗します。
+最初の引数が配列でない場合、ローカルの関数は既定値を返します。サーバーの関数 `fn.fnGetNumberedName` の場合は、代わりにエラーで失敗します。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: CyberArk
 parent: Magazyny sekretów
 nav_order: 2
-translated_from: 2c82742312515c87bc1c83fea368929c0a32bfb3
+translated_from: a3d8c833d408cd7e7f9e3bc97eb224616408e3ce
 ---
 
 # CyberArk
@@ -44,20 +44,16 @@ Safe=DB;UserName=forms;Address=db01.example.com
 Query=Safe=Linux;Folder=Root;Object=root-srv01
 ```
 
-- Dozwolone klucze: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`,
-  `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
-- `Query=` przekazuje resztę odwołania jako natywne zapytanie CCP, z `QueryFormat=Exact`,
-  chyba że ustawisz inaczej.
+- Dozwolone klucze: `Safe`, `Folder`, `Object`, `UserName`, `Address`, `Database`, `PolicyID`, `Reason`, `Query`, `QueryFormat`, `ConnectionTimeout`, `FailRequestOnPasswordChange`.
+- `Query=` przekazuje resztę odwołania jako natywne zapytanie CCP, z `QueryFormat=Exact`, chyba że ustawisz inaczej.
 - `AppID` w odwołaniu jest ignorowany: zawsze używany jest AppID magazynu.
-- Hasło konta (`Content`) staje się hasłem; `UserName`, `Address`, `Port` i
-  `Database` wypełniają użytkownika, host, port i nazwę bazy danych.
+- Hasło konta (`Content`) staje się hasłem; `UserName`, `Address`, `Port` i `Database` wypełniają użytkownika, host, port i nazwę bazy danych.
 
 ---
 
 ## Zapisywanie poświadczeń
 
-Od 7.6.0 użytkownika i hasło poświadczenia można zapisać w CyberArk przy **Zapisie** (zob. [Zapisywanie poświadczeń](./#writing-credentials)).
-CCP tylko odczytuje, więc AnsibleForms zapisuje przez REST API PVWA, zalogowany własnym poświadczeniem.
+Od 7.6.0 użytkownika i hasło poświadczenia można zapisać w CyberArk przy **Zapisie** (zob. [Zapisywanie poświadczeń](./#writing-credentials)). CCP tylko odczytuje, więc AnsibleForms zapisuje przez REST API PVWA, zalogowany własnym poświadczeniem.
 
 Włącz **Zezwól na zapis** w **Opcjach** magazynu, a potem wypełnij:
 

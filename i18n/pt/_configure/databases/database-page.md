@@ -3,7 +3,7 @@ layout: default
 title: "A página de uma base de dados"
 parent: Bases de dados
 nav_order: 2
-translated_from: 2c331093784c6244007dfa7aa3aa2c5679380a86
+translated_from: e48cbff1d37cc4036c658289439005b35fd21289
 ---
 
 # A página de uma base de dados
@@ -27,11 +27,9 @@ A página de uma base de dados mostra os passos da sua caixa de diálogo como se
 | Credenciais | A **Credencial** com que se liga, uma credencial de Ligações > Credenciais do tipo **Base de dados**, que contém o seu tipo de base de dados, host, porta, base de dados, TLS e acesso |
 | Usado por | Os formulários que a consultam, com a contagem no separador, consulte [Usado por](#used-by) |
 
-Cada separador tem o seu próprio endereço, como `/settings/databases/<id>/used-by`, por isso uma ligação ou um marcador abre-o. A pesquisa da linha
-do título filtra todos os separadores de uma vez.
+Cada separador tem o seu próprio endereço, como `/settings/databases/<id>/used-by`, por isso uma ligação ou um marcador abre-o. A pesquisa da linha do título filtra todos os separadores de uma vez.
 
-No separador **Credenciais**, **Adicionar credencial** cria uma nova credencial do tipo **Base de dados** e escolhe-a. Uma palavra-passe nunca volta
-a ser mostrada depois de guardada: altere-a na credencial.
+No separador **Credenciais**, **Adicionar credencial** cria uma nova credencial do tipo **Base de dados** e escolhe-a. Uma palavra-passe nunca volta a ser mostrada depois de guardada: altere-a na credencial.
 
 ---
 
@@ -45,8 +43,7 @@ O separador **Usado por** lista os formulários cujos campos consultam a base de
 | Descrição | A descrição do formulário |
 | Campo | Os campos desse formulário cujo `dbConfig` nomeia a base de dados |
 
-Um campo conta quando o seu `dbConfig` nomeia a base de dados, ou nomeia a sua credencial, como faz um formulário escrito antes da 7.5.0. Ambos
-se ligam com a mesma credencial, por isso ambos são listados. Quando não há nenhum, o separador diz **Nenhum formulário consulta esta base de dados.**
+Um campo conta quando o seu `dbConfig` nomeia a base de dados, ou nomeia a sua credencial, como faz um formulário escrito antes da 7.5.0. Ambos se ligam com a mesma credencial, por isso ambos são listados. Quando não há nenhum, o separador diz **Nenhum formulário consulta esta base de dados.**
 
 ---
 
@@ -54,8 +51,6 @@ se ligam com a mesma credencial, por isso ambos são listados. Quando não há n
 
 Os botões no canto superior direito atuam sobre a base de dados tal como está guardada.
 
-**Testar ligação** liga-se com a sua credencial e corre a consulta mínima do seu tipo de base de dados, e depois indica-o numa mensagem,
-**Ligação &lt;name&gt; correta**, ou porque falhou. É o mesmo teste que o **Testar ligação** da própria credencial. Uma base de dados desligada não é testada: a mensagem diz que está desativada.
+**Testar ligação** liga-se com a sua credencial e corre a consulta mínima do seu tipo de base de dados, e depois indica-o numa mensagem, **Ligação &lt;name&gt; correta**, ou porque falhou. É o mesmo teste que o **Testar ligação** da própria credencial. Uma base de dados desligada não é testada: a mensagem diz que está desativada.
 
-**Eliminar** pergunta primeiro, depois elimina a base de dados e volta à lista. A sua credencial mantém-se em **Ligações > Credenciais**.
-Ao lado deles, **Guardar** guarda os separadores Detalhes e Credenciais.
+**Eliminar** pergunta primeiro, depois elimina a base de dados e volta à lista. A sua credencial mantém-se em **Ligações > Credenciais**. Ao lado deles, **Guardar** guarda os separadores Detalhes e Credenciais.

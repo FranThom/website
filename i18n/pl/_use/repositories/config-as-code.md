@@ -3,7 +3,9 @@ layout: default
 title: Konfiguracja w git
 parent: Repozytoria git
 nav_order: 5
-translated_from: 2de1185e8f4bd475e7a3341623c6463bdf5ff7cc
+redirect_from:
+  - /config/
+translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 ---
 
 # Konfiguracja w git
@@ -23,11 +25,7 @@ Dla administratorów, którzy chcą przeglądać i wersjonować w git ustawienia
 
 ## Typy zastosowania
 
-Krok **Zastosowanie** repozytorium, w jego kreatorze i na karcie **Zastosowanie** jego strony, określa, co aplikacja z niego bierze.
-
-Typy są pogrupowane pod sześcioma nagłówkami, każdy z liczbą zawartych typów, na przykład **Projektant (7)**. Każdy typ ma
-własne pole wyboru i krótki wiersz mówiący, co repozytorium dla niego zawiera; pole przy nagłówku zaznacza lub odznacza wszystkie typy
-tego nagłówka, które można zaznaczyć.
+Krok **Zastosowanie** repozytorium, w jego kreatorze i na karcie **Zastosowanie** jego strony, określa, co aplikacja z niego bierze. Typy są pogrupowane pod sześcioma nagłówkami, każdy z liczbą zawartych typów, na przykład **Projektant (7)**. Każdy typ ma własne pole wyboru i krótki wiersz mówiący, co repozytorium dla niego zawiera; pole przy nagłówku zaznacza lub odznacza wszystkie typy tego nagłówka, które można zaznaczyć.
 
 | Nagłówek | Typy zastosowania (flaga) |
 |---|---|
@@ -38,52 +36,36 @@ tego nagłówka, które można zaznaczyć.
 | **Dostęp** | **Zastrzeżenie** (`use_for_disclaimer`), **Użytkownicy** (`use_for_users`), **Grupy** (`use_for_groups`), **Role** (`use_for_roles`), **LDAP** (`use_for_ldap`), **SSO** (`use_for_sso`) |
 | **Połączenia** | **Repozytoria** (`use_for_repositories`), **Poświadczenia** (`use_for_credentials`), **Magazyny sekretów** (`use_for_secret_stores`), **Rejestry** (`use_for_registries`, od 7.9.0), **Bazy danych** (`use_for_databases`), **Runnery** (`use_for_runners`), **SSH** (`use_for_ssh`), **Powiadomienia** (`use_for_notifications`), **Asystent czatu** (`use_for_chat_assistant`), **MCP** (`use_for_mcp`), **Syslog** (`use_for_syslog`) |
 
-**Formularze**, **Inwentarze**, **Playbooki** i **Workflowy** można zaznaczyć w kilku repozytoriach. Formularz uruchamia playbooki
-pierwszego repozytorium **Playbooki**, chyba że wskaże własne przez `playbookRepository`. Każdy inny typ należy najwyżej do jednego repozytorium, a drugie
-jest odrzucane przez API i przez config seed. Typ, który ma inne repozytorium, jest pokazany jako zaznaczony na szaro i
-wyłączony, z podpowiedzią wskazującą to repozytorium: `Już zarządzane przez repozytorium „platform”`.
+**Formularze**, **Inwentarze**, **Playbooki** i **Workflowy** można zaznaczyć w kilku repozytoriach. Formularz uruchamia playbooki pierwszego repozytorium **Playbooki**, chyba że wskaże własne przez `playbookRepository`. Każdy inny typ należy najwyżej do jednego repozytorium, a drugie jest odrzucane przez API i przez config seed. Typ, który ma inne repozytorium, jest pokazany jako zaznaczony na szaro i wyłączony, z podpowiedzią wskazującą to repozytorium: `Już zarządzane przez repozytorium „platform”`.
 
-Włączanie i wyłączanie typu zastosowania to zmiana zastrzeżona dla administratora, tak jak **Uri** i **Gałąź** (zobacz
-[Kto może zmieniać repozytorium](adding.html#who-may-change-a-repository)).
+Włączanie i wyłączanie typu zastosowania to zmiana zastrzeżona dla administratora, tak jak **Uri** i **Gałąź** (zobacz [Kto może zmieniać repozytorium](adding.html#who-may-change-a-repository)).
 
 ---
 
 ## Gdzie repozytorium je przechowuje
 
-Repozytorium przechowuje typ w dowolnym pliku YAML, o dowolnej nazwie, w dowolnym folderze: klucz najwyższego poziomu pliku mówi, jaki typ zawiera.
-
-Ten klucz to zawsze `controller_` i klucz typu: `controller_credentials:`, `controller_roles:`, `controller_defaults:`.
-Sprawdzany jest każdy plik `.yaml` lub `.yml` repozytorium, na dowolnej głębokości, z pominięciem ukrytych plików i folderów. Plik może
-zawierać kilka typów, a typ może być rozłożony na wiele plików.
+Repozytorium przechowuje typ w dowolnym pliku YAML, o dowolnej nazwie, w dowolnym folderze: klucz najwyższego poziomu pliku mówi, jaki typ zawiera. Ten klucz to zawsze `controller_` i klucz typu: `controller_credentials:`, `controller_roles:`, `controller_defaults:`. Sprawdzany jest każdy plik `.yaml` lub `.yml` repozytorium, na dowolnej głębokości, z pominięciem ukrytych plików i folderów. Plik może zawierać kilka typów, a typ może być rozłożony na wiele plików.
 
 | Klucz | Zawiera |
 |---|---|
 | `controller_general:`, `controller_mcp:`, `controller_ssh:`, `controller_chat_assistant:`, `controller_defaults:`, `controller_logo:`, `controller_icon:`, `controller_name:`, `controller_links:` | jedną mapę, dla tego, co aplikacja ma w jednym egzemplarzu; podaje ją najwyżej jeden plik |
 | `controller_users:` | listę użytkowników, każdy rozpoznawany po swoim `type` (lokalny, gdy pominięty) i swoim `username` |
 | `controller_disclaimer:` | listę wersji, każda rozpoznawana po swoim `version` |
-| `controller_roles:`, `controller_categories:`, `controller_constants:` | role, kategorie i stałe, w ich zwykłym formacie |
+| `controller_roles:`, `controller_categories:`, `controller_constants:` | role i kategorie jako listy, stałe jako jedną mapę: zobacz [Role](roles.html), [Kategorie](categories.html), [Stałe](constants.html) |
 | każdy inny klucz `controller_` | listę wpisów, każdy rozpoznawany po swoim `name` |
 
-Obiekt jest rozpoznawany po nazwie w obrębie swojego typu, nigdy po pliku: wpis przeniesiony do innego pliku zachowuje swój obiekt. Zwykły klucz
-(`credentials:`, `roles:` pliku wymagań Galaxy, `labels:` pliku zmiennych) nie należy do żadnego typu, a aplikacja nigdy go nie odczytuje ani nie
-zapisuje. Formularz nigdy nie jest plikiem typu, a klucz typu, do którego repozytorium nie jest używane, pozostaje nietknięty, z uwagą w wyniku
-pull.
+Obiekt jest rozpoznawany po nazwie w obrębie swojego typu, nigdy po pliku: wpis przeniesiony do innego pliku zachowuje swój obiekt. Zwykły klucz (`credentials:`, `roles:` pliku wymagań Galaxy, `labels:` pliku zmiennych) nie należy do żadnego typu, a aplikacja nigdy go nie odczytuje ani nie zapisuje. Formularz nigdy nie jest plikiem typu, a klucz typu, do którego repozytorium nie jest używane, pozostaje nietknięty, z uwagą w wyniku pull.
 
 ### Role, kategorie i stałe
 
-Te trzy zachowują format `config.yaml`, teraz każde pod własnym kluczem, we własnym typie zastosowania (po jednym repozytorium).
+Każde z tych trzech to osobny typ zastosowania, przypisany najwyżej jednemu repozytorium, i ma własną stronę: [Role](roles.html), [Kategorie](categories.html) i [Stałe](constants.html).
 
-Każde jest odczytywane z tych plików swojego repozytorium, które podają jego klucz na najwyższym poziomie, o dowolnej nazwie i w dowolnym folderze;
-jeden plik może podać wszystkie trzy. Każde może być rozłożone na kilka plików, każda rola, kategoria lub stała podana raz: Projektant pokazuje pliki
-kategorii i stałych obok ich edytorów, gdzie dodajesz folder lub plik i usuwasz plik. Bez repozytorium ich pliki trafiają do lokalnego
-folderu formularzy. Gdy żaden plik go nie podaje, nadal odczytywany jest `config.yaml` repozytorium, z jego zwykłymi kluczami
-`roles:`, `categories:` i `constants:`: jest to przestarzałe od wersji 7.8.0 i nieodczytywane w 8.0, o czym informują dziennik serwera, wynik pull
-i strona repozytorium. Przenieś każdy klucz do osobnego pliku, na przykład `roles.yaml` z `controller_roles:`.
+Każde jest odczytywane z tych plików swojego repozytorium, które podają jego klucz na najwyższym poziomie, o dowolnej nazwie i w dowolnym folderze; jeden plik może podać wszystkie trzy. Każde może być rozłożone na kilka plików, każda rola, kategoria lub stała podana raz: Projektant pokazuje pliki kategorii i stałych obok ich edytorów, gdzie dodajesz folder lub plik i usuwasz plik. Klucz, którego nie zawiera żadne repozytorium, pozostaje lokalny: role w konfiguracji bazowej, w jej kopii w bazie danych lub w pliku z [`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH), a kategorie i stałe w plikach swoich lokalnych folderów, [`CATEGORIES_PATH`](../customization/#env_CATEGORIES_PATH) i [`CONSTANTS_PATH`](../customization/#env_CONSTANTS_PATH).
 
-Klucz, którego nie zawiera żadne repozytorium, pochodzi z konfiguracji bazowej, jak dotąd: z jej kopii w bazie danych lub z pliku z
-[`CONFIG_PATH`](../customization/paths.html#env_CONFIG_PATH). Dawnego przełącznika **Używać do konfiguracji?** już nie ma: zaktualizowana
-instancja nadaje **Role**, **Kategorie** i **Stałe** repozytorium, które go miało. Config seed, wpisy `controller_repositories:` repozytorium
-i API nadal przyjmują `use_for_config` jako przestarzały alias tych trzech, z ostrzeżeniem.
+{: .note }
+> Dawny połączony plik repozytorium, ze zwykłymi kluczami `roles:`, `categories:` i `constants:`, jest nadal odczytywany w 7.x dla klucza, którego nie podaje żaden plik: jest to przestarzałe od wersji 7.8.0 i nieodczytywane w 8.0, o czym informują dziennik serwera, wynik pull i strona repozytorium. Przenieś każdy klucz do osobnego pliku, na przykład `roles.yaml` z `controller_roles:`. Od wersji 7.9.0 konfiguracja bazowa przy starcie oddaje swoje kategorie i stałe ich lokalnym folderom i zachowuje role, których nie zawiera żadne repozytorium.
+
+Dawnego przełącznika **Używać do konfiguracji?** już nie ma: zaktualizowana instancja nadaje **Role**, **Kategorie** i **Stałe** repozytorium, które go miało. Config seed, wpisy `controller_repositories:` repozytorium i API nadal przyjmują `use_for_config` jako przestarzały alias tych trzech, z ostrzeżeniem.
 
 ---
 
@@ -96,9 +78,7 @@ Repozytorium używane do typu jest synchronizowane z aplikacją w obu kierunkach
 | Z git do aplikacji | Po każdym pull, klonowaniu lub resecie repozytorium oraz przy starcie serwera jego pliki są wczytywane: nowa nazwa tworzy obiekt, zmieniony wpis go zmienia, usunięty wpis go usuwa |
 | Z aplikacji do git | Zapis w aplikacji trafia z powrotem do pliku wpisu: tylko zmienione pola, z zachowaniem komentarzy pliku, innych kluczy i innych wpisów. Nowy obiekt trafia na koniec pierwszego pliku podającego klucz typu, a w przeciwnym razie do utworzonego `<key>.yaml` w katalogu głównym (`credentials.yaml`); usunięcie usuwa jego wpis. Czeka na **Push** repozytorium |
 
-Niepoprawny wpis jest odrzucany sam, z jego miejscem i przyczyną, a obiekt o tej nazwie pozostaje bez zmian. Wpis wskazujący
-obiekt, którego jeszcze nie ma (runner i jego poświadczenie), czeka i jest wczytywany ponownie przy następnym pull tego typu. Zmiana nazwy
-w git jest śledzona, gdy jedna nazwa znika z pliku, a jedna nowa się w nim pojawia, przy reszcie bez zmian.
+Niepoprawny wpis jest odrzucany sam, z jego miejscem i przyczyną, a obiekt o tej nazwie pozostaje bez zmian. Wpis wskazujący obiekt, którego jeszcze nie ma (runner i jego poświadczenie), czeka i jest wczytywany ponownie przy następnym pull tego typu. Zmiana nazwy w git jest śledzona, gdy jedna nazwa znika z pliku, a jedna nowa się w nim pojawia, przy reszcie bez zmian.
 
 ### Włączanie i wyłączanie zastosowania
 
@@ -110,9 +90,7 @@ Zapisanie repozytorium z włączonym lub wyłączonym typem najpierw pyta, co zr
 | Wyłączenie | **Wyłącz Poświadczenia**: `Przestać używać platform dla: Poświadczenia?` | Wykonywany jest jeszcze jeden pull repozytorium, a potem jego obiekty są odłączane: zostają w aplikacji bez zmian, a pliki w git pozostają nietknięte |
 | Kilka | **Zmień użycie**: `Zmienić, do czego służy platform?` | Jedno pytanie, z sekcją dla każdego typu, potwierdzane przyciskiem **Zapisz użycie** |
 
-Pytanie wymienia też, co zostaje w aplikacji: obiekty z config seed, runnery, które RTE zarejestrował sam, oraz te
-oczekujące na zatwierdzenie. Następnie komunikat mówi, co wziął każdy typ, na przykład
-`Poświadczenia: 2 wczytano z jego plików, 3 zapisano w repozytorium (czeka na Push), 1 zastąpiono przez git, 0 zachowano w tej aplikacji.`
+Pytanie wymienia też, co zostaje w aplikacji: obiekty z config seed, runnery, które [zarejestrowały się same](../runners/list.html#registration-in-database-mode) w trybie bazy danych, oraz te oczekujące na zatwierdzenie. Następnie komunikat mówi, co wziął każdy typ, na przykład `Poświadczenia: 2 wczytano z jego plików, 3 zapisano w repozytorium (czeka na Push), 1 zastąpiono przez git, 0 zachowano w tej aplikacji.`
 
 ### Co pokazuje wynik pull
 
@@ -125,39 +103,27 @@ Renamed prod-db to main-db (its secrets kept)
 Not in git, their secrets kept from the database: smtp-login
 ```
 
-Obiekt przechowywany w repozytorium pokazuje na swojej stronie **Repozytorium: platform** (nazwę swojego repozytorium), z plikiem swojego wpisu w
-podpowiedzi. Jego zapis zapisuje ten plik, a **Push** repozytorium wysyła go do git.
+Obiekt przechowywany w repozytorium pokazuje na swojej stronie **Repozytorium: platform** (nazwę swojego repozytorium), z plikiem swojego wpisu w podpowiedzi. Jego zapis zapisuje ten plik, a **Push** repozytorium wysyła go do git.
 
 ---
 
 ## Sekrety
 
-Git nigdy nie zawiera jawnego sekretu: pole sekretu we wpisie to tylko odwołanie `${ENV}`, rozwiązywane ze środowiska.
+Git nigdy nie zawiera jawnego sekretu: pole sekretu we wpisie to tylko odwołanie `${ENV}`, rozwiązywane ze środowiska. Hasła, tokeny, sekrety klienta i klucze zapisuje się jako `${SEED_RTE_TOKEN}`, jak w [config seed](../seed/). Wpis z jawnym sekretem lub wskazujący nieustawioną zmienną jest odrzucany i wymieniany w wyniku pull; tak samo zmienna samego serwera (`DB_*`, `ACCESS_TOKEN_*`, `ENCRYPTION_*`, `ADMIN_*` ...). Sekret pominięty we wpisie zachowuje ten z bazy danych aplikacji, a aplikacja zapisuje własne obiekty w git bez ich sekretów.
 
-Hasła, tokeny, sekrety klienta i klucze zapisuje się jako `${SEED_RTE_TOKEN}`, jak w [config seed](../seed/). Wpis z jawnym
-sekretem lub wskazujący nieustawioną zmienną jest odrzucany i wymieniany w wyniku pull; tak samo zmienna samego serwera
-(`DB_*`, `ACCESS_TOKEN_*`, `ENCRYPTION_*`, `ADMIN_*` ...). Sekret pominięty we wpisie zachowuje ten z bazy danych aplikacji,
-a aplikacja zapisuje własne obiekty w git bez ich sekretów.
-
-Sekret wpisany w aplikacji dla obiektu, którego wpis podaje go jako odwołanie `${ENV}`, jest odrzucany: zmień zmienną albo
-wpis w git.
+Sekret wpisany w aplikacji dla obiektu, którego wpis podaje go jako odwołanie `${ENV}`, jest odrzucany: zmień zmienną albo wpis w git.
 
 ---
 
 ## Projektant a te pliki
 
-Projektant trzyma się z dala od plików należących do typów zastosowania, więc edycja formularza nigdy nie zmienia ustawienia.
-
-Nigdy nie wyświetla, nie odczytuje, nie zapisuje ani nie usuwa pliku podającego klucz typu, który zawiera jego repozytorium, ani obrazów wskazanych
-przez taki plik. Odmawia też zapisania pliku, którego zawartość podawałaby klucz typu, a wczytywanie formularzy nigdy nie odczytuje takiego pliku jako formularza.
+Projektant trzyma się z dala od plików należących do typów zastosowania, więc edycja formularza nigdy nie zmienia ustawienia. Nigdy nie wyświetla, nie odczytuje, nie zapisuje ani nie usuwa pliku podającego klucz typu, który zawiera jego repozytorium, ani obrazów wskazanych przez taki plik. Odmawia też zapisania pliku, którego zawartość podawałaby klucz typu, a wczytywanie formularzy nigdy nie odczytuje takiego pliku jako formularza.
 
 ---
 
 ## Każdy typ, z przykładem
 
-Wpisy każdego typu mają format config seed, więc element seed i wpis repozytorium są wymienne.
-
-Poniższe nazwy plików to przykłady: każda nazwa i każdy folder się nadadzą.
+Wpisy każdego typu mają format config seed, więc element seed i wpis repozytorium są wymienne. Poniższe nazwy plików to przykłady: każda nazwa i każdy folder się nadadzą.
 
 ### Kategorie, stałe i role
 
@@ -187,13 +153,11 @@ controller_roles:
       allowJobRelaunch: true
 ```
 
-Każda rola jest sprawdzana osobno: niepoprawna jest odrzucana sama, a pozostałe są udostępniane. Role mogą być rozłożone
-na kilka plików i są udostępniane w kolejności swoich plików. Zobacz [Role](../config/roles.html).
+Każda rola jest sprawdzana osobno: niepoprawna jest odrzucana sama, a pozostałe są udostępniane. Role mogą być rozłożone na kilka plików i są udostępniane w kolejności swoich plików. Ich pola opisują strony [Role](roles.html), [Kategorie](categories.html) i [Stałe](constants.html).
 
 ### Harmonogramy
 
-Harmonogramy to lista `controller_schedules:`, każdy wpis wskazuje uruchamiany formularz, a jego czas określa dokładnie jedno z `cron`,
-`rrule` lub `one_time_run`.
+Harmonogramy to lista `controller_schedules:`, każdy wpis wskazuje uruchamiany formularz, a jego czas określa dokładnie jedno z `cron`, `rrule` lub `one_time_run`.
 
 ```yaml
 controller_schedules:
@@ -220,8 +184,7 @@ controller_general:
   metrics_token: ${METRICS_TOKEN}
 ```
 
-Brane są tylko zmienne, które zmienia strona Ogólne; klucz pisany wielkimi literami lub zmienna ustawiona w rzeczywistym środowisku jest
-odrzucana. Zmienna, której nazwa kończy się na `_PASSWORD`, `_SECRET` lub `_TOKEN`, jest tylko odwołaniem `${ENV}`.
+Brane są tylko zmienne, które zmienia strona Ogólne; klucz pisany wielkimi literami lub zmienna ustawiona w rzeczywistym środowisku jest odrzucana. Zmienna, której nazwa kończy się na `_PASSWORD`, `_SECRET` lub `_TOKEN`, jest tylko odwołaniem `${ENV}`.
 
 ### Wartości domyślne, logo, ikona, nazwa i linki
 
@@ -252,8 +215,7 @@ controller_links:
       newTab: true
 ```
 
-Logo i ikona to obrazy repozytorium, wskazane względem pliku, który je podaje. Pole zadeklarowane przez config seed
-pozostaje polem seed.
+Logo i ikona to obrazy repozytorium, wskazane względem pliku, który je podaje. Pole zadeklarowane przez config seed pozostaje polem seed.
 
 ### Etykiety i ogłoszenia
 
@@ -314,8 +276,7 @@ controller_users:
     description: Left on 2026-10-31
 ```
 
-`password` lokalnego użytkownika to tylko odwołanie `${ENV}`, haszowane przy odczycie. Użytkownik z katalogu (`ldap`, `entraid`, `oidc`) podaje
-tylko swoje `description` i `blocked`. Wbudowany admin nigdy nie jest odczytywany z git ani do niego zapisywany.
+`password` lokalnego użytkownika to tylko odwołanie `${ENV}`, haszowane przy odczycie. Użytkownik z katalogu (`ldap`, `entraid`, `oidc`) podaje tylko swoje `description` i `blocked`. Wbudowany admin nigdy nie jest odczytywany z git ani do niego zapisywany.
 
 ### LDAP i SSO
 
@@ -350,8 +311,7 @@ controller_repositories:
     cron: "*/15 * * * *"
 ```
 
-Repozytorium, które je zawiera, nigdy nie występuje we własnych plikach, wpis nigdy nie ustawia `use_for_repositories`, a użytkownik lub token w
-`uri` jest odrzucany: wskaż zamiast tego poświadczenie. Usunięty wpis usuwa swoje repozytorium, chyba że ma ono jeszcze niewypchnięte zmiany.
+Repozytorium, które je zawiera, nigdy nie występuje we własnych plikach, wpis nigdy nie ustawia `use_for_repositories`, a użytkownik lub token w `uri` jest odrzucany: wskaż zamiast tego poświadczenie. Usunięty wpis usuwa swoje repozytorium, chyba że ma ono jeszcze niewypchnięte zmiany.
 
 ### Poświadczenia, magazyny sekretów i bazy danych
 
@@ -397,8 +357,7 @@ controller_registries:
     tls_verify: false
 ```
 
-`url` rejestru to jego host, z portem i ścieżką, jeśli są. Jego `credential` pomija się dla rejestru publicznego, a `tls_verify` jest włączone,
-dopóki nie powiesz inaczej. Wpisu, który wciąż wskazuje środowisko uruchomieniowe (`registry: { name: ghcr }`), nie można usunąć.
+`url` rejestru to jego host, z portem i ścieżką, jeśli są. Jego `credential` pomija się dla rejestru publicznego, a `tls_verify` jest włączone, dopóki nie powiesz inaczej. Wpisu, który wciąż wskazuje środowisko uruchomieniowe (`registry: { name: ghcr }`), nie można usunąć.
 
 ### Runnery
 
@@ -415,14 +374,13 @@ controller_runners:
     enabled: true
 ```
 
-Runner, który RTE zarejestrował sam, lub runner oczekujący na zatwierdzenie zostaje w aplikacji.
+Runner, który [zarejestrował się sam](../runners/list.html#registration-in-database-mode) w trybie bazy danych, lub runner oczekujący na zatwierdzenie zostaje w aplikacji.
 
 ### Wyłączone
 
 Od wersji 7.9.0 wpis repozytorium, poświadczenia, magazynu sekretów, bazy danych lub rejestru, który jest wyłączony, mówi `enabled: false`.
 
-Aplikacja zapisuje to tylko dla wyłączonego, a wpis bez tego jest włączony. Zobacz
-[Wyłączanie repozytorium](adding.html#turning-a-repository-off) i [Wyłączanie poświadczenia](../credentials.html#turning-a-credential-off).
+Aplikacja zapisuje to tylko dla wyłączonego, a wpis bez tego jest włączony. Zobacz [Wyłączanie repozytorium](adding.html#turning-a-repository-off) i [Wyłączanie poświadczenia](../credentials.html#turning-a-credential-off).
 
 ### SSH
 
@@ -435,8 +393,7 @@ controller_ssh:
     - git.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
 ```
 
-`private_key` to tylko odwołanie `${ENV}`, nigdy nie zapisywane w git: gdy jest pominięte, aplikacja zachowuje własny klucz. `known_hosts` zawiera
-jeden wiersz known_hosts na serwer, a pusta lista je czyści.
+`private_key` to tylko odwołanie `${ENV}`, nigdy nie zapisywane w git: gdy jest pominięte, aplikacja zachowuje własny klucz. `known_hosts` zawiera jeden wiersz known_hosts na serwer, a pusta lista je czyści.
 
 ### Powiadomienia i syslog
 
@@ -477,5 +434,4 @@ controller_mcp:
   mcp_chat_forms_only: false
 ```
 
-`enable_chat` i klucze MCP to nazwy zmiennych środowiskowych pisane małymi literami. Zmienna ustawiona w rzeczywistym środowisku nigdy nie jest
-zapisywana, a mapa, która ją podaje, jest odrzucana. `api_key` to tylko odwołanie `${ENV}` lub jest pomijane.
+`enable_chat` i klucze MCP to nazwy zmiennych środowiskowych pisane małymi literami. Zmienna ustawiona w rzeczywistym środowisku nigdy nie jest zapisywana, a mapa, która ją podaje, jest odrzucana. `api_key` to tylko odwołanie `${ENV}` lub jest pomijane.

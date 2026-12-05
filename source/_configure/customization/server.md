@@ -35,9 +35,7 @@ Behind a reverse proxy that terminates TLS, under `/ansibleforms`, with an exter
       - DB_PASSWORD=change-me
 ```
 
-These replace the `DB_*` and `PORT` lines the compose file already has there, which win over the same names in `.env`. Remove
-the `mysqldb` service and the `depends_on` that waits for it, and map port 8000 in `ports`. The proxy side is described on the
-[Reverse proxy](../production/reverse-proxy.html) page.
+These replace the `DB_*` and `PORT` lines the compose file already has there, which win over the same names in `.env`. Remove the `mysqldb` service and the `depends_on` that waits for it, and map port 8000 in `ports`. The proxy side is described on the [Reverse proxy](../production/reverse-proxy.html) page.
 
 ---
 

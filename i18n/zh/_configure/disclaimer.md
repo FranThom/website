@@ -5,7 +5,7 @@ nav_order: 8
 has_children: true
 has_toc: false
 permalink: /disclaimer.html
-translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
+translated_from: 6e80133922c4a136a222cf928eac8bee5a73d323
 ---
 
 # 免责声明
@@ -21,8 +21,7 @@ translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
 
 面向管理员：在 **设置 > 访问 > 免责声明** 中要求每位用户接受使用条款，需要 `showSettings` 角色选项。
 
-从 7.3.0 起，该页面列出免责声明的所有版本，每个版本都在自己的页面中打开，并附带其接受记录。
-在 7.2 及更早版本中，该页面改为三个选项卡（**常规**、**版本** 和 **接受记录**）；升级会保留所有版本。
+从 7.3.0 起，该页面列出免责声明的所有版本，每个版本都在自己的页面中打开，并附带其接受记录。在 7.2 及更早版本中，该页面改为三个选项卡（**常规**、**版本** 和 **接受记录**）；升级会保留所有版本。
 
 ---
 
@@ -46,11 +45,7 @@ translated_from: ad00bcbac9d3c64c103b15d26914eec84174f6b6
 
 从 7.3.0 起，在用户作出回应之前，对话框后面的页面会被模糊处理。
 
-用户对每个版本只需接受一次：下次登录时不会再被询问，只有在出现新版本、
-管理员以 [再次请所有人接受](disclaimer/versions.html#changing-the-text) 保存修改后的正文，或者管理员对其接受记录使用
-[再次请求](disclaimer/acceptances.html#asking-users-again) 时，才会再次询问。
+用户对每个版本只需接受一次：下次登录时不会再被询问，只有在出现新版本、管理员以 [再次请所有人接受](disclaimer/versions.html#changing-the-text) 保存修改后的正文，或者管理员对其接受记录使用 [再次请求](disclaimer/acceptances.html#asking-users-again) 时，才会再次询问。
 
-在他们接受之前，API 对其会话的每个调用都返回状态 `403` 和代码 `disclaimer_required`，
-但 `/api/v2/disclaimer` 和 `/api/v2/profile` 下的调用以及浏览器订阅的实时事件除外。
-[API 令牌](profile/api-token.html) 永远不会被询问，因为脚本背后没有人可以点击。
+在他们接受之前，API 对其会话的每个调用都返回状态 `403` 和代码 `disclaimer_required`，但 `/api/v2/disclaimer` 和 `/api/v2/profile` 下的调用以及浏览器订阅的实时事件除外。 [API 令牌](profile/api-token.html) 永远不会被询问，因为脚本背后没有人可以点击。
 

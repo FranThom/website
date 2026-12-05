@@ -21,8 +21,12 @@ just_the_docs:
       name: Primeros pasos
     configure:
       name: Configurar
+    run:
+      name: Ejecutar
     build_forms:
-      name: Crear formularios
+      name: "Formularios"
+    workflows:
+      name: "Workflows"
     use:
       name: Guía de usuario
     integrate:

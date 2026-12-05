@@ -3,7 +3,7 @@ layout: default
 title: Adicionar um repositório
 parent: Repositórios git
 nav_order: 1
-translated_from: 3a03b079c3df7627b654cae18a8b69b18705acbf
+translated_from: 1a9675b7d6f448fc564170d122cedda1da002d71
 ---
 
 # Adicionar um repositório
@@ -19,21 +19,18 @@ A página Repositórios, todos os campos de um repositório, e como declarar um 
 
 ## A página Repositórios
 
-Os repositórios gerem-se em **Definições > Ligações > Repositórios**, que precisa da [opção de função](../config/roles.html#role-options) `showSettings` ou, a partir da 7.3.0,
-`showConnectionsSettings`. Algumas alterações são exclusivas de um administrador, ver [abaixo](#who-may-change-a-repository).
+Os repositórios gerem-se em **Definições > Ligações > Repositórios**, que precisa da [opção de função](../repositories/roles.html#role-options) `showSettings` ou, a partir da 7.3.0, `showConnectionsSettings`. Algumas alterações são exclusivas de um administrador, ver [abaixo](#who-may-change-a-repository).
 
 ![Repositórios](../assets/screenshots/git.jpg)
 
-A lista mostra **Ativado** (a partir da 7.9.0), o **Nome**, o **Ramo**, a **Head** (o hash curto do commit em uso), a **Descrição**,
-**Pull** e **Push**. O separador **Detalhes** de um repositório mostra as mesmas etiquetas de Pull e Push por cima da sua head:
+A lista mostra **Ativado** (a partir da 7.9.0), o **Nome**, o **Ramo**, a **Head** (o hash curto do commit em uso), a **Descrição**, **Pull** e **Push**. O separador **Detalhes** de um repositório mostra as mesmas etiquetas de Pull e Push por cima da sua head:
 
 | Coluna | O que diz |
 |---|---|
 | **Pull** | O último clone, pull ou reposição: **Em execução** enquanto o git trabalha, e depois **Bem-sucedido** ou **Falhado**; um traço antes do primeiro |
 | **Push** | **Falhado** quando o último push falhou; **Alterações pendentes** quando há alterações guardadas aqui, pelo designer, ainda não enviadas para o remoto; **Bem-sucedido** quando nada está à espera; um traço antes do primeiro push |
 
-**Bem-sucedido** na coluna Push só significa que nada está à espera de ser enviado: o remoto pode ainda ter commits mais recentes que um
-pull traz. O menu de cada linha contém estas ações:
+**Bem-sucedido** na coluna Push só significa que nada está à espera de ser enviado: o remoto pode ainda ter commits mais recentes que um pull traz. O menu de cada linha contém estas ações:
 
 | Ação | O que faz |
 |---|---|
@@ -47,18 +44,15 @@ pull traz. O menu de cada linha contém estas ações:
 | **Mostrar saída do último push** | Mostrar a saída do git do último push, com a palavra-passe oculta |
 | **Eliminar** | Remover o registo e a sua cópia de trabalho em `REPO_PATH`; exclusivo de um administrador |
 
-**Pull de todos**, por cima da lista, faz pull de todos os repositórios de uma vez, deixando de fora os desligados. A partir da 7.9.0 cada linha tem uma caixa de verificação: as
-linhas marcadas são eliminadas em conjunto, exceto um repositório que contém objetos da aplicação, cuja eliminação faz a sua própria pergunta a partir da sua linha.
+**Pull de todos**, por cima da lista, faz pull de todos os repositórios de uma vez, deixando de fora os desligados. A partir da 7.9.0 cada linha tem uma caixa de verificação: as linhas marcadas são eliminadas em conjunto, exceto um repositório que contém objetos da aplicação, cuja eliminação faz a sua própria pergunta a partir da sua linha.
 
-Só corre uma operação git de cada vez num repositório. Uma segunda é recusada com
-`Repository '<name>' not found or already running, try again later`.
+Só corre uma operação git de cada vez num repositório. Uma segunda é recusada com `Repository '<name>' not found or already running, try again later`.
 
 ---
 
 ## Adicionar um repositório
 
-Clique em **Adicionar repositório**: um assistente pede os campos em quatro passos (**Repositório**, **Credenciais**, **Utilização**, **Agendamento
-do pull**), e o AnsibleForms inicia o clone em segundo plano assim que guardar.
+Clique em **Adicionar repositório**: um assistente pede os campos em quatro passos (**Repositório**, **Credenciais**, **Utilização**, **Agendamento do pull**), e o AnsibleForms inicia o clone em segundo plano assim que guardar.
 
 ![Editar repositório](../assets/screenshots/git-edit.jpg)
 
@@ -76,17 +70,13 @@ do pull**), e o AnsibleForms inicia o clone em segundo plano assim que guardar.
 | **Fazer pull ao iniciar a aplicação** | não | Clonar o repositório, ou fazer pull, sempre que o AnsibleForms arranca |
 | **Ativado** | não | A partir da 7.9.0, no fim dos **Detalhes** da sua página, ligado por predefinição: consulte [Desativar um repositório](#turning-a-repository-off) |
 
-Mudar o nome de um repositório move a sua cópia de trabalho para a nova pasta e leva consigo o seu agendamento de pull. Um repositório de
-antes da 7 que ainda tenha o seu próprio utilizador indica-o no seu separador **Credenciais**: escolha uma credencial para o substituir.
+Mudar o nome de um repositório move a sua cópia de trabalho para a nova pasta e leva consigo o seu agendamento de pull. Um repositório de antes da 7 que ainda tenha o seu próprio utilizador indica-o no seu separador **Credenciais**: escolha uma credencial para o substituir.
 
 ---
 
 ## Uma pasta como raiz
 
-A partir da 7.10.0 um repositório pode ler uma das suas pastas como se fosse o repositório inteiro: o seu campo **Pasta** (`path` no seed).
-
-Assim várias instâncias partilham um repositório de configuração e um ramo, cada uma a ler a sua própria pasta. Por exemplo uma
-instância de dev e uma de prod, cada uma com o seu runner, as suas credenciais, o seu fornecedor SSO, a sua etiqueta e os seus agendamentos:
+A partir da 7.10.0 um repositório pode ler uma das suas pastas como se fosse o repositório inteiro: o seu campo **Pasta** (`path` no seed). Assim várias instâncias partilham um repositório de configuração e um ramo, cada uma a ler a sua própria pasta. Por exemplo uma instância de dev e uma de prod, cada uma com o seu runner, as suas credenciais, o seu fornecedor SSO, a sua etiqueta e os seus agendamentos:
 
 ```
 dev/
@@ -105,8 +95,7 @@ prod/
   schedules/patching.yaml         # controller_schedules: the recurring jobs
 ```
 
-O repositório da instância de dev tem a pasta `dev`, o da instância de prod `prod`. Uma promoção é então um simples pull request que
-copia uma alteração de `dev/` para `prod/`, sem um ramo por ambiente. Com uma pasta:
+O repositório da instância de dev tem a pasta `dev`, o da instância de prod `prod`. Uma promoção é então um simples pull request que copia uma alteração de `dev/` para `prod/`, sem um ramo por ambiente. Com uma pasta:
 
 | O quê | Como funciona |
 |---|---|
@@ -117,8 +106,7 @@ copia uma alteração de `dev/` para `prod/`, sem um ramo por ambiente. Com uma 
 | **Pasta em falta** | Um pull de um ramo sem a pasta falha, dizendo-o na sua saída; nada é lido e os objetos que contém ficam como estavam |
 | **Alterá-la** | Volta a ler o repositório a partir da nova pasta, como uma reposição: um objeto que a nova pasta dá é retomado, um que lhe falta é desligado e mantido na aplicação. Recusado enquanto o repositório tiver alterações por enviar |
 
-A pasta é relativa ao repositório: `dev` ou `envs/prod`, letras, algarismos, pontos, hífenes e sublinhados, sem `/` inicial, `..`, `//`
-nem pastas ocultas. Uma `/` final é retirada. Tal como o **Uri** e o **Ramo**, só um admin a altera.
+A pasta é relativa ao repositório: `dev` ou `envs/prod`, letras, algarismos, pontos, hífenes e sublinhados, sem `/` inicial, `..`, `//` nem pastas ocultas. Uma `/` final é retirada. Tal como o **Uri** e o **Ramo**, só um admin a altera.
 
 A pasta já tem de existir no ramo: a app não a cria, por isso faça primeiro o seu commit no git.
 
@@ -126,19 +114,13 @@ A pasta já tem de existir no ramo: a app não a cria, por isso faça primeiro o
 
 ## Desativar um repositório
 
-A partir da 7.9.0 um repositório desligado mantém as suas definições e a sua cópia de trabalho, mas a aplicação nem faz pull dele nem o lê.
+A partir da 7.9.0 um repositório desligado mantém as suas definições e a sua cópia de trabalho, mas a aplicação nem faz pull dele nem o lê. Desligue-o com **Desativar** no menu da sua linha, de imediato, ou com o interruptor **Ativado** no fim do seu separador **Detalhes**, escrito por **Guardar**. Enquanto está desligado:
 
-Desligue-o com **Desativar** no menu da sua linha, de imediato, ou com o interruptor **Ativado** no fim do seu separador **Detalhes**, escrito por
-**Guardar**. Enquanto está desligado:
-
-- não é feito pull dele: nem no seu agendamento, nem no arranque, nem por **Pull de todos**, e um **Pull**, **Push** ou **Repor** dele é recusado,
-  dizendo `The repository '<name>' is disabled`;
-- nada é lido dele: os seus formulários, playbooks, inventários, workflows, funções, categorias, constantes, ambientes de execução e os
-  objetos dos seus tipos de utilização ficam de fora, como se ele não existisse;
+- não é feito pull dele: nem no seu agendamento, nem no arranque, nem por **Pull de todos**, e um **Pull**, **Push** ou **Repor** dele é recusado, dizendo `The repository '<name>' is disabled`;
+- nada é lido dele: os seus formulários, playbooks, inventários, workflows, funções, categorias, constantes, ambientes de execução e os objetos dos seus tipos de utilização ficam de fora, como se ele não existisse;
 - nada é guardado nele: uma gravação do Designer ou de um objeto que ele contém é recusada, dizendo-o.
 
-Ligado de novo, é feito pull dele de imediato em segundo plano, ou é clonado se nunca o foi. Um repositório adicionado desligado não é clonado
-até ser ligado.
+Ligado de novo, é feito pull dele de imediato em segundo plano, ou é clonado se nunca o foi. Um repositório adicionado desligado não é clonado até ser ligado.
 
 ---
 
@@ -150,8 +132,7 @@ O conteúdo de um repositório passa a ser o que o AnsibleForms carrega e execut
 - alterar o seu **Uri**, o seu **Ramo** ou, a partir da 7.10.0, a sua **Pasta**;
 - marcar ou desmarcar qualquer um dos seus tipos de utilização.
 
-Pode ainda alterar a sua descrição, o agendamento do pull e a credencial, e fazer pull, push ou repô-lo. Não pode escolher uma credencial que um runner,
-uma ligação ou um início de sessão use; a recusa indica-a, e não diz nada sobre o que contém.
+Pode ainda alterar a sua descrição, o agendamento do pull e a credencial, e fazer pull, push ou repô-lo. Não pode escolher uma credencial que um runner, uma ligação ou um início de sessão use; a recusa indica-a, e não diz nada sobre o que contém.
 
 ---
 
@@ -175,13 +156,9 @@ repositories:
       cron: "*/15 * * * *"
 ```
 
-Os campos são os da página, incluindo `credential` (uma credencial do seed ou da aplicação), `rebase_on_start` (**Fazer pull ao iniciar
-a aplicação**) e `cron` (o agendamento do pull); `user` e `password` continuam a ser aceites em vez de uma credencial. Um
-repositório do seed é só de leitura na interface, e é clonado de novo no arranque quando falta a sua cópia de trabalho; ver
-[Objetos geridos](../seed/managed-objects.html).
+Os campos são os da página, incluindo `credential` (uma credencial do seed ou da aplicação), `rebase_on_start` (**Fazer pull ao iniciar a aplicação**) e `cron` (o agendamento do pull); `user` e `password` continuam a ser aceites em vez de uma credencial. Um repositório do seed é só de leitura na interface, e é clonado de novo no arranque quando falta a sua cópia de trabalho; ver [Objetos geridos](../seed/managed-objects.html).
 
-A partir da 7.10.0 `path` é a **Pasta**. Com uma pasta, o seed é tudo o que uma instância guarda fora do repositório. A instância de
-prod do exemplo acima declara:
+A partir da 7.10.0 `path` é a **Pasta**. Com uma pasta, o seed é tudo o que uma instância guarda fora do repositório. A instância de prod do exemplo acima declara:
 
 ```yaml
 repositories:
@@ -202,6 +179,4 @@ repositories:
       cron: "*/5 * * * *"
 ```
 
-Um repositório com `enabled: false` está desligado, e a entrada `controller_repositories:` de um repositório escreve-o quando está desligado.
-Cada tipo de utilização é uma opção `use_for_<type>`, como `use_for_credentials`. Desde a 7.8.0, `use_for_config` é um alias obsoleto de
-`use_for_roles`, `use_for_categories` e `use_for_constants`, ainda lido com um aviso e removido na 8.0.
+Um repositório com `enabled: false` está desligado, e a entrada `controller_repositories:` de um repositório escreve-o quando está desligado. Cada tipo de utilização é uma opção `use_for_<type>`, como `use_for_credentials`. Desde a 7.8.0, `use_for_config` é um alias obsoleto de `use_for_roles`, `use_for_categories` e `use_for_constants`, ainda lido com um aviso e removido na 8.0.

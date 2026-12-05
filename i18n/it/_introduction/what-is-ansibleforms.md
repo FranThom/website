@@ -2,13 +2,13 @@
 layout: default
 title: Cos'è AnsibleForms
 nav_order: 1
-translated_from: a331f74d2fa27a41cd4321b636ac9640550cac26
+translated_from: 7d3a45b87ecc1551d3f791a047eb14614947a3e2
 ---
 
 # Cos'è AnsibleForms
 {: .no_toc }
 
-Moduli self-service davanti ad Ansible e AWX, e quando ti servono
+Moduli self-service davanti ad Ansible, AWX, Ascender, Semaphore, Rundeck…
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,11 +18,9 @@ Moduli self-service davanti ad Ansible e AWX, e quando ti servono
 
 ## Cosa fa
 
-AnsibleForms mette un modulo web davanti a un playbook, a un workflow, o a un template o un job su AWX, AAP, Ascender, Semaphore, Rundeck
-o Jenkins, così le persone possono eseguire automazioni senza la riga di comando.
+AnsibleForms mette un modulo web davanti a un playbook, a un workflow, o a un template o un job su AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins, così le persone possono eseguire automazioni senza la riga di comando.
 
-Un modulo raccoglie l'input, lo controlla, lo trasforma in extravars e avvia il job. I dati di un modulo possono provenire da database,
-API REST, file e altri campi, e ogni avvio viene registrato nella cronologia dei job con il suo output.
+Un modulo raccoglie l'input, lo controlla, lo trasforma in extravars e avvia il job. I dati di un modulo possono provenire da database, API REST, file e altri campi, e ogni avvio viene registrato nella cronologia dei job con il suo output.
 
 ---
 
@@ -38,7 +36,7 @@ I team usano AnsibleForms per affidare l'automazione di routine alle persone che
 
 ---
 
-## AnsibleForms o i survey di AWX?
+## AnsibleForms o i survey di AWX/Ascender/AAP?
 
 AWX, AAP e Ascender hanno i loro survey. Quale sia adatto dipende da ciò di cui hanno bisogno le persone che avviano i job.
 
@@ -55,8 +53,7 @@ Un **survey** basta quando:
 * i job hanno bisogno di punti di approvazione, pianificazione, o di un workflow che concateni playbook, template e approvazioni da un solo modulo
 * gli utenti non dovrebbero vedere affatto AWX, o esegui anche playbook senza AWX
 
-AnsibleForms avvia template di AWX, AAP e Ascender, quindi i due lavorano insieme: i moduli raccolgono e modellano l'input, e
-AWX continua a eseguire i job.
+AnsibleForms avvia template di AWX, AAP e Ascender, quindi i due lavorano insieme: i moduli raccolgono e modellano l'input, e AWX continua a eseguire i job.
 
 ---
 

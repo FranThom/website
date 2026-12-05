@@ -29,9 +29,7 @@ The `expression` attribute is available on multiple field types:
 - `html` field - to build its HTML content
 - `yaml` and `list` fields - to fill their data
 
-JavaScript expressions are evaluated either on the **server side** (default) or on the **client side**, as set by the field property `runLocal`.
-An `html` field, and the `local`, `local_out` and `credential` field types, always run their expression in the browser, whatever
-`runLocal` says.
+JavaScript expressions are evaluated either on the **server side** (default) or on the **client side**, as set by the field property `runLocal`. An `html` field, and the `local`, `local_out` and `credential` field types, always run their expression in the browser, whatever `runLocal` says.
 
 - **On the server side** (`runLocal: false`, the default) - predefined functions that fetch data from APIs, files and databases.
 - **On the client side** (`runLocal: true`) - Code leverages the full JavaScript engine in the browser sandbox for calculations, transformations, and manipulations.
@@ -42,12 +40,10 @@ An `html` field, and the `local`, `local_out` and `credential` field types, alwa
 
 Because expressions are evaluated with the JavaScript `eval` function, code injection is a potential concern:
 
-- **Server-side expressions** pass a sanitizer first: every call must be a `fn.` or `fnc.` function, and multiple lines,
-  `;`, template literals, `process.env` and the ways out of `eval` (`import`, `require`, `constructor`, ...) are refused.
+- **Server-side expressions** pass a sanitizer first: every call must be a `fn.` or `fnc.` function, and multiple lines, `;`, template literals, `process.env` and the ways out of `eval` (`import`, `require`, `constructor`, ...) are refused.
 - **Client-side expressions** are evaluated in the browser sandbox and can be considered safe.
 
-How strict the sanitizer is depends on
-[`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
+How strict the sanitizer is depends on [`EXPRESSION_SANITIZER`](../customization/security.html#env_EXPRESSION_SANITIZER):
 
 | Value | Server-side expressions |
 |---|---|

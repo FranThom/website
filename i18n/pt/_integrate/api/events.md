@@ -3,7 +3,7 @@ layout: default
 title: Eventos em direto
 parent: API REST
 nav_order: 4
-translated_from: 2dcfc48df93271c0e13e05c67682a3b02e6e7e97
+translated_from: 0108bfbd71f07fb804da77c6d85ec518cc5606bc
 ---
 
 # Eventos em direto
@@ -23,8 +23,7 @@ O servidor informa os seus clientes do que muda, à medida que muda. Um script t
 
 ## O stream
 
-`GET /api/v2/events` é um stream de [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
-que se mantém aberto. Qualquer utilizador com sessão iniciada o pode abrir, com o bearer token habitual:
+`GET /api/v2/events` é um stream de [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) que se mantém aberto. Qualquer utilizador com sessão iniciada o pode abrir, com o bearer token habitual:
 
 ```bash
 curl -N https://af.example.com/api/v2/events -H "Authorization: Bearer <token>"
@@ -48,10 +47,9 @@ Um evento transporta apenas um nome, nunca dados, por isso não revela nada que 
 | `jobs` | Uma tarefa: lançada, o seu estado ou saída, eliminada |
 | `appearance` | As definições que o cabeçalho mostra: o tema, o nome, um anúncio, uma variável de ambiente |
 | `designer` | Um bloqueio do designer, obtido ou libertado |
-| `runners` | Um runner (a partir da 7.3.0): um RTE ligou-se ou desligou-se, pediu para aderir, foi aprovado ou rejeitado, ou alterou o seu modo ou as suas definições |
+| `runners` | Um runner (a partir da 7.3.0): um runner AnsibleForms ligou-se ou desligou-se, pediu para aderir, foi aprovado ou rejeitado, ou alterou o seu modo ou as suas definições |
 
-Ao receber um nome, volte a ler o que mostra através da API normal (por exemplo `GET /api/v2/job/42`), com as suas próprias
-permissões. Um nome muito ativo é enviado no máximo uma vez por segundo.
+Ao receber um nome, volte a ler o que mostra através da API normal (por exemplo `GET /api/v2/job/42`), com as suas próprias permissões. Um nome muito ativo é enviado no máximo uma vez por segundo.
 
 ---
 
@@ -68,5 +66,4 @@ O stream foi feito para sobreviver a proxies e balanceadores de carga, e um clie
 
 ## Saúde e métricas
 
-As sondas de liveness e readiness (`/api/v2/live`, `/api/v2/ready`) e as métricas Prometheus (`/api/v2/metrics`) destinam-se
-a ferramentas de monitorização e não a scripts que atuam como um utilizador. Consulte [Monitorização](../production/monitoring.html).
+As sondas de liveness e readiness (`/api/v2/live`, `/api/v2/ready`) e as métricas Prometheus (`/api/v2/metrics`) destinam-se a ferramentas de monitorização e não a scripts que atuam como um utilizador. Consulte [Monitorização](../production/monitoring.html).

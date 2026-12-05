@@ -3,7 +3,7 @@ layout: default
 title: Marcadores
 parent: Expresiones
 nav_order: 0.5
-translated_from: 5544c0ca0fe71364116c2f176fa945cced931f96
+translated_from: d6956d2763837542d6faee38b10b5087b0eb71fb
 ---
 
 # Marcadores
@@ -21,9 +21,7 @@ Haz referencia a otro campo, una constante o el usuario actual con `$(...)`
 
 Un marcador es una referencia escrita como `$(reference)`. Se sustituye por un valor antes de usar el texto que lo contiene.
 
-Los marcadores funcionan en `expression`, `query` y `default` (evaluado con `evalDefault`) de un campo, y en su `label`,
-`help` y `placeholder`. Un campo que contiene un marcador depende del campo al que hace referencia: espera hasta que ese campo tenga un
-valor, y se vuelve a evaluar cada vez que ese valor cambia. Así se construyen los desplegables en cascada.
+Los marcadores funcionan en `expression`, `query` y `default` (evaluado con `evalDefault`) de un campo, y en su `label`, `help` y `placeholder`. Un campo que contiene un marcador depende del campo al que hace referencia: espera hasta que ese campo tenga un valor, y se vuelve a evaluar cada vez que ese valor cambia. Así se construyen los desplegables en cascada.
 
 ```yaml
 - name: city
@@ -44,7 +42,7 @@ Un marcador nombra un campo del formulario, o uno de estos, que tiene todo formu
 | Referencia | Qué contiene |
 |---|---|
 | `$(field)` | el valor de otro campo del formulario |
-| `$(name)`, una constante | una [constante](../config/constants.html) de `config.yaml`, o un valor de los `varsFiles` del formulario |
+| `$(name)`, una constante | una [constante](../repositories/constants.html), o un valor de los `varsFiles` del formulario |
 | `$(__user__)` | el usuario que ha iniciado sesión: `username`, `type`, `groups`, `roles` |
 | `$(__repository__)` | el repositorio del que se lee el formulario (desde 7.8.0): su `name`, y su `path`, su carpeta en el servidor |
 | `$(__parent__.field)` | en un [subformulario](../forms/subform.html) (una fila de lista, un paso de un wizard), un valor del formulario padre |
@@ -55,11 +53,7 @@ expression: $(__user__.groups)
 expression: "fn.fnReadYamlFile('$(__repository__.path)/extra_vars/my_defined_variables.yml', '.my_list')"
 ```
 
-Con `__repository__` un formulario lee un archivo guardado en su repositorio sin nombrar el repositorio ni su carpeta. Sus
-[subformularios](../forms/subform.html) (filas de lista, pasos de un wizard) leen el del formulario, y un formulario que no está
-en ningún repositorio (la carpeta local de formularios) lee `name` y `path` vacíos. Una expresión del servidor lo toma del
-formulario que cargó el servidor, nunca del navegador. `__user__` y `__repository__` están reservados: ningún campo de un
-formulario puede llevar esos nombres.
+Con `__repository__` un formulario lee un archivo guardado en su repositorio sin nombrar el repositorio ni su carpeta. Sus [subformularios](../forms/subform.html) (filas de lista, pasos de un wizard) leen el del formulario, y un formulario que no está en ningún repositorio (la carpeta local de formularios) lee `name` y `path` vacíos. Una expresión del servidor lo toma del formulario que cargó el servidor, nunca del navegador. `__user__` y `__repository__` están reservados: ningún campo de un formulario puede llevar esos nombres.
 
 ---
 
@@ -108,17 +102,13 @@ La forma en que un valor se inserta en el texto depende de dónde esté el marca
 | una expresión, dentro de una cadena más larga | `'$(dir)/vars'` | el texto, escapado para esa cadena |
 | una consulta, una etiqueta, un texto de ayuda | `where city='$(city)'` | el texto |
 
-Un campo cuyos marcadores aún no se pueden resolver todos no se evalúa; con `ignoreIncomplete: true`, un valor que falta se
-inserta en cambio como `undefined`.
+Un campo cuyos marcadores aún no se pueden resolver todos no se evalúa; con `ignoreIncomplete: true`, un valor que falta se inserta en cambio como `undefined`.
 
 ### Backticks y `${` en un valor
 
-Desde 7.3.0, un valor de campo no puede ejecutarse como código cuando el servidor lo inserta en una expresión (expresiones remotas, validación
-del lanzamiento, MCP y chat). Un backtick o `${` en el valor se escribe como escape unicode (`\u0060`, `\u0024{`), así que sigue siendo
-texto incluso dentro de un template literal. Las expresiones del lado del servidor rechazan por completo los template literals; usa `runLocal` para ellos.
+Desde 7.3.0, un valor de campo no puede ejecutarse como código cuando el servidor lo inserta en una expresión (expresiones remotas, validación del lanzamiento, MCP y chat). Un backtick o `${` en el valor se escribe como escape unicode (`\u0060`, `\u0024{`), así que sigue siendo texto incluso dentro de un template literal. Las expresiones del lado del servidor rechazan por completo los template literals; usa `runLocal` para ellos.
 
-Una expresión `runLocal` evaluada en el navegador inserta el valor como indica la tabla anterior, sin ese escape, así que no pongas
-un marcador dentro de un template literal en ese caso.
+Una expresión `runLocal` evaluada en el navegador inserta el valor como indica la tabla anterior, sin ese escape, así que no pongas un marcador dentro de un template literal en ese caso.
 
 ---
 
