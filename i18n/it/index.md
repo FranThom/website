@@ -4,7 +4,7 @@ title: Home
 nav_order: 1
 description: "AnsibleForms: crea moduli dinamici basati sui dati per l'automazione con Ansible"
 permalink: /
-translated_from: 96c08d39f1703adaa5ec223a372d51c1cbac6ea9
+translated_from: 9bd47b3fd765215a3bc6ca53309dc2715b08ed5b
 ---
 
 <div class="af-hero">
@@ -13,7 +13,7 @@ translated_from: 96c08d39f1703adaa5ec223a372d51c1cbac6ea9
     <p class="af-hero-lead">
       Ansible è un potente strumento di automazione, ma resta un'applicazione a riga di comando, e ad AWX/AAP/Ascender mancano
       moduli che raccolgano dati da più sorgenti. AnsibleForms ti permette di costruire moduli dinamici basati sui dati, generare extravars
-      e inviarle ad Ansible, AWX/AAP/Ascender, Semaphore, Rundeck o Jenkins per eseguire lì i template.
+      e inviarle ad AWX, AAP, Ascender, Semaphore, Rundeck o Jenkins per eseguire lì Ansible, oltre a eseguire playbook Ansible sui propri runner.
     </p>
     <div class="af-hero-actions">
       <a href="installation/" class="btn btn-primary">Installa AnsibleForms</a>

@@ -258,12 +258,11 @@ pre.highlight .language-treeview {
   }
 }
 
-/* Paragraphs, list items and table cells never end on a word or two alone on their last line, at any
-   width : the browser evens out the lines of a short one (balance, up to six lines) and
-   rebalances the last lines of a longer one (pretty). Browsers without them wrap as before */
+/* Paragraphs, list items and table cells fill the width and never end on a word alone on their
+   last line (pretty : only the last lines are evened out, never balance, which shortened every
+   line of a short paragraph). Browsers without it wrap as before */
 .main-content p,
 .main-content li,
 .main-content td {
   text-wrap: pretty;
-  text-wrap: balance;
 }

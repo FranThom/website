@@ -1133,3 +1133,15 @@ a.af-prev-next-link {
   display: none;
 }
 
+
+// Home sits as far above the first group heading as one group heading sits above the next :
+// a heading row is a little taller than Home's, so its list gets the difference under it.
+// Padding, not a margin : a margin collapses into the first heading's own margin above it
+.site-nav > .nav-list:first-child {
+  padding-bottom: 0.25rem;
+}
+
+// Home in the grey of the group headings, its icon too, so it reads as one of them
+.site-nav > .nav-list:first-child > .nav-list-item:first-child > .nav-list-link {
+  color: $af-muted;
+}
