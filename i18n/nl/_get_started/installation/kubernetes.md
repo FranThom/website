@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Installatie
 nav_order: 6
-translated_from: c0996250857b16c9291a1420b11b3e8afbe22584
+translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
 ---
 
 # Kubernetes
@@ -172,6 +172,26 @@ containers:
 
 Het pad ligt op een van de volumes van de container van de runner: dat van de app, op `/app/dist/persistent` en `/home/node/.ssh`, of een Secret of ConfigMap van `extraVolumes` gekoppeld met `containers.rte.extraVolumeMounts`. Een claim die alleen `ReadWriteOnce` is, pint de pod van elke job vast op de node van de pod van de runner; met `ReadWriteMany` kunnen ze op elke node draaien.
 
+**De jobs plaatsen.** Vanaf Runner 7.10.0 neemt `containers.rte.podPerJob` `nodeSelector`, `tolerations`, `affinity`, `priorityClassName` en `resources` voor de pods van de jobs, zoals `containers.server` ze neemt voor de serverpod, waar `resources` de grootte van de container van de app bepaalt (die van de runner is `containers.rte.resources`). De `resources` van de jobs gelden voor beide containers van een job, die van de job en zijn init container `agent`; zonder ze vragen ze niets, en een LimitRange van de namespace geeft ze zijn standaardwaarden. Een waarde van `nodeSelector` is een string: zet een getal of een boolean tussen aanhalingstekens, zoals `zone: '01'`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+Een claim `ReadWriteOnce` in `mounts` pint de jobs nog steeds vast op de node van de runner, die dan ook hieraan moet voldoen (zie [De pods van de jobs plaatsen](../rte/runner/kubernetes.html#placing-the-jobs-pods)).
+
 **De Node-runner.** `containers.rte.podPerJob.enabled: false` draait de [Node-runner](../rte/run.html) vanuit `containers.rte.image` zelf, precies zoals voorheen: elke job draait in zijn eigen container, op het volume van de app, en de chart rendert geen ServiceAccount, Role of RoleBinding.
 
 **Upgraden vanaf de Node-runner.** Een chart tot en met 7.8.0 draaide nog de Node-runner. De jobs draaien nu in een eigen pod in plaats van in de container van de runner op het volume van de app. Een playbook dat bestanden van dat volume las buiten zijn repository, zoals de SSH-sleutel in `/home/node/.ssh` of varsbestanden onder `/app/dist/persistent`, heeft die bestanden nodig in zijn repository of zijn image, als de referenties van het formulier, of vermeld in `mounts`. Om de Node-runner te houden, zet je `containers.rte.podPerJob.enabled: false` voordat je naar deze release upgradet.
@@ -293,7 +313,7 @@ helm install runner1 ansibleforms/ansibleforms \
 
 Zonder jointoken vraagt de Runner om aan te sluiten en wacht hij tot een beheerder hem goedkeurt onder **Verbindingen > Runners**. Eenmaal goedgekeurd meldt hij zich aan met zijn eigen `RTE_TOKEN`, bewaard in de Secret `<release>-keys`: bewaar die Secret samen met de release. Het [installatieprogramma](installer.html#kubernetes) installeert deze runnermodus ook, als je de rol Runner en Kubernetes kiest.
 
-**Een pod per job.** Standaard voert de pod de AnsibleForms-runner uit (`containers.rte.podPerJob.image`), zoals de serverpod: elke job draait in een eigen pod uit `containers.rte.image`, en de eigen pod van de Runner houdt alleen zijn spool en zijn cache van de bestanden van de jobs. De jobs koppelen geen volume, tenzij `containers.rte.podPerJob.mounts` er een noemt, en `containers.rte.podPerJob.enabled: false` draait in plaats daarvan de Node-runner, elke job in zijn pod. Kom je van de Node-runner, dan vragen de bestanden van zijn playbooks dezelfde zorg als bij [de runner van de serverpod](#4-choose-the-rte-image). Zie [De runner op Kubernetes](../rte/runner/kubernetes.html#with-helm) voor de Role en de rest.
+**Een pod per job.** Standaard voert de pod de AnsibleForms-runner uit (`containers.rte.podPerJob.image`), zoals de serverpod: elke job draait in een eigen pod uit `containers.rte.image`, en de eigen pod van de Runner houdt alleen zijn spool en zijn cache van de bestanden van de jobs. De jobs koppelen geen volume, tenzij `containers.rte.podPerJob.mounts` er een noemt, en worden geplaatst door `containers.rte.podPerJob`, niet door `containers.server` (zie [De pods van de jobs plaatsen](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` draait in plaats daarvan de Node-runner, elke job in zijn pod. Kom je van de Node-runner, dan vragen de bestanden van zijn playbooks dezelfde zorg als bij [de runner van de serverpod](#4-choose-the-rte-image). Zie [De runner op Kubernetes](../rte/runner/kubernetes.html#with-helm) voor de Role en de rest.
 
 ---
 

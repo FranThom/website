@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: 安装
 nav_order: 6
-translated_from: c0996250857b16c9291a1420b11b3e8afbe22584
+translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
 ---
 
 # Kubernetes
@@ -172,6 +172,26 @@ containers:
 
 该路径位于运行器容器的某个卷上：应用的卷（位于 `/app/dist/persistent` 和 `/home/node/.ssh`），或通过 `containers.rte.extraVolumeMounts` 挂载的 `extraVolumes` 中的 Secret 或 ConfigMap。仅为 `ReadWriteOnce` 的 claim 会把每个作业的 pod 固定在运行器 pod 所在的节点上；`ReadWriteMany` 则允许它们在任何节点上运行。
 
+**放置作业。** 从 Runner 7.10.0 起，`containers.rte.podPerJob` 接受用于作业 pod 的 `nodeSelector`、`tolerations`、`affinity`、 `priorityClassName` 和 `resources`，就像 `containers.server` 为服务器 pod 接受它们一样，其中 `resources` 设定应用容器的大小（运行器容器的是 `containers.rte.resources`）。作业的 `resources` 用于作业的两个容器：作业容器及其 init 容器 `agent`；没有它时，它们不请求任何资源，由 namespace 的 LimitRange 为其提供默认值。`nodeSelector` 的值是字符串：数字或布尔值要加引号，如 `zone: '01'`：
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+`mounts` 中的 `ReadWriteOnce` claim 仍会把作业固定在运行器所在的节点上，该节点也必须满足这些设置（参见 [放置作业的 pod](../rte/runner/kubernetes.html#placing-the-jobs-pods)）。
+
 **Node 运行器。** `containers.rte.podPerJob.enabled: false` 完全像以前一样，直接从 `containers.rte.image` 运行 [Node 运行器](../rte/run.html)：每个作业都在它自己的容器中、在应用的卷上运行，chart 不渲染 ServiceAccount、Role 或 RoleBinding。
 
 **从 Node 运行器升级。** 7.8.0 及之前的 chart 运行的是 Node 运行器。现在作业在各自的 pod 中运行，而不再在运行器的容器中、在应用的卷上运行。如果 playbook 读取该卷上其仓库之外的文件，例如 `/home/node/.ssh` 中的 SSH 密钥或 `/app/dist/persistent` 下的 vars 文件，就需要把它们放进其仓库或镜像中、作为表单的凭据提供，或在 `mounts` 中列出。要保留 Node 运行器，请在升级前设置 `containers.rte.podPerJob.enabled: false`。
@@ -293,7 +313,7 @@ helm install runner1 ansibleforms/ansibleforms \
 
 没有加入令牌时，运行器会请求加入，并等待管理员在 **连接 > 运行器** 下批准。获批后，它使用自己的 `RTE_TOKEN` 登录，该令牌保存在 `<release>-keys` Secret 中：请让该 Secret 与 release 一起保留。当您选择运行器角色和 Kubernetes 时，[安装程序](installer.html#kubernetes) 也会安装这种 runner 模式。
 
-**每个作业一个 Pod。** 默认情况下，该 Pod 与 server pod 一样运行 AnsibleForms 运行器（`containers.rte.podPerJob.image`）：每个作业从 `containers.rte.image` 在自己的 Pod 中运行，Runner 自己的 Pod 只保留其队列和作业文件的缓存。除非 `containers.rte.podPerJob.mounts` 列出了卷，否则作业不挂载任何卷；`containers.rte.podPerJob.enabled: false` 则改为运行 Node 运行器，每个作业在它的 Pod 中运行。从 Node 运行器迁移过来时，其 playbook 的文件需要与 [server pod 的运行器](#4-choose-the-rte-image) 同样的处理。关于 Role 及其余内容，参见 [Kubernetes 上的运行器](../rte/runner/kubernetes.html#with-helm)。
+**每个作业一个 Pod。** 默认情况下，该 Pod 与 server pod 一样运行 AnsibleForms 运行器（`containers.rte.podPerJob.image`）：每个作业从 `containers.rte.image` 在自己的 Pod 中运行，Runner 自己的 Pod 只保留其队列和作业文件的缓存。除非 `containers.rte.podPerJob.mounts` 列出了卷，否则作业不挂载任何卷，并且由 `containers.rte.podPerJob` 而不是 `containers.server` 放置（参见 [放置作业的 pod](../rte/runner/kubernetes.html#placing-the-jobs-pods)）。`containers.rte.podPerJob.enabled: false` 则改为运行 Node 运行器，每个作业在它的 Pod 中运行。从 Node 运行器迁移过来时，其 playbook 的文件需要与 [server pod 的运行器](#4-choose-the-rte-image) 同样的处理。关于 Role 及其余内容，参见 [Kubernetes 上的运行器](../rte/runner/kubernetes.html#with-helm)。
 
 ---
 

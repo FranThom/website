@@ -3,7 +3,7 @@ layout: default
 title: Instellingen
 parent: AnsibleForms-runner
 nav_order: 2
-translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
+translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
 ---
 
 # De instellingen van de runner
@@ -66,6 +66,11 @@ Deze worden alleen gelezen op de engine `kubernetes`.
 | `RTE_RUNNER_IMAGE` | Het eigen image van de Runner, waarvan de binary in de pod van elke job gekopieerd wordt (standaard: het image van zijn versie) |
 | `RTE_IMAGE_PULL_SECRETS` | De image pull secrets van de pods van de jobs, gescheiden door komma's |
 | `POD_NAME` | De eigen pod van de Runner, waarvan `RTE_JOB_MOUNTS` de volumes leest, gezet via de downward API (standaard: zijn hostnaam) |
+| `RTE_JOB_NODE_SELECTOR` | De `nodeSelector` van de pods van de jobs, een JSON-object van strings (zie [De pods van de jobs plaatsen](kubernetes.html#placing-the-jobs-pods)) |
+| `RTE_JOB_TOLERATIONS` | De `tolerations` van de pods van de jobs, een JSON-array van objecten |
+| `RTE_JOB_AFFINITY` | De `affinity` van de pods van de jobs, een JSON-object; een claim ReadWriteOnce van `RTE_JOB_MOUNTS` pint ze nog steeds vast op de node van de Runner |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | De priority class van de pods van de jobs |
+| `RTE_JOB_RESOURCES` | De `resources` van de container van een job en van zijn init container `agent`, een JSON-object van `requests` en `limits` (standaard: geen, zodat een LimitRange zijn standaardwaarden geeft) |
 
 ---
 

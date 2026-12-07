@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instal·lació
 nav_order: 6
-translated_from: c0996250857b16c9291a1420b11b3e8afbe22584
+translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
 ---
 
 # Kubernetes
@@ -172,6 +172,26 @@ containers:
 
 El camí és en un dels volums del contenidor del runner: el de l'aplicació, a `/app/dist/persistent` i `/home/node/.ssh`, o un Secret o un ConfigMap d'`extraVolumes` muntat amb `containers.rte.extraVolumeMounts`. Un claim que només és `ReadWriteOnce` fixa el pod de cada tasca al node del pod del runner; amb `ReadWriteMany` es poden executar a qualsevol node.
 
+**Ubicar les tasques.** A partir del Runner 7.10.0, `containers.rte.podPerJob` accepta `nodeSelector`, `tolerations`, `affinity`, `priorityClassName` i `resources` per als pods de les tasques, com `containers.server` els accepta per al pod del servidor, on `resources` dimensiona el contenidor de l'aplicació (el del runner és `containers.rte.resources`). Els `resources` de les tasques van als dos contenidors d'una tasca, el de la tasca i el seu init container `agent`; sense ells no demanen res, i un LimitRange de l'espai de noms els dona els seus valors per defecte. Un valor de `nodeSelector` és una cadena: posa un nombre o un booleà entre cometes, com `zone: '01'`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+Un claim `ReadWriteOnce` a `mounts` encara fixa les tasques al node del runner, que llavors també ha de complir aquests valors (consulta [Ubicar els pods de les tasques](../rte/runner/kubernetes.html#placing-the-jobs-pods)).
+
 **El runner de Node.** `containers.rte.podPerJob.enabled: false` executa el [runner de Node](../rte/run.html) des de la mateixa imatge `containers.rte.image`, exactament com abans: cada tasca s'executa al seu propi contenidor, sobre el volum de l'aplicació, i el chart no renderitza cap ServiceAccount, Role ni RoleBinding.
 
 **Actualitzar des del runner de Node.** Un chart fins a la 7.8.0 executava el runner de Node. Ara les tasques s'executen en pods propis en lloc de fer-ho al contenidor del runner sobre el volum de l'aplicació. Un playbook que llegia fitxers d'aquest volum fora del seu repositori, com la clau SSH a `/home/node/.ssh` o fitxers de vars sota `/app/dist/persistent`, necessita aquests fitxers al seu repositori o a la seva imatge, com a credencials del formulari, o llistats a `mounts`. Per conservar el runner de Node, defineix `containers.rte.podPerJob.enabled: false` abans d'actualitzar a aquesta versió.
@@ -293,7 +313,7 @@ helm install runner1 ansibleforms/ansibleforms \
 
 Sense token d'unió, el Runner demana unir-se i espera fins que un administrador l'aprova a **Connexions > Runners**. Un cop aprovat, s'autentica amb el seu propi `RTE_TOKEN`, desat al Secret `<release>-keys`: conserva aquest Secret amb la release. L' [instal·lador](installer.html#kubernetes) també instal·la aquest mode runner, quan tries el rol Runner i Kubernetes.
 
-**Un pod per tasca.** Per defecte el pod executa el runner d'AnsibleForms (`containers.rte.podPerJob.image`), com fa el pod del servidor: cada tasca s'executa en un pod propi a partir de `containers.rte.image`, i el pod del Runner només conserva la seva cua i la seva memòria cau dels fitxers de les tasques. Les tasques no munten cap volum tret que `containers.rte.podPerJob.mounts` n'indiqui un, i `containers.rte.podPerJob.enabled: false` executa en canvi el runner de Node, cada tasca al seu pod. Si véns del runner de Node, els fitxers dels seus playbooks necessiten la mateixa cura que per al [runner del pod del servidor](#4-choose-the-rte-image). Consulta [El runner a Kubernetes](../rte/runner/kubernetes.html#with-helm) per al Role i la resta.
+**Un pod per tasca.** Per defecte el pod executa el runner d'AnsibleForms (`containers.rte.podPerJob.image`), com fa el pod del servidor: cada tasca s'executa en un pod propi a partir de `containers.rte.image`, i el pod del Runner només conserva la seva cua i la seva memòria cau dels fitxers de les tasques. Les tasques no munten cap volum tret que `containers.rte.podPerJob.mounts` n'indiqui un, i les ubica `containers.rte.podPerJob`, no `containers.server` (consulta [Ubicar els pods de les tasques](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` executa en canvi el runner de Node, cada tasca al seu pod. Si véns del runner de Node, els fitxers dels seus playbooks necessiten la mateixa cura que per al [runner del pod del servidor](#4-choose-the-rte-image). Consulta [El runner a Kubernetes](../rte/runner/kubernetes.html#with-helm) per al Role i la resta.
 
 ---
 

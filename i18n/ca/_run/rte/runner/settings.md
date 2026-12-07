@@ -3,7 +3,7 @@ layout: default
 title: Configuració
 parent: Runner d'AnsibleForms
 nav_order: 2
-translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
+translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
 ---
 
 # La configuració del runner
@@ -66,6 +66,11 @@ Aquestes només es llegeixen amb el motor `kubernetes`.
 | `RTE_RUNNER_IMAGE` | La imatge del Runner mateix, el binari de la qual es copia al pod de cada tasca (per defecte: la imatge de la seva versió) |
 | `RTE_IMAGE_PULL_SECRETS` | Els image pull secrets dels pods de les tasques, separats per comes |
 | `POD_NAME` | El pod del Runner mateix, els volums del qual llegeix `RTE_JOB_MOUNTS`, definit des de la downward API (per defecte: el seu nom d'amfitrió) |
+| `RTE_JOB_NODE_SELECTOR` | El `nodeSelector` dels pods de les tasques, un objecte JSON de cadenes (vegeu [Ubicar els pods de les tasques](kubernetes.html#placing-the-jobs-pods)) |
+| `RTE_JOB_TOLERATIONS` | Les `tolerations` dels pods de les tasques, un array JSON d'objectes |
+| `RTE_JOB_AFFINITY` | L'`affinity` dels pods de les tasques, un objecte JSON; un claim ReadWriteOnce de `RTE_JOB_MOUNTS` encara els fixa al node del Runner |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | La priority class dels pods de les tasques |
+| `RTE_JOB_RESOURCES` | Els `resources` del contenidor d'una tasca i del seu init container `agent`, un objecte JSON de `requests` i `limits` (per defecte: cap, així que un LimitRange els dona els seus valors per defecte) |
 
 ---
 

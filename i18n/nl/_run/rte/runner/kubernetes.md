@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: AnsibleForms-runner
 nav_order: 4
-translated_from: 1b0c73450919f2907aebd29931f750ce1ce71be7
+translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
 ---
 
 # De runner op Kubernetes
@@ -36,6 +36,8 @@ De AnsibleForms-chart draait standaard de Runner, als de runner van de serverpod
 | `containers.rte.podPerJob.enabled` | `true` (de standaard) draait de Runner, elke job in een eigen pod; `false` de Node-runner |
 | `containers.rte.podPerJob.image` | Het image van de Runner, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, in de versie van de app |
 | `containers.rte.podPerJob.mounts` | Paden van de volumes van de Runner in de pod van elke job: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
+| `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | Waar de pods van de jobs draaien, zoals [De pods van de jobs plaatsen](#placing-the-jobs-pods) uitlegt (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
+| `containers.rte.podPerJob.resources` | De requests en limits van de container van de job en van zijn init container `agent` (`RTE_JOB_RESOURCES`) |
 | `containers.rte.image` | Het image dat de pods van de jobs draaien, de `RTE_IMAGE` van de Runner |
 
 Een volledige installatie, de app met zijn MySQL, draait de Runner naast de app in de serverpod, zonder iets extra in te stellen:
@@ -162,3 +164,52 @@ De Runner leest zijn eigen pod (`POD_NAME`, anders zijn hostnaam) en de claims v
 De `fsGroup` van de Runner gaat met de pods van de jobs mee, zodat hun bestanden leesbaar zijn zoals voor de Runner. Een pod koppelt alleen volumes van zijn eigen namespace, dus met `RTE_JOB_MOUNTS` blijven de pods van de jobs in die van de Runner: een Runner waarvan `RTE_NAMESPACE` een andere noemt, start niet.
 
 Een claim `ReadWriteOncePod`, een emptyDir, een hostPath of een koppeling met een subPathExpr kan niet gedeeld worden, en de job mislukt met de reden.
+
+---
+
+## De pods van de jobs plaatsen
+
+Vanaf Runner 7.10.0 plaatsen vijf variabelen de pods van de jobs en bepalen ze de grootte van hun containers, zoals de eigen `nodeSelector`, `tolerations`, `affinity`, `priorityClassName` en `resources` van een pod dat doen. De priority class is een gewone naam, de andere bevatten het Kubernetes-veld dat ze noemen, als JSON, en elke variabele wordt uit de pod weggelaten als ze niet gezet is:
+
+| Variabele | Het veld van de pod |
+|---|---|
+| `RTE_JOB_NODE_SELECTOR` | `nodeSelector`, een JSON-object van strings |
+| `RTE_JOB_TOLERATIONS` | `tolerations`, een JSON-array van objecten |
+| `RTE_JOB_AFFINITY` | `affinity`, een JSON-object |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | `priorityClassName`, een gewone naam |
+| `RTE_JOB_RESOURCES` | `resources` van de container van de job en van zijn init container `agent`, een JSON-object van `requests` en `limits` |
+
+```yaml
+env:
+  - name: RTE_JOB_NODE_SELECTOR
+    value: '{"workload":"jobs"}'
+  - name: RTE_JOB_TOLERATIONS
+    value: '[{"key":"workload","operator":"Equal","value":"jobs","effect":"NoSchedule"}]'
+  - name: RTE_JOB_RESOURCES
+    value: '{"requests":{"cpu":"250m","memory":"512Mi"},"limits":{"cpu":"2","memory":"2Gi"}}'
+```
+
+Een waarde die geen JSON van haar vorm is, of een hoeveelheid in `RTE_JOB_RESOURCES` die er geen is (`2 GB`), stopt de Runner bij zijn start, met de naam van de variabele. Een veld dat Kubernetes weigert, laat de job mislukken, met de melding van de API. `RTE_JOB_RESOURCES` geldt ook voor de init container `agent`, zodat een namespace waarvan de ResourceQuota requests of limits eist de pod aanneemt; zonder deze variabele vragen de containers van een job niets, en een LimitRange van de namespace geeft ze zijn standaardwaarden.
+
+Een claim ReadWriteOnce van `RTE_JOB_MOUNTS` pint de pods van de jobs nog steeds vast op de node van de Runner: de node wordt toegevoegd aan elke verplichte nodeterm van `RTE_JOB_AFFINITY`. De node van de Runner moet dan aan de node selector en de affinity voldoen, en zijn taints moeten getolereerd worden: anders blijven de pods van de jobs Pending, en mislukt elke job na 10 minuten met `it did not start in 10m0s`, gevolgd door de reden van de scheduler (`Unschedulable: 0/3 nodes are available: …`). De pod affinities en de voorkeursnodetermen van de affinity blijven zoals ze zijn.
+
+Met Helm staan dezelfde waarden onder `containers.rte.podPerJob`, en de chart schrijft de variabelen. Een waarde van `nodeSelector` is een string: zet een getal of een boolean tussen aanhalingstekens, zoals `zone: '01'`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      priorityClassName: ansible-jobs
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+`containers.server` plaatst nog steeds de eigen pod van de Runner, en `containers.rte.resources` bepaalt de grootte van de container van de Runner, niet die van de jobs.

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instalacja
 nav_order: 6
-translated_from: c0996250857b16c9291a1420b11b3e8afbe22584
+translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
 ---
 
 # Kubernetes
@@ -172,6 +172,26 @@ containers:
 
 Ścieżka leży na jednym z wolumenów kontenera runnera: wolumenie aplikacji, pod `/app/dist/persistent` i `/home/node/.ssh`, albo na Secrecie lub ConfigMap z `extraVolumes` zamontowanym przez `containers.rte.extraVolumeMounts`. Claim, który jest tylko `ReadWriteOnce`, przypina pod każdego zadania do węzła poda runnera; `ReadWriteMany` pozwala im działać na dowolnym węźle.
 
+**Rozmieszczanie zadań.** Od Runnera 7.10.0 `containers.rte.podPerJob` przyjmuje `nodeSelector`, `tolerations`, `affinity`, `priorityClassName` i `resources` dla podów zadań, tak jak `containers.server` przyjmuje je dla poda serwera, gdzie `resources` określa rozmiar kontenera aplikacji (kontenera runnera dotyczy `containers.rte.resources`). `resources` zadań trafiają do obu kontenerów zadania, kontenera zadania i jego kontenera init `agent`; bez nich o nic nie proszą, a domyślne wartości daje im LimitRange przestrzeni nazw. Wartość `nodeSelector` to ciąg znaków: liczbę lub wartość logiczną ujmij w cudzysłów, jak `zone: '01'`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+Claim `ReadWriteOnce` w `mounts` nadal przypina zadania do węzła runnera, który musi wtedy spełniać też te ustawienia (zobacz [Rozmieszczanie podów zadań](../rte/runner/kubernetes.html#placing-the-jobs-pods)).
+
 **Runner Node.** `containers.rte.podPerJob.enabled: false` uruchamia [runner Node](../rte/run.html) z samego `containers.rte.image`, dokładnie jak wcześniej: każde zadanie działa we własnym kontenerze runnera, na wolumenie aplikacji, a chart nie renderuje ServiceAccount, Role ani RoleBinding.
 
 **Aktualizacja z runnera Node.** Chart do wersji 7.8.0 uruchamiał runner Node. Zadania działają teraz we własnych podach zamiast w kontenerze runnera na wolumenie aplikacji. Playbook, który czytał pliki z tego wolumenu spoza swojego repozytorium, na przykład klucz SSH w `/home/node/.ssh` lub pliki vars w `/app/dist/persistent`, potrzebuje ich w swoim repozytorium lub obrazie, jako poświadczeń formularza albo wymienionych w `mounts`. Aby zachować runner Node, ustaw `containers.rte.podPerJob.enabled: false` przed aktualizacją.
@@ -293,7 +313,7 @@ helm install runner1 ansibleforms/ansibleforms \
 
 Bez tokenu dołączenia Runner prosi o dołączenie i czeka, aż administrator go zatwierdzi w **Połączenia > Runnery**. Po zatwierdzeniu loguje się własnym `RTE_TOKEN`, przechowywanym w Secrecie `<release>-keys`: zachowaj ten Secret razem z wydaniem. [Instalator](installer.html#kubernetes) również instaluje ten tryb runnera, gdy wybierzesz rolę Runner i Kubernetes.
 
-**Pod na zadanie.** Domyślnie pod uruchamia runner AnsibleForms (`containers.rte.podPerJob.image`), tak jak pod serwera: każde zadanie działa we własnym podzie z `containers.rte.image`, a własny pod Runnera przechowuje tylko swoją kolejkę i cache plików zadań. Zadania nie montują żadnego wolumenu, chyba że `containers.rte.podPerJob.mounts` jakiś wymienia, a `containers.rte.podPerJob.enabled: false` uruchamia zamiast tego runner Node, każde zadanie w jego podzie. Przy przejściu z runnera Node pliki jego playbooków wymagają tej samej uwagi co w przypadku [runnera poda serwera](#4-choose-the-rte-image). Zobacz [Runner na Kubernetesie](../rte/runner/kubernetes.html#with-helm), aby poznać Role i resztę.
+**Pod na zadanie.** Domyślnie pod uruchamia runner AnsibleForms (`containers.rte.podPerJob.image`), tak jak pod serwera: każde zadanie działa we własnym podzie z `containers.rte.image`, a własny pod Runnera przechowuje tylko swoją kolejkę i cache plików zadań. Zadania nie montują żadnego wolumenu, chyba że `containers.rte.podPerJob.mounts` jakiś wymienia, i są rozmieszczane przez `containers.rte.podPerJob`, nie `containers.server` (zobacz [Rozmieszczanie podów zadań](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` uruchamia zamiast tego runner Node, każde zadanie w jego podzie. Przy przejściu z runnera Node pliki jego playbooków wymagają tej samej uwagi co w przypadku [runnera poda serwera](#4-choose-the-rte-image). Zobacz [Runner na Kubernetesie](../rte/runner/kubernetes.html#with-helm), aby poznać Role i resztę.
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Runner AnsibleForms
 nav_order: 4
-translated_from: 1b0c73450919f2907aebd29931f750ce1ce71be7
+translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
 ---
 
 # Le runner sur Kubernetes
@@ -36,6 +36,8 @@ Le chart AnsibleForms exécute le Runner par défaut, comme runner du pod serveu
 | `containers.rte.podPerJob.enabled` | `true` (par défaut) exécute le Runner, chaque job dans un pod à lui ; `false` le runner Node |
 | `containers.rte.podPerJob.image` | L'image du Runner, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, à la version de l'application |
 | `containers.rte.podPerJob.mounts` | Des chemins des volumes du Runner dans le pod de chaque job : `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
+| `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | Où tournent les pods des jobs, comme l'explique [Placer les pods des jobs](#placing-the-jobs-pods) (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
+| `containers.rte.podPerJob.resources` | Les requests et limits du conteneur du job et de son init container `agent` (`RTE_JOB_RESOURCES`) |
 | `containers.rte.image` | L'image qu'exécutent les pods des jobs, le `RTE_IMAGE` du Runner |
 
 Une installation complète, l'application avec son MySQL, exécute le Runner à côté de l'application dans le pod serveur, sans rien de plus à régler :
@@ -162,3 +164,52 @@ Le Runner lit son propre pod (`POD_NAME`, sinon son nom d'hôte) et les claims d
 Le `fsGroup` du Runner passe aux pods des jobs avec eux, pour que leurs fichiers se lisent comme pour le Runner. Un pod ne monte que des volumes de son propre namespace, donc avec `RTE_JOB_MOUNTS` les pods des jobs restent dans celui du Runner : un Runner dont `RTE_NAMESPACE` en nomme un autre ne démarre pas.
 
 Un claim `ReadWriteOncePod`, un emptyDir, un hostPath ou un montage avec un subPathExpr ne peuvent pas être partagés, et le job échoue en disant pourquoi.
+
+---
+
+## Placer les pods des jobs
+
+Depuis le Runner 7.10.0, cinq variables placent les pods des jobs et dimensionnent leurs conteneurs, comme le font les propres `nodeSelector`, `tolerations`, `affinity`, `priorityClassName` et `resources` d'un pod. La priority class est un simple nom, les autres contiennent le champ Kubernetes qu'elles nomment, en JSON, et chacune est omise du pod quand elle n'est pas réglée :
+
+| Variable | Le champ du pod |
+|---|---|
+| `RTE_JOB_NODE_SELECTOR` | `nodeSelector`, un objet JSON de chaînes |
+| `RTE_JOB_TOLERATIONS` | `tolerations`, un tableau JSON d'objets |
+| `RTE_JOB_AFFINITY` | `affinity`, un objet JSON |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | `priorityClassName`, un simple nom |
+| `RTE_JOB_RESOURCES` | `resources` du conteneur du job et de son init container `agent`, un objet JSON de `requests` et `limits` |
+
+```yaml
+env:
+  - name: RTE_JOB_NODE_SELECTOR
+    value: '{"workload":"jobs"}'
+  - name: RTE_JOB_TOLERATIONS
+    value: '[{"key":"workload","operator":"Equal","value":"jobs","effect":"NoSchedule"}]'
+  - name: RTE_JOB_RESOURCES
+    value: '{"requests":{"cpu":"250m","memory":"512Mi"},"limits":{"cpu":"2","memory":"2Gi"}}'
+```
+
+Une valeur qui n'est pas du JSON de sa forme, ou une quantité de `RTE_JOB_RESOURCES` qui n'en est pas une (`2 GB`), arrête le Runner à son démarrage, en nommant la variable. Un champ que Kubernetes refuse fait échouer le job, avec le message de l'API. `RTE_JOB_RESOURCES` va aussi sur l'init container `agent`, pour qu'un namespace dont le ResourceQuota exige des requests ou des limits accepte le pod ; sans elle, les conteneurs d'un job ne demandent rien, et un LimitRange du namespace leur donne ses valeurs par défaut.
+
+Un claim ReadWriteOnce de `RTE_JOB_MOUNTS` continue d'attacher les pods des jobs au nœud du Runner : le nœud est ajouté à chaque terme de nœud requis de `RTE_JOB_AFFINITY`. Le nœud du Runner doit alors correspondre au node selector et à l'affinity, et ses taints doivent être tolérés : sinon, les pods des jobs restent Pending, et chaque job échoue au bout de 10 minutes avec `it did not start in 10m0s`, suivi de la raison du scheduler (`Unschedulable: 0/3 nodes are available: …`). Les pod affinities et les termes de nœud préférés de l'affinity sont gardés tels quels.
+
+Avec Helm, les mêmes valeurs se trouvent sous `containers.rte.podPerJob`, et le chart écrit les variables. Une valeur de `nodeSelector` est une chaîne : mettez un nombre ou un booléen entre guillemets, comme `zone: '01'` :
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      priorityClassName: ansible-jobs
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+`containers.server` place toujours le propre pod du Runner, et `containers.rte.resources` dimensionne le conteneur du Runner, pas ceux des jobs.
