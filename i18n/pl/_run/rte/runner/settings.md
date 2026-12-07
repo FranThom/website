@@ -3,7 +3,7 @@ layout: default
 title: Ustawienia
 parent: Runner AnsibleForms
 nav_order: 2
-translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
+translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
 ---
 
 # Ustawienia runnera
@@ -66,6 +66,11 @@ Te zmienne są odczytywane tylko przy silniku `kubernetes`.
 | `RTE_RUNNER_IMAGE` | Własny obraz Runnera, którego binarka jest kopiowana do poda każdego zadania (domyślnie: obraz jego wersji) |
 | `RTE_IMAGE_PULL_SECRETS` | Sekrety pobierania obrazów podów zadań, oddzielone przecinkami |
 | `POD_NAME` | Własny pod Runnera, którego wolumeny czyta `RTE_JOB_MOUNTS`, ustawiany z downward API (domyślnie: nazwa hosta) |
+| `RTE_JOB_NODE_SELECTOR` | `nodeSelector` podów zadań, obiekt JSON z ciągami znaków (zobacz [Rozmieszczanie podów zadań](kubernetes.html#placing-the-jobs-pods)) |
+| `RTE_JOB_TOLERATIONS` | `tolerations` podów zadań, tablica JSON obiektów |
+| `RTE_JOB_AFFINITY` | `affinity` podów zadań, obiekt JSON; claim ReadWriteOnce z `RTE_JOB_MOUNTS` nadal przypina je do węzła Runnera |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | Klasa priorytetu podów zadań |
+| `RTE_JOB_RESOURCES` | `resources` kontenera zadania i jego kontenera init `agent`, obiekt JSON z `requests` i `limits` (domyślnie: brak, więc domyślne wartości daje LimitRange) |
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: AnsibleForms 运行器
 nav_order: 4
-translated_from: 1b0c73450919f2907aebd29931f750ce1ce71be7
+translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
 ---
 
 # Kubernetes 上的运行器
@@ -36,6 +36,8 @@ AnsibleForms chart 默认运行 Runner，作为服务器 pod 的运行器，也�
 | `containers.rte.podPerJob.enabled` | `true`（默认）运行 Runner，每个作业在自己的 pod 中；`false` 运行 Node 运行器 |
 | `containers.rte.podPerJob.image` | Runner 的镜像 `ghcr.io/ansibleforms/ansibleforms-rte-runner`，版本与应用相同 |
 | `containers.rte.podPerJob.mounts` | Runner 的卷在每个作业 pod 中的路径：`path`、`mountPath`、`readWrite`（`RTE_JOB_MOUNTS`） |
+| `containers.rte.podPerJob.nodeSelector`、`tolerations`、`affinity`、`priorityClassName` | 作业的 pod 在哪里运行，如 [放置作业的 pod](#placing-the-jobs-pods) 所述（`RTE_JOB_NODE_SELECTOR`、`RTE_JOB_TOLERATIONS`、`RTE_JOB_AFFINITY`、`RTE_JOB_PRIORITY_CLASS_NAME`） |
+| `containers.rte.podPerJob.resources` | 作业容器及其 init 容器 `agent` 的 requests 和 limits（`RTE_JOB_RESOURCES`） |
 | `containers.rte.image` | 作业的 pod 运行的镜像，即 Runner 的 `RTE_IMAGE` |
 
 完整安装，即应用及其 MySQL，会在服务器 pod 中、应用旁边运行 Runner，无需再做任何设置：
@@ -162,3 +164,52 @@ Runner 在第一个作业时读取一次自己的 pod（`POD_NAME`，否则为�
 Runner 的 `fsGroup` 会随卷一起传给作业的 pod，使其文件的读取方式与 Runner 相同。pod 只能挂载其自身 namespace 中的卷，因此使用 `RTE_JOB_MOUNTS` 时，作业的 pod 留在 Runner 的 namespace 中：`RTE_NAMESPACE` 指定了其他 namespace 的 Runner 不会启动。
 
 `ReadWriteOncePod` claim、emptyDir、hostPath 或带有 subPathExpr 的挂载无法共享，作业会失败并说明原因。
+
+---
+
+## 放置作业的 pod
+
+从 Runner 7.10.0 起，五个变量决定作业的 pod 放在哪里并设定其容器的大小，作用与 pod 自身的 `nodeSelector`、`tolerations`、 `affinity`、`priorityClassName` 和 `resources` 相同。优先级类是一个普通名称，其余变量以 JSON 形式保存其名称所指的 Kubernetes 字段，未设置时 pod 中不包含该字段：
+
+| 变量 | pod 的字段 |
+|---|---|
+| `RTE_JOB_NODE_SELECTOR` | `nodeSelector`，一个由字符串组成的 JSON 对象 |
+| `RTE_JOB_TOLERATIONS` | `tolerations`，一个由对象组成的 JSON 数组 |
+| `RTE_JOB_AFFINITY` | `affinity`，一个 JSON 对象 |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | `priorityClassName`，一个普通名称 |
+| `RTE_JOB_RESOURCES` | 作业容器及其 init 容器 `agent` 的 `resources`，一个由 `requests` 和 `limits` 组成的 JSON 对象 |
+
+```yaml
+env:
+  - name: RTE_JOB_NODE_SELECTOR
+    value: '{"workload":"jobs"}'
+  - name: RTE_JOB_TOLERATIONS
+    value: '[{"key":"workload","operator":"Equal","value":"jobs","effect":"NoSchedule"}]'
+  - name: RTE_JOB_RESOURCES
+    value: '{"requests":{"cpu":"250m","memory":"512Mi"},"limits":{"cpu":"2","memory":"2Gi"}}'
+```
+
+不是对应形状的 JSON 的值，或 `RTE_JOB_RESOURCES` 中不是合法数量的值（`2 GB`），会让 Runner 在启动时停止，并指出该变量。Kubernetes 拒绝的字段会使作业失败，并给出 API 的消息。`RTE_JOB_RESOURCES` 也会用于 init 容器 `agent`，这样其 ResourceQuota 要求 requests 或 limits 的 namespace 才会接受该 pod；没有它时，作业的容器不请求任何资源，由 namespace 的 LimitRange 为其提供默认值。
+
+`RTE_JOB_MOUNTS` 的 ReadWriteOnce claim 仍会把作业的 pod 固定到 Runner 所在的节点：该节点会被加入 `RTE_JOB_AFFINITY` 的每个必需节点条件中。这时 Runner 所在的节点必须满足 nodeSelector 和亲和性，且其 taint 必须被容忍：否则作业的 pod 会一直处于 Pending，每个作业在 10 分钟后以 `it did not start in 10m0s` 失败，后接调度器给出的原因（`Unschedulable: 0/3 nodes are available: …`）。该亲和性中的 pod 亲和性和首选节点条件保持不变。
+
+使用 Helm 时，相同的值位于 `containers.rte.podPerJob` 下，由 chart 写入这些变量。`nodeSelector` 的值是字符串：数字或布尔值要加引号，如 `zone: '01'`：
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      priorityClassName: ansible-jobs
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+`containers.server` 仍然决定 Runner 自己的 pod 放在哪里，而 `containers.rte.resources` 设定的是 Runner 容器的大小，而不是作业容器的大小。

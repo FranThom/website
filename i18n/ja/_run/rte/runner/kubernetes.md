@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: AnsibleForms ランナー
 nav_order: 4
-translated_from: 1b0c73450919f2907aebd29931f750ce1ce71be7
+translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
 ---
 
 # Kubernetes 上のランナー
@@ -36,6 +36,8 @@ AnsibleForms のチャートは既定で Runner を実行します。サーバ�
 | `containers.rte.podPerJob.enabled` | `true` （既定）は Runner を実行し、各ジョブを専用の Pod で動かします。 `false` は Node ランナー |
 | `containers.rte.podPerJob.image` | Runner のイメージ `ghcr.io/ansibleforms/ansibleforms-rte-runner` 。アプリのバージョン |
 | `containers.rte.podPerJob.mounts` | 各ジョブの Pod に渡す Runner のボリュームのパス： `path` 、 `mountPath` 、 `readWrite` （ `RTE_JOB_MOUNTS` ） |
+| `containers.rte.podPerJob.nodeSelector` 、 `tolerations` 、 `affinity` 、 `priorityClassName` | ジョブの Pod を動かす場所。 [ジョブの Pod の配置](#placing-the-jobs-pods) で説明します（ `RTE_JOB_NODE_SELECTOR` 、 `RTE_JOB_TOLERATIONS` 、 `RTE_JOB_AFFINITY` 、 `RTE_JOB_PRIORITY_CLASS_NAME` ） |
+| `containers.rte.podPerJob.resources` | ジョブのコンテナーとその init コンテナー `agent` のリクエストとリミット（ `RTE_JOB_RESOURCES` ） |
 | `containers.rte.image` | ジョブの Pod が動かすイメージ。Runner の `RTE_IMAGE` |
 
 フルインストール（アプリとその MySQL）では、サーバー Pod の中でアプリの隣に Runner が動きます。追加の設定は不要です。
@@ -162,3 +164,52 @@ Runner は最初のジョブで一度だけ、自分の Pod（ `POD_NAME` 、な
 Runner の `fsGroup` もジョブの Pod に渡るので、ファイルは Runner と同じように読めます。Pod は自分の名前空間のボリュームしかマウントできないため、 `RTE_JOB_MOUNTS` を使うとジョブの Pod は Runner の名前空間に留まります。 `RTE_NAMESPACE` で別の名前空間を指定した Runner は起動しません。
 
 `ReadWriteOncePod` のクレーム、emptyDir、hostPath、subPathExpr を使うマウントは共有できず、ジョブはその理由を示して失敗します。
+
+---
+
+## ジョブの Pod の配置
+
+Runner 7.10.0 から、5 つの変数でジョブの Pod を配置し、そのコンテナーのサイズを決めます。Pod 自身の `nodeSelector` 、 `tolerations` 、 `affinity` 、 `priorityClassName` 、 `resources` と同じ働きです。PriorityClass は単なる名前で、ほかの変数は名前が示す Kubernetes のフィールドを JSON で持ちます。どれも設定しなければ Pod から省かれます。
+
+| 変数 | Pod のフィールド |
+|---|---|
+| `RTE_JOB_NODE_SELECTOR` | `nodeSelector` 。文字列の JSON オブジェクト |
+| `RTE_JOB_TOLERATIONS` | `tolerations` 。オブジェクトの JSON 配列 |
+| `RTE_JOB_AFFINITY` | `affinity` 。JSON オブジェクト |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | `priorityClassName` 。名前そのもの |
+| `RTE_JOB_RESOURCES` | ジョブのコンテナーとその init コンテナー `agent` の `resources` 。 `requests` と `limits` の JSON オブジェクト |
+
+```yaml
+env:
+  - name: RTE_JOB_NODE_SELECTOR
+    value: '{"workload":"jobs"}'
+  - name: RTE_JOB_TOLERATIONS
+    value: '[{"key":"workload","operator":"Equal","value":"jobs","effect":"NoSchedule"}]'
+  - name: RTE_JOB_RESOURCES
+    value: '{"requests":{"cpu":"250m","memory":"512Mi"},"limits":{"cpu":"2","memory":"2Gi"}}'
+```
+
+値がその形の JSON でない場合、または `RTE_JOB_RESOURCES` の数量が正しい数量でない場合（`2 GB`）、Runner は起動時にその変数名を示して停止します。Kubernetes が拒否するフィールドがあると、ジョブは API のメッセージを示して失敗します。 `RTE_JOB_RESOURCES` は init コンテナー `agent` にも付くので、requests や limits を求める ResourceQuota のある名前空間でも Pod が受け入れられます。なければジョブのコンテナーは何も要求せず、名前空間の LimitRange が既定値を与えます。
+
+`RTE_JOB_MOUNTS` の ReadWriteOnce のクレームは、それでもジョブの Pod を Runner のノードに固定します。 `RTE_JOB_AFFINITY` の必須のノードアフィニティの各条件にそのノードが追加されます。このとき Runner のノードは nodeSelector とアフィニティに合い、その taint が許容されている必要があります。合わなければジョブの Pod は Pending のままになり、各ジョブは 10 分後に、`it did not start in 10m0s` とスケジューラーの理由（`Unschedulable: 0/3 nodes are available: …`）を示して失敗します。アフィニティの Pod アフィニティと優先（preferred）のノード条件はそのまま残ります。
+
+Helm では、同じ値を `containers.rte.podPerJob` の下に置き、チャートが変数を書き込みます。 `nodeSelector` の値は文字列です。数値や真偽値は `zone: '01'` のように引用符で囲みます。
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      priorityClassName: ansible-jobs
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+`containers.server` は引き続き Runner 自身の Pod を配置し、 `containers.rte.resources` はジョブではなく Runner のコンテナーのサイズを決めます。

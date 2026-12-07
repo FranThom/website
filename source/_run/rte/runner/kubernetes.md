@@ -35,6 +35,8 @@ The AnsibleForms chart runs the Runner by default, as the runner of the server p
 | `containers.rte.podPerJob.enabled` | `true` (the default) runs the Runner, each job in a pod of its own; `false` the Node runner |
 | `containers.rte.podPerJob.image` | The Runner's image, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, at the app's version |
 | `containers.rte.podPerJob.mounts` | Paths of the Runner's volumes in every job's pod: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
+| `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | Where the jobs' pods run, as [Placing the jobs' pods](#placing-the-jobs-pods) explains (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
+| `containers.rte.podPerJob.resources` | The requests and limits of the job's container and its `agent` init container (`RTE_JOB_RESOURCES`) |
 | `containers.rte.image` | The image the jobs' pods run, the Runner's `RTE_IMAGE` |
 
 A full install, the app with its MySQL, runs the Runner next to the app in the server pod, with nothing more to set:
@@ -161,3 +163,52 @@ The Runner reads its own pod (`POD_NAME`, else its host name) and the claims of 
 The Runner's `fsGroup` goes to the jobs' pods with them, so their files read as they do for the Runner. A pod mounts only volumes of its own namespace, so with `RTE_JOB_MOUNTS` the jobs' pods stay in the Runner's: a Runner whose `RTE_NAMESPACE` names another does not start.
 
 A `ReadWriteOncePod` claim, an emptyDir, a hostPath or a mount with a subPathExpr cannot be shared, and the job fails, saying why.
+
+---
+
+## Placing the jobs' pods
+
+From Runner 7.10.0 on, five variables place the jobs' pods and size their containers, as a pod's own `nodeSelector`, `tolerations`, `affinity`, `priorityClassName` and `resources` do. The priority class is a plain name, the others hold the Kubernetes field they name as JSON, and each is left out of the pod when it is not set:
+
+| Variable | The pod's field |
+|---|---|
+| `RTE_JOB_NODE_SELECTOR` | `nodeSelector`, a JSON object of strings |
+| `RTE_JOB_TOLERATIONS` | `tolerations`, a JSON array of objects |
+| `RTE_JOB_AFFINITY` | `affinity`, a JSON object |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | `priorityClassName`, a plain name |
+| `RTE_JOB_RESOURCES` | `resources` of the job's container and of its `agent` init container, a JSON object of `requests` and `limits` |
+
+```yaml
+env:
+  - name: RTE_JOB_NODE_SELECTOR
+    value: '{"workload":"jobs"}'
+  - name: RTE_JOB_TOLERATIONS
+    value: '[{"key":"workload","operator":"Equal","value":"jobs","effect":"NoSchedule"}]'
+  - name: RTE_JOB_RESOURCES
+    value: '{"requests":{"cpu":"250m","memory":"512Mi"},"limits":{"cpu":"2","memory":"2Gi"}}'
+```
+
+A value that is not JSON of its shape, or a quantity of `RTE_JOB_RESOURCES` that is not one (`2 GB`), stops the Runner at its start, naming the variable. A field Kubernetes refuses fails the job, with the API's message. `RTE_JOB_RESOURCES` goes on the `agent` init container too, so a namespace whose ResourceQuota requires requests or limits takes the pod; without it a job's containers ask for nothing, and a LimitRange of the namespace gives them its defaults.
+
+A ReadWriteOnce claim of `RTE_JOB_MOUNTS` still pins the jobs' pods to the Runner's node: the node is added to each required node term of `RTE_JOB_AFFINITY`. The Runner's node then has to match the node selector and the affinity, and its taints have to be tolerated: when it does not, the jobs' pods stay Pending, and each job fails after 10 minutes with `it did not start in 10m0s`, followed by the scheduler's reason (`Unschedulable: 0/3 nodes are available: …`). The affinity's pod affinities and preferred node terms are kept as they are.
+
+With Helm, the same values sit under `containers.rte.podPerJob`, and the chart writes the variables. A `nodeSelector` value is a string: quote a number or a boolean, as `zone: '01'`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      priorityClassName: ansible-jobs
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+`containers.server` still places the Runner's own pod, and `containers.rte.resources` sizes the Runner's container, not the jobs'.

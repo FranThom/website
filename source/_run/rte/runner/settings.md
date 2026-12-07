@@ -65,6 +65,11 @@ These are read on the `kubernetes` engine only.
 | `RTE_RUNNER_IMAGE` | The Runner's own image, its binary copied into each job's pod (default: the image of its version) |
 | `RTE_IMAGE_PULL_SECRETS` | The image pull secrets of the jobs' pods, separated by commas |
 | `POD_NAME` | The Runner's own pod, whose volumes `RTE_JOB_MOUNTS` reads, set from the downward API (default: its host name) |
+| `RTE_JOB_NODE_SELECTOR` | The jobs' pods' `nodeSelector`, a JSON object of strings (see [Placing the jobs' pods](kubernetes.html#placing-the-jobs-pods)) |
+| `RTE_JOB_TOLERATIONS` | The jobs' pods' `tolerations`, a JSON array of objects |
+| `RTE_JOB_AFFINITY` | The jobs' pods' `affinity`, a JSON object; a ReadWriteOnce claim of `RTE_JOB_MOUNTS` still pins them to the Runner's node |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | The jobs' pods' priority class |
+| `RTE_JOB_RESOURCES` | The `resources` of a job's container and of its `agent` init container, a JSON object of `requests` and `limits` (default: none, so a LimitRange gives its defaults) |
 
 ---
 

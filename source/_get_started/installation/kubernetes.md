@@ -171,6 +171,26 @@ containers:
 
 The path is on one of the volumes of the runner's container: the app's, at `/app/dist/persistent` and `/home/node/.ssh`, or a Secret or ConfigMap of `extraVolumes` mounted with `containers.rte.extraVolumeMounts`. A claim that is only `ReadWriteOnce` pins every job's pod to the node of the runner's pod; `ReadWriteMany` lets them run on any node.
 
+**Placing the jobs.** From Runner 7.10.0 on, `containers.rte.podPerJob` takes `nodeSelector`, `tolerations`, `affinity`, `priorityClassName` and `resources` for the jobs' pods, as `containers.server` takes them for the server pod, where `resources` sizes the app's container (the runner's is `containers.rte.resources`). The jobs' `resources` go on both of a job's containers, the job's container and its `agent` init container; without them they ask for nothing, and a LimitRange of the namespace gives them its defaults. A `nodeSelector` value is a string: quote a number or a boolean, as `zone: '01'`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+A `ReadWriteOnce` claim in `mounts` still pins the jobs to the runner's node, which then has to match these too (see [Placing the jobs' pods](../rte/runner/kubernetes.html#placing-the-jobs-pods)).
+
 **The Node runner.** `containers.rte.podPerJob.enabled: false` runs the [Node runner](../rte/run.html) from `containers.rte.image` itself, exactly as before: every job runs in its own container, on the app's volume, and the chart renders no ServiceAccount, Role or RoleBinding.
 
 **Upgrading from the Node runner.** A chart up to 7.8.0 ran the Node runner. The jobs now run in pods of their own instead of in the runner's container on the app's volume. A playbook that read files from that volume outside its repository, such as the SSH key at `/home/node/.ssh` or vars files under `/app/dist/persistent`, needs them in its repository or its image, as the form's credentials, or listed in `mounts`. To keep the Node runner, set `containers.rte.podPerJob.enabled: false` before you upgrade.
@@ -292,7 +312,7 @@ helm install runner1 ansibleforms/ansibleforms \
 
 Without a join token, the Runner asks to join and waits until an admin approves it under **Connections > Runners**. Once approved, it signs in with its own `RTE_TOKEN`, kept in the `<release>-keys` Secret: keep that Secret with the release. The [installer](installer.html#kubernetes) installs this runner mode too, when you choose the Runner role and Kubernetes.
 
-**A pod per job.** By default the pod runs the AnsibleForms runner (`containers.rte.podPerJob.image`), as the server pod does: each job runs in a pod of its own from `containers.rte.image`, and the Runner's own pod keeps only its spool and its cache of the jobs' files. The jobs mount no volume unless `containers.rte.podPerJob.mounts` lists one, and `containers.rte.podPerJob.enabled: false` runs the Node runner instead, every job in its pod. Coming from the Node runner, its playbooks' files need the same care as for [the server pod's runner](#4-choose-the-rte-image). See [The runner on Kubernetes](../rte/runner/kubernetes.html#with-helm) for the Role and the rest.
+**A pod per job.** By default the pod runs the AnsibleForms runner (`containers.rte.podPerJob.image`), as the server pod does: each job runs in a pod of its own from `containers.rte.image`, and the Runner's own pod keeps only its spool and its cache of the jobs' files. The jobs mount no volume unless `containers.rte.podPerJob.mounts` lists one, and are placed by `containers.rte.podPerJob`, not `containers.server` (see [Placing the jobs' pods](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` runs the Node runner instead, every job in its pod. Coming from the Node runner, its playbooks' files need the same care as for [the server pod's runner](#4-choose-the-rte-image). See [The runner on Kubernetes](../rte/runner/kubernetes.html#with-helm) for the Role and the rest.
 
 ---
 

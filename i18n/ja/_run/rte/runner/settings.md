@@ -3,7 +3,7 @@ layout: default
 title: 設定
 parent: AnsibleForms ランナー
 nav_order: 2
-translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
+translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
 ---
 
 # ランナーの設定
@@ -66,6 +66,11 @@ Runner とコントローラーの接続方法を決める設定です。常に�
 | `RTE_RUNNER_IMAGE` | Runner 自身のイメージ。そのバイナリを各ジョブの Pod にコピーします（既定：同じバージョンのイメージ） |
 | `RTE_IMAGE_PULL_SECRETS` | ジョブの Pod のイメージプルシークレット。カンマ区切り |
 | `POD_NAME` | Runner 自身の Pod。 `RTE_JOB_MOUNTS` がそのボリュームを読みます。downward API で設定します（既定：ホスト名） |
+| `RTE_JOB_NODE_SELECTOR` | ジョブの Pod の `nodeSelector` 。文字列の JSON オブジェクト（ [ジョブの Pod の配置](kubernetes.html#placing-the-jobs-pods) を参照） |
+| `RTE_JOB_TOLERATIONS` | ジョブの Pod の `tolerations` 。オブジェクトの JSON 配列 |
+| `RTE_JOB_AFFINITY` | ジョブの Pod の `affinity` 。JSON オブジェクト。 `RTE_JOB_MOUNTS` の ReadWriteOnce のクレームがあれば、それでも Runner のノードに固定されます |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | ジョブの Pod の PriorityClass |
+| `RTE_JOB_RESOURCES` | ジョブのコンテナーとその init コンテナー `agent` の `resources` 。 `requests` と `limits` の JSON オブジェクト（既定：なし。LimitRange が既定値を与えます） |
 
 ---
 

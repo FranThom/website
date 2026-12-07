@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Runner d'AnsibleForms
 nav_order: 4
-translated_from: 1b0c73450919f2907aebd29931f750ce1ce71be7
+translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
 ---
 
 # El runner a Kubernetes
@@ -36,6 +36,8 @@ El chart d'AnsibleForms executa el Runner per defecte, com a runner del pod del 
 | `containers.rte.podPerJob.enabled` | `true` (per defecte) executa el Runner, cada tasca en un pod propi; `false` el runner de Node |
 | `containers.rte.podPerJob.image` | La imatge del Runner, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, a la versió de l'aplicació |
 | `containers.rte.podPerJob.mounts` | Camins dels volums del Runner al pod de cada tasca: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
+| `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | On s'executen els pods de les tasques, com explica [Ubicar els pods de les tasques](#placing-the-jobs-pods) (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
+| `containers.rte.podPerJob.resources` | Els requests i limits del contenidor de la tasca i del seu init container `agent` (`RTE_JOB_RESOURCES`) |
 | `containers.rte.image` | La imatge que executen els pods de les tasques, l'`RTE_IMAGE` del Runner |
 
 Una instal·lació completa, l'aplicació amb el seu MySQL, executa el Runner al costat de l'aplicació al pod del servidor, sense res més per configurar:
@@ -162,3 +164,52 @@ El Runner llegeix el seu propi pod (`POD_NAME`, si no el seu nom d'amfitrió) i 
 L'`fsGroup` del Runner passa als pods de les tasques amb ells, perquè els seus fitxers es llegeixin com per al Runner. Un pod només munta volums del seu propi espai de noms, així que amb `RTE_JOB_MOUNTS` els pods de les tasques es queden al del Runner: un Runner el `RTE_NAMESPACE` del qual en nomena un altre no arrenca.
 
 Un claim `ReadWriteOncePod`, un emptyDir, un hostPath o un muntatge amb un subPathExpr no es poden compartir, i la tasca falla, dient per què.
+
+---
+
+## Ubicar els pods de les tasques
+
+A partir del Runner 7.10.0, cinc variables ubiquen els pods de les tasques i en dimensionen els contenidors, com ho fan els propis `nodeSelector`, `tolerations`, `affinity`, `priorityClassName` i `resources` d'un pod. La priority class és un nom simple, les altres contenen el camp de Kubernetes que nomenen, en JSON, i cadascuna es deixa fora del pod quan no està definida:
+
+| Variable | El camp del pod |
+|---|---|
+| `RTE_JOB_NODE_SELECTOR` | `nodeSelector`, un objecte JSON de cadenes |
+| `RTE_JOB_TOLERATIONS` | `tolerations`, un array JSON d'objectes |
+| `RTE_JOB_AFFINITY` | `affinity`, un objecte JSON |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | `priorityClassName`, un nom simple |
+| `RTE_JOB_RESOURCES` | `resources` del contenidor de la tasca i del seu init container `agent`, un objecte JSON de `requests` i `limits` |
+
+```yaml
+env:
+  - name: RTE_JOB_NODE_SELECTOR
+    value: '{"workload":"jobs"}'
+  - name: RTE_JOB_TOLERATIONS
+    value: '[{"key":"workload","operator":"Equal","value":"jobs","effect":"NoSchedule"}]'
+  - name: RTE_JOB_RESOURCES
+    value: '{"requests":{"cpu":"250m","memory":"512Mi"},"limits":{"cpu":"2","memory":"2Gi"}}'
+```
+
+Un valor que no és JSON de la seva forma, o una quantitat de `RTE_JOB_RESOURCES` que no ho és (`2 GB`), atura el Runner en arrencar, i en nomena la variable. Un camp que Kubernetes rebutja fa fallar la tasca, amb el missatge de l'API. `RTE_JOB_RESOURCES` va també a l'init container `agent`, perquè un espai de noms el ResourceQuota del qual exigeixi requests o limits accepti el pod; sense ella els contenidors d'una tasca no demanen res, i un LimitRange de l'espai de noms els dona els seus valors per defecte.
+
+Un claim ReadWriteOnce de `RTE_JOB_MOUNTS` encara fixa els pods de les tasques al node del Runner: el node s'afegeix a cada terme de node obligatori de `RTE_JOB_AFFINITY`. Llavors el node del Runner ha de complir el node selector i l'affinity, i els seus taints han d'estar tolerats: si no, els pods de les tasques es queden en Pending, i cada tasca falla al cap de 10 minuts amb `it did not start in 10m0s`, seguit del motiu del planificador (`Unschedulable: 0/3 nodes are available: …`). Les pod affinities i els termes de node preferits de l'affinity es conserven tal com són.
+
+Amb Helm, els mateixos valors van sota `containers.rte.podPerJob`, i el chart escriu les variables. Un valor de `nodeSelector` és una cadena: posa un nombre o un booleà entre cometes, com `zone: '01'`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      priorityClassName: ansible-jobs
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+`containers.server` continua ubicant el pod del Runner mateix, i `containers.rte.resources` dimensiona el contenidor del Runner, no els de les tasques.

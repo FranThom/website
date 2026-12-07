@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: インストール
 nav_order: 6
-translated_from: c0996250857b16c9291a1420b11b3e8afbe22584
+translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
 ---
 
 # Kubernetes
@@ -172,6 +172,26 @@ containers:
 
 パスはランナーのコンテナーのボリュームのいずれかにあります。 `/app/dist/persistent` と `/home/node/.ssh` にあるアプリのボリューム、または `containers.rte.extraVolumeMounts` でマウントした `extraVolumes` の Secret や ConfigMap です。 `ReadWriteOnce` だけのクレームでは、すべてのジョブの Pod が ランナーの Pod と同じノードに固定されます。 `ReadWriteMany` なら、どのノードでも実行できます。
 
+**ジョブの配置。** Runner 7.10.0 から、 `containers.rte.podPerJob` はジョブの Pod 用に `nodeSelector` 、 `tolerations` 、 `affinity` 、 `priorityClassName` 、 `resources` を受け付けます。 `containers.server` がサーバー Pod 用にこれらを受け付けるのと同じで、そこでの `resources` はアプリのコンテナーのサイズを決めます（ランナーのものは `containers.rte.resources` ）。ジョブの `resources` はジョブの 2 つのコンテナー、ジョブのコンテナーとその init コンテナー `agent` の両方に付きます。なければ何も要求せず、名前空間の LimitRange が既定値を与えます。 `nodeSelector` の値は文字列です。数値や真偽値は `zone: '01'` のように引用符で囲みます。
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+`mounts` の `ReadWriteOnce` のクレームは、それでもジョブをランナーのノードに固定し、そのノードはこれらにも合う必要があります（ [ジョブの Pod の配置](../rte/runner/kubernetes.html#placing-the-jobs-pods) を参照）。
+
 **Node ランナー。** `containers.rte.podPerJob.enabled: false` にすると、 `containers.rte.image` 自体から [Node ランナー](../rte/run.html) をこれまでとまったく同じく実行します。各ジョブはそのランナー自身のコンテナーでアプリのボリューム上で実行され、チャートは ServiceAccount、Role、RoleBinding をレンダリングしません。
 
 **Node ランナーからのアップグレード。** 7.8.0 までのチャートは Node ランナーを実行していました。ジョブはランナーのコンテナーでアプリのボリューム上で実行される代わりに、専用の Pod で実行されるようになりました。リポジトリの外にあるそのボリュームのファイル（ `/home/node/.ssh` の SSH 鍵や `/app/dist/persistent` の下の vars ファイルなど）を読んでいたプレイブックは、それらをリポジトリやイメージに入れるか、フォームの認証情報にするか、 `mounts` に指定する必要があります。Node ランナーを使い続けるには、アップグレードの前に `containers.rte.podPerJob.enabled: false` を設定してください。
@@ -293,7 +313,7 @@ helm install runner1 ansibleforms/ansibleforms \
 
 参加トークンがない場合、ランナーは参加を求め、管理者が **接続 > ランナー** で承認するまで待ちます。承認されると、`<release>-keys` Secret に保存された自分の `RTE_TOKEN` でサインインします。この Secret はリリースと一緒に保持してください。ランナーの役割と Kubernetes を選んだ場合、 [インストーラー](installer.html#kubernetes) もこのランナーモードをインストールします。
 
-**ジョブごとの Pod。** 既定では、サーバー Pod と同じく、Pod は AnsibleForms ランナー（ `containers.rte.podPerJob.image` ）を実行します。各ジョブは `containers.rte.image` から専用の Pod で実行され、Runner 自身の Pod に残るのはスプールとジョブのファイルのキャッシュだけです。ジョブは `containers.rte.podPerJob.mounts` に指定がない限りボリュームをマウントせず、 `containers.rte.podPerJob.enabled: false` にすると代わりに Node ランナーを実行し、各ジョブをその Pod で実行します。Node ランナーから移行する場合、プレイブックのファイルには [サーバー Pod のランナー](#4-choose-the-rte-image) と同じ注意が必要です。Role などの詳細は [Kubernetes 上のランナー](../rte/runner/kubernetes.html#with-helm) を参照してください。
+**ジョブごとの Pod。** 既定では、サーバー Pod と同じく、Pod は AnsibleForms ランナー（ `containers.rte.podPerJob.image` ）を実行します。各ジョブは `containers.rte.image` から専用の Pod で実行され、Runner 自身の Pod に残るのはスプールとジョブのファイルのキャッシュだけです。ジョブは `containers.rte.podPerJob.mounts` に指定がない限りボリュームをマウントせず、 `containers.server` ではなく `containers.rte.podPerJob` で配置されます（ [ジョブの Pod の配置](../rte/runner/kubernetes.html#placing-the-jobs-pods) を参照）。 `containers.rte.podPerJob.enabled: false` にすると代わりに Node ランナーを実行し、各ジョブをその Pod で実行します。Node ランナーから移行する場合、プレイブックのファイルには [サーバー Pod のランナー](#4-choose-the-rte-image) と同じ注意が必要です。Role などの詳細は [Kubernetes 上のランナー](../rte/runner/kubernetes.html#with-helm) を参照してください。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Einstellungen
 parent: AnsibleForms-Runner
 nav_order: 2
-translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
+translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
 ---
 
 # Die Einstellungen des Runners
@@ -66,6 +66,11 @@ Diese werden nur bei der Engine `kubernetes` gelesen.
 | `RTE_RUNNER_IMAGE` | Das eigene Image des Runners, dessen Binärdatei in den Pod jedes Jobs kopiert wird (Standard: das Image seiner Version) |
 | `RTE_IMAGE_PULL_SECRETS` | Die Image-Pull-Secrets der Pods der Jobs, durch Kommas getrennt |
 | `POD_NAME` | Der eigene Pod des Runners, dessen Volumes `RTE_JOB_MOUNTS` liest, gesetzt über die Downward-API (Standard: sein Hostname) |
+| `RTE_JOB_NODE_SELECTOR` | Der `nodeSelector` der Pods der Jobs, ein JSON-Objekt aus Strings (siehe [Die Pods der Jobs platzieren](kubernetes.html#placing-the-jobs-pods)) |
+| `RTE_JOB_TOLERATIONS` | Die `tolerations` der Pods der Jobs, ein JSON-Array von Objekten |
+| `RTE_JOB_AFFINITY` | Die `affinity` der Pods der Jobs, ein JSON-Objekt; ein Claim ReadWriteOnce von `RTE_JOB_MOUNTS` bindet sie weiterhin an den Node des Runners |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | Die Priority Class der Pods der Jobs |
+| `RTE_JOB_RESOURCES` | Die `resources` des Containers eines Jobs und seines Init-Containers `agent`, ein JSON-Objekt aus `requests` und `limits` (Standard: keine, sodass ein LimitRange seine Standardwerte vorgibt) |
 
 ---
 

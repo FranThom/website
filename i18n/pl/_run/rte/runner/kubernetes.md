@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Runner AnsibleForms
 nav_order: 4
-translated_from: 1b0c73450919f2907aebd29931f750ce1ce71be7
+translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
 ---
 
 # Runner na Kubernetesie
@@ -36,6 +36,8 @@ Chart AnsibleForms domyślnie uruchamia Runnera, jako runner poda serwera i w sw
 | `containers.rte.podPerJob.enabled` | `true` (domyślnie) uruchamia Runnera, każde zadanie we własnym podzie; `false` runner Node |
 | `containers.rte.podPerJob.image` | Obraz Runnera, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, w wersji aplikacji |
 | `containers.rte.podPerJob.mounts` | Ścieżki wolumenów Runnera w podzie każdego zadania: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
+| `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | Gdzie działają pody zadań, jak wyjaśnia [Rozmieszczanie podów zadań](#placing-the-jobs-pods) (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
+| `containers.rte.podPerJob.resources` | Requests i limits kontenera zadania i jego kontenera init `agent` (`RTE_JOB_RESOURCES`) |
 | `containers.rte.image` | Obraz, który uruchamiają pody zadań, `RTE_IMAGE` Runnera |
 
 Pełna instalacja, aplikacja z jej MySQL, uruchamia Runnera obok aplikacji w podzie serwera, bez dodatkowych ustawień:
@@ -162,3 +164,52 @@ Runner czyta swój pod (`POD_NAME`, w przeciwnym razie nazwę hosta) i claimy sw
 `fsGroup` Runnera trafia razem z nimi do podów zadań, więc ich pliki czytają się tak jak dla Runnera. Pod montuje tylko wolumeny swojej przestrzeni nazw, więc z `RTE_JOB_MOUNTS` pody zadań zostają w przestrzeni Runnera: Runner, którego `RTE_NAMESPACE` wskazuje inną, nie startuje.
 
 Claimu `ReadWriteOncePod`, emptyDir, hostPath ani montowania z subPathExpr nie można współdzielić, a zadanie kończy się błędem i mówi dlaczego.
+
+---
+
+## Rozmieszczanie podów zadań
+
+Od Runnera 7.10.0 pięć zmiennych rozmieszcza pody zadań i określa rozmiar ich kontenerów, tak jak robią to własne `nodeSelector`, `tolerations`, `affinity`, `priorityClassName` i `resources` poda. Klasa priorytetu to zwykła nazwa, pozostałe zawierają pole Kubernetesa, które nazywają, jako JSON, i każda jest pomijana w podzie, gdy nie jest ustawiona:
+
+| Zmienna | Pole poda |
+|---|---|
+| `RTE_JOB_NODE_SELECTOR` | `nodeSelector`, obiekt JSON z ciągami znaków |
+| `RTE_JOB_TOLERATIONS` | `tolerations`, tablica JSON obiektów |
+| `RTE_JOB_AFFINITY` | `affinity`, obiekt JSON |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | `priorityClassName`, zwykła nazwa |
+| `RTE_JOB_RESOURCES` | `resources` kontenera zadania i jego kontenera init `agent`, obiekt JSON z `requests` i `limits` |
+
+```yaml
+env:
+  - name: RTE_JOB_NODE_SELECTOR
+    value: '{"workload":"jobs"}'
+  - name: RTE_JOB_TOLERATIONS
+    value: '[{"key":"workload","operator":"Equal","value":"jobs","effect":"NoSchedule"}]'
+  - name: RTE_JOB_RESOURCES
+    value: '{"requests":{"cpu":"250m","memory":"512Mi"},"limits":{"cpu":"2","memory":"2Gi"}}'
+```
+
+Wartość, która nie jest JSON-em o odpowiednim kształcie, lub ilość w `RTE_JOB_RESOURCES`, która nie jest poprawną ilością (`2 GB`), zatrzymuje Runnera przy starcie, z nazwą zmiennej. Pole, które Kubernetes odrzuca, kończy zadanie błędem, z komunikatem API. `RTE_JOB_RESOURCES` trafia też do kontenera init `agent`, by przestrzeń nazw, której ResourceQuota wymaga requests lub limits, przyjęła poda; bez niej kontenery zadania o nic nie proszą, a domyślne wartości daje im LimitRange przestrzeni nazw.
+
+Claim ReadWriteOnce z `RTE_JOB_MOUNTS` nadal przypina pody zadań do węzła Runnera: węzeł jest dodawany do każdego wymaganego warunku węzła w `RTE_JOB_AFFINITY`. Węzeł Runnera musi wtedy spełniać node selector i affinity, a jego taints muszą być tolerowane: w przeciwnym razie pody zadań pozostają w stanie Pending, a każde zadanie kończy się błędem po 10 minutach z `it did not start in 10m0s`, a po nim z powodem podanym przez scheduler (`Unschedulable: 0/3 nodes are available: …`). Pod affinities i preferowane warunki węzła tej affinity pozostają bez zmian.
+
+Z Helmem te same wartości znajdują się pod `containers.rte.podPerJob`, a chart zapisuje zmienne. Wartość `nodeSelector` to ciąg znaków: liczbę lub wartość logiczną ujmij w cudzysłów, jak `zone: '01'`:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      nodeSelector:
+        workload: jobs
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: jobs
+          effect: NoSchedule
+      priorityClassName: ansible-jobs
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { cpu: '2', memory: 2Gi }
+```
+
+`containers.server` nadal rozmieszcza własny pod Runnera, a `containers.rte.resources` określa rozmiar kontenera Runnera, nie zadań.

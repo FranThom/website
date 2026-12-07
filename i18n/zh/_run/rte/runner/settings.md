@@ -3,7 +3,7 @@ layout: default
 title: 设置
 parent: AnsibleForms 运行器
 nav_order: 2
-translated_from: 0aa3db6b02720ff2d485fd1e05ab2866754ba26c
+translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
 ---
 
 # 运行器的设置
@@ -66,6 +66,11 @@ Runner 读取的每个环境变量及其默认值
 | `RTE_RUNNER_IMAGE` | Runner 自己的镜像，其二进制文件会复制到每个作业的 pod 中（默认：其版本的镜像） |
 | `RTE_IMAGE_PULL_SECRETS` | 作业的 pod 的镜像拉取 secret，以逗号分隔 |
 | `POD_NAME` | Runner 自己的 pod，`RTE_JOB_MOUNTS` 读取它的卷，通过 downward API 设置（默认：其主机名） |
+| `RTE_JOB_NODE_SELECTOR` | 作业的 pod 的 `nodeSelector`，一个由字符串组成的 JSON 对象（参见 [放置作业的 pod](kubernetes.html#placing-the-jobs-pods)） |
+| `RTE_JOB_TOLERATIONS` | 作业的 pod 的 `tolerations`，一个由对象组成的 JSON 数组 |
+| `RTE_JOB_AFFINITY` | 作业的 pod 的 `affinity`，一个 JSON 对象；`RTE_JOB_MOUNTS` 的 ReadWriteOnce claim 仍会把它们固定到 Runner 所在的节点 |
+| `RTE_JOB_PRIORITY_CLASS_NAME` | 作业的 pod 的优先级类（priority class） |
+| `RTE_JOB_RESOURCES` | 作业容器及其 init 容器 `agent` 的 `resources`，一个包含 `requests` 和 `limits` 的 JSON 对象（默认：无，因此由 LimitRange 提供其默认值） |
 
 ---
 
