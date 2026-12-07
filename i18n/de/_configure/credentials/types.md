@@ -3,7 +3,7 @@ layout: default
 title: Typen von Anmeldedaten
 parent: Anmeldedaten
 nav_order: 1
-translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
+translated_from: 67d992c5000a6b45e49070a0892e14c9f93f6ae2
 ---
 
 # Typen von Anmeldedaten
@@ -38,8 +38,8 @@ Der Typ sagt, wofür Anmeldedaten sind. Er bestimmt, welche Felder der Dialog ab
 | Semaphore, Rundeck | Das API-Token und die Adresse dieses Produkts | Ein Runner dieses Typs |
 | Jenkins | Ein Benutzer, sein API-Token und die Adresse eines Jenkins | Ein Jenkins-Runner |
 | HashiCorp Vault | Das Token und die Adresse, mit denen sich ein Vault-Store anmeldet | Ein [HashiCorp Vault](../secret-stores/hashicorp-vault.html)-Secret-Store |
-| Container-Registry | Ein Benutzer und sein Passwort oder Token, ohne Adresse: Die Registry hält sie. Ab 7.9.0 | Eine [Registry](../registries.html), in die ein Builder die Laufzeitumgebungen pusht und aus der ein Runner sie lädt |
-| Signaturschlüssel | Ein privater cosign-Schlüssel und sein Passwort. Ab 7.9.0 | Das `sign` einer Laufzeitumgebung, mit dem ein [Builder](../rte/builder.html) sein Image signiert |
+| Container-Registry | Ein Benutzer und sein Passwort oder Token, ohne Adresse: Die Registry hält sie. Ab 7.9.0 | Eine [Registry](../registries.html), in die ein Builder die Ausführungsumgebungen pusht und aus der ein Runner sie lädt |
+| Signaturschlüssel | Ein privater cosign-Schlüssel und sein Passwort. Ab 7.9.0 | Das `sign` einer Ausführungsumgebung, mit dem ein [Builder](../rte/builder.html) sein Image signiert |
 
 Datenbank-Anmeldedaten können vom Typ MySQL, MSSQL, PostgreSQL, Oracle oder MongoDB sein. Ab 7.5.0 wählt sie eine Datenbank unter [Verbindungen > Datenbanken](../databases.html), und das Upgrade auf 7.5.0 legt für jeden Eintrag eine Datenbank mit demselben Namen an.
 
@@ -100,6 +100,6 @@ Sie melden sich mit dem einen oder dem anderen an, nie mit beidem: Beim Speicher
 
 Nennt ein Formular die Anmeldedaten in `ansibleCredentials`, schreibt der Runner den Schlüssel im Container, in dem das Playbook läuft, in eine private temporäre Datei (in einem eigenen Ordner, nur für ihren Benutzer lesbar) und übergibt sie dem Playbook als `ansible_ssh_private_key_file`. Ein Schlüssel mit Passphrase wird in einen nur für diesen Job gestarteten `ssh-agent` geladen, und die Datei wird entfernt, sobald er geladen ist. Datei und Agent verschwinden, wenn der Job endet, auch fehlgeschlagene oder abgebrochene, sodass kein Schlüssel zurückbleibt.
 
-Die [RTE-Images](../rte/images.html) haben `ssh-agent` und `ssh-add`; ein eigenes Image ohne sie lässt einen Job, dessen Schlüssel eine Passphrase hat, mit einer entsprechenden Meldung scheitern, die genau das nennt.
+Die [EE-Images](../rte/images.html) haben `ssh-agent` und `ssh-add`; ein eigenes Image ohne sie lässt einen Job, dessen Schlüssel eine Passphrase hat, mit einer entsprechenden Meldung scheitern, die genau das nennt.
 
 Die `credentials` eines Formulars, die SSH-Anmeldedaten nennen, übergeben dem Playbook den Schlüssel als `private_key` und seine Passphrase als `private_key_passphrase`. Im [Config-Seed](../seed/) ist der Schlüssel das `client_key` der Anmeldedaten und seine Passphrase `key_passphrase`.

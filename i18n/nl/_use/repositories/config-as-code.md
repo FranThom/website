@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
+translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
 ---
 
 # Configuratie in git
@@ -29,7 +29,7 @@ De stap **Gebruik** van een repository, in de wizard en op het tabblad **Gebruik
 
 | Kopje | Gebruikstypen (vlag) |
 |---|---|
-| **Ontwerper** | **Categorieën** (`use_for_categories`), **Constanten** (`use_for_constants`), **Formulieren** (`use_for_forms`), **Inventarissen** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Runtime-omgevingen** (`use_for_rte`, vanaf 7.9.0) |
+| **Ontwerper** | **Categorieën** (`use_for_categories`), **Constanten** (`use_for_constants`), **Formulieren** (`use_for_forms`), **Inventarissen** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Uitvoeringsomgevingen** (`use_for_rte`, vanaf 7.9.0) |
 | **Jobs** | **Planners** (`use_for_schedules`) |
 | **Systeem** | **Algemeen** (`use_for_general`) |
 | **Uiterlijk** | **Standaardwaarden** (`use_for_defaults`), **Logo** (`use_for_logo`), **Pictogram** (`use_for_icon`), **Naam** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Aankondigingen** (`use_for_announcements`) |
@@ -357,7 +357,7 @@ controller_registries:
     tls_verify: false
 ```
 
-De `url` van een registry is haar host, met haar poort en pad als die er zijn. Haar `credential` blijft weg voor een publieke registry, en `tls_verify` staat aan tenzij anders gezegd. Een item dat nog door een runtime-omgeving wordt genoemd (`registry: { name: ghcr }`) kan niet worden verwijderd.
+De `url` van een registry is haar host, met haar poort en pad als die er zijn. Haar `credential` blijft weg voor een publieke registry, en `tls_verify` staat aan tenzij anders gezegd. Een item dat nog door een uitvoeringsomgeving wordt genoemd (`registry: { name: ghcr }`) kan niet worden verwijderd.
 
 ### Runners
 

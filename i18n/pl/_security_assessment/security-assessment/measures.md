@@ -2,7 +2,7 @@
 layout: default
 title: Zabezpieczenia
 nav_order: 2
-translated_from: a28dbf3ca29fc59f1696f4ad800757b53fbad7aa
+translated_from: 17b01c4577531c2fff245901f9d1d96cdbd3e40e
 ---
 
 # Zabezpieczenia
@@ -30,7 +30,7 @@ Elementy i to, co każdy z nich przechowuje:
 |---|---|---|
 | Aplikacja | Interfejs webowy, REST API, harmonogram | Żadnych własnych danych: wszystko jest w bazie danych |
 | MySQL lub MariaDB | Baza danych aplikacji | Użytkowników, grupy, poświadczenia (zaszyfrowane), zadania z ich extravars i wynikiem, dziennik audytu |
-| Runner AnsibleForms | Uruchamia każdy playbook w osobnym kontenerze, z obrazu środowiska uruchomieniowego | Pliki uruchamianych zadań, sekrety zadania tylko w czasie jego działania oraz dostęp do gniazda lub API silnika kontenerów |
+| Runner AnsibleForms | Uruchamia każdy playbook w osobnym kontenerze, z obrazu środowiska wykonawczego | Pliki uruchamianych zadań, sekrety zadania tylko w czasie jego działania oraz dostęp do gniazda lub API silnika kontenerów |
 | Folder trwały | Konfiguracja, formularze, playbooki i przesłane pliki | Pliki używane przez formularze i playbooki |
 
 Pełny obraz znajdziesz w [Jak to działa](../how-it-works.html), a opis runnera w [Granica bezpieczeństwa](../rte/runner/#the-security-boundary).

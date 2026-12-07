@@ -3,7 +3,7 @@ layout: default
 title: Upgraden naar v7
 parent: Upgraden
 nav_order: 0.5
-translated_from: 4a686c96219fa0f0144b17898d87f48438fb466f
+translated_from: b9bc64e051d3a3a4214da817aa15269ee166932d
 ---
 
 # Upgraden naar v7
@@ -85,7 +85,7 @@ Versie 7 verandert hoe playbooks draaien en maakt verschillende standaardwaarden
 
 ### Playbooks draaien op een runner
 
-Versie 7 draait `ansible-playbook` niet meer in de AnsibleForms-container, en de app-image bevat geen ansible of python meer. De job van een playbookformulier gaat naar een [runner](runners.html) van het type AnsibleForms, die hem draait in een runtime-omgeving, een image met python, ansible-core en de collections (zie [Hoe een job draait](run/)). Hoe je AnsibleForms installeert, bepaalt welke runner naast de app draait:
+Versie 7 draait `ansible-playbook` niet meer in de AnsibleForms-container, en de app-image bevat geen ansible of python meer. De job van een playbookformulier gaat naar een [runner](runners.html) van het type AnsibleForms, die hem draait in een uitvoeringsomgeving, een image met python, ansible-core en de collections (zie [Hoe een job draait](run/)). Hoe je AnsibleForms installeert, bepaalt welke runner naast de app draait:
 
 | Hoe je AnsibleForms draait | Zijn runner |
 |---|---|
@@ -101,7 +101,7 @@ Sinds 7.3.0 belt de app de runner aan en houdt één WebSocket open (zie [Modi](
 | `RTE_MODE` | `inbound`: de app belt de runner aan. Een runner in een ander netwerk gebruikt `outbound` (zie [Modi](rte/modes.html)). |
 | `RTE_TOKEN` | Een token van minstens 16 tekens. De app meldt zich daarmee aan bij de socket van de runner, en de runner weigert te starten zonder token. |
 | `RTE_FILES` | `local` als de runner dezelfde persistente map koppelt als de app, zoals wanneer hij ernaast draait, zodat hij de playbooks en de repositories vindt. |
-| `AF_ROLE` | Alleen de Node-runner: `rte`. De images van de runtime-omgeving zetten dit al. |
+| `AF_ROLE` | Alleen de Node-runner: `rte`. De images van de uitvoeringsomgeving zetten dit al. |
 
 Geef de jobs daarna wat de app-container van 6.5 voor ansible koppelde: `ansible.cfg` op `/etc/ansible/ansible.cfg`, je rollen op `/etc/ansible/roles`, je collections op `/etc/ansible/collections` en de ssh-map op `/home/node/.ssh`:
 
@@ -133,9 +133,9 @@ De seed leest `RTE_TOKEN` uit de omgeving van de app. Zie [Runners](runners.html
 > **Hetzelfde contract voor de app en de runner** De app lost de referenties van een job op en geeft ze aan de runner, verzegeld voor die runner, en beide moeten hetzelfde contract spreken: 3 sinds 7.3.0, in de socketmodi. Een runner met een ander contract wordt geweigerd: houd de runner op de release van de app, en upgrade beide samen. Een runner van een oudere 7-release blijft werken zolang het contract hetzelfde blijft (zie [Het contract](rte/images.html#the-contract)).
 
 
-### Wat de RTE-image bevat
+### Wat de EE-image bevat
 
-De images van de runtime-omgeving komen in drie lagen, elk gebouwd op de vorige: de Runner draait elke job in een ervan (`RTE_IMAGE`), en de Node-runner draait er zelf in een. Kies de laag die bij je playbooks past:
+De images van de uitvoeringsomgeving komen in drie lagen, elk gebouwd op de vorige: de Runner draait elke job in een ervan (`RTE_IMAGE`), en de Node-runner draait er zelf in een. Kies de laag die bij je playbooks past:
 
 | Image | Inhoud |
 |---|---|
@@ -146,7 +146,7 @@ De images van de runtime-omgeving komen in drie lagen, elk gebouwd op de vorige:
 De overstap van 6.5 (ansible 12 met ansible-core 2.19) verandert voor je playbooks ook het volgende:
 
 - **ansible-core 2.21:** lees de [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) voor 2.20 en 2.21.
-- **Python 3.14:** de images van de runtime-omgeving draaien python 3.14.
+- **Python 3.14:** de images van de uitvoeringsomgeving draaien python 3.14.
 - **Geen `boto` meer:** de oude bibliotheek `boto` 2 is weg. De collection `amazon.aws` gebruikt `boto3`, dat erin zit.
 
 Twee omgevingsvariabelen horen nu bij de runner en worden niet meer door de app gelezen, dus stel ze in op de runner:
@@ -159,11 +159,11 @@ Twee omgevingsvariabelen horen nu bij de runner en worden niet meer door de app 
 
 ### De containers draaien als uid 1000
 
-De app-image en de RTE-images draaien als de gebruiker `node` (uid 1000) in plaats van root, en hun homemap is `/home/node`:
+De app-image en de EE-images draaien als de gebruiker `node` (uid 1000) in plaats van root, en hun homemap is `/home/node`:
 
 - **Maak uid 1000 eenmalig eigenaar van de volumes.** Voor de persistente en ssh-volumes voer je `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v` uit; voor een map op de host `sudo chown -R 1000:1000 <folder>`. Op Kubernetes zet je `fsGroup: 1000`.
 - **Koppel de ssh-map op `/home/node/.ssh`**, niet op `/root/.ssh`. Als je [`HOME_PATH`](customization/paths.html#env_HOME_PATH) op `/root` hebt gezet, verwijder het dan of zet het op `/home/node`.
-- **Je eigen RTE-image**, gebouwd op een RTE-laag, schakelt voor de installaties over naar `USER root` en aan het eind terug naar `USER node`.
+- **Je eigen EE-image**, gebouwd op een RTE-laag, schakelt voor de installaties over naar `USER root` en aan het eind terug naar `USER node`.
 
 
 ### Startvalidatie staat aan

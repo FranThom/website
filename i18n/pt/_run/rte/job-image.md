@@ -3,7 +3,7 @@ layout: default
 title: Uma imagem por tarefa
 parent: Ambientes de execução
 nav_order: 5
-translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # Uma imagem por tarefa
@@ -29,7 +29,7 @@ Uma tarefa corre na imagem que `RTE_IMAGE` indica, `ghcr.io/ansibleforms/ansible
 
 ## Que imagem
 
-A partir da 7.9.0 uma tarefa pode correr noutra imagem, que o controlador envia com a tarefa e o runner obtém antes de a iniciar. A imagem é a que o seu formulário indica com `executionEnvironment`, senão a **Imagem predefinida** do runner na [sua página](../runners/runner-page.html#the-settings-tab), senão `RTE_IMAGE`. O controlador só oferece as suas imagens permitidas: um formulário indica `rte-full`, `rte-core` ou um ambiente de execução do Designer com uma compilação bem-sucedida (consulte [O seu ambiente de execução](../forms/ansible.html#its-runtime-environment)).
+A partir da 7.9.0 uma tarefa pode correr noutra imagem, que o controlador envia com a tarefa e o runner obtém antes de a iniciar. A imagem é a que o seu formulário indica com `executionEnvironment`, senão a **Imagem predefinida** do runner na [sua página](../runners/runner-page.html#the-settings-tab), senão `RTE_IMAGE`. O controlador só oferece as suas imagens permitidas: um formulário indica `rte-full`, `rte-core` ou um ambiente de execução do Designer com uma compilação bem-sucedida (consulte [O seu ambiente de execução](../forms/ansible.html#its-execution-environment)).
 
 Um runner Node corre cada tarefa na sua própria imagem, por isso uma tarefa que indica uma imagem falha nele, e diz porquê.
 

@@ -3,7 +3,7 @@ layout: default
 title: "Configuració d'un runner"
 parent: Runners
 nav_order: 3
-translated_from: 75712fa0b088e7661ffd9e8e74c9780e269888bd
+translated_from: ad871a50242485eae263cd826f1795ea67641e61
 ---
 
 # Configuració d'un runner
@@ -57,7 +57,7 @@ La pestanya Configuració gestiona un runner d'AnsibleForms des del controlador,
 
 Un runner de Node en mode base de dades (obsolet) no té sòcol: llegeix aquests ajustos de les seves pròpies variables, i la pestanya ho indica.
 
-**Imatge per defecte.** Des de la 7.9.0 un [Runner](../rte/runner/) connectat, que executa cada tasca en un contenidor propi, té una **Imatge per defecte** en aquesta pestanya: la imatge en què s'executen les seves tasques quan el seu formulari no n'indica cap. Ofereix `rte-full`, `rte-core` i els entorns d'execució del Dissenyador amb una compilació correcta. Deixada a **La seva pròpia imatge (RTE_IMAGE)**, les tasques s'executen a l'`RTE_IMAGE` del Runner. Un formulari n'indica una de pròpia amb `executionEnvironment` (vegeu [El seu entorn d'execució](../forms/ansible.html#its-runtime-environment)). Un runner de Node executa cada tasca en la seva pròpia imatge, de manera que la seva pestanya no té aquest camp.
+**Imatge per defecte.** Des de la 7.9.0 un [Runner](../rte/runner/) connectat, que executa cada tasca en un contenidor propi, té una **Imatge per defecte** en aquesta pestanya: la imatge en què s'executen les seves tasques quan el seu formulari no n'indica cap. Ofereix `rte-full`, `rte-core` i els entorns d'execució del Dissenyador amb una compilació correcta. Deixada a **La seva pròpia imatge (RTE_IMAGE)**, les tasques s'executen a l'`RTE_IMAGE` del Runner. Un formulari n'indica una de pròpia amb `executionEnvironment` (vegeu [El seu entorn d'execució](../forms/ansible.html#its-execution-environment)). Un runner de Node executa cada tasca en la seva pròpia imatge, de manera que la seva pestanya no té aquest camp.
 
 ---
 

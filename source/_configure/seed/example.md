@@ -86,7 +86,7 @@ credentials:
 
 registries:                      # from 7.9.0
   items:
-    - name: ghcr                 # the name a runtime environment's registry gives
+    - name: ghcr                 # the name an execution environment's registry gives
       url: ghcr.io/myorg         # its host, with its port and path if any; https only
       credential: ghcr-login     # a credential of type registry; none for a public registry
       tls_verify: true           # false for a self-signed certificate
@@ -305,7 +305,7 @@ A [Node runner](../rte/run.html) in database mode may register itself before the
 
 From 7.5.0 the `databases` section declares the [databases](../databases.html) forms query. An item has a `name`, a `credential` of type database and an optional `description`; the seed applies it after the credentials, and refuses a credential of another type.
 
-From 7.9.0 the `registries` section declares the [registries](../registries.html) the runtime environments are pushed to. An item has a `name` and a `url`, and an optional `description`, `credential` of type registry and `tls_verify` (on unless said); the seed applies it after the credentials, and refuses a credential of another type.
+From 7.9.0 the `registries` section declares the [registries](../registries.html) the execution environments are pushed to. An item has a `name` and a `url`, and an optional `description`, `credential` of type registry and `tls_verify` (on unless said); the seed applies it after the credentials, and refuses a credential of another type.
 
 From 7.9.0 a repository, a credential, a secret store, a database and a registry take `enabled: false` to be turned off: kept, but not used (see [Turning a repository off](../repositories/adding.html#turning-a-repository-off)). A new one without `enabled` is on.
 

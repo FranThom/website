@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
+translated_from: 9cc290f67e3265e4dbe8263791e5405d130120b7
 ---
 
 # Config seed
@@ -32,7 +32,7 @@ Ustaw `CONFIG_SEED_PATH` na plik YAML, a AnsibleForms zastosuje go przy starcie.
 | `runners`          | Gdzie działają zadania: AnsibleForms, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins    |
 | `secret_stores`    | Magazyny sekretów (HashiCorp Vault, ...)                                          |
 | `credentials`      | Poświadczenia                                                                     |
-| `registries`       | Rejestry kontenerów środowisk uruchomieniowych, od wersji 7.9.0                   |
+| `registries`       | Rejestry kontenerów środowisk wykonawczych, od wersji 7.9.0                   |
 | `databases`        | Bazy danych, które odpytują formularze, każda ze swoim poświadczeniem, od wersji 7.5.0 |
 | `sso`              | Dostawców SSO: Entra ID i OIDC (`oauth2` przed wersją 7.8.0)                      |
 | `repositories`     | Repozytoria git i to, co aplikacja z każdego z nich odczytuje                     |

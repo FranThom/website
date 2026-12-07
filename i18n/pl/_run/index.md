@@ -3,13 +3,13 @@ layout: default
 title: Jak przebiega zadanie
 nav_order: 1
 permalink: /run/
-translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
+translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
 ---
 
 # Jak przebiega zadanie
 {: .no_toc }
 
-Od formularza do kontenera z obrazu środowiska uruchomieniowego
+Od formularza do kontenera z obrazu środowiska wykonawczego
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,9 +27,9 @@ Uruchomiony formularz staje się zadaniem, a zadanie przechodzi trzy kroki od ko
 
 1. **Kontroler** : sprawdza formularz, zapisuje zadanie i przekazuje je runnerowi, temu, którego wskazuje formularz, lub domyślnemu dla jego typu
 2. **Runner** : własny runner AnsibleForms dla playbooków i workflowów albo AWX, AAP, Ascender, Jenkins, Rundeck lub Semaphore
-3. **Kontener** : runner AnsibleForms uruchamia dla zadania kontener z obrazu środowiska uruchomieniowego, usuwany po jego zakończeniu
+3. **Kontener** : runner AnsibleForms uruchamia dla zadania kontener z obrazu środowiska wykonawczego, usuwany po jego zakończeniu
 
-Kontroler sam nie uruchamia żadnego playbooka. Przestarzały runner Node uruchamia zamiast tego każdy playbook we własnym kontenerze, którego obraz jest wtedy środowiskiem uruchomieniowym, a runner innego produktu uruchamia swoje szablony i zadania tak, jak robi to ten produkt.
+Kontroler sam nie uruchamia żadnego playbooka. Przestarzały runner Node uruchamia zamiast tego każdy playbook we własnym kontenerze, którego obraz jest wtedy środowiskiem wykonawczym, a runner innego produktu uruchamia swoje szablony i zadania tak, jak robi to ten produkt.
 
 ---
 
@@ -132,7 +132,7 @@ Zadanie z playbookiem na runnerze AnsibleForms, czyli Runnerze w Go, przechodzi 
 1. **Uruchomienie** : przeglądarka uruchamia formularz, a kontroler sprawdza go wraz z wartościami i zapisuje zadanie
 2. **Wybór i pieczęć** : kontroler bierze runner wskazany w formularzu, inaczej domyślny dla jego typu, i pieczętuje dla niego sekrety zadania
 3. **Przekazanie** : węzeł kontrolera, który trzyma socket runnera, wysyła mu zadanie z jego plikami i zapieczętowanymi sekretami
-4. **Pobranie** : obraz zadania, środowisko uruchomieniowe, jest pobierany z jego rejestru z loginem tego rejestru
+4. **Pobranie** : obraz zadania, środowisko wykonawcze, jest pobierany z jego rejestru z loginem tego rejestru
 5. **Start** : runner uruchamia nowy kontener z tego obrazu, w Kubernetes pod, i zapisuje zadanie na jego stdin
 6. **Wykonanie** : w tym kontenerze ansible-core wykonuje playbook, który łączy się z zarządzanymi hostami przez ssh, WinRM lub ich API
 7. **Wyjście** : runner czyta wiersze zadania z logów kontenera, trzyma je w swoim spoolu i wysyła przez socket; kontroler zapisuje każdy raz i go potwierdza
@@ -150,4 +150,4 @@ Każda grupa tej sekcji omawia jedną z tych części:
 |---|---|
 | [Runnery](../runners.html) | Typy runnerów, dodawanie runnera i zatwierdzanie takiego, który prosi o dołączenie, oraz ustawienia runnera |
 | [Runner AnsibleForms](../rte/runner/) | Własny runner AnsibleForms: jego tryby i ustawienia, na Dockerze, Podmanie lub Kubernetesie, i kilka takich runnerów |
-| [Środowiska uruchomieniowe](../runtime-environments.html) | Co zawiera obraz zadania, definiowanie go w Projektancie, builder, rejestry |
+| [Środowiska wykonawcze](../runtime-environments.html) | Co zawiera obraz zadania, definiowanie go w Projektancie, builder, rejestry |

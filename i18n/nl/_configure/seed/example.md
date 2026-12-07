@@ -3,7 +3,7 @@ layout: default
 title: Voorbeeld
 parent: Configuratie-seed
 nav_order: 1
-translated_from: 67093429697d3bd562fa86bb9b87aa8ad9554be7
+translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
 ---
 
 # Voorbeeld
@@ -87,7 +87,7 @@ credentials:
 
 registries:                      # from 7.9.0
   items:
-    - name: ghcr                 # the name a runtime environment's registry gives
+    - name: ghcr                 # the name an execution environment's registry gives
       url: ghcr.io/myorg         # its host, with its port and path if any; https only
       credential: ghcr-login     # a credential of type registry; none for a public registry
       tls_verify: true           # false for a self-signed certificate
@@ -306,7 +306,7 @@ Een [Node-runner](../rte/run.html) in databasemodus kan zichzelf registreren voo
 
 Vanaf 7.5.0 declareert de sectie `databases` de [databases](../databases.html) die formulieren bevragen. Een item heeft een `name`, een `credential` van het type database en een optionele `description`; de seed past het toe na de referenties, en weigert een referentie van een ander type.
 
-Vanaf 7.9.0 declareert de sectie `registries` de [registries](../registries.html) waarheen de runtime-omgevingen worden gepusht. Een item heeft een `name` en een `url`, en een optionele `description`, `credential` van het type registry en `tls_verify` (aan tenzij anders gezegd); de seed past het toe na de referenties, en weigert een referentie van een ander type.
+Vanaf 7.9.0 declareert de sectie `registries` de [registries](../registries.html) waarheen de uitvoeringsomgevingen worden gepusht. Een item heeft een `name` en een `url`, en een optionele `description`, `credential` van het type registry en `tls_verify` (aan tenzij anders gezegd); de seed past het toe na de referenties, en weigert een referentie van een ander type.
 
 Vanaf 7.9.0 nemen een repository, een referentie, een secret store, een database en een registry `enabled: false` aan om te worden uitgeschakeld: bewaard, maar niet gebruikt (zie [Een repository uitschakelen](../repositories/adding.html#turning-a-repository-off)). Een nieuwe zonder `enabled` staat aan.
 

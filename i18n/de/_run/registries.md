@@ -1,19 +1,19 @@
 ---
 layout: default
 title: Registries
-parent: Laufzeitumgebungen
+parent: Ausführungsumgebungen
 nav_order: 4
 permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: f8bf225eaa93fda3e1690b13b81d269ab51fddc3
+translated_from: 969aeb901b8b1a6bb5ae029a5ae8e653d4d9a048
 ---
 
 # Registries
 {: .no_toc }
 
-Wohin die Images der Laufzeitumgebungen gepusht und woher sie gezogen werden
+Wohin die Images der Ausführungsumgebungen gepusht und woher sie gezogen werden
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -21,7 +21,7 @@ Wohin die Images der Laufzeitumgebungen gepusht und woher sie gezogen werden
 
 ---
 
-Für Administratoren: Benennen Sie ab 7.9.0 die Container-Registries, in die die Laufzeitumgebungen des Designers gepusht und aus denen sie gezogen werden.
+Für Administratoren: Benennen Sie ab 7.9.0 die Container-Registries, in die die Ausführungsumgebungen des Designers gepusht und aus denen sie gezogen werden.
 
 ---
 
@@ -31,7 +31,7 @@ Ab 7.9.0 ist eine **Registry** eine eigene Verbindung, angelegt unter **Verbindu
 
 | Feld | Was es ist |
 |---|---|
-| Name | Der Name, den die `registry` einer Laufzeitumgebung angibt, um in sie gepusht zu werden, etwa `ghcr` |
+| Name | Der Name, den die `registry` einer Ausführungsumgebung angibt, um in sie gepusht zu werden, etwa `ghcr` |
 | Beschreibung | Wofür sie ist, optional |
 | Adresse | Der Host der Registry, mit Port und Pfad, falls vorhanden: `ghcr.io/myorg`, `registry.example.com:5000` |
 | TLS-Prüfung | Standardmäßig an: Das Zertifikat der Registry wird geprüft. Aus für eine Registry mit selbstsigniertem Zertifikat |
@@ -42,10 +42,10 @@ Eine Registry wird immer über https erreicht. Eine mit `https://` eingegebene A
 
 Anmeldedaten vom Typ **Container-Registry** sind nur ein Login: ein Benutzer und sein Passwort oder Token, ohne Adresse. Die Registry hält die Adresse, sodass ein Login mehreren Registries desselben Dienstes dienen kann. Eine Registry hat kein eigenes Geheimnis.
 
-Eine [Laufzeitumgebung](rte/designer.html) nennt ihre Registry beim Namen, mit dem Pfad des Images darin und seinem Tag:
+Eine [Ausführungsumgebung](rte/designer.html) nennt ihre Registry beim Namen, mit dem Pfad des Images darin und seinem Tag:
 
 ```yaml
-runner_rte:
+runner_execution_environments:
   - name: rte-netapp
     registry:
       name: ghcr               # a registry of Connections > Registries
@@ -53,7 +53,7 @@ runner_rte:
       tag: app                 # the app's release, or a tag of your own
 ```
 
-Ein Build pusht das Image an die Adresse der Registry mit dem Login ihrer Anmeldedaten und gibt ihre TLS-Prüfung an den Builder weiter. Ein Job eines Formulars, das diese Laufzeitumgebung nennt (`executionEnvironment`), zieht das Image aus derselben Registry, mit demselben Login.
+Ein Build pusht das Image an die Adresse der Registry mit dem Login ihrer Anmeldedaten und gibt ihre TLS-Prüfung an den Builder weiter. Ein Job eines Formulars, das diese Ausführungsumgebung nennt (`executionEnvironment`), zieht das Image aus derselben Registry, mit demselben Login.
 
 ---
 
@@ -64,11 +64,11 @@ Die Seite unter **Verbindungen > Registries** listet jede Registry mit diesen Sp
 | Spalte | Bedeutung |
 |---|---|
 | Aktiviert | Ob Builds und Jobs sie verwenden dürfen, siehe [Eine Registry ausschalten](#turning-a-registry-off) |
-| Name | Wie eine Laufzeitumgebung auf sie verweist, mit `registry: { name: <name> }` |
+| Name | Wie eine Ausführungsumgebung auf sie verweist, mit `registry: { name: <name> }` |
 | Adresse | Ihr Host, mit Port und Pfad, falls vorhanden |
 | Beschreibung | Wofür sie ist |
 
-**Spalten** fügt **Verwendet von** hinzu, standardmäßig aus: wie viele Laufzeitumgebungen sie nennen (siehe [Verwendet von](#used-by)). Keine Spalte zeigt einen Benutzer oder ein Passwort: Der Login gehört zu ihren Anmeldedaten, unter **Verbindungen > Anmeldedaten**.
+**Spalten** fügt **Verwendet von** hinzu, standardmäßig aus: wie viele Ausführungsumgebungen sie nennen (siehe [Verwendet von](#used-by)). Keine Spalte zeigt einen Benutzer oder ein Passwort: Der Login gehört zu ihren Anmeldedaten, unter **Verbindungen > Anmeldedaten**.
 
 ---
 
@@ -95,19 +95,19 @@ Eine Zeile öffnet die eigene Seite der Registry, und ihr Menü bietet:
 | Bearbeiten | Öffnet ihre Seite |
 | Verbindung testen | Meldet sich mit dem Login ihrer Anmeldedaten an der v2-API der Registry an und meldet, ob es funktioniert hat |
 | Aktivieren oder Deaktivieren | Schaltet sie sofort ein oder aus, je nachdem, was zutrifft |
-| Löschen | Löscht die Registry nach einer Bestätigung. Abgewiesen, solange eine Laufzeitumgebung sie nennt; ihre Anmeldedaten bleiben |
+| Löschen | Löscht die Registry nach einer Bestätigung. Abgewiesen, solange eine Ausführungsumgebung sie nennt; ihre Anmeldedaten bleiben |
 
 ---
 
 ## Die Seite einer Registry
 
-Die Seite einer Registry zeigt die Schritte ihres Dialogs als Tabs, dazu die Laufzeitumgebungen, die sie nennen:
+Die Seite einer Registry zeigt die Schritte ihres Dialogs als Tabs, dazu die Ausführungsumgebungen, die sie nennen:
 
 | Tab | Was er enthält |
 |---|---|
-| Details | Den **Namen**, den die `registry` einer Laufzeitumgebung angibt, die **Beschreibung**, die **Adresse** und die **TLS-Prüfung**, dann **Aktiviert** |
+| Details | Den **Namen**, den die `registry` einer Ausführungsumgebung angibt, die **Beschreibung**, die **Adresse** und die **TLS-Prüfung**, dann **Aktiviert** |
 | Anmeldedaten | Die **Anmeldedaten**, mit denen sie sich anmeldet, Anmeldedaten aus Verbindungen > Anmeldedaten vom Typ **Container-Registry**, oder keine für eine öffentliche Registry |
-| Verwendet von | Die Laufzeitumgebungen, die in sie gepusht werden, mit der Anzahl auf dem Tab, siehe [Verwendet von](#used-by) |
+| Verwendet von | Die Ausführungsumgebungen, die in sie gepusht werden, mit der Anzahl auf dem Tab, siehe [Verwendet von](#used-by) |
 
 Jeder Tab hat eine eigene Adresse, etwa `/settings/registries/<id>/used-by`, sodass ein Link oder ein Lesezeichen ihn öffnet. Die Suche in der Titelzeile filtert alle Tabs gleichzeitig. Eine in einem [Git-Repository](repositories/config-as-code.html) gehaltene Registry zeigt dieses Repository oben in ihrem Tab **Details**.
 
@@ -117,7 +117,7 @@ Jeder Tab hat eine eigene Adresse, etwa `/settings/registries/<id>/used-by`, sod
 
 ## Verwendet von
 
-Der Tab **Verwendet von** listet die Laufzeitumgebungen des Designers auf, deren `registry` diese Registry nennt. Eine Zeile öffnet diese Laufzeitumgebung im Designer. Gibt es keine, zeigt der Tab **Keine Laufzeitumgebung wird in diese Registry gepusht**. Solange er eine auflistet, kann die Registry nicht gelöscht werden.
+Der Tab **Verwendet von** listet die Ausführungsumgebungen des Designers auf, deren `registry` diese Registry nennt. Eine Zeile öffnet diese Ausführungsumgebung im Designer. Gibt es keine, zeigt der Tab **Keine Ausführungsumgebung wird in diese Registry gepusht**. Solange er eine auflistet, kann die Registry nicht gelöscht werden.
 
 ---
 
@@ -125,13 +125,13 @@ Der Tab **Verwendet von** listet die Laufzeitumgebungen des Designers auf, deren
 
 Die Schaltflächen oben rechts wirken auf die Registry, wie sie gespeichert ist. **Verbindung testen** sendet eine Anfrage an die v2-API der Registry, `https://<host>/v2/`, mit Benutzer und Passwort oder Token ihrer Anmeldedaten. Eine Registry, die ein Token verlangt, wird zuerst mit diesem Login nach einem gefragt. Ohne Anmeldedaten genügt eine Registry, die auf ihrer API antwortet. Die Meldung sagt **&lt;name&gt;-Verbindung OK** oder warum es fehlschlug: `the registry refused the login` oder `the registry needs a login: choose its credential`. Mit ausgeschalteter **TLS-Prüfung** wird das Zertifikat nicht geprüft.
 
-**Löschen** fragt zuerst nach, löscht dann die Registry und kehrt zur Liste zurück. Es wird abgewiesen, solange eine Laufzeitumgebung sie nennt, und nennt jede. Ihre Anmeldedaten bleiben unter **Verbindungen > Anmeldedaten**. Daneben speichert **Speichern** die Tabs Details und Anmeldedaten.
+**Löschen** fragt zuerst nach, löscht dann die Registry und kehrt zur Liste zurück. Es wird abgewiesen, solange eine Ausführungsumgebung sie nennt, und nennt jede. Ihre Anmeldedaten bleiben unter **Verbindungen > Anmeldedaten**. Daneben speichert **Speichern** die Tabs Details und Anmeldedaten.
 
 ---
 
 ## Eine Registry ausschalten
 
-Eine ausgeschaltete Registry bleibt unverändert erhalten, aber nichts verwendet sie, bis sie wieder eingeschaltet wird. Schalten Sie sie mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Schalter **Aktiviert** am Ende ihres Tabs **Details**, der erst mit **Speichern** geschrieben wird. Solange sie aus ist, werden ein Build einer Laufzeitumgebung, die sie nennt, ein Job, dessen Image aus ihr gezogen wird, und ihr **Verbindung testen** abgewiesen, jeweils mit `The registry '<name>' is disabled`. Eine andere Registry wird nie an ihrer Stelle genommen.
+Eine ausgeschaltete Registry bleibt unverändert erhalten, aber nichts verwendet sie, bis sie wieder eingeschaltet wird. Schalten Sie sie mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Schalter **Aktiviert** am Ende ihres Tabs **Details**, der erst mit **Speichern** geschrieben wird. Solange sie aus ist, werden ein Build einer Ausführungsumgebung, die sie nennt, ein Job, dessen Image aus ihr gezogen wird, und ihr **Verbindung testen** abgewiesen, jeweils mit `The registry '<name>' is disabled`. Eine andere Registry wird nie an ihrer Stelle genommen.
 
 ---
 
@@ -139,7 +139,7 @@ Eine ausgeschaltete Registry bleibt unverändert erhalten, aber nichts verwendet
 
 Anmeldedaten, mit denen sich eine Registry anmeldet, sind in Verwendung, wie die, mit denen sich eine Datenbank verbindet. Sie können nicht gelöscht oder umbenannt werden, solange eine Registry sie nennt, und der Tab **Verwendet von** ihrer Seite listet die Registries auf (siehe [Verwendete Anmeldedaten](credentials.html#credentials-in-use)). Das Löschen einer Registry lässt ihre Anmeldedaten unverändert.
 
-Eine Registry selbst kann nicht gelöscht werden, solange eine Laufzeitumgebung sie nennt: Die Ablehnung nennt jede. Nennen Sie dort zuerst eine andere Registry.
+Eine Registry selbst kann nicht gelöscht werden, solange eine Ausführungsumgebung sie nennt: Die Ablehnung nennt jede. Nennen Sie dort zuerst eine andere Registry.
 
 ---
 
@@ -165,7 +165,7 @@ credentials:
 
 registries:
   items:
-    - name: ghcr                  # the name a runtime environment's registry gives
+    - name: ghcr                  # the name an execution environment's registry gives
       description: The team's images
       url: ghcr.io/myorg
       credential: ghcr-login      # a credential of type registry; none for a public registry
@@ -180,7 +180,7 @@ Siehe das vollständige [Beispiel](seed/example.html) und [Verwaltete Objekte](s
 
 ## In einem Git-Repository
 
-Ein Repository mit der Verwendung **Registries** (`use_for_registries`) hält die Registries, wie die anderen Verbindungen, die es halten kann. Jeder Eintrag einer Liste `controller_registries:` in einer beliebigen YAML-Datei dieses Repositorys ist ein Eintrag des Abschnitts `registries:` des Seeds. Ein Eintrag, dessen Anmeldedaten noch nicht da sind, wartet und wird erneut gelesen, wenn die Anmeldedaten das nächste Mal gezogen werden. Ein Eintrag, den eine Laufzeitumgebung noch nennt, kann nicht entfernt werden. Siehe [Konfiguration in git](repositories/config-as-code.html#registries).
+Ein Repository mit der Verwendung **Registries** (`use_for_registries`) hält die Registries, wie die anderen Verbindungen, die es halten kann. Jeder Eintrag einer Liste `controller_registries:` in einer beliebigen YAML-Datei dieses Repositorys ist ein Eintrag des Abschnitts `registries:` des Seeds. Ein Eintrag, dessen Anmeldedaten noch nicht da sind, wartet und wird erneut gelesen, wenn die Anmeldedaten das nächste Mal gezogen werden. Ein Eintrag, den eine Ausführungsumgebung noch nennt, kann nicht entfernt werden. Siehe [Konfiguration in git](repositories/config-as-code.html#registries).
 
 ---
 
@@ -190,12 +190,12 @@ Skripte verwalten die Registries über die [REST-API](api/), unter `/api/v2/regi
 
 | Aufruf | Was er tut |
 |---|---|
-| `GET /api/v2/registry` | Listet die Registries auf, jede mit der Anzahl der Laufzeitumgebungen, die sie nennen (`used_by_count`) |
+| `GET /api/v2/registry` | Listet die Registries auf, jede mit der Anzahl der Ausführungsumgebungen, die sie nennen (`used_by_count`) |
 | `GET /api/v2/registry?name=<name>` | Liefert die Registry dieses Namens |
-| `GET /api/v2/registry/<id>` | Liefert eine Registry, mit den Laufzeitumgebungen, die sie nennen (`used_by`) |
+| `GET /api/v2/registry/<id>` | Liefert eine Registry, mit den Ausführungsumgebungen, die sie nennen (`used_by`) |
 | `POST /api/v2/registry` | Fügt eine Registry hinzu: ihren `name` und ihre `url` und optional `description`, `credential`, `tls_verify` und `enabled` |
 | `PUT /api/v2/registry/<id>` | Ändert eine Registry |
-| `DELETE /api/v2/registry/<id>` | Löscht eine Registry, abgewiesen, solange eine Laufzeitumgebung sie nennt; ihre Anmeldedaten bleiben |
+| `DELETE /api/v2/registry/<id>` | Löscht eine Registry, abgewiesen, solange eine Ausführungsumgebung sie nennt; ihre Anmeldedaten bleiben |
 | `POST /api/v2/registry/<id>/check` | Testet sie: meldet sich mit dem Login ihrer Anmeldedaten an ihrer v2-API an |
 
 ```bash

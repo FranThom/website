@@ -3,7 +3,7 @@ layout: default
 title: Dans le concepteur
 parent: Environnements d'exécution
 nav_order: 2
-translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
+translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
 ---
 
 # Les environnements d'exécution dans le concepteur
@@ -31,7 +31,7 @@ Depuis la 7.9.0, vous décrivez un environnement d'exécution dans le concepteur
 
 Chaque environnement d'exécution est construit à partir de `ansibleforms-rte-base` de la version de l'app : un environnement au tag `app` dont l'image a été construite pour une version plus ancienne est signalé comme tel sur la page **Environnements d'exécution**, avec **Les reconstruire**.
 
-Un formulaire exécute ses jobs dans un environnement d'exécution dont la construction a réussi en le nommant, `executionEnvironment: rte-netapp`, sur un runner qui exécute chaque job dans un conteneur à part (voir [Son environnement d'exécution](../forms/ansible.html#its-runtime-environment)).
+Un formulaire exécute ses jobs dans un environnement d'exécution dont la construction a réussi en le nommant, `executionEnvironment: rte-netapp`, sur un runner qui exécute chaque job dans un conteneur à part (voir [Son environnement d'exécution](../forms/ansible.html#its-execution-environment)).
 
 ---
 
@@ -44,10 +44,10 @@ rte-netapp/
   rte.yaml
 ```
 
-Son `rte.yaml` liste ce qui entre dans l'image, sous `runner_rte:` :
+Son `rte.yaml` liste ce qui entre dans l'image, sous `runner_execution_environments:` :
 
 ```yaml
-runner_rte:
+runner_execution_environments:
   - name: rte-netapp
     description: NetApp playbooks of the storage team
     arch: all
@@ -70,6 +70,8 @@ runner_rte:
 ```
 
 Toutes les clés sauf le nom peuvent être omises ; la barre d'outils de l'onglet **YAML** règle chaque partie dans une boîte de dialogue.
+
+Avant 7.10.0, la clé était `runner_rte:`, et elle est toujours lue : le Designer la renomme quand il enregistre une entrée du fichier.
 
 | Clé | Ce que c'est |
 |---|---|

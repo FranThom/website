@@ -3,7 +3,7 @@ layout: default
 title: Installatieprogramma
 parent: Installatie
 nav_order: 1
-translated_from: b83825e1a173e98b511e23772388e4f7039d5af0
+translated_from: 06857211ce13f67ce37b02e1d3cd640118f97e38
 ---
 
 # Het installatieprogramma
@@ -29,7 +29,7 @@ Het installatieprogramma stelt een paar vragen in een wizard op volledig scherm,
 |---|---|
 | Controller | De complete applicatie: de webinterface, de database en een eigen runner. Kies dit voor een eerste installatie |
 | Runner | Een runner die de playbooks uitvoert van een AnsibleForms dat elders is geïnstalleerd, bijvoorbeeld in een ander netwerk, een DMZ of een ander datacenter. Hij praat met AnsibleForms over één WebSocket en bevat geen database-inloggegevens |
-| Builder | De [RTE-builder](../rte/builder.html), die de RTE-images bouwt die een AnsibleForms elders definieert en ze naar hun registry pusht. Ook hij praat met AnsibleForms over één WebSocket. Direct op de server draait BuildKit ernaast als root-service |
+| Builder | De [RTE-builder](../rte/builder.html), die de EE-images bouwt die een AnsibleForms elders definieert en ze naar hun registry pusht. Ook hij praat met AnsibleForms over één WebSocket. Direct op de server draait BuildKit ernaast als root-service |
 
 De engines waarop het ze installeert:
 
@@ -40,7 +40,7 @@ De engines waarop het ze installeert:
 | Kubernetes | De [Helm-chart](kubernetes.html), op het cluster dat `kubectl` bereikt. Een controller wordt achter een ingress geserveerd; een Runner en een Builder gebruiken de runner- en buildermodus van de chart |
 | Direct op deze server | Geen containers: Node.js, MariaDB en Ansible op de server, en AnsibleForms als systemd-services (een Builder: zijn binary en BuildKit). Zie [Native installatie](native.html) |
 
-Op Docker, Podman en Kubernetes is de runner van een controller of een Runner de [AnsibleForms-runner](../rte/runner/), die elke job in een eigen container of pod start vanuit de image van een runtime-omgeving, standaard `ansibleforms-rte-full`. Direct op de server is het de [Node-runner](../rte/run.html), die elk playbook binnen zijn eigen service draait (zie [Hoe een job draait](../run/)).
+Op Docker, Podman en Kubernetes is de runner van een controller of een Runner de [AnsibleForms-runner](../rte/runner/), die elke job in een eigen container of pod start vanuit de image van een uitvoeringsomgeving, standaard `ansibleforms-rte-full`. Direct op de server is het de [Node-runner](../rte/run.html), die elk playbook binnen zijn eigen service draait (zie [Hoe een job draait](../run/)).
 
 Na de installatie upgradet hetzelfde programma de installatie, maakt er back-ups van, toont de status en verwijdert haar. Het neemt ook een AnsibleForms over dat het niet zelf heeft geïnstalleerd, zoals een installatie die met de hand vanuit het Docker Compose-project is opgezet (zie [Een bestaande installatie](#an-existing-installation)).
 
@@ -166,7 +166,7 @@ Op Kubernetes is een Runner de runnermodus van de Helm-chart, en altijd uitgaand
 
 ## Een Builder
 
-Een Builder is de [RTE-builder](../rte/builder.html) voor een AnsibleForms dat elders draait, op versie 7.9.0 of later: hij bouwt de RTE-images die dat AnsibleForms definieert en pusht ze naar hun registry. Net als een Runner belt hij AnsibleForms aan over één WebSocket en bevat hij geen database-inloggegevens; niets bereikt hem van buitenaf, dus hij heeft geen poort op de host. De wizard vraagt twee eigen dingen:
+Een Builder is de [RTE-builder](../rte/builder.html) voor een AnsibleForms dat elders draait, op versie 7.9.0 of later: hij bouwt de EE-images die dat AnsibleForms definieert en pusht ze naar hun registry. Net als een Runner belt hij AnsibleForms aan over één WebSocket en bevat hij geen database-inloggegevens; niets bereikt hem van buitenaf, dus hij heeft geen poort op de host. De wizard vraagt twee eigen dingen:
 
 | Stap | Wat hij vraagt |
 |---|---|
@@ -210,7 +210,7 @@ Als root installeert *Direct op deze server* (`--mode native`) een Builder zonde
 
 Zonder root weigert het installatieprogramma hem en zegt het hem met `sudo` te starten, of de Builder op Docker, Podman of Kubernetes te installeren. Hij heeft een builder-release met binaries nodig: een oudere versie meldt dat. Upgrade, rollback, verwijderen en overnemen werken als bij een native Runner (zie [Native installatie](native.html)): een upgrade brengt de builder naar de nieuwe versie en BuildKit naar die van het installatieprogramma. Een server draagt maar één native Builder, omdat de service en de socket van BuildKit vaste namen hebben.
 
-**BuildKit draait als root.** Het is een root-daemon op de server, en voert daar de `RUN`-stappen van elke build uit, vanuit de Dockerfiles van de runtime-omgevingen van de Designer. Houd de server voor builds, en de runtime-omgevingen voor mensen die u vertrouwt, of installeer de Builder op Docker, Podman of Kubernetes, waar zijn BuildKit zonder root draait.
+**BuildKit draait als root.** Het is een root-daemon op de server, en voert daar de `RUN`-stappen van elke build uit, vanuit de Dockerfiles van de uitvoeringsomgevingen van de Designer. Houd de server voor builds, en de uitvoeringsomgevingen voor mensen die u vertrouwt, of installeer de Builder op Docker, Podman of Kubernetes, waar zijn BuildKit zonder root draait.
 
 ---
 
@@ -383,7 +383,7 @@ Op Docker of Podman brengt de upgrade van een controller ook de bestanden bij me
 
 Een ontbrekende database-instelling (`MYSQLDB_USER` of een wachtwoord) kan niet worden verzonnen voor een database die al bestaat, dus dan stopt de upgrade vóór enige wijziging. Een rollback zet het compose-bestand, de `.env` en de seed terug zoals ze waren.
 
-Een Runner draait dezelfde versie als zijn AnsibleForms: upgrade eerst AnsibleForms, en daarna de Runners. De upgrade van een Runner herschrijft het compose-bestand voor de images van de nieuwe versie, die van de runner en de runtime-omgeving van zijn jobs, en laat de `.env` en de gegevens zoals ze zijn. Hetzelfde geldt voor een Builder: upgrade eerst AnsibleForms, en daarna de Builders, waarvan de upgrade `docker-compose.yml` herschrijft voor de nieuwe image en de `.env` en het volume `work` behoudt. De upgrade van een native Builder brengt de builder naar de nieuwe versie en BuildKit naar die van het installatieprogramma, en behoudt `builder.env`.
+Een Runner draait dezelfde versie als zijn AnsibleForms: upgrade eerst AnsibleForms, en daarna de Runners. De upgrade van een Runner herschrijft het compose-bestand voor de images van de nieuwe versie, die van de runner en de uitvoeringsomgeving van zijn jobs, en laat de `.env` en de gegevens zoals ze zijn. Hetzelfde geldt voor een Builder: upgrade eerst AnsibleForms, en daarna de Builders, waarvan de upgrade `docker-compose.yml` herschrijft voor de nieuwe image en de `.env` en het volume `work` behoudt. De upgrade van een native Builder brengt de builder naar de nieuwe versie en BuildKit naar die van het installatieprogramma, en behoudt `builder.env`.
 
 ---
 

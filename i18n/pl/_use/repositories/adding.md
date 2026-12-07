@@ -3,7 +3,7 @@ layout: default
 title: Dodawanie repozytorium
 parent: Repozytoria git
 nav_order: 1
-translated_from: 1a9675b7d6f448fc564170d122cedda1da002d71
+translated_from: 070d50f4a7e0323d81006ce2a51dbba7b6118d14
 ---
 
 # Dodawanie repozytorium
@@ -121,7 +121,7 @@ Od wersji 7.9.0 wyłączone repozytorium zachowuje swoje ustawienia i kopię rob
 Wyłącz je przez **Wyłącz** w menu jego wiersza, od razu, albo przełącznikiem **Włączone** na końcu karty **Szczegóły**, zapisywanym przez **Zapisz**. Gdy jest wyłączone:
 
 - nie jest pobierane: ani według harmonogramu, ani przy starcie, ani przez **Pull wszystkich**, a jego **Pull**, **Push** lub **Resetuj** są odrzucane z komunikatem `The repository '<name>' is disabled`;
-- nic się z niego nie czyta: jego formularze, playbooki, inwentarze, workflowy, role, kategorie, stałe, środowiska uruchomieniowe i obiekty jego typów zastosowania są pomijane, jakby go nie było;
+- nic się z niego nie czyta: jego formularze, playbooki, inwentarze, workflowy, role, kategorie, stałe, środowiska wykonawcze i obiekty jego typów zastosowania są pomijane, jakby go nie było;
 - nic się do niego nie zapisuje: zapis projektanta lub obiektu, który zawiera, jest odrzucany z taką informacją.
 
 Po ponownym włączeniu jest od razu pobierane w tle lub klonowane, jeśli nigdy nie było. Repozytorium dodane jako wyłączone nie jest klonowane, dopóki go nie włączysz.

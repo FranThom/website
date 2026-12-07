@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
+translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
 ---
 
 # 管理
@@ -121,12 +121,12 @@ AnsibleForms が接続するシステムと、それらにログインするた�
 | ページ | 用途 |
 |---|---|
 | **リポジトリ** | フォームとプレイブックの取得元となる Git リポジトリ。 [Git リポジトリ](../repositories/) を参照してください。 |
-| **レジストリ** | ランタイム環境がプッシュされるコンテナーレジストリ (7.9.0 以降)。 [レジストリ](../registries.html) を参照してください。 |
+| **レジストリ** | 実行環境がプッシュされるコンテナーレジストリ (7.9.0 以降)。 [レジストリ](../registries.html) を参照してください。 |
 | **認証情報** | フォーム、プレイブック、接続が使うアカウントとシークレット。 [認証情報](../credentials.html) を参照してください。 |
 | **シークレットストア** | 認証情報を読み取れる HashiCorp Vault と CyberArk。 [シークレットストア](../secret-stores/) を参照してください。 |
 | **データベース** | フォームが照会するデータベースと、それぞれの認証情報。 [データベース](../databases.html) を参照してください。 |
 | **ランナー** | ジョブの実行場所。プレイブック用の AnsibleForms ランナーと、テンプレート用の AWX などです。 [ランナー](../runners.html) を参照してください。 |
-| **ビルダー** | ランタイム環境のイメージをビルドするビルダー (7.9.0 以降)。 [RTE ビルダー](../rte/builder.html) を参照してください。 |
+| **ビルダー** | 実行環境のイメージをビルドするビルダー (7.9.0 以降)。 [RTE ビルダー](../rte/builder.html) を参照してください。 |
 | **SSH** | アプリが Git に接続するときに使う鍵ペアと、既知のホスト。 [SSH](../repositories/authentication.html#ssh-with-the-generated-key) を参照してください。 |
 | **通知** | SMTP サーバー、Slack、Microsoft Teams、Telegram、Webhook。 [通知チャネル](../notification-channels.html) を参照してください。 |
 | **チャットアシスタント** | チャットアシスタントの AI プロバイダー。 [チャットアシスタント](../chat/) を参照してください。 |

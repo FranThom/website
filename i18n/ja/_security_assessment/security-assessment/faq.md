@@ -2,7 +2,7 @@
 layout: default
 title: 評価に関する FAQ
 nav_order: 6
-translated_from: 731a656c844e6262715e5c8d0a7a291e3b6321f2
+translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
 ---
 
 # 評価に関する FAQ
@@ -36,7 +36,7 @@ translated_from: 731a656c844e6262715e5c8d0a7a291e3b6321f2
 
 | 質問 | 回答 |
 |---|---|
-| 通信中のデータは暗号化されますか? | アプリケーションまたはリバースプロキシが提供する [HTTPS](../security/https.html) と、アプリケーションとランタイム環境の間の `wss://` で暗号化されます。 |
+| 通信中のデータは暗号化されますか? | アプリケーションまたはリバースプロキシが提供する [HTTPS](../security/https.html) と、アプリケーションと実行環境の間の `wss://` で暗号化されます。 |
 | 保存データは暗号化されますか? | 保存されるシークレットはすべて、アプリケーションによって AES-256 で暗号化されます。ジョブとその出力はそのまま保存されるため、データベース自体の保存時暗号化を使用してください。 [保存されたシークレット](measures.html#stored-secrets) を参照してください。 |
 | 鍵は誰が保持しますか? | お客様です。 [`ENCRYPTION_SECRET`](../security/secrets.html) はお客様が設定し、バックアップには含まれず、ローテーションできます。 |
 | シークレットを自社の Vault に置いたままにできますか? | はい。 [HashiCorp Vault と CyberArk](../secret-stores/) は、ジョブが必要とするときに読み取られます。 |

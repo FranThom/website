@@ -5,7 +5,7 @@ parent: Git リポジトリ
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
+translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
 ---
 
 # git での設定
@@ -29,7 +29,7 @@ translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 
 | 見出し | 用途の種類 (フラグ) |
 |---|---|
-| **デザイナー** | **カテゴリ** ( `use_for_categories` )、 **定数** ( `use_for_constants` )、 **フォーム** ( `use_for_forms` )、 **インベントリ** ( `use_for_inventories` )、 **Playbook** ( `use_for_playbooks` )、 **ワークフロー** ( `use_for_workflows` )、 **ランタイム環境** ( `use_for_rte` 、7.9.0 以降) |
+| **デザイナー** | **カテゴリ** ( `use_for_categories` )、 **定数** ( `use_for_constants` )、 **フォーム** ( `use_for_forms` )、 **インベントリ** ( `use_for_inventories` )、 **Playbook** ( `use_for_playbooks` )、 **ワークフロー** ( `use_for_workflows` )、 **実行環境** ( `use_for_rte` 、7.9.0 以降) |
 | **ジョブ** | **スケジュール** ( `use_for_schedules` ) |
 | **システム** | **全般** ( `use_for_general` ) |
 | **外観** | **既定値** ( `use_for_defaults` )、 **ロゴ** ( `use_for_logo` )、 **アイコン** ( `use_for_icon` )、 **名前** ( `use_for_name` )、 **リンク** ( `use_for_links` )、 **ラベル** ( `use_for_labels` )、 **お知らせ** ( `use_for_announcements` ) |
@@ -357,7 +357,7 @@ controller_registries:
     tls_verify: false
 ```
 
-レジストリの `url` はホストで、ポートとパスがあればそれも含みます。 `credential` は公開レジストリでは省略し、 `tls_verify` は指定がなければオンです。ランタイム環境がまだ指定している項目 ( `registry: { name: ghcr }` ) は削除できません。
+レジストリの `url` はホストで、ポートとパスがあればそれも含みます。 `credential` は公開レジストリでは省略し、 `tls_verify` は指定がなければオンです。実行環境がまだ指定している項目 ( `registry: { name: ghcr }` ) は削除できません。
 
 ### ランナー
 

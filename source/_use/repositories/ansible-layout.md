@@ -139,7 +139,7 @@ The collections, roles and `ansible.cfg` the repository does not hold come from 
 
 | Runner | Where they come from |
 |---|---|
-| The [Runner](../rte/runner/), in Go | The job's image, a [runtime environment](../runtime-environments.html), and the files [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) gives each job |
+| The [Runner](../rte/runner/), in Go | The job's image, a [execution environment](../runtime-environments.html), and the files [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) gives each job |
 | The [Node runner](../rte/run.html) | Its own container: its image, and what is mounted at `/etc/ansible/collections`, `/etc/ansible/roles` and `/etc/ansible/ansible.cfg` |
 
 The [Docker Compose](../installation/docker-compose.html) project gives each job the app's `ansible.cfg`, roles and collections in `/etc/ansible`, through `RTE_JOB_MOUNTS`. Ansible reads one `ansible.cfg` only, the first it finds: an `ansible.cfg` at the repository's root wins over the one in `/etc/ansible`.

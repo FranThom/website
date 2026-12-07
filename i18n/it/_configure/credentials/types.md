@@ -3,7 +3,7 @@ layout: default
 title: Tipi di credenziale
 parent: Credenziali
 nav_order: 1
-translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
+translated_from: 67d992c5000a6b45e49070a0892e14c9f93f6ae2
 ---
 
 # Tipi di credenziale
@@ -100,6 +100,6 @@ Accede con l'una o l'altra, mai entrambe: al salvataggio, una chiave elimina la 
 
 Quando un modulo indica la credenziale in `ansibleCredentials`, il runner scrive la chiave, nel container in cui gira il playbook, in un file temporaneo privato (in una cartella tutta sua, leggibile solo dal suo utente) e la passa al playbook come `ansible_ssh_private_key_file`. Una chiave con passphrase viene caricata in un `ssh-agent` avviato solo per quel job, e il file viene rimosso una volta caricata. Il file e l'agent spariscono alla fine del job, anche se fallito o interrotto, così non resta nessuna chiave.
 
-Le [immagini RTE](../rte/images.html) hanno `ssh-agent` e `ssh-add`; un'immagine tua che non li ha fa fallire, dicendolo, un job la cui chiave ha una passphrase.
+Le [immagini EE](../rte/images.html) hanno `ssh-agent` e `ssh-add`; un'immagine tua che non li ha fa fallire, dicendolo, un job la cui chiave ha una passphrase.
 
 Le `credentials` di un modulo che indicano una credenziale SSH passano la chiave al playbook come `private_key`, e la sua passphrase come `private_key_passphrase`. Nel [config seed](../seed/), la chiave è il `client_key` della credenziale e la passphrase il `key_passphrase`.

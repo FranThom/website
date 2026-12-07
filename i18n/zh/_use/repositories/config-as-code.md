@@ -5,7 +5,7 @@ parent: Git 仓库
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
+translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
 ---
 
 # git 中的配置
@@ -29,7 +29,7 @@ translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
 
 | 标题 | 用途类型（标志） |
 |---|---|
-| **设计器** | **类别**（`use_for_categories`）、**常量**（`use_for_constants`）、**表单**（`use_for_forms`）、**清单**（`use_for_inventories`）、**Playbook**（`use_for_playbooks`）、**工作流**（`use_for_workflows`）、**运行时环境**（`use_for_rte`，自 7.9.0 起） |
+| **设计器** | **类别**（`use_for_categories`）、**常量**（`use_for_constants`）、**表单**（`use_for_forms`）、**清单**（`use_for_inventories`）、**Playbook**（`use_for_playbooks`）、**工作流**（`use_for_workflows`）、**执行环境**（`use_for_rte`，自 7.9.0 起） |
 | **作业** | **调度**（`use_for_schedules`） |
 | **系统** | **常规**（`use_for_general`） |
 | **外观** | **默认值**（`use_for_defaults`）、**徽标**（`use_for_logo`）、**图标**（`use_for_icon`）、**名称**（`use_for_name`）、**链接**（`use_for_links`）、**标签**（`use_for_labels`）、**公告**（`use_for_announcements`） |
@@ -357,7 +357,7 @@ controller_registries:
     tls_verify: false
 ```
 
-镜像仓库的 `url` 是其主机，如有端口和路径则一并给出。公共镜像仓库省略其 `credential`，`tls_verify` 除非另行说明，否则开启。仍被运行时环境引用的条目（`registry: { name: ghcr }`）不能删除。
+镜像仓库的 `url` 是其主机，如有端口和路径则一并给出。公共镜像仓库省略其 `credential`，`tls_verify` 除非另行说明，否则开启。仍被执行环境引用的条目（`registry: { name: ghcr }`）不能删除。
 
 ### 运行器
 

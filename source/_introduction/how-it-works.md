@@ -17,12 +17,12 @@ The parts of an installation, what happens at a launch, and where data is kept
 
 ## Architecture
 
-The controller is a Node.js server that serves the web application and a REST API, backed by a MySQL database. It reads forms from YAML files and runs nothing itself: it hands each job to a [runner](runners.html). A playbook goes to an [AnsibleForms runner](rte/runner/), which runs `ansible-playbook` in a container of its own for each job, from a [runtime environment](runtime-environments.html)'s image, and a template or job goes to AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins:
+The controller is a Node.js server that serves the web application and a REST API, backed by a MySQL database. It reads forms from YAML files and runs nothing itself: it hands each job to a [runner](runners.html). A playbook goes to an [AnsibleForms runner](rte/runner/), which runs `ansible-playbook` in a container of its own for each job, from a [execution environment](runtime-environments.html)'s image, and a template or job goes to AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">AnsibleForms architecture</title>
-<desc id="afd-desc">The browser and an optional MCP client talk to the controller. The controller stores its data in MySQL and in the persistent folder, and connects to data sources, secret stores, git repositories, login providers, notification channels, syslog servers and an optional model provider. It hands each job to a runner: a playbook to one of one or more AnsibleForms runners over a WebSocket each, which run ansible-playbook in a container per job and send the output back, the container from the image of a runtime environment, and a template or job to AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins.</desc>
+<desc id="afd-desc">The browser and an optional MCP client talk to the controller. The controller stores its data in MySQL and in the persistent folder, and connects to data sources, secret stores, git repositories, login providers, notification channels, syslog servers and an optional model provider. It hands each job to a runner: a playbook to one of one or more AnsibleForms runners over a WebSocket each, which run ansible-playbook in a container per job and send the output back, the container from the image of an execution environment, and a template or job to AWX, AAP, Ascender, Semaphore, Rundeck or Jenkins.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -117,7 +117,7 @@ The controller is a Node.js server that serves the web application and a REST AP
 <rect class="afd-inner afd-back afd-opt" x="401" y="559" width="150" height="60" rx="10"/>
 <rect class="afd-inner afd-opt" x="395" y="565" width="150" height="60" rx="10"/>
 <text class="afd-t" x="470" y="590" text-anchor="middle">Job container</text>
-<text class="afd-s" x="470" y="608" text-anchor="middle">from an RTE image</text>
+<text class="afd-s" x="470" y="608" text-anchor="middle">from an EE image</text>
 <line class="afd-line" x1="470" y1="489" x2="470" y2="551" marker-end="url(#afd-arrow)"/>
 <text class="afd-s" x="478" y="538">a container per job</text>
 <line class="afd-go" x1="440" y1="332" x2="440" y2="373" marker-start="url(#afd-arrow)" marker-end="url(#afd-arrow)"/>
@@ -133,7 +133,7 @@ The components in the diagram each have a role of their own:
 | **Browser** | The Vue web application: the forms, the [Designer](gui/designer-and-git.html), the job history and the settings |
 | **Controller** | Evaluates the forms, records the jobs, runs the workflows and the schedules, hands each job to its runner and follows it, and serves the [REST API](api/) |
 | **Runners** | Where jobs run, added under **Connections > Runners**: a form names one with `runner: <name>`, or uses the default runner of its type (see [Runners](runners.html)) |
-| **AnsibleForms runner** | One or more [AnsibleForms runners](rte/runner/): each runs [ansible forms](forms/ansible.html) in a container per job, from a [runtime environment](runtime-environments.html)'s image with its python libraries and collections, and sends the output and the final status back to the controller over one WebSocket, without database credentials (see [How a job runs](run/)) |
+| **AnsibleForms runner** | One or more [AnsibleForms runners](rte/runner/): each runs [ansible forms](forms/ansible.html) in a container per job, from a [execution environment](runtime-environments.html)'s image with its python libraries and collections, and sends the output and the final status back to the controller over one WebSocket, without database credentials (see [How a job runs](run/)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runners for templates and jobs: [AWX forms](forms/awx.html) launch a job or workflow template, [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) and [Jenkins](forms/jenkins.html) forms launch one of their jobs, and the controller follows its output |
 | **MySQL / MariaDB** | Holds the jobs and their output, the users, the credentials and the connections; only the controller reads and writes it |
 | **Persistent folder** | Holds the roles, categories and constants no repository holds, the form files, the playbooks, the logs and the backups |

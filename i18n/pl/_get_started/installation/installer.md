@@ -3,7 +3,7 @@ layout: default
 title: Instalator
 parent: Instalacja
 nav_order: 1
-translated_from: b83825e1a173e98b511e23772388e4f7039d5af0
+translated_from: 06857211ce13f67ce37b02e1d3cd640118f97e38
 ---
 
 # Instalator
@@ -29,7 +29,7 @@ Instalator zadaje kilka pytań w pełnoekranowym kreatorze, pokazuje wszystkie o
 |---|---|
 | Kontroler | Pełna aplikacja: interfejs webowy, jego baza danych i własny runner. Wybierz to przy pierwszej instalacji |
 | Runner | Runner, który uruchamia playbooki AnsibleForms zainstalowanego gdzie indziej, na przykład w innej sieci, w DMZ lub w innym centrum danych. Komunikuje się z AnsibleForms przez jeden WebSocket i nie przechowuje poświadczeń do bazy danych |
-| Builder | [Builder RTE](../rte/builder.html), który buduje obrazy RTE zdefiniowane przez AnsibleForms działające gdzie indziej i wypycha je do ich rejestru. On również komunikuje się z AnsibleForms przez jeden WebSocket. Bezpośrednio na serwerze BuildKit działa obok niego jako usługa roota |
+| Builder | [Builder RTE](../rte/builder.html), który buduje obrazy EE zdefiniowane przez AnsibleForms działające gdzie indziej i wypycha je do ich rejestru. On również komunikuje się z AnsibleForms przez jeden WebSocket. Bezpośrednio na serwerze BuildKit działa obok niego jako usługa roota |
 
 Silniki, na których je instaluje:
 
@@ -40,7 +40,7 @@ Silniki, na których je instaluje:
 | Kubernetes | [Chart Helm](kubernetes.html), na klastrze, do którego sięga `kubectl`. Kontroler jest udostępniany za ingress; Runner i Builder używają trybów runnera i buildera chartu |
 | Bezpośrednio na tym serwerze | Bez kontenerów: Node.js, MariaDB i Ansible na serwerze, a AnsibleForms jako usługi systemd (Builder: jego plik binarny i BuildKit). Zobacz [Instalacja natywna](native.html) |
 
-Na Dockerze, Podmanie i Kubernetesie runnerem kontrolera lub Runnera jest [runner AnsibleForms](../rte/runner/), który uruchamia każde zadanie we własnym kontenerze lub podzie z obrazu środowiska uruchomieniowego, domyślnie `ansibleforms-rte-full`. Bezpośrednio na serwerze jest to [runner Node](../rte/run.html), który uruchamia każdy playbook wewnątrz własnej usługi (zobacz [Jak przebiega zadanie](../run/)).
+Na Dockerze, Podmanie i Kubernetesie runnerem kontrolera lub Runnera jest [runner AnsibleForms](../rte/runner/), który uruchamia każde zadanie we własnym kontenerze lub podzie z obrazu środowiska wykonawczego, domyślnie `ansibleforms-rte-full`. Bezpośrednio na serwerze jest to [runner Node](../rte/run.html), który uruchamia każdy playbook wewnątrz własnej usługi (zobacz [Jak przebiega zadanie](../run/)).
 
 Po instalacji ten sam program aktualizuje instalację, tworzy jej kopie zapasowe, pokazuje jej stan i ją usuwa. Przejmuje też AnsibleForms, którego sam nie zainstalował, na przykład skonfigurowany ręcznie z projektu Docker Compose (zobacz [Istniejąca instalacja](#an-existing-installation)).
 
@@ -166,7 +166,7 @@ Na Kubernetes Runner to tryb runnera chartu Helm i zawsze jest wychodzący: krea
 
 ## Builder
 
-Builder to [builder RTE](../rte/builder.html) dla AnsibleForms działającego gdzie indziej, w wersji 7.9.0 lub nowszej: buduje obrazy RTE, które definiuje to AnsibleForms, i wypycha je do ich rejestru. Podobnie jak Runner łączy się z AnsibleForms przez jeden WebSocket i nie przechowuje poświadczeń do bazy danych; nic nie sięga do niego z zewnątrz, więc nie ma portu na hoście. Kreator pyta o dwie własne rzeczy:
+Builder to [builder RTE](../rte/builder.html) dla AnsibleForms działającego gdzie indziej, w wersji 7.9.0 lub nowszej: buduje obrazy EE, które definiuje to AnsibleForms, i wypycha je do ich rejestru. Podobnie jak Runner łączy się z AnsibleForms przez jeden WebSocket i nie przechowuje poświadczeń do bazy danych; nic nie sięga do niego z zewnątrz, więc nie ma portu na hoście. Kreator pyta o dwie własne rzeczy:
 
 | Krok | O co pyta |
 |---|---|
@@ -210,7 +210,7 @@ Jako root *Bezpośrednio na tym serwerze* (`--mode native`) instaluje Buildera b
 
 Bez roota instalator go odrzuca i każe uruchomić go przez `sudo` albo zainstalować Buildera na Dockerze, Podmanie lub Kubernetesie. Potrzebuje wydania buildera z plikami binarnymi: starsza wersja to zgłasza. Aktualizacja, wycofanie, odinstalowanie i przejęcie działają jak dla natywnego Runnera (zobacz [Instalacja natywna](native.html)): aktualizacja przenosi builder do nowej wersji, a BuildKit do wersji ustalonej przez instalator. Serwer mieści tylko jednego natywnego Buildera, bo usługa i gniazdo BuildKit mają stałe nazwy.
 
-**BuildKit działa jako root.** To demon roota na serwerze, który wykonuje tam kroki `RUN` każdego buildu, z plików Dockerfile środowisk uruchomieniowych Projektanta. Przeznacz serwer tylko na buildy, a środowiska uruchomieniowe tylko dla zaufanych osób, albo zainstaluj Buildera na Dockerze, Podmanie lub Kubernetesie, gdzie jego BuildKit działa bez roota.
+**BuildKit działa jako root.** To demon roota na serwerze, który wykonuje tam kroki `RUN` każdego buildu, z plików Dockerfile środowisk wykonawczych Projektanta. Przeznacz serwer tylko na buildy, a środowiska wykonawcze tylko dla zaufanych osób, albo zainstaluj Buildera na Dockerze, Podmanie lub Kubernetesie, gdzie jego BuildKit działa bez roota.
 
 ---
 
@@ -383,7 +383,7 @@ Na Dockerze lub Podmanie aktualizacja kontrolera doprowadza też jego pliki do s
 
 Brakującego ustawienia bazy danych (`MYSQLDB_USER` lub hasła) nie da się wymyślić dla istniejącej bazy danych, więc aktualizacja zatrzymuje się wtedy przed jakąkolwiek zmianą. Wycofanie przywraca plik compose, `.env` i seed do poprzedniego stanu.
 
-Runner działa w tej samej wersji co jego AnsibleForms: najpierw zaktualizuj AnsibleForms, a potem jego Runnery. Aktualizacja Runnera przepisuje jego plik compose dla obrazów nowej wersji, runnera i środowiska uruchomieniowego jego zadań, i zachowuje jego `.env` i dane bez zmian. Tak samo jest z Builderem: najpierw zaktualizuj AnsibleForms, a potem jego Buildery, których aktualizacja przepisuje `docker-compose.yml` dla nowego obrazu i zachowuje `.env` oraz wolumin `work`. Aktualizacja natywnego Buildera przenosi builder do nowej wersji, a BuildKit do wersji ustalonej przez instalator, i zachowuje `builder.env`.
+Runner działa w tej samej wersji co jego AnsibleForms: najpierw zaktualizuj AnsibleForms, a potem jego Runnery. Aktualizacja Runnera przepisuje jego plik compose dla obrazów nowej wersji, runnera i środowiska wykonawczego jego zadań, i zachowuje jego `.env` i dane bez zmian. Tak samo jest z Builderem: najpierw zaktualizuj AnsibleForms, a potem jego Buildery, których aktualizacja przepisuje `docker-compose.yml` dla nowego obrazu i zachowuje `.env` oraz wolumin `work`. Aktualizacja natywnego Buildera przenosi builder do nowej wersji, a BuildKit do wersji ustalonej przez instalator, i zachowuje `builder.env`.
 
 ---
 

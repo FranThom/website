@@ -2,7 +2,7 @@
 layout: default
 title: Pojęcia
 nav_order: 4
-translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
+translated_from: b346a0c14aa2970bb64aa6a9144293d4c3ab8243
 ---
 
 # Pojęcia
@@ -31,7 +31,7 @@ Terminy używane w tej dokumentacji:
 | **[Runner](runners.html)** | Miejsce, w którym działa zadanie, dodawane w **Połączenia > Runnery**: runner AnsibleForms (typ `rte`) dla playbooków, `awx` (AWX lub odmiana `aap` albo `ascender`), `semaphore`, `rundeck` lub `jenkins` dla szablonów i jobów. Formularz wybiera go przez `runner:` albo działa na domyślnym runnerze swojego typu |
 | **[Runner AnsibleForms](rte/runner/)** | Własny runner AnsibleForms, typu `rte` (w aplikacji **AnsibleForms**): Runner, program w Go, który uruchamia każde zadanie we własnym kontenerze lub podzie |
 | **[Runner Node](rte/run.html)** | Pierwszy runner AnsibleForms, serwer uruchomiony z `AF_ROLE=rte`, który uruchamia każdy playbook wewnątrz własnego kontenera; przestarzały, usunięty w 8.0 |
-| **[Środowisko uruchomieniowe](runtime-environments.html)** | W skrócie RTE: obraz, w którym działa zadanie, z pythonem, ansible-core i kolekcjami (`ansibleforms-rte-full` lub własny) |
+| **[Środowisko wykonawcze](runtime-environments.html)** | W skrócie EE: obraz, w którym działa zadanie, z pythonem, ansible-core i kolekcjami (`ansibleforms-rte-full` lub własny) |
 | **[Punkt zatwierdzenia](forms/approval.html)** | Wstrzymanie zadania do chwili, gdy użytkownik z rolą zatwierdzającą je zatwierdzi lub odrzuci |
 | **[Workflow](workflows/)** | Graf playbooków, zatwierdzeń i innych workflow połączonych przy sukcesie, przy błędzie lub zawsze, w składni AWX |
 | **[Formularz wieloetapowy](forms/multistep.html)** | Przestarzały od wersji 7: formularz, który uruchamia kolejno kilka playbooków lub szablonów; zastępuje go workflow |

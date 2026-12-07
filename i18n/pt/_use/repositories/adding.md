@@ -3,7 +3,7 @@ layout: default
 title: Adicionar um repositório
 parent: Repositórios git
 nav_order: 1
-translated_from: 1a9675b7d6f448fc564170d122cedda1da002d71
+translated_from: 070d50f4a7e0323d81006ce2a51dbba7b6118d14
 ---
 
 # Adicionar um repositório

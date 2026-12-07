@@ -116,7 +116,7 @@ The folder must already exist in the branch: the app does not create it, so comm
 From 7.9.0 a repository turned off keeps its settings and its working tree, but the app neither pulls it nor reads it. Turn it off with **Disable** in its row menu, at once, or with the **Enabled** switch at the end of its **Details** tab, written by **Save**. While it is off:
 
 - it is not pulled: not on its schedule, not at start, not by **Pull all**, and a **Pull**, **Push** or **Reset** of it is refused, saying `The repository '<name>' is disabled`;
-- nothing is read from it: its forms, playbooks, inventories, workflows, roles, categories, constants, runtime environments and the objects of its usage types are left out, as if it were not there;
+- nothing is read from it: its forms, playbooks, inventories, workflows, roles, categories, constants, execution environments and the objects of its usage types are left out, as if it were not there;
 - nothing is saved into it: a save of the Designer or of an object it holds is refused, saying so.
 
 Turned on again, it is pulled at once in the background, or cloned when it never was. A repository added turned off is not cloned until it is turned on.

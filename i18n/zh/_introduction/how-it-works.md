@@ -2,7 +2,7 @@
 layout: default
 title: 工作原理
 nav_order: 2
-translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
+translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
 ---
 
 # 工作原理
@@ -18,12 +18,12 @@ translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
 
 ## 架构
 
-控制器是一个 Node.js 服务器，提供 Web 应用和 REST API，后端为 MySQL 数据库。它从 YAML 文件读取表单，自身不运行任何东西：它把每个作业交给一个 [运行器](runners.html)。playbook 会交给一个 [AnsibleForms 运行器](rte/runner/)，它为每个作业在各自的容器中，从某个[运行时环境](runtime-environments.html)的镜像运行 `ansible-playbook`；模板或作业则交给 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins：
+控制器是一个 Node.js 服务器，提供 Web 应用和 REST API，后端为 MySQL 数据库。它从 YAML 文件读取表单，自身不运行任何东西：它把每个作业交给一个 [运行器](runners.html)。playbook 会交给一个 [AnsibleForms 运行器](rte/runner/)，它为每个作业在各自的容器中，从某个[执行环境](runtime-environments.html)的镜像运行 `ansible-playbook`；模板或作业则交给 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins：
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">AnsibleForms 架构</title>
-<desc id="afd-desc">浏览器和可选的 MCP 客户端与控制器通信。控制器把数据存储在 MySQL 和持久化文件夹中，并连接数据源、密钥库、git 仓库、登录提供方、通知通道、syslog 服务器以及可选的模型提供方。它把每个作业交给一个运行器：playbook 交给一个或多个 AnsibleForms 运行器之一，每个运行器各通过一条 WebSocket 连接，运行器在每个作业一个的容器中运行 ansible-playbook 并把输出发回，容器来自某个运行时环境的镜像；模板或作业则交给 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins。</desc>
+<desc id="afd-desc">浏览器和可选的 MCP 客户端与控制器通信。控制器把数据存储在 MySQL 和持久化文件夹中，并连接数据源、密钥库、git 仓库、登录提供方、通知通道、syslog 服务器以及可选的模型提供方。它把每个作业交给一个运行器：playbook 交给一个或多个 AnsibleForms 运行器之一，每个运行器各通过一条 WebSocket 连接，运行器在每个作业一个的容器中运行 ansible-playbook 并把输出发回，容器来自某个执行环境的镜像；模板或作业则交给 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins。</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -118,7 +118,7 @@ translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
 <rect class="afd-inner afd-back afd-opt" x="401" y="559" width="150" height="60" rx="10"/>
 <rect class="afd-inner afd-opt" x="395" y="565" width="150" height="60" rx="10"/>
 <text class="afd-t" x="470" y="590" text-anchor="middle">作业容器</text>
-<text class="afd-s" x="470" y="608" text-anchor="middle">来自 RTE 镜像</text>
+<text class="afd-s" x="470" y="608" text-anchor="middle">来自 EE 镜像</text>
 <line class="afd-line" x1="470" y1="489" x2="470" y2="551" marker-end="url(#afd-arrow)"/>
 <text class="afd-s" x="478" y="538">每个作业一个容器</text>
 <line class="afd-go" x1="440" y1="332" x2="440" y2="373" marker-start="url(#afd-arrow)" marker-end="url(#afd-arrow)"/>
@@ -134,7 +134,7 @@ translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
 | **浏览器** | Vue Web 应用：表单、[设计器](gui/designer-and-git.html)、作业历史和设置 |
 | **控制器** | 对表单求值、记录作业、运行工作流和调度、把每个作业交给其运行器并跟踪它，并提供 [REST API](api/) |
 | **运行器** | 作业运行的地方，在 **连接 > 运行器** 下添加：表单用 `runner: <name>` 指定一个，或使用其类型的默认运行器（参见 [运行器](runners.html)） |
-| **AnsibleForms 运行器** | 一个或多个 [AnsibleForms 运行器](rte/runner/)：每个运行器在每个作业一个的容器中运行 [ansible 表单](forms/ansible.html)，容器使用某个[运行时环境](runtime-environments.html)的镜像及其 python 库和 collection，并通过一条 WebSocket 把输出和最终状态发回控制器，不持有数据库凭据（参见[作业如何运行](run/)） |
+| **AnsibleForms 运行器** | 一个或多个 [AnsibleForms 运行器](rte/runner/)：每个运行器在每个作业一个的容器中运行 [ansible 表单](forms/ansible.html)，容器使用某个[执行环境](runtime-environments.html)的镜像及其 python 库和 collection，并通过一条 WebSocket 把输出和最终状态发回控制器，不持有数据库凭据（参见[作业如何运行](run/)） |
 | **AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins** | 用于模板和作业的运行器：[AWX 表单](forms/awx.html) 启动作业模板或工作流模板，[Semaphore](forms/semaphore.html)、[Rundeck](forms/rundeck.html) 和 [Jenkins](forms/jenkins.html) 表单启动它们的某个作业，控制器跟踪其输出 |
 | **MySQL / MariaDB** | 保存作业及其输出、用户、凭据和连接；只有控制器读写它 |
 | **持久化文件夹** | 保存没有仓库保存的角色、类别和常量、表单文件、playbook、日志和备份 |

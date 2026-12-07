@@ -3,7 +3,7 @@ layout: default
 title: 認証情報の種類
 parent: 認証情報
 nav_order: 1
-translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
+translated_from: 67d992c5000a6b45e49070a0892e14c9f93f6ae2
 ---
 
 # 認証情報の種類
@@ -38,8 +38,8 @@ translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
 | Semaphore、Rundeck | その製品の API トークンとアドレス | その種類のランナー |
 | Jenkins | Jenkins のユーザー、その API トークンとアドレス | Jenkins ランナー |
 | HashiCorp Vault | Vault ストアがログインに使うトークンとアドレス | [HashiCorp Vault](../secret-stores/hashicorp-vault.html) シークレットストア |
-| コンテナーレジストリ | ユーザーと、そのパスワードまたはトークン。アドレスは含みません（レジストリが持ちます）。7.9.0 から | [レジストリ](../registries.html) 。ビルダーがランタイム環境をそこへプッシュし、ランナーがそこから取得します |
-| 署名鍵 | cosign の秘密鍵とそのパスワード。7.9.0 から | ランタイム環境の `sign` 。 [ビルダー](../rte/builder.html) がこれでイメージに署名します |
+| コンテナーレジストリ | ユーザーと、そのパスワードまたはトークン。アドレスは含みません（レジストリが持ちます）。7.9.0 から | [レジストリ](../registries.html) 。ビルダーが実行環境をそこへプッシュし、ランナーがそこから取得します |
+| 署名鍵 | cosign の秘密鍵とそのパスワード。7.9.0 から | 実行環境の `sign` 。 [ビルダー](../rte/builder.html) がこれでイメージに署名します |
 
 データベースの認証情報の種類には、MySQL、MSSQL、PostgreSQL、Oracle、MongoDB があります。7.5.0 からは [接続 > データベース](../databases.html) のデータベースがそれを選び、7.5.0 へのアップグレードでは、それぞれに同じ名前のデータベースが一つ作られます。
 
@@ -100,6 +100,6 @@ API と [構成シード](../seed/) では、種類は `userpass` 、 `ssh` 、 
 
 フォームが `ansibleCredentials` でこの認証情報を指定すると、ランナーは、プレイブックを実行するコンテナーの中で、鍵を非公開の一時ファイル（そのユーザーだけが読める専用のフォルダー）に書き込み、 `ansible_ssh_private_key_file` としてプレイブックに渡します。パスフレーズ付きの鍵は、そのジョブ専用に起動した `ssh-agent` に読み込まれ、読み込み後にファイルは削除されます。ファイルとエージェントは、失敗したジョブや中止したジョブも含め、ジョブの終了時になくなるので、鍵が残ることはありません。
 
-[RTE イメージ](../rte/images.html) には `ssh-agent` と `ssh-add` があります。これらを持たない独自のイメージでは、パスフレーズ付きの鍵を使うジョブは、その旨を示して失敗します。
+[EE イメージ](../rte/images.html) には `ssh-agent` と `ssh-add` があります。これらを持たない独自のイメージでは、パスフレーズ付きの鍵を使うジョブは、その旨を示して失敗します。
 
 フォームの `credentials` が SSH 認証情報を指定すると、鍵は `private_key` として、パスフレーズは `private_key_passphrase` としてプレイブックに渡されます。 [構成シード](../seed/) では、鍵は認証情報の `client_key` 、パスフレーズは `key_passphrase` です。

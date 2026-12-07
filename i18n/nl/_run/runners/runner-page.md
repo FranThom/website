@@ -3,7 +3,7 @@ layout: default
 title: "Runnerinstellingen"
 parent: Runners
 nav_order: 3
-translated_from: 75712fa0b088e7661ffd9e8e74c9780e269888bd
+translated_from: ad871a50242485eae263cd826f1795ea67641e61
 ---
 
 # De instellingen van een runner
@@ -57,7 +57,7 @@ Het tabblad Instellingen beheert een AnsibleForms-runner vanuit de controller, z
 
 Een Node-runner in databasemodus (verouderd) heeft geen socket: hij leest deze instellingen uit zijn eigen variabelen, en het tabblad vermeldt dat.
 
-**Standaardimage.** Vanaf 7.9.0 heeft een verbonden [Runner](../rte/runner/), die elke job in een eigen container draait, een **Standaardimage** op dit tabblad: het image waarin zijn jobs draaien als hun formulier er geen noemt. Het biedt `rte-full`, `rte-core` en de runtime-omgevingen van de Designer met een geslaagde build. Blijft het op **Zijn eigen image (RTE_IMAGE)**, dan draaien de jobs in de `RTE_IMAGE` van de Runner. Een formulier noemt zijn eigen image met `executionEnvironment` (zie [Zijn runtime-omgeving](../forms/ansible.html#its-runtime-environment)). Een Node-runner draait elke job in zijn eigen image, dus zijn tabblad heeft dat veld niet.
+**Standaardimage.** Vanaf 7.9.0 heeft een verbonden [Runner](../rte/runner/), die elke job in een eigen container draait, een **Standaardimage** op dit tabblad: het image waarin zijn jobs draaien als hun formulier er geen noemt. Het biedt `rte-full`, `rte-core` en de uitvoeringsomgevingen van de Designer met een geslaagde build. Blijft het op **Zijn eigen image (RTE_IMAGE)**, dan draaien de jobs in de `RTE_IMAGE` van de Runner. Een formulier noemt zijn eigen image met `executionEnvironment` (zie [Zijn uitvoeringsomgeving](../forms/ansible.html#its-execution-environment)). Een Node-runner draait elke job in zijn eigen image, dus zijn tabblad heeft dat veld niet.
 
 ---
 

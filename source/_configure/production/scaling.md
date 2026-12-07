@@ -35,7 +35,7 @@ Up to 7.7, the `controller` role was called `app`. Since 7.8.0 `AF_ROLE=app` is 
 
 ## The runner
 
-The runner that runs the playbooks has its own section: [AnsibleForms runner](../rte/runner/). AnsibleForms' own runner is the Runner, in Go, a product of its own with its own image (`ansibleforms-rte-runner`), not a role of this server. It starts each job in a container of its own, a pod on Kubernetes, of a [runtime environment](../runtime-environments.html)'s image, so the jobs' CPU and memory are taken on its container host or cluster, not in the runner's container. The section covers [its modes](../rte/modes.html), [several runners](../rte/several.html), [another datacenter](../rte/another-datacenter.html), and [the Node runner](../rte/run.html), the deprecated `rte` role above, which runs every playbook inside its own container.
+The runner that runs the playbooks has its own section: [AnsibleForms runner](../rte/runner/). AnsibleForms' own runner is the Runner, in Go, a product of its own with its own image (`ansibleforms-rte-runner`), not a role of this server. It starts each job in a container of its own, a pod on Kubernetes, of a [execution environment](../runtime-environments.html)'s image, so the jobs' CPU and memory are taken on its container host or cluster, not in the runner's container. The section covers [its modes](../rte/modes.html), [several runners](../rte/several.html), [another datacenter](../rte/another-datacenter.html), and [the Node runner](../rte/run.html), the deprecated `rte` role above, which runs every playbook inside its own container.
 
 ---
 

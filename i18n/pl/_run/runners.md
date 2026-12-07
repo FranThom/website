@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 2487fddb0c1cee5151125492380400cb28b678ea
+translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
 ---
 
 # Runnery
@@ -39,7 +39,7 @@ Od wersji 7 aplikacja sama niczego nie uruchamia: każde zadanie działa na **ru
 
 | Typ formularza | Działa na runnerze typu | Co jest uruchamiane |
 |---|---|---|
-| `ansible` | AnsibleForms | Playbook, w kontenerze środowiska uruchomieniowego |
+| `ansible` | AnsibleForms | Playbook, w kontenerze środowiska wykonawczego |
 | `awx`, `aap`, `ascender` | AWX (odmiany AWX, AAP i Ascender) | Szablon zadania lub workflow |
 | `semaphore` | Semaphore | Szablon Semaphore UI |
 | `rundeck` | Rundeck | Zadanie Rundeck |

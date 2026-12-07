@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instal·lació
 nav_order: 6
-translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
+translated_from: ce2e5a366666b32b258ed5077149245586731727
 ---
 
 # Kubernetes
@@ -313,13 +313,13 @@ helm install runner1 ansibleforms/ansibleforms \
 
 Sense token d'unió, el Runner demana unir-se i espera fins que un administrador l'aprova a **Connexions > Runners**. Un cop aprovat, s'autentica amb el seu propi `RTE_TOKEN`, desat al Secret `<release>-keys`: conserva aquest Secret amb la release. L' [instal·lador](installer.html#kubernetes) també instal·la aquest mode runner, quan tries el rol Runner i Kubernetes.
 
-**Un pod per tasca.** Per defecte el pod executa el runner d'AnsibleForms (`containers.rte.podPerJob.image`), com fa el pod del servidor: cada tasca s'executa en un pod propi a partir de `containers.rte.image`, i el pod del Runner només conserva la seva cua i la seva memòria cau dels fitxers de les tasques. Les tasques no munten cap volum tret que `containers.rte.podPerJob.mounts` n'indiqui un, i les ubica `containers.rte.podPerJob`, no `containers.server` (consulta [Ubicar els pods de les tasques](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` executa en canvi el runner de Node, cada tasca al seu pod. Si véns del runner de Node, els fitxers dels seus playbooks necessiten la mateixa cura que per al [runner del pod del servidor](#4-choose-the-rte-image). Consulta [El runner a Kubernetes](../rte/runner/kubernetes.html#with-helm) per al Role i la resta.
+**Un pod per tasca.** Per defecte el pod executa el runner d'AnsibleForms (`containers.rte.podPerJob.image`), com fa el pod del servidor: cada tasca s'executa en un pod propi a partir de `containers.rte.image`, i el pod del Runner només conserva la seva cua i la seva memòria cau dels fitxers de les tasques. Les tasques no munten cap volum tret que `containers.rte.podPerJob.mounts` n'indiqui un, i les ubica `containers.rte.podPerJob`, no `containers.server` (consulta [Ubicar els pods de les tasques](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` executa en canvi el runner de Node, cada tasca al seu pod. Si véns del runner de Node, els fitxers dels seus playbooks necessiten la mateixa cura que per al [runner del pod del servidor](#4-choose-the-ee-image). Consulta [El runner a Kubernetes](../rte/runner/kubernetes.html#with-helm) per al Role i la resta.
 
 ---
 
 ## Un Builder a Kubernetes
 
-Amb `builder.enabled`, el chart només instal·la el [builder RTE](../rte/builder.html), que construeix les imatges RTE que defineix un AnsibleForms instal·lat en un altre lloc, des de la 7.9.0, i les puja al seu registre. Truca a l'aplicació com ho fa un Runner i hi manté un WebSocket obert, així que no necessita cap base de dades, cap clau de xifratge ni cap port entrant, només la seva sortida cap a l'aplicació i cap als registres. El seu pod necessita un namespace al nivell **privileged** de Pod Security (consulta [Pod Security](#pod-security) més avall):
+Amb `builder.enabled`, el chart només instal·la el [builder RTE](../rte/builder.html), que construeix les imatges EE que defineix un AnsibleForms instal·lat en un altre lloc, des de la 7.9.0, i les puja al seu registre. Truca a l'aplicació com ho fa un Runner i hi manté un WebSocket obert, així que no necessita cap base de dades, cap clau de xifratge ni cap port entrant, només la seva sortida cap a l'aplicació i cap als registres. El seu pod necessita un namespace al nivell **privileged** de Pod Security (consulta [Pod Security](#pod-security) més avall):
 
 ```bash
 kubectl create namespace builders

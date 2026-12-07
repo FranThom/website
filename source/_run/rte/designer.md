@@ -1,14 +1,14 @@
 ---
 layout: default
 title: In the Designer
-parent: Runtime environments
+parent: Execution environments
 nav_order: 2
 ---
 
-# Runtime environments in the Designer
+# Execution environments in the Designer
 {: .no_toc }
 
-Define a runtime environment in the Designer, keep it in git, build it
+Define an execution environment in the Designer, keep it in git, build it
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -22,31 +22,31 @@ For form authors and administrators: describe the image your playbooks need, and
 
 ## Build it in the Designer
 
-From 7.9.0 you describe a runtime environment in the Designer; a [builder](builder.html) builds its image, pushes and signs it.
+From 7.9.0 you describe an execution environment in the Designer; a [builder](builder.html) builds its image, pushes and signs it.
 
-1. Give a repository the **Runtime environments** usage (Settings > Repositories); it holds the definitions.
-2. Open the Designer's **Runtime environments**, click **New runtime environment**, and fill it in on **Visual** or **YAML**.
+1. Give a repository the **Execution environments** usage (Settings > Repositories); it holds the definitions.
+2. Open the Designer's **Execution environments**, click **New execution environment**, and fill it in on **Visual** or **YAML**.
 3. **Save**, then **Push** to commit it to the repository, and **Build**: the build is a job on the **Jobs** page, its log live.
 
-Every runtime environment is built from `ansibleforms-rte-base` of the app's release, so one tagged `app` whose image was built for an older release is shown as such on the **Runtime environments** page, with **Rebuild them**.
+Every execution environment is built from `ansibleforms-rte-base` of the app's release, so one tagged `app` whose image was built for an older release is shown as such on the **Execution environments** page, with **Rebuild them**.
 
-A form runs its jobs in a runtime environment with a successful build by naming it, `executionEnvironment: rte-netapp`, on a runner that runs each job in a container of its own (see [Its runtime environment](../forms/ansible.html#its-runtime-environment)).
+A form runs its jobs in an execution environment with a successful build by naming it, `executionEnvironment: rte-netapp`, on a runner that runs each job in a container of its own (see [Its execution environment](../forms/ansible.html#its-execution-environment)).
 
 ---
 
 ## The definition
 
-Each runtime environment is a folder of its own in the repository, named after it, that holds only its definition:
+Each execution environment is a folder of its own in the repository, named after it, that holds only its definition:
 
 ```text
 rte-netapp/
   rte.yaml
 ```
 
-Its `rte.yaml` lists what goes into the image, under `runner_rte:`:
+Its `rte.yaml` lists what goes into the image, under `runner_execution_environments:`:
 
 ```yaml
-runner_rte:
+runner_execution_environments:
   - name: rte-netapp
     description: NetApp playbooks of the storage team
     arch: all
@@ -70,9 +70,11 @@ runner_rte:
 
 Every key but the name can be left out; the **YAML** tab's toolbar sets each part in a dialog.
 
+Before 7.10.0 the key was `runner_rte:`, and it is still read: the Designer renames it when it saves an entry of the file.
+
 | Key | What it is |
 |---|---|
-| `name` | The runtime environment's name, its folder's and its image's: lower case letters, digits, dots, dashes and underscores |
+| `name` | The execution environment's name, its folder's and its image's: lower case letters, digits, dots, dashes and underscores |
 | `arch` | `all`, one image for amd64 and arm64 as the published ones, or `amd64` or `arm64` alone; `all` when left out. An architecture other than the builder host's needs [QEMU on that host](builder.html#amd64-and-arm64) |
 | `python` | The python the image runs, from 3.11 to 3.15; 3.15 when left out |
 | `ansible_core` | An ansible-core release (`2.22`) or version (`2.22.0`) that runs on that python; the newest one that does when left out |
@@ -87,6 +89,6 @@ The Dockerfile, `ansible.cfg` and the requirements files are written again for e
 
 ---
 
-## The Runtime environments section
+## The Execution environments section
 
-The section has the Designer's file explorer and editor, as the others have. The explorer lists each definition, with **New runtime environment** in its header. The **Visual** tab shows the **Base image** the runtime environment is built on, the **YAML** tab has the text editor's buttons, and **Validate** checks the YAML that is open. The history of a runtime environment is the git history of its file, each version showing its entry (see [The Designer](../designer/)).
+The section has the Designer's file explorer and editor, as the others have. The explorer lists each definition, with **New execution environment** in its header. The **Visual** tab shows the **Base image** the execution environment is built on, the **YAML** tab has the text editor's buttons, and **Validate** checks the YAML that is open. The history of an execution environment is the git history of its file, each version showing its entry (see [The Designer](../designer/)).

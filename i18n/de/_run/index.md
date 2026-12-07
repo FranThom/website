@@ -3,13 +3,13 @@ layout: default
 title: Wie ein Job läuft
 nav_order: 1
 permalink: /run/
-translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
+translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
 ---
 
 # Wie ein Job läuft
 {: .no_toc }
 
-Vom gestarteten Formular zum Container einer Laufzeitumgebung
+Vom gestarteten Formular zum Container einer Ausführungsumgebung
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,9 +27,9 @@ Ein gestartetes Formular wird zu einem Job, und der Job geht drei Schritte vom C
 
 1. **Der Controller** : Er prüft das Formular, speichert den Job und übergibt ihn einem Runner, dem vom Formular genannten oder dem Standard seines Typs
 2. **Der Runner** : der eigene Runner von AnsibleForms für Playbooks und Workflows, oder AWX, AAP, Ascender, Jenkins, Rundeck oder Semaphore
-3. **Der Container** : Der Runner von AnsibleForms startet für den Job einen Container mit dem Image einer Laufzeitumgebung, an seinem Ende entfernt
+3. **Der Container** : Der Runner von AnsibleForms startet für den Job einen Container mit dem Image einer Ausführungsumgebung, an seinem Ende entfernt
 
-Der Controller führt selbst kein Playbook aus. Der veraltete Node-Runner führt stattdessen jedes Playbook in seinem eigenen Container aus, dessen Image dann die Laufzeitumgebung ist, und ein Runner eines anderen Produkts führt seine Templates und Jobs so aus, wie dieses Produkt es tut.
+Der Controller führt selbst kein Playbook aus. Der veraltete Node-Runner führt stattdessen jedes Playbook in seinem eigenen Container aus, dessen Image dann die Ausführungsumgebung ist, und ein Runner eines anderen Produkts führt seine Templates und Jobs so aus, wie dieses Produkt es tut.
 
 ---
 
@@ -99,7 +99,7 @@ Ein Playbook-Job auf dem AnsibleForms-Runner, dem Runner in Go, durchläuft dies
 <text class="afg-s" x="472" y="389" text-anchor="middle">am Ende entfernt</text>
 <rect class="afg-box" x="600" y="236" width="152" height="60" rx="10"/>
 <text class="afg-t" x="676" y="261" text-anchor="middle">Registry</text>
-<text class="afg-s" x="676" y="279" text-anchor="middle">Laufzeitumgebungen</text>
+<text class="afg-s" x="676" y="279" text-anchor="middle">Ausführungsumgebungen</text>
 <rect class="afg-box" x="600" y="326" width="152" height="60" rx="10"/>
 <text class="afg-t" x="676" y="351" text-anchor="middle">Verwaltete Hosts</text>
 <text class="afg-s" x="676" y="369" text-anchor="middle">ssh, WinRM, APIs</text>
@@ -132,7 +132,7 @@ Ein Playbook-Job auf dem AnsibleForms-Runner, dem Runner in Go, durchläuft dies
 1. **Start** : der Browser startet ein Formular, der Controller prüft es und seine Werte und speichert den Job
 2. **Wahl und Siegel** : der Controller nimmt den Runner, den das Formular nennt, sonst den Standard seines Typs, und versiegelt die Geheimnisse des Jobs für ihn
 3. **Übergabe** : der Controller-Knoten, der den Socket des Runners hält, sendet ihm den Job, mit seinen Dateien und seinen versiegelten Geheimnissen
-4. **Pull** : das Image des Jobs, eine Laufzeitumgebung, wird mit dem Login seiner Registry aus dieser Registry geholt
+4. **Pull** : das Image des Jobs, eine Ausführungsumgebung, wird mit dem Login seiner Registry aus dieser Registry geholt
 5. **Container** : der Runner startet einen neuen Container dieses Images, auf Kubernetes einen Pod, und schreibt den Job auf dessen stdin
 6. **Ausführung** : in diesem Container führt ansible-core das Playbook aus, das die verwalteten Hosts über ssh, WinRM oder ihre APIs erreicht
 7. **Ausgabe** : der Runner liest die Zeilen des Jobs aus den Logs des Containers, hält sie in seinem Spool und sendet sie über den Socket; der Controller speichert jede einmal und bestätigt sie
@@ -150,4 +150,4 @@ Jede Gruppe dieses Abschnitts behandelt einen dieser Teile:
 |---|---|
 | [Runner](../runners.html) | Die Runner-Typen, einen hinzufügen und einen freigeben, der beitreten will, und die Einstellungen eines Runners |
 | [AnsibleForms-Runner](../rte/runner/) | Der eigene Runner von AnsibleForms: seine Modi und Einstellungen, auf Docker, Podman oder Kubernetes, und mehrere davon |
-| [Laufzeitumgebungen](../runtime-environments.html) | Was das Image eines Jobs enthält, eine im Designer definieren, der Builder, die Registries |
+| [Ausführungsumgebungen](../runtime-environments.html) | Was das Image eines Jobs enthält, eine im Designer definieren, der Builder, die Registries |

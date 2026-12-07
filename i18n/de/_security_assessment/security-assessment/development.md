@@ -2,7 +2,7 @@
 layout: default
 title: Sichere Entwicklung
 nav_order: 3
-translated_from: 6c2b86b3d4bc18593222ffd256f28e8150cf4ca4
+translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
 ---
 
 # Sichere Entwicklung
@@ -58,7 +58,7 @@ Zwei weitere laufen bei jedem Pull Request und berichten darüber:
 Der Code und seine Abhängigkeiten werden nach dem Merge erneut geprüft:
 
 * **CodeQL** analysiert außerdem jeden Push nach `main` und in die Release-Branches sowie jede Woche die gesamte Codebasis: Eine neue CodeQL-Regel prüft dann auch den Code, der vor ihr gemergt wurde.
-* **Dependabot** öffnet für jede neue Version einer Abhängigkeit einen Pull Request: für die npm-Pakete des Servers und der Oberfläche, die Python-Pakete der Laufzeitumgebung und die GitHub Actions der Pipelines jede Woche, und für die Basis-Images der Container jeden Tag.
+* **Dependabot** öffnet für jede neue Version einer Abhängigkeit einen Pull Request: für die npm-Pakete des Servers und der Oberfläche, die Python-Pakete der Ausführungsumgebung und die GitHub Actions der Pipelines jede Woche, und für die Basis-Images der Container jeden Tag.
 * Die Basis-Images sind per Digest fixiert (`node:26-trixie-slim@sha256:...`), sodass ein Build genau das geprüfte Image verwendet. Dependabot aktualisiert den Digest, wenn das Image upstream neu gebaut wird.
 
 ---
@@ -68,8 +68,8 @@ Der Code und seine Abhängigkeiten werden nach dem Merge erneut geprüft:
 Ein Release wird ausschließlich von GitHub Actions gebaut und veröffentlicht, nie vom Rechner eines Entwicklers:
 
 * Ein Release wird aus `main` (oder `release/6.x`) erstellt, mit einem Changelog, das aus seinen Pull Requests gebaut wird.
-* Die Images werden vom [Publish-Workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) gebaut und in die GitHub Container Registry `ghcr.io/ansibleforms/ansibleforms` gepusht, mit [den Images der Laufzeitumgebung](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) daneben. Der Workflow und seine Logs sind öffentlich, sodass jeder sehen kann, was in ein Image eingeflossen ist.
-* Die Images der Anwendung und der Laufzeitumgebung laufen als unprivilegierter Benutzer `node` (uid 1000), nie als root.
+* Die Images werden vom [Publish-Workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) gebaut und in die GitHub Container Registry `ghcr.io/ansibleforms/ansibleforms` gepusht, mit [den Images der Ausführungsumgebung](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) daneben. Der Workflow und seine Logs sind öffentlich, sodass jeder sehen kann, was in ein Image eingeflossen ist.
+* Die Images der Anwendung und der Ausführungsumgebung laufen als unprivilegierter Benutzer `node` (uid 1000), nie als root.
 
 ---
 

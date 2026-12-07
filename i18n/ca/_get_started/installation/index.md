@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 13c9af83ae6fa40d093d365f29f8d474e61c0632
+translated_from: 3141f6742f9ec410336e7f2a54a2bdb1c4c2b2f4
 ---
 
 # Instal·lació
@@ -63,7 +63,7 @@ Les quatre imatges es construeixen en la mateixa execució i porten les mateixes
 
 L'antic repositori de Docker Hub, `ansibleguy/ansibleforms`, ja no s'actualitza. Conserva les seves versions existents, però no rep versions noves de cap de les dues línies. Si hi fas pull, canvia a `ghcr.io/ansibleforms/ansibleforms` amb la mateixa etiqueta per continuar rebent actualitzacions.
 
-Les etiquetes següents estan disponibles a cada imatge; les imatges RTE comencen a la 7.0.0, així que no tenen etiquetes 6.x:
+Les etiquetes següents estan disponibles a cada imatge; les imatges EE comencen a la 7.0.0, així que no tenen etiquetes 6.x:
 
 | Etiqueta | Apunta a |
 |---|---|

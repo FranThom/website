@@ -5,7 +5,7 @@ parent: Repozytoria git
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
+translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
 ---
 
 # Konfiguracja w git
@@ -29,7 +29,7 @@ Krok **Zastosowanie** repozytorium, w jego kreatorze i na karcie **Zastosowanie*
 
 | Nagłówek | Typy zastosowania (flaga) |
 |---|---|
-| **Projektant** | **Kategorie** (`use_for_categories`), **Stałe** (`use_for_constants`), **Formularze** (`use_for_forms`), **Inwentarze** (`use_for_inventories`), **Playbooki** (`use_for_playbooks`), **Workflowy** (`use_for_workflows`), **Środowiska uruchomieniowe** (`use_for_rte`, od 7.9.0) |
+| **Projektant** | **Kategorie** (`use_for_categories`), **Stałe** (`use_for_constants`), **Formularze** (`use_for_forms`), **Inwentarze** (`use_for_inventories`), **Playbooki** (`use_for_playbooks`), **Workflowy** (`use_for_workflows`), **Środowiska wykonawcze** (`use_for_rte`, od 7.9.0) |
 | **Zadania** | **Harmonogramy** (`use_for_schedules`) |
 | **System** | **Ogólne** (`use_for_general`) |
 | **Wygląd** | **Wartości domyślne** (`use_for_defaults`), **Logo** (`use_for_logo`), **Ikona** (`use_for_icon`), **Nazwa** (`use_for_name`), **Linki** (`use_for_links`), **Etykiety** (`use_for_labels`), **Ogłoszenia** (`use_for_announcements`) |
@@ -357,7 +357,7 @@ controller_registries:
     tls_verify: false
 ```
 
-`url` rejestru to jego host, z portem i ścieżką, jeśli są. Jego `credential` pomija się dla rejestru publicznego, a `tls_verify` jest włączone, dopóki nie powiesz inaczej. Wpisu, który wciąż wskazuje środowisko uruchomieniowe (`registry: { name: ghcr }`), nie można usunąć.
+`url` rejestru to jego host, z portem i ścieżką, jeśli są. Jego `credential` pomija się dla rejestru publicznego, a `tls_verify` jest włączone, dopóki nie powiesz inaczej. Wpisu, który wciąż wskazuje środowisko wykonawcze (`registry: { name: ghcr }`), nie można usunąć.
 
 ### Runnery
 

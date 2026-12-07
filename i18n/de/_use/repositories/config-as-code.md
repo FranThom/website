@@ -5,7 +5,7 @@ parent: Git-Repositories
 nav_order: 5
 redirect_from:
   - /config/
-translated_from: a7e48f1320829944f8fa8cc3e48cf1783b7f6644
+translated_from: f87f059cd2702d4cee304e739eb40e62eefe4fa5
 ---
 
 # Konfiguration in git
@@ -29,7 +29,7 @@ Der Schritt **Verwendung** eines Repositorys, in seinem Assistenten und auf dem 
 
 | Überschrift | Verwendungstypen (Flag) |
 |---|---|
-| **Designer** | **Kategorien** (`use_for_categories`), **Konstanten** (`use_for_constants`), **Formulare** (`use_for_forms`), **Inventare** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Laufzeitumgebungen** (`use_for_rte`, ab 7.9.0) |
+| **Designer** | **Kategorien** (`use_for_categories`), **Konstanten** (`use_for_constants`), **Formulare** (`use_for_forms`), **Inventare** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Ausführungsumgebungen** (`use_for_rte`, ab 7.9.0) |
 | **Jobs** | **Zeitpläne** (`use_for_schedules`) |
 | **System** | **Allgemein** (`use_for_general`) |
 | **Erscheinungsbild** | **Standardwerte** (`use_for_defaults`), **Logo** (`use_for_logo`), **Symbol** (`use_for_icon`), **Name** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Ankündigungen** (`use_for_announcements`) |
@@ -357,7 +357,7 @@ controller_registries:
     tls_verify: false
 ```
 
-Die `url` einer Registry ist ihr Host, mit Port und Pfad, falls vorhanden. Ihre `credential` entfällt bei einer öffentlichen Registry, und `tls_verify` ist an, wenn nichts anderes steht. Ein Eintrag, den noch eine Laufzeitumgebung nennt (`registry: { name: ghcr }`), kann nicht entfernt werden.
+Die `url` einer Registry ist ihr Host, mit Port und Pfad, falls vorhanden. Ihre `credential` entfällt bei einer öffentlichen Registry, und `tls_verify` ist an, wenn nichts anderes steht. Ein Eintrag, den noch eine Ausführungsumgebung nennt (`registry: { name: ghcr }`), kann nicht entfernt werden.
 
 ### Runner
 

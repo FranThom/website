@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: 升级
 nav_order: 4
-translated_from: fa2d66055d3b9129c2c23753cd54bd4f646cb3ad
+translated_from: d9a82ec89cef4d21a090707951e18e9e66659f46
 ---
 
 # Kubernetes
@@ -49,7 +49,7 @@ chart 7.3.0 让应用旁边的运行器（在 chart 7.9.0 之前是 Node 运行�
 
 ## 从 7.8 到 7.9
 
-chart 7.9.0 用 Go 编写的 [Runner](../rte/runner/) 取代 Node 运行器，每个作业在独立的 pod 中运行（参见 [选择 RTE 镜像](../installation/kubernetes.html#4-choose-the-rte-image)）：
+chart 7.9.0 用 Go 编写的 [Runner](../rte/runner/) 取代 Node 运行器，每个作业在独立的 pod 中运行（参见 [选择 EE 镜像](../installation/kubernetes.html#4-choose-the-ee-image)）：
 
 * playbook 从共享卷读取的文件须放入其仓库，或列在 `containers.rte.podPerJob.mounts` 中
 * `containers.rte.podPerJob.enabled: false` 保留 Node 运行器，每个作业像以前一样在其容器中运行
@@ -57,7 +57,7 @@ chart 7.9.0 用 Go 编写的 [Runner](../rte/runner/) 取代 Node 运行器，�
 
 ### 使用卷中角色或集合的 playbook
 
-在 Docker 上，每个作业都会在 `/etc/ansible/roles` 和 `/etc/ansible/collections` 获得卷中共享的角色和集合。在 Kubernetes 上，作业的 pod 只挂载 [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image) 列出的路径，因此使用它们的 playbook 会失败。
+在 Docker 上，每个作业都会在 `/etc/ansible/roles` 和 `/etc/ansible/collections` 获得卷中共享的角色和集合。在 Kubernetes 上，作业的 pod 只挂载 [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-ee-image) 列出的路径，因此使用它们的 playbook 会失败。
 
 在 values 文件中把两者以只读方式挂载到每个作业的 pod：
 

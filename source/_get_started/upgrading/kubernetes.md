@@ -48,7 +48,7 @@ The chart also installs a runner on its own since 7.3.0, with `runner.enabled` (
 
 ## From 7.8 to 7.9
 
-Chart 7.9.0 runs the [Runner](../rte/runner/) in Go in place of the Node runner, each job in a pod of its own (see [Choose the RTE image](../installation/kubernetes.html#4-choose-the-rte-image)):
+Chart 7.9.0 runs the [Runner](../rte/runner/) in Go in place of the Node runner, each job in a pod of its own (see [Choose the EE image](../installation/kubernetes.html#4-choose-the-ee-image)):
 
 * A playbook's files on the shared volume go in its repository or in `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` keeps the Node runner, every job in its container as before
@@ -56,7 +56,7 @@ Chart 7.9.0 runs the [Runner](../rte/runner/) in Go in place of the Node runner,
 
 ### Playbooks that use roles or collections from the volume
 
-On Docker every job gets the volume's shared roles and collections, at `/etc/ansible/roles` and `/etc/ansible/collections`. On Kubernetes a job's pod mounts only what [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image) lists, so a playbook using them fails.
+On Docker every job gets the volume's shared roles and collections, at `/etc/ansible/roles` and `/etc/ansible/collections`. On Kubernetes a job's pod mounts only what [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-ee-image) lists, so a playbook using them fails.
 
 Mount both into every job's pod, read-only, in your values file:
 

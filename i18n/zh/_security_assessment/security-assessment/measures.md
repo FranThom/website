@@ -2,7 +2,7 @@
 layout: default
 title: 安全措施
 nav_order: 2
-translated_from: a28dbf3ca29fc59f1696f4ad800757b53fbad7aa
+translated_from: 17b01c4577531c2fff245901f9d1d96cdbd3e40e
 ---
 
 # 安全措施
@@ -30,7 +30,7 @@ AnsibleForms 是自托管的，运行在您的基础设施上，数据保存在�
 |---|---|---|
 | 应用程序 | 网页界面、REST API、调度器 | 本身不保存数据：一切都在数据库中 |
 | MySQL 或 MariaDB | 应用程序的数据库 | 用户、组、凭据（已加密）、作业及其 extravars 和输出、审计日志 |
-| AnsibleForms 运行器 | 在各自的容器中运行每个 playbook，容器使用某个运行时环境的镜像 | 它运行的作业的文件、仅在作业运行期间存在的该作业的机密，以及对容器引擎套接字或 API 的访问 |
+| AnsibleForms 运行器 | 在各自的容器中运行每个 playbook，容器使用某个执行环境的镜像 | 它运行的作业的文件、仅在作业运行期间存在的该作业的机密，以及对容器引擎套接字或 API 的访问 |
 | 持久化文件夹 | 配置、表单、playbook 和上传的文件 | 表单和 playbook 使用的文件 |
 
 完整的介绍请参阅[工作原理](../how-it-works.html)，运行器请参阅[安全边界](../rte/runner/#the-security-boundary)。

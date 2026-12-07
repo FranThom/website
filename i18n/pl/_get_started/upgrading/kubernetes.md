@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Aktualizacja
 nav_order: 4
-translated_from: fa2d66055d3b9129c2c23753cd54bd4f646cb3ad
+translated_from: d9a82ec89cef4d21a090707951e18e9e66659f46
 ---
 
 # Kubernetes
@@ -49,7 +49,7 @@ Od wersji 7.3.0 chart instaluje też samodzielny runner, przez `runner.enabled` 
 
 ## Z 7.8 do 7.9
 
-Chart 7.9.0 uruchamia [Runner](../rte/runner/) w Go zamiast runnera Node, każde zadanie we własnym podzie (zobacz [Wybór obrazu RTE](../installation/kubernetes.html#4-choose-the-rte-image)):
+Chart 7.9.0 uruchamia [Runner](../rte/runner/) w Go zamiast runnera Node, każde zadanie we własnym podzie (zobacz [Wybór obrazu EE](../installation/kubernetes.html#4-choose-the-ee-image)):
 
 * Pliki playbooka ze wspólnego woluminu: w jego repozytorium lub w `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` zachowuje runner Node, każde zadanie w jego kontenerze jak wcześniej
@@ -57,7 +57,7 @@ Chart 7.9.0 uruchamia [Runner](../rte/runner/) w Go zamiast runnera Node, każde
 
 ### Playbooki korzystające z ról lub kolekcji z woluminu
 
-W Dockerze każde zadanie dostaje role i kolekcje woluminu, w `/etc/ansible/roles` i `/etc/ansible/collections`. W Kubernetesie pod zadania montuje tylko to, co wymienia [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image), więc playbook, który ich używa, zawodzi.
+W Dockerze każde zadanie dostaje role i kolekcje woluminu, w `/etc/ansible/roles` i `/etc/ansible/collections`. W Kubernetesie pod zadania montuje tylko to, co wymienia [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-ee-image), więc playbook, który ich używa, zawodzi.
 
 Zamontuj oba w podzie każdego zadania, tylko do odczytu, w swoim pliku wartości:
 

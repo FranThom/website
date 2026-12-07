@@ -3,7 +3,7 @@ layout: default
 title: Node 运行器
 parent: AnsibleForms 运行器
 nav_order: 7
-translated_from: 09d7d9e2404cf1f24fd7a8d4ca61ba71a7ad3260
+translated_from: 39e9885f5278f9f8bceb69c734b8b26cad757e5d
 ---
 
 # Node 运行器
@@ -23,7 +23,7 @@ translated_from: 09d7d9e2404cf1f24fd7a8d4ca61ba71a7ad3260
 
 ## 它是什么
 
-Node 运行器是以 `AF_ROLE=rte` 启动的 控制器，搭配 python 和 ansible，没有 Web 界面。它是 AnsibleForms 7 的第一个运行器，也是唯一支持已弃用的数据库模式的运行器。它的镜像就是运行时环境本身： [已发布的镜像](images.html) 之一，即 `ansibleforms-rte-base`、`-core` 或 `-full`，或基于它们构建的镜像，每个 playbook 都作为子进程在其容器内运行。它已弃用，并将与数据库模式一起在 8.0 中移除。
+Node 运行器是以 `AF_ROLE=rte` 启动的 控制器，搭配 python 和 ansible，没有 Web 界面。它是 AnsibleForms 7 的第一个运行器，也是唯一支持已弃用的数据库模式的运行器。它的镜像就是执行环境本身： [已发布的镜像](images.html) 之一，即 `ansibleforms-rte-base`、`-core` 或 `-full`，或基于它们构建的镜像，每个 playbook 都作为子进程在其容器内运行。它已弃用，并将与数据库模式一起在 8.0 中移除。
 
 ---
 
@@ -129,7 +129,7 @@ Node 运行器是您自己运行的容器，可以位于控制器旁边，也可
 * **服务器**：与控制器相同的 Node.js 服务器，在 `tini` 下以 `AF_ROLE=rte`（在镜像中设置）启动
 * **省略的部分**：Web 界面、登录、调度器、worker 以及所有数据库模块，此角色不会加载它们
 * **监听的内容**：其 `PORT`（`8000`）：用于探针的 `/live` 和 `/ready`、用于 Prometheus 的 `/metrics`，入站模式下还有控制器连接的套接字 `/rte/v1/socket`。出站运行器不接受来自控制器的连接
-* **Python 和 ansible**：由您选择的镜像层提供（参见 [RTE 镜像](images.html#the-rte-images)）
+* **Python 和 ansible**：由您选择的镜像层提供（参见 [EE 镜像](images.html#the-ee-images)）
 * **用户**：服务器和每个 playbook 都以 `node`（uid 1000）运行，从不以 root 运行
 
 **与控制器共享什么。** 它的令牌；使用 `RTE_FILES=local` 时还有控制器的文件。使用默认的 `RTE_FILES=transfer` 时，playbook 和清单随每个作业一起传送，运行器不需要共享磁盘：

@@ -3,7 +3,7 @@ layout: default
 title: Aktualizacja do v7
 parent: Aktualizacja
 nav_order: 0.5
-translated_from: 4a686c96219fa0f0144b17898d87f48438fb466f
+translated_from: b9bc64e051d3a3a4214da817aa15269ee166932d
 ---
 
 # Aktualizacja do v7
@@ -85,7 +85,7 @@ Wersja 7 zmienia sposób uruchamiania playbooków i zaostrza kilka ustawień dom
 
 ### Playbooki działają na runnerze
 
-Wersja 7 nie uruchamia już `ansible-playbook` w kontenerze AnsibleForms, a obraz aplikacji nie zawiera już ansible ani pythona. Zadanie formularza z playbookiem trafia do [runnera](runners.html) typu AnsibleForms, który uruchamia je w środowisku uruchomieniowym, obrazie z pythonem, ansible-core i kolekcjami (zobacz [Jak przebiega zadanie](run/)). Sposób instalacji AnsibleForms decyduje, który runner działa obok aplikacji:
+Wersja 7 nie uruchamia już `ansible-playbook` w kontenerze AnsibleForms, a obraz aplikacji nie zawiera już ansible ani pythona. Zadanie formularza z playbookiem trafia do [runnera](runners.html) typu AnsibleForms, który uruchamia je w środowisku wykonawczym, obrazie z pythonem, ansible-core i kolekcjami (zobacz [Jak przebiega zadanie](run/)). Sposób instalacji AnsibleForms decyduje, który runner działa obok aplikacji:
 
 | Jak uruchamiasz AnsibleForms | Jego runner |
 |---|---|
@@ -101,7 +101,7 @@ Od wersji 7.3.0 aplikacja łączy się z runnerem i utrzymuje otwarty jeden WebS
 | `RTE_MODE` | `inbound`: aplikacja łączy się z runnerem. Runner w innej sieci używa `outbound` (zobacz [Tryby](rte/modes.html)). |
 | `RTE_TOKEN` | Token o długości co najmniej 16 znaków. Aplikacja loguje się nim do gniazda runnera, a runner bez niego nie uruchomi się. |
 | `RTE_FILES` | `local`, gdy runner montuje ten sam folder trwały co aplikacja, tak jak obok niej, aby znajdował playbooki i repozytoria. |
-| `AF_ROLE` | Tylko runner Node: `rte`. Obrazy środowiska uruchomieniowego już to ustawiają. |
+| `AF_ROLE` | Tylko runner Node: `rte`. Obrazy środowiska wykonawczego już to ustawiają. |
 
 Następnie daj zadaniom to, co kontener aplikacji 6.5 montował dla ansible: `ansible.cfg` w `/etc/ansible/ansible.cfg`, Twoje role w `/etc/ansible/roles`, Twoje kolekcje w `/etc/ansible/collections` i folder ssh w `/home/node/.ssh`:
 
@@ -133,9 +133,9 @@ Seed odczytuje `RTE_TOKEN` ze środowiska aplikacji. Zobacz [Runnery](runners.ht
 > **Ten sam kontrakt dla aplikacji i runnera** Aplikacja rozwiązuje poświadczenia zadania i przekazuje je do runnera zaszyfrowane dla tego runnera, a oba muszą mówić tym samym kontraktem: 3 od wersji 7.3.0, w trybach gniazda. Runner z innym kontraktem jest odrzucany: utrzymuj runner na wydaniu aplikacji i aktualizuj oba razem. Runner ze starszego wydania 7 nadal działa, dopóki kontrakt pozostaje ten sam (zobacz [Kontrakt](rte/images.html#the-contract)).
 
 
-### Co zawiera obraz RTE
+### Co zawiera obraz EE
 
-Obrazy środowiska uruchomieniowego występują w trzech warstwach, każda zbudowana na poprzedniej: Runner uruchamia każde zadanie w jednej z nich (`RTE_IMAGE`), a runner Node sam działa w jednej z nich. Wybierz tę, która pasuje do Twoich playbooków:
+Obrazy środowiska wykonawczego występują w trzech warstwach, każda zbudowana na poprzedniej: Runner uruchamia każde zadanie w jednej z nich (`RTE_IMAGE`), a runner Node sam działa w jednej z nich. Wybierz tę, która pasuje do Twoich playbooków:
 
 | Obraz | Zawartość |
 |---|---|
@@ -146,7 +146,7 @@ Obrazy środowiska uruchomieniowego występują w trzech warstwach, każda zbudo
 Przejście z 6.5 (ansible 12 z ansible-core 2.19) zmienia też te rzeczy dla Twoich playbooków:
 
 - **ansible-core 2.21:** przeczytaj [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) dla 2.20 i 2.21.
-- **Python 3.14:** obrazy środowiska uruchomieniowego działają na pythonie 3.14.
+- **Python 3.14:** obrazy środowiska wykonawczego działają na pythonie 3.14.
 - **Koniec z `boto`:** stara biblioteka `boto` 2 zniknęła. Kolekcja `amazon.aws` używa `boto3`, która jest dołączona.
 
 Dwie zmienne środowiskowe należą teraz do runnera i nie są już odczytywane przez aplikację, więc ustaw je na runnerze:
@@ -163,7 +163,7 @@ Obrazy aplikacji i RTE działają jako użytkownik `node` (uid 1000) zamiast roo
 
 - **Przekaż wolumeny uid 1000, jednorazowo.** Dla wolumenów persistent i ssh uruchom `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`; dla folderu hosta `sudo chown -R 1000:1000 <folder>`. Na Kubernetes ustaw `fsGroup: 1000`.
 - **Montuj folder ssh w `/home/node/.ssh`**, a nie w `/root/.ssh`. Jeśli ustawiłeś [`HOME_PATH`](customization/paths.html#env_HOME_PATH) na `/root`, usuń to ustawienie lub ustaw je na `/home/node`.
-- **Własny obraz RTE** zbudowany na warstwie RTE przełącza się na `USER root` na czas instalacji i z powrotem na `USER node` na końcu.
+- **Własny obraz EE** zbudowany na warstwie RTE przełącza się na `USER root` na czas instalacji i z powrotem na `USER node` na końcu.
 
 
 ### Walidacja przy uruchomieniu jest włączona

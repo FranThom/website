@@ -3,13 +3,13 @@ layout: default
 title: 作业如何运行
 nav_order: 1
 permalink: /run/
-translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
+translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
 ---
 
 # 作业如何运行
 {: .no_toc }
 
-从启动的表单到运行时环境镜像的容器
+从启动的表单到执行环境镜像的容器
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,9 +27,9 @@ translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 
 1. **控制器**：它检查表单、保存作业，并把作业交给一个运行器，即表单指定的运行器或其类型的默认运行器
 2. **运行器**：用于 playbook 和工作流的 AnsibleForms 自带运行器，或 AWX、AAP、Ascender、Jenkins、Rundeck 或 Semaphore
-3. **容器**：AnsibleForms 的运行器为作业启动一个使用某个运行时环境镜像的容器，作业结束时删除
+3. **容器**：AnsibleForms 的运行器为作业启动一个使用某个执行环境镜像的容器，作业结束时删除
 
-控制器本身不运行任何 playbook。已弃用的 Node 运行器则在它自己的容器中运行每个 playbook，其镜像此时就是运行时环境；其他产品的运行器则按该产品的方式运行其模板和作业。
+控制器本身不运行任何 playbook。已弃用的 Node 运行器则在它自己的容器中运行每个 playbook，其镜像此时就是执行环境；其他产品的运行器则按该产品的方式运行其模板和作业。
 
 ---
 
@@ -99,7 +99,7 @@ translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 <text class="afg-s" x="472" y="389" text-anchor="middle">作业结束时删除</text>
 <rect class="afg-box" x="600" y="236" width="152" height="60" rx="10"/>
 <text class="afg-t" x="676" y="261" text-anchor="middle">镜像仓库</text>
-<text class="afg-s" x="676" y="279" text-anchor="middle">运行时环境</text>
+<text class="afg-s" x="676" y="279" text-anchor="middle">执行环境</text>
 <rect class="afg-box" x="600" y="326" width="152" height="60" rx="10"/>
 <text class="afg-t" x="676" y="351" text-anchor="middle">受管主机</text>
 <text class="afg-s" x="676" y="369" text-anchor="middle">ssh, WinRM, APIs</text>
@@ -132,7 +132,7 @@ translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 1. **启动** : 浏览器启动一个表单，控制器检查表单及其值并保存作业
 2. **选择与封装** : 控制器选取表单指定的运行器，否则选其类型的默认运行器，并为它封装作业的密钥
 3. **交付** : 持有该运行器套接字的控制器节点将作业连同其文件和封装的密钥发送给它
-4. **拉取** : 作业的镜像 (一个运行时环境) 使用其镜像仓库的登录信息从该仓库拉取
+4. **拉取** : 作业的镜像 (一个执行环境) 使用其镜像仓库的登录信息从该仓库拉取
 5. **开始** : 运行器用该镜像启动一个新容器 (在 Kubernetes 上为 Pod)，并将作业写入其 stdin
 6. **运行** : 在该容器中 ansible-core 运行 playbook，通过 ssh、WinRM 或其 API 连接受管主机
 7. **输出** : 运行器从容器日志读取作业的各行，保存在其 spool 中并通过套接字发送；控制器每行只保存一次并确认
@@ -150,4 +150,4 @@ translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
 |---|---|
 | [运行器](../runners.html) | 运行器的类型、添加运行器和批准请求加入的运行器，以及运行器的设置 |
 | [AnsibleForms 运行器](../rte/runner/) | AnsibleForms 自带的运行器：其模式和设置，在 Docker、Podman 或 Kubernetes 上，以及多个运行器 |
-| [运行时环境](../runtime-environments.html) | 作业的镜像包含什么、在设计器中定义运行时环境、构建器、镜像仓库 |
+| [执行环境](../runtime-environments.html) | 作业的镜像包含什么、在设计器中定义执行环境、构建器、镜像仓库 |

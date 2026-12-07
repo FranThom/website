@@ -3,7 +3,7 @@ layout: default
 title: Der Aufbau von Ansible
 parent: Git-Repositories
 nav_order: 9
-translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
+translated_from: 459dcb16d7c8e62f6148efa79703000e090f70a0
 ---
 
 # Ein Repository im Aufbau von Ansible
@@ -140,7 +140,7 @@ Die Collections, Rollen und die `ansible.cfg`, die das Repository nicht enthält
 
 | Runner | Woher sie kommen |
 |---|---|
-| Der [Runner](../rte/runner/), in Go | Das Image des Jobs, eine [Laufzeitumgebung](../runtime-environments.html), und die Dateien, die [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) jedem Job gibt |
+| Der [Runner](../rte/runner/), in Go | Das Image des Jobs, eine [Ausführungsumgebung](../runtime-environments.html), und die Dateien, die [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) jedem Job gibt |
 | Der [Node-Runner](../rte/run.html) | Sein eigener Container: sein Image und was unter `/etc/ansible/collections`, `/etc/ansible/roles` und `/etc/ansible/ansible.cfg` eingehängt ist |
 
 Das [Docker-Compose](../installation/docker-compose.html)-Projekt gibt jedem Job die `ansible.cfg`, die Rollen und die Collections der App in `/etc/ansible`, über `RTE_JOB_MOUNTS`. Ansible liest nur eine `ansible.cfg`, die erste, die es findet: Eine `ansible.cfg` im Stammverzeichnis des Repositorys hat Vorrang vor der in `/etc/ansible`.

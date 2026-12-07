@@ -5,7 +5,7 @@ parent: Git リポジトリ
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: b6a5c3fe7f0d92a2a145b917f721929c9c38f34c
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # ロール
@@ -151,8 +151,8 @@ controller_roles:
 | `designAllWorkflows` | デザイナーですべてのワークフローを表示・編集。ない場合はユーザーのフォームが使うものと、まだどのフォームも使っていないものだけ（7.5.0 から） | オン |
 | `allowInventoryDesign` | デザイナーでインベントリを編集（保存、作成、削除、プッシュ）。ない場合は読み取り専用 | オン |
 | `allowVarsFileDesign` | デザイナーで変数ファイルを編集（保存、作成、削除、プッシュ）。ない場合は読み取り専用 | オン |
-| `allowRteDesign` | デザイナーで [ランタイム環境](../rte/designer.html) を編集。ない場合は読み取り専用（7.8.0 から） | オン |
-| `allowRteBuild` | [ビルダー](../rte/builder.html) でランタイム環境をビルド（7.8.0 から） | 管理者のみ |
+| `allowRteDesign` | デザイナーで [実行環境](../rte/designer.html) を編集。ない場合は読み取り専用（7.8.0 から） | オン |
+| `allowRteBuild` | [ビルダー](../rte/builder.html) で実行環境をビルド（7.8.0 から） | 管理者のみ |
 | `manageBuilders` | ビルダーの追加、承認、拒否、削除（7.8.0 から） | 管理者のみ |
 | **ジョブ** | | |
 | `showJobs` | ジョブページの表示 | オン |

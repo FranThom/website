@@ -3,7 +3,7 @@ layout: default
 title: Skalierung
 parent: Betrieb in Produktion
 nav_order: 4
-translated_from: 0e20314a45328f50a54861741bd05c614de0fda0
+translated_from: ea5062d7a9984bc8ad62ec4d30e19024906911f6
 ---
 
 # Skalierung
@@ -36,7 +36,7 @@ Bis 7.7 hieß die Rolle `controller` `app`. Ab 7.8.0 ist `AF_ROLE=app` veraltet 
 
 ## Der Runner
 
-Der Runner, der die Playbooks ausführt, hat einen eigenen Abschnitt: [AnsibleForms-Runner](../rte/runner/). Der eigene Runner von AnsibleForms ist der Runner, in Go, ein eigenes Produkt mit eigenem Image (`ansibleforms-rte-runner`), keine Rolle dieses Servers. Er startet jeden Job in einem eigenen Container, auf Kubernetes einem Pod, aus dem Image einer [Laufzeitumgebung](../runtime-environments.html), sodass CPU und Speicher der Jobs auf seinem Container-Host oder Cluster verbraucht werden, nicht im Container des Runners. Der Abschnitt behandelt [seine Modi](../rte/modes.html), [mehrere Runner](../rte/several.html), [ein anderes Rechenzentrum](../rte/another-datacenter.html) und [den Node-Runner](../rte/run.html), die veraltete Rolle `rte` oben, die jedes Playbook in ihrem eigenen Container ausführt.
+Der Runner, der die Playbooks ausführt, hat einen eigenen Abschnitt: [AnsibleForms-Runner](../rte/runner/). Der eigene Runner von AnsibleForms ist der Runner, in Go, ein eigenes Produkt mit eigenem Image (`ansibleforms-rte-runner`), keine Rolle dieses Servers. Er startet jeden Job in einem eigenen Container, auf Kubernetes einem Pod, aus dem Image einer [Ausführungsumgebung](../runtime-environments.html), sodass CPU und Speicher der Jobs auf seinem Container-Host oder Cluster verbraucht werden, nicht im Container des Runners. Der Abschnitt behandelt [seine Modi](../rte/modes.html), [mehrere Runner](../rte/several.html), [ein anderes Rechenzentrum](../rte/another-datacenter.html) und [den Node-Runner](../rte/run.html), die veraltete Rolle `rte` oben, die jedes Playbook in ihrem eigenen Container ausführt.
 
 ---
 

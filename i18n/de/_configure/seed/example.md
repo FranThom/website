@@ -3,7 +3,7 @@ layout: default
 title: Beispiel
 parent: Config-Seed
 nav_order: 1
-translated_from: 67093429697d3bd562fa86bb9b87aa8ad9554be7
+translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
 ---
 
 # Beispiel
@@ -87,7 +87,7 @@ credentials:
 
 registries:                      # from 7.9.0
   items:
-    - name: ghcr                 # the name a runtime environment's registry gives
+    - name: ghcr                 # the name an execution environment's registry gives
       url: ghcr.io/myorg         # its host, with its port and path if any; https only
       credential: ghcr-login     # a credential of type registry; none for a public registry
       tls_verify: true           # false for a self-signed certificate
@@ -306,7 +306,7 @@ Ein [Node-Runner](../rte/run.html) im Datenbankmodus kann sich selbst registrier
 
 Ab 7.5.0 deklariert der Abschnitt `databases` die [Datenbanken](../databases.html), die Formulare abfragen. Ein Eintrag hat einen `name`, eine `credential` vom Typ Datenbank und eine optionale `description`; der Seed wendet ihn nach den Anmeldedaten an und weist Anmeldedaten eines anderen Typs ab.
 
-Ab 7.9.0 deklariert der Abschnitt `registries` die [Registries](../registries.html), in die die Laufzeitumgebungen gepusht werden. Ein Eintrag hat einen `name` und eine `url` sowie optional `description`, `credential` vom Typ Registry und `tls_verify` (an, wenn nichts anderes steht); der Seed wendet ihn nach den Anmeldedaten an und weist Anmeldedaten eines anderen Typs ab.
+Ab 7.9.0 deklariert der Abschnitt `registries` die [Registries](../registries.html), in die die Ausführungsumgebungen gepusht werden. Ein Eintrag hat einen `name` und eine `url` sowie optional `description`, `credential` vom Typ Registry und `tls_verify` (an, wenn nichts anderes steht); der Seed wendet ihn nach den Anmeldedaten an und weist Anmeldedaten eines anderen Typs ab.
 
 Ab 7.9.0 nehmen ein Repository, Anmeldedaten, ein Secret Store, eine Datenbank und eine Registry `enabled: false`, um ausgeschaltet zu werden: erhalten, aber nicht verwendet (siehe [Ein Repository ausschalten](../repositories/adding.html#turning-a-repository-off)). Ein neuer Eintrag ohne `enabled` ist an.
 

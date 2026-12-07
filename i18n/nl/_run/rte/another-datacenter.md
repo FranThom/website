@@ -3,7 +3,7 @@ layout: default
 title: Een ander datacenter
 parent: AnsibleForms-runner
 nav_order: 6
-translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
+translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
 ---
 
 # Een runner in een ander datacenter
@@ -38,7 +38,7 @@ De controller, de worker en de database blijven waar ze zijn, in datacenter 1. D
 |---|---|---|
 | Datacenter 1 | De controller-nodes, de worker, de database (zoals nu) | Niets nieuws: het neemt de socket van de runner aan op zijn gebruikelijke HTTPS-adres |
 | Datacenter 2, de runnerhost | Docker of Podman, en de container van de runner | De controller op `CONTROLLER_URL` via HTTPS, en de socket van de engine op deze host |
-| Datacenter 2, de container van een job | Eén per job, uit het image van een [runtime-omgeving](../runtime-environments.html), aan het einde verwijderd | De beheerde hosts van datacenter 2 |
+| Datacenter 2, de container van een job | Eén per job, uit het image van een [uitvoeringsomgeving](../runtime-environments.html), aan het einde verwijderd | De beheerde hosts van datacenter 2 |
 
 De runner bevat geen databasereferenties en geen `ENCRYPTION_SECRET`, alleen een eigen token. Niets maakt er verbinding mee, dus hij heeft geen open poort, geen DNS-naam en geen certificaat nodig. De controller stuurt de playbooks, de inventories en de referenties van de job verzegeld met elke job mee (`RTE_FILES=transfer`, de standaard), dus de host heeft er geen kopie van nodig en geen gedeelde schijf.
 
@@ -76,13 +76,13 @@ De runner start voor elke job een container via de socket van de engine, dus de 
 
 | Nodig | Waarom |
 |---|---|
-| Linux op **x86_64** (amd64) of **aarch64** (arm64) | Het image van de runner en de RTE-images worden voor beide gepubliceerd |
+| Linux op **x86_64** (amd64) of **aarch64** (arm64) | Het image van de runner en de EE-images worden voor beide gepubliceerd |
 | 2 CPU's en 4 GB geheugen, of meer | Tot [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) jobs (10) draaien tegelijk, elk een container met zijn forks: dimensioneer hem daarvoor |
 | 20 GB vrije schijfruimte | Het image `-rte-full` is ongeveer 3,3 GB, plus een nieuw image tijdens updates, de jobbestanden die de controller stuurt en de containers van de jobs |
 | Docker, of Podman met zijn socket | De runner start de containers van de jobs daarmee |
 | De tijd ingesteld via NTP | De tijden van de jobs worden met die van de controller vergeleken |
 
-Python en ansible zijn op de host niet nodig: ze zitten in het image van de runtime-omgeving, en de runner is één Go-binary.
+Python en ansible zijn op de host niet nodig: ze zitten in het image van de uitvoeringsomgeving, en de runner is één Go-binary.
 
 **Docker**, op Ubuntu of Debian (andere distributies: [docs.docker.com/engine/install](https://docs.docker.com/engine/install/)):
 
@@ -167,19 +167,19 @@ sudo chmod 700 /opt/af-rte/data/ssh && sudo chmod 600 /opt/af-rte/data/ssh/id_* 
 
 ## 4. De images
 
-De host heeft twee images nodig: dat van de runner zelf, en de runtime-omgeving waarin zijn jobs draaien.
+De host heeft twee images nodig: dat van de runner zelf, en de uitvoeringsomgeving waarin zijn jobs draaien.
 
 | Image | Wat het is |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` | De runner: één Go-binary op Alpine, zonder python of ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Een runtime-omgeving: python, ansible-core en de collecties die de playbooks gebruiken (zie [Wat erin zit](images.html)) |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Een uitvoeringsomgeving: python, ansible-core en de collecties die de playbooks gebruiken (zie [Wat erin zit](images.html)) |
 
 Voor elke job laat de runner de engine het image van de job pullen, alleen als de host het mist: een image dat al op de host staat, wordt gebruikt zoals het is. Het image van een job is dat wat zijn formulier noemt, anders de **Standaardimage** van zijn runnerpagina, anders de `RTE_IMAGE` van de runner (stap 5).
 
 ### Optie A: de gepubliceerde images
 {: .no_toc }
 
-Beide staan in de GitHub Container Registry, openbaar, zonder aanmelding. Neem dezelfde runtime-omgeving als in datacenter 1. `:7` volgt de nieuwste release van 7, zoals de `:7` van de controller:
+Beide staan in de GitHub Container Registry, openbaar, zonder aanmelding. Neem dezelfde uitvoeringsomgeving als in datacenter 1. `:7` volgt de nieuwste release van 7, zoals de `:7` van de controller:
 
 ```bash
 docker pull ghcr.io/ansibleforms/ansibleforms-rte-runner:7
@@ -200,14 +200,14 @@ docker load < af-runner-7.tar.gz
 
 Laad ook elk image dat de formulieren van datacenter 2 noemen: de `rte-core` van een formulier is `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, en een job waarvan de host het image mist, mislukt als de engine het niet kan pullen. Of push de images één keer naar je eigen registry met `docker tag` en `docker push`, en gebruik die namen in de volgende stappen.
 
-### Optie B: je eigen runtime-omgeving
+### Optie B: je eigen uitvoeringsomgeving
 {: .no_toc }
 
-Als de playbooks van datacenter 2 collecties of python-bibliotheken nodig hebben die de gepubliceerde images missen (bijvoorbeeld die van VMware voor de vCenter van dit datacenter), bouw dan een runtime-omgeving en push die naar een registry die deze host bereikt. Dat kan op twee manieren:
+Als de playbooks van datacenter 2 collecties of python-bibliotheken nodig hebben die de gepubliceerde images missen (bijvoorbeeld die van VMware voor de vCenter van dit datacenter), bouw dan een uitvoeringsomgeving en push die naar een registry die deze host bereikt. Dat kan op twee manieren:
 
 | Manier | Hoe | Hoe een job hem krijgt |
 |---|---|---|
-| In de Designer | Beschrijf hem onder **Runtime-omgevingen**; een [builder](builder.html) bouwt hem en pusht hem naar een [registry](../registries.html) | Een formulier noemt hem met `executionEnvironment`, of de **Standaardimage** van de runnerpagina doet dat. De runner pullt hem met de aanmelding van de registry, verzegeld met de job meegestuurd |
+| In de Designer | Beschrijf hem onder **Uitvoeringsomgevingen**; een [builder](builder.html) bouwt hem en pusht hem naar een [registry](../registries.html) | Een formulier noemt hem met `executionEnvironment`, of de **Standaardimage** van de runnerpagina doet dat. De runner pullt hem met de aanmelding van de registry, verzegeld met de job meegestuurd |
 | Een Dockerfile | Bouw op `ansibleforms-rte-core:7`, zoals hieronder, en push naar je eigen registry | Zijn naam als `RTE_IMAGE` (stap 5), voor elke job van deze runner waarvan het formulier geen image noemt |
 
 Een Dockerfile met de collecties en python-bibliotheken van dit datacenter:
@@ -412,11 +412,11 @@ De controller stuurt de playbookmap en de inventory met de job mee, en de runner
 
 ## 11. De formulieren ernaartoe sturen
 
-Een formulier draait op de runner die het noemt, dus voeg dezelfde regel toe aan elk formulier voor datacenter 2, en zijn runtime-omgeving als het er een nodig heeft:
+Een formulier draait op de runner die het noemt, dus voeg dezelfde regel toe aan elk formulier voor datacenter 2, en zijn uitvoeringsomgeving als het er een nodig heeft:
 
 ```yaml
 runner: rte-dc2
-executionEnvironment: rte-vmware     # optional: a runtime environment of the Designer (step 4, option B)
+executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
 Zie [Runners](../runners.html) voor de standaardrunner en de andere typen runners.
@@ -466,7 +466,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-Een lopende job gaat in de tussentijd door in zijn container: de nieuwe container van de runner, met dezelfde hostnaam, vindt hem en volgt hem opnieuw (`job <n>'s container is still there: following it again`). Doe offline eerst `docker load` met de nieuwe images (stap 4) vóór `docker compose up -d`. Bouw ook een eigen runtime-omgeving bij elke release opnieuw: **Opnieuw bouwen** in de Designer, of opnieuw `docker build` en `docker push`.
+Een lopende job gaat in de tussentijd door in zijn container: de nieuwe container van de runner, met dezelfde hostnaam, vindt hem en volgt hem opnieuw (`job <n>'s container is still there: following it again`). Doe offline eerst `docker load` met de nieuwe images (stap 4) vóór `docker compose up -d`. Bouw ook een eigen uitvoeringsomgeving bij elke release opnieuw: **Opnieuw bouwen** in de Designer, of opnieuw `docker build` en `docker push`.
 
 ---
 

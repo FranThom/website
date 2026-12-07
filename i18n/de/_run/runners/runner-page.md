@@ -3,7 +3,7 @@ layout: default
 title: "Runner-Einstellungen"
 parent: Runner
 nav_order: 3
-translated_from: 75712fa0b088e7661ffd9e8e74c9780e269888bd
+translated_from: ad871a50242485eae263cd826f1795ea67641e61
 ---
 
 # Die Einstellungen eines Runners
@@ -57,7 +57,7 @@ Der Tab Einstellungen verwaltet einen AnsibleForms-Runner aus dem Controller her
 
 Ein Node-Runner im Datenbankmodus (veraltet) hat keinen Socket: Er liest diese Einstellungen aus seinen eigenen Variablen, und der Tab sagt das.
 
-**Standard-Image.** Ab 7.9.0 hat ein verbundener [Runner](../rte/runner/), der jeden Job in einem eigenen Container ausführt, auf diesem Tab ein **Standard-Image**: das Image, in dem seine Jobs laufen, wenn ihr Formular keines nennt. Es bietet `rte-full`, `rte-core` und die Laufzeitumgebungen des Designers mit erfolgreichem Build an. Bleibt es bei **Sein eigenes Image (RTE_IMAGE)**, laufen die Jobs im `RTE_IMAGE` des Runners. Ein Formular nennt sein eigenes mit `executionEnvironment` (siehe [Seine Laufzeitumgebung](../forms/ansible.html#its-runtime-environment)). Ein Node-Runner führt jeden Job in seinem eigenen Image aus, daher hat sein Tab kein solches Feld.
+**Standard-Image.** Ab 7.9.0 hat ein verbundener [Runner](../rte/runner/), der jeden Job in einem eigenen Container ausführt, auf diesem Tab ein **Standard-Image**: das Image, in dem seine Jobs laufen, wenn ihr Formular keines nennt. Es bietet `rte-full`, `rte-core` und die Ausführungsumgebungen des Designers mit erfolgreichem Build an. Bleibt es bei **Sein eigenes Image (RTE_IMAGE)**, laufen die Jobs im `RTE_IMAGE` des Runners. Ein Formular nennt sein eigenes mit `executionEnvironment` (siehe [Seine Ausführungsumgebung](../forms/ansible.html#its-execution-environment)). Ein Node-Runner führt jeden Job in seinem eigenen Image aus, daher hat sein Tab kein solches Feld.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: Jak to działa
 nav_order: 2
-translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
+translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
 ---
 
 # Jak to działa
@@ -18,12 +18,12 @@ Elementy instalacji, co dzieje się przy uruchomieniu i gdzie przechowywane są 
 
 ## Architektura
 
-Kontroler to serwer Node.js, który udostępnia aplikację webową i API REST, z bazą danych MySQL. Odczytuje formularze z plików YAML i sam niczego nie uruchamia: każde zadanie przekazuje do [runnera](runners.html). Playbook trafia do [runnera AnsibleForms](rte/runner/), który uruchamia `ansible-playbook` w osobnym kontenerze dla każdego zadania, z obrazu [środowiska uruchomieniowego](runtime-environments.html), a szablon lub job trafia do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins:
+Kontroler to serwer Node.js, który udostępnia aplikację webową i API REST, z bazą danych MySQL. Odczytuje formularze z plików YAML i sam niczego nie uruchamia: każde zadanie przekazuje do [runnera](runners.html). Playbook trafia do [runnera AnsibleForms](rte/runner/), który uruchamia `ansible-playbook` w osobnym kontenerze dla każdego zadania, z obrazu [środowiska wykonawczego](runtime-environments.html), a szablon lub job trafia do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Architektura AnsibleForms</title>
-<desc id="afd-desc">Przeglądarka i opcjonalny klient MCP komunikują się z kontrolerem. Kontroler przechowuje dane w MySQL i w folderze trwałym oraz łączy się ze źródłami danych, magazynami sekretów, repozytoriami git, dostawcami logowania, kanałami powiadomień, serwerami syslog i opcjonalnym dostawcą modelu. Każde zadanie przekazuje runnerowi: playbook do jednego z jednego lub kilku runnerów AnsibleForms, każdy przez własny WebSocket, które uruchamiają ansible-playbook w kontenerze na zadanie i odsyłają wynik, kontener z obrazu środowiska uruchomieniowego, a szablon lub job do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins.</desc>
+<desc id="afd-desc">Przeglądarka i opcjonalny klient MCP komunikują się z kontrolerem. Kontroler przechowuje dane w MySQL i w folderze trwałym oraz łączy się ze źródłami danych, magazynami sekretów, repozytoriami git, dostawcami logowania, kanałami powiadomień, serwerami syslog i opcjonalnym dostawcą modelu. Każde zadanie przekazuje runnerowi: playbook do jednego z jednego lub kilku runnerów AnsibleForms, każdy przez własny WebSocket, które uruchamiają ansible-playbook w kontenerze na zadanie i odsyłają wynik, kontener z obrazu środowiska wykonawczego, a szablon lub job do AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -120,7 +120,7 @@ Kontroler to serwer Node.js, który udostępnia aplikację webową i API REST, z
 <rect class="afd-inner afd-back afd-opt" x="401" y="559" width="150" height="60" rx="10"/>
 <rect class="afd-inner afd-opt" x="395" y="565" width="150" height="60" rx="10"/>
 <text class="afd-t" x="470" y="590" text-anchor="middle">Kontener zadania</text>
-<text class="afd-s" x="470" y="608" text-anchor="middle">z obrazu RTE</text>
+<text class="afd-s" x="470" y="608" text-anchor="middle">z obrazu EE</text>
 <line class="afd-line" x1="470" y1="489" x2="470" y2="551" marker-end="url(#afd-arrow)"/>
 <text class="afd-s" x="478" y="538">kontener na zadanie</text>
 <line class="afd-go" x1="440" y1="332" x2="440" y2="373" marker-start="url(#afd-arrow)" marker-end="url(#afd-arrow)"/>
@@ -136,7 +136,7 @@ Każdy z elementów na diagramie ma własną rolę:
 | **Przeglądarka** | Aplikacja webowa w Vue: formularze, [Projektant](gui/designer-and-git.html), historia zadań i ustawienia |
 | **Kontroler** | Przetwarza formularze, zapisuje zadania, uruchamia workflow i harmonogramy, przekazuje każde zadanie jego runnerowi i śledzi je, a także udostępnia [API REST](api/) |
 | **Runnery** | Miejsca, w których działają zadania, dodawane w **Połączenia > Runnery**: formularz wskazuje jeden przez `runner: <name>` albo używa domyślnego runnera swojego typu (zobacz [Runnery](runners.html)) |
-| **Runner AnsibleForms** | Jeden lub kilka [runnerów AnsibleForms](rte/runner/): każdy uruchamia [formularze ansible](forms/ansible.html) w kontenerze na zadanie, z obrazu [środowiska uruchomieniowego](runtime-environments.html) z jego bibliotekami pythona i kolekcjami, i odsyła wynik oraz stan końcowy do kontrolera przez jeden WebSocket, bez poświadczeń do bazy danych (zobacz [Jak przebiega zadanie](run/)) |
+| **Runner AnsibleForms** | Jeden lub kilka [runnerów AnsibleForms](rte/runner/): każdy uruchamia [formularze ansible](forms/ansible.html) w kontenerze na zadanie, z obrazu [środowiska wykonawczego](runtime-environments.html) z jego bibliotekami pythona i kolekcjami, i odsyła wynik oraz stan końcowy do kontrolera przez jeden WebSocket, bez poświadczeń do bazy danych (zobacz [Jak przebiega zadanie](run/)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runnery dla szablonów i jobów: [formularze AWX](forms/awx.html) uruchamiają szablon joba lub workflow, formularze [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) i [Jenkins](forms/jenkins.html) uruchamiają jeden z ich jobów, a kontroler śledzi jego wynik |
 | **MySQL / MariaDB** | Przechowuje zadania i ich wyniki, użytkowników, poświadczenia i połączenia; odczytuje ją i zapisuje tylko kontroler |
 | **Folder trwały** | Przechowuje role, kategorie i stałe, których nie zawiera żadne repozytorium, pliki formularzy, playbooki, dzienniki i kopie zapasowe |

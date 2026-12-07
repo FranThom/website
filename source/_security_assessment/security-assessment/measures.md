@@ -29,7 +29,7 @@ The parts and what each one holds:
 |---|---|---|
 | Application | The web interface, the REST API, the scheduler | No data of its own: everything is in the database |
 | MySQL or MariaDB | The application's database | Users, groups, credentials (encrypted), jobs with their extravars and output, the audit log |
-| AnsibleForms runner | Runs each playbook in a container of its own, from a runtime environment's image | The files of the jobs it runs, a job's secrets only while that job runs, and the container engine's socket or API access |
+| AnsibleForms runner | Runs each playbook in a container of its own, from an execution environment's image | The files of the jobs it runs, a job's secrets only while that job runs, and the container engine's socket or API access |
 | Persistent folder | The configuration, forms, playbooks and uploads | The files the forms and playbooks use |
 
 See [How it works](../how-it-works.html) for the full picture, and [The security boundary](../rte/runner/#the-security-boundary) for the runner.

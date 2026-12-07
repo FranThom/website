@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: アップグレード
 nav_order: 1
-translated_from: 8b36352de48819df551d625176ba70f378e170a6
+translated_from: db153b891c61fb6cf5798319ee42aa5724c30274
 ---
 
 # Docker
@@ -47,7 +47,7 @@ docker-compose を使わない単独のコンテナーをアップグレード�
 
 ## 1. 新しいイメージを pull する
 
-実行しているタグの最新のイメージをダウンロードします。AnsibleForms、Runner、そしてそのジョブが実行されるランタイム環境（ `RTE_IMAGE` ）です。Runner はホストにないときだけそれを pull するので、ここで改めて pull します。
+実行しているタグの最新のイメージをダウンロードします。AnsibleForms、Runner、そしてそのジョブが実行される実行環境（ `RTE_IMAGE` ）です。Runner はホストにないときだけそれを pull するので、ここで改めて pull します。
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

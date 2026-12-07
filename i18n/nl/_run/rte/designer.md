@@ -1,15 +1,15 @@
 ---
 layout: default
 title: In de Designer
-parent: Runtime-omgevingen
+parent: Uitvoeringsomgevingen
 nav_order: 2
-translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
+translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
 ---
 
-# Runtime-omgevingen in de Designer
+# Uitvoeringsomgevingen in de Designer
 {: .no_toc }
 
-Definieer een runtime-omgeving in de Designer, bewaar haar in git, bouw haar
+Definieer een uitvoeringsomgeving in de Designer, bewaar haar in git, bouw haar
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -23,31 +23,31 @@ Voor formulierauteurs en beheerders: beschrijf het image dat je playbooks nodig 
 
 ## Bouw het in de Designer
 
-Vanaf 7.9.0 beschrijf je een runtime-omgeving in de Designer; een [builder](builder.html) bouwt het image, pusht en ondertekent het.
+Vanaf 7.9.0 beschrijf je een uitvoeringsomgeving in de Designer; een [builder](builder.html) bouwt het image, pusht en ondertekent het.
 
-1. Geef een repository het gebruik **Runtime-omgevingen** (Instellingen > Repositories); het bevat de definities.
-2. Open in de Designer **Runtime-omgevingen**, klik op **Nieuwe runtime-omgeving**, en vul het in op **Visueel** of **YAML**.
+1. Geef een repository het gebruik **Uitvoeringsomgevingen** (Instellingen > Repositories); het bevat de definities.
+2. Open in de Designer **Uitvoeringsomgevingen**, klik op **Nieuwe uitvoeringsomgeving**, en vul het in op **Visueel** of **YAML**.
 3. **Opslaan**, dan **Push** om het in de repository te committen, en **Bouwen**: de build is een job op de pagina **Jobs**, met zijn log live.
 
-Elke runtime-omgeving wordt gebouwd op `ansibleforms-rte-base` van de release van de app, dus een met de tag `app` waarvan het image voor een oudere release is gebouwd, wordt als zodanig getoond op de pagina **Runtime-omgevingen**, met **Opnieuw bouwen**.
+Elke uitvoeringsomgeving wordt gebouwd op `ansibleforms-rte-base` van de release van de app, dus een met de tag `app` waarvan het image voor een oudere release is gebouwd, wordt als zodanig getoond op de pagina **Uitvoeringsomgevingen**, met **Opnieuw bouwen**.
 
-Een formulier draait zijn jobs in een runtime-omgeving met een geslaagde build door haar te noemen, `executionEnvironment: rte-netapp`, op een runner die elke job in een eigen container draait (zie [Zijn runtime-omgeving](../forms/ansible.html#its-runtime-environment)).
+Een formulier draait zijn jobs in een uitvoeringsomgeving met een geslaagde build door haar te noemen, `executionEnvironment: rte-netapp`, op een runner die elke job in een eigen container draait (zie [Zijn uitvoeringsomgeving](../forms/ansible.html#its-execution-environment)).
 
 ---
 
 ## De definitie
 
-Elke runtime-omgeving is een eigen map in de repository, naar haar genoemd, die alleen haar definitie bevat:
+Elke uitvoeringsomgeving is een eigen map in de repository, naar haar genoemd, die alleen haar definitie bevat:
 
 ```text
 rte-netapp/
   rte.yaml
 ```
 
-Haar `rte.yaml` somt op wat er in het image gaat, onder `runner_rte:`:
+Haar `rte.yaml` somt op wat er in het image gaat, onder `runner_execution_environments:`:
 
 ```yaml
-runner_rte:
+runner_execution_environments:
   - name: rte-netapp
     description: NetApp playbooks of the storage team
     arch: all
@@ -71,9 +71,11 @@ runner_rte:
 
 Elke sleutel behalve de naam mag ontbreken; de werkbalk van het tabblad **YAML** stelt elk deel in een dialoog in.
 
+Vóór 7.10.0 was de sleutel `runner_rte:`, en die wordt nog steeds gelezen: de Designer hernoemt hem wanneer hij een item van het bestand opslaat.
+
 | Sleutel | Wat het is |
 |---|---|
-| `name` | De naam van de runtime-omgeving, van haar map en van haar image: kleine letters, cijfers, punten, streepjes en underscores |
+| `name` | De naam van de uitvoeringsomgeving, van haar map en van haar image: kleine letters, cijfers, punten, streepjes en underscores |
 | `arch` | `all`, één image voor amd64 en arm64 zoals de gepubliceerde, of alleen `amd64` of `arm64`; `all` als hij ontbreekt. Een andere architectuur dan die van de host van de builder vraagt [QEMU op die host](builder.html#amd64-and-arm64) |
 | `python` | De python van het image, van 3.11 tot 3.15; 3.15 als hij ontbreekt |
 | `ansible_core` | Een ansible-core-release (`2.22`) of -versie (`2.22.0`) die op die python draait; de nieuwste die dat doet als hij ontbreekt |
@@ -88,6 +90,6 @@ Het Dockerfile, `ansible.cfg` en de requirements-bestanden worden bij elke build
 
 ---
 
-## De sectie Runtime-omgevingen
+## De sectie Uitvoeringsomgevingen
 
-De sectie heeft de bestandsverkenner en de editor van de Designer, zoals de andere secties. De verkenner toont elke definitie, met **Nieuwe runtime-omgeving** in de kop. Het tabblad **Visueel** toont het **Basis-image** waarop de runtime-omgeving wordt gebouwd, het tabblad **YAML** heeft de knoppen van de teksteditor, en **Valideren** controleert de geopende YAML. De geschiedenis van een runtime-omgeving is de git-geschiedenis van haar bestand, waarbij elke versie haar item toont (zie [De Designer](../designer/)).
+De sectie heeft de bestandsverkenner en de editor van de Designer, zoals de andere secties. De verkenner toont elke definitie, met **Nieuwe uitvoeringsomgeving** in de kop. Het tabblad **Visueel** toont het **Basis-image** waarop de uitvoeringsomgeving wordt gebouwd, het tabblad **YAML** heeft de knoppen van de teksteditor, en **Valideren** controleert de geopende YAML. De geschiedenis van een uitvoeringsomgeving is de git-geschiedenis van haar bestand, waarbij elke versie haar item toont (zie [De Designer](../designer/)).

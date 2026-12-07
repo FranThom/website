@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 2afc79947b8f048419489d12a4fdcdc73ea3eea8
+translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
 ---
 
 # Designer
@@ -38,7 +38,7 @@ Jeder Bereich bearbeitet eine Dateiart, lokal oder in einem [Repository](../repo
 | **Playbooks** | Die Playbooks, die Formulare und Workflows ausführen: die des ersten Playbook-Repositorys, dann jedes weitere in einem Ordner mit seinem Namen |
 | **Inventare** | Die Inventare: `inventory.yaml`, `group_vars` und `host_vars` |
 | **Workflows** | Die [Workflow](../workflows/)-Dateien |
-| **Laufzeitumgebungen** | Die [Laufzeitumgebungen](../rte/designer.html#build-it-in-the-designer), die ein Builder baut, ab 7.9.0 |
+| **Ausführungsumgebungen** | Die [Ausführungsumgebungen](../rte/designer.html#build-it-in-the-designer), die ein Builder baut, ab 7.9.0 |
 
 Jeder Bereich listet seine Dateien in einem Datei-Explorer neben seinem Editor auf und öffnet die erste; ein Bereich ohne Dateien sagt das.
 
@@ -55,7 +55,7 @@ Ab 7.9.0 funktioniert der Datei-Explorer jedes Bereichs gleich, mit denselben Sc
 | **Suchen** | Die Lupe öffnet ein Feld, das die Dateien nach Namen filtert |
 | **Neuer Ordner**, **Neue Datei** | Ein Ordner oder eine Datei unter dem Pfad, den Sie eingeben. In Formulare, Kategorien, Konstanten, Playbooks, Variablendateien und Workflows |
 
-Die angeklickte Datei öffnet der Editor, und eine Datei wird mit dem roten **×** in ihrer Zeile gelöscht, nach einer Frage, die sie nennt. Ein Ordner bleibt bestehen, sobald eine Datei darin gespeichert ist. Die Inventare listen jedes Inventar mit seinen Dateien `group_vars` und `host_vars` auf, und die Laufzeitumgebungen jede Definition, mit **Neue Laufzeitumgebung** in der Kopfzeile.
+Die angeklickte Datei öffnet der Editor, und eine Datei wird mit dem roten **×** in ihrer Zeile gelöscht, nach einer Frage, die sie nennt. Ein Ordner bleibt bestehen, sobald eine Datei darin gespeichert ist. Die Inventare listen jedes Inventar mit seinen Dateien `group_vars` und `host_vars` auf, und die Ausführungsumgebungen jede Definition, mit **Neue Ausführungsumgebung** in der Kopfzeile.
 
 Das Suchfeld in der Titelzeile findet einen Text im geöffneten YAML: Es markiert jede Stelle, an der er vorkommt. Es funktioniert im Tab **YAML**, sobald Sie die Designer-Sperre haben.
 
@@ -91,9 +91,9 @@ Ab 7.9.0 hat jeder Bereich dieselbe Werkzeugleiste: Dieselbe Aktion hat in jedem
 
 | Schaltfläche | Was sie tut |
 |---|---|
-| **Neue Datei** | An erster Stelle jeder Werkzeugleiste: eine neue Formulardatei, eine neue Kategorien- oder Konstantendatei, ein Playbook, eine Variablendatei. In den Inventaren heißt sie **Neues Inventar**, in den Workflows **Neuer Workflow**, in den Laufzeitumgebungen **Neue Laufzeitumgebung** |
+| **Neue Datei** | An erster Stelle jeder Werkzeugleiste: eine neue Formulardatei, eine neue Kategorien- oder Konstantendatei, ein Playbook, eine Variablendatei. In den Inventaren heißt sie **Neues Inventar**, in den Workflows **Neuer Workflow**, in den Ausführungsumgebungen **Neue Ausführungsumgebung** |
 | **Importieren** | Holt Inhalt aus einer Datei Ihres Computers, siehe [Import](#import) |
-| **Validieren** | Prüft, was geöffnet ist. In Formulare, Kategorien und Konstanten die gesamte Konfiguration, wie bisher; in jeder YAML-Datei (Playbooks, Variablendateien, Inventare, Workflows, Laufzeitumgebungen) ihr YAML: `The YAML is valid.` oder warum nicht |
+| **Validieren** | Prüft, was geöffnet ist. In Formulare, Kategorien und Konstanten die gesamte Konfiguration, wie bisher; in jeder YAML-Datei (Playbooks, Variablendateien, Inventare, Workflows, Ausführungsumgebungen) ihr YAML: `The YAML is valid.` oder warum nicht |
 | **Speichern** | Schreibt die Änderungen; **Speichern (lokal)** in einem Bereich mit Repository |
 | **Push** | Committet und pusht das Repository, orange, solange gespeicherte Änderungen darauf warten. Inhalt, der noch in keinem Repository liegt, fragt, wohin er soll, siehe [Lokalen Inhalt pushen](../repositories/designer.html#pushing-local-content) |
 | **Wiederherstellen** | Holt eine frühere Version zurück, siehe [Frühere Version wiederherstellen](#restore-an-earlier-version) |
@@ -101,7 +101,7 @@ Ab 7.9.0 hat jeder Bereich dieselbe Werkzeugleiste: Dieselbe Aktion hat in jedem
 | **Neu laden** | Einer in jedem Bereich. Formulare, Kategorien und Konstanten pullen zuerst ihre Repositories, wenn es welche gibt (**Laden (Repository)**), sonst werden sie neu gelesen; die anderen Bereiche lesen ihre Dateien neu |
 | **Zurücksetzen** | Zurück zur Datei, wie sie zuletzt gespeichert wurde |
 
-Der Tab YAML ergänzt in jedem Bereich, auch in den Laufzeitumgebungen, die Schaltflächen des Texteditors: Rückgängig, Wiederholen, Ausschneiden, Kopieren, Einfügen, Formatieren, Suchen und Ersetzen, die Änderungen seit dem letzten Speichern und **YAML herunterladen**.
+Der Tab YAML ergänzt in jedem Bereich, auch in den Ausführungsumgebungen, die Schaltflächen des Texteditors: Rückgängig, Wiederholen, Ausschneiden, Kopieren, Einfügen, Formatieren, Suchen und Ersetzen, die Änderungen seit dem letzten Speichern und **YAML herunterladen**.
 
 ---
 
@@ -112,7 +112,7 @@ Ab 7.9.0 hat jeder Bereich einen **Import**, ausgegraut, solange der Bereich nic
 | Bereich | Was er importiert |
 |---|---|
 | **Formulare** | Die Formulare einer YAML-Datei, in einer Liste angehakt, in die gewählte Formulardatei; ein schon vergebener Name wird unter einem neuen importiert |
-| **Kategorien**, **Konstanten**, **Laufzeitumgebungen** | Die Einträge einer YAML-Datei, in einer Liste angehakt. Kategorien und Konstanten gehen in die geöffnete Datei, eine Laufzeitumgebung wird als neue gespeichert; ein schon vorhandener Name wird als **schon vorhanden** markiert und übersprungen |
+| **Kategorien**, **Konstanten**, **Ausführungsumgebungen** | Die Einträge einer YAML-Datei, in einer Liste angehakt. Kategorien und Konstanten gehen in die geöffnete Datei, eine Ausführungsumgebung wird als neue gespeichert; ein schon vorhandener Name wird als **schon vorhanden** markiert und übersprungen |
 | **Playbooks**, **Variablendateien**, **Workflows** | Eine Datei von Ihrem Computer als neue Datei unter dem Pfad, den Sie angeben, bei der Eingabe geprüft. Eine Variablen- oder Workflow-Datei muss YAML sein |
 | **Inventare** | Eine YAML- oder INI-Datei als neues [lokales Inventar](#local-inventories): sein `inventory.yaml` oder `inventory.ini` unter dem Namen, den Sie angeben, so geprüft, wie **Neues Inventar** es prüft |
 
@@ -125,10 +125,10 @@ Ab 7.9.0 kann jeder Bereich in einem Dialog eine frühere Version dessen zurück
 | Bereich | Die aufgelisteten Versionen |
 |---|---|
 | **Playbooks**, **Variablendateien**, **Inventare**, **Workflows** | Eine Datei in einem Repository: ihre Git-Historie, die letzten 30 Commits, Umbenennungen werden verfolgt. Eine lokale Datei: ein Snapshot jedes Speicherns, der Text, den das Speichern ersetzt hat, die letzten 10 pro Datei |
-| **Laufzeitumgebungen** | Die Git-Historie der Datei mit der Definition, jede Version zeigt den Eintrag dieser Definition |
+| **Ausführungsumgebungen** | Die Git-Historie der Datei mit der Definition, jede Version zeigt den Eintrag dieser Definition |
 | **Formulare**, **Kategorien**, **Konstanten** | Die Konfigurationssicherungen, wie bisher (nur ohne Formular-Repository oder mit der Konfiguration in der Datenbank) |
 
-**Frühere Version wiederherstellen** listet die Versionen auf, die neueste zuerst. Eine gewählte Version zeigt unter **Was Wiederherstellen ändert**, wie sie sich vom geöffneten Text unterscheidet; **Wiederherstellen** legt sie ungespeichert in den Editor, sodass **Speichern** sie behält und **Zurücksetzen** sie verwirft. Eine Version der Datei einer Laufzeitumgebung ohne ihren Eintrag zeigt die ganze Datei und lässt sich nicht wiederherstellen. Die lokalen Snapshots liegen in einem versteckten Ordner von [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Frühere Version wiederherstellen** listet die Versionen auf, die neueste zuerst. Eine gewählte Version zeigt unter **Was Wiederherstellen ändert**, wie sie sich vom geöffneten Text unterscheidet; **Wiederherstellen** legt sie ungespeichert in den Editor, sodass **Speichern** sie behält und **Zurücksetzen** sie verwirft. Eine Version der Datei einer Ausführungsumgebung ohne ihren Eintrag zeigt die ganze Datei und lässt sich nicht wiederherstellen. Die lokalen Snapshots liegen in einem versteckten Ordner von [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 13c9af83ae6fa40d093d365f29f8d474e61c0632
+translated_from: 3141f6742f9ec410336e7f2a54a2bdb1c4c2b2f4
 ---
 
 # Installation
@@ -50,7 +50,7 @@ Chaque méthode fait tourner un runner à côté de l'application, qui exécute 
 
 L'image est publiée sous `ghcr.io/ansibleforms/ansibleforms` sur le GitHub Container Registry, qui appartient au projet et ne limite pas le débit des récupérations anonymes. Toutes les versions à partir de la 7.0.0 sont publiées uniquement là, et les versions 6.x s'y trouvent aussi.
 
-Depuis la 7, les playbooks s'exécutent dans un environnement d'exécution, une image publiée en trois couches à côté de l'application (voir [Les images RTE](../rte/images.html)) :
+Depuis la 7, les playbooks s'exécutent dans un environnement d'exécution, une image publiée en trois couches à côté de l'application (voir [Les images EE](../rte/images.html)) :
 
 | Image | Ce que c'est |
 |---|---|
@@ -63,7 +63,7 @@ Les quatre images sont construites dans la même exécution et portent les même
 
 L'ancien dépôt Docker Hub, `ansibleguy/ansibleforms`, n'est plus mis à jour. Il garde ses versions existantes mais ne reçoit aucune nouvelle version d'aucune des deux branches. Si vous récupérez vos images depuis là, passez à `ghcr.io/ansibleforms/ansibleforms` avec le même tag pour continuer à recevoir les mises à jour.
 
-Les tags suivants sont disponibles sur chaque image ; les images RTE commencent à la 7.0.0, elles n'ont donc pas de tags 6.x :
+Les tags suivants sont disponibles sur chaque image ; les images EE commencent à la 7.0.0, elles n'ont donc pas de tags 6.x :
 
 | Tag | Pointe vers |
 |---|---|

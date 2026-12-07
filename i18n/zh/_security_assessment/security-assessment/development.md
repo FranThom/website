@@ -2,7 +2,7 @@
 layout: default
 title: 安全开发
 nav_order: 3
-translated_from: 6c2b86b3d4bc18593222ffd256f28e8150cf4ca4
+translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
 ---
 
 # 安全开发
@@ -58,7 +58,7 @@ AnsibleForms 是开源软件，因此本页的所有内容都可以在仓库中�
 代码及其依赖在合并之后还会再次检查：
 
 * **CodeQL** 还会分析每次推送到 `main` 和发布分支的内容，并每周分析整个代码库：这样新的 CodeQL 规则也会检查在它之前合并的代码。
-* **Dependabot** 会为依赖的每个新版本打开一个拉取请求：服务器和界面的 npm 包、运行时环境的 Python 包以及流水线的 GitHub Actions 每周一次，容器的基础镜像每天一次。
+* **Dependabot** 会为依赖的每个新版本打开一个拉取请求：服务器和界面的 npm 包、执行环境的 Python 包以及流水线的 GitHub Actions 每周一次，容器的基础镜像每天一次。
 * 基础镜像通过摘要固定（ `node:26-trixie-slim@sha256:...` ），因此构建使用的正是经过审查的镜像。当上游重新构建镜像时，Dependabot 会更新摘要。
 
 ---
@@ -68,8 +68,8 @@ AnsibleForms 是开源软件，因此本页的所有内容都可以在仓库中�
 版本只由 GitHub Actions 构建和发布，从不在开发者的机器上进行：
 
 * 版本从 `main` （或 `release/6.x` ）切出，附带根据其拉取请求生成的更新日志。
-* 镜像由 [Publish 工作流](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml)构建，并推送到 GitHub Container Registry `ghcr.io/ansibleforms/ansibleforms` ，[运行时环境镜像](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) 也在旁边。该工作流及其日志都是公开的，因此任何人都可以看到镜像中包含了什么。
-* 应用程序和运行时环境镜像以非特权用户 `node` （uid 1000）运行，从不以 root 运行。
+* 镜像由 [Publish 工作流](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml)构建，并推送到 GitHub Container Registry `ghcr.io/ansibleforms/ansibleforms` ，[执行环境镜像](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) 也在旁边。该工作流及其日志都是公开的，因此任何人都可以看到镜像中包含了什么。
+* 应用程序和执行环境镜像以非特权用户 `node` （uid 1000）运行，从不以 root 运行。
 
 ---
 

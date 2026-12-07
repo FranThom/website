@@ -2,7 +2,7 @@
 layout: default
 title: Wymagania wstępne
 nav_order: 5
-translated_from: c66dba8b676679047919ab409488e1152531d58f
+translated_from: b3c526d4532d92b5d6408b3abce5814c9cdf12af
 ---
 
 # Wymagania wstępne
@@ -16,7 +16,7 @@ Co jest potrzebne przed instalacją AnsibleForms
 
 ---
 
-## Środowisko uruchomieniowe
+## Środowisko wykonawcze
 
 AnsibleForms działa jako kontener, jako usługi systemd bezpośrednio na serwerze lub, dla tych, którzy budują go samodzielnie, jako aplikacja Node.js:
 
@@ -29,7 +29,7 @@ AnsibleForms działa jako kontener, jako usługi systemd bezpośrednio na serwer
 | [Kubernetes](installation/kubernetes.html) | Klastra, Helm 3 i StorageClass (lub wcześniej utworzonych PersistentVolumes) |
 | [Ze źródeł](installation/from-source.html) | Node.js 26 (co najmniej 24) z npm, Git oraz Ansible dla procesu runnera Node, który uruchamia playbooki |
 
-Obraz aplikacji, `ghcr.io/ansibleforms/ansibleforms`, zawiera Node.js i narzędzia wywoływane przez serwer (git, ssh, klienta mariadb i ytt), ale nie zawiera Pythona ani Ansible. Playbooki działają na runnerze, [runnerze AnsibleForms](rte/runner/) (`ghcr.io/ansibleforms/ansibleforms-rte-runner`), który uruchamia kontener dla każdego zadania z obrazu [środowiska uruchomieniowego](runtime-environments.html): `ghcr.io/ansibleforms/ansibleforms-rte-full` lub obrazu, który budujesz na bazie `ansibleforms-rte-core`. Aby je uruchamiać, potrzebuje gniazda Dockera lub Podmana albo API Kubernetes; instalacja natywna i instalacja ze źródeł uruchamiają zamiast niego przestarzały [runner Node](rte/run.html), który sam uruchamia playbooki. Formularze, które tylko uruchamiają szablony w AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins, nie potrzebują runnera AnsibleForms.
+Obraz aplikacji, `ghcr.io/ansibleforms/ansibleforms`, zawiera Node.js i narzędzia wywoływane przez serwer (git, ssh, klienta mariadb i ytt), ale nie zawiera Pythona ani Ansible. Playbooki działają na runnerze, [runnerze AnsibleForms](rte/runner/) (`ghcr.io/ansibleforms/ansibleforms-rte-runner`), który uruchamia kontener dla każdego zadania z obrazu [środowiska wykonawczego](runtime-environments.html): `ghcr.io/ansibleforms/ansibleforms-rte-full` lub obrazu, który budujesz na bazie `ansibleforms-rte-core`. Aby je uruchamiać, potrzebuje gniazda Dockera lub Podmana albo API Kubernetes; instalacja natywna i instalacja ze źródeł uruchamiają zamiast niego przestarzały [runner Node](rte/run.html), który sam uruchamia playbooki. Formularze, które tylko uruchamiają szablony w AWX, AAP, Ascender, Semaphore, Rundeck lub Jenkins, nie potrzebują runnera AnsibleForms.
 
 ---
 

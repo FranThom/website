@@ -2,7 +2,7 @@
 layout: default
 title: Hoe het werkt
 nav_order: 2
-translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
+translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
 ---
 
 # Hoe het werkt
@@ -18,12 +18,12 @@ De onderdelen van een installatie, wat er bij een start gebeurt, en waar gegeven
 
 ## Architectuur
 
-De controller is een Node.js-server die de webapplicatie en een REST API aanbiedt, ondersteund door een MySQL-database. Hij leest formulieren uit YAML-bestanden en voert zelf niets uit: hij geeft elke job aan een [runner](runners.html). Een playbook gaat naar een [AnsibleForms-runner](rte/runner/), die `ansible-playbook` voor elke job in een eigen container uitvoert, vanuit het image van een [runtime-omgeving](runtime-environments.html), en een template of job gaat naar AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins:
+De controller is een Node.js-server die de webapplicatie en een REST API aanbiedt, ondersteund door een MySQL-database. Hij leest formulieren uit YAML-bestanden en voert zelf niets uit: hij geeft elke job aan een [runner](runners.html). Een playbook gaat naar een [AnsibleForms-runner](rte/runner/), die `ansible-playbook` voor elke job in een eigen container uitvoert, vanuit het image van een [uitvoeringsomgeving](runtime-environments.html), en een template of job gaat naar AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Architectuur van AnsibleForms</title>
-<desc id="afd-desc">De browser en een optionele MCP-client praten met de controller. De controller slaat zijn gegevens op in MySQL en in de persistente map, en maakt verbinding met gegevensbronnen, secret stores, git-repositories, aanmeldproviders, meldingskanalen, syslogservers en een optionele modelprovider. Hij geeft elke job aan een runner: een playbook aan een van een of meer AnsibleForms-runners, elk over een eigen WebSocket, die ansible-playbook in een container per job uitvoeren en de uitvoer terugsturen, de container vanuit het image van een runtime-omgeving, en een template of job aan AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins.</desc>
+<desc id="afd-desc">De browser en een optionele MCP-client praten met de controller. De controller slaat zijn gegevens op in MySQL en in de persistente map, en maakt verbinding met gegevensbronnen, secret stores, git-repositories, aanmeldproviders, meldingskanalen, syslogservers en een optionele modelprovider. Hij geeft elke job aan een runner: een playbook aan een van een of meer AnsibleForms-runners, elk over een eigen WebSocket, die ansible-playbook in een container per job uitvoeren en de uitvoer terugsturen, de container vanuit het image van een uitvoeringsomgeving, en een template of job aan AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -120,7 +120,7 @@ De controller is een Node.js-server die de webapplicatie en een REST API aanbied
 <rect class="afd-inner afd-back afd-opt" x="401" y="559" width="150" height="60" rx="10"/>
 <rect class="afd-inner afd-opt" x="395" y="565" width="150" height="60" rx="10"/>
 <text class="afd-t" x="470" y="590" text-anchor="middle">Jobcontainer</text>
-<text class="afd-s" x="470" y="608" text-anchor="middle">uit een RTE-image</text>
+<text class="afd-s" x="470" y="608" text-anchor="middle">uit een EE-image</text>
 <line class="afd-line" x1="470" y1="489" x2="470" y2="551" marker-end="url(#afd-arrow)"/>
 <text class="afd-s" x="478" y="538">een container per job</text>
 <line class="afd-go" x1="440" y1="332" x2="440" y2="373" marker-start="url(#afd-arrow)" marker-end="url(#afd-arrow)"/>
@@ -136,7 +136,7 @@ De onderdelen in het diagram hebben elk een eigen rol:
 | **Browser** | De Vue-webapplicatie: de formulieren, de [Designer](gui/designer-and-git.html), de jobgeschiedenis en de instellingen |
 | **Controller** | Evalueert de formulieren, legt de jobs vast, voert de workflows en de planningen uit, geeft elke job aan zijn runner en volgt hem, en biedt de [REST API](api/) aan |
 | **Runners** | Waar jobs draaien, toegevoegd onder **Verbindingen > Runners**: een formulier noemt er een met `runner: <name>`, of gebruikt de standaardrunner van zijn type (zie [Runners](runners.html)) |
-| **AnsibleForms-runner** | Een of meer [AnsibleForms-runners](rte/runner/): elk draait [ansible-formulieren](forms/ansible.html) in een container per job, vanuit het image van een [runtime-omgeving](runtime-environments.html) met zijn python-bibliotheken en collections, en stuurt de uitvoer en de eindstatus terug naar de controller over één WebSocket, zonder database-inloggegevens (zie [Hoe een job draait](run/)) |
+| **AnsibleForms-runner** | Een of meer [AnsibleForms-runners](rte/runner/): elk draait [ansible-formulieren](forms/ansible.html) in een container per job, vanuit het image van een [uitvoeringsomgeving](runtime-environments.html) met zijn python-bibliotheken en collections, en stuurt de uitvoer en de eindstatus terug naar de controller over één WebSocket, zonder database-inloggegevens (zie [Hoe een job draait](run/)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runners voor templates en jobs: [AWX-formulieren](forms/awx.html) starten een job- of workflowtemplate, formulieren voor [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) en [Jenkins](forms/jenkins.html) starten een van hun jobs, en de controller volgt de uitvoer |
 | **MySQL / MariaDB** | Bevat de jobs en hun uitvoer, de gebruikers, de referenties en de verbindingen; alleen de controller leest en schrijft erin |
 | **Persistente map** | Bewaart de rollen, categorieën en constanten die geen repository bevat, de formulierbestanden, de playbooks, de logs en de back-ups |

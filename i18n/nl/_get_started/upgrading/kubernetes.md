@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Upgraden
 nav_order: 4
-translated_from: fa2d66055d3b9129c2c23753cd54bd4f646cb3ad
+translated_from: d9a82ec89cef4d21a090707951e18e9e66659f46
 ---
 
 # Kubernetes
@@ -49,7 +49,7 @@ Sinds 7.3.0 installeert de chart ook een losse runner, met `runner.enabled` (zie
 
 ## Van 7.8 naar 7.9
 
-Chart 7.9.0 draait de [Runner](../rte/runner/) in Go in plaats van de Node-runner, elke job in een eigen pod (zie [Kies de RTE-image](../installation/kubernetes.html#4-choose-the-rte-image)):
+Chart 7.9.0 draait de [Runner](../rte/runner/) in Go in plaats van de Node-runner, elke job in een eigen pod (zie [Kies de EE-image](../installation/kubernetes.html#4-choose-the-ee-image)):
 
 * Playbookbestanden op het gedeelde volume horen in de repository of in `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` houdt de Node-runner, elke job in zijn container zoals voorheen
@@ -57,7 +57,7 @@ Chart 7.9.0 draait de [Runner](../rte/runner/) in Go in plaats van de Node-runne
 
 ### Playbooks die rollen of collections van het volume gebruiken
 
-Op Docker krijgt elke job de rollen en collections van het volume, op `/etc/ansible/roles` en `/etc/ansible/collections`. Op Kubernetes koppelt de pod van een job alleen wat [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image) noemt: een playbook dat ze gebruikt faalt.
+Op Docker krijgt elke job de rollen en collections van het volume, op `/etc/ansible/roles` en `/etc/ansible/collections`. Op Kubernetes koppelt de pod van een job alleen wat [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-ee-image) noemt: een playbook dat ze gebruikt faalt.
 
 Koppel beide alleen-lezen in de pod van elke job, in je valuesbestand:
 

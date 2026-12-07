@@ -3,7 +3,7 @@ layout: default
 title: Ansible-formulieren
 parent: "Formuliertypen"
 nav_order: 2
-translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
+translated_from: d0007470982977b708bc28f316637d91b1cf09dd
 ---
 
 # Ansible-formulieren
@@ -43,14 +43,14 @@ Sinds 7.9.0 ontvangt het playbook de naam van het formulier dat het startte als 
 
 ---
 
-## Zijn runtime-omgeving
+## Zijn uitvoeringsomgeving
 
-Sinds 7.9.0 mag een ansible-formulier met `executionEnvironment` (**Runtime-omgeving** in de Designer) het image noemen waarin zijn jobs draaien. Het neemt een van deze namen, die het dropdownmenu van de Designer aanbiedt:
+Sinds 7.9.0 mag een ansible-formulier met `executionEnvironment` (**Uitvoeringsomgeving** in de Designer) het image noemen waarin zijn jobs draaien. Het neemt een van deze namen, die het dropdownmenu van de Designer aanbiedt:
 
 | Naam | Het image |
 |---|---|
-| `rte-full`, `rte-core` | Het gepubliceerde [RTE-image](../rte/images.html) van de hoofdrelease van de app, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
-| Een runtime-omgeving van de Designer | Het image van haar laatste geslaagde build, gepulld uit haar [registry](../registries.html) met de login van die registry |
+| `rte-full`, `rte-core` | Het gepubliceerde [EE-image](../rte/images.html) van de hoofdrelease van de app, `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| Een uitvoeringsomgeving van de Designer | Het image van haar laatste geslaagde build, gepulld uit haar [registry](../registries.html) met de login van die registry |
 
 ```yaml
 name: Create a volume
@@ -60,7 +60,7 @@ runner: zone-a
 executionEnvironment: rte-netapp
 ```
 
-Het vraagt een runner die elke job in een eigen container draait, de [Runner](../rte/runner/) in Go. De [Node-runner](../rte/run.html) draait elke job in zijn eigen image: een job die daar een image noemt mislukt en zegt dat, en onder het veld waarschuwt de Designer `Runner <name> runs every job in its own image: name a runner written in Go.` Een naam die geen image is waarin een job mag draaien, zoals een runtime-omgeving die nooit is gebouwd, laat de job ook mislukken.
+Het vraagt een runner die elke job in een eigen container draait, de [Runner](../rte/runner/) in Go. De [Node-runner](../rte/run.html) draait elke job in zijn eigen image: een job die daar een image noemt mislukt en zegt dat, en onder het veld waarschuwt de Designer `Runner <name> runs every job in its own image: name a runner written in Go.` Een naam die geen image is waarin een job mag draaien, zoals een uitvoeringsomgeving die nooit is gebouwd, laat de job ook mislukken.
 
 Zonder deze sleutel draait de job in het **Standaardimage** van de runner, ingesteld op het tabblad Instellingen van [zijn pagina](../runners/runner-page.html#the-settings-tab), anders in de eigen `RTE_IMAGE` van de Runner. De pagina van de job toont het image waarin hij draaide, als **Image**. Een veld met de naam `__executionEnvironment__` stelt het in bij het starten, en een ansible-stap van een [multistep-formulier](multistep.html) mag zijn eigen noemen.
 

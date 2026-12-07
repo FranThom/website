@@ -3,7 +3,7 @@ layout: default
 title: Przykład
 parent: Config seed
 nav_order: 1
-translated_from: 67093429697d3bd562fa86bb9b87aa8ad9554be7
+translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
 ---
 
 # Przykład
@@ -87,7 +87,7 @@ credentials:
 
 registries:                      # from 7.9.0
   items:
-    - name: ghcr                 # the name a runtime environment's registry gives
+    - name: ghcr                 # the name an execution environment's registry gives
       url: ghcr.io/myorg         # its host, with its port and path if any; https only
       credential: ghcr-login     # a credential of type registry; none for a public registry
       tls_verify: true           # false for a self-signed certificate
@@ -306,7 +306,7 @@ Cztery ustawienia `rte_*` to ustawienia karty Ustawienia na stronie runnera (zob
 
 Od wersji 7.5.0 sekcja `databases` deklaruje [bazy danych](../databases.html), które odpytują formularze. Element ma `name`, `credential` typu baza danych i opcjonalny `description`; seed stosuje go po poświadczeniach i odrzuca poświadczenie innego typu.
 
-Od wersji 7.9.0 sekcja `registries` deklaruje [rejestry](../registries.html), do których wypychane są środowiska uruchomieniowe. Element ma `name` i `url` oraz opcjonalne `description`, `credential` typu registry i `tls_verify` (domyślnie włączone); seed stosuje go po poświadczeniach i odrzuca poświadczenie innego typu.
+Od wersji 7.9.0 sekcja `registries` deklaruje [rejestry](../registries.html), do których wypychane są środowiska wykonawcze. Element ma `name` i `url` oraz opcjonalne `description`, `credential` typu registry i `tls_verify` (domyślnie włączone); seed stosuje go po poświadczeniach i odrzuca poświadczenie innego typu.
 
 Od wersji 7.9.0 repozytorium, poświadczenie, magazyn sekretów, baza danych i rejestr przyjmują `enabled: false`, aby je wyłączyć: zostają, ale nie są używane (zobacz [Wyłączanie repozytorium](../repositories/adding.html#turning-a-repository-off)). Nowy element bez `enabled` jest włączony.
 

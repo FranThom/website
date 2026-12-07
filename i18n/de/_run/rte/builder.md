@@ -1,15 +1,15 @@
 ---
 layout: default
 title: Builder
-parent: Laufzeitumgebungen
+parent: Ausführungsumgebungen
 nav_order: 3
-translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
+translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
 ---
 
 # Der RTE-Builder
 {: .no_toc }
 
-Den Builder betreiben, der die Laufzeitumgebungen des Designers baut
+Den Builder betreiben, der die Ausführungsumgebungen des Designers baut
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,11 +19,11 @@ Den Builder betreiben, der die Laufzeitumgebungen des Designers baut
 
 ## Was er ist
 
-Der RTE-Builder ist ein kleines eigenes Produkt, [ansibleforms/builder](https://github.com/ansibleforms/builder), mit jedem AnsibleForms-Release in derselben Version veröffentlicht. Er wird wie ein Runner unter **Einstellungen > Verbindungen > Builder** hinzugefügt und verbindet sich mit Name und Token zum Controller. Wenn jemand eine Laufzeitumgebung baut, schreibt der Controller ihr Dockerfile und übergibt den Build einem Builder, der online ist, mit dem Registry-Login und dem Signaturschlüssel für diesen Builder versiegelt. Der Builder baut sein Image mit BuildKit, pusht es, signiert es auf Wunsch und streamt das Log des Builds als Job auf die Seite **Jobs** zurück.
+Der RTE-Builder ist ein kleines eigenes Produkt, [ansibleforms/builder](https://github.com/ansibleforms/builder), mit jedem AnsibleForms-Release in derselben Version veröffentlicht. Er wird wie ein Runner unter **Einstellungen > Verbindungen > Builder** hinzugefügt und verbindet sich mit Name und Token zum Controller. Wenn jemand eine Ausführungsumgebung baut, schreibt der Controller ihr Dockerfile und übergibt den Build einem Builder, der online ist, mit dem Registry-Login und dem Signaturschlüssel für diesen Builder versiegelt. Der Builder baut sein Image mit BuildKit, pusht es, signiert es auf Wunsch und streamt das Log des Builds als Job auf die Seite **Jobs** zurück.
 
-Er pusht in die Registry, die die Laufzeitumgebung nennt, eine aus [Verbindungen > Registries](../registries.html), mit der Adresse dieser Registry und dem Login ihrer Anmeldedaten. Mit ausgeschalteter **TLS-Prüfung** der Registry pusht und signiert er, ohne das Zertifikat der Registry zu prüfen, für ein selbstsigniertes.
+Er pusht in die Registry, die die Ausführungsumgebung nennt, eine aus [Verbindungen > Registries](../registries.html), mit der Adresse dieser Registry und dem Login ihrer Anmeldedaten. Mit ausgeschalteter **TLS-Prüfung** der Registry pusht und signiert er, ohne das Zertifikat der Registry zu prüfen, für ein selbstsigniertes.
 
-Ein Builder braucht einen Controller mit Laufzeitumgebungen, AnsibleForms 7.9.0 oder neuer. Er liest weder die Datenbank noch die Repositories des Controllers und führt kein Playbook aus.
+Ein Builder braucht einen Controller mit Ausführungsumgebungen, AnsibleForms 7.9.0 oder neuer. Er liest weder die Datenbank noch die Repositories des Controllers und führt kein Playbook aus.
 
 ---
 
@@ -113,13 +113,13 @@ Ein rootless Container lebt bereits in einem User-Namespace, in dem rootlesskit 
 
 ## amd64 und arm64
 
-Das `arch` einer Laufzeitumgebung sagt, wofür sie gebaut wird: `all` (der Standard) erzeugt ein Image für amd64 und arm64. Der Builder baut die Architektur seines Hosts nativ; die andere wird mit QEMU emuliert, das auf dem Host einmal registriert sein muss:
+Das `arch` einer Ausführungsumgebung sagt, wofür sie gebaut wird: `all` (der Standard) erzeugt ein Image für amd64 und arm64. Der Builder baut die Architektur seines Hosts nativ; die andere wird mit QEMU emuliert, das auf dem Host einmal registriert sein muss:
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-Führen Sie es nach einem Neustart des Hosts erneut aus, oder starten Sie es mit dem Host. Emulierte Builds sind langsamer, oft um ein Vielfaches, wenn pip ein Paket kompiliert, das für diese Architektur kein Wheel hat. Ohne QEMU hält ein Build, der es braucht, an und sagt es: Setzen Sie das `arch` der Laufzeitumgebung auf das des Hosts, oder registrieren Sie QEMU. Auf Kubernetes registrieren Sie es auf den Nodes, auf denen der Builder läuft. Ein [nativer Builder](../installation/installer.html#a-native-builder) braucht nichts davon: Sein BuildKit bringt eigene QEMU-Emulatoren mit.
+Führen Sie es nach einem Neustart des Hosts erneut aus, oder starten Sie es mit dem Host. Emulierte Builds sind langsamer, oft um ein Vielfaches, wenn pip ein Paket kompiliert, das für diese Architektur kein Wheel hat. Ohne QEMU hält ein Build, der es braucht, an und sagt es: Setzen Sie das `arch` der Ausführungsumgebung auf das des Hosts, oder registrieren Sie QEMU. Auf Kubernetes registrieren Sie es auf den Nodes, auf denen der Builder läuft. Ein [nativer Builder](../installation/installer.html#a-native-builder) braucht nichts davon: Sein BuildKit bringt eigene QEMU-Emulatoren mit.
 
 ---
 

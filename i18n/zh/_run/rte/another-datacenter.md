@@ -3,7 +3,7 @@ layout: default
 title: 另一个数据中心
 parent: AnsibleForms 运行器
 nav_order: 6
-translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
+translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
 ---
 
 # 位于另一个数据中心的运行器
@@ -38,7 +38,7 @@ translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
 |---|---|---|
 | 数据中心 1 | 控制器节点、worker、数据库（与现在相同） | 没有新的通信：它在通常的 HTTPS 地址上接收运行器的套接字 |
 | 数据中心 2，运行器主机 | Docker 或 Podman，以及运行器容器 | 通过 HTTPS 访问位于 `CONTROLLER_URL` 的控制器，以及本机上引擎的套接字 |
-| 数据中心 2，作业的容器 | 每个作业一个，由 [运行时环境](../runtime-environments.html) 的镜像创建，作业结束时删除 | 数据中心 2 的受管主机 |
+| 数据中心 2，作业的容器 | 每个作业一个，由 [执行环境](../runtime-environments.html) 的镜像创建，作业结束时删除 | 数据中心 2 的受管主机 |
 
 运行器不持有数据库凭据，也没有 `ENCRYPTION_SECRET`，只有它自己的令牌。没有任何东西连接它，因此它不需要开放端口、DNS 名称或证书。控制器随每个作业发送密封的 playbook、清单和作业的凭据（`RTE_FILES=transfer`，默认值），因此主机不需要它们的副本，也不需要共享磁盘。
 
@@ -76,13 +76,13 @@ curl -X POST https://forms.example.com/api/v2/runner/jointoken \
 
 | 需求 | 原因 |
 |---|---|
-| **x86_64**（amd64）或 **aarch64**（arm64）上的 Linux | 运行器的镜像和 RTE 镜像都同时发布这两种版本 |
+| **x86_64**（amd64）或 **aarch64**（arm64）上的 Linux | 运行器的镜像和 EE 镜像都同时发布这两种版本 |
 | 2 个 CPU 和 4 GB 内存，或更多 | 最多可同时运行 [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) 个作业（10 个），每个都是一个带有其分支进程的容器：请按此确定规格 |
 | 20 GB 可用磁盘 | `-rte-full` 镜像约 3.3 GB，更新期间还要再加一个新镜像，另外还有控制器发来的作业文件和作业的容器 |
 | Docker，或启用了套接字的 Podman | 运行器通过它启动作业的容器 |
 | 由 NTP 同步的时间 | 作业的时间会与控制器的时间进行比较 |
 
-主机上不需要 Python 和 ansible：它们在运行时环境的镜像中，而运行器是一个 Go 二进制文件。
+主机上不需要 Python 和 ansible：它们在执行环境的镜像中，而运行器是一个 Go 二进制文件。
 
 **Docker**，在 Ubuntu 或 Debian 上（其他发行版：[docs.docker.com/engine/install](https://docs.docker.com/engine/install/)）：
 
@@ -167,19 +167,19 @@ sudo chmod 700 /opt/af-rte/data/ssh && sudo chmod 600 /opt/af-rte/data/ssh/id_* 
 
 ## 4. 镜像
 
-主机需要两个镜像：运行器自己的镜像，以及其作业运行所在的运行时环境。
+主机需要两个镜像：运行器自己的镜像，以及其作业运行所在的执行环境。
 
 | 镜像 | 它是什么 |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` | 运行器：Alpine 上的一个 Go 二进制文件，不含 python 和 ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | 运行时环境：python、ansible-core 以及 playbook 使用的集合（参见 [其中包含什么](images.html)） |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | 执行环境：python、ansible-core 以及 playbook 使用的集合（参见 [其中包含什么](images.html)） |
 
 在每个作业之前，只有当主机缺少作业的镜像时，运行器才会让引擎拉取它：主机上已有的镜像会按原样使用。作业的镜像是其表单指定的镜像，否则是其运行器页面上的 **默认镜像**，再否则是运行器的 `RTE_IMAGE`（第 5 步）。
 
 ### 选项 A：官方镜像
 {: .no_toc }
 
-两者都位于 GitHub Container Registry 上，公开可用，无需登录。请使用与数据中心 1 相同的运行时环境。`:7` 跟随最新的 7 版本，与控制器的 `:7` 一致：
+两者都位于 GitHub Container Registry 上，公开可用，无需登录。请使用与数据中心 1 相同的执行环境。`:7` 跟随最新的 7 版本，与控制器的 `:7` 一致：
 
 ```bash
 docker pull ghcr.io/ansibleforms/ansibleforms-rte-runner:7
@@ -200,14 +200,14 @@ docker load < af-runner-7.tar.gz
 
 同样加载数据中心 2 的表单指定的每个镜像：表单的 `rte-core` 是 `ghcr.io/ansibleforms/ansibleforms-rte-core:7`，如果主机缺少作业的镜像而引擎又无法拉取，作业就会失败。或者用 `docker tag` 和 `docker push` 将镜像推送一次到您自己的镜像仓库，并在后续步骤中使用这些名称。
 
-### 选项 B：您自己的运行时环境
+### 选项 B：您自己的执行环境
 {: .no_toc }
 
-当数据中心 2 的 playbook 需要官方镜像中没有的集合或 python 库时（例如用于此数据中心vCenter 的 VMware 相关内容），请构建一个运行时环境，并将其推送到这台主机能访问的镜像仓库。有两种方式：
+当数据中心 2 的 playbook 需要官方镜像中没有的集合或 python 库时（例如用于此数据中心vCenter 的 VMware 相关内容），请构建一个执行环境，并将其推送到这台主机能访问的镜像仓库。有两种方式：
 
 | 方式 | 做法 | 作业如何获得它 |
 |---|---|---|
-| 在设计器中 | 在 **运行时环境** 下描述它；[构建器](builder.html) 构建它并推送到 [镜像仓库](../registries.html) | 表单用 `executionEnvironment` 指定它，或由运行器页面的 **默认镜像** 指定。运行器使用随作业密封发送的镜像仓库登录信息拉取它 |
+| 在设计器中 | 在 **执行环境** 下描述它；[构建器](builder.html) 构建它并推送到 [镜像仓库](../registries.html) | 表单用 `executionEnvironment` 指定它，或由运行器页面的 **默认镜像** 指定。运行器使用随作业密封发送的镜像仓库登录信息拉取它 |
 | Dockerfile | 如下所示基于 `ansibleforms-rte-core:7` 构建，并推送到您自己的镜像仓库 | 将其名称设为 `RTE_IMAGE`（第 5 步），用于此运行器上所有表单未指定镜像的作业 |
 
 一个包含此数据中心的集合和 python 库的 Dockerfile：
@@ -412,11 +412,11 @@ fields: []
 
 ## 11. 将表单发给它
 
-表单在其指定的运行器上运行，因此请在数据中心 2 的每个表单中添加同样的一行，如有需要，再加上其运行时环境：
+表单在其指定的运行器上运行，因此请在数据中心 2 的每个表单中添加同样的一行，如有需要，再加上其执行环境：
 
 ```yaml
 runner: rte-dc2
-executionEnvironment: rte-vmware     # optional: a runtime environment of the Designer (step 4, option B)
+executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
 默认运行器和其他运行器类型参见 [运行器](../runners.html)。
@@ -466,7 +466,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-在此期间，正在运行的作业会在其容器中继续运行：具有相同主机名的新运行器容器会找到它并重新跟踪它（`job <n>'s container is still there: following it again`）。离线时，在 `docker compose up -d` 之前先 `docker load` 新镜像（第 4 步）。每个版本也要重新构建您自己的运行时环境：在设计器中点击 **重新构建**，或再次执行 `docker build` 和 `docker push`。
+在此期间，正在运行的作业会在其容器中继续运行：具有相同主机名的新运行器容器会找到它并重新跟踪它（`job <n>'s container is still there: following it again`）。离线时，在 `docker compose up -d` 之前先 `docker load` 新镜像（第 4 步）。每个版本也要重新构建您自己的执行环境：在设计器中点击 **重新构建**，或再次执行 `docker build` 和 `docker push`。
 
 ---
 

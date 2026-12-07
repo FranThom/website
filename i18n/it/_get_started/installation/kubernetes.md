@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Installazione
 nav_order: 6
-translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
+translated_from: ce2e5a366666b32b258ed5077149245586731727
 ---
 
 # Kubernetes
@@ -140,7 +140,7 @@ Il Secret deve contenere `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_U
 
 AnsibleForms 7 non esegue da sé nessun playbook: lo fa un runner (vedi [Come gira un job](../run/)). Il chart ne esegue uno come secondo container nel pod del server (`containers.rte`) e lo registra come runner predefinito `rte`, così i moduli playbook funzionano senza alcuna configurazione. Dalla 7.3.0 l'app lo contatta su `127.0.0.1` e tiene aperto un WebSocket (`RTE_MODE=inbound`, vedi [Modalità](../rte/modes.html)): il runner non riceve impostazioni del database né chiave di cifratura. Il config seed del chart dichiara una credenziale di tipo AnsibleForms con il token e quell'indirizzo, e il runner, in modalità inbound, che accede con essa. Quel runner è il [runner AnsibleForms](../rte/runner/), scritto in Go, che esegue ogni job in un pod proprio, nel namespace della release e a partire dall'immagine di un ambiente di esecuzione, `containers.rte.image`, rimosso al termine del job. L'app invia i file del job tramite il socket, così ogni job parte da un container pulito e non ha bisogno di un volume condiviso. Il chart aggiunge il ServiceAccount, il Role e il RoleBinding di cui il Runner ha bisogno (vedi [Il runner su Kubernetes](../rte/runner/kubernetes.html#with-helm)), e solo il container del runner riceve il loro token, mai l'app.
 
-L'immagine predefinita, `ghcr.io/ansibleforms/ansibleforms-rte-full`, contiene ansible con le sue collection e le librerie Python che aveva l'immagine 6.5. Per averne di più, o di meno, crea la tua su uno dei tre livelli RTE (`ansibleforms-rte-base`, `-rte-core` o `-rte-full`, vedi [Le immagini RTE](../rte/images.html)) e fai puntare il chart a essa:
+L'immagine predefinita, `ghcr.io/ansibleforms/ansibleforms-rte-full`, contiene ansible con le sue collection e le librerie Python che aveva l'immagine 6.5. Per averne di più, o di meno, crea la tua su uno dei tre livelli RTE (`ansibleforms-rte-base`, `-rte-core` o `-rte-full`, vedi [Le immagini EE](../rte/images.html)) e fai puntare il chart a essa:
 
 ```yaml
 containers:
@@ -313,13 +313,13 @@ helm install runner1 ansibleforms/ansibleforms \
 
 Senza un token di adesione, il Runner chiede di unirsi e aspetta che un admin lo approvi in **Connessioni > Runner**. Una volta approvato, accede con il suo `RTE_TOKEN`, conservato nel Secret `<release>-keys`: conserva quel Secret insieme alla release. Anche l'[installer](installer.html#kubernetes) installa questa modalità runner, quando scegli il ruolo Runner e Kubernetes.
 
-**Un pod per job.** Per impostazione predefinita il pod esegue il runner AnsibleForms (`containers.rte.podPerJob.image`), come fa il pod del server: ogni job gira in un pod proprio a partire da `containers.rte.image`, e il pod del Runner conserva solo il suo spool e la sua cache dei file dei job. I job non montano alcun volume a meno che `containers.rte.podPerJob.mounts` non ne elenchi uno, e sono posizionati da `containers.rte.podPerJob`, non da `containers.server` (vedi [Posizionare i pod dei job](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` esegue invece il runner Node, ogni job nel suo pod. Venendo dal runner Node, i file dei suoi playbook richiedono la stessa cura che per [il runner del pod del server](#4-choose-the-rte-image). Vedi [Il runner su Kubernetes](../rte/runner/kubernetes.html#with-helm) per il Role e il resto.
+**Un pod per job.** Per impostazione predefinita il pod esegue il runner AnsibleForms (`containers.rte.podPerJob.image`), come fa il pod del server: ogni job gira in un pod proprio a partire da `containers.rte.image`, e il pod del Runner conserva solo il suo spool e la sua cache dei file dei job. I job non montano alcun volume a meno che `containers.rte.podPerJob.mounts` non ne elenchi uno, e sono posizionati da `containers.rte.podPerJob`, non da `containers.server` (vedi [Posizionare i pod dei job](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` esegue invece il runner Node, ogni job nel suo pod. Venendo dal runner Node, i file dei suoi playbook richiedono la stessa cura che per [il runner del pod del server](#4-choose-the-ee-image). Vedi [Il runner su Kubernetes](../rte/runner/kubernetes.html#with-helm) per il Role e il resto.
 
 ---
 
 ## Un Builder su Kubernetes
 
-Con `builder.enabled`, il chart installa solo il [builder RTE](../rte/builder.html), che costruisce le immagini RTE definite da un AnsibleForms installato altrove, dalla 7.9.0, e le invia al loro registry. Contatta l'app come fa un Runner e tiene aperto un WebSocket, quindi non ha bisogno di database, chiave di cifratura né porta in ingresso, solo della sua via d'uscita verso l'app e i registry. Il suo pod ha bisogno di un namespace al livello Pod Security **privileged** (vedi [Pod Security](#pod-security) più sotto):
+Con `builder.enabled`, il chart installa solo il [builder RTE](../rte/builder.html), che costruisce le immagini EE definite da un AnsibleForms installato altrove, dalla 7.9.0, e le invia al loro registry. Contatta l'app come fa un Runner e tiene aperto un WebSocket, quindi non ha bisogno di database, chiave di cifratura né porta in ingresso, solo della sua via d'uscita verso l'app e i registry. Il suo pod ha bisogno di un namespace al livello Pod Security **privileged** (vedi [Pod Security](#pod-security) più sotto):
 
 ```bash
 kubectl create namespace builders

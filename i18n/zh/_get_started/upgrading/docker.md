@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: 升级
 nav_order: 1
-translated_from: 8b36352de48819df551d625176ba70f378e170a6
+translated_from: db153b891c61fb6cf5798319ee42aa5724c30274
 ---
 
 # Docker
@@ -47,7 +47,7 @@ translated_from: 8b36352de48819df551d625176ba70f378e170a6
 
 ## 1. 拉取新镜像
 
-下载您所运行标签的最新镜像：AnsibleForms、Runner，以及其作业运行所在的运行时环境（`RTE_IMAGE`）。Runner 只在主机上没有该镜像时才会拉取它，因此请在这里重新拉取：
+下载您所运行标签的最新镜像：AnsibleForms、Runner，以及其作业运行所在的执行环境（`RTE_IMAGE`）。Runner 只在主机上没有该镜像时才会拉取它，因此请在这里重新拉取：
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

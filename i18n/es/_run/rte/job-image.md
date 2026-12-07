@@ -3,7 +3,7 @@ layout: default
 title: Una imagen por trabajo
 parent: Entornos de ejecución
 nav_order: 5
-translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # Una imagen por trabajo
@@ -29,7 +29,7 @@ Un trabajo se ejecuta en la imagen que nombra `RTE_IMAGE`, `ghcr.io/ansibleforms
 
 ## Qué imagen
 
-Desde la 7.9.0 un trabajo puede ejecutarse en otra imagen, que el controlador envía con el trabajo y el runner descarga antes de arrancarlo. La imagen es la que nombra su formulario con `executionEnvironment`, si no la **Imagen predeterminada** del runner en [su página](../runners/runner-page.html#the-settings-tab), y si no `RTE_IMAGE`. El controlador solo ofrece sus imágenes permitidas: un formulario nombra `rte-full`, `rte-core` o un entorno de ejecución del Diseñador con una construcción correcta (consulta [Su entorno de ejecución](../forms/ansible.html#its-runtime-environment)).
+Desde la 7.9.0 un trabajo puede ejecutarse en otra imagen, que el controlador envía con el trabajo y el runner descarga antes de arrancarlo. La imagen es la que nombra su formulario con `executionEnvironment`, si no la **Imagen predeterminada** del runner en [su página](../runners/runner-page.html#the-settings-tab), y si no `RTE_IMAGE`. El controlador solo ofrece sus imágenes permitidas: un formulario nombra `rte-full`, `rte-core` o un entorno de ejecución del Diseñador con una construcción correcta (consulta [Su entorno de ejecución](../forms/ansible.html#its-execution-environment)).
 
 Un runner de Node ejecuta cada trabajo en su propia imagen, así que un trabajo que nombra una imagen falla allí, y lo indica.
 

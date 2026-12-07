@@ -3,7 +3,7 @@ layout: default
 title: En el Diseñador
 parent: Entornos de ejecución
 nav_order: 2
-translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
+translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
 ---
 
 # Entornos de ejecución en el Diseñador
@@ -31,7 +31,7 @@ Desde 7.9.0 describes un entorno de ejecución en el Diseñador; un [builder](bu
 
 Cada entorno de ejecución se construye a partir de `ansibleforms-rte-base` de la versión de la app, así que uno con la etiqueta `app` cuya imagen se construyó para una versión anterior aparece como tal en la página **Entornos de ejecución**, con **Recompilarlos**.
 
-Un formulario ejecuta sus trabajos en un entorno de ejecución con una compilación correcta nombrándolo, `executionEnvironment: rte-netapp`, en un runner que ejecute cada trabajo en un contenedor propio (consulta [Su entorno de ejecución](../forms/ansible.html#its-runtime-environment)).
+Un formulario ejecuta sus trabajos en un entorno de ejecución con una compilación correcta nombrándolo, `executionEnvironment: rte-netapp`, en un runner que ejecute cada trabajo en un contenedor propio (consulta [Su entorno de ejecución](../forms/ansible.html#its-execution-environment)).
 
 ---
 
@@ -44,10 +44,10 @@ rte-netapp/
   rte.yaml
 ```
 
-Su `rte.yaml` lista lo que entra en la imagen, bajo `runner_rte:`:
+Su `rte.yaml` lista lo que entra en la imagen, bajo `runner_execution_environments:`:
 
 ```yaml
-runner_rte:
+runner_execution_environments:
   - name: rte-netapp
     description: NetApp playbooks of the storage team
     arch: all
@@ -70,6 +70,8 @@ runner_rte:
 ```
 
 Todas las claves salvo el nombre se pueden omitir; la barra de herramientas de la pestaña **YAML** ajusta cada parte en un diálogo.
+
+Antes de 7.10.0 la clave era `runner_rte:`, y se sigue leyendo: el Designer la renombra cuando guarda una entrada del archivo.
 
 | Clave | Qué es |
 |---|---|

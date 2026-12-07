@@ -3,7 +3,7 @@ layout: default
 title: Como corre uma tarefa
 nav_order: 1
 permalink: /run/
-translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
+translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
 ---
 
 # Como corre uma tarefa

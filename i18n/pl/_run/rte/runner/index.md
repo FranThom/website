@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 0ec7872c548b19cd38db4087727e5922b6a8023f
+translated_from: 858da0c23524425d32845356861b035336d071eb
 ---
 
 # Runner AnsibleForms
@@ -37,7 +37,7 @@ Dla administratorów: czym jest własny runner AnsibleForms, gdzie działa i cze
 
 ## Czym jest
 
-AnsibleForms nie uruchamia żadnego playbooka w kontenerze kontrolera: zadanie formularza `ansible` lub workflow trafia do [runnera](../../runners.html) typu AnsibleForms. Tym runnerem jest Runner, osobny produkt, [ansibleforms/runner](https://github.com/ansibleforms/runner), napisany w Go. Dołącza do kontrolera i uruchamia playbooki i workflowy, które przekazuje mu kontroler, każde w nowym, własnym kontenerze, na Dockerze, Podmanie lub Kubernetesie, usuwanym po zakończeniu zadania. Kontener uruchamia obraz [środowiska uruchomieniowego](../../runtime-environments.html).
+AnsibleForms nie uruchamia żadnego playbooka w kontenerze kontrolera: zadanie formularza `ansible` lub workflow trafia do [runnera](../../runners.html) typu AnsibleForms. Tym runnerem jest Runner, osobny produkt, [ansibleforms/runner](https://github.com/ansibleforms/runner), napisany w Go. Dołącza do kontrolera i uruchamia playbooki i workflowy, które przekazuje mu kontroler, każde w nowym, własnym kontenerze, na Dockerze, Podmanie lub Kubernetesie, usuwanym po zakończeniu zadania. Kontener uruchamia obraz [środowiska wykonawczego](../../runtime-environments.html).
 
 Komunikuje się z kontrolerem przez jeden WebSocket i nie ma żadnych poświadczeń do bazy danych ([`RTE_MODE`](settings.html#the-controller) `outbound` lub `inbound`, zobacz [Tryby](../modes.html)). Przestarzały tryb bazy danych zostaje na [runnerze Node](../run.html) do 8.0: runner wciąż w trybie bazy danych najpierw przechodzi na tryb gniazda, jak pokazuje [Baza danych (przestarzały)](../modes.html#database-deprecated).
 
@@ -107,7 +107,7 @@ Runner prosi o dołączenie i czeka na zatwierdzenie przez admina albo [token do
 
 ## Obraz dla zadania
 
-Zadanie działa w obrazie środowiska uruchomieniowego, `RTE_IMAGE`, chyba że jego formularz lub strona runnera wskazuje inny. Obraz zawiera pythona, ansible-core i kolekcje; sam runner to jedna mała binarka, bez Node.js i Pythona. [Obraz dla zadania](../job-image.html) opisuje, jak wybierany jest obraz, jak `RTE_IMAGES_ALLOWED` ogranicza obrazy, które przyjmuje runner, i jak pobierany jest obraz prywatny.
+Zadanie działa w obrazie środowiska wykonawczego, `RTE_IMAGE`, chyba że jego formularz lub strona runnera wskazuje inny. Obraz zawiera pythona, ansible-core i kolekcje; sam runner to jedna mała binarka, bez Node.js i Pythona. [Obraz dla zadania](../job-image.html) opisuje, jak wybierany jest obraz, jak `RTE_IMAGES_ALLOWED` ogranicza obrazy, które przyjmuje runner, i jak pobierany jest obraz prywatny.
 
 ---
 

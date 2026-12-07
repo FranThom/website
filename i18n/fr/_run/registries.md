@@ -7,7 +7,7 @@ permalink: /registries.html
 redirect_from:
   - /registries/list.html
   - /registries/registry-page.html
-translated_from: f8bf225eaa93fda3e1690b13b81d269ab51fddc3
+translated_from: 969aeb901b8b1a6bb5ae029a5ae8e653d4d9a048
 ---
 
 # Registres
@@ -45,7 +45,7 @@ Un identifiant **Registre de conteneurs** n'est qu'un accès : un utilisateur et
 Un [environnement d'exécution](rte/designer.html) nomme son registre par son nom, avec le chemin de l'image dans celui-ci et son tag :
 
 ```yaml
-runner_rte:
+runner_execution_environments:
   - name: rte-netapp
     registry:
       name: ghcr               # a registry of Connections > Registries
@@ -165,7 +165,7 @@ credentials:
 
 registries:
   items:
-    - name: ghcr                  # the name a runtime environment's registry gives
+    - name: ghcr                  # the name an execution environment's registry gives
       description: The team's images
       url: ghcr.io/myorg
       credential: ghcr-login      # a credential of type registry; none for a public registry

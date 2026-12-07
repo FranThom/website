@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: Aktualisieren
 nav_order: 1
-translated_from: 8b36352de48819df551d625176ba70f378e170a6
+translated_from: db153b891c61fb6cf5798319ee42aa5724c30274
 ---
 
 # Docker
@@ -47,7 +47,7 @@ Mit dem Seed enthält auch die Umgebungsdatei der App `RTE_TOKEN`, dasselbe Toke
 
 ## 1. Die neuen Images ziehen
 
-Laden Sie die neuesten Images des Tags herunter, das Sie betreiben: AnsibleForms, den Runner und die Laufzeitumgebung, in der seine Jobs laufen (`RTE_IMAGE`). Der Runner zieht diese nur, wenn der Host sie nicht hat, ziehen Sie sie daher hier erneut:
+Laden Sie die neuesten Images des Tags herunter, das Sie betreiben: AnsibleForms, den Runner und die Ausführungsumgebung, in der seine Jobs laufen (`RTE_IMAGE`). Der Runner zieht diese nur, wenn der Host sie nicht hat, ziehen Sie sie daher hier erneut:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

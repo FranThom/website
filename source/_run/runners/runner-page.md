@@ -56,7 +56,7 @@ The Settings tab manages an AnsibleForms runner from the controller, without edi
 
 A Node runner in database mode (deprecated) has no socket: it reads these settings from its own variables, and the tab says so.
 
-**Default image.** From 7.9.0 a [Runner](../rte/runner/) that is connected, which runs each job in a container of its own, has a **Default image** on this tab: the image its jobs run in when their form names none. It offers `rte-full`, `rte-core` and the Designer's runtime environments with a successful build. Left at **Its own image (RTE_IMAGE)**, the jobs run in the Runner's `RTE_IMAGE`. A form names its own with `executionEnvironment` (see [Its runtime environment](../forms/ansible.html#its-runtime-environment)). A Node runner runs every job in its own image, so its tab has no such field.
+**Default image.** From 7.9.0 a [Runner](../rte/runner/) that is connected, which runs each job in a container of its own, has a **Default image** on this tab: the image its jobs run in when their form names none. It offers `rte-full`, `rte-core` and the Designer's execution environments with a successful build. Left at **Its own image (RTE_IMAGE)**, the jobs run in the Runner's `RTE_IMAGE`. A form names its own with `executionEnvironment` (see [Its execution environment](../forms/ansible.html#its-execution-environment)). A Node runner runs every job in its own image, so its tab has no such field.
 
 ---
 

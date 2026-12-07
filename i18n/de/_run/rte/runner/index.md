@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 0ec7872c548b19cd38db4087727e5922b6a8023f
+translated_from: 858da0c23524425d32845356861b035336d071eb
 ---
 
 # Der AnsibleForms-Runner
@@ -37,7 +37,7 @@ Für Administratoren: was der eigene Runner von AnsibleForms ist, wo er läuft u
 
 ## Was er ist
 
-AnsibleForms führt kein Playbook im Controller-Container aus: Der Job eines `ansible`-Formulars oder eines Workflows geht an einen [Runner](../../runners.html) vom Typ AnsibleForms. Dieser Runner ist der Runner, ein eigenes Produkt, [ansibleforms/runner](https://github.com/ansibleforms/runner), in Go geschrieben. Er tritt dem Controller bei und führt die Playbooks und Workflows aus, die der Controller ihm übergibt, jeden in einem neuen, eigenen Container auf Docker, Podman oder Kubernetes, der nach dem Ende des Jobs entfernt wird. Der Container führt das Image einer [Laufzeitumgebung](../../runtime-environments.html) aus.
+AnsibleForms führt kein Playbook im Controller-Container aus: Der Job eines `ansible`-Formulars oder eines Workflows geht an einen [Runner](../../runners.html) vom Typ AnsibleForms. Dieser Runner ist der Runner, ein eigenes Produkt, [ansibleforms/runner](https://github.com/ansibleforms/runner), in Go geschrieben. Er tritt dem Controller bei und führt die Playbooks und Workflows aus, die der Controller ihm übergibt, jeden in einem neuen, eigenen Container auf Docker, Podman oder Kubernetes, der nach dem Ende des Jobs entfernt wird. Der Container führt das Image einer [Ausführungsumgebung](../../runtime-environments.html) aus.
 
 Er spricht mit dem Controller über einen WebSocket und hält keine Datenbank-Anmeldedaten ([`RTE_MODE`](settings.html#the-controller) `outbound` oder `inbound`, siehe [Modi](../modes.html)). Der veraltete Datenbankmodus bleibt bis 8.0 beim [Node-Runner](../run.html): Ein Runner, der noch im Datenbankmodus läuft, wechselt zuerst in einen Socket-Modus, wie [Datenbank (veraltet)](../modes.html#database-deprecated) zeigt.
 
@@ -107,7 +107,7 @@ Ein Runner bittet um Beitritt und wartet auf die Freigabe eines Admins, oder ein
 
 ## Ein Image pro Job
 
-Ein Job läuft im Image einer Laufzeitumgebung, `RTE_IMAGE`, sofern sein Formular oder die Seite des Runners kein anderes nennt. Das Image bringt Python, ansible-core und die Collections mit; der Runner selbst ist eine kleine Binärdatei, ohne Node.js oder Python. [Ein Image pro Job](../job-image.html) beschreibt, wie das Image gewählt wird, wie `RTE_IMAGES_ALLOWED` die Images begrenzt, die ein Runner annimmt, und wie ein privates gezogen wird.
+Ein Job läuft im Image einer Ausführungsumgebung, `RTE_IMAGE`, sofern sein Formular oder die Seite des Runners kein anderes nennt. Das Image bringt Python, ansible-core und die Collections mit; der Runner selbst ist eine kleine Binärdatei, ohne Node.js oder Python. [Ein Image pro Job](../job-image.html) beschreibt, wie das Image gewählt wird, wie `RTE_IMAGES_ALLOWED` die Images begrenzt, die ein Runner annimmt, und wie ein privates gezogen wird.
 
 ---
 

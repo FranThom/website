@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 0ec7872c548b19cd38db4087727e5922b6a8023f
+translated_from: 858da0c23524425d32845356861b035336d071eb
 ---
 
 # De AnsibleForms-runner
@@ -37,7 +37,7 @@ Voor beheerders: wat de eigen runner van AnsibleForms is, waar hij draait, en wa
 
 ## Wat het is
 
-AnsibleForms draait geen playbook in de controller-container: de job van een `ansible`-formulier of een workflow gaat naar een [runner](../../runners.html) van het type AnsibleForms. Die runner is de Runner, een product op zich, [ansibleforms/runner](https://github.com/ansibleforms/runner), geschreven in Go. Hij wordt lid van de controller en draait de playbooks en workflows die de controller hem geeft, elk in een nieuwe, eigen container, op Docker, Podman of Kubernetes, die wordt verwijderd zodra de job eindigt. De container draait het image van een [runtime-omgeving](../../runtime-environments.html).
+AnsibleForms draait geen playbook in de controller-container: de job van een `ansible`-formulier of een workflow gaat naar een [runner](../../runners.html) van het type AnsibleForms. Die runner is de Runner, een product op zich, [ansibleforms/runner](https://github.com/ansibleforms/runner), geschreven in Go. Hij wordt lid van de controller en draait de playbooks en workflows die de controller hem geeft, elk in een nieuwe, eigen container, op Docker, Podman of Kubernetes, die wordt verwijderd zodra de job eindigt. De container draait het image van een [uitvoeringsomgeving](../../runtime-environments.html).
 
 Hij praat met de controller over één WebSocket en bevat geen databasereferenties ([`RTE_MODE`](settings.html#the-controller) `outbound` of `inbound`, zie [Modi](../modes.html)). De verouderde databasemodus blijft tot 8.0 op de [Node-runner](../run.html): een runner die nog in databasemodus draait, gaat eerst naar een socketmodus, zoals [Database (verouderd)](../modes.html#database-deprecated) laat zien.
 
@@ -107,7 +107,7 @@ Een runner vraagt om lid te worden en wacht op de goedkeuring van een admin, of 
 
 ## Een image per job
 
-Een job draait in het image van een runtime-omgeving, `RTE_IMAGE` tenzij zijn formulier of de pagina van de runner een ander noemt. Het image brengt python, ansible-core en de collecties mee; de runner zelf is één kleine binary, zonder Node.js of Python. [Een image per job](../job-image.html) beschrijft hoe het image wordt gekozen, hoe `RTE_IMAGES_ALLOWED` de images beperkt die een runner aanneemt, en hoe een privé-image wordt opgehaald.
+Een job draait in het image van een uitvoeringsomgeving, `RTE_IMAGE` tenzij zijn formulier of de pagina van de runner een ander noemt. Het image brengt python, ansible-core en de collecties mee; de runner zelf is één kleine binary, zonder Node.js of Python. [Een image per job](../job-image.html) beschrijft hoe het image wordt gekozen, hoe `RTE_IMAGES_ALLOWED` de images beperkt die een runner aanneemt, en hoe een privé-image wordt opgehaald.
 
 ---
 

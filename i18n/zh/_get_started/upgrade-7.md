@@ -3,7 +3,7 @@ layout: default
 title: 升级到 v7
 parent: 升级
 nav_order: 0.5
-translated_from: 4a686c96219fa0f0144b17898d87f48438fb466f
+translated_from: b9bc64e051d3a3a4214da817aa15269ee166932d
 ---
 
 # 升级到 v7
@@ -85,7 +85,7 @@ v2 以 HTTP 状态码（`400`、`403`、`404`、`422`）和普通的 JSON 正文
 
 ### playbook 在运行器上运行
 
-版本 7 不再在 AnsibleForms 容器中运行 `ansible-playbook`，应用镜像中也不再包含 ansible 或 python。playbook 表单的作业会交给类型为 AnsibleForms 的[运行器](runners.html)，由它在运行时环境中运行，即包含 python、ansible-core 和 collection 的镜像（参见[作业如何运行](run/)）。AnsibleForms 的安装方式决定了应用旁边由哪个运行器运行作业：
+版本 7 不再在 AnsibleForms 容器中运行 `ansible-playbook`，应用镜像中也不再包含 ansible 或 python。playbook 表单的作业会交给类型为 AnsibleForms 的[运行器](runners.html)，由它在执行环境中运行，即包含 python、ansible-core 和 collection 的镜像（参见[作业如何运行](run/)）。AnsibleForms 的安装方式决定了应用旁边由哪个运行器运行作业：
 
 | AnsibleForms 的运行方式 | 它的运行器 |
 |---|---|
@@ -101,7 +101,7 @@ v2 以 HTTP 状态码（`400`、`403`、`404`、`422`）和普通的 JSON 正文
 | `RTE_MODE` | `inbound`：应用连接运行器。位于另一个网络中的运行器使用 `outbound`（参见 [模式](rte/modes.html)）。 |
 | `RTE_TOKEN` | 至少 16 个字符的令牌。应用用它登录运行器的 socket，没有它运行器会拒绝启动。 |
 | `RTE_FILES` | 当运行器与应用挂载同一个持久化文件夹时（例如运行在应用旁边）设为 `local`，以便它找到 playbook 和仓库。 |
-| `AF_ROLE` | 仅用于 Node 运行器：`rte`。运行时环境镜像已经设置了它。 |
+| `AF_ROLE` | 仅用于 Node 运行器：`rte`。执行环境镜像已经设置了它。 |
 
 然后把 6.5 应用容器为 ansible 挂载的内容提供给作业：位于 `/etc/ansible/ansible.cfg` 的 `ansible.cfg`、位于 `/etc/ansible/roles` 的角色、位于 `/etc/ansible/collections` 的 collection，以及位于 `/home/node/.ssh` 的 ssh 文件夹：
 
@@ -133,9 +133,9 @@ runners:
 > **应用和运行器使用相同的契约** 应用解析作业的凭据，并以只有该运行器能打开的密封形式交给它，二者必须使用相同的契约：从 7.3.0 起，套接字模式下为 3。契约不同的运行器会被拒绝：请让运行器与应用保持同一版本，并同时升级二者。只要契约保持不变，较旧 7 版本的运行器仍可继续工作（参见 [契约](rte/images.html#the-contract)）。
 
 
-### RTE 镜像包含什么
+### EE 镜像包含什么
 
-运行时环境镜像分为三层，每一层都构建在前一层之上：Runner 在其中一个镜像中运行每个作业（`RTE_IMAGE`），Node 运行器则自己运行在其中一个镜像中。请选择适合您 playbook 的一层：
+执行环境镜像分为三层，每一层都构建在前一层之上：Runner 在其中一个镜像中运行每个作业（`RTE_IMAGE`），Node 运行器则自己运行在其中一个镜像中。请选择适合您 playbook 的一层：
 
 | 镜像 | 内容 |
 |---|---|
@@ -146,7 +146,7 @@ runners:
 从 6.5（ansible 12 搭配 ansible-core 2.19）迁移时，以下内容也会对您的 playbook 产生影响：
 
 - **ansible-core 2.21：** 请阅读 2.20 和 2.21 的 [移植指南](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)。
-- **Python 3.14：** 运行时环境镜像都运行 python 3.14。
+- **Python 3.14：** 执行环境镜像都运行 python 3.14。
 - **不再有 `boto`：** 旧的 `boto` 2 库已被移除。`amazon.aws` collection 使用已包含在内的 `boto3`。
 
 有两个环境变量现在属于运行器，应用不再读取它们，因此请在运行器上设置：
@@ -159,11 +159,11 @@ runners:
 
 ### 容器以 uid 1000 运行
 
-应用和 RTE 镜像以用户 `node`（uid 1000）而不是 root 运行，其主目录为 `/home/node`：
+应用和 EE 镜像以用户 `node`（uid 1000）而不是 root 运行，其主目录为 `/home/node`：
 
 - **把卷的所有权交给 uid 1000，执行一次即可。** 对于持久化卷和 ssh 卷，运行 `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`；对于主机文件夹，运行 `sudo chown -R 1000:1000 <folder>`。在 Kubernetes 上，设置 `fsGroup: 1000`。
 - **把 ssh 文件夹挂载到 `/home/node/.ssh`**，而不是 `/root/.ssh`。如果您把 [`HOME_PATH`](customization/paths.html#env_HOME_PATH) 设为了 `/root`，请删除它或改为 `/home/node`。
-- **基于 RTE 层构建的您自己的 RTE 镜像** 在安装时切换到 `USER root`，最后再切换回 `USER node`。
+- **基于 RTE 层构建的您自己的 EE 镜像** 在安装时切换到 `USER root`，最后再切换回 `USER node`。
 
 
 ### 运行验证默认开启

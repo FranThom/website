@@ -3,7 +3,7 @@ layout: default
 title: Inne centrum danych
 parent: Runner AnsibleForms
 nav_order: 6
-translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
+translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
 ---
 
 # Runner w innym centrum danych
@@ -38,7 +38,7 @@ Kontroler, jego worker i jego baza danych zostają tam, gdzie są, w centrum dan
 |---|---|---|
 | Centrum danych 1 | Węzły kontrolera, worker, baza danych (jak dziś) | Nic nowego: przyjmuje gniazdo runnera pod swoim zwykłym adresem HTTPS |
 | Centrum danych 2, host runnera | Docker lub Podman i kontener runnera | Z kontrolerem pod `CONTROLLER_URL` przez HTTPS i z gniazdem silnika na tym hoście |
-| Centrum danych 2, kontener zadania | Jeden na zadanie, z obrazu [środowiska uruchomieniowego](../runtime-environments.html), usuwany na jego końcu | Z zarządzanymi hostami centrum danych 2 |
+| Centrum danych 2, kontener zadania | Jeden na zadanie, z obrazu [środowiska wykonawczego](../runtime-environments.html), usuwany na jego końcu | Z zarządzanymi hostami centrum danych 2 |
 
 Runner nie ma poświadczeń do bazy danych ani `ENCRYPTION_SECRET`, tylko własny token. Nic się z nim nie łączy, więc nie potrzebuje otwartego portu, nazwy DNS ani certyfikatu. Kontroler wysyła playbooki, inwentarze i poświadczenia zadania, zapieczętowane, z każdym zadaniem (`RTE_FILES=transfer`, domyślnie), więc host nie potrzebuje ich kopii ani współdzielonego dysku.
 
@@ -76,13 +76,13 @@ Runner uruchamia kontener dla każdego zadania przez gniazdo silnika, więc host
 
 | Potrzeba | Dlaczego |
 |---|---|
-| Linux na **x86_64** (amd64) lub **aarch64** (arm64) | Obraz runnera i obrazy RTE są publikowane dla obu |
+| Linux na **x86_64** (amd64) lub **aarch64** (arm64) | Obraz runnera i obrazy EE są publikowane dla obu |
 | 2 CPU i 4 GB pamięci lub więcej | Naraz działa do [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) zadań (10), każde w kontenerze ze swoimi forkami: dobierz rozmiar pod nie |
 | 20 GB wolnego miejsca na dysku | Obraz `-rte-full` ma około 3,3 GB, do tego nowy obraz w trakcie aktualizacji, pliki zadań wysyłane przez kontroler i kontenery zadań |
 | Docker lub Podman z jego gniazdem | Runner uruchamia przez nie kontenery zadań |
 | Czas ustawiany przez NTP | Czasy zadań są porównywane z czasem kontrolera |
 
-Python i ansible nie są potrzebne na hoście: są w obrazie środowiska uruchomieniowego, a runner to jedna binarka Go.
+Python i ansible nie są potrzebne na hoście: są w obrazie środowiska wykonawczego, a runner to jedna binarka Go.
 
 **Docker**, na Ubuntu lub Debian (inne dystrybucje: [docs.docker.com/engine/install](https://docs.docker.com/engine/install/)):
 
@@ -167,19 +167,19 @@ sudo chmod 700 /opt/af-rte/data/ssh && sudo chmod 600 /opt/af-rte/data/ssh/id_* 
 
 ## 4. Obrazy
 
-Host potrzebuje dwóch obrazów: własnego obrazu runnera i środowiska uruchomieniowego, w którym działają jego zadania.
+Host potrzebuje dwóch obrazów: własnego obrazu runnera i środowiska wykonawczego, w którym działają jego zadania.
 
 | Obraz | Czym jest |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` | Runner: jedna binarka Go na Alpine, bez pythona i ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Środowisko uruchomieniowe: python, ansible-core i kolekcje, których używają playbooki (zobacz [Co jest w środku](images.html)) |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Środowisko wykonawcze: python, ansible-core i kolekcje, których używają playbooki (zobacz [Co jest w środku](images.html)) |
 
 Przed każdym zadaniem runner każe silnikowi pobrać obraz zadania, tylko gdy hostowi go brakuje: obraz, który już jest na hoście, jest używany taki, jaki jest. Obrazem zadania jest ten wskazany przez formularz, w przeciwnym razie **Obraz domyślny** strony runnera, a w ostateczności `RTE_IMAGE` runnera (krok 5).
 
 ### Opcja A: publikowane obrazy
 {: .no_toc }
 
-Oba są w GitHub Container Registry, publiczne, bez logowania. Weź to samo środowisko uruchomieniowe co w centrum danych 1. `:7` podąża za najnowszym wydaniem 7, tak jak `:7` kontrolera:
+Oba są w GitHub Container Registry, publiczne, bez logowania. Weź to samo środowisko wykonawcze co w centrum danych 1. `:7` podąża za najnowszym wydaniem 7, tak jak `:7` kontrolera:
 
 ```bash
 docker pull ghcr.io/ansibleforms/ansibleforms-rte-runner:7
@@ -200,14 +200,14 @@ docker load < af-runner-7.tar.gz
 
 Załaduj też każdy obraz, który wskazują formularze centrum danych 2: `rte-core` formularza to `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, a zadanie, którego obrazu brakuje hostowi, kończy się błędem, gdy silnik nie może go pobrać. Albo wypchnij obrazy raz do własnego rejestru przez `docker tag` i `docker push` i używaj tych nazw w kolejnych krokach.
 
-### Opcja B: własne środowisko uruchomieniowe
+### Opcja B: własne środowisko wykonawcze
 {: .no_toc }
 
-Gdy playbooki centrum danych 2 potrzebują kolekcji lub bibliotek pythona, których brakuje w publikowanych obrazach (np. VMware dla vCenter tego centrum danych), zbuduj środowisko uruchomieniowe i wypchnij je do rejestru, do którego ten host dociera. Są dwa sposoby:
+Gdy playbooki centrum danych 2 potrzebują kolekcji lub bibliotek pythona, których brakuje w publikowanych obrazach (np. VMware dla vCenter tego centrum danych), zbuduj środowisko wykonawcze i wypchnij je do rejestru, do którego ten host dociera. Są dwa sposoby:
 
 | Sposób | Jak | Jak dostaje je zadanie |
 |---|---|---|
-| W Projektancie | Opisz je w **Środowiska uruchomieniowe**; [builder](builder.html) buduje je i wypycha do [rejestru](../registries.html) | Formularz wskazuje je przez `executionEnvironment` albo robi to **Obraz domyślny** strony runnera. Runner pobiera je z loginem rejestru, wysłanym zapieczętowanym z zadaniem |
+| W Projektancie | Opisz je w **Środowiska wykonawcze**; [builder](builder.html) buduje je i wypycha do [rejestru](../registries.html) | Formularz wskazuje je przez `executionEnvironment` albo robi to **Obraz domyślny** strony runnera. Runner pobiera je z loginem rejestru, wysłanym zapieczętowanym z zadaniem |
 | Dockerfile | Zbuduj na `ansibleforms-rte-core:7`, jak poniżej, i wypchnij do własnego rejestru | Jego nazwa jako `RTE_IMAGE` (krok 5), dla każdego zadania tego runnera, którego formularz nie wskazuje obrazu |
 
 Dockerfile z kolekcjami i bibliotekami pythona tego centrum danych:
@@ -412,11 +412,11 @@ Kontroler wysyła folder playbooków i inwentarz z zadaniem, a runner przechowuj
 
 ## 11. Kieruj do niego formularze
 
-Formularz działa na runnerze, który wskazuje, więc dodaj ten sam wiersz do każdego formularza dla centrum danych 2, a także jego środowisko uruchomieniowe, jeśli go potrzebuje:
+Formularz działa na runnerze, który wskazuje, więc dodaj ten sam wiersz do każdego formularza dla centrum danych 2, a także jego środowisko wykonawcze, jeśli go potrzebuje:
 
 ```yaml
 runner: rte-dc2
-executionEnvironment: rte-vmware     # optional: a runtime environment of the Designer (step 4, option B)
+executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
 Domyślny runner i pozostałe typy runnerów opisuje strona [Runnery](../runners.html).
@@ -466,7 +466,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-Działające zadanie w międzyczasie trwa dalej w swoim kontenerze: nowy kontener runnera, z tą samą nazwą hosta, znajduje je i znów za nim podąża (`job <n>'s container is still there: following it again`). Offline wykonaj `docker load` nowych obrazów (krok 4) przed `docker compose up -d`. Przy każdym wydaniu przebuduj też własne środowisko uruchomieniowe: **Przebuduj je** w Projektancie albo ponownie `docker build` i `docker push`.
+Działające zadanie w międzyczasie trwa dalej w swoim kontenerze: nowy kontener runnera, z tą samą nazwą hosta, znajduje je i znów za nim podąża (`job <n>'s container is still there: following it again`). Offline wykonaj `docker load` nowych obrazów (krok 4) przed `docker compose up -d`. Przy każdym wydaniu przebuduj też własne środowisko wykonawcze: **Przebuduj je** w Projektancie albo ponownie `docker build` i `docker push`.
 
 ---
 

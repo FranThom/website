@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 2487fddb0c1cee5151125492380400cb28b678ea
+translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
 ---
 
 # 运行器
@@ -39,7 +39,7 @@ translated_from: 2487fddb0c1cee5151125492380400cb28b678ea
 
 | 表单类型 | 运行在以下类型的运行器上 | 运行的内容 |
 |---|---|---|
-| `ansible` | AnsibleForms | 在某个运行时环境的容器中运行的 playbook |
+| `ansible` | AnsibleForms | 在某个执行环境的容器中运行的 playbook |
 | `awx`、`aap`、`ascender` | AWX（包括 AWX、AAP 和 Ascender 几种产品） | 作业模板或工作流模板 |
 | `semaphore` | Semaphore | Semaphore UI 模板 |
 | `rundeck` | Rundeck | Rundeck 作业 |

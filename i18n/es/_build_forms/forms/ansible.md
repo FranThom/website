@@ -3,7 +3,7 @@ layout: default
 title: Formularios de Ansible
 parent: "Tipos de formulario"
 nav_order: 2
-translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
+translated_from: d0007470982977b708bc28f316637d91b1cf09dd
 ---
 
 # Formularios de Ansible

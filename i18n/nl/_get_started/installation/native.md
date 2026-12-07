@@ -3,7 +3,7 @@ layout: default
 title: Native
 parent: Installatie
 nav_order: 2
-translated_from: 7ff4bce27b0acab6e65225f2b6d85e26ff06106e
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # Native installatie
@@ -53,7 +53,7 @@ Daarna, in de installatiemap, met elke download gecontroleerd tegen de gepublice
 
 * **AnsibleForms** : de releasebundel `ansibleforms-<version>-linux-<arch>.tar.gz` uit de GitHub-release van de app, de app gebouwd voor Node.js. Een versie zonder bundel meldt *Installeren zonder containers vereist AnsibleForms 7.3.0 of hoger.*
 * **Node.js** : de nieuwste release van de hoofdversie die de bundel noemt, van nodejs.org
-* **Python en Ansible** : uv, en daarmee de Python van de RTE-images en een virtuele omgeving met Ansible en de bibliotheken van de volledige RTE-image, en daarna de Ansible-collections ervan (zie [De RTE-images](../rte/images.html)). Dit duurt een paar minuten
+* **Python en Ansible** : uv, en daarmee de Python van de EE-images en een virtuele omgeving met Ansible en de bibliotheken van de volledige EE-image, en daarna de Ansible-collections ervan (zie [De EE-images](../rte/images.html)). Dit duurt een paar minuten
 * **De startbestanden** : de formulieren, playbooks en instellingen uit de map `data` van het [docker-compose-project](https://github.com/ansibleforms/docker), zoals een nieuwe Docker Compose-installatie ze krijgt. Een Runner houdt alleen zijn Ansible-configuratie en ssh- en git-instellingen
 
 Voor een controller maakt het daarna het schema `AnsibleForms` in MariaDB aan, en een databasegebruiker met de naam van de instantie, met alle rechten op dat schema en nergens anders, die zich alleen vanaf deze server aanmeldt.

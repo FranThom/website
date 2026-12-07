@@ -3,7 +3,7 @@ layout: default
 title: 运行器的设置
 parent: 运行器
 nav_order: 3
-translated_from: 75712fa0b088e7661ffd9e8e74c9780e269888bd
+translated_from: ad871a50242485eae263cd826f1795ea67641e61
 ---
 
 # 运行器的设置
@@ -57,7 +57,7 @@ translated_from: 75712fa0b088e7661ffd9e8e74c9780e269888bd
 
 数据库模式（已弃用）的 Node 运行器没有套接字：它从自己的变量读取这些设置，选项卡中也会如此说明。
 
-**默认镜像。** 自 7.9.0 起，已连接且让每个作业在各自容器中运行的 [Runner](../rte/runner/)，其选项卡上有**默认镜像**：表单未指定镜像时，其作业所用的镜像。它提供 `rte-full`、`rte-core` 以及设计器中有成功构建的运行时环境。保持为**自身镜像 (RTE_IMAGE)** 时，作业在 Runner 的 `RTE_IMAGE` 中运行。表单用 `executionEnvironment` 指定自己的镜像（参见[其运行时环境](../forms/ansible.html#its-runtime-environment)）。Node 运行器让每个作业都在它自己的镜像中运行，因此其选项卡没有这个字段。
+**默认镜像。** 自 7.9.0 起，已连接且让每个作业在各自容器中运行的 [Runner](../rte/runner/)，其选项卡上有**默认镜像**：表单未指定镜像时，其作业所用的镜像。它提供 `rte-full`、`rte-core` 以及设计器中有成功构建的执行环境。保持为**自身镜像 (RTE_IMAGE)** 时，作业在 Runner 的 `RTE_IMAGE` 中运行。表单用 `executionEnvironment` 指定自己的镜像（参见[其执行环境](../forms/ansible.html#its-execution-environment)）。Node 运行器让每个作业都在它自己的镜像中运行，因此其选项卡没有这个字段。
 
 ---
 

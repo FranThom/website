@@ -2,7 +2,7 @@
 layout: default
 title: Begrippen
 nav_order: 4
-translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
+translated_from: b346a0c14aa2970bb64aa6a9144293d4c3ab8243
 ---
 
 # Begrippen
@@ -31,7 +31,7 @@ De termen die in deze documentatie worden gebruikt:
 | **[Runner](runners.html)** | Waar een job draait, toegevoegd onder **Verbindingen > Runners**: een AnsibleForms-runner (type `rte`) voor playbooks, `awx` (AWX, of de varianten `aap` of `ascender`), `semaphore`, `rundeck` of `jenkins` voor templates en jobs. Een formulier kiest er een met `runner:`, of draait op de standaardrunner van zijn type |
 | **[AnsibleForms-runner](rte/runner/)** | De eigen runner van AnsibleForms, van het type `rte` (**AnsibleForms** in de app): de Runner, een Go-programma dat elke job in een eigen container of pod draait |
 | **[Node-runner](rte/run.html)** | De eerste AnsibleForms-runner, de server gestart met `AF_ROLE=rte`, die elk playbook in zijn eigen container draait; verouderd, verwijderd in 8.0 |
-| **[Runtime-omgeving](runtime-environments.html)** | Kortweg RTE: het image waarin een job draait, met python, ansible-core en de collecties (`ansibleforms-rte-full` of een eigen image) |
+| **[Uitvoeringsomgeving](runtime-environments.html)** | Kortweg EE: het image waarin een job draait, met python, ansible-core en de collecties (`ansibleforms-rte-full` of een eigen image) |
 | **[Goedkeuringspunt](forms/approval.html)** | Een pauze in een job tot een gebruiker met een goedkeuringsrol hem goedkeurt of afwijst |
 | **[Workflow](workflows/)** | Een graaf van playbooks, goedkeuringen en andere workflows, gekoppeld bij succes, bij fout of altijd, in de syntaxis van AWX |
 | **[Multistep-formulier](forms/multistep.html)** | Verouderd sinds 7: een formulier dat meerdere playbooks of templates na elkaar uitvoert; een workflow vervangt het |

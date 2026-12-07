@@ -3,7 +3,7 @@ layout: default
 title: 別のデータセンター
 parent: AnsibleForms ランナー
 nav_order: 6
-translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
+translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
 ---
 
 # 別のデータセンターのランナー
@@ -38,7 +38,7 @@ translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
 |---|---|---|
 | データセンター 1 | コントローラーノード、ワーカー、データベース（現状のまま） | 新しいものはありません。いつもの HTTPS のアドレスでランナーのソケットを受けます |
 | データセンター 2 のランナーホスト | Docker または Podman と、ランナーのコンテナー | HTTPS で `CONTROLLER_URL` のコントローラー、およびこのホスト上のエンジンのソケット |
-| データセンター 2 のジョブのコンテナー | ジョブごとに一つ。 [ランタイム環境](../runtime-environments.html) のイメージから作られ、終了時に削除されます | データセンター 2 の管理対象ホスト |
+| データセンター 2 のジョブのコンテナー | ジョブごとに一つ。 [実行環境](../runtime-environments.html) のイメージから作られ、終了時に削除されます | データセンター 2 の管理対象ホスト |
 
 ランナーはデータベースの認証情報も `ENCRYPTION_SECRET` も持たず、自分のトークンだけを持ちます。ランナーに接続してくるものはないので、開いたポートも、DNS 名も、証明書も不要です。コントローラーはプレイブック、インベントリ、ジョブの認証情報を封印して各ジョブとともに送るので（ `RTE_FILES=transfer` 、既定）、ホストにそのコピーも共有ディスクも不要です。
 
@@ -76,13 +76,13 @@ curl -X POST https://forms.example.com/api/v2/runner/jointoken \
 
 | 必要なもの | 理由 |
 |---|---|
-| **x86_64** （amd64）または **aarch64** （arm64）の Linux | ランナーのイメージと RTE イメージは両方向けに公開されています |
+| **x86_64** （amd64）または **aarch64** （arm64）の Linux | ランナーのイメージと EE イメージは両方向けに公開されています |
 | 2 CPU と 4 GB 以上のメモリ | 最大 [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) 個（10）のジョブが同時に、それぞれフォークを持つコンテナーとして実行されます。それに合わせてサイズを決めてください |
 | 20 GB の空きディスク | `-rte-full` イメージは約 3.3 GB で、さらに更新時の新しいイメージ、コントローラーが送るジョブのファイル、ジョブのコンテナーが加わります |
 | Docker、またはソケットを有効にした Podman | ランナーはこれを通じてジョブのコンテナーを起動します |
 | NTP で合わせた時刻 | ジョブの時刻はコントローラーの時刻と比較されます |
 
-ホストに Python と ansible は不要です。それらはランタイム環境のイメージに含まれ、ランナーは一つの Go バイナリです。
+ホストに Python と ansible は不要です。それらは実行環境のイメージに含まれ、ランナーは一つの Go バイナリです。
 
 **Docker** 、Ubuntu または Debian の場合（ほかのディストリビューション： [docs.docker.com/engine/install](https://docs.docker.com/engine/install/) ）：
 
@@ -167,19 +167,19 @@ sudo chmod 700 /opt/af-rte/data/ssh && sudo chmod 600 /opt/af-rte/data/ssh/id_* 
 
 ## 4. イメージ
 
-ホストには二つのイメージが必要です。ランナー自身のイメージと、そのジョブが動くランタイム環境のイメージです。
+ホストには二つのイメージが必要です。ランナー自身のイメージと、そのジョブが動く実行環境のイメージです。
 
 | イメージ | 内容 |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` | ランナー：Alpine 上の一つの Go バイナリで、python も ansible も含みません |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | ランタイム環境：python、ansible-core、プレイブックが使うコレクション（ [イメージの中身](images.html) を参照） |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | 実行環境：python、ansible-core、プレイブックが使うコレクション（ [イメージの中身](images.html) を参照） |
 
 各ジョブの前に、ランナーはホストにジョブのイメージがない場合だけ、エンジンにそれをプルさせます。ホストにすでにあるイメージはそのまま使われます。ジョブのイメージは、フォームが指定するもの、なければランナーのページの **既定のイメージ** 、なければランナーの `RTE_IMAGE` （手順 5）です。
 
 ### 選択肢 A：公式イメージ
 {: .no_toc }
 
-どちらも GitHub Container Registry にあり、公開されていてログインは不要です。データセンター 1 と同じランタイム環境を使ってください。 `:7` は、コントローラーの `:7` と同じく最新の 7 系リリースに追従します。
+どちらも GitHub Container Registry にあり、公開されていてログインは不要です。データセンター 1 と同じ実行環境を使ってください。 `:7` は、コントローラーの `:7` と同じく最新の 7 系リリースに追従します。
 
 ```bash
 docker pull ghcr.io/ansibleforms/ansibleforms-rte-runner:7
@@ -200,14 +200,14 @@ docker load < af-runner-7.tar.gz
 
 データセンター 2 のフォームが指定するすべてのイメージも読み込んでください。フォームの `rte-core` は `ghcr.io/ansibleforms/ansibleforms-rte-core:7` で、ホストにないイメージのジョブは、エンジンがそれをプルできないと失敗します。または、 `docker tag` と `docker push` で一度だけ独自のレジストリにイメージをプッシュし、以降の手順ではその名前を使います。
 
-### 選択肢 B：独自のランタイム環境
+### 選択肢 B：独自の実行環境
 {: .no_toc }
 
-データセンター 2 のプレイブックが、公式イメージにないコレクションや python ライブラリ（たとえば、このデータセンターの vCenter 用の VMware のもの）を必要とする場合は、ランタイム環境をビルドし、このホストが到達できるレジストリにプッシュします。方法は二つあります。
+データセンター 2 のプレイブックが、公式イメージにないコレクションや python ライブラリ（たとえば、このデータセンターの vCenter 用の VMware のもの）を必要とする場合は、実行環境をビルドし、このホストが到達できるレジストリにプッシュします。方法は二つあります。
 
 | 方法 | やり方 | ジョブがそれを得る仕組み |
 |---|---|---|
-| デザイナーで | **ランタイム環境** で記述します。 [ビルダー](builder.html) がそれをビルドし、 [レジストリ](../registries.html) にプッシュします | フォームが `executionEnvironment` で、またはランナーのページの **既定のイメージ** で指定します。ランナーは、ジョブとともに封印して送られるレジストリのログインでそれをプルします |
+| デザイナーで | **実行環境** で記述します。 [ビルダー](builder.html) がそれをビルドし、 [レジストリ](../registries.html) にプッシュします | フォームが `executionEnvironment` で、またはランナーのページの **既定のイメージ** で指定します。ランナーは、ジョブとともに封印して送られるレジストリのログインでそれをプルします |
 | Dockerfile | 以下のように `ansibleforms-rte-core:7` の上にビルドし、独自のレジストリにプッシュします | その名前を `RTE_IMAGE` （手順 5）にすると、イメージを指定しないフォームの、このランナーのすべてのジョブに使われます |
 
 このデータセンターのコレクションと python ライブラリを含む Dockerfile：
@@ -412,11 +412,11 @@ fields: []
 
 ## 11. フォームの送り先にする
 
-フォームは指定したランナーで実行されるので、データセンター 2 向けのすべてのフォームに同じ行を追加し、必要ならそのランタイム環境も指定します。
+フォームは指定したランナーで実行されるので、データセンター 2 向けのすべてのフォームに同じ行を追加し、必要ならその実行環境も指定します。
 
 ```yaml
 runner: rte-dc2
-executionEnvironment: rte-vmware     # optional: a runtime environment of the Designer (step 4, option B)
+executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
 既定のランナーとほかの種類のランナーについては [ランナー](../runners.html) を参照してください。
@@ -466,7 +466,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-その間、実行中のジョブは自分のコンテナーで続きます。同じホスト名を持つ新しいランナーのコンテナーがそれを見つけ、再び追跡します（ `job <n>'s container is still there: following it again` ）。オフラインの場合は、 `docker compose up -d` の前に新しいイメージを `docker load` します（手順 4）。独自のランタイム環境もリリースごとにリビルドしてください。デザイナーの **再ビルド** で行うか、もう一度 `docker build` と `docker push` を実行します。
+その間、実行中のジョブは自分のコンテナーで続きます。同じホスト名を持つ新しいランナーのコンテナーがそれを見つけ、再び追跡します（ `job <n>'s container is still there: following it again` ）。オフラインの場合は、 `docker compose up -d` の前に新しいイメージを `docker load` します（手順 4）。独自の実行環境もリリースごとにリビルドしてください。デザイナーの **再ビルド** で行うか、もう一度 `docker build` と `docker push` を実行します。
 
 ---
 

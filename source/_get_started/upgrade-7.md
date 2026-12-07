@@ -84,7 +84,7 @@ Version 7 changes how playbooks run and tightens several defaults. Check each it
 
 ### Playbooks run on a runner
 
-Version 7 no longer runs `ansible-playbook` in the AnsibleForms container, and the app image no longer contains ansible or python. The job of a playbook form goes to a [runner](runners.html) of type AnsibleForms, which runs it in a runtime environment, an image with python, ansible-core and the collections (see [How a job runs](run/)). How you install AnsibleForms decides which runner runs next to the app:
+Version 7 no longer runs `ansible-playbook` in the AnsibleForms container, and the app image no longer contains ansible or python. The job of a playbook form goes to a [runner](runners.html) of type AnsibleForms, which runs it in an execution environment, an image with python, ansible-core and the collections (see [How a job runs](run/)). How you install AnsibleForms decides which runner runs next to the app:
 
 | How you run AnsibleForms | Its runner |
 |---|---|
@@ -100,7 +100,7 @@ Since 7.3.0 the app dials the runner and keeps one WebSocket open (see [Modes](r
 | `RTE_MODE` | `inbound`: the app dials the runner. A runner in another network uses `outbound` (see [Modes](rte/modes.html)). |
 | `RTE_TOKEN` | A token of at least 16 characters. The app signs in to the runner's socket with it, and the runner refuses to start without one. |
 | `RTE_FILES` | `local` when the runner mounts the same persistent folder as the app, as next to it, so that it finds the playbooks and the repositories. |
-| `AF_ROLE` | The Node runner only: `rte`. The runtime environment images set it already. |
+| `AF_ROLE` | The Node runner only: `rte`. The execution environment images set it already. |
 
 Then give the jobs what the 6.5 app container mounted for ansible: `ansible.cfg` at `/etc/ansible/ansible.cfg`, your roles at `/etc/ansible/roles`, your collections at `/etc/ansible/collections` and the ssh folder at `/home/node/.ssh`:
 
@@ -132,9 +132,9 @@ The seed reads `RTE_TOKEN` from the app's environment. See [Runners](runners.htm
 > **The same contract for the app and the runner** The app resolves a job's credentials and hands them to the runner sealed for that runner, and both must speak the same contract: 3 since 7.3.0, in the socket modes. A runner of another contract is refused: keep the runner on the app's release, and upgrade both together. A runner of an older 7 release keeps working as long as the contract stays the same (see [The contract](rte/images.html#the-contract)).
 
 
-### What the RTE image contains
+### What the EE image contains
 
-The runtime environment images come in three layers, each built on the one before: the Runner runs each job in one of them (`RTE_IMAGE`), and the Node runner runs in one itself. Pick the one that fits your playbooks:
+The execution environment images come in three layers, each built on the one before: the Runner runs each job in one of them (`RTE_IMAGE`), and the Node runner runs in one itself. Pick the one that fits your playbooks:
 
 | Image | Contents |
 |---|---|
@@ -145,7 +145,7 @@ The runtime environment images come in three layers, each built on the one befor
 Moving from 6.5 (ansible 12 with ansible-core 2.19) also changes these for your playbooks:
 
 - **ansible-core 2.21:** read the [porting guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) for 2.20 and 2.21.
-- **Python 3.14:** the runtime environment images run python 3.14.
+- **Python 3.14:** the execution environment images run python 3.14.
 - **No more `boto`:** the old `boto` 2 library is gone. The `amazon.aws` collection uses `boto3`, which is included.
 
 Two environment variables now belong to the runner and are no longer read by the app, so set them on the runner:
@@ -158,11 +158,11 @@ Two environment variables now belong to the runner and are no longer read by the
 
 ### The containers run as uid 1000
 
-The app and RTE images run as the user `node` (uid 1000) instead of root, and their home folder is `/home/node`:
+The app and EE images run as the user `node` (uid 1000) instead of root, and their home folder is `/home/node`:
 
 - **Give uid 1000 the volumes, once.** For the persistent and ssh volumes, run `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v`; for a host folder, `sudo chown -R 1000:1000 <folder>`. On Kubernetes, set `fsGroup: 1000`.
 - **Mount the ssh folder at `/home/node/.ssh`**, not `/root/.ssh`. If you set [`HOME_PATH`](customization/paths.html#env_HOME_PATH) to `/root`, remove it or set it to `/home/node`.
-- **Your own RTE image** built on an RTE layer switches to `USER root` for its installs and back to `USER node` at the end.
+- **Your own EE image** built on an RTE layer switches to `USER root` for its installs and back to `USER node` at the end.
 
 
 ### Launch validation is on

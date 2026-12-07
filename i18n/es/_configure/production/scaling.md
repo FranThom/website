@@ -3,7 +3,7 @@ layout: default
 title: Escalado
 parent: En producción
 nav_order: 4
-translated_from: 0e20314a45328f50a54861741bd05c614de0fda0
+translated_from: ea5062d7a9984bc8ad62ec4d30e19024906911f6
 ---
 
 # Escalado

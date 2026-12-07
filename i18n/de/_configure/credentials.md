@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: e5016dafdf4263fd514d2ab000fd549a5803fcf9
+translated_from: b6ba5376338f55419dfeb8785c984443a635a813
 ---
 
 # Anmeldedaten
@@ -50,7 +50,7 @@ Ab 7.3.0 können Anmeldedaten, von denen eine Verbindung oder eine Anmeldung abh
 | Verbindungstypen: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` und `cyberark` | Ein Runner oder ein Secret Store nimmt daraus seine Adresse und sein Geheimnis |
 | Anmeldetypen: `oidc`, `entraid` und `ldap` | Ein SSO-Anbieter oder ein LDAP-Verzeichnis meldet Benutzer damit an |
 | `registry`, ab 7.9.0 | Eine [Registry](registries.html) sendet sie an ihre Adresse: Wer sie nennt, wählt, wohin die Anmeldung geht |
-| `signing_key`, ab 7.9.0 | Ein Builder signiert die Images der Laufzeitumgebungen damit, als das Team |
+| `signing_key`, ab 7.9.0 | Ein Builder signiert die Images der Ausführungsumgebungen damit, als das Team |
 | Alle Anmeldedaten, die ein Runner nennt | Der Runner meldet sich damit an, und eine Änderung am Runner selbst braucht ebenfalls einen Admin |
 
 Andere Benutzer mit Zugriff auf die Anmeldedaten sehen diese schreibgeschützt. Ein Benutzer, der solche Anmeldedaten auf einen anderen Server richten könnte, würde jedes darüber gesendete Geheimnis erhalten; deshalb folgt die Regel der für Runner. Drei weitere Regeln halten diese Benutzer von Geheimnissen fern, die sie sonst nicht lesen könnten:

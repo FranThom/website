@@ -37,8 +37,8 @@ The type says what a credential is for. It decides which fields the dialog asks 
 | Semaphore, Rundeck | The API token and address of that product | A runner of that type |
 | Jenkins | A user, its API token and the address of a Jenkins | A Jenkins runner |
 | HashiCorp Vault | The token and address a Vault store logs in with | A [HashiCorp Vault](../secret-stores/hashicorp-vault.html) secret store |
-| Container registry | A user and its password or token, without an address: the registry holds it. From 7.9.0 | A [registry](../registries.html), which a builder pushes the runtime environments to and a runner pulls them from |
-| Signing key | A cosign private key and its password. From 7.9.0 | A runtime environment's `sign`, with which a [builder](../rte/builder.html) signs its image |
+| Container registry | A user and its password or token, without an address: the registry holds it. From 7.9.0 | A [registry](../registries.html), which a builder pushes the execution environments to and a runner pulls them from |
+| Signing key | A cosign private key and its password. From 7.9.0 | An execution environment's `sign`, with which a [builder](../rte/builder.html) signs its image |
 
 A database credential can be of type MySQL, MSSQL, PostgreSQL, Oracle or MongoDB. From 7.5.0 it is picked by a database of [Connections > Databases](../databases.html), and the upgrade to 7.5.0 makes one database for each, with the same name.
 
@@ -99,6 +99,6 @@ It logs in with one or the other, never both: on save, a key drops the stored pa
 
 When a form names the credential in `ansibleCredentials`, the runner writes the key, in the container the playbook runs in, to a private temporary file (a folder of its own, readable by its user only) and passes it to the playbook as `ansible_ssh_private_key_file`. A key with a passphrase is loaded into an `ssh-agent` started for that job only, and the file is removed once it is loaded. The file and the agent are gone when the job ends, failed or aborted ones included, so no key is left behind.
 
-The [RTE images](../rte/images.html) have `ssh-agent` and `ssh-add`; an image of your own without them fails a job whose key has a passphrase, saying so.
+The [EE images](../rte/images.html) have `ssh-agent` and `ssh-add`; an image of your own without them fails a job whose key has a passphrase, saying so.
 
 A form's `credentials` that names an SSH credential hands the key to the playbook as `private_key`, and its passphrase as `private_key_passphrase`. In the [config seed](../seed/), the key is the credential's `client_key` and its passphrase `key_passphrase`.

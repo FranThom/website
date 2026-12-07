@@ -3,7 +3,7 @@ layout: default
 title: Tipos de credencial
 parent: Credenciales
 nav_order: 1
-translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
+translated_from: 67d992c5000a6b45e49070a0892e14c9f93f6ae2
 ---
 
 # Tipos de credencial
@@ -100,6 +100,6 @@ Inicia sesión con una o con otra, nunca con ambas: al guardar, una clave descar
 
 Cuando un formulario nombra la credencial en `ansibleCredentials`, el runner escribe la clave, en el contenedor donde se ejecuta el playbook, en un archivo temporal privado (en una carpeta propia, que solo puede leer su usuario) y la pasa al playbook como `ansible_ssh_private_key_file`. Una clave con frase de contraseña se carga en un `ssh-agent` iniciado solo para ese trabajo, y el archivo se elimina una vez cargada. El archivo y el agente desaparecen al terminar el trabajo, también si falla o se aborta, así que no queda ninguna clave.
 
-Las [imágenes RTE](../rte/images.html) incluyen `ssh-agent` y `ssh-add`. Una imagen propia que no los tenga hace fallar todo trabajo cuya clave tenga frase de contraseña, y el error indica el motivo.
+Las [imágenes EE](../rte/images.html) incluyen `ssh-agent` y `ssh-add`. Una imagen propia que no los tenga hace fallar todo trabajo cuya clave tenga frase de contraseña, y el error indica el motivo.
 
 Las `credentials` de un formulario que nombran una credencial SSH pasan la clave al playbook como `private_key`, y su frase de contraseña como `private_key_passphrase`. En la [semilla de configuración](../seed/), la clave es el `client_key` de la credencial, y su frase de contraseña, `key_passphrase`.

@@ -3,7 +3,7 @@ layout: default
 title: Qué contiene
 parent: Entornos de ejecución
 nav_order: 1
-translated_from: e97e3358714823dd97ac7e547031469986014fe8
+translated_from: 6686272f7c16252d1a155a5af656b522f5c77a71
 ---
 
 # Qué contiene un entorno de ejecución

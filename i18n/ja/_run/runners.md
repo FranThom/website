@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 2487fddb0c1cee5151125492380400cb28b678ea
+translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
 ---
 
 # ランナー
@@ -39,7 +39,7 @@ translated_from: 2487fddb0c1cee5151125492380400cb28b678ea
 
 | フォームの種類 | 実行するランナーの種類 | 実行されるもの |
 |---|---|---|
-| `ansible` | AnsibleForms | ランタイム環境のイメージのコンテナー内のプレイブック |
+| `ansible` | AnsibleForms | 実行環境のイメージのコンテナー内のプレイブック |
 | `awx` 、 `aap` 、 `ascender` | AWX（AWX、AAP、Ascender の各フレーバー） | ジョブテンプレートまたはワークフローテンプレート |
 | `semaphore` | Semaphore | Semaphore UI のテンプレート |
 | `rundeck` | Rundeck | Rundeck のジョブ |

@@ -2,7 +2,7 @@
 layout: default
 title: Wie es funktioniert
 nav_order: 2
-translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
+translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
 ---
 
 # Wie es funktioniert
@@ -18,12 +18,12 @@ Die Teile einer Installation, was bei einem Start passiert und wo Daten aufbewah
 
 ## Architektur
 
-Der Controller ist ein Node.js-Server, der die Webanwendung und eine REST-API bereitstellt, gestützt auf eine MySQL-Datenbank. Er liest Formulare aus YAML-Dateien und führt selbst nichts aus: er übergibt jeden Job an einen [Runner](runners.html). Ein Playbook geht an einen [AnsibleForms-Runner](rte/runner/), der `ansible-playbook` für jeden Job in einem eigenen Container ausführt, aus dem Image einer [Laufzeitumgebung](runtime-environments.html), und eine Vorlage oder ein Job geht an AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins:
+Der Controller ist ein Node.js-Server, der die Webanwendung und eine REST-API bereitstellt, gestützt auf eine MySQL-Datenbank. Er liest Formulare aus YAML-Dateien und führt selbst nichts aus: er übergibt jeden Job an einen [Runner](runners.html). Ein Playbook geht an einen [AnsibleForms-Runner](rte/runner/), der `ansible-playbook` für jeden Job in einem eigenen Container ausführt, aus dem Image einer [Ausführungsumgebung](runtime-environments.html), und eine Vorlage oder ein Job geht an AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins:
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">Architektur von AnsibleForms</title>
-<desc id="afd-desc">Der Browser und ein optionaler MCP-Client sprechen mit dem Controller. Der Controller speichert seine Daten in MySQL und im persistenten Ordner und verbindet sich mit Datenquellen, Secret Stores, Git-Repositories, Anmeldeanbietern, Benachrichtigungskanälen, Syslog-Servern und einem optionalen Modellanbieter. Er übergibt jeden Job an einen Runner: ein Playbook an einen von einem oder mehreren AnsibleForms-Runnern, jeweils über einen WebSocket, die ansible-playbook in einem Container pro Job ausführen und die Ausgabe zurücksenden, den Container aus dem Image einer Laufzeitumgebung, und eine Vorlage oder einen Job an AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins.</desc>
+<desc id="afd-desc">Der Browser und ein optionaler MCP-Client sprechen mit dem Controller. Der Controller speichert seine Daten in MySQL und im persistenten Ordner und verbindet sich mit Datenquellen, Secret Stores, Git-Repositories, Anmeldeanbietern, Benachrichtigungskanälen, Syslog-Servern und einem optionalen Modellanbieter. Er übergibt jeden Job an einen Runner: ein Playbook an einen von einem oder mehreren AnsibleForms-Runnern, jeweils über einen WebSocket, die ansible-playbook in einem Container pro Job ausführen und die Ausgabe zurücksenden, den Container aus dem Image einer Ausführungsumgebung, und eine Vorlage oder einen Job an AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins.</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -120,7 +120,7 @@ Der Controller ist ein Node.js-Server, der die Webanwendung und eine REST-API be
 <rect class="afd-inner afd-back afd-opt" x="401" y="559" width="150" height="60" rx="10"/>
 <rect class="afd-inner afd-opt" x="395" y="565" width="150" height="60" rx="10"/>
 <text class="afd-t" x="470" y="590" text-anchor="middle">Job-Container</text>
-<text class="afd-s" x="470" y="608" text-anchor="middle">aus einem RTE-Image</text>
+<text class="afd-s" x="470" y="608" text-anchor="middle">aus einem EE-Image</text>
 <line class="afd-line" x1="470" y1="489" x2="470" y2="551" marker-end="url(#afd-arrow)"/>
 <text class="afd-s" x="478" y="538">ein Container pro Job</text>
 <line class="afd-go" x1="440" y1="332" x2="440" y2="373" marker-start="url(#afd-arrow)" marker-end="url(#afd-arrow)"/>
@@ -136,7 +136,7 @@ Die Komponenten im Diagramm haben jeweils eine eigene Rolle:
 | **Browser** | Die Vue-Webanwendung: die Formulare, der [Designer](gui/designer-and-git.html), die Job-Historie und die Einstellungen |
 | **Controller** | Wertet die Formulare aus, zeichnet die Jobs auf, führt die Workflows und die Zeitpläne aus, übergibt jeden Job an seinen Runner und verfolgt ihn, und stellt die [REST-API](api/) bereit |
 | **Runner** | Wo Jobs laufen, hinzugefügt unter **Verbindungen > Runner**: ein Formular nennt einen mit `runner: <name>` oder verwendet den Standard-Runner seines Typs (siehe [Runner](runners.html)) |
-| **AnsibleForms-Runner** | Ein oder mehrere [AnsibleForms-Runner](rte/runner/): jeder führt [Ansible-Formulare](forms/ansible.html) in einem Container pro Job aus, aus dem Image einer [Laufzeitumgebung](runtime-environments.html) mit seinen Python-Bibliotheken und Collections, und sendet die Ausgabe und den Endstatus über einen WebSocket an den Controller zurück, ohne Datenbank-Anmeldedaten (siehe [Wie ein Job läuft](run/)) |
+| **AnsibleForms-Runner** | Ein oder mehrere [AnsibleForms-Runner](rte/runner/): jeder führt [Ansible-Formulare](forms/ansible.html) in einem Container pro Job aus, aus dem Image einer [Ausführungsumgebung](runtime-environments.html) mit seinen Python-Bibliotheken und Collections, und sendet die Ausgabe und den Endstatus über einen WebSocket an den Controller zurück, ohne Datenbank-Anmeldedaten (siehe [Wie ein Job läuft](run/)) |
 | **AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins** | Runner für Vorlagen und Jobs: [AWX-Formulare](forms/awx.html) starten eine Job- oder Workflow-Vorlage, Formulare für [Semaphore](forms/semaphore.html), [Rundeck](forms/rundeck.html) und [Jenkins](forms/jenkins.html) starten einen ihrer Jobs, und der Controller verfolgt seine Ausgabe |
 | **MySQL / MariaDB** | Enthält die Jobs und ihre Ausgabe, die Benutzer, die Anmeldedaten und die Verbindungen; nur der Controller liest und schreibt sie |
 | **Persistenter Ordner** | Enthält die Rollen, Kategorien und Konstanten, die kein Repository hält, die Formulardateien, die Playbooks, die Protokolle und die Backups |

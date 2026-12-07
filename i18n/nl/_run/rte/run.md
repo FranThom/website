@@ -3,7 +3,7 @@ layout: default
 title: De Node-runner
 parent: AnsibleForms-runner
 nav_order: 7
-translated_from: 09d7d9e2404cf1f24fd7a8d4ca61ba71a7ad3260
+translated_from: 39e9885f5278f9f8bceb69c734b8b26cad757e5d
 ---
 
 # De Node-runner
@@ -23,7 +23,7 @@ Voor beheerders: de Node-runner draait door heel 7.x, maar een nieuwe runner is 
 
 ## Wat het is
 
-De Node-runner is de controller gestart met `AF_ROLE=rte`, naast python en ansible, zonder webinterface. Hij is de eerste runner van AnsibleForms 7, en de enige die de verouderde databasemodus spreekt. Zijn image is de runtime-omgeving zelf: een van de [gepubliceerde images](images.html), `ansibleforms-rte-base`, `-core` of `-full`, of een die erop is gebouwd, en elk playbook draait in zijn container als kindproces. Hij is verouderd, en wordt in 8.0 samen met de databasemodus verwijderd.
+De Node-runner is de controller gestart met `AF_ROLE=rte`, naast python en ansible, zonder webinterface. Hij is de eerste runner van AnsibleForms 7, en de enige die de verouderde databasemodus spreekt. Zijn image is de uitvoeringsomgeving zelf: een van de [gepubliceerde images](images.html), `ansibleforms-rte-base`, `-core` of `-full`, of een die erop is gebouwd, en elk playbook draait in zijn container als kindproces. Hij is verouderd, en wordt in 8.0 samen met de databasemodus verwijderd.
 
 ---
 
@@ -129,7 +129,7 @@ Het diagram toont één socket per runner, welke kant hem ook opende: de control
 * **De server** : dezelfde Node.js-server als de controller, gestart met `AF_ROLE=rte` (ingesteld in de image) onder `tini`
 * **Weggelaten** : de webinterface, de aanmelding, de planner, de worker en elke databasemodule, die deze rol niet laadt
 * **Waarop hij luistert** : zijn `PORT` (`8000`): `/live` en `/ready` voor probes en `/metrics` voor Prometheus, en bij inkomend de socket die de controller belt, `/rte/v1/socket`. Een uitgaande runner neemt geen verbinding van de controller aan
-* **Python en ansible** : meegebracht door de imagelaag die je kiest (zie [De RTE-images](images.html#the-rte-images))
+* **Python en ansible** : meegebracht door de imagelaag die je kiest (zie [De EE-images](images.html#the-ee-images))
 * **De gebruiker** : de server en elk playbook draaien als `node` (uid 1000), nooit als root
 
 **Wat hij met de controller deelt.** Zijn token, en met `RTE_FILES=local` de bestanden van de controller. Met `RTE_FILES=transfer`, de standaard, komen de playbooks en inventories met elke job mee, en heeft de runner geen gedeelde schijf nodig:

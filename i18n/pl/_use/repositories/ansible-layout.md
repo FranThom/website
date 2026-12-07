@@ -3,7 +3,7 @@ layout: default
 title: Własny układ Ansible
 parent: Repozytoria git
 nav_order: 9
-translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
+translated_from: 459dcb16d7c8e62f6148efa79703000e090f70a0
 ---
 
 # Repozytorium we własnym układzie Ansible
@@ -140,7 +140,7 @@ Kolekcje, role i `ansible.cfg`, których repozytorium nie zawiera, pochodzą z m
 
 | Runner | Skąd pochodzą |
 |---|---|
-| [Runner](../rte/runner/), w Go | Obraz zadania, [środowisko uruchomieniowe](../runtime-environments.html), oraz pliki, które [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) daje każdemu zadaniu |
+| [Runner](../rte/runner/), w Go | Obraz zadania, [środowisko wykonawcze](../runtime-environments.html), oraz pliki, które [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) daje każdemu zadaniu |
 | [Runner Node](../rte/run.html) | Jego własny kontener: jego obraz oraz to, co jest zamontowane w `/etc/ansible/collections`, `/etc/ansible/roles` i `/etc/ansible/ansible.cfg` |
 
 Projekt [Docker Compose](../installation/docker-compose.html) daje każdemu zadaniu `ansible.cfg`, role i kolekcje aplikacji w `/etc/ansible`, przez `RTE_JOB_MOUNTS`. Ansible czyta tylko jeden `ansible.cfg`, pierwszy, który znajdzie: `ansible.cfg` w katalogu głównym repozytorium wygrywa z tym w `/etc/ansible`.

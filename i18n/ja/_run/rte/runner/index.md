@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 0ec7872c548b19cd38db4087727e5922b6a8023f
+translated_from: 858da0c23524425d32845356861b035336d071eb
 ---
 
 # AnsibleForms ランナー
@@ -37,7 +37,7 @@ Go で書かれた AnsibleForms 独自のランナー：各ジョブを専用の
 
 ## ランナーとは
 
-AnsibleForms は、コントローラーのコンテナーではプレイブックを実行しません。 `ansible` フォームやワークフローのジョブは、種類が AnsibleForms の [ランナー](../../runners.html) に渡されます。そのランナーが、Go で書かれた独立した製品 [ansibleforms/runner](https://github.com/ansibleforms/runner) であるランナーです。コントローラーに参加し、コントローラーが渡すプレイブックとワークフローを、Docker、Podman、Kubernetes 上の新しい専用コンテナーでそれぞれ実行し、ジョブが終わるとそのコンテナーは削除されます。コンテナーは [ランタイム環境](../../runtime-environments.html) のイメージを実行します。
+AnsibleForms は、コントローラーのコンテナーではプレイブックを実行しません。 `ansible` フォームやワークフローのジョブは、種類が AnsibleForms の [ランナー](../../runners.html) に渡されます。そのランナーが、Go で書かれた独立した製品 [ansibleforms/runner](https://github.com/ansibleforms/runner) であるランナーです。コントローラーに参加し、コントローラーが渡すプレイブックとワークフローを、Docker、Podman、Kubernetes 上の新しい専用コンテナーでそれぞれ実行し、ジョブが終わるとそのコンテナーは削除されます。コンテナーは [実行環境](../../runtime-environments.html) のイメージを実行します。
 
 コントローラーとは一本の WebSocket で通信し、データベースの認証情報は持ちません（ [`RTE_MODE`](settings.html#the-controller) が `outbound` または `inbound` 。 [モード](../modes.html) を参照）。非推奨のデータベースモードは 8.0 まで [Node ランナー](../run.html) に残ります。データベースモードのままのランナーは、 [データベース（非推奨）](../modes.html#database-deprecated) のとおり、先にソケットモードに移行します。
 
@@ -107,7 +107,7 @@ Runner 7.10.0 から、Node ランナーと同じく、Docker、Podman、Kuberne
 
 ## ジョブごとのイメージ
 
-ジョブはランタイム環境のイメージで動きます。フォームまたはランナーのページが別のイメージを指定しない限り、 `RTE_IMAGE` です。イメージは python、ansible-core、コレクションを備えています。ランナー自身は Node.js も Python もない小さなバイナリ一つです。 [ジョブごとのイメージ](../job-image.html) では、イメージの選ばれ方、 `RTE_IMAGES_ALLOWED` によるランナーが受け入れるイメージの制限、プライベートイメージのプルを説明しています。
+ジョブは実行環境のイメージで動きます。フォームまたはランナーのページが別のイメージを指定しない限り、 `RTE_IMAGE` です。イメージは python、ansible-core、コレクションを備えています。ランナー自身は Node.js も Python もない小さなバイナリ一つです。 [ジョブごとのイメージ](../job-image.html) では、イメージの選ばれ方、 `RTE_IMAGES_ALLOWED` によるランナーが受け入れるイメージの制限、プライベートイメージのプルを説明しています。
 
 ---
 

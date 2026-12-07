@@ -3,7 +3,7 @@ layout: default
 title: Instal·lador
 parent: Instal·lació
 nav_order: 1
-translated_from: b83825e1a173e98b511e23772388e4f7039d5af0
+translated_from: 06857211ce13f67ce37b02e1d3cd640118f97e38
 ---
 
 # L'instal·lador
@@ -29,7 +29,7 @@ L'instal·lador fa unes quantes preguntes en un assistent a pantalla completa, m
 |---|---|
 | Controlador | L'aplicació completa: la interfície web, la seva base de dades i el seu propi runner. Tria aquest per a una primera instal·lació |
 | Runner | Un runner que executa els playbooks d'un AnsibleForms instal·lat en un altre lloc, com ara en una altra xarxa, una DMZ o un altre centre de dades. Parla amb AnsibleForms a través d'un sol WebSocket i no té credencials de la base de dades |
-| Builder | El [builder RTE](../rte/builder.html), que construeix les imatges RTE que defineix un AnsibleForms instal·lat en un altre lloc i les puja al seu registre. També parla amb AnsibleForms a través d'un sol WebSocket. Directament al servidor, BuildKit s'executa al seu costat com a servei de root |
+| Builder | El [builder RTE](../rte/builder.html), que construeix les imatges EE que defineix un AnsibleForms instal·lat en un altre lloc i les puja al seu registre. També parla amb AnsibleForms a través d'un sol WebSocket. Directament al servidor, BuildKit s'executa al seu costat com a servei de root |
 
 Els motors on els instal·la:
 
@@ -166,7 +166,7 @@ A Kubernetes, un Runner és el mode runner del chart de Helm, i sempre és sorti
 
 ## Un Builder
 
-Un Builder és el [builder RTE](../rte/builder.html) per a un AnsibleForms que s'executa en un altre lloc, amb la versió 7.9.0 o posterior: construeix les imatges RTE que defineix aquell AnsibleForms i les puja al seu registre. Com un Runner, truca a AnsibleForms a través d'un WebSocket i no té credencials de la base de dades; res no hi arriba des de fora, així que no té cap port a l'amfitrió. L'assistent pregunta dues coses pròpies:
+Un Builder és el [builder RTE](../rte/builder.html) per a un AnsibleForms que s'executa en un altre lloc, amb la versió 7.9.0 o posterior: construeix les imatges EE que defineix aquell AnsibleForms i les puja al seu registre. Com un Runner, truca a AnsibleForms a través d'un WebSocket i no té credencials de la base de dades; res no hi arriba des de fora, així que no té cap port a l'amfitrió. L'assistent pregunta dues coses pròpies:
 
 | Pas | Què pregunta |
 |---|---|

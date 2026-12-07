@@ -2,7 +2,7 @@
 layout: default
 title: 前提条件
 nav_order: 5
-translated_from: c66dba8b676679047919ab409488e1152531d58f
+translated_from: b3c526d4532d92b5d6408b3abce5814c9cdf12af
 ---
 
 # 前提条件
@@ -29,7 +29,7 @@ AnsibleForms 以容器形式运行，或作为服务器本身上的 systemd 服�
 | [Kubernetes](installation/kubernetes.html) | 一个集群、Helm 3 和一个 StorageClass（或预先创建的 PersistentVolume） |
 | [从源码安装](installation/from-source.html) | Node.js 26（至少 24）及 npm、Git，以及供运行 playbook 的 Node 运行器进程使用的 Ansible |
 
-应用镜像 `ghcr.io/ansibleforms/ansibleforms` 包含 Node.js 以及服务器调用的工具（git、ssh、mariadb 客户端和 ytt），但不包含 Python 和 Ansible。playbook 在运行器上运行，即 [AnsibleForms 运行器](rte/runner/)（`ghcr.io/ansibleforms/ansibleforms-rte-runner`），它为每个作业从某个[运行时环境](runtime-environments.html)的镜像启动一个容器：`ghcr.io/ansibleforms/ansibleforms-rte-full`，或您基于 `ansibleforms-rte-core` 构建的镜像。它需要 Docker 或 Podman 的 socket，或 Kubernetes API，才能启动这些容器；原生安装和从源码安装则改为运行已弃用的 [Node 运行器](rte/run.html)，由它自己运行 playbook。只在 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 上启动模板的表单不需要 AnsibleForms 运行器。
+应用镜像 `ghcr.io/ansibleforms/ansibleforms` 包含 Node.js 以及服务器调用的工具（git、ssh、mariadb 客户端和 ytt），但不包含 Python 和 Ansible。playbook 在运行器上运行，即 [AnsibleForms 运行器](rte/runner/)（`ghcr.io/ansibleforms/ansibleforms-rte-runner`），它为每个作业从某个[执行环境](runtime-environments.html)的镜像启动一个容器：`ghcr.io/ansibleforms/ansibleforms-rte-full`，或您基于 `ansibleforms-rte-core` 构建的镜像。它需要 Docker 或 Podman 的 socket，或 Kubernetes API，才能启动这些容器；原生安装和从源码安装则改为运行已弃用的 [Node 运行器](rte/run.html)，由它自己运行 playbook。只在 AWX、AAP、Ascender、Semaphore、Rundeck 或 Jenkins 上启动模板的表单不需要 AnsibleForms 运行器。
 
 ---
 

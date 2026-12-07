@@ -2,7 +2,7 @@
 layout: default
 title: Come funziona
 nav_order: 2
-translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
+translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
 ---
 
 # Come funziona

@@ -5,7 +5,7 @@ parent: Git-Repositories
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: b6a5c3fe7f0d92a2a145b917f721929c9c38f34c
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # Rollen
@@ -151,8 +151,8 @@ Die `options` einer Rolle schalten Funktionen für ihre Mitglieder ein oder aus.
 | `designAllWorkflows` | Jeden Workflow im Designer sehen und bearbeiten. Ohne sie nur die, die die Formulare des Benutzers verwenden oder noch kein Formular verwendet (ab 7.5.0) | Ein |
 | `allowInventoryDesign` | Die Inventare im Designer bearbeiten: speichern, erstellen, entfernen und pushen. Ohne sie nur lesen | Ein |
 | `allowVarsFileDesign` | Die Variablendateien im Designer bearbeiten: speichern, erstellen, entfernen und pushen. Ohne sie nur lesen | Ein |
-| `allowRteDesign` | Die [Laufzeitumgebungen](../rte/designer.html) im Designer bearbeiten. Ohne sie nur lesen (ab 7.8.0) | Ein |
-| `allowRteBuild` | Die Laufzeitumgebungen auf einem [Builder](../rte/builder.html) bauen (ab 7.8.0) | Nur Admins |
+| `allowRteDesign` | Die [Ausführungsumgebungen](../rte/designer.html) im Designer bearbeiten. Ohne sie nur lesen (ab 7.8.0) | Ein |
+| `allowRteBuild` | Die Ausführungsumgebungen auf einem [Builder](../rte/builder.html) bauen (ab 7.8.0) | Nur Admins |
 | `manageBuilders` | Die Builder hinzufügen, genehmigen, ablehnen und entfernen (ab 7.8.0) | Nur Admins |
 | **Jobs** | | |
 | `showJobs` | Die Seite Jobs sehen | Ein |

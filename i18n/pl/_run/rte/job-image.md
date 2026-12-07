@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Obraz dla zadania
-parent: Środowiska uruchomieniowe
+parent: Środowiska wykonawcze
 nav_order: 5
-translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # Obraz dla zadania
@@ -17,7 +17,7 @@ Obraz zadania, obrazy dozwolone przez runner i obrazy prywatne
 
 ---
 
-Dla administratorów: od 7.9.0 [Runner](runner/) uruchamia każde zadanie w obrazie środowiska uruchomieniowego, wybieranym dla każdego zadania.
+Dla administratorów: od 7.9.0 [Runner](runner/) uruchamia każde zadanie w obrazie środowiska wykonawczego, wybieranym dla każdego zadania.
 
 ---
 
@@ -29,7 +29,7 @@ Zadanie działa w obrazie wskazanym przez `RTE_IMAGE`, domyślnie `ghcr.io/ansib
 
 ## Który obraz
 
-Od 7.9.0 zadanie może działać w innym obrazie, który kontroler wysyła z zadaniem, a runner pobiera przed uruchomieniem zadania. Obraz to ten, który formularz wskazuje przez `executionEnvironment`, w przeciwnym razie **Obraz domyślny** runnera na [jego stronie](../runners/runner-page.html#the-settings-tab), a w przeciwnym razie `RTE_IMAGE`. Kontroler oferuje tylko dozwolone obrazy: formularz wskazuje `rte-full`, `rte-core` lub środowisko uruchomieniowe Projektanta z udanym buildem (zobacz [Jego środowisko uruchomieniowe](../forms/ansible.html#its-runtime-environment)).
+Od 7.9.0 zadanie może działać w innym obrazie, który kontroler wysyła z zadaniem, a runner pobiera przed uruchomieniem zadania. Obraz to ten, który formularz wskazuje przez `executionEnvironment`, w przeciwnym razie **Obraz domyślny** runnera na [jego stronie](../runners/runner-page.html#the-settings-tab), a w przeciwnym razie `RTE_IMAGE`. Kontroler oferuje tylko dozwolone obrazy: formularz wskazuje `rte-full`, `rte-core` lub środowisko wykonawcze Projektanta z udanym buildem (zobacz [Jego środowisko wykonawcze](../forms/ansible.html#its-execution-environment)).
 
 Runner Node uruchamia każde zadanie we własnym obrazie, więc zadanie, które wskazuje obraz, kończy się na nim błędem z taką informacją.
 

@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 2afc79947b8f048419489d12a4fdcdc73ea3eea8
+translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
 ---
 
 # Projektant
@@ -38,7 +38,7 @@ Każda sekcja edytuje jeden rodzaj pliku, przechowywany lokalnie lub w [repozyto
 | **Playbooki** | Playbooki uruchamiane przez formularze i workflowy: te z pierwszego repozytorium playbooków, a potem każde inne w folderze nazwanym jak ono |
 | **Inwentarze** | Inwentarze: `inventory.yaml`, `group_vars` i `host_vars` |
 | **Przepływy pracy** | Pliki [workflow](../workflows/) |
-| **Środowiska uruchomieniowe** | [Środowiska uruchomieniowe](../rte/designer.html#build-it-in-the-designer), które buduje builder, od 7.9.0 |
+| **Środowiska wykonawcze** | [Środowiska wykonawcze](../rte/designer.html#build-it-in-the-designer), które buduje builder, od 7.9.0 |
 
 Każda sekcja wyświetla swoje pliki w eksploratorze plików obok edytora i otwiera pierwszy z nich; sekcja, która nie ma jeszcze plików, informuje o tym.
 
@@ -55,7 +55,7 @@ Od wersji 7.9.0 eksplorator plików każdej sekcji działa tak samo, z tymi samy
 | **Szukaj** | Lupa otwiera pole, które filtruje pliki po nazwie |
 | **Nowy folder**, **Nowy plik** | Folder lub plik pod wpisaną ścieżką. W sekcjach Formularze, Kategorie, Stałe, Playbooki, Pliki zmiennych i Przepływy pracy |
 
-Edytor otwiera kliknięty plik, a plik usuwa się czerwonym **×** w jego wierszu, po pytaniu z jego nazwą. Folder zostaje, gdy zapisano w nim plik. Inwentarze wyświetlają każdy inwentarz z jego plikami `group_vars` i `host_vars`, a Środowiska uruchomieniowe każdą definicję, z przyciskiem **Nowe środowisko uruchomieniowe** w nagłówku.
+Edytor otwiera kliknięty plik, a plik usuwa się czerwonym **×** w jego wierszu, po pytaniu z jego nazwą. Folder zostaje, gdy zapisano w nim plik. Inwentarze wyświetlają każdy inwentarz z jego plikami `group_vars` i `host_vars`, a Środowiska wykonawcze każdą definicję, z przyciskiem **Nowe środowisko wykonawcze** w nagłówku.
 
 Pole wyszukiwania w wierszu tytułu znajduje tekst w otwartym YAML: zaznacza każde miejsce, w którym się pojawia. Działa na karcie **YAML**, gdy blokada projektanta należy do ciebie.
 
@@ -93,9 +93,9 @@ Przycisk, który sekcja ma, jest zawsze widoczny i wyszarzony, gdy nie może dzi
 
 | Przycisk | Co robi |
 |---|---|
-| **Nowy plik** | Pierwszy na każdym pasku: nowy plik formularzy, nowy plik kategorii lub stałych, playbook, plik zmiennych. W Inwentarzach to **Nowy inwentarz**, w Przepływach pracy **Nowy workflow**, w Środowiskach uruchomieniowych **Nowe środowisko uruchomieniowe** |
+| **Nowy plik** | Pierwszy na każdym pasku: nowy plik formularzy, nowy plik kategorii lub stałych, playbook, plik zmiennych. W Inwentarzach to **Nowy inwentarz**, w Przepływach pracy **Nowy workflow**, w Środowiskach wykonawczych **Nowe środowisko wykonawcze** |
 | **Importuj** | Wczytuje treść z pliku na twoim komputerze, zobacz [Import](#import) |
-| **Weryfikuj** | Sprawdza otwartą treść. W Formularzach, Kategoriach i Stałych całą konfigurację, jak dawniej; w każdym pliku YAML (playbooki, pliki zmiennych, inwentarze, workflowy, środowiska uruchomieniowe) jego YAML: `The YAML is valid.` lub dlaczego nie |
+| **Weryfikuj** | Sprawdza otwartą treść. W Formularzach, Kategoriach i Stałych całą konfigurację, jak dawniej; w każdym pliku YAML (playbooki, pliki zmiennych, inwentarze, workflowy, środowiska wykonawcze) jego YAML: `The YAML is valid.` lub dlaczego nie |
 | **Zapisz** | Zapisuje zmiany; **Zapisz (lokalnie)** w sekcji z repozytorium |
 | **Push** | Commituje i wypycha repozytorium, pomarańczowy, gdy czekają na to zapisane zmiany. Treść jeszcze w żadnym repozytorium pyta, dokąd trafi, zobacz [Wypychanie treści lokalnej](../repositories/designer.html#pushing-local-content) |
 | **Przywróć** | Przywraca wcześniejszą wersję, zobacz [Przywróć wcześniejszą wersję](#restore-an-earlier-version) |
@@ -103,7 +103,7 @@ Przycisk, który sekcja ma, jest zawsze widoczny i wyszarzony, gdy nie może dzi
 | **Wczytaj ponownie** | Jeden w każdej sekcji. Formularze, Kategorie i Stałe najpierw wykonują pull swoich repozytoriów, gdy są (**Wczytaj (repozytorium)**), w przeciwnym razie czytają się od nowa; pozostałe sekcje czytają swoje pliki od nowa |
 | **Przywróć ostatni zapisany stan** | Z powrotem do pliku, jaki był przy ostatnim zapisie |
 
-Karta YAML dodaje we wszystkich sekcjach, także w Środowiskach uruchomieniowych, przyciski edytora tekstu: cofnij, ponów, wytnij, kopiuj, wklej, formatuj, znajdź i zamień, zmiany od ostatniego zapisu oraz **Pobierz YAML**.
+Karta YAML dodaje we wszystkich sekcjach, także w Środowiskach wykonawczych, przyciski edytora tekstu: cofnij, ponów, wytnij, kopiuj, wklej, formatuj, znajdź i zamień, zmiany od ostatniego zapisu oraz **Pobierz YAML**.
 
 ---
 
@@ -114,7 +114,7 @@ Od wersji 7.9.0 każda sekcja ma przycisk **Importuj**, wyszarzony, gdy sekcja n
 | Sekcja | Co importuje |
 |---|---|
 | **Formularze** | Formularze z pliku YAML, zaznaczone na liście, do wybranego pliku formularzy; zajęta nazwa jest importowana pod nową |
-| **Kategorie**, **Stałe**, **Środowiska uruchomieniowe** | Wpisy z pliku YAML, zaznaczone na liście. Kategorie i stałe trafiają do otwartego pliku, środowisko uruchomieniowe jest zapisywane jako nowe; nazwa, która już istnieje, jest oznaczona **już istnieje** i pomijana |
+| **Kategorie**, **Stałe**, **Środowiska wykonawcze** | Wpisy z pliku YAML, zaznaczone na liście. Kategorie i stałe trafiają do otwartego pliku, środowisko wykonawcze jest zapisywane jako nowe; nazwa, która już istnieje, jest oznaczona **już istnieje** i pomijana |
 | **Playbooki**, **Pliki zmiennych**, **Przepływy pracy** | Jeden plik z twojego komputera jako nowy plik, pod podaną ścieżką, sprawdzaną w trakcie pisania. Plik zmiennych lub workflow musi być YAML |
 | **Inwentarze** | Plik YAML lub INI jako nowy [inwentarz lokalny](#local-inventories): jego `inventory.yaml` lub `inventory.ini`, pod podaną nazwą, sprawdzaną tak jak w **Nowy inwentarz** |
 
@@ -127,10 +127,10 @@ Od wersji 7.9.0 każda sekcja może w jednym oknie przywrócić wcześniejszą w
 | Sekcja | Wyświetlane wersje |
 |---|---|
 | **Playbooki**, **Pliki zmiennych**, **Inwentarze**, **Przepływy pracy** | Plik w repozytorium: jego historia git, ostatnie 30 commitów, ze śledzeniem zmian nazw. Plik lokalny: migawka każdego zapisu, czyli tekst, który zapis zastąpił, ostatnie 10 na plik |
-| **Środowiska uruchomieniowe** | Historia git pliku z definicją, każda wersja pokazuje wpis tej definicji |
+| **Środowiska wykonawcze** | Historia git pliku z definicją, każda wersja pokazuje wpis tej definicji |
 | **Formularze**, **Kategorie**, **Stałe** | Kopie zapasowe konfiguracji, jak dawniej (tylko bez repozytorium formularzy lub z konfiguracją w bazie danych) |
 
-**Przywróć wcześniejszą wersję** wyświetla wersje, od najnowszej. Wybrana wersja pokazuje, czym różni się od otwartego tekstu, pod **Co zmienia Przywróć**; **Przywróć** wstawia ją do edytora, niezapisaną, więc **Zapisz** ją zachowuje, a **Przywróć ostatni zapisany stan** ją odrzuca. Wersja pliku środowiska uruchomieniowego bez jego wpisu pokazuje cały plik i nie można jej przywrócić. Migawki lokalne są trzymane w ukrytym folderze [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Przywróć wcześniejszą wersję** wyświetla wersje, od najnowszej. Wybrana wersja pokazuje, czym różni się od otwartego tekstu, pod **Co zmienia Przywróć**; **Przywróć** wstawia ją do edytora, niezapisaną, więc **Zapisz** ją zachowuje, a **Przywróć ostatni zapisany stan** ją odrzuca. Wersja pliku środowiska wykonawczego bez jego wpisu pokazuje cały plik i nie można jej przywrócić. Migawki lokalne są trzymane w ukrytym folderze [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 

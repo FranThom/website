@@ -2,7 +2,7 @@
 layout: default
 title: Desarrollo seguro
 nav_order: 3
-translated_from: 6c2b86b3d4bc18593222ffd256f28e8150cf4ca4
+translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
 ---
 
 # Desarrollo seguro

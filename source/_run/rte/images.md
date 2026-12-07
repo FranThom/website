@@ -1,11 +1,11 @@
 ---
 layout: default
 title: What's in one
-parent: Runtime environments
+parent: Execution environments
 nav_order: 1
 ---
 
-# What's in a runtime environment
+# What's in an execution environment
 {: .no_toc }
 
 The three published images, your own, and the contract a runner speaks
@@ -16,9 +16,9 @@ The three published images, your own, and the contract a runner speaks
 
 ---
 
-## The RTE images
+## The EE images
 
-A runtime environment is the image a job runs in: python, ansible-core, and the collections and libraries the playbooks use. Three are published in layers, each built on the one before, with the same tags as the controller (see [Image tags](../installation/#image-tags)):
+An execution environment is the image a job runs in: python, ansible-core, and the collections and libraries the playbooks use. Three are published in layers, each built on the one before, with the same tags as the controller (see [Image tags](../installation/#image-tags)):
 
 | Image | What is in it | Use it |
 |---|---|---|

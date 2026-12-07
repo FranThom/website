@@ -5,7 +5,7 @@ parent: Repozytoria git
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: b6a5c3fe7f0d92a2a145b917f721929c9c38f34c
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # Role
@@ -151,8 +151,8 @@ Z repozytorium dla ról zapis zapisuje tylko zmienione role, każdą do jej wła
 | `designAllWorkflows` | Widzieć i edytować każdy workflow w projektancie. Bez niej tylko te, których używają formularze użytkownika lub których nie używa jeszcze żaden formularz (od 7.5.0) | Włączona |
 | `allowInventoryDesign` | Edytować inwentarze w projektancie: zapisywać, tworzyć, usuwać i wypychać je. Bez niej tylko do odczytu | Włączona |
 | `allowVarsFileDesign` | Edytować pliki zmiennych w projektancie: zapisywać, tworzyć, usuwać i wypychać je. Bez niej tylko do odczytu | Włączona |
-| `allowRteDesign` | Edytować [środowiska uruchomieniowe](../rte/designer.html) w projektancie. Bez niej tylko do odczytu (od 7.8.0) | Włączona |
-| `allowRteBuild` | Budować środowiska uruchomieniowe na [builderze](../rte/builder.html) (od 7.8.0) | Tylko admini |
+| `allowRteDesign` | Edytować [środowiska wykonawcze](../rte/designer.html) w projektancie. Bez niej tylko do odczytu (od 7.8.0) | Włączona |
+| `allowRteBuild` | Budować środowiska wykonawcze na [builderze](../rte/builder.html) (od 7.8.0) | Tylko admini |
 | `manageBuilders` | Dodawać, zatwierdzać, odrzucać i usuwać buildery (od 7.8.0) | Tylko admini |
 | **Zadania** | | |
 | `showJobs` | Widzieć stronę zadań | Włączona |

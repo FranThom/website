@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Atualizar
 nav_order: 4
-translated_from: fa2d66055d3b9129c2c23753cd54bd4f646cb3ad
+translated_from: d9a82ec89cef4d21a090707951e18e9e66659f46
 ---
 
 # Kubernetes
@@ -49,7 +49,7 @@ Desde a 7.3.0 o chart também instala um runner sozinho, com `runner.enabled` (c
 
 ## Da 7.8 para a 7.9
 
-O chart 7.9.0 executa o [Runner](../rte/runner/) em Go em vez do runner Node, cada tarefa num pod próprio (consulte [Escolha a imagem do RTE](../installation/kubernetes.html#4-choose-the-rte-image)):
+O chart 7.9.0 executa o [Runner](../rte/runner/) em Go em vez do runner Node, cada tarefa num pod próprio (consulte [Escolha a imagem do RTE](../installation/kubernetes.html#4-choose-the-ee-image)):
 
 * Ficheiros do playbook no volume partilhado: no seu repositório ou em `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` mantém o runner Node, cada tarefa no seu contentor como antes
@@ -57,7 +57,7 @@ O chart 7.9.0 executa o [Runner](../rte/runner/) em Go em vez do runner Node, ca
 
 ### Playbooks que usam roles ou coleções do volume
 
-No Docker cada tarefa recebe os roles e as coleções do volume, em `/etc/ansible/roles` e `/etc/ansible/collections`. No Kubernetes o pod de uma tarefa só monta o que [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image) indica, e um playbook que os usa falha.
+No Docker cada tarefa recebe os roles e as coleções do volume, em `/etc/ansible/roles` e `/etc/ansible/collections`. No Kubernetes o pod de uma tarefa só monta o que [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-ee-image) indica, e um playbook que os usa falha.
 
 Monte ambos no pod de cada tarefa, só de leitura, no seu ficheiro de valores:
 

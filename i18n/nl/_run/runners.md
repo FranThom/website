@@ -5,7 +5,7 @@ nav_order: 2
 has_children: true
 has_toc: false
 permalink: /runners.html
-translated_from: 2487fddb0c1cee5151125492380400cb28b678ea
+translated_from: b0acd9139ce587c4e85cdbf9b9b04b01cf7b8e60
 ---
 
 # Runners
@@ -39,7 +39,7 @@ Sinds versie 7 draait de app zelf niets: elke job draait op een **runner**, toeg
 
 | Formuliertype | Draait op een runner van het type | Wat er draait |
 |---|---|---|
-| `ansible` | AnsibleForms | Een playbook, in een container van een runtime-omgeving |
+| `ansible` | AnsibleForms | Een playbook, in een container van een uitvoeringsomgeving |
 | `awx`, `aap`, `ascender` | AWX (de varianten AWX, AAP en Ascender) | Een job- of workflowtemplate |
 | `semaphore` | Semaphore | Een template van Semaphore UI |
 | `rundeck` | Rundeck | Een Rundeck-job |

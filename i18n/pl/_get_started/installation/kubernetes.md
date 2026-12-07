@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instalacja
 nav_order: 6
-translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
+translated_from: ce2e5a366666b32b258ed5077149245586731727
 ---
 
 # Kubernetes
@@ -136,9 +136,9 @@ Secret musi zawierać `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_USER
 
 ---
 
-## 4. Wybór obrazu RTE
+## 4. Wybór obrazu EE
 
-AnsibleForms 7 sam nie uruchamia żadnego playbooka: robi to runner (zobacz [Jak przebiega zadanie](../run/)). Chart uruchamia jeden jako drugi kontener w podzie serwera (`containers.rte`) i rejestruje go jako domyślny runner `rte`, więc formularze playbooków działają bez żadnej konfiguracji. Od wersji 7.3.0 aplikacja łączy się z nim pod `127.0.0.1` i utrzymuje otwarty jeden WebSocket (`RTE_MODE=inbound`, zobacz [Tryby](../rte/modes.html)): runner nie dostaje ustawień bazy danych ani klucza szyfrowania. Config seed chartu deklaruje poświadczenie typu AnsibleForms z tokenem i tym adresem oraz runner, w trybie inbound, który się nim loguje. Tym runnerem jest [runner AnsibleForms](../rte/runner/), napisany w Go, który uruchamia każde zadanie we własnym podzie, w przestrzeni nazw wydania i z obrazu środowiska uruchomieniowego, `containers.rte.image`, usuwanym po zakończeniu zadania. Aplikacja wysyła pliki zadania przez socket, więc każde zadanie startuje w czystym kontenerze i nie potrzebuje współdzielonego wolumenu. Chart dodaje ServiceAccount, Role i RoleBinding, których potrzebuje Runner (zobacz [Runner na Kubernetesie](../rte/runner/kubernetes.html#with-helm)), a ich token dostaje tylko kontener runnera, nigdy aplikacja.
+AnsibleForms 7 sam nie uruchamia żadnego playbooka: robi to runner (zobacz [Jak przebiega zadanie](../run/)). Chart uruchamia jeden jako drugi kontener w podzie serwera (`containers.rte`) i rejestruje go jako domyślny runner `rte`, więc formularze playbooków działają bez żadnej konfiguracji. Od wersji 7.3.0 aplikacja łączy się z nim pod `127.0.0.1` i utrzymuje otwarty jeden WebSocket (`RTE_MODE=inbound`, zobacz [Tryby](../rte/modes.html)): runner nie dostaje ustawień bazy danych ani klucza szyfrowania. Config seed chartu deklaruje poświadczenie typu AnsibleForms z tokenem i tym adresem oraz runner, w trybie inbound, który się nim loguje. Tym runnerem jest [runner AnsibleForms](../rte/runner/), napisany w Go, który uruchamia każde zadanie we własnym podzie, w przestrzeni nazw wydania i z obrazu środowiska wykonawczego, `containers.rte.image`, usuwanym po zakończeniu zadania. Aplikacja wysyła pliki zadania przez socket, więc każde zadanie startuje w czystym kontenerze i nie potrzebuje współdzielonego wolumenu. Chart dodaje ServiceAccount, Role i RoleBinding, których potrzebuje Runner (zobacz [Runner na Kubernetesie](../rte/runner/kubernetes.html#with-helm)), a ich token dostaje tylko kontener runnera, nigdy aplikacja.
 
 Domyślny obraz, `ghcr.io/ansibleforms/ansibleforms-rte-full`, zawiera ansible z jego kolekcjami i biblioteki Pythona, które miał obraz 6.5. Jeśli potrzebujesz więcej lub mniej, zbuduj własny na jednej z trzech warstw RTE (`ansibleforms-rte-base`, `-rte-core` lub `-rte-full`, zobacz [Obrazy RTE](../rte/images.html)) i wskaż go chartowi:
 
@@ -313,13 +313,13 @@ helm install runner1 ansibleforms/ansibleforms \
 
 Bez tokenu dołączenia Runner prosi o dołączenie i czeka, aż administrator go zatwierdzi w **Połączenia > Runnery**. Po zatwierdzeniu loguje się własnym `RTE_TOKEN`, przechowywanym w Secrecie `<release>-keys`: zachowaj ten Secret razem z wydaniem. [Instalator](installer.html#kubernetes) również instaluje ten tryb runnera, gdy wybierzesz rolę Runner i Kubernetes.
 
-**Pod na zadanie.** Domyślnie pod uruchamia runner AnsibleForms (`containers.rte.podPerJob.image`), tak jak pod serwera: każde zadanie działa we własnym podzie z `containers.rte.image`, a własny pod Runnera przechowuje tylko swoją kolejkę i cache plików zadań. Zadania nie montują żadnego wolumenu, chyba że `containers.rte.podPerJob.mounts` jakiś wymienia, i są rozmieszczane przez `containers.rte.podPerJob`, nie `containers.server` (zobacz [Rozmieszczanie podów zadań](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` uruchamia zamiast tego runner Node, każde zadanie w jego podzie. Przy przejściu z runnera Node pliki jego playbooków wymagają tej samej uwagi co w przypadku [runnera poda serwera](#4-choose-the-rte-image). Zobacz [Runner na Kubernetesie](../rte/runner/kubernetes.html#with-helm), aby poznać Role i resztę.
+**Pod na zadanie.** Domyślnie pod uruchamia runner AnsibleForms (`containers.rte.podPerJob.image`), tak jak pod serwera: każde zadanie działa we własnym podzie z `containers.rte.image`, a własny pod Runnera przechowuje tylko swoją kolejkę i cache plików zadań. Zadania nie montują żadnego wolumenu, chyba że `containers.rte.podPerJob.mounts` jakiś wymienia, i są rozmieszczane przez `containers.rte.podPerJob`, nie `containers.server` (zobacz [Rozmieszczanie podów zadań](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` uruchamia zamiast tego runner Node, każde zadanie w jego podzie. Przy przejściu z runnera Node pliki jego playbooków wymagają tej samej uwagi co w przypadku [runnera poda serwera](#4-choose-the-ee-image). Zobacz [Runner na Kubernetesie](../rte/runner/kubernetes.html#with-helm), aby poznać Role i resztę.
 
 ---
 
 ## Builder na Kubernetes
 
-Przy `builder.enabled` chart instaluje tylko [builder RTE](../rte/builder.html), który buduje obrazy RTE zdefiniowane przez AnsibleForms zainstalowane gdzie indziej, od 7.9.0, i wypycha je do ich rejestru. Łączy się z aplikacją tak jak Runner i utrzymuje otwarty jeden WebSocket, więc nie potrzebuje bazy danych, klucza szyfrowania ani portu przychodzącego, tylko drogi wyjścia do aplikacji i do rejestrów. Jego pod wymaga przestrzeni nazw na poziomie Pod Security **privileged** (zobacz [Pod Security](#pod-security) poniżej):
+Przy `builder.enabled` chart instaluje tylko [builder RTE](../rte/builder.html), który buduje obrazy EE zdefiniowane przez AnsibleForms zainstalowane gdzie indziej, od 7.9.0, i wypycha je do ich rejestru. Łączy się z aplikacją tak jak Runner i utrzymuje otwarty jeden WebSocket, więc nie potrzebuje bazy danych, klucza szyfrowania ani portu przychodzącego, tylko drogi wyjścia do aplikacji i do rejestrów. Jego pod wymaga przestrzeni nazw na poziomie Pod Security **privileged** (zobacz [Pod Security](#pod-security) poniżej):
 
 ```bash
 kubectl create namespace builders
@@ -358,7 +358,7 @@ Builder buduje własnym buildkitd bez roota, który tworzy przestrzenie nazw uż
 | Ustawienie | Dlaczego |
 |---|---|
 | `seccompProfile: Unconfined` | Domyślny profil odrzuca przestrzeń nazw użytkownika, którą tworzy buildkitd |
-| `appArmorProfile: Unconfined` | Profil AppArmor środowiska uruchomieniowego odrzuca jego montowania, na węzłach z AppArmor. Wymaga Kubernetes 1.30 lub nowszego |
+| `appArmorProfile: Unconfined` | Profil AppArmor środowiska wykonawczego odrzuca jego montowania, na węzłach z AppArmor. Wymaga Kubernetes 1.30 lub nowszego |
 | `allowPrivilegeEscalation: true` | newuidmap i newgidmap otrzymują swoje file capabilities tylko z nim |
 | `capabilities: drop ALL, add SETUID SETGID` | Dwa uprawnienia z tych file capabilities, żadne inne |
 
@@ -393,6 +393,6 @@ Usunięcie przestrzeni nazw również usuwa wszystko, co się w niej znajduje. W
 * **Własna baza danych** : ustaw `mysql.enabled: false` i wskaż AnsibleForms istniejący serwer MySQL
 * **Formularze z ConfigMap** : dostarcz konfigurację bazową i pliki formularzy przez ConfigMap
 * **HTTPS za ingress**, zasoby, rozmieszczenie na węzłach i prywatne rejestry
-* **Runner obok aplikacji** : jego token, własne środowisko uruchomieniowe lub całkowity jego brak
+* **Runner obok aplikacji** : jego token, własne środowisko wykonawcze lub całkowity jego brak
 
 Aby przejść na nowsze wydanie, zobacz [Aktualizacja na Kubernetes](../upgrading/kubernetes.html).

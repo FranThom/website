@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Instalação
 nav_order: 6
-translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
+translated_from: ce2e5a366666b32b258ed5077149245586731727
 ---
 
 # Kubernetes
@@ -313,13 +313,13 @@ helm install runner1 ansibleforms/ansibleforms \
 
 Sem um token de adesão, o Runner pede para aderir e espera até que um administrador o aprove em **Ligações > Runners**. Depois de aprovado, inicia sessão com o seu próprio `RTE_TOKEN`, guardado no Secret `<release>-keys`: mantenha esse Secret com a release. O [instalador](installer.html#kubernetes) também instala este modo runner, quando escolhe a função Runner e Kubernetes.
 
-**Um pod por tarefa.** Por predefinição o pod executa o runner AnsibleForms (`containers.rte.podPerJob.image`), tal como o pod do servidor: cada tarefa corre num pod próprio a partir de `containers.rte.image`, e o pod do próprio Runner guarda apenas o seu spool e a sua cache dos ficheiros das tarefas. As tarefas não montam nenhum volume, a menos que `containers.rte.podPerJob.mounts` indique um, e são colocadas por `containers.rte.podPerJob`, não por `containers.server` (consulte [Colocar os pods das tarefas](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` executa antes o runner Node, cada tarefa no seu pod. Vindo do runner Node, os ficheiros dos seus playbooks precisam do mesmo cuidado que para [o runner do pod do servidor](#4-choose-the-rte-image). Consulte [O runner no Kubernetes](../rte/runner/kubernetes.html#with-helm) para a Role e o resto.
+**Um pod por tarefa.** Por predefinição o pod executa o runner AnsibleForms (`containers.rte.podPerJob.image`), tal como o pod do servidor: cada tarefa corre num pod próprio a partir de `containers.rte.image`, e o pod do próprio Runner guarda apenas o seu spool e a sua cache dos ficheiros das tarefas. As tarefas não montam nenhum volume, a menos que `containers.rte.podPerJob.mounts` indique um, e são colocadas por `containers.rte.podPerJob`, não por `containers.server` (consulte [Colocar os pods das tarefas](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` executa antes o runner Node, cada tarefa no seu pod. Vindo do runner Node, os ficheiros dos seus playbooks precisam do mesmo cuidado que para [o runner do pod do servidor](#4-choose-the-ee-image). Consulte [O runner no Kubernetes](../rte/runner/kubernetes.html#with-helm) para a Role e o resto.
 
 ---
 
 ## Um Builder em Kubernetes
 
-Com `builder.enabled`, o chart instala apenas o [builder RTE](../rte/builder.html), que constrói as imagens RTE que um AnsibleForms instalado noutro sítio define, a partir da 7.9.0, e as envia para o seu registo. Liga-se à aplicação como um Runner e mantém um WebSocket aberto, por isso não precisa de base de dados, de chave de cifragem nem de porta de entrada, apenas da sua saída para a aplicação e para os registos. O seu pod precisa de um namespace no nível **privileged** do Pod Security (consulte [Pod Security](#pod-security) mais abaixo):
+Com `builder.enabled`, o chart instala apenas o [builder RTE](../rte/builder.html), que constrói as imagens EE que um AnsibleForms instalado noutro sítio define, a partir da 7.9.0, e as envia para o seu registo. Liga-se à aplicação como um Runner e mantém um WebSocket aberto, por isso não precisa de base de dados, de chave de cifragem nem de porta de entrada, apenas da sua saída para a aplicação e para os registos. O seu pod precisa de um namespace no nível **privileged** do Pod Security (consulte [Pod Security](#pod-security) mais abaixo):
 
 ```bash
 kubectl create namespace builders

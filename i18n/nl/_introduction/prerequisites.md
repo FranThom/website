@@ -2,7 +2,7 @@
 layout: default
 title: Vereisten
 nav_order: 5
-translated_from: c66dba8b676679047919ab409488e1152531d58f
+translated_from: b3c526d4532d92b5d6408b3abce5814c9cdf12af
 ---
 
 # Vereisten
@@ -29,7 +29,7 @@ AnsibleForms draait als container, als systemd-services op de server zelf of, vo
 | [Kubernetes](installation/kubernetes.html) | Een cluster, Helm 3 en een StorageClass (of vooraf aangemaakte PersistentVolumes) |
 | [Vanuit de broncode](installation/from-source.html) | Node.js 26 (minstens 24) met npm, Git, en Ansible voor het proces van de Node-runner dat de playbooks uitvoert |
 
-De app-image, `ghcr.io/ansibleforms/ansibleforms`, bevat Node.js en de tools die de server aanroept (git, ssh, de mariadb-client en ytt), maar geen Python en geen Ansible. Playbooks draaien op een runner, de [AnsibleForms-runner](rte/runner/) (`ghcr.io/ansibleforms/ansibleforms-rte-runner`), die voor elke job een container start vanuit de image van een [runtime-omgeving](runtime-environments.html): `ghcr.io/ansibleforms/ansibleforms-rte-full`, of een image die je op `ansibleforms-rte-core` bouwt. Om ze te starten heeft hij de socket van Docker of Podman nodig, of de API van Kubernetes; de native installatie en een installatie vanuit de broncode draaien in plaats daarvan de verouderde [Node-runner](rte/run.html), die de playbooks zelf uitvoert. Formulieren die alleen templates starten op AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins hebben geen AnsibleForms-runner nodig.
+De app-image, `ghcr.io/ansibleforms/ansibleforms`, bevat Node.js en de tools die de server aanroept (git, ssh, de mariadb-client en ytt), maar geen Python en geen Ansible. Playbooks draaien op een runner, de [AnsibleForms-runner](rte/runner/) (`ghcr.io/ansibleforms/ansibleforms-rte-runner`), die voor elke job een container start vanuit de image van een [uitvoeringsomgeving](runtime-environments.html): `ghcr.io/ansibleforms/ansibleforms-rte-full`, of een image die je op `ansibleforms-rte-core` bouwt. Om ze te starten heeft hij de socket van Docker of Podman nodig, of de API van Kubernetes; de native installatie en een installatie vanuit de broncode draaien in plaats daarvan de verouderde [Node-runner](rte/run.html), die de playbooks zelf uitvoert. Formulieren die alleen templates starten op AWX, AAP, Ascender, Semaphore, Rundeck of Jenkins hebben geen AnsibleForms-runner nodig.
 
 ---
 

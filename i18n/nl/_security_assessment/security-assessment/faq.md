@@ -2,7 +2,7 @@
 layout: default
 title: Veelgestelde vragen bij een beoordeling
 nav_order: 6
-translated_from: 731a656c844e6262715e5c8d0a7a291e3b6321f2
+translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
 ---
 
 # Veelgestelde vragen bij een beoordeling
@@ -36,7 +36,7 @@ Wat er versleuteld is, en met welke sleutels:
 
 | Vraag | Antwoord |
 |---|---|
-| Zijn gegevens versleuteld tijdens transport? | Met [HTTPS](../security/https.html), aangeboden door de applicatie of door je reverse proxy, en `wss://` tussen de applicatie en haar runtime-omgevingen. |
+| Zijn gegevens versleuteld tijdens transport? | Met [HTTPS](../security/https.html), aangeboden door de applicatie of door je reverse proxy, en `wss://` tussen de applicatie en haar uitvoeringsomgevingen. |
 | Zijn gegevens versleuteld in rust? | Elk opgeslagen geheim wordt door de applicatie versleuteld met AES-256. Jobs en hun uitvoer worden opgeslagen zoals ze zijn: gebruik de eigen versleuteling in rust van de database. Zie [Opgeslagen geheimen](measures.html#stored-secrets). |
 | Wie beheert de sleutels? | Jij: het [`ENCRYPTION_SECRET`](../security/secrets.html) stel je zelf in, het blijft buiten back-ups en kan worden geroteerd. |
 | Kunnen geheimen in onze eigen vault blijven? | Ja: [HashiCorp Vault en CyberArk](../secret-stores/) worden gelezen wanneer een job ze nodig heeft. |

@@ -3,7 +3,7 @@ layout: default
 title: Nel Designer
 parent: Ambienti di esecuzione
 nav_order: 2
-translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
+translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
 ---
 
 # Ambienti di esecuzione nel Designer
@@ -31,7 +31,7 @@ Dalla 7.9.0 descrivi un ambiente di esecuzione nel Designer; un [builder](builde
 
 Ogni ambiente di esecuzione è costruito da `ansibleforms-rte-base` della release dell'app, quindi uno con il tag `app` la cui immagine è stata costruita per una release precedente è indicato come tale nella pagina **Ambienti di esecuzione**, con **Ricreali**.
 
-Un modulo esegue i suoi job in un ambiente di esecuzione con una build riuscita indicandolo, `executionEnvironment: rte-netapp`, su un runner che esegue ogni job in un container a sé (vedi [Il suo ambiente di esecuzione](../forms/ansible.html#its-runtime-environment)).
+Un modulo esegue i suoi job in un ambiente di esecuzione con una build riuscita indicandolo, `executionEnvironment: rte-netapp`, su un runner che esegue ogni job in un container a sé (vedi [Il suo ambiente di esecuzione](../forms/ansible.html#its-execution-environment)).
 
 ---
 
@@ -44,10 +44,10 @@ rte-netapp/
   rte.yaml
 ```
 
-Il suo `rte.yaml` elenca ciò che va nell'immagine, sotto `runner_rte:`:
+Il suo `rte.yaml` elenca ciò che va nell'immagine, sotto `runner_execution_environments:`:
 
 ```yaml
-runner_rte:
+runner_execution_environments:
   - name: rte-netapp
     description: NetApp playbooks of the storage team
     arch: all
@@ -70,6 +70,8 @@ runner_rte:
 ```
 
 Ogni chiave tranne il nome si può omettere; la barra degli strumenti della scheda **YAML** imposta ogni parte in una finestra di dialogo.
+
+Prima di 7.10.0 la chiave era `runner_rte:`, ed è ancora letta: il Designer la rinomina quando salva una voce del file.
 
 | Chiave | Cos'è |
 |---|---|

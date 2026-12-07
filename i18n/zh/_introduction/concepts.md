@@ -2,7 +2,7 @@
 layout: default
 title: 概念
 nav_order: 4
-translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
+translated_from: b346a0c14aa2970bb64aa6a9144293d4c3ab8243
 ---
 
 # 概念
@@ -31,7 +31,7 @@ translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
 | **[运行器](runners.html)** | 作业运行的地方，在 **连接 > 运行器** 下添加：AnsibleForms 运行器（类型 `rte`）用于 playbook，`awx`（AWX，或其变体 `aap` 或 `ascender`）、`semaphore`、`rundeck` 或 `jenkins` 用于模板和作业。表单用 `runner:` 选择一个运行器，否则在其类型的默认运行器上运行 |
 | **[AnsibleForms 运行器](rte/runner/)** | AnsibleForms 自带的运行器，类型为 `rte`（应用中显示为 **AnsibleForms**）：即 Runner，一个用 Go 编写的程序，让每个作业在各自的容器或 pod 中运行 |
 | **[Node 运行器](rte/run.html)** | 第一个 AnsibleForms 运行器，即以 `AF_ROLE=rte` 启动的服务器，在它自己的容器内运行每个 playbook；已弃用，将在 8.0 中移除 |
-| **[运行时环境](runtime-environments.html)** | 简称 RTE：作业运行所在的镜像，包含 python、ansible-core 和 collection（`ansibleforms-rte-full` 或您自己的镜像） |
+| **[执行环境](runtime-environments.html)** | 简称 EE：作业运行所在的镜像，包含 python、ansible-core 和 collection（`ansibleforms-rte-full` 或您自己的镜像） |
 | **[审批点](forms/approval.html)** | 作业中的一次暂停，直到拥有审批角色的用户批准或拒绝它 |
 | **[工作流](workflows/)** | 由 playbook、审批和其他工作流组成的图，按成功、失败或始终相连，采用 AWX 的语法 |
 | **[多步骤表单](forms/multistep.html)** | 自 7 起已弃用：按顺序运行多个 playbook 或模板的表单；由工作流取代 |

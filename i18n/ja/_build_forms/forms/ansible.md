@@ -3,7 +3,7 @@ layout: default
 title: Ansible フォーム
 parent: "フォームの種類"
 nav_order: 2
-translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
+translated_from: d0007470982977b708bc28f316637d91b1cf09dd
 ---
 
 # Ansible フォーム
@@ -43,14 +43,14 @@ translated_from: 337d5d13f232b208e5bd16b16e517e557bf77833
 
 ---
 
-## ランタイム環境
+## 実行環境
 
-7.9.0 からは、ansible フォームで `executionEnvironment` （デザイナーでは **ランタイム環境** ）を使って、ジョブを実行するイメージを指定できます。指定できるのは次のいずれかの名前で、デザイナーのドロップダウンにも表示されます。
+7.9.0 からは、ansible フォームで `executionEnvironment` （デザイナーでは **実行環境** ）を使って、ジョブを実行するイメージを指定できます。指定できるのは次のいずれかの名前で、デザイナーのドロップダウンにも表示されます。
 
 | 名前 | イメージ |
 |---|---|
-| `rte-full` 、 `rte-core` | アプリのメジャーリリースの、公開されている [RTE イメージ](../rte/images.html) 、 `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
-| デザイナーのランタイム環境 | 最新の成功したビルドのイメージ。その [レジストリ](../registries.html) から、そのレジストリのログインで取得されます |
+| `rte-full` 、 `rte-core` | アプリのメジャーリリースの、公開されている [EE イメージ](../rte/images.html) 、 `ghcr.io/ansibleforms/ansibleforms-rte-full:7` |
+| デザイナーの実行環境 | 最新の成功したビルドのイメージ。その [レジストリ](../registries.html) から、そのレジストリのログインで取得されます |
 
 ```yaml
 name: Create a volume
@@ -60,7 +60,7 @@ runner: zone-a
 executionEnvironment: rte-netapp
 ```
 
-各ジョブを専用のコンテナーで実行するランナー、つまり Go で書かれた [Runner](../rte/runner/) が必要です。 [Node ランナー](../rte/run.html) はすべてのジョブを自身のイメージで実行するため、そこでイメージを指定したジョブはその旨を示して失敗し、デザイナーはフィールドの下に `Runner <name> runs every job in its own image: name a runner written in Go.` と警告します。ビルドされていないランタイム環境のように、ジョブが実行できるイメージではない名前を指定した場合も、ジョブは失敗します。
+各ジョブを専用のコンテナーで実行するランナー、つまり Go で書かれた [Runner](../rte/runner/) が必要です。 [Node ランナー](../rte/run.html) はすべてのジョブを自身のイメージで実行するため、そこでイメージを指定したジョブはその旨を示して失敗し、デザイナーはフィールドの下に `Runner <name> runs every job in its own image: name a runner written in Go.` と警告します。ビルドされていない実行環境のように、ジョブが実行できるイメージではない名前を指定した場合も、ジョブは失敗します。
 
 指定しない場合、ジョブはランナーの **既定のイメージ** （ [ランナーのページ](../runners/runner-page.html#the-settings-tab) の設定タブで設定）で実行され、それもなければ Runner 自身の `RTE_IMAGE` で実行されます。ジョブのページには、実行したイメージが **イメージ** として表示されます。`__executionEnvironment__` という名前のフィールドで起動時に指定でき、 [マルチステップフォーム](multistep.html) の ansible ステップはそれぞれ独自に指定できます。
 

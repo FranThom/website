@@ -28,7 +28,7 @@ A repository's **Usage** step, in its wizard and on the **Usage** tab of its pag
 
 | Heading | Usage types (flag) |
 |---|---|
-| **Designer** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Forms** (`use_for_forms`), **Inventories** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Runtime environments** (`use_for_rte`, from 7.9.0) |
+| **Designer** | **Categories** (`use_for_categories`), **Constants** (`use_for_constants`), **Forms** (`use_for_forms`), **Inventories** (`use_for_inventories`), **Playbooks** (`use_for_playbooks`), **Workflows** (`use_for_workflows`), **Execution environments** (`use_for_rte`, from 7.9.0) |
 | **Jobs** | **Schedules** (`use_for_schedules`) |
 | **System** | **General** (`use_for_general`) |
 | **Appearance** | **Defaults** (`use_for_defaults`), **Logo** (`use_for_logo`), **Icon** (`use_for_icon`), **Name** (`use_for_name`), **Links** (`use_for_links`), **Labels** (`use_for_labels`), **Announcements** (`use_for_announcements`) |
@@ -356,7 +356,7 @@ controller_registries:
     tls_verify: false
 ```
 
-A registry's `url` is its host, with its port and path if any. Its `credential` is left out for a public registry, and `tls_verify` is on unless said. An entry still named by a runtime environment (`registry: { name: ghcr }`) cannot be removed.
+A registry's `url` is its host, with its port and path if any. Its `credential` is left out for a public registry, and `tls_verify` is on unless said. An entry still named by an execution environment (`registry: { name: ghcr }`) cannot be removed.
 
 ### Runners
 

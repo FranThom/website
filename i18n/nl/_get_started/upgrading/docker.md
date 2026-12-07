@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: Upgraden
 nav_order: 1
-translated_from: 8b36352de48819df551d625176ba70f378e170a6
+translated_from: db153b891c61fb6cf5798319ee42aa5724c30274
 ---
 
 # Docker
@@ -47,7 +47,7 @@ Met de seed bevat het omgevingsbestand van de app ook `RTE_TOKEN`, hetzelfde tok
 
 ## 1. Haal de nieuwe images op
 
-Download de nieuwste images van de tag die je draait: AnsibleForms, de Runner, en de runtime-omgeving waarin zijn jobs draaien (`RTE_IMAGE`). De Runner haalt die alleen op als de host hem niet heeft, dus haal hem hier opnieuw op:
+Download de nieuwste images van de tag die je draait: AnsibleForms, de Runner, en de uitvoeringsomgeving waarin zijn jobs draaien (`RTE_IMAGE`). De Runner haalt die alleen op als de host hem niet heeft, dus haal hem hier opnieuw op:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

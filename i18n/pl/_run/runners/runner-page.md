@@ -3,7 +3,7 @@ layout: default
 title: "Ustawienia runnera"
 parent: Runnery
 nav_order: 3
-translated_from: 75712fa0b088e7661ffd9e8e74c9780e269888bd
+translated_from: ad871a50242485eae263cd826f1795ea67641e61
 ---
 
 # Ustawienia runnera
@@ -57,7 +57,7 @@ Karta Ustawienia pozwala zarządzać runnerem AnsibleForms z kontrolera, bez edy
 
 Runner Node w trybie bazy danych (przestarzałym) nie ma gniazda: odczytuje te ustawienia z własnych zmiennych, o czym informuje karta.
 
-**Obraz domyślny.** Od wersji 7.9.0 podłączony [Runner](../rte/runner/), który uruchamia każde zadanie w osobnym kontenerze, ma na tej karcie **Obraz domyślny**: obraz, w którym działają jego zadania, gdy ich formularz żadnego nie wskazuje. Oferuje `rte-full`, `rte-core` i środowiska uruchomieniowe Projektanta z udanym buildem. Przy **Własny obraz (RTE_IMAGE)** zadania działają w `RTE_IMAGE` Runnera. Formularz wskazuje własny przez `executionEnvironment` (zobacz [Jego środowisko uruchomieniowe](../forms/ansible.html#its-runtime-environment)). Runner Node uruchamia każde zadanie we własnym obrazie, więc jego karta nie ma takiego pola.
+**Obraz domyślny.** Od wersji 7.9.0 podłączony [Runner](../rte/runner/), który uruchamia każde zadanie w osobnym kontenerze, ma na tej karcie **Obraz domyślny**: obraz, w którym działają jego zadania, gdy ich formularz żadnego nie wskazuje. Oferuje `rte-full`, `rte-core` i środowiska wykonawcze Projektanta z udanym buildem. Przy **Własny obraz (RTE_IMAGE)** zadania działają w `RTE_IMAGE` Runnera. Formularz wskazuje własny przez `executionEnvironment` (zobacz [Jego środowisko wykonawcze](../forms/ansible.html#its-execution-environment)). Runner Node uruchamia każde zadanie we własnym obrazie, więc jego karta nie ma takiego pola.
 
 ---
 

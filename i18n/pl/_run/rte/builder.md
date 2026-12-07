@@ -1,15 +1,15 @@
 ---
 layout: default
 title: Builder
-parent: Środowiska uruchomieniowe
+parent: Środowiska wykonawcze
 nav_order: 3
-translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
+translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
 ---
 
 # Builder RTE
 {: .no_toc }
 
-Uruchom builder, który buduje środowiska uruchomieniowe Projektanta
+Uruchom builder, który buduje środowiska wykonawcze Projektanta
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,11 +19,11 @@ Uruchom builder, który buduje środowiska uruchomieniowe Projektanta
 
 ## Czym jest
 
-Builder RTE to mały, osobny produkt, [ansibleforms/builder](https://github.com/ansibleforms/builder), wydawany z każdym wydaniem AnsibleForms w tej samej wersji. Dodaje się go tak jak runner, w **Ustawienia > Połączenia > Buildery**, a on łączy się z kontrolerem swoją nazwą i tokenem. Gdy ktoś buduje środowisko uruchomieniowe, kontroler zapisuje jego Dockerfile i przekazuje budowanie builderowi, który jest online, z loginem rejestru i kluczem podpisu zapieczętowanymi dla tego buildera. Builder buduje obraz za pomocą BuildKit, wypycha go, podpisuje, gdy o to poproszono, i przesyła log budowania jako zadanie na stronie **Zadania**.
+Builder RTE to mały, osobny produkt, [ansibleforms/builder](https://github.com/ansibleforms/builder), wydawany z każdym wydaniem AnsibleForms w tej samej wersji. Dodaje się go tak jak runner, w **Ustawienia > Połączenia > Buildery**, a on łączy się z kontrolerem swoją nazwą i tokenem. Gdy ktoś buduje środowisko wykonawcze, kontroler zapisuje jego Dockerfile i przekazuje budowanie builderowi, który jest online, z loginem rejestru i kluczem podpisu zapieczętowanymi dla tego buildera. Builder buduje obraz za pomocą BuildKit, wypycha go, podpisuje, gdy o to poproszono, i przesyła log budowania jako zadanie na stronie **Zadania**.
 
-Wypycha do rejestru, który wskazuje środowisko uruchomieniowe, jednego z [Połączenia > Rejestry](../registries.html), pod adres tego rejestru i loginem jego poświadczenia. Gdy **Kontrola TLS** rejestru jest wyłączona, wypycha i podpisuje bez sprawdzania certyfikatu rejestru, dla certyfikatu z podpisem własnym.
+Wypycha do rejestru, który wskazuje środowisko wykonawcze, jednego z [Połączenia > Rejestry](../registries.html), pod adres tego rejestru i loginem jego poświadczenia. Gdy **Kontrola TLS** rejestru jest wyłączona, wypycha i podpisuje bez sprawdzania certyfikatu rejestru, dla certyfikatu z podpisem własnym.
 
-Builder potrzebuje kontrolera ze środowiskami uruchomieniowymi, AnsibleForms 7.9.0 lub nowszego. Nigdy nie czyta bazy danych kontrolera ani jego repozytoriów i nie uruchamia żadnego playbooka.
+Builder potrzebuje kontrolera ze środowiskami wykonawczymi, AnsibleForms 7.9.0 lub nowszego. Nigdy nie czyta bazy danych kontrolera ani jego repozytoriów i nie uruchamia żadnego playbooka.
 
 ---
 
@@ -113,13 +113,13 @@ Kontener bez roota działa już w przestrzeni nazw użytkownika, w której rootl
 
 ## amd64 i arm64
 
-`arch` środowiska uruchomieniowego mówi, dla czego jest budowane: `all` (domyślnie) tworzy jeden obraz dla amd64 i arm64. Builder buduje architekturę swojego hosta natywnie; drugą emuluje przez QEMU, które host musi raz zarejestrować:
+`arch` środowiska wykonawczego mówi, dla czego jest budowane: `all` (domyślnie) tworzy jeden obraz dla amd64 i arm64. Builder buduje architekturę swojego hosta natywnie; drugą emuluje przez QEMU, które host musi raz zarejestrować:
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-Uruchom to ponownie po restarcie hosta albo uruchamiaj razem z hostem. Emulowane budowanie jest wolniejsze, często kilkakrotnie, gdy pip kompiluje pakiet, który nie ma wheela dla tej architektury. Bez QEMU budowanie, które go potrzebuje, zatrzymuje się i to mówi: ustaw `arch` środowiska uruchomieniowego na architekturę hosta albo zarejestruj QEMU. Na Kubernetesie zarejestruj je na węzłach, na których działa builder. [Natywny Builder](../installation/installer.html#a-native-builder) nie potrzebuje niczego z tego: jego BuildKit ma własne emulatory QEMU.
+Uruchom to ponownie po restarcie hosta albo uruchamiaj razem z hostem. Emulowane budowanie jest wolniejsze, często kilkakrotnie, gdy pip kompiluje pakiet, który nie ma wheela dla tej architektury. Bez QEMU budowanie, które go potrzebuje, zatrzymuje się i to mówi: ustaw `arch` środowiska wykonawczego na architekturę hosta albo zarejestruj QEMU. Na Kubernetesie zarejestruj je na węzłach, na których działa builder. [Natywny Builder](../installation/installer.html#a-native-builder) nie potrzebuje niczego z tego: jego BuildKit ma własne emulatory QEMU.
 
 ---
 

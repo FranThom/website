@@ -2,7 +2,7 @@
 layout: default
 title: Sicherheitsmaßnahmen
 nav_order: 2
-translated_from: a28dbf3ca29fc59f1696f4ad800757b53fbad7aa
+translated_from: 17b01c4577531c2fff245901f9d1d96cdbd3e40e
 ---
 
 # Sicherheitsmaßnahmen
@@ -30,7 +30,7 @@ Die Bestandteile und was jeder enthält:
 |---|---|---|
 | Anwendung | Die Weboberfläche, die REST-API, der Scheduler | Keine eigenen Daten: Alles liegt in der Datenbank |
 | MySQL oder MariaDB | Die Datenbank der Anwendung | Benutzer, Gruppen, Zugangsdaten (verschlüsselt), Jobs mit ihren Extravars und ihrer Ausgabe, das Audit-Protokoll |
-| AnsibleForms-Runner | Führt jedes Playbook in einem eigenen Container aus, aus dem Image einer Laufzeitumgebung | Die Dateien der Jobs, die er ausführt, die Secrets eines Jobs nur, solange dieser Job läuft, und den Zugriff auf den Socket oder die API der Container-Engine |
+| AnsibleForms-Runner | Führt jedes Playbook in einem eigenen Container aus, aus dem Image einer Ausführungsumgebung | Die Dateien der Jobs, die er ausführt, die Secrets eines Jobs nur, solange dieser Job läuft, und den Zugriff auf den Socket oder die API der Container-Engine |
 | Persistenter Ordner | Die Konfiguration, Formulare, Playbooks und Uploads | Die Dateien, die die Formulare und Playbooks verwenden |
 
 Siehe [Wie es funktioniert](../how-it-works.html) für das Gesamtbild und [Die Sicherheitsgrenze](../rte/runner/#the-security-boundary) für den Runner.

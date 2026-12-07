@@ -3,7 +3,7 @@ layout: default
 title: Natywnie
 parent: Instalacja
 nav_order: 2
-translated_from: 7ff4bce27b0acab6e65225f2b6d85e26ff06106e
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # Instalacja natywna
@@ -53,7 +53,7 @@ Następnie do folderu instalacji, przy czym każdy pobrany plik jest sprawdzany 
 
 * **AnsibleForms** : paczka wydania `ansibleforms-<version>-linux-<arch>.tar.gz` z wydania aplikacji na GitHub, czyli aplikacja zbudowana dla Node.js. Wersja bez paczki zgłasza *Instalacja bez kontenerów wymaga AnsibleForms 7.3.0 lub nowszego.*
 * **Node.js** : najnowsze wydanie wersji głównej wskazanej przez paczkę, z nodejs.org
-* **Python i Ansible** : uv, a za jego pomocą Python z obrazów RTE i środowisko wirtualne z Ansible i bibliotekami pełnego obrazu RTE, a następnie jego kolekcje Ansible (zobacz [Obrazy RTE](../rte/images.html)). Zajmuje to kilka minut
+* **Python i Ansible** : uv, a za jego pomocą Python z obrazów EE i środowisko wirtualne z Ansible i bibliotekami pełnego obrazu EE, a następnie jego kolekcje Ansible (zobacz [Obrazy RTE](../rte/images.html)). Zajmuje to kilka minut
 * **Pliki startowe** : formularze, playbooki i ustawienia z folderu `data` [projektu docker-compose](https://github.com/ansibleforms/docker), tak jak otrzymuje je nowa instalacja Docker Compose. Runner zachowuje tylko swoją konfigurację Ansible, ustawienia ssh i git
 
 Dla kontrolera tworzy następnie schemat `AnsibleForms` w MariaDB oraz użytkownika bazy danych nazwanego od instancji, z wszystkimi uprawnieniami do tego schematu i żadnymi poza nim, logującego się tylko z tego serwera.
@@ -74,7 +74,7 @@ Wszystko znajduje się w folderze instalacji, domyślnie `/opt/ansibleforms` (lu
 | `app.env`, `rte.env` | Ustawienia i sekrety usług, czytelne tylko dla roota i użytkownika systemowego. Plik runnera nie zawiera ustawień bazy danych |
 | `installer-backups/` | Kopie zapasowe bazy danych tworzone przez instalator, przed aktualizacją lub przez `backup` |
 
-Wydania i środowiska uruchomieniowe należą do roota, więc usługi nie mogą zmieniać własnego kodu; `data/` i `home/` należą do użytkownika systemowego. Same pliki bazy danych przechowuje MariaDB, poza tym folderem.
+Wydania i środowiska wykonawcze należą do roota, więc usługi nie mogą zmieniać własnego kodu; `data/` i `home/` należą do użytkownika systemowego. Same pliki bazy danych przechowuje MariaDB, poza tym folderem.
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Ein Image pro Job
-parent: Laufzeitumgebungen
+parent: Ausführungsumgebungen
 nav_order: 5
-translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # Ein Image pro Job
@@ -17,7 +17,7 @@ Das Image eines Jobs, die Images, die ein Runner erlaubt, private Images
 
 ---
 
-Für Administratoren: Ab 7.9.0 führt der [Runner](runner/) jeden Job im Image einer Laufzeitumgebung aus, pro Job gewählt.
+Für Administratoren: Ab 7.9.0 führt der [Runner](runner/) jeden Job im Image einer Ausführungsumgebung aus, pro Job gewählt.
 
 ---
 
@@ -29,7 +29,7 @@ Ein Job läuft in dem Image, das `RTE_IMAGE` nennt, standardmäßig `ghcr.io/ans
 
 ## Welches Image
 
-Ab 7.9.0 kann ein Job in einem anderen Image laufen, das der Controller mit dem Job sendet und das der Runner vor dem Start des Jobs zieht. Das Image ist das, das sein Formular mit `executionEnvironment` nennt, sonst das **Standard-Image** des Runners auf [seiner Seite](../runners/runner-page.html#the-settings-tab), sonst `RTE_IMAGE`. Der Controller bietet nur seine erlaubten Images an: Ein Formular nennt `rte-full`, `rte-core` oder eine Laufzeitumgebung des Designers mit erfolgreichem Build (siehe [Seine Laufzeitumgebung](../forms/ansible.html#its-runtime-environment)).
+Ab 7.9.0 kann ein Job in einem anderen Image laufen, das der Controller mit dem Job sendet und das der Runner vor dem Start des Jobs zieht. Das Image ist das, das sein Formular mit `executionEnvironment` nennt, sonst das **Standard-Image** des Runners auf [seiner Seite](../runners/runner-page.html#the-settings-tab), sonst `RTE_IMAGE`. Der Controller bietet nur seine erlaubten Images an: Ein Formular nennt `rte-full`, `rte-core` oder eine Ausführungsumgebung des Designers mit erfolgreichem Build (siehe [Seine Ausführungsumgebung](../forms/ansible.html#its-execution-environment)).
 
 Ein Node-Runner führt jeden Job in seinem eigenen Image aus, daher schlägt ein Job, der ein Image nennt, dort fehl und sagt das.
 

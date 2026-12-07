@@ -3,7 +3,7 @@ layout: default
 title: Skalowanie
 parent: Środowisko produkcyjne
 nav_order: 4
-translated_from: 0e20314a45328f50a54861741bd05c614de0fda0
+translated_from: ea5062d7a9984bc8ad62ec4d30e19024906911f6
 ---
 
 # Skalowanie
@@ -36,7 +36,7 @@ Do wersji 7.7 rola `controller` nazywała się `app`. Od wersji 7.8.0 `AF_ROLE=a
 
 ## Runner
 
-Runner, który uruchamia playbooki, ma własną sekcję: [Runner AnsibleForms](../rte/runner/). Własnym runnerem AnsibleForms jest Runner, w Go, osobny produkt z własnym obrazem (`ansibleforms-rte-runner`), a nie rola tego serwera. Uruchamia każde zadanie w osobnym kontenerze, w Kubernetes w podzie, z obrazu [środowiska uruchomieniowego](../runtime-environments.html), więc CPU i pamięć zadań są zużywane na jego hoście kontenerów lub w klastrze, a nie w kontenerze runnera. Sekcja opisuje [jego tryby](../rte/modes.html), [kilka runnerów](../rte/several.html), [inne centrum danych](../rte/another-datacenter.html) oraz [runner Node](../rte/run.html), przestarzałą rolę `rte` z tabeli wyżej, która uruchamia każdy playbook we własnym kontenerze.
+Runner, który uruchamia playbooki, ma własną sekcję: [Runner AnsibleForms](../rte/runner/). Własnym runnerem AnsibleForms jest Runner, w Go, osobny produkt z własnym obrazem (`ansibleforms-rte-runner`), a nie rola tego serwera. Uruchamia każde zadanie w osobnym kontenerze, w Kubernetes w podzie, z obrazu [środowiska wykonawczego](../runtime-environments.html), więc CPU i pamięć zadań są zużywane na jego hoście kontenerów lub w klastrze, a nie w kontenerze runnera. Sekcja opisuje [jego tryby](../rte/modes.html), [kilka runnerów](../rte/several.html), [inne centrum danych](../rte/another-datacenter.html) oraz [runner Node](../rte/run.html), przestarzałą rolę `rte` z tabeli wyżej, która uruchamia każdy playbook we własnym kontenerze.
 
 ---
 

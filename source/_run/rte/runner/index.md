@@ -36,7 +36,7 @@ For administrators: what AnsibleForms' own runner is, where it runs, and what it
 
 ## What it is
 
-AnsibleForms runs no playbook in the controller container: the job of an `ansible` form or a workflow goes to a [runner](../../runners.html) of type AnsibleForms. That runner is the Runner, a product of its own, [ansibleforms/runner](https://github.com/ansibleforms/runner), written in Go. It joins the controller and runs the playbooks and workflows the controller hands it, each in a fresh container of its own, on Docker, Podman or Kubernetes, removed once the job ends. The container runs the image of a [runtime environment](../../runtime-environments.html).
+AnsibleForms runs no playbook in the controller container: the job of an `ansible` form or a workflow goes to a [runner](../../runners.html) of type AnsibleForms. That runner is the Runner, a product of its own, [ansibleforms/runner](https://github.com/ansibleforms/runner), written in Go. It joins the controller and runs the playbooks and workflows the controller hands it, each in a fresh container of its own, on Docker, Podman or Kubernetes, removed once the job ends. The container runs the image of a [execution environment](../../runtime-environments.html).
 
 It talks to the controller over one WebSocket and holds no database credentials ([`RTE_MODE`](settings.html#the-controller) `outbound` or `inbound`, see [Modes](../modes.html)). The deprecated database mode stays on the [Node runner](../run.html) until 8.0: a runner still in database mode moves to a socket mode first, as [Database (deprecated)](../modes.html#database-deprecated) shows.
 
@@ -106,7 +106,7 @@ A runner asks to join and waits for an admin's approval, or a [join token](../..
 
 ## An image per job
 
-A job runs in the image of a runtime environment, `RTE_IMAGE` unless its form or the runner's page names another. The image brings python, ansible-core and the collections; the runner itself is one small binary, without Node.js or Python. [An image per job](../job-image.html) describes how the image is chosen, how `RTE_IMAGES_ALLOWED` limits the images a runner takes, and how a private one is pulled.
+A job runs in the image of an execution environment, `RTE_IMAGE` unless its form or the runner's page names another. The image brings python, ansible-core and the collections; the runner itself is one small binary, without Node.js or Python. [An image per job](../job-image.html) describes how the image is chosen, how `RTE_IMAGES_ALLOWED` limits the images a runner takes, and how a private one is pulled.
 
 ---
 

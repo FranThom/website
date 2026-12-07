@@ -3,7 +3,7 @@ layout: default
 title: Instalador
 parent: Instalação
 nav_order: 1
-translated_from: b83825e1a173e98b511e23772388e4f7039d5af0
+translated_from: 06857211ce13f67ce37b02e1d3cd640118f97e38
 ---
 
 # O instalador
@@ -29,7 +29,7 @@ O instalador faz algumas perguntas num assistente em ecrã inteiro, mostra todas
 |---|---|
 | Controlador | A aplicação completa: a interface web, a sua base de dados e o seu próprio runner. Escolha esta opção numa primeira instalação |
 | Runner | Um runner que executa os playbooks de um AnsibleForms instalado noutro sítio, por exemplo noutra rede, numa DMZ ou noutro centro de dados. Comunica com o AnsibleForms através de um único WebSocket e não guarda credenciais da base de dados |
-| Builder | O [builder RTE](../rte/builder.html), que constrói as imagens RTE que um AnsibleForms noutro sítio define e as envia para o seu registo. Também comunica com o AnsibleForms através de um único WebSocket. Diretamente no servidor, o BuildKit corre ao seu lado como serviço de root |
+| Builder | O [builder RTE](../rte/builder.html), que constrói as imagens EE que um AnsibleForms noutro sítio define e as envia para o seu registo. Também comunica com o AnsibleForms através de um único WebSocket. Diretamente no servidor, o BuildKit corre ao seu lado como serviço de root |
 
 Os motores em que as instala:
 
@@ -166,7 +166,7 @@ Em Kubernetes, um Runner é o modo runner do chart de Helm, e é sempre de saíd
 
 ## Um Builder
 
-Um Builder é o [builder RTE](../rte/builder.html) para um AnsibleForms que corre noutro sítio, na versão 7.9.0 ou posterior: constrói as imagens RTE que esse AnsibleForms define e envia-as para o seu registo. Tal como um Runner, liga-se ao AnsibleForms através de um WebSocket e não guarda credenciais da base de dados; nada o alcança a partir de fora, por isso não tem porta no host. O assistente pergunta duas coisas próprias:
+Um Builder é o [builder RTE](../rte/builder.html) para um AnsibleForms que corre noutro sítio, na versão 7.9.0 ou posterior: constrói as imagens EE que esse AnsibleForms define e envia-as para o seu registo. Tal como um Runner, liga-se ao AnsibleForms através de um WebSocket e não guarda credenciais da base de dados; nada o alcança a partir de fora, por isso não tem porta no host. O assistente pergunta duas coisas próprias:
 
 | Passo | O que pergunta |
 |---|---|

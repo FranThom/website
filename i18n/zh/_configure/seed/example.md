@@ -3,7 +3,7 @@ layout: default
 title: 示例
 parent: 配置种子
 nav_order: 1
-translated_from: 67093429697d3bd562fa86bb9b87aa8ad9554be7
+translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
 ---
 
 # 示例
@@ -87,7 +87,7 @@ credentials:
 
 registries:                      # from 7.9.0
   items:
-    - name: ghcr                 # the name a runtime environment's registry gives
+    - name: ghcr                 # the name an execution environment's registry gives
       url: ghcr.io/myorg         # its host, with its port and path if any; https only
       credential: ghcr-login     # a credential of type registry; none for a public registry
       tls_verify: true           # false for a self-signed certificate
@@ -306,7 +306,7 @@ ssh:
 
 从 7.5.0 起，`databases` 部分声明表单查询的 [数据库](../databases.html)。每一项有一个 `name`、一个类型为数据库的 `credential` 和可选的 `description`；种子在凭据之后应用它，并拒绝其他类型的凭据。
 
-从 7.9.0 起，`registries` 部分声明运行时环境推送到的[镜像仓库](../registries.html)。每一项有一个 `name` 和一个 `url`，以及可选的 `description`、类型为 registry 的 `credential` 和 `tls_verify`（除非另行说明，否则开启）；种子在凭据之后应用它，并拒绝其他类型的凭据。
+从 7.9.0 起，`registries` 部分声明执行环境推送到的[镜像仓库](../registries.html)。每一项有一个 `name` 和一个 `url`，以及可选的 `description`、类型为 registry 的 `credential` 和 `tls_verify`（除非另行说明，否则开启）；种子在凭据之后应用它，并拒绝其他类型的凭据。
 
 从 7.9.0 起，仓库、凭据、密钥库、数据库和镜像仓库可用 `enabled: false` 关闭：保留，但不使用（参见[停用仓库](../repositories/adding.html#turning-a-repository-off)）。没有 `enabled` 的新对象为开启。
 

@@ -2,7 +2,7 @@
 layout: default
 title: Beveiligingsmaatregelen
 nav_order: 2
-translated_from: a28dbf3ca29fc59f1696f4ad800757b53fbad7aa
+translated_from: 17b01c4577531c2fff245901f9d1d96cdbd3e40e
 ---
 
 # Beveiligingsmaatregelen
@@ -30,7 +30,7 @@ De onderdelen en wat elk ervan bevat:
 |---|---|---|
 | Applicatie | De webinterface, de REST API, de planner | Geen eigen gegevens: alles staat in de database |
 | MySQL of MariaDB | De database van de applicatie | Gebruikers, groepen, inloggegevens (versleuteld), jobs met hun extravars en uitvoer, het auditlogboek |
-| AnsibleForms-runner | Voert elk playbook uit in een eigen container, van het image van een runtime-omgeving | De bestanden van de jobs die hij uitvoert, de geheimen van een job alleen zolang die job draait, en de toegang tot de socket of API van de container-engine |
+| AnsibleForms-runner | Voert elk playbook uit in een eigen container, van het image van een uitvoeringsomgeving | De bestanden van de jobs die hij uitvoert, de geheimen van een job alleen zolang die job draait, en de toegang tot de socket of API van de container-engine |
 | Persistente map | De configuratie, formulieren, playbooks en uploads | De bestanden die de formulieren en playbooks gebruiken |
 
 Zie [Hoe het werkt](../how-it-works.html) voor het volledige plaatje, en [De beveiligingsgrens](../rte/runner/#the-security-boundary) voor de runner.

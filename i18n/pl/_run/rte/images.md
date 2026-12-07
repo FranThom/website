@@ -1,12 +1,12 @@
 ---
 layout: default
 title: Co jest w środku
-parent: Środowiska uruchomieniowe
+parent: Środowiska wykonawcze
 nav_order: 1
-translated_from: e97e3358714823dd97ac7e547031469986014fe8
+translated_from: 6686272f7c16252d1a155a5af656b522f5c77a71
 ---
 
-# Co zawiera środowisko uruchomieniowe
+# Co zawiera środowisko wykonawcze
 {: .no_toc }
 
 Trzy publikowane obrazy, Twój własny i kontrakt, którym mówi runner
@@ -19,7 +19,7 @@ Trzy publikowane obrazy, Twój własny i kontrakt, którym mówi runner
 
 ## Obrazy RTE
 
-Środowisko uruchomieniowe to obraz, w którym działa zadanie: python, ansible-core oraz kolekcje i biblioteki, których używają playbooki. Trzy są publikowane w warstwach, z których każda jest zbudowana na poprzedniej, z tymi samymi tagami co kontroler (zobacz [Tagi obrazów](../installation/#image-tags)):
+Środowisko wykonawcze to obraz, w którym działa zadanie: python, ansible-core oraz kolekcje i biblioteki, których używają playbooki. Trzy są publikowane w warstwach, z których każda jest zbudowana na poprzedniej, z tymi samymi tagami co kontroler (zobacz [Tagi obrazów](../installation/#image-tags)):
 
 | Obraz | Co zawiera | Kiedy go używać |
 |---|---|---|

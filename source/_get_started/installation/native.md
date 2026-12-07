@@ -52,7 +52,7 @@ Then, into the installation folder, with every download checked against its publ
 
 * **AnsibleForms** : the release bundle `ansibleforms-<version>-linux-<arch>.tar.gz` from the app's GitHub release, the app built for Node.js. A version without a bundle says *Installing without containers needs AnsibleForms 7.3.0 or later.*
 * **Node.js** : the newest release of the major version the bundle names, from nodejs.org
-* **Python and Ansible** : uv, then with it the Python of the RTE images and a virtual environment with Ansible and the libraries of the full RTE image, then its Ansible collections (see [The RTE images](../rte/images.html)). This takes a few minutes
+* **Python and Ansible** : uv, then with it the Python of the EE images and a virtual environment with Ansible and the libraries of the full EE image, then its Ansible collections (see [The EE images](../rte/images.html)). This takes a few minutes
 * **The starting files** : the forms, playbooks and settings of the [docker-compose project](https://github.com/ansibleforms/docker)'s `data` folder, as a new Docker Compose install gets them. A Runner keeps only its Ansible configuration, ssh and git settings
 
 For a controller it then makes the `AnsibleForms` schema in MariaDB, and a database user named after the instance with all rights on that schema and none elsewhere, signing in from this server only.

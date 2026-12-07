@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Installation
 nav_order: 6
-translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
+translated_from: ce2e5a366666b32b258ed5077149245586731727
 ---
 
 # Kubernetes
@@ -136,11 +136,11 @@ Das Secret muss `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_USERNAME` 
 
 ---
 
-## 4. Das RTE-Image wählen
+## 4. Das EE-Image wählen
 
-AnsibleForms 7 führt selbst kein Playbook aus: das tut ein Runner (siehe [Wie ein Job läuft](../run/)). Das Chart betreibt einen als zweiten Container im Server-Pod (`containers.rte`) und registriert ihn als Standard-Runner `rte`, sodass Playbook-Formulare ohne jede Einrichtung funktionieren. Seit 7.3.0 verbindet sich die App mit ihm auf `127.0.0.1` und hält einen WebSocket offen (`RTE_MODE=inbound`, siehe [Modi](../rte/modes.html)): der Runner bekommt keine Datenbankeinstellungen und keinen Verschlüsselungsschlüssel. Der Konfigurations-Seed des Charts deklariert Anmeldedaten vom Typ AnsibleForms mit dem Token und dieser Adresse sowie den Runner, Modus inbound, der sich damit anmeldet. Dieser Runner ist der in Go geschriebene [AnsibleForms-Runner](../rte/runner/), der jeden Job in einem eigenen Pod ausführt, im Namespace des Release und aus dem Image einer Laufzeitumgebung, `containers.rte.image`; der Pod wird entfernt, sobald der Job endet. Die App sendet die Dateien des Jobs über den Socket, sodass jeder Job in einem sauberen Container startet und kein gemeinsames Volume braucht. Das Chart fügt den ServiceAccount, die Role und das RoleBinding hinzu, die der Runner braucht (siehe [Der Runner auf Kubernetes](../rte/runner/kubernetes.html#with-helm)), und nur der Container des Runners bekommt ihr Token, nie die App.
+AnsibleForms 7 führt selbst kein Playbook aus: das tut ein Runner (siehe [Wie ein Job läuft](../run/)). Das Chart betreibt einen als zweiten Container im Server-Pod (`containers.rte`) und registriert ihn als Standard-Runner `rte`, sodass Playbook-Formulare ohne jede Einrichtung funktionieren. Seit 7.3.0 verbindet sich die App mit ihm auf `127.0.0.1` und hält einen WebSocket offen (`RTE_MODE=inbound`, siehe [Modi](../rte/modes.html)): der Runner bekommt keine Datenbankeinstellungen und keinen Verschlüsselungsschlüssel. Der Konfigurations-Seed des Charts deklariert Anmeldedaten vom Typ AnsibleForms mit dem Token und dieser Adresse sowie den Runner, Modus inbound, der sich damit anmeldet. Dieser Runner ist der in Go geschriebene [AnsibleForms-Runner](../rte/runner/), der jeden Job in einem eigenen Pod ausführt, im Namespace des Release und aus dem Image einer Ausführungsumgebung, `containers.rte.image`; der Pod wird entfernt, sobald der Job endet. Die App sendet die Dateien des Jobs über den Socket, sodass jeder Job in einem sauberen Container startet und kein gemeinsames Volume braucht. Das Chart fügt den ServiceAccount, die Role und das RoleBinding hinzu, die der Runner braucht (siehe [Der Runner auf Kubernetes](../rte/runner/kubernetes.html#with-helm)), und nur der Container des Runners bekommt ihr Token, nie die App.
 
-Das Standard-Image, `ghcr.io/ansibleforms/ansibleforms-rte-full`, enthält ansible mit seinen Collections und die Python-Bibliotheken, die das 6.5-Image hatte. Für mehr oder weniger bauen Sie ein eigenes auf einer der drei RTE-Schichten (`ansibleforms-rte-base`, `-rte-core` oder `-rte-full`, siehe [Die RTE-Images](../rte/images.html)) und lassen das Chart darauf zeigen:
+Das Standard-Image, `ghcr.io/ansibleforms/ansibleforms-rte-full`, enthält ansible mit seinen Collections und die Python-Bibliotheken, die das 6.5-Image hatte. Für mehr oder weniger bauen Sie ein eigenes auf einer der drei RTE-Schichten (`ansibleforms-rte-base`, `-rte-core` oder `-rte-full`, siehe [Die EE-Images](../rte/images.html)) und lassen das Chart darauf zeigen:
 
 ```yaml
 containers:
@@ -313,13 +313,13 @@ helm install runner1 ansibleforms/ansibleforms \
 
 Ohne Beitritts-Token bittet der Runner um Beitritt und wartet, bis ein Admin ihn unter **Verbindungen > Runner** freigibt. Nach der Freigabe meldet er sich mit seinem eigenen `RTE_TOKEN` an, das im Secret `<release>-keys` aufbewahrt wird: behalten Sie dieses Secret zusammen mit dem Release. Der [Installer](installer.html#kubernetes) installiert diesen Runner-Modus ebenfalls, wenn Sie die Rolle Runner und Kubernetes wählen.
 
-**Ein Pod pro Job.** Standardmäßig führt der Pod den AnsibleForms-Runner aus (`containers.rte.podPerJob.image`), wie es der Server-Pod tut: jeder Job läuft in einem eigenen Pod aus `containers.rte.image`, und der eigene Pod des Runners behält nur seinen Spool und seinen Cache der Dateien der Jobs. Die Jobs binden kein Volume ein, es sei denn, `containers.rte.podPerJob.mounts` führt eines auf, und werden von `containers.rte.podPerJob` platziert, nicht von `containers.server` (siehe [Die Pods der Jobs platzieren](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` führt stattdessen den Node-Runner aus, jeden Job in seinem Pod. Wer vom Node-Runner kommt, behandelt die Dateien seiner Playbooks wie beim [Runner des Server-Pods](#4-choose-the-rte-image). Siehe [Der Runner auf Kubernetes](../rte/runner/kubernetes.html#with-helm) für die Role und den Rest.
+**Ein Pod pro Job.** Standardmäßig führt der Pod den AnsibleForms-Runner aus (`containers.rte.podPerJob.image`), wie es der Server-Pod tut: jeder Job läuft in einem eigenen Pod aus `containers.rte.image`, und der eigene Pod des Runners behält nur seinen Spool und seinen Cache der Dateien der Jobs. Die Jobs binden kein Volume ein, es sei denn, `containers.rte.podPerJob.mounts` führt eines auf, und werden von `containers.rte.podPerJob` platziert, nicht von `containers.server` (siehe [Die Pods der Jobs platzieren](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` führt stattdessen den Node-Runner aus, jeden Job in seinem Pod. Wer vom Node-Runner kommt, behandelt die Dateien seiner Playbooks wie beim [Runner des Server-Pods](#4-choose-the-ee-image). Siehe [Der Runner auf Kubernetes](../rte/runner/kubernetes.html#with-helm) für die Role und den Rest.
 
 ---
 
 ## Ein Builder auf Kubernetes
 
-Mit `builder.enabled` installiert das Chart nur den [RTE-Builder](../rte/builder.html), der die RTE-Images baut, die ein anderswo installiertes AnsibleForms ab 7.9.0 definiert, und sie in ihre Registry pusht. Er verbindet sich mit der App wie ein Runner und hält einen WebSocket offen, daher braucht er keine Datenbank, keinen Verschlüsselungsschlüssel und keinen eingehenden Port, nur seinen Weg hinaus zur App und zu den Registries. Sein Pod braucht einen Namespace auf der Pod-Security-Stufe **privileged** (siehe [Pod Security](#pod-security) unten):
+Mit `builder.enabled` installiert das Chart nur den [RTE-Builder](../rte/builder.html), der die EE-Images baut, die ein anderswo installiertes AnsibleForms ab 7.9.0 definiert, und sie in ihre Registry pusht. Er verbindet sich mit der App wie ein Runner und hält einen WebSocket offen, daher braucht er keine Datenbank, keinen Verschlüsselungsschlüssel und keinen eingehenden Port, nur seinen Weg hinaus zur App und zu den Registries. Sein Pod braucht einen Namespace auf der Pod-Security-Stufe **privileged** (siehe [Pod Security](#pod-security) unten):
 
 ```bash
 kubectl create namespace builders
@@ -393,6 +393,6 @@ Das [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/ansibl
 * **Ihre eigene Datenbank** : setzen Sie `mysql.enabled: false` und lassen Sie AnsibleForms auf einen bestehenden MySQL-Server zeigen
 * **Formulare aus ConfigMaps** : die Basiskonfiguration und die Formulardateien über ConfigMaps bereitstellen
 * **HTTPS hinter einem Ingress**, Ressourcen, Node-Platzierung und private Registries
-* **Der Runner neben der App** : sein Token, eine eigene Laufzeitumgebung oder gar keine
+* **Der Runner neben der App** : sein Token, eine eigene Ausführungsumgebung oder gar keine
 
 Um auf ein neueres Release zu wechseln, siehe [Aktualisieren auf Kubernetes](../upgrading/kubernetes.html).

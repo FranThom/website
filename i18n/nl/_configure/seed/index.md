@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
+translated_from: 9cc290f67e3265e4dbe8263791e5405d130120b7
 ---
 
 # Configuratie-seed
@@ -32,7 +32,7 @@ Stel `CONFIG_SEED_PATH` in op een YAML-bestand, en AnsibleForms past het bij het
 | `runners`          | Waar jobs draaien: AnsibleForms, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins |
 | `secret_stores`    | Secret stores (HashiCorp Vault, ...)                                              |
 | `credentials`      | Referenties                                                                       |
-| `registries`       | De containerregistries van de runtime-omgevingen, vanaf 7.9.0                     |
+| `registries`       | De containerregistries van de uitvoeringsomgevingen, vanaf 7.9.0                     |
 | `databases`        | De databases die formulieren bevragen, elk met zijn referentie, vanaf 7.5.0        |
 | `sso`              | SSO-providers: Entra ID en OIDC (`oauth2` vóór 7.8.0)                             |
 | `repositories`     | Git-repositories, en wat de app uit elk ervan leest                               |

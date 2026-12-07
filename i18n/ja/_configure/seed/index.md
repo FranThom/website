@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
+translated_from: 9cc290f67e3265e4dbe8263791e5405d130120b7
 ---
 
 # 構成シード
@@ -32,7 +32,7 @@ git から構築する管理者向けです。管理オブジェクトをファ�
 | `runners`          | ジョブの実行場所：AnsibleForms、AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins  |
 | `secret_stores`    | シークレットストア（HashiCorp Vault など）                                          |
 | `credentials`      | 認証情報                                                                          |
-| `registries`       | ランタイム環境のコンテナーレジストリ（7.9.0 から）                                    |
+| `registries`       | 実行環境のコンテナーレジストリ（7.9.0 から）                                    |
 | `databases`        | フォームが照会するデータベースとその認証情報（7.5.0 から）                           |
 | `sso`              | SSO プロバイダー：Entra ID と OIDC（7.8.0 より前は `oauth2`）                       |
 | `repositories`     | Git リポジトリと、アプリがそれぞれから読み込むもの                                   |

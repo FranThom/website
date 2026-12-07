@@ -3,13 +3,13 @@ layout: default
 title: Hoe een job draait
 nav_order: 1
 permalink: /run/
-translated_from: 003c147557e6e91d15e4598052ecfc9a0fdffc20
+translated_from: 3a457635b2564b97f6c78186139dcc5a43fe303a
 ---
 
 # Hoe een job draait
 {: .no_toc }
 
-Van een gestart formulier tot een container van een runtime-omgeving
+Van een gestart formulier tot een container van een uitvoeringsomgeving
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -27,9 +27,9 @@ Een gestart formulier wordt een job, en de job zet drie stappen van de controlle
 
 1. **De controller** : hij controleert het formulier, slaat de job op en geeft hem aan een runner, die het formulier noemt of de standaard van zijn type
 2. **De runner** : de eigen runner van AnsibleForms voor playbooks en workflows, of AWX, AAP, Ascender, Jenkins, Rundeck of Semaphore
-3. **De container** : de runner van AnsibleForms start voor de job een container met het image van een runtime-omgeving, verwijderd aan het einde
+3. **De container** : de runner van AnsibleForms start voor de job een container met het image van een uitvoeringsomgeving, verwijderd aan het einde
 
-De controller draait zelf geen playbook. De Node-runner, verouderd, draait in plaats daarvan elk playbook in zijn eigen container, waarvan het image dan de runtime-omgeving is, en een runner van een ander product draait zijn templates en jobs zoals dat product dat doet.
+De controller draait zelf geen playbook. De Node-runner, verouderd, draait in plaats daarvan elk playbook in zijn eigen container, waarvan het image dan de uitvoeringsomgeving is, en een runner van een ander product draait zijn templates en jobs zoals dat product dat doet.
 
 ---
 
@@ -99,7 +99,7 @@ Een playbookjob op de AnsibleForms-runner, de Runner in Go, doorloopt deze stapp
 <text class="afg-s" x="472" y="389" text-anchor="middle">weg als hij klaar is</text>
 <rect class="afg-box" x="600" y="236" width="152" height="60" rx="10"/>
 <text class="afg-t" x="676" y="261" text-anchor="middle">Registry</text>
-<text class="afg-s" x="676" y="279" text-anchor="middle">runtime-omgevingen</text>
+<text class="afg-s" x="676" y="279" text-anchor="middle">uitvoeringsomgevingen</text>
 <rect class="afg-box" x="600" y="326" width="152" height="60" rx="10"/>
 <text class="afg-t" x="676" y="351" text-anchor="middle">Beheerde hosts</text>
 <text class="afg-s" x="676" y="369" text-anchor="middle">ssh, WinRM, APIs</text>
@@ -132,7 +132,7 @@ Een playbookjob op de AnsibleForms-runner, de Runner in Go, doorloopt deze stapp
 1. **Start** : de browser start een formulier, en de controller controleert het met zijn waarden en slaat de job op
 2. **Keuze en zegel** : de controller neemt de runner die het formulier noemt, anders de standaard van zijn type, en verzegelt de geheimen van de job voor hem
 3. **Overdracht** : de controllernode die de socket van de runner houdt, stuurt hem de job, met zijn bestanden en zijn verzegelde geheimen
-4. **Pull** : de image van de job, een runtime-omgeving, wordt uit zijn registry gehaald met de login van die registry
+4. **Pull** : de image van de job, een uitvoeringsomgeving, wordt uit zijn registry gehaald met de login van die registry
 5. **Container** : de runner start een nieuwe container van die image, een pod op Kubernetes, en schrijft de job op zijn stdin
 6. **Uitvoering** : in die container voert ansible-core het playbook uit, dat de beheerde hosts bereikt via ssh, WinRM of hun API's
 7. **Uitvoer** : de runner leest de regels van de job uit de logs van de container, houdt ze in zijn spool en stuurt ze over de socket; de controller slaat elke regel één keer op en bevestigt hem
@@ -150,4 +150,4 @@ Elke groep van deze sectie behandelt een van die delen:
 |---|---|
 | [Runners](../runners.html) | De typen runners, er een toevoegen en er een goedkeuren die vraagt om lid te worden, en de instellingen van een runner |
 | [AnsibleForms-runner](../rte/runner/) | De eigen runner van AnsibleForms: zijn modi en instellingen, op Docker, Podman of Kubernetes, en meerdere ervan |
-| [Runtime-omgevingen](../runtime-environments.html) | Wat het image van een job bevat, er een definiëren in de Designer, de builder, de registries |
+| [Uitvoeringsomgevingen](../runtime-environments.html) | Wat het image van een job bevat, er een definiëren in de Designer, de builder, de registries |

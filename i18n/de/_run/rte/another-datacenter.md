@@ -3,7 +3,7 @@ layout: default
 title: Anderes Rechenzentrum
 parent: AnsibleForms-Runner
 nav_order: 6
-translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
+translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
 ---
 
 # Ein Runner in einem anderen Rechenzentrum
@@ -38,7 +38,7 @@ Der Controller, sein Worker und seine Datenbank bleiben, wo sie sind, in Rechenz
 |---|---|---|
 | Rechenzentrum 1 | Die Controller-Knoten, der Worker, die Datenbank (wie bisher) | Nichts Neues: Es nimmt den Socket des Runners unter seiner üblichen HTTPS-Adresse an |
 | Rechenzentrum 2, der Runner-Host | Docker oder Podman und der Container des Runners | Den Controller unter `CONTROLLER_URL` über HTTPS und den Socket der Engine auf diesem Host |
-| Rechenzentrum 2, der Container eines Jobs | Einer pro Job, aus dem Image einer [Laufzeitumgebung](../runtime-environments.html), an seinem Ende entfernt | Die verwalteten Hosts von Rechenzentrum 2 |
+| Rechenzentrum 2, der Container eines Jobs | Einer pro Job, aus dem Image einer [Ausführungsumgebung](../runtime-environments.html), an seinem Ende entfernt | Die verwalteten Hosts von Rechenzentrum 2 |
 
 Der Runner hält keine Datenbank-Anmeldedaten und kein `ENCRYPTION_SECRET`, nur ein eigenes Token. Nichts verbindet sich mit ihm, daher braucht er keinen offenen Port, keinen DNS-Namen und kein Zertifikat. Der Controller sendet die Playbooks, die Inventare und die Anmeldedaten des Jobs versiegelt mit jedem Job (`RTE_FILES=transfer`, der Standard), sodass der Host keine Kopie davon und keine gemeinsame Festplatte braucht.
 
@@ -76,13 +76,13 @@ Der Runner startet über den Socket der Engine einen Container für jeden Job, d
 
 | Bedarf | Warum |
 |---|---|
-| Linux auf **x86_64** (amd64) oder **aarch64** (arm64) | Das Image des Runners und die RTE-Images werden für beide veröffentlicht |
+| Linux auf **x86_64** (amd64) oder **aarch64** (arm64) | Das Image des Runners und die EE-Images werden für beide veröffentlicht |
 | 2 CPUs und 4 GB Speicher oder mehr | Bis zu [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) Jobs (10) laufen gleichzeitig, jeder ein Container mit seinen Forks: Dimensionieren Sie ihn dafür |
 | 20 GB freier Festplattenplatz | Das Image `-rte-full` ist etwa 3,3 GB groß, dazu ein neues während Updates, die Jobdateien, die der Controller sendet, und die Container der Jobs |
 | Docker oder Podman mit seinem Socket | Der Runner startet darüber die Container der Jobs |
 | Die Uhrzeit per NTP gestellt | Die Zeiten der Jobs werden mit denen des Controllers verglichen |
 
-Python und Ansible braucht der Host nicht: Sie sind im Image der Laufzeitumgebung, und der Runner ist eine einzige Go-Binärdatei.
+Python und Ansible braucht der Host nicht: Sie sind im Image der Ausführungsumgebung, und der Runner ist eine einzige Go-Binärdatei.
 
 **Docker**, auf Ubuntu oder Debian (andere Distributionen: [docs.docker.com/engine/install](https://docs.docker.com/engine/install/)):
 
@@ -167,19 +167,19 @@ sudo chmod 700 /opt/af-rte/data/ssh && sudo chmod 600 /opt/af-rte/data/ssh/id_* 
 
 ## 4. Die Images
 
-Der Host braucht zwei Images: das des Runners selbst und die Laufzeitumgebung, in der seine Jobs laufen.
+Der Host braucht zwei Images: das des Runners selbst und die Ausführungsumgebung, in der seine Jobs laufen.
 
 | Image | Was es ist |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` | Der Runner: eine Go-Binärdatei auf Alpine, ohne Python oder Ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Eine Laufzeitumgebung: Python, ansible-core und die Collections, die die Playbooks verwenden (siehe [Was darin steckt](images.html)) |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | Eine Ausführungsumgebung: Python, ansible-core und die Collections, die die Playbooks verwenden (siehe [Was darin steckt](images.html)) |
 
 Vor jedem Job lässt der Runner die Engine das Image des Jobs ziehen, nur wenn es dem Host fehlt: Ein Image, das schon auf dem Host liegt, wird so verwendet, wie es ist. Das Image eines Jobs ist das, welches sein Formular nennt, sonst das **Standard-Image** seiner Runner-Seite, sonst `RTE_IMAGE` des Runners (Schritt 5).
 
 ### Option A: die veröffentlichten Images
 {: .no_toc }
 
-Beide liegen in der GitHub Container Registry, öffentlich, ohne Anmeldung. Nehmen Sie dieselbe Laufzeitumgebung wie in Rechenzentrum 1. `:7` folgt dem neuesten Release 7, wie `:7` des Controllers:
+Beide liegen in der GitHub Container Registry, öffentlich, ohne Anmeldung. Nehmen Sie dieselbe Ausführungsumgebung wie in Rechenzentrum 1. `:7` folgt dem neuesten Release 7, wie `:7` des Controllers:
 
 ```bash
 docker pull ghcr.io/ansibleforms/ansibleforms-rte-runner:7
@@ -200,14 +200,14 @@ docker load < af-runner-7.tar.gz
 
 Laden Sie auch jedes Image, das die Formulare von Rechenzentrum 2 nennen: `rte-core` eines Formulars ist `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, und ein Job, dessen Image dem Host fehlt, schlägt fehl, wenn die Engine es nicht ziehen kann. Oder pushen Sie die Images einmal in Ihre eigene Registry mit `docker tag` und `docker push` und verwenden Sie diese Namen in den nächsten Schritten.
 
-### Option B: eine eigene Laufzeitumgebung
+### Option B: eine eigene Ausführungsumgebung
 {: .no_toc }
 
-Wenn die Playbooks von Rechenzentrum 2 Collections oder Python-Bibliotheken brauchen, die den veröffentlichten Images fehlen (zum Beispiel die VMware-Collections für das vCenter dieses Rechenzentrums), bauen Sie eine Laufzeitumgebung und pushen Sie sie in eine Registry, die dieser Host erreicht. Es gibt zwei Wege:
+Wenn die Playbooks von Rechenzentrum 2 Collections oder Python-Bibliotheken brauchen, die den veröffentlichten Images fehlen (zum Beispiel die VMware-Collections für das vCenter dieses Rechenzentrums), bauen Sie eine Ausführungsumgebung und pushen Sie sie in eine Registry, die dieser Host erreicht. Es gibt zwei Wege:
 
 | Weg | Wie | Wie ein Job sie erhält |
 |---|---|---|
-| Im Designer | Beschreiben Sie sie unter **Laufzeitumgebungen**; ein [Builder](builder.html) baut sie und pusht sie in eine [Registry](../registries.html) | Ein Formular nennt sie mit `executionEnvironment`, oder das **Standard-Image** der Runner-Seite tut es. Der Runner zieht sie mit der Anmeldung der Registry, versiegelt mit dem Job gesendet |
+| Im Designer | Beschreiben Sie sie unter **Ausführungsumgebungen**; ein [Builder](builder.html) baut sie und pusht sie in eine [Registry](../registries.html) | Ein Formular nennt sie mit `executionEnvironment`, oder das **Standard-Image** der Runner-Seite tut es. Der Runner zieht sie mit der Anmeldung der Registry, versiegelt mit dem Job gesendet |
 | Ein Dockerfile | Bauen Sie auf `ansibleforms-rte-core:7` auf, wie unten, und pushen Sie es in Ihre eigene Registry | Sein Name als `RTE_IMAGE` (Schritt 5), für jeden Job dieses Runners, dessen Formular kein Image nennt |
 
 Ein Dockerfile mit den Collections und Python-Bibliotheken dieses Rechenzentrums:
@@ -412,11 +412,11 @@ Der Controller sendet den Playbook-Ordner und das Inventar mit dem Job, und der 
 
 ## 11. Die Formulare dorthin senden
 
-Ein Formular läuft auf dem Runner, den es nennt, fügen Sie also jedem Formular für Rechenzentrum 2 dieselbe Zeile hinzu, und seine Laufzeitumgebung, falls es eine braucht:
+Ein Formular läuft auf dem Runner, den es nennt, fügen Sie also jedem Formular für Rechenzentrum 2 dieselbe Zeile hinzu, und seine Ausführungsumgebung, falls es eine braucht:
 
 ```yaml
 runner: rte-dc2
-executionEnvironment: rte-vmware     # optional: a runtime environment of the Designer (step 4, option B)
+executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
 Den Standard-Runner und die anderen Runner-Typen finden Sie unter [Runner](../runners.html).
@@ -466,7 +466,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-Ein laufender Job läuft in der Zwischenzeit in seinem Container weiter: Der neue Container des Runners, mit demselben Hostnamen, findet ihn und folgt ihm wieder (`job <n>'s container is still there: following it again`). Offline laden Sie die neuen Images mit `docker load` (Schritt 4) vor `docker compose up -d`. Bauen Sie auch eine eigene Laufzeitumgebung bei jedem Release neu: **Neu bauen** im Designer, oder erneut `docker build` und `docker push`.
+Ein laufender Job läuft in der Zwischenzeit in seinem Container weiter: Der neue Container des Runners, mit demselben Hostnamen, findet ihn und folgt ihm wieder (`job <n>'s container is still there: following it again`). Offline laden Sie die neuen Images mit `docker load` (Schritt 4) vor `docker compose up -d`. Bauen Sie auch eine eigene Ausführungsumgebung bei jedem Release neu: **Neu bauen** im Designer, oder erneut `docker build` und `docker push`.
 
 ---
 

@@ -2,7 +2,7 @@
 layout: default
 title: 前提条件
 nav_order: 5
-translated_from: c66dba8b676679047919ab409488e1152531d58f
+translated_from: b3c526d4532d92b5d6408b3abce5814c9cdf12af
 ---
 
 # 前提条件
@@ -29,7 +29,7 @@ AnsibleForms は、コンテナーとして、サーバー自体の systemd サ�
 | [Kubernetes](installation/kubernetes.html) | クラスター、Helm 3、StorageClass（または事前に作成した PersistentVolume） |
 | [ソースから](installation/from-source.html) | Node.js 26（最低でも 24）と npm、Git、そしてプレイブックを実行する Node ランナーのプロセス用の Ansible |
 
-アプリのイメージ `ghcr.io/ansibleforms/ansibleforms` には、Node.js とサーバーが呼び出すツール（git、ssh、mariadb クライアント、ytt）が含まれていますが、Python と Ansible は含まれていません。プレイブックはランナー、つまり [AnsibleForms ランナー](rte/runner/) （ `ghcr.io/ansibleforms/ansibleforms-rte-runner` ）で実行されます。ランナーはジョブごとに [ランタイム環境](runtime-environments.html) のイメージからコンテナーを起動します。イメージは `ghcr.io/ansibleforms/ansibleforms-rte-full` 、または `ansibleforms-rte-core` をベースに自分でビルドしたものです。コンテナーを起動するには Docker または Podman のソケット、または Kubernetes API が必要です。ネイティブインストールとソースからのインストールでは、代わりに非推奨の [Node ランナー](rte/run.html) がプレイブックを自分で実行します。AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins のテンプレートを起動するだけのフォームには AnsibleForms ランナーは不要です。
+アプリのイメージ `ghcr.io/ansibleforms/ansibleforms` には、Node.js とサーバーが呼び出すツール（git、ssh、mariadb クライアント、ytt）が含まれていますが、Python と Ansible は含まれていません。プレイブックはランナー、つまり [AnsibleForms ランナー](rte/runner/) （ `ghcr.io/ansibleforms/ansibleforms-rte-runner` ）で実行されます。ランナーはジョブごとに [実行環境](runtime-environments.html) のイメージからコンテナーを起動します。イメージは `ghcr.io/ansibleforms/ansibleforms-rte-full` 、または `ansibleforms-rte-core` をベースに自分でビルドしたものです。コンテナーを起動するには Docker または Podman のソケット、または Kubernetes API が必要です。ネイティブインストールとソースからのインストールでは、代わりに非推奨の [Node ランナー](rte/run.html) がプレイブックを自分で実行します。AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins のテンプレートを起動するだけのフォームには AnsibleForms ランナーは不要です。
 
 ---
 

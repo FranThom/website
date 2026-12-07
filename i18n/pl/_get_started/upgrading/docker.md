@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: Aktualizacja
 nav_order: 1
-translated_from: 8b36352de48819df551d625176ba70f378e170a6
+translated_from: db153b891c61fb6cf5798319ee42aa5724c30274
 ---
 
 # Docker
@@ -47,7 +47,7 @@ Przy użyciu seeda plik środowiska aplikacji również zawiera `RTE_TOKEN`, ten
 
 ## 1. Pobierz nowe obrazy
 
-Pobierz najnowsze obrazy dla używanego tagu: AnsibleForms, Runner i środowisko uruchomieniowe, w którym działają jego zadania (`RTE_IMAGE`). Runner pobiera ten ostatni tylko wtedy, gdy host go nie ma, więc pobierz go tutaj ponownie:
+Pobierz najnowsze obrazy dla używanego tagu: AnsibleForms, Runner i środowisko wykonawcze, w którym działają jego zadania (`RTE_IMAGE`). Runner pobiera ten ostatni tylko wtedy, gdy host go nie ma, więc pobierz go tutaj ponownie:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

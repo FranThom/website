@@ -3,7 +3,7 @@ layout: default
 title: Nativa
 parent: Instalación
 nav_order: 2
-translated_from: 7ff4bce27b0acab6e65225f2b6d85e26ff06106e
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # Instalación nativa

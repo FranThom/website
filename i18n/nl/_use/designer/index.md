@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /designer/
-translated_from: 2afc79947b8f048419489d12a4fdcdc73ea3eea8
+translated_from: 40ab619838ce4a2134530470e2a0bbf49e81d8eb
 ---
 
 # Ontwerper
@@ -38,7 +38,7 @@ Elke sectie bewerkt één soort bestand, lokaal bewaard of in een [repository](.
 | **Playbooks** | De playbooks die formulieren en workflows uitvoeren: die van de eerste playbookrepository, daarna elke andere in een map met haar naam |
 | **Inventarissen** | De inventarissen: `inventory.yaml`, `group_vars` en `host_vars` |
 | **Workflows** | De [workflow](../workflows/)bestanden |
-| **Runtime-omgevingen** | De [runtime-omgevingen](../rte/designer.html#build-it-in-the-designer) die een builder bouwt, vanaf 7.9.0 |
+| **Uitvoeringsomgevingen** | De [uitvoeringsomgevingen](../rte/designer.html#build-it-in-the-designer) die een builder bouwt, vanaf 7.9.0 |
 
 Elke sectie toont haar bestanden in een bestandsverkenner naast haar editor en opent het eerste; een sectie die nog geen bestanden heeft, zegt dat.
 
@@ -55,7 +55,7 @@ Vanaf 7.9.0 werkt de bestandsverkenner van elke sectie op dezelfde manier, met d
 | **Zoeken** | Het vergrootglas opent een vak dat de bestanden op naam filtert |
 | **Nieuwe map**, **Nieuw bestand** | Een map of een bestand op het pad dat je typt. In Formulieren, Categorieën, Constanten, Playbooks, Variabelenbestanden en Workflows |
 
-Het bestand waarop je klikt, opent in de editor, en een bestand wordt verwijderd met de rode **×** op zijn rij, na een vraag met zijn naam. Een map blijft bestaan zodra er een bestand in is opgeslagen. Inventarissen toont elke inventaris met zijn bestanden in `group_vars` en `host_vars`, en Runtime-omgevingen elke definitie, met **Nieuwe runtime-omgeving** in de kop.
+Het bestand waarop je klikt, opent in de editor, en een bestand wordt verwijderd met de rode **×** op zijn rij, na een vraag met zijn naam. Een map blijft bestaan zodra er een bestand in is opgeslagen. Inventarissen toont elke inventaris met zijn bestanden in `group_vars` en `host_vars`, en Uitvoeringsomgevingen elke definitie, met **Nieuwe uitvoeringsomgeving** in de kop.
 
 Het zoekvak op de titelregel vindt een tekst in de YAML die open is: het markeert elke plek waar die voorkomt. Het werkt op het tabblad **YAML**, zodra de vergrendeling van de ontwerper van jou is.
 
@@ -93,9 +93,9 @@ Een knop die een sectie heeft, wordt altijd getoond, en grijs zolang hij niets k
 
 | Knop | Wat hij doet |
 |---|---|
-| **Nieuw bestand** | Eerst op elke werkbalk: een nieuw formulierbestand, een nieuw bestand met categorieën of constanten, een playbook, een variabelenbestand. In Inventarissen is het **Nieuwe inventaris**, in Workflows **Nieuwe workflow**, in Runtime-omgevingen **Nieuwe runtime-omgeving** |
+| **Nieuw bestand** | Eerst op elke werkbalk: een nieuw formulierbestand, een nieuw bestand met categorieën of constanten, een playbook, een variabelenbestand. In Inventarissen is het **Nieuwe inventaris**, in Workflows **Nieuwe workflow**, in Uitvoeringsomgevingen **Nieuwe uitvoeringsomgeving** |
 | **Importeren** | Haalt inhoud binnen uit een bestand van je computer, zie [Importeren](#import) |
-| **Valideren** | Controleert wat open is. In Formulieren, Categorieën en Constanten de hele configuratie, zoals voorheen; in elk YAML-bestand (playbooks, variabelenbestanden, inventarissen, workflows, runtime-omgevingen) zijn YAML: `The YAML is valid.`, of waarom niet |
+| **Valideren** | Controleert wat open is. In Formulieren, Categorieën en Constanten de hele configuratie, zoals voorheen; in elk YAML-bestand (playbooks, variabelenbestanden, inventarissen, workflows, uitvoeringsomgevingen) zijn YAML: `The YAML is valid.`, of waarom niet |
 | **Opslaan** | Schrijft de wijzigingen weg; **Opslaan (lokaal)** in een sectie met een repository |
 | **Push** | Commit en pusht de repository, oranje zolang opgeslagen wijzigingen erop wachten. Inhoud die nog in geen repository staat, vraagt waar ze heen moet, zie [Lokale inhoud pushen](../repositories/designer.html#pushing-local-content) |
 | **Herstellen** | Zet een eerdere versie terug, zie [Eerdere versie terugzetten](#restore-an-earlier-version) |
@@ -103,7 +103,7 @@ Een knop die een sectie heeft, wordt altijd getoond, en grijs zolang hij niets k
 | **Opnieuw laden** | Eén in elke sectie. Formulieren, Categorieën en Constanten pullen eerst hun repositories als die er zijn (**Laden (repository)**), anders worden ze opnieuw gelezen; de andere secties lezen hun bestanden opnieuw |
 | **Terugzetten** | Terug naar het bestand zoals het het laatst is opgeslagen |
 
-Het tabblad YAML voegt in elke sectie de knoppen van de teksteditor toe, ook in Runtime-omgevingen: ongedaan maken, opnieuw, knippen, kopiëren, plakken, opmaken, zoeken en vervangen, de wijzigingen sinds de laatste opslag, en **YAML downloaden**.
+Het tabblad YAML voegt in elke sectie de knoppen van de teksteditor toe, ook in Uitvoeringsomgevingen: ongedaan maken, opnieuw, knippen, kopiëren, plakken, opmaken, zoeken en vervangen, de wijzigingen sinds de laatste opslag, en **YAML downloaden**.
 
 ---
 
@@ -114,7 +114,7 @@ Vanaf 7.9.0 heeft elke sectie een **Importeren**, grijs zolang de sectie niet ka
 | Sectie | Wat ze importeert |
 |---|---|
 | **Formulieren** | De formulieren van een YAML-bestand, aangevinkt in een lijst, in het gekozen formulierenbestand; een naam die al bezet is, wordt onder een nieuwe geïmporteerd |
-| **Categorieën**, **Constanten**, **Runtime-omgevingen** | De items van een YAML-bestand, aangevinkt in een lijst. De categorieën en constanten gaan in het geopende bestand, een runtime-omgeving wordt als nieuwe opgeslagen; een naam die er al is, krijgt de markering **bestaat al** en wordt overgeslagen |
+| **Categorieën**, **Constanten**, **Uitvoeringsomgevingen** | De items van een YAML-bestand, aangevinkt in een lijst. De categorieën en constanten gaan in het geopende bestand, een uitvoeringsomgeving wordt als nieuwe opgeslagen; een naam die er al is, krijgt de markering **bestaat al** en wordt overgeslagen |
 | **Playbooks**, **Variabelenbestanden**, **Workflows** | Eén bestand van je computer als nieuw bestand, op het pad dat je opgeeft, gecontroleerd terwijl je typt. Een variabelenbestand of een workflowbestand moet YAML zijn |
 | **Inventarissen** | Een YAML- of INI-bestand als nieuwe [lokale inventaris](#local-inventories): zijn `inventory.yaml` of `inventory.ini`, onder de naam die je opgeeft, gecontroleerd zoals **Nieuwe inventaris** het controleert |
 
@@ -127,10 +127,10 @@ Vanaf 7.9.0 kan elke sectie in één dialoogvenster een eerdere versie terugzett
 | Sectie | De getoonde versies |
 |---|---|
 | **Playbooks**, **Variabelenbestanden**, **Inventarissen**, **Workflows** | Een bestand in een repository: zijn git-geschiedenis, de laatste 30 commits, met hernoemingen gevolgd. Een lokaal bestand: een snapshot van elke opslag, de tekst die de opslag verving, de laatste 10 per bestand |
-| **Runtime-omgevingen** | De git-geschiedenis van het bestand met de definitie, elke versie met het item van die definitie |
+| **Uitvoeringsomgevingen** | De git-geschiedenis van het bestand met de definitie, elke versie met het item van die definitie |
 | **Formulieren**, **Categorieën**, **Constanten** | De configuratiebackups, zoals voorheen (alleen zonder formulierenrepository, of met de configuratie in de database) |
 
-**Eerdere versie terugzetten** toont de versies, nieuwste eerst. Een gekozen versie toont hoe ze verschilt van de open tekst, onder **Wat Terugzetten wijzigt**; **Terugzetten** zet haar in de editor, niet opgeslagen, dus **Opslaan** bewaart haar en **Terugzetten** (naar de opgeslagen staat) laat haar vallen. Een versie van het bestand van een runtime-omgeving zonder haar item toont het hele bestand, en kan niet worden teruggezet. De lokale snapshots staan in een verborgen map van [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
+**Eerdere versie terugzetten** toont de versies, nieuwste eerst. Een gekozen versie toont hoe ze verschilt van de open tekst, onder **Wat Terugzetten wijzigt**; **Terugzetten** zet haar in de editor, niet opgeslagen, dus **Opslaan** bewaart haar en **Terugzetten** (naar de opgeslagen staat) laat haar vallen. Een versie van het bestand van een uitvoeringsomgeving zonder haar item toont het hele bestand, en kan niet worden teruggezet. De lokale snapshots staan in een verborgen map van [`FORMS_BACKUP_PATH`](../customization/paths.html#env_FORMS_BACKUP_PATH).
 
 ---
 

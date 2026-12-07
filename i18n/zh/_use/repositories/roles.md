@@ -5,7 +5,7 @@ parent: Git 仓库
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: b6a5c3fe7f0d92a2a145b917f721929c9c38f34c
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # 角色
@@ -151,8 +151,8 @@ controller_roles:
 | `designAllWorkflows` | 在设计器中查看和编辑所有工作流。没有它则只有用户的表单使用的，以及尚无表单使用的（从 7.5.0 起） | 开 |
 | `allowInventoryDesign` | 在设计器中编辑清单：保存、创建、删除和推送。没有它则为只读 | 开 |
 | `allowVarsFileDesign` | 在设计器中编辑变量文件：保存、创建、删除和推送。没有它则为只读 | 开 |
-| `allowRteDesign` | 在设计器中编辑 [运行时环境](../rte/designer.html)。没有它则为只读（从 7.8.0 起） | 开 |
-| `allowRteBuild` | 在 [构建器](../rte/builder.html) 上构建运行时环境（从 7.8.0 起） | 仅管理员 |
+| `allowRteDesign` | 在设计器中编辑 [执行环境](../rte/designer.html)。没有它则为只读（从 7.8.0 起） | 开 |
+| `allowRteBuild` | 在 [构建器](../rte/builder.html) 上构建执行环境（从 7.8.0 起） | 仅管理员 |
 | `manageBuilders` | 添加、批准、拒绝和删除构建器（从 7.8.0 起） | 仅管理员 |
 | **作业** | | |
 | `showJobs` | 查看作业页面 | 开 |

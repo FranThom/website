@@ -1,15 +1,15 @@
 ---
 layout: default
 title: Builder
-parent: Runtime-omgevingen
+parent: Uitvoeringsomgevingen
 nav_order: 3
-translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
+translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
 ---
 
 # De RTE-builder
 {: .no_toc }
 
-Draai de builder die de runtime-omgevingen van de Designer bouwt
+Draai de builder die de uitvoeringsomgevingen van de Designer bouwt
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,11 +19,11 @@ Draai de builder die de runtime-omgevingen van de Designer bouwt
 
 ## Wat het is
 
-De RTE-builder is een klein product op zich, [ansibleforms/builder](https://github.com/ansibleforms/builder), uitgebracht met elke release van AnsibleForms in dezelfde versie. Je voegt hem toe zoals een runner, onder **Instellingen > Verbindingen > Builders**, en hij belt de controller met zijn naam en token. Als iemand een runtime-omgeving bouwt, schrijft de controller haar Dockerfile en geeft de build aan een builder die online is, met de aanmelding van de registry en de ondertekeningssleutel verzegeld voor die builder. De builder bouwt zijn image met BuildKit, pusht het, ondertekent het als dat gevraagd wordt, en stuurt het log van de build terug als een job op de pagina **Jobs**.
+De RTE-builder is een klein product op zich, [ansibleforms/builder](https://github.com/ansibleforms/builder), uitgebracht met elke release van AnsibleForms in dezelfde versie. Je voegt hem toe zoals een runner, onder **Instellingen > Verbindingen > Builders**, en hij belt de controller met zijn naam en token. Als iemand een uitvoeringsomgeving bouwt, schrijft de controller haar Dockerfile en geeft de build aan een builder die online is, met de aanmelding van de registry en de ondertekeningssleutel verzegeld voor die builder. De builder bouwt zijn image met BuildKit, pusht het, ondertekent het als dat gevraagd wordt, en stuurt het log van de build terug als een job op de pagina **Jobs**.
 
-Hij pusht naar de registry die de runtime-omgeving noemt, een van [Verbindingen > Registries](../registries.html), met het adres van die registry en de aanmelding van haar referentie. Met de **TLS-controle** van de registry uit pusht en ondertekent hij zonder het certificaat van de registry te controleren, voor een zelfondertekend certificaat.
+Hij pusht naar de registry die de uitvoeringsomgeving noemt, een van [Verbindingen > Registries](../registries.html), met het adres van die registry en de aanmelding van haar referentie. Met de **TLS-controle** van de registry uit pusht en ondertekent hij zonder het certificaat van de registry te controleren, voor een zelfondertekend certificaat.
 
-Een builder vraagt een controller met runtime-omgevingen, AnsibleForms 7.9.0 of later. Hij leest nooit de database of de repositories van de controller, en draait geen playbook.
+Een builder vraagt een controller met uitvoeringsomgevingen, AnsibleForms 7.9.0 of later. Hij leest nooit de database of de repositories van de controller, en draait geen playbook.
 
 ---
 
@@ -113,13 +113,13 @@ Een rootless container leeft al in een user namespace, waar rootlesskit de onder
 
 ## amd64 en arm64
 
-De `arch` van een runtime-omgeving zegt waarvoor ze gebouwd wordt: `all` (de standaard) maakt één image voor amd64 en arm64. De builder bouwt de eigen architectuur van zijn host native; de andere wordt geëmuleerd met QEMU, dat de host één keer moet registreren:
+De `arch` van een uitvoeringsomgeving zegt waarvoor ze gebouwd wordt: `all` (de standaard) maakt één image voor amd64 en arm64. De builder bouwt de eigen architectuur van zijn host native; de andere wordt geëmuleerd met QEMU, dat de host één keer moet registreren:
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-Draai het opnieuw na een herstart van de host, of start het met de host. Geëmuleerde builds zijn trager, vaak meerdere keren, als pip een package compileert dat geen wheel voor die architectuur heeft. Zonder QEMU stopt een build die het nodig heeft en zegt dat: zet de `arch` van de runtime-omgeving op die van de host, of registreer QEMU. Op Kubernetes registreer je het op de nodes waarop de builder draait. Een [native Builder](../installation/installer.html#a-native-builder) heeft dit allemaal niet nodig: zijn BuildKit brengt zijn eigen QEMU-emulators mee.
+Draai het opnieuw na een herstart van de host, of start het met de host. Geëmuleerde builds zijn trager, vaak meerdere keren, als pip een package compileert dat geen wheel voor die architectuur heeft. Zonder QEMU stopt een build die het nodig heeft en zegt dat: zet de `arch` van de uitvoeringsomgeving op die van de host, of registreer QEMU. Op Kubernetes registreer je het op de nodes waarop de builder draait. Een [native Builder](../installation/installer.html#a-native-builder) heeft dit allemaal niet nodig: zijn BuildKit brengt zijn eigen QEMU-emulators mee.
 
 ---
 

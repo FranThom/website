@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 13c9af83ae6fa40d093d365f29f8d474e61c0632
+translated_from: 3141f6742f9ec410336e7f2a54a2bdb1c4c2b2f4
 ---
 
 # Installation
@@ -50,20 +50,20 @@ Jede Methode betreibt neben der App einen Runner, der die Jobs ausführt (siehe 
 
 Das Image wird als `ghcr.io/ansibleforms/ansibleforms` in der GitHub Container Registry veröffentlicht, die zum Projekt gehört und anonyme Pulls nicht drosselt. Jede Version ab 7.0.0 wird nur dort veröffentlicht, und die 6.x-Versionen liegen ebenfalls dort.
 
-Seit 7 laufen Playbooks in einer Laufzeitumgebung, einem Image, das in drei Schichten neben der App veröffentlicht wird (siehe [Die RTE-Images](../rte/images.html)):
+Seit 7 laufen Playbooks in einer Ausführungsumgebung, einem Image, das in drei Schichten neben der App veröffentlicht wird (siehe [Die EE-Images](../rte/images.html)):
 
 | Image | Was es ist |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms` | Die Webanwendung und die API, ohne python und ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Die Laufzeitumgebung ohne python und ansible: die Basis für eine eigene |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Die Ausführungsumgebung ohne python und ansible: die Basis für eine eigene |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | Die Basis mit python, ansible-core und einigen Bibliotheken: das Image, dem Sie Ihre Collections hinzufügen |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full` | Das Core-Image mit dem Paket `ansible`, seinen Collections und Bibliotheken: die Standard-Laufzeitumgebung |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full` | Das Core-Image mit dem Paket `ansible`, seinen Collections und Bibliotheken: die Standard-Ausführungsumgebung |
 
-Die vier Images werden im selben Lauf gebaut und tragen dieselben Tags, daher passt das Tag eines RTE-Images immer zu dem der App. Ab 7.6.0 enthält jedes Tag ein Image für `linux/amd64` und eines für `linux/arm64`, und Docker, Podman und Kubernetes ziehen selbst das des Hosts. Das Image des [AnsibleForms-Runners](../rte/runner/), `ghcr.io/ansibleforms/ansibleforms-rte-runner`, kommt aus einem eigenen Repository, und seine Versionen folgen ab 7.8.0 denen der App.
+Die vier Images werden im selben Lauf gebaut und tragen dieselben Tags, daher passt das Tag eines EE-Images immer zu dem der App. Ab 7.6.0 enthält jedes Tag ein Image für `linux/amd64` und eines für `linux/arm64`, und Docker, Podman und Kubernetes ziehen selbst das des Hosts. Das Image des [AnsibleForms-Runners](../rte/runner/), `ghcr.io/ansibleforms/ansibleforms-rte-runner`, kommt aus einem eigenen Repository, und seine Versionen folgen ab 7.8.0 denen der App.
 
 Das alte Docker-Hub-Repository, `ansibleguy/ansibleforms`, wird nicht mehr aktualisiert. Es behält seine bisherigen Versionen, erhält aber keine neuen Versionen mehr, in keiner der beiden Linien. Wenn Sie von dort ziehen, wechseln Sie zu `ghcr.io/ansibleforms/ansibleforms` mit demselben Tag, um weiterhin Updates zu erhalten.
 
-Auf jedem Image gibt es die folgenden Tags; die RTE-Images beginnen bei 7.0.0 und haben daher keine 6.x-Tags:
+Auf jedem Image gibt es die folgenden Tags; die EE-Images beginnen bei 7.0.0 und haben daher keine 6.x-Tags:
 
 | Tag | Zeigt auf |
 |---|---|

@@ -7,7 +7,7 @@ has_toc: false
 permalink: /rte/runner/
 redirect_from:
   - /rte/
-translated_from: 0ec7872c548b19cd38db4087727e5922b6a8023f
+translated_from: 858da0c23524425d32845356861b035336d071eb
 ---
 
 # AnsibleForms 运行器
@@ -37,7 +37,7 @@ AnsibleForms 自带的运行器，用 Go 编写：每个作业在自己的容器
 
 ## 它是什么
 
-AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或工作流的作业会交给类型为 AnsibleForms 的 [运行器](../../runners.html)。这个运行器就是 Runner，一个独立的产品 [ansibleforms/runner](https://github.com/ansibleforms/runner)，用 Go 编写。它加入控制器，并运行控制器交给它的 playbook 和工作流，每个作业都在 Docker、Podman 或 Kubernetes 上一个全新的专属容器中运行，作业结束后即被删除。该容器运行某个 [运行时环境](../../runtime-environments.html) 的镜像。
+AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或工作流的作业会交给类型为 AnsibleForms 的 [运行器](../../runners.html)。这个运行器就是 Runner，一个独立的产品 [ansibleforms/runner](https://github.com/ansibleforms/runner)，用 Go 编写。它加入控制器，并运行控制器交给它的 playbook 和工作流，每个作业都在 Docker、Podman 或 Kubernetes 上一个全新的专属容器中运行，作业结束后即被删除。该容器运行某个 [执行环境](../../runtime-environments.html) 的镜像。
 
 它通过一个 WebSocket 与控制器通信，不持有任何数据库凭据（[`RTE_MODE`](settings.html#the-controller) 为 `outbound` 或 `inbound`，参见 [模式](../modes.html)）。已弃用的数据库模式在 8.0 之前仍保留在 [Node 运行器](../run.html) 上：仍处于数据库模式的运行器需先迁移到套接字模式，如 [数据库（已弃用）](../modes.html#database-deprecated) 所示。
 
@@ -107,7 +107,7 @@ AnsibleForms 不在控制器容器中运行任何 playbook：`ansible` 表单或
 
 ## 每个作业的镜像
 
-作业在某个运行时环境的镜像中运行，即 `RTE_IMAGE`，除非其表单或运行器页面指定了另一个镜像。镜像提供 python、ansible-core 和集合；运行器本身只是一个小巧的二进制文件，没有 Node.js 或 Python。 [每个作业的镜像](../job-image.html) 介绍如何选择镜像、`RTE_IMAGES_ALLOWED` 如何限制运行器接受的镜像，以及如何拉取私有镜像。
+作业在某个执行环境的镜像中运行，即 `RTE_IMAGE`，除非其表单或运行器页面指定了另一个镜像。镜像提供 python、ansible-core 和集合；运行器本身只是一个小巧的二进制文件，没有 Node.js 或 Python。 [每个作业的镜像](../job-image.html) 介绍如何选择镜像、`RTE_IMAGES_ALLOWED` 如何限制运行器接受的镜像，以及如何拉取私有镜像。
 
 ---
 

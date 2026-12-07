@@ -8,7 +8,7 @@ permalink: /run/
 # How a job runs
 {: .no_toc }
 
-From a launched form to a container of a runtime environment's image
+From a launched form to a container of an execution environment's image
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -26,9 +26,9 @@ A launched form becomes a job, and the job takes three steps from the controller
 
 1. **The controller** : it checks the form, stores the job and hands it to a runner, the one the form names or its type's default
 2. **The runner** : AnsibleForms' own runner for playbooks and workflows, or AWX, AAP, Ascender, Jenkins, Rundeck or Semaphore
-3. **The container** : AnsibleForms' runner starts a container of a runtime environment's image for the job, removed at its end
+3. **The container** : AnsibleForms' runner starts a container of an execution environment's image for the job, removed at its end
 
-The controller runs no playbook itself. The Node runner, deprecated, runs every playbook in its own container instead, whose image is then the runtime environment, and a runner of another product runs its templates and jobs as that product does.
+The controller runs no playbook itself. The Node runner, deprecated, runs every playbook in its own container instead, whose image is then the execution environment, and a runner of another product runs its templates and jobs as that product does.
 
 ---
 
@@ -98,7 +98,7 @@ A playbook job on AnsibleForms' runner, the Runner in Go, takes these steps, num
 <text class="afg-s" x="472" y="389" text-anchor="middle">removed when it ends</text>
 <rect class="afg-box" x="600" y="236" width="152" height="60" rx="10"/>
 <text class="afg-t" x="676" y="261" text-anchor="middle">Registry</text>
-<text class="afg-s" x="676" y="279" text-anchor="middle">runtime environments</text>
+<text class="afg-s" x="676" y="279" text-anchor="middle">execution environments</text>
 <rect class="afg-box" x="600" y="326" width="152" height="60" rx="10"/>
 <text class="afg-t" x="676" y="351" text-anchor="middle">Managed hosts</text>
 <text class="afg-s" x="676" y="369" text-anchor="middle">ssh, WinRM, APIs</text>
@@ -131,7 +131,7 @@ A playbook job on AnsibleForms' runner, the Runner in Go, takes these steps, num
 1. **Launch** : the browser launches a form, and the controller checks it and its values and stores the job
 2. **Choose and seal** : the controller takes the runner the form names, else its type's default, and seals the job's secrets for it
 3. **Hand-over** : the controller node that holds the runner's socket sends it the job, with its files and its sealed secrets
-4. **Pull** : the job's image, a runtime environment, is pulled from its registry with that registry's login
+4. **Pull** : the job's image, an execution environment, is pulled from its registry with that registry's login
 5. **Start** : the runner starts a fresh container of that image, a pod on Kubernetes, and writes the job on its stdin
 6. **Run** : in that container ansible-core runs the playbook, which reaches the managed hosts over ssh, WinRM or their APIs
 7. **Output** : the runner reads the job's lines from the container's logs, keeps them in its spool and sends them over the socket; the controller stores each once and acknowledges it
@@ -149,4 +149,4 @@ Each group of this section covers one of those parts:
 |---|---|
 | [Runners](../runners.html) | The types of runner, adding one and approving one that asks to join, and a runner's settings |
 | [AnsibleForms runner](../rte/runner/) | AnsibleForms' own runner: its modes and settings, on Docker, Podman or Kubernetes, and several of them |
-| [Runtime environments](../runtime-environments.html) | What a job's image holds, defining one in the Designer, the builder, the registries |
+| [Execution environments](../runtime-environments.html) | What a job's image holds, defining one in the Designer, the builder, the registries |

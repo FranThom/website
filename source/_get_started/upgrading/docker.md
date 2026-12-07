@@ -46,7 +46,7 @@ With the seed, the app's environment file holds `RTE_TOKEN` too, the same token,
 
 ## 1. Pull the new images
 
-Download the newest images of the tag you run: AnsibleForms, the Runner, and the runtime environment its jobs run in (`RTE_IMAGE`). The Runner pulls that one only when the host does not have it, so pull it again here:
+Download the newest images of the tag you run: AnsibleForms, the Runner, and the execution environment its jobs run in (`RTE_IMAGE`). The Runner pulls that one only when the host does not have it, so pull it again here:
 
 <div class="af-tabs" data-tab-group="engine">
 <div class="af-tab-list" role="tablist">

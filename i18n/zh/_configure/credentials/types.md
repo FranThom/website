@@ -3,7 +3,7 @@ layout: default
 title: 凭据类型
 parent: 凭据
 nav_order: 1
-translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
+translated_from: 67d992c5000a6b45e49070a0892e14c9f93f6ae2
 ---
 
 # 凭据类型
@@ -38,8 +38,8 @@ translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
 | Semaphore、Rundeck | 该产品的 API 令牌和地址 | 该类型的运行器 |
 | Jenkins | Jenkins 的用户、其 API 令牌和地址 | Jenkins 运行器 |
 | HashiCorp Vault | Vault 密钥库登录所用的令牌和地址 | [HashiCorp Vault](../secret-stores/hashicorp-vault.html) 密钥库 |
-| 容器镜像仓库 | 用户及其密码或令牌，没有地址：地址由镜像仓库保存。自 7.9.0 起 | [镜像仓库](../registries.html)，构建器把运行时环境推送到它，运行器从它拉取 |
-| 签名密钥 | cosign 私钥及其密码。自 7.9.0 起 | 运行时环境的 `sign`，构建器用它对其镜像签名，参见[构建器](../rte/builder.html) |
+| 容器镜像仓库 | 用户及其密码或令牌，没有地址：地址由镜像仓库保存。自 7.9.0 起 | [镜像仓库](../registries.html)，构建器把执行环境推送到它，运行器从它拉取 |
+| 签名密钥 | cosign 私钥及其密码。自 7.9.0 起 | 执行环境的 `sign`，构建器用它对其镜像签名，参见[构建器](../rte/builder.html) |
 
 数据库凭据的类型可以是 MySQL、MSSQL、PostgreSQL、Oracle 或 MongoDB。从 7.5.0 起，它由 [连接 > 数据库](../databases.html) 中的数据库选择，升级到 7.5.0 时会为每个这样的凭据创建一个同名的数据库。
 
@@ -100,6 +100,6 @@ translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
 
 当表单在 `ansibleCredentials` 中引用该凭据时，运行器会在 playbook 运行所在的容器中，将私钥写入一个私有临时文件（位于专属文件夹中，仅其用户可读），并以 `ansible_ssh_private_key_file` 的形式传给 playbook。带密码短语的私钥会被加载到仅为该作业启动的 `ssh-agent` 中，加载后即删除该文件。作业结束时（包括失败或中止的作业），文件和 agent 都会被清除，因此不会留下任何私钥。
 
-[RTE 镜像](../rte/images.html)包含 `ssh-agent` 和 `ssh-add`；自建的镜像如果缺少它们，私钥带密码短语的作业会失败，并说明原因。
+[EE 镜像](../rte/images.html)包含 `ssh-agent` 和 `ssh-add`；自建的镜像如果缺少它们，私钥带密码短语的作业会失败，并说明原因。
 
 表单的 `credentials` 引用 SSH 凭据时，会将私钥以 `private_key` 、其密码短语以 `private_key_passphrase` 的形式交给 playbook。在 [配置种子](../seed/) 中，私钥是凭据的 `client_key` ，其密码短语是 `key_passphrase` 。

@@ -3,7 +3,7 @@ layout: default
 title: Cosa contiene
 parent: Ambienti di esecuzione
 nav_order: 1
-translated_from: e97e3358714823dd97ac7e547031469986014fe8
+translated_from: 6686272f7c16252d1a155a5af656b522f5c77a71
 ---
 
 # Cosa contiene un ambiente di esecuzione
@@ -17,7 +17,7 @@ Le tre immagini pubblicate, la tua, e il contratto che parla un runner
 
 ---
 
-## Le immagini RTE
+## Le immagini EE
 
 Un ambiente di esecuzione è l'immagine in cui gira un job: python, ansible-core, e le collection e le librerie usate dai playbook. Tre sono pubblicate in livelli, ognuno costruito su quello precedente, con gli stessi tag del controller (vedi [Tag delle immagini](../installation/#image-tags)):
 

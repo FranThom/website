@@ -3,7 +3,7 @@ layout: default
 title: Ce qu'il contient
 parent: Environnements d'exécution
 nav_order: 1
-translated_from: e97e3358714823dd97ac7e547031469986014fe8
+translated_from: 6686272f7c16252d1a155a5af656b522f5c77a71
 ---
 
 # Ce que contient un environnement d'exécution
@@ -17,7 +17,7 @@ Les trois images publiées, les vôtres, et le contrat que parle un runner
 
 ---
 
-## Les images RTE
+## Les images EE
 
 Un environnement d'exécution est l'image dans laquelle s'exécute un job : python, ansible-core, et les collections et bibliothèques qu'utilisent les playbooks. Trois sont publiées en couches, chacune construite sur la précédente, avec les mêmes tags que le contrôleur (voir [Tags d'image](../installation/#image-tags)) :
 

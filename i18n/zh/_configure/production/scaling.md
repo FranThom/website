@@ -3,7 +3,7 @@ layout: default
 title: 扩展
 parent: 生产环境运行
 nav_order: 4
-translated_from: 0e20314a45328f50a54861741bd05c614de0fda0
+translated_from: ea5062d7a9984bc8ad62ec4d30e19024906911f6
 ---
 
 # 扩展
@@ -36,7 +36,7 @@ translated_from: 0e20314a45328f50a54861741bd05c614de0fda0
 
 ## 运行器
 
-运行 playbook 的运行器有单独的章节：[AnsibleForms 运行器](../rte/runner/)。AnsibleForms 自带的运行器是用 Go 编写的 Runner，它是一个独立的产品，有自己的镜像（`ansibleforms-rte-runner`），而不是本服务器的一个角色。它让每个作业在各自的容器中启动（在 Kubernetes 上是 pod），使用某个[运行时环境](../runtime-environments.html)的镜像，因此作业的 CPU 和内存占用的是其容器主机或集群的资源，而不是运行器容器的资源。该章节介绍了[其模式](../rte/modes.html)、[多个运行器](../rte/several.html)、[另一个数据中心](../rte/another-datacenter.html)，以及 [Node 运行器](../rte/run.html)，即上面已弃用的 `rte` 角色，它在自己的容器内运行每个 playbook。
+运行 playbook 的运行器有单独的章节：[AnsibleForms 运行器](../rte/runner/)。AnsibleForms 自带的运行器是用 Go 编写的 Runner，它是一个独立的产品，有自己的镜像（`ansibleforms-rte-runner`），而不是本服务器的一个角色。它让每个作业在各自的容器中启动（在 Kubernetes 上是 pod），使用某个[执行环境](../runtime-environments.html)的镜像，因此作业的 CPU 和内存占用的是其容器主机或集群的资源，而不是运行器容器的资源。该章节介绍了[其模式](../rte/modes.html)、[多个运行器](../rte/several.html)、[另一个数据中心](../rte/another-datacenter.html)，以及 [Node 运行器](../rte/run.html)，即上面已弃用的 `rte` 角色，它在自己的容器内运行每个 playbook。
 
 ---
 

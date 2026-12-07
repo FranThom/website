@@ -1,15 +1,15 @@
 ---
 layout: default
 title: W Projektancie
-parent: Środowiska uruchomieniowe
+parent: Środowiska wykonawcze
 nav_order: 2
-translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
+translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
 ---
 
-# Środowiska uruchomieniowe w Projektancie
+# Środowiska wykonawcze w Projektancie
 {: .no_toc }
 
-Zdefiniuj środowisko uruchomieniowe w Projektancie, trzymaj w git, zbuduj
+Zdefiniuj środowisko wykonawcze w Projektancie, trzymaj w git, zbuduj
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -23,31 +23,31 @@ Dla autorów formularzy i administratorów: opisz obraz, którego potrzebują Tw
 
 ## Zbuduj je w Projektancie
 
-Od 7.9.0 opisujesz środowisko uruchomieniowe w Projektancie; [builder](builder.html) buduje jego obraz, wypycha go i podpisuje.
+Od 7.9.0 opisujesz środowisko wykonawcze w Projektancie; [builder](builder.html) buduje jego obraz, wypycha go i podpisuje.
 
-1. Nadaj repozytorium użycie **Środowiska uruchomieniowe** (Ustawienia > Repozytoria); przechowuje ono definicje.
-2. Otwórz **Środowiska uruchomieniowe** Projektanta, kliknij **Nowe środowisko uruchomieniowe** i wypełnij je na karcie **Wizualny** lub **YAML**.
+1. Nadaj repozytorium użycie **Środowiska wykonawcze** (Ustawienia > Repozytoria); przechowuje ono definicje.
+2. Otwórz **Środowiska wykonawcze** Projektanta, kliknij **Nowe środowisko wykonawcze** i wypełnij je na karcie **Wizualny** lub **YAML**.
 3. **Zapisz**, potem **Push**, aby zatwierdzić je w repozytorium, i **Zbuduj**: budowanie jest zadaniem na stronie **Zadania**, z logiem na żywo.
 
-Każde środowisko uruchomieniowe jest budowane z `ansibleforms-rte-base` wydania aplikacji, więc takie z tagiem `app`, którego obraz zbudowano dla starszego wydania, jest oznaczone na stronie **Środowiska uruchomieniowe**, z przyciskiem **Przebuduj je**.
+Każde środowisko wykonawcze jest budowane z `ansibleforms-rte-base` wydania aplikacji, więc takie z tagiem `app`, którego obraz zbudowano dla starszego wydania, jest oznaczone na stronie **Środowiska wykonawcze**, z przyciskiem **Przebuduj je**.
 
-Formularz uruchamia swoje zadania w środowisku uruchomieniowym z udanym buildem, wskazując je przez `executionEnvironment: rte-netapp`, na runnerze, który uruchamia każde zadanie w osobnym kontenerze (zobacz [Jego środowisko uruchomieniowe](../forms/ansible.html#its-runtime-environment)).
+Formularz uruchamia swoje zadania w środowisku wykonawczym z udanym buildem, wskazując je przez `executionEnvironment: rte-netapp`, na runnerze, który uruchamia każde zadanie w osobnym kontenerze (zobacz [Jego środowisko wykonawcze](../forms/ansible.html#its-execution-environment)).
 
 ---
 
 ## Definicja
 
-Każde środowisko uruchomieniowe to osobny folder w repozytorium, nazwany jak ono, który zawiera tylko jego definicję:
+Każde środowisko wykonawcze to osobny folder w repozytorium, nazwany jak ono, który zawiera tylko jego definicję:
 
 ```text
 rte-netapp/
   rte.yaml
 ```
 
-Jego `rte.yaml` wymienia, co trafia do obrazu, pod `runner_rte:`:
+Jego `rte.yaml` wymienia, co trafia do obrazu, pod `runner_execution_environments:`:
 
 ```yaml
-runner_rte:
+runner_execution_environments:
   - name: rte-netapp
     description: NetApp playbooks of the storage team
     arch: all
@@ -71,9 +71,11 @@ runner_rte:
 
 Każdy klucz poza nazwą można pominąć; pasek narzędzi karty **YAML** ustawia każdą część w oknie dialogowym.
 
+Przed 7.10.0 klucz nazywał się `runner_rte:` i nadal jest odczytywany: Designer zmienia jego nazwę, gdy zapisuje wpis pliku.
+
 | Klucz | Co to jest |
 |---|---|
-| `name` | Nazwa środowiska uruchomieniowego, jego folderu i obrazu: małe litery, cyfry, kropki, myślniki i podkreślenia |
+| `name` | Nazwa środowiska wykonawczego, jego folderu i obrazu: małe litery, cyfry, kropki, myślniki i podkreślenia |
 | `arch` | `all`, jeden obraz dla amd64 i arm64 jak opublikowane, albo tylko `amd64` lub `arm64`; `all`, gdy pominięty. Architektura inna niż hosta buildera wymaga [QEMU na tym hoście](builder.html#amd64-and-arm64) |
 | `python` | Python obrazu, od 3.11 do 3.15; 3.15, gdy pominięty |
 | `ansible_core` | Wydanie ansible-core (`2.22`) lub wersja (`2.22.0`) działająca na tym pythonie; najnowsze pasujące, gdy pominięty |
@@ -88,6 +90,6 @@ Dockerfile, `ansible.cfg` i pliki wymagań są zapisywane od nowa przy każdym b
 
 ---
 
-## Sekcja Środowiska uruchomieniowe
+## Sekcja Środowiska wykonawcze
 
-Sekcja ma eksplorator plików i edytor Projektanta, tak jak pozostałe. Eksplorator wyświetla każdą definicję, z **Nowe środowisko uruchomieniowe** w nagłówku. Karta **Wizualny** pokazuje **Obraz bazowy**, na którym jest budowane środowisko uruchomieniowe, karta **YAML** ma przyciski edytora tekstu, a **Weryfikuj** sprawdza otwarty YAML. Historia środowiska uruchomieniowego to historia git jego pliku, a każda wersja pokazuje swój wpis (zobacz [Projektant](../designer/)).
+Sekcja ma eksplorator plików i edytor Projektanta, tak jak pozostałe. Eksplorator wyświetla każdą definicję, z **Nowe środowisko wykonawcze** w nagłówku. Karta **Wizualny** pokazuje **Obraz bazowy**, na którym jest budowane środowisko wykonawcze, karta **YAML** ma przyciski edytora tekstu, a **Weryfikuj** sprawdza otwarty YAML. Historia środowiska wykonawczego to historia git jego pliku, a każda wersja pokazuje swój wpis (zobacz [Projektant](../designer/)).

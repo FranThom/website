@@ -2,7 +2,7 @@
 layout: default
 title: Concepts
 nav_order: 4
-translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
+translated_from: b346a0c14aa2970bb64aa6a9144293d4c3ab8243
 ---
 
 # Concepts
@@ -31,7 +31,7 @@ Les termes utilisés dans cette documentation :
 | **[Runner](runners.html)** | L'endroit où un job s'exécute, ajouté sous **Connexions > Runners** : un runner AnsibleForms (type `rte`) pour les playbooks, `awx` (AWX, ou la variante `aap` ou `ascender`), `semaphore`, `rundeck` ou `jenkins` pour les modèles et les jobs. Un formulaire en choisit un avec `runner:`, ou s'exécute sur le runner par défaut de son type |
 | **[Runner AnsibleForms](rte/runner/)** | Le runner propre à AnsibleForms, de type `rte` (**AnsibleForms** dans l'application) : le Runner, un programme en Go qui exécute chaque job dans un conteneur ou un pod à part |
 | **[Runner Node](rte/run.html)** | Le premier runner d'AnsibleForms, le serveur démarré avec `AF_ROLE=rte`, qui exécute chaque playbook dans son propre conteneur ; déprécié, supprimé dans la 8.0 |
-| **[Environnement d'exécution](runtime-environments.html)** | RTE en abrégé : l'image dans laquelle s'exécute un job, avec python, ansible-core et les collections (`ansibleforms-rte-full` ou une des vôtres) |
+| **[Environnement d'exécution](runtime-environments.html)** | EE en abrégé : l'image dans laquelle s'exécute un job, avec python, ansible-core et les collections (`ansibleforms-rte-full` ou une des vôtres) |
 | **[Point d'approbation](forms/approval.html)** | Une pause dans un job jusqu'à ce qu'un utilisateur ayant un rôle d'approbation l'approuve ou le rejette |
 | **[Workflow](workflows/)** | Un graphe de playbooks, d'approbations et d'autres workflows liés en cas de succès, en cas d'échec ou toujours, dans la syntaxe d'AWX |
 | **[Formulaire multi-étapes](forms/multistep.html)** | Obsolète depuis la 7 : un formulaire qui exécute plusieurs playbooks ou modèles à la suite ; un workflow le remplace |

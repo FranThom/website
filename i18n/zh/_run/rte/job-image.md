@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 每个作业的镜像
-parent: 运行时环境
+parent: 执行环境
 nav_order: 5
-translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # 每个作业的镜像
@@ -17,7 +17,7 @@ translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
 
 ---
 
-面向管理员：从 7.9.0 起，[Runner](runner/) 在某个运行时环境的镜像中运行每个作业，镜像按作业选择。
+面向管理员：从 7.9.0 起，[Runner](runner/) 在某个执行环境的镜像中运行每个作业，镜像按作业选择。
 
 ---
 
@@ -29,7 +29,7 @@ translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
 
 ## 哪个镜像
 
-从 7.9.0 起，作业可以在另一个镜像中运行，控制器随作业一起发送该镜像，运行器在启动作业之前拉取它。所用镜像是其表单用 `executionEnvironment` 指定的镜像，否则是运行器在 [其页面](../runners/runner-page.html#the-settings-tab) 上的 **默认镜像**，再否则是 `RTE_IMAGE`。控制器只提供允许的镜像：表单可以指定 `rte-full`、`rte-core` 或设计器中有成功构建的运行时环境（参见 [其运行时环境](../forms/ansible.html#its-runtime-environment)）。
+从 7.9.0 起，作业可以在另一个镜像中运行，控制器随作业一起发送该镜像，运行器在启动作业之前拉取它。所用镜像是其表单用 `executionEnvironment` 指定的镜像，否则是运行器在 [其页面](../runners/runner-page.html#the-settings-tab) 上的 **默认镜像**，再否则是 `RTE_IMAGE`。控制器只提供允许的镜像：表单可以指定 `rte-full`、`rte-core` 或设计器中有成功构建的执行环境（参见 [其执行环境](../forms/ansible.html#its-execution-environment)）。
 
 Node 运行器在它自己的镜像中运行每个作业，因此指定了镜像的作业在那里会失败，并说明原因。
 

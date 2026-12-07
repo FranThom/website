@@ -1,15 +1,15 @@
 ---
 layout: default
 title: Im Designer
-parent: Laufzeitumgebungen
+parent: Ausführungsumgebungen
 nav_order: 2
-translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
+translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
 ---
 
-# Laufzeitumgebungen im Designer
+# Ausführungsumgebungen im Designer
 {: .no_toc }
 
-Eine Laufzeitumgebung im Designer definieren, in git aufbewahren, bauen
+Eine Ausführungsumgebung im Designer definieren, in git aufbewahren, bauen
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -23,31 +23,31 @@ Für Formularautoren und Administratoren: Beschreiben Sie das Image, das Ihre Pl
 
 ## Im Designer bauen
 
-Ab 7.9.0 beschreiben Sie eine Laufzeitumgebung im Designer; ein [Builder](builder.html) baut ihr Image, pusht und signiert es.
+Ab 7.9.0 beschreiben Sie eine Ausführungsumgebung im Designer; ein [Builder](builder.html) baut ihr Image, pusht und signiert es.
 
-1. Geben Sie einem Repository die Verwendung **Laufzeitumgebungen** (Einstellungen > Repositories); es enthält die Definitionen.
-2. Öffnen Sie im Designer **Laufzeitumgebungen**, klicken Sie auf **Neue Laufzeitumgebung** und füllen Sie sie unter **Visuell** oder **YAML** aus.
+1. Geben Sie einem Repository die Verwendung **Ausführungsumgebungen** (Einstellungen > Repositories); es enthält die Definitionen.
+2. Öffnen Sie im Designer **Ausführungsumgebungen**, klicken Sie auf **Neue Ausführungsumgebung** und füllen Sie sie unter **Visuell** oder **YAML** aus.
 3. **Speichern**, dann **Push**, um sie ins Repository zu committen, und **Bauen**: der Build ist ein Job auf der Seite **Jobs**, mit Live-Log.
 
-Jede Laufzeitumgebung wird aus `ansibleforms-rte-base` des Releases der App gebaut. Eine mit dem Tag `app`, deren Image für ein älteres Release gebaut wurde, wird daher auf der Seite **Laufzeitumgebungen** als solche angezeigt, mit **Neu bauen**.
+Jede Ausführungsumgebung wird aus `ansibleforms-rte-base` des Releases der App gebaut. Eine mit dem Tag `app`, deren Image für ein älteres Release gebaut wurde, wird daher auf der Seite **Ausführungsumgebungen** als solche angezeigt, mit **Neu bauen**.
 
-Ein Formular lässt seine Jobs in einer Laufzeitumgebung mit erfolgreichem Build laufen, indem es sie nennt, `executionEnvironment: rte-netapp`, auf einem Runner, der jeden Job in einem eigenen Container ausführt (siehe [Seine Laufzeitumgebung](../forms/ansible.html#its-runtime-environment)).
+Ein Formular lässt seine Jobs in einer Ausführungsumgebung mit erfolgreichem Build laufen, indem es sie nennt, `executionEnvironment: rte-netapp`, auf einem Runner, der jeden Job in einem eigenen Container ausführt (siehe [Seine Ausführungsumgebung](../forms/ansible.html#its-execution-environment)).
 
 ---
 
 ## Die Definition
 
-Jede Laufzeitumgebung ist ein eigener Ordner im Repository, nach ihr benannt, der nur ihre Definition enthält:
+Jede Ausführungsumgebung ist ein eigener Ordner im Repository, nach ihr benannt, der nur ihre Definition enthält:
 
 ```text
 rte-netapp/
   rte.yaml
 ```
 
-Ihre `rte.yaml` listet unter `runner_rte:` auf, was ins Image kommt:
+Ihre `rte.yaml` listet unter `runner_execution_environments:` auf, was ins Image kommt:
 
 ```yaml
-runner_rte:
+runner_execution_environments:
   - name: rte-netapp
     description: NetApp playbooks of the storage team
     arch: all
@@ -71,9 +71,11 @@ runner_rte:
 
 Jeder Schlüssel außer dem Namen kann entfallen; die Werkzeugleiste des Tabs **YAML** setzt jeden Teil in einem Dialog.
 
+Vor 7.10.0 hieß der Schlüssel `runner_rte:`, und er wird weiter gelesen: Der Designer benennt ihn um, wenn er einen Eintrag der Datei speichert.
+
 | Schlüssel | Was er ist |
 |---|---|
-| `name` | Der Name der Laufzeitumgebung, ihres Ordners und ihres Images: Kleinbuchstaben, Ziffern, Punkte, Bindestriche und Unterstriche |
+| `name` | Der Name der Ausführungsumgebung, ihres Ordners und ihres Images: Kleinbuchstaben, Ziffern, Punkte, Bindestriche und Unterstriche |
 | `arch` | `all`, ein Image für amd64 und arm64 wie die veröffentlichten, oder nur `amd64` oder `arm64`; `all`, wenn er fehlt. Eine andere Architektur als die des Builder-Hosts braucht [QEMU auf diesem Host](builder.html#amd64-and-arm64) |
 | `python` | Das python des Images, von 3.11 bis 3.15; 3.15, wenn er fehlt |
 | `ansible_core` | Ein ansible-core-Release (`2.22`) oder eine Version (`2.22.0`), die auf diesem python läuft; das neueste passende, wenn er fehlt |
@@ -88,6 +90,6 @@ Das Dockerfile, `ansible.cfg` und die Requirements-Dateien werden bei jedem Buil
 
 ---
 
-## Der Abschnitt Laufzeitumgebungen
+## Der Abschnitt Ausführungsumgebungen
 
-Der Abschnitt hat den Datei-Explorer und den Editor des Designers, wie die anderen. Der Explorer listet jede Definition auf, mit **Neue Laufzeitumgebung** in seiner Kopfzeile. Der Tab **Visuell** zeigt das **Basis-Image**, auf dem die Laufzeitumgebung gebaut wird, der Tab **YAML** hat die Schaltflächen des Texteditors, und **Validieren** prüft das geöffnete YAML. Die Historie einer Laufzeitumgebung ist die git-Historie ihrer Datei, jede Version mit ihrem Eintrag (siehe [Der Designer](../designer/)).
+Der Abschnitt hat den Datei-Explorer und den Editor des Designers, wie die anderen. Der Explorer listet jede Definition auf, mit **Neue Ausführungsumgebung** in seiner Kopfzeile. Der Tab **Visuell** zeigt das **Basis-Image**, auf dem die Ausführungsumgebung gebaut wird, der Tab **YAML** hat die Schaltflächen des Texteditors, und **Validieren** prüft das geöffnete YAML. Die Historie einer Ausführungsumgebung ist die git-Historie ihrer Datei, jede Version mit ihrem Eintrag (siehe [Der Designer](../designer/)).

@@ -2,7 +2,7 @@
 layout: default
 title: Konzepte
 nav_order: 4
-translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
+translated_from: b346a0c14aa2970bb64aa6a9144293d4c3ab8243
 ---
 
 # Konzepte
@@ -31,7 +31,7 @@ Die in dieser Dokumentation verwendeten Begriffe:
 | **[Runner](runners.html)** | Wo ein Job läuft, hinzugefügt unter **Verbindungen > Runner**: ein AnsibleForms-Runner (Typ `rte`) für Playbooks, `awx` (AWX oder die Variante `aap` oder `ascender`), `semaphore`, `rundeck` oder `jenkins` für Vorlagen und Jobs. Ein Formular wählt einen mit `runner:` oder läuft auf dem Standard-Runner seines Typs |
 | **[AnsibleForms-Runner](rte/runner/)** | Der eigene Runner von AnsibleForms, vom Typ `rte` (**AnsibleForms** in der App): der Runner, ein Go-Programm, das jeden Job in einem eigenen Container oder Pod ausführt |
 | **[Node-Runner](rte/run.html)** | Der erste AnsibleForms-Runner, der mit `AF_ROLE=rte` gestartete Server, der jedes Playbook in seinem eigenen Container ausführt; veraltet, in 8.0 entfernt |
-| **[Laufzeitumgebung](runtime-environments.html)** | Kurz RTE: das Image, in dem ein Job läuft, mit python, ansible-core und den Collections (`ansibleforms-rte-full` oder ein eigenes) |
+| **[Ausführungsumgebung](runtime-environments.html)** | Kurz EE: das Image, in dem ein Job läuft, mit python, ansible-core und den Collections (`ansibleforms-rte-full` oder ein eigenes) |
 | **[Genehmigungspunkt](forms/approval.html)** | Eine Pause in einem Job, bis ein Benutzer mit einer Genehmigungsrolle ihn genehmigt oder ablehnt |
 | **[Workflow](workflows/)** | Ein Graph aus Playbooks, Genehmigungen und anderen Workflows, verknüpft bei Erfolg, bei Fehler oder immer, in der Syntax von AWX |
 | **[Multistep-Formular](forms/multistep.html)** | Seit 7 veraltet: ein Formular, das mehrere Playbooks oder Vorlagen nacheinander ausführt; ein Workflow ersetzt es |

@@ -28,7 +28,7 @@ The installer asks a few questions in a full-screen wizard, shows every answer f
 |---|---|
 | Controller | The complete application: the web interface, its database and its own runner. Choose this for a first installation |
 | Runner | A runner that runs the playbooks of an AnsibleForms installed elsewhere, such as in another network, a DMZ or another datacenter. It talks to AnsibleForms over a single WebSocket and holds no database credentials |
-| Builder | The [RTE builder](../rte/builder.html), which builds the RTE images an AnsibleForms elsewhere defines and pushes them to their registry. It talks to AnsibleForms over a single WebSocket too. Directly on the server, BuildKit runs beside it as a root service |
+| Builder | The [RTE builder](../rte/builder.html), which builds the EE images an AnsibleForms elsewhere defines and pushes them to their registry. It talks to AnsibleForms over a single WebSocket too. Directly on the server, BuildKit runs beside it as a root service |
 
 The engines it installs them on:
 
@@ -39,7 +39,7 @@ The engines it installs them on:
 | Kubernetes | The [Helm chart](kubernetes.html), on the cluster that `kubectl` reaches. A controller is served behind an ingress; a Runner and a Builder use the chart's runner and builder modes |
 | Directly on this server | No containers: Node.js, MariaDB and Ansible on the server, and AnsibleForms as systemd services (a Builder: its binary and BuildKit). See [Native install](native.html) |
 
-On Docker, Podman and Kubernetes, the runner of a controller or a Runner is the [AnsibleForms runner](../rte/runner/), which starts each job in a container or pod of its own from a runtime environment's image, `ansibleforms-rte-full` by default. Directly on the server it is the [Node runner](../rte/run.html), which runs every playbook inside its own service (see [How a job runs](../run/)).
+On Docker, Podman and Kubernetes, the runner of a controller or a Runner is the [AnsibleForms runner](../rte/runner/), which starts each job in a container or pod of its own from an execution environment's image, `ansibleforms-rte-full` by default. Directly on the server it is the [Node runner](../rte/run.html), which runs every playbook inside its own service (see [How a job runs](../run/)).
 
 After the install, the same program upgrades the installation, backs it up, shows its status and removes it. It also takes over an AnsibleForms it did not install, such as one set up by hand from the Docker Compose project (see [An existing installation](#an-existing-installation)).
 
@@ -165,7 +165,7 @@ On Kubernetes, a Runner is the Helm chart's runner mode, and always outbound: th
 
 ## A Builder
 
-A Builder is the [RTE builder](../rte/builder.html) for an AnsibleForms that runs elsewhere, on version 7.9.0 or later: it builds the RTE images that AnsibleForms defines and pushes them to their registry. Like a Runner, it dials AnsibleForms over one WebSocket and holds no database credentials; nothing reaches it from outside, so it has no port on the host. The wizard asks two things of its own:
+A Builder is the [RTE builder](../rte/builder.html) for an AnsibleForms that runs elsewhere, on version 7.9.0 or later: it builds the EE images that AnsibleForms defines and pushes them to their registry. Like a Runner, it dials AnsibleForms over one WebSocket and holds no database credentials; nothing reaches it from outside, so it has no port on the host. The wizard asks two things of its own:
 
 | Step | What it asks |
 |---|---|
@@ -209,7 +209,7 @@ As root, *Directly on this server* (`--mode native`) installs a Builder without 
 
 Without root, the installer refuses it and says to run it with `sudo`, or to install the Builder on Docker, Podman or Kubernetes. It needs a builder release with binaries: an older version says so. Upgrade, rollback, uninstall and takeover work as for a native Runner (see [Native install](native.html)), an upgrade moving the builder to the new version and BuildKit to the installer's pinned one. A server holds one native Builder only, as BuildKit's service and socket have fixed names.
 
-**BuildKit runs as root.** It is a root daemon on the server, and it runs every build's `RUN` steps there, from the Dockerfiles of the Designer's runtime environments. Keep the server for builds, and the runtime environments for people you trust with it, or install the Builder on Docker, Podman or Kubernetes, where its BuildKit runs rootless.
+**BuildKit runs as root.** It is a root daemon on the server, and it runs every build's `RUN` steps there, from the Dockerfiles of the Designer's execution environments. Keep the server for builds, and the execution environments for people you trust with it, or install the Builder on Docker, Podman or Kubernetes, where its BuildKit runs rootless.
 
 ---
 
@@ -382,7 +382,7 @@ On Docker or Podman, a controller's upgrade also brings its files up to date wit
 
 A missing database setting (`MYSQLDB_USER` or a password) cannot be made up for a database that exists, so the upgrade then stops before any change. A rollback puts the compose file, `.env` and seed back as they were.
 
-A Runner runs the same version as its AnsibleForms: upgrade AnsibleForms first, then its Runners. A Runner's upgrade rewrites its compose file for the new version's images, the runner's and its jobs' runtime environment, and keeps its `.env` and data as they are. The same goes for a Builder: upgrade AnsibleForms first, then its Builders, whose upgrade rewrites `docker-compose.yml` for the new image and keeps the `.env` and the `work` volume. A native Builder's upgrade moves the builder to the new version and BuildKit to the version the installer pins, keeping `builder.env`.
+A Runner runs the same version as its AnsibleForms: upgrade AnsibleForms first, then its Runners. A Runner's upgrade rewrites its compose file for the new version's images, the runner's and its jobs' execution environment, and keeps its `.env` and data as they are. The same goes for a Builder: upgrade AnsibleForms first, then its Builders, whose upgrade rewrites `docker-compose.yml` for the new image and keeps the `.env` and the `work` volume. A native Builder's upgrade moves the builder to the new version and BuildKit to the version the installer pins, keeping `builder.env`.
 
 ---
 

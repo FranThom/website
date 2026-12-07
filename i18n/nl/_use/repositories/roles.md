@@ -5,7 +5,7 @@ parent: Git-repositories
 nav_order: 6
 redirect_from:
   - /config/roles.html
-translated_from: b6a5c3fe7f0d92a2a145b917f721929c9c38f34c
+translated_from: d8f1e94b5f472de55673a33593062db118cf8d52
 ---
 
 # Rollen
@@ -151,8 +151,8 @@ De `options` van een rol schakelen functies in of uit voor de leden ervan. De pa
 | `designAllWorkflows` | Elke workflow in de designer te zien en te bewerken. Zonder deze instelling alleen die de formulieren van de gebruiker gebruiken of die nog geen formulier gebruikt (vanaf 7.5.0) | Aan |
 | `allowInventoryDesign` | De inventories in de designer te bewerken: opslaan, aanmaken, verwijderen en pushen. Zonder deze instelling alleen-lezen | Aan |
 | `allowVarsFileDesign` | De vars-bestanden in de designer te bewerken: opslaan, aanmaken, verwijderen en pushen. Zonder deze instelling alleen-lezen | Aan |
-| `allowRteDesign` | De [runtime-omgevingen](../rte/designer.html) in de designer te bewerken. Zonder deze instelling alleen-lezen (vanaf 7.8.0) | Aan |
-| `allowRteBuild` | De runtime-omgevingen te bouwen op een [builder](../rte/builder.html) (vanaf 7.8.0) | Alleen admins |
+| `allowRteDesign` | De [uitvoeringsomgevingen](../rte/designer.html) in de designer te bewerken. Zonder deze instelling alleen-lezen (vanaf 7.8.0) | Aan |
+| `allowRteBuild` | De uitvoeringsomgevingen te bouwen op een [builder](../rte/builder.html) (vanaf 7.8.0) | Alleen admins |
 | `manageBuilders` | De builders toe te voegen, goed te keuren, af te wijzen en te verwijderen (vanaf 7.8.0) | Alleen admins |
 | **Jobs** | | |
 | `showJobs` | De jobpagina te zien | Aan |

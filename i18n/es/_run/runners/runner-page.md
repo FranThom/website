@@ -3,7 +3,7 @@ layout: default
 title: "Ajustes de un runner"
 parent: Runners
 nav_order: 3
-translated_from: 75712fa0b088e7661ffd9e8e74c9780e269888bd
+translated_from: ad871a50242485eae263cd826f1795ea67641e61
 ---
 
 # Los ajustes de un runner
@@ -57,7 +57,7 @@ La pestaña Configuración gestiona un runner AnsibleForms desde el controlador,
 
 Un runner de Node en modo base de datos (obsoleto) no tiene socket: lee estos ajustes de sus propias variables, y la pestaña lo indica.
 
-**Imagen predeterminada.** Desde la 7.9.0 un [Runner](../rte/runner/) conectado, que ejecuta cada trabajo en un contenedor propio, tiene una **Imagen predeterminada** en esta pestaña: la imagen en la que se ejecutan sus trabajos cuando su formulario no nombra ninguna. Ofrece `rte-full`, `rte-core` y los entornos de ejecución del diseñador con una compilación correcta. Con **Su propia imagen (RTE_IMAGE)**, los trabajos se ejecutan en el `RTE_IMAGE` del Runner. Un formulario nombra la suya con `executionEnvironment` (consulta [Su entorno de ejecución](../forms/ansible.html#its-runtime-environment)). Un runner de Node ejecuta cada trabajo en su propia imagen, así que su pestaña no tiene ese campo.
+**Imagen predeterminada.** Desde la 7.9.0 un [Runner](../rte/runner/) conectado, que ejecuta cada trabajo en un contenedor propio, tiene una **Imagen predeterminada** en esta pestaña: la imagen en la que se ejecutan sus trabajos cuando su formulario no nombra ninguna. Ofrece `rte-full`, `rte-core` y los entornos de ejecución del diseñador con una compilación correcta. Con **Su propia imagen (RTE_IMAGE)**, los trabajos se ejecutan en el `RTE_IMAGE` del Runner. Un formulario nombra la suya con `executionEnvironment` (consulta [Su entorno de ejecución](../forms/ansible.html#its-execution-environment)). Un runner de Node ejecuta cada trabajo en su propia imagen, así que su pestaña no tiene ese campo.
 
 ---
 

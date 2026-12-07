@@ -3,7 +3,7 @@ layout: default
 title: Natif
 parent: Installation
 nav_order: 2
-translated_from: 7ff4bce27b0acab6e65225f2b6d85e26ff06106e
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # Installation native
@@ -53,7 +53,7 @@ Ensuite, dans le dossier d'installation, chaque téléchargement étant vérifi�
 
 * **AnsibleForms** : le bundle de version `ansibleforms-<version>-linux-<arch>.tar.gz` de la release GitHub de l'application, l'application construite pour Node.js. Une version sans bundle affiche *Sans conteneurs, il faut AnsibleForms 7.3.0 ou une version ultérieure.*
 * **Node.js** : la version la plus récente de la version majeure que nomme le bundle, depuis nodejs.org
-* **Python et Ansible** : uv, puis avec lui le Python des images RTE et un environnement virtuel avec Ansible et les bibliothèques de l'image RTE full, puis ses collections Ansible (voir [Les images RTE](../rte/images.html)). Cela prend quelques minutes
+* **Python et Ansible** : uv, puis avec lui le Python des images EE et un environnement virtuel avec Ansible et les bibliothèques de l'image RTE full, puis ses collections Ansible (voir [Les images EE](../rte/images.html)). Cela prend quelques minutes
 * **Les fichiers de départ** : les formulaires, les playbooks et les paramètres du dossier `data` du [projet docker-compose](https://github.com/ansibleforms/docker), tels qu'une nouvelle installation Docker Compose les reçoit. Un Runner ne garde que sa configuration Ansible et ses paramètres ssh et git
 
 Pour un contrôleur, il crée ensuite le schéma `AnsibleForms` dans MariaDB, et un utilisateur de base de données nommé d'après l'instance avec tous les droits sur ce schéma et aucun ailleurs, qui ne se connecte que depuis ce serveur.

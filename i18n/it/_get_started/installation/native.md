@@ -3,7 +3,7 @@ layout: default
 title: Nativa
 parent: Installazione
 nav_order: 2
-translated_from: 7ff4bce27b0acab6e65225f2b6d85e26ff06106e
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # Installazione nativa
@@ -53,7 +53,7 @@ Poi, nella cartella di installazione, con ogni download verificato con il suo ch
 
 * **AnsibleForms** : il bundle di release `ansibleforms-<version>-linux-<arch>.tar.gz` dalla release GitHub dell'app, l'app compilata per Node.js. Una versione senza bundle dice *Senza container serve AnsibleForms 7.3.0 o successivo.*
 * **Node.js** : l'ultima release della major indicata dal bundle, da nodejs.org
-* **Python e Ansible** : uv, poi con esso il Python delle immagini RTE e un ambiente virtuale con Ansible e le librerie dell'immagine RTE full, poi le sue collection Ansible (vedi [Le immagini RTE](../rte/images.html)). Richiede qualche minuto
+* **Python e Ansible** : uv, poi con esso il Python delle immagini EE e un ambiente virtuale con Ansible e le librerie dell'immagine RTE full, poi le sue collection Ansible (vedi [Le immagini EE](../rte/images.html)). Richiede qualche minuto
 * **I file iniziali** : i moduli, i playbook e le impostazioni della cartella `data` del [progetto docker-compose](https://github.com/ansibleforms/docker), come li riceve una nuova installazione Docker Compose. Un Runner mantiene solo la sua configurazione Ansible e le impostazioni ssh e git
 
 Per un controller crea poi lo schema `AnsibleForms` in MariaDB, e un utente del database con il nome dell'istanza, con tutti i diritti su quello schema e nessuno altrove, che accede solo da questo server.

@@ -3,7 +3,7 @@ layout: default
 title: Runner Node
 parent: Runner AnsibleForms
 nav_order: 7
-translated_from: 09d7d9e2404cf1f24fd7a8d4ca61ba71a7ad3260
+translated_from: 39e9885f5278f9f8bceb69c734b8b26cad757e5d
 ---
 
 # Runner Node
@@ -23,7 +23,7 @@ Dla administratorów: runner Node działa przez całą serię 7.x, ale nowy runn
 
 ## Czym jest
 
-Runner Node to kontroler uruchomiony z `AF_ROLE=rte`, obok pythona i ansible, bez interfejsu WWW. To pierwszy runner AnsibleForms 7 i jedyny, który mówi przestarzałym trybem bazy danych. Jego obraz jest samym środowiskiem uruchomieniowym: jednym z [publikowanych obrazów](images.html), `ansibleforms-rte-base`, `-core` lub `-full`, albo zbudowanym na nich, a każdy playbook działa w jego kontenerze jako proces potomny. Jest przestarzały i zostanie usunięty w 8.0 razem z trybem bazy danych.
+Runner Node to kontroler uruchomiony z `AF_ROLE=rte`, obok pythona i ansible, bez interfejsu WWW. To pierwszy runner AnsibleForms 7 i jedyny, który mówi przestarzałym trybem bazy danych. Jego obraz jest samym środowiskiem wykonawczym: jednym z [publikowanych obrazów](images.html), `ansibleforms-rte-base`, `-core` lub `-full`, albo zbudowanym na nich, a każdy playbook działa w jego kontenerze jako proces potomny. Jest przestarzały i zostanie usunięty w 8.0 razem z trybem bazy danych.
 
 ---
 
@@ -114,7 +114,7 @@ Diagram pokazuje jedno gniazdo na runner, niezależnie od tego, która strona je
 * **Serwer** : ten sam serwer Node.js co kontroler, uruchomiony z `AF_ROLE=rte` (ustawionym w obrazie) pod `tini`
 * **Pominięte** : interfejs WWW, logowanie, harmonogram, worker i wszystkie moduły bazy danych, których ta rola nie ładuje
 * **Na czym nasłuchuje** : na swoim `PORT` (`8000`): `/live` i `/ready` dla sond oraz `/metrics` dla Prometheus, a w trybie przychodzącym gniazdo, z którym łączy się kontroler, `/rte/v1/socket`. Runner wychodzący nie przyjmuje żadnego połączenia od kontrolera
-* **Python i ansible** : dostarczane przez wybraną warstwę obrazu (zobacz [Obrazy RTE](images.html#the-rte-images))
+* **Python i ansible** : dostarczane przez wybraną warstwę obrazu (zobacz [Obrazy RTE](images.html#the-ee-images))
 * **Użytkownik** : serwer i każdy playbook działają jako `node` (uid 1000), nigdy jako root
 
 **Co współdzieli z kontrolerem.** Swój token, a przy `RTE_FILES=local` pliki kontrolera. Przy `RTE_FILES=transfer`, domyślnym, playbooki i inwentarze przychodzą z każdym zadaniem, a runner nie potrzebuje współdzielonego dysku:

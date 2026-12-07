@@ -3,7 +3,7 @@ layout: default
 title: Un'immagine per job
 parent: Ambienti di esecuzione
 nav_order: 5
-translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # Un'immagine per job
@@ -29,7 +29,7 @@ Un job gira nell'immagine che nomina `RTE_IMAGE`, `ghcr.io/ansibleforms/ansiblef
 
 ## Quale immagine
 
-Dalla 7.9.0 un job può girare in un'altra immagine, che il controller invia con il job e che il runner scarica prima di avviarlo. L'immagine è quella che il suo modulo nomina con `executionEnvironment`, altrimenti l'**Immagine predefinita** del runner nella [sua pagina](../runners/runner-page.html#the-settings-tab), altrimenti `RTE_IMAGE`. Il controller offre solo le sue immagini consentite: un modulo nomina `rte-full`, `rte-core` o un ambiente di esecuzione del Designer con una build riuscita (vedi [Il suo ambiente di esecuzione](../forms/ansible.html#its-runtime-environment)).
+Dalla 7.9.0 un job può girare in un'altra immagine, che il controller invia con il job e che il runner scarica prima di avviarlo. L'immagine è quella che il suo modulo nomina con `executionEnvironment`, altrimenti l'**Immagine predefinita** del runner nella [sua pagina](../runners/runner-page.html#the-settings-tab), altrimenti `RTE_IMAGE`. Il controller offre solo le sue immagini consentite: un modulo nomina `rte-full`, `rte-core` o un ambiente di esecuzione del Designer con una build riuscita (vedi [Il suo ambiente di esecuzione](../forms/ansible.html#its-execution-environment)).
 
 Un runner Node esegue ogni job nella propria immagine, quindi un job che nomina un'immagine lì fallisce, e lo dice.
 

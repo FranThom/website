@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: アップグレード
 nav_order: 4
-translated_from: fa2d66055d3b9129c2c23753cd54bd4f646cb3ad
+translated_from: d9a82ec89cef4d21a090707951e18e9e66659f46
 ---
 
 # Kubernetes
@@ -49,7 +49,7 @@ Helm チャートで作成したインストールをアップグレードしま
 
 ## 7.8 から 7.9 へ
 
-チャート 7.9.0 では、Node ランナーに代わって Go の [Runner](../rte/runner/) が各ジョブを専用の Pod で実行します（[RTE イメージを選ぶ](../installation/kubernetes.html#4-choose-the-rte-image) を参照）。
+チャート 7.9.0 では、Node ランナーに代わって Go の [Runner](../rte/runner/) が各ジョブを専用の Pod で実行します（[EE イメージを選ぶ](../installation/kubernetes.html#4-choose-the-ee-image) を参照）。
 
 * 共有ボリュームから読むプレイブックのファイルは、そのリポジトリか `containers.rte.podPerJob.mounts` に置きます
 * `containers.rte.podPerJob.enabled: false` にすると Node ランナーのまま、各ジョブはこれまでどおりそのコンテナーで動きます
@@ -57,7 +57,7 @@ Helm チャートで作成したインストールをアップグレードしま
 
 ### ボリュームのロールやコレクションを使うプレイブック
 
-Docker では、各ジョブはボリュームのロールとコレクションを `/etc/ansible/roles` と `/etc/ansible/collections` で受け取ります。Kubernetes のジョブの Pod は [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image) にあるものしかマウントせず、それらを使うプレイブックは失敗します。
+Docker では、各ジョブはボリュームのロールとコレクションを `/etc/ansible/roles` と `/etc/ansible/collections` で受け取ります。Kubernetes のジョブの Pod は [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-ee-image) にあるものしかマウントせず、それらを使うプレイブックは失敗します。
 
 values ファイルで、両方を読み取り専用で各ジョブの Pod にマウントします。
 

@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: e5016dafdf4263fd514d2ab000fd549a5803fcf9
+translated_from: b6ba5376338f55419dfeb8785c984443a635a813
 ---
 
 # 凭据
@@ -50,7 +50,7 @@ translated_from: e5016dafdf4263fd514d2ab000fd549a5803fcf9
 | 连接类型：`rte`、`awx`、`aap`、`ascender`、`semaphore`、`rundeck`、`jenkins`、`vault` 和 `cyberark` | 运行器或密钥库从中获取地址和密钥 |
 | 登录类型：`oidc`、`entraid` 和 `ldap` | SSO 提供商或 LDAP 目录用它让用户登录 |
 | `registry`，自 7.9.0 起 | [镜像仓库](registries.html)会把它发送到其地址：谁指定它，谁就决定登录信息发往哪里 |
-| `signing_key`，自 7.9.0 起 | 构建器用它以团队名义对运行时环境的镜像签名 |
+| `signing_key`，自 7.9.0 起 | 构建器用它以团队名义对执行环境的镜像签名 |
 | 运行器引用的任何凭据 | 运行器用它登录，而修改运行器本身也需要管理员 |
 
 其他有权访问凭据的用户只能以只读方式查看这些凭据。能够把这类凭据指向另一台服务器的用户，将收到通过它发送的所有密钥，这就是该规则与运行器规则保持一致的原因。另有三条规则让这些用户无法接触到他们本来无法读取的密钥：

@@ -2,7 +2,7 @@
 layout: default
 title: FAQ zur Bewertung
 nav_order: 6
-translated_from: 731a656c844e6262715e5c8d0a7a291e3b6321f2
+translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
 ---
 
 # FAQ zur Bewertung
@@ -36,7 +36,7 @@ Was verschlüsselt wird und mit welchen Schlüsseln:
 
 | Frage | Antwort |
 |---|---|
-| Werden Daten bei der Übertragung verschlüsselt? | Mit [HTTPS](../security/https.html), bereitgestellt von der Anwendung oder Ihrem Reverse Proxy, und `wss://` zwischen der Anwendung und ihren Laufzeitumgebungen. |
+| Werden Daten bei der Übertragung verschlüsselt? | Mit [HTTPS](../security/https.html), bereitgestellt von der Anwendung oder Ihrem Reverse Proxy, und `wss://` zwischen der Anwendung und ihren Ausführungsumgebungen. |
 | Werden Daten im Ruhezustand verschlüsselt? | Jedes gespeicherte Secret wird von der Anwendung mit AES-256 verschlüsselt. Jobs und ihre Ausgabe werden so gespeichert, wie sie sind: Verwenden Sie die Verschlüsselung im Ruhezustand der Datenbank selbst. Siehe [Gespeicherte Secrets](measures.html#stored-secrets). |
 | Wer hält die Schlüssel? | Sie: Das [`ENCRYPTION_SECRET`](../security/secrets.html) setzen Sie selbst, es bleibt aus Backups heraus und kann rotiert werden. |
 | Können Secrets in unserem Vault bleiben? | Ja: [HashiCorp Vault und CyberArk](../secret-stores/) werden gelesen, wenn ein Job sie braucht. |

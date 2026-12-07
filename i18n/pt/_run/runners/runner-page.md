@@ -3,7 +3,7 @@ layout: default
 title: "Definições de um runner"
 parent: Runners
 nav_order: 3
-translated_from: 75712fa0b088e7661ffd9e8e74c9780e269888bd
+translated_from: ad871a50242485eae263cd826f1795ea67641e61
 ---
 
 # Definições de um runner
@@ -57,7 +57,7 @@ O separador Definições gere um runner AnsibleForms a partir do controlador, se
 
 Um runner Node em modo base de dados (obsoleto) não tem socket: lê estas definições das suas próprias variáveis, e o separador indica-o.
 
-**Imagem predefinida.** A partir da 7.9.0 um [Runner](../rte/runner/) ligado, que executa cada tarefa num contentor próprio, tem uma **Imagem predefinida** neste separador: a imagem em que correm as suas tarefas quando o formulário não indica nenhuma. Oferece `rte-full`, `rte-core` e os ambientes de execução do Designer com uma compilação bem-sucedida. Deixada em **A sua própria imagem (RTE_IMAGE)**, as tarefas correm no `RTE_IMAGE` do Runner. Um formulário indica a sua com `executionEnvironment` (consulte [O seu ambiente de execução](../forms/ansible.html#its-runtime-environment)). Um runner Node executa cada tarefa na sua própria imagem, por isso o seu separador não tem esse campo.
+**Imagem predefinida.** A partir da 7.9.0 um [Runner](../rte/runner/) ligado, que executa cada tarefa num contentor próprio, tem uma **Imagem predefinida** neste separador: a imagem em que correm as suas tarefas quando o formulário não indica nenhuma. Oferece `rte-full`, `rte-core` e os ambientes de execução do Designer com uma compilação bem-sucedida. Deixada em **A sua própria imagem (RTE_IMAGE)**, as tarefas correm no `RTE_IMAGE` do Runner. Um formulário indica a sua com `executionEnvironment` (consulte [O seu ambiente de execução](../forms/ansible.html#its-execution-environment)). Um runner Node executa cada tarefa na sua própria imagem, por isso o seu separador não tem esse campo.
 
 ---
 

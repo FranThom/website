@@ -3,7 +3,7 @@ layout: default
 title: Typy poświadczeń
 parent: Poświadczenia
 nav_order: 1
-translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
+translated_from: 67d992c5000a6b45e49070a0892e14c9f93f6ae2
 ---
 
 # Typy poświadczeń
@@ -38,8 +38,8 @@ Typ mówi, do czego służy poświadczenie. Decyduje, o które pola pyta okno i 
 | Semaphore, Rundeck | Token API i adres tego produktu | Runner tego typu |
 | Jenkins | Użytkownik, jego token API i adres Jenkinsa | Runner Jenkins |
 | HashiCorp Vault | Token i adres, którymi loguje się magazyn Vault | Magazyn sekretów [HashiCorp Vault](../secret-stores/hashicorp-vault.html) |
-| Rejestr kontenerów | Użytkownik i jego hasło lub token, bez adresu: ten ma rejestr. Od 7.9.0 | [Rejestr](../registries.html), do którego builder wypycha środowiska uruchomieniowe, a runner je z niego pobiera |
-| Klucz podpisu | Prywatny klucz cosign i jego hasło. Od 7.9.0 | `sign` środowiska uruchomieniowego, którym [builder](../rte/builder.html) podpisuje swój obraz |
+| Rejestr kontenerów | Użytkownik i jego hasło lub token, bez adresu: ten ma rejestr. Od 7.9.0 | [Rejestr](../registries.html), do którego builder wypycha środowiska wykonawcze, a runner je z niego pobiera |
+| Klucz podpisu | Prywatny klucz cosign i jego hasło. Od 7.9.0 | `sign` środowiska wykonawczego, którym [builder](../rte/builder.html) podpisuje swój obraz |
 
 Poświadczenie bazy danych może być typu MySQL, MSSQL, PostgreSQL, Oracle lub MongoDB. Od wersji 7.5.0 wybiera je baza danych z [Połączenia > Bazy danych](../databases.html), a aktualizacja do 7.5.0 tworzy jedną bazę danych dla każdego z nich, o tej samej nazwie.
 

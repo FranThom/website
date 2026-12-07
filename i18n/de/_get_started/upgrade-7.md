@@ -3,7 +3,7 @@ layout: default
 title: Auf v7 aktualisieren
 parent: Aktualisieren
 nav_order: 0.5
-translated_from: 4a686c96219fa0f0144b17898d87f48438fb466f
+translated_from: b9bc64e051d3a3a4214da817aa15269ee166932d
 ---
 
 # Auf v7 aktualisieren
@@ -85,7 +85,7 @@ Version 7 ändert, wie Playbooks laufen, und verschärft mehrere Standardwerte. 
 
 ### Playbooks laufen auf einem Runner
 
-Version 7 führt `ansible-playbook` nicht mehr im AnsibleForms-Container aus, und das App-Image enthält weder ansible noch python. Der Job eines Playbook-Formulars geht an einen [Runner](runners.html) vom Typ AnsibleForms, der ihn in einer Laufzeitumgebung ausführt, einem Image mit python, ansible-core und den Collections (siehe [Wie ein Job läuft](run/)). Wie Sie AnsibleForms installieren, bestimmt, welcher Runner neben der App läuft:
+Version 7 führt `ansible-playbook` nicht mehr im AnsibleForms-Container aus, und das App-Image enthält weder ansible noch python. Der Job eines Playbook-Formulars geht an einen [Runner](runners.html) vom Typ AnsibleForms, der ihn in einer Ausführungsumgebung ausführt, einem Image mit python, ansible-core und den Collections (siehe [Wie ein Job läuft](run/)). Wie Sie AnsibleForms installieren, bestimmt, welcher Runner neben der App läuft:
 
 | Wie Sie AnsibleForms betreiben | Sein Runner |
 |---|---|
@@ -101,7 +101,7 @@ Seit 7.3.0 verbindet sich die App mit dem Runner und hält einen WebSocket offen
 | `RTE_MODE` | `inbound`: die App verbindet sich mit dem Runner. Ein Runner in einem anderen Netzwerk verwendet `outbound` (siehe [Modi](rte/modes.html)). |
 | `RTE_TOKEN` | Ein Token mit mindestens 16 Zeichen. Die App meldet sich damit am Socket des Runners an, und der Runner verweigert ohne Token den Start. |
 | `RTE_FILES` | `local`, wenn der Runner denselben persistenten Ordner einhängt wie die App, wie neben ihr, damit er die Playbooks und die Repositories findet. |
-| `AF_ROLE` | Nur beim Node-Runner: `rte`. Die Images der Laufzeitumgebungen setzen es bereits. |
+| `AF_ROLE` | Nur beim Node-Runner: `rte`. Die Images der Ausführungsumgebungen setzen es bereits. |
 
 Geben Sie den Jobs dann, was der App-Container von 6.5 für ansible eingehängt hat: `ansible.cfg` unter `/etc/ansible/ansible.cfg`, Ihre Rollen unter `/etc/ansible/roles`, Ihre Collections unter `/etc/ansible/collections` und den ssh-Ordner unter `/home/node/.ssh`:
 
@@ -133,9 +133,9 @@ Der Seed liest `RTE_TOKEN` aus der Umgebung der App. Siehe [Runner](runners.html
 > **Derselbe Vertrag für App und Runner** Die App löst die Anmeldedaten eines Jobs auf und übergibt sie dem Runner, versiegelt für genau diesen Runner, und beide müssen denselben Vertrag sprechen: 3 seit 7.3.0, in den Socket-Modi. Ein Runner mit einem anderen Vertrag wird abgelehnt: halten Sie den Runner auf der Version der App und aktualisieren Sie beide gemeinsam. Ein Runner einer älteren 7er-Version funktioniert weiter, solange der Vertrag gleich bleibt (siehe [Der Vertrag](rte/images.html#the-contract)).
 
 
-### Was das RTE-Image enthält
+### Was das EE-Image enthält
 
-Die Images der Laufzeitumgebungen gibt es in drei Schichten, jede auf der vorherigen aufgebaut: Der Runner führt jeden Job in einer davon aus (`RTE_IMAGE`), und der Node-Runner läuft selbst in einer. Wählen Sie die, die zu Ihren Playbooks passt:
+Die Images der Ausführungsumgebungen gibt es in drei Schichten, jede auf der vorherigen aufgebaut: Der Runner führt jeden Job in einer davon aus (`RTE_IMAGE`), und der Node-Runner läuft selbst in einer. Wählen Sie die, die zu Ihren Playbooks passt:
 
 | Image | Inhalt |
 |---|---|
@@ -146,7 +146,7 @@ Die Images der Laufzeitumgebungen gibt es in drei Schichten, jede auf der vorher
 Der Wechsel von 6.5 (ansible 12 mit ansible-core 2.19) ändert für Ihre Playbooks außerdem Folgendes:
 
 - **ansible-core 2.21:** lesen Sie die [Porting Guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html) für 2.20 und 2.21.
-- **Python 3.14:** die Images der Laufzeitumgebungen laufen auf python 3.14.
+- **Python 3.14:** die Images der Ausführungsumgebungen laufen auf python 3.14.
 - **Kein `boto` mehr:** die alte Bibliothek `boto` 2 ist weg. Die Collection `amazon.aws` verwendet `boto3`, das enthalten ist.
 
 Zwei Umgebungsvariablen gehören jetzt zum Runner und werden von der App nicht mehr gelesen, setzen Sie sie daher auf dem Runner:
@@ -159,11 +159,11 @@ Zwei Umgebungsvariablen gehören jetzt zum Runner und werden von der App nicht m
 
 ### Die Container laufen als uid 1000
 
-Die App- und RTE-Images laufen als Benutzer `node` (uid 1000) statt als root, und ihr Home-Ordner ist `/home/node`:
+Die App- und EE-Images laufen als Benutzer `node` (uid 1000) statt als root, und ihr Home-Ordner ist `/home/node`:
 
 - **Geben Sie uid 1000 einmalig die Volumes.** Für die persistenten und ssh-Volumes führen Sie `docker run --rm -v <volume>:/v alpine chown -R 1000:1000 /v` aus; für einen Host-Ordner `sudo chown -R 1000:1000 <folder>`. Auf Kubernetes setzen Sie `fsGroup: 1000`.
 - **Hängen Sie den ssh-Ordner unter `/home/node/.ssh` ein**, nicht unter `/root/.ssh`. Wenn Sie [`HOME_PATH`](customization/paths.html#env_HOME_PATH) auf `/root` gesetzt haben, entfernen Sie es oder setzen Sie es auf `/home/node`.
-- **Ihr eigenes RTE-Image**, das auf einer RTE-Schicht aufbaut, wechselt für seine Installationen zu `USER root` und am Ende zurück zu `USER node`.
+- **Ihr eigenes EE-Image**, das auf einer RTE-Schicht aufbaut, wechselt für seine Installationen zu `USER root` und am Ende zurück zu `USER node`.
 
 
 ### Die Startvalidierung ist eingeschaltet

@@ -3,7 +3,7 @@ layout: default
 title: "Impostazioni di un runner"
 parent: Runner
 nav_order: 3
-translated_from: 75712fa0b088e7661ffd9e8e74c9780e269888bd
+translated_from: ad871a50242485eae263cd826f1795ea67641e61
 ---
 
 # Impostazioni di un runner
@@ -57,7 +57,7 @@ La scheda Impostazioni gestisce un runner AnsibleForms dal controller, senza mod
 
 Un runner Node in modalità database (deprecata) non ha un socket: legge queste impostazioni dalle proprie variabili, e la scheda lo dice.
 
-**Immagine predefinita.** Dalla 7.9.0 un [Runner](../rte/runner/) connesso, che esegue ogni job in un container a sé, ha in questa scheda un'**Immagine predefinita**: l'immagine in cui girano i suoi job quando il loro modulo non ne indica nessuna. Offre `rte-full`, `rte-core` e gli ambienti di esecuzione del Designer con una build riuscita. Lasciata su **La sua immagine (RTE_IMAGE)**, i job girano nell'`RTE_IMAGE` del Runner. Un modulo indica la propria con `executionEnvironment` (vedi [Il suo ambiente di esecuzione](../forms/ansible.html#its-runtime-environment)). Un runner Node esegue ogni job nella propria immagine, quindi la sua scheda non ha un campo del genere.
+**Immagine predefinita.** Dalla 7.9.0 un [Runner](../rte/runner/) connesso, che esegue ogni job in un container a sé, ha in questa scheda un'**Immagine predefinita**: l'immagine in cui girano i suoi job quando il loro modulo non ne indica nessuna. Offre `rte-full`, `rte-core` e gli ambienti di esecuzione del Designer con una build riuscita. Lasciata su **La sua immagine (RTE_IMAGE)**, i job girano nell'`RTE_IMAGE` del Runner. Un modulo indica la propria con `executionEnvironment` (vedi [Il suo ambiente di esecuzione](../forms/ansible.html#its-execution-environment)). Un runner Node esegue ogni job nella propria immagine, quindi la sua scheda non ha un campo del genere.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: An image per job
-parent: Runtime environments
+parent: Execution environments
 nav_order: 5
 ---
 
@@ -16,7 +16,7 @@ Which image a job runs in, the images a runner allows, private images
 
 ---
 
-For administrators: from 7.9.0 the [Runner](runner/) runs each job in the image of a runtime environment, chosen per job.
+For administrators: from 7.9.0 the [Runner](runner/) runs each job in the image of an execution environment, chosen per job.
 
 ---
 
@@ -28,7 +28,7 @@ A job runs in the image `RTE_IMAGE` names, `ghcr.io/ansibleforms/ansibleforms-rt
 
 ## Which image
 
-From 7.9.0 a job may run in another image, which the controller sends with the job and the runner pulls before it starts the job. The image is the one its form names with `executionEnvironment`, else the runner's **Default image** on [its page](../runners/runner-page.html#the-settings-tab), else `RTE_IMAGE`. The controller offers only its allowed images: a form names `rte-full`, `rte-core` or a runtime environment of the Designer with a successful build (see [Its runtime environment](../forms/ansible.html#its-runtime-environment)).
+From 7.9.0 a job may run in another image, which the controller sends with the job and the runner pulls before it starts the job. The image is the one its form names with `executionEnvironment`, else the runner's **Default image** on [its page](../runners/runner-page.html#the-settings-tab), else `RTE_IMAGE`. The controller offers only its allowed images: a form names `rte-full`, `rte-core` or an execution environment of the Designer with a successful build (see [Its execution environment](../forms/ansible.html#its-execution-environment)).
 
 A Node runner runs every job in its own image, so a job that names an image fails there, saying so.
 

@@ -3,7 +3,7 @@ layout: default
 title: 原生安装
 parent: 安装
 nav_order: 2
-translated_from: 7ff4bce27b0acab6e65225f2b6d85e26ff06106e
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # 原生安装
@@ -53,7 +53,7 @@ translated_from: 7ff4bce27b0acab6e65225f2b6d85e26ff06106e
 
 * **AnsibleForms**：应用 GitHub release 中的发行包 `ansibleforms-<version>-linux-<arch>.tar.gz`，即为Node.js 构建的应用。没有发行包的版本会提示 *不使用容器安装需要 AnsibleForms 7.3.0 或更高版本。*
 * **Node.js**：发行包指定的主版本的最新版本，来自 nodejs.org
-* **Python 和 Ansible**：先安装 uv，再用它安装 RTE 镜像所用的 Python，以及一个包含 Ansible 和full RTE 镜像所含库的虚拟环境，然后安装其 Ansible collection（参见 [RTE 镜像](../rte/images.html)）。这需要几分钟
+* **Python 和 Ansible**：先安装 uv，再用它安装 EE 镜像所用的 Python，以及一个包含 Ansible 和full EE 镜像所含库的虚拟环境，然后安装其 Ansible collection（参见 [EE 镜像](../rte/images.html)）。这需要几分钟
 * **初始文件**：[docker-compose 项目](https://github.com/ansibleforms/docker) 的 `data` 文件夹中的表单、playbook 和设置，与全新的 Docker Compose 安装得到的相同。运行器只保留其 Ansible 配置、ssh 和 git 设置
 
 对于控制器，它随后会在 MariaDB 中创建 `AnsibleForms` schema，以及一个以实例命名的数据库用户，该用户对该 schema 拥有全部权限，对其他内容没有任何权限，并且只能从此服务器登录。

@@ -2,7 +2,7 @@
 layout: default
 title: Pré-requisitos
 nav_order: 5
-translated_from: c66dba8b676679047919ab409488e1152531d58f
+translated_from: b3c526d4532d92b5d6408b3abce5814c9cdf12af
 ---
 
 # Pré-requisitos

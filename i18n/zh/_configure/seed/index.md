@@ -5,7 +5,7 @@ nav_order: 4
 has_children: true
 has_toc: false
 permalink: /seed/
-translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
+translated_from: 9cc290f67e3265e4dbe8263791e5405d130120b7
 ---
 
 # 配置种子
@@ -32,7 +32,7 @@ translated_from: f390ad4a2fa57013cde87fed66a95ff8826da688
 | `runners`          | 作业的运行位置：AnsibleForms、AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins            |
 | `secret_stores`    | 密钥库（HashiCorp Vault 等）                                                      |
 | `credentials`      | 凭据                                                                              |
-| `registries`       | 运行时环境的容器镜像仓库，从 7.9.0 起                                               |
+| `registries`       | 执行环境的容器镜像仓库，从 7.9.0 起                                               |
 | `databases`        | 表单查询的数据库及其凭据，从 7.5.0 起                                               |
 | `sso`              | SSO 提供商：Entra ID 和 OIDC（7.8.0 之前为 `oauth2`）                              |
 | `repositories`     | Git 仓库，以及应用从每个仓库读取的内容                                              |

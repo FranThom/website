@@ -57,7 +57,7 @@ Two more run on every pull request and report on it:
 The code and what it depends on are checked again after they merge:
 
 * **CodeQL** also analyses every push to `main` and to the release branches, and the whole code base every week: a new CodeQL rule then also checks the code merged before it.
-* **Dependabot** opens a pull request for each new version of a dependency: the npm packages of the server and the interface, the Python packages of the runtime environment, and the GitHub Actions of the pipelines every week, and the base images of the containers every day.
+* **Dependabot** opens a pull request for each new version of a dependency: the npm packages of the server and the interface, the Python packages of the execution environment, and the GitHub Actions of the pipelines every week, and the base images of the containers every day.
 * The base images are pinned by digest (`node:26-trixie-slim@sha256:...`), so a build uses exactly the reviewed image. Dependabot moves the digest when the image is rebuilt upstream.
 
 ---
@@ -67,8 +67,8 @@ The code and what it depends on are checked again after they merge:
 A release is built and published by GitHub Actions only, never from a developer's machine:
 
 * A release is cut from `main` (or `release/6.x`), with a changelog built from its pull requests.
-* The images are built by the [Publish workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) and pushed to the GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, with [the runtime environment images](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) next to it. The workflow and its logs are public, so anyone can see what went into an image.
-* The application and runtime environment images run as the unprivileged `node` user (uid 1000), never as root.
+* The images are built by the [Publish workflow](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) and pushed to the GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, with [the execution environment images](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml) next to it. The workflow and its logs are public, so anyone can see what went into an image.
+* The application and execution environment images run as the unprivileged `node` user (uid 1000), never as root.
 
 ---
 

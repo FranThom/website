@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Aktualisieren
 nav_order: 4
-translated_from: fa2d66055d3b9129c2c23753cd54bd4f646cb3ad
+translated_from: d9a82ec89cef4d21a090707951e18e9e66659f46
 ---
 
 # Kubernetes
@@ -49,7 +49,7 @@ Das Chart installiert seit 7.3.0 mit `runner.enabled` auch einen einzelnen Runne
 
 ## Von 7.8 auf 7.9
 
-Chart 7.9.0 führt den [Runner](../rte/runner/) in Go anstelle des Node-Runners aus, jeden Job in einem eigenen Pod (siehe [Das RTE-Image wählen](../installation/kubernetes.html#4-choose-the-rte-image)):
+Chart 7.9.0 führt den [Runner](../rte/runner/) in Go anstelle des Node-Runners aus, jeden Job in einem eigenen Pod (siehe [Das EE-Image wählen](../installation/kubernetes.html#4-choose-the-ee-image)):
 
 * Playbook-Dateien vom geteilten Volume gehören ins Repository oder in `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` behält den Node-Runner, jeden Job wie bisher in seinem Container
@@ -57,7 +57,7 @@ Chart 7.9.0 führt den [Runner](../rte/runner/) in Go anstelle des Node-Runners 
 
 ### Playbooks mit Rollen oder Collections vom Volume
 
-Unter Docker bekommt jeder Job die Rollen und Collections des Volumes, in `/etc/ansible/roles` und `/etc/ansible/collections`. Unter Kubernetes bindet sein Pod nur ein, was [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image) aufführt: ein Playbook mit ihnen scheitert.
+Unter Docker bekommt jeder Job die Rollen und Collections des Volumes, in `/etc/ansible/roles` und `/etc/ansible/collections`. Unter Kubernetes bindet sein Pod nur ein, was [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-ee-image) aufführt: ein Playbook mit ihnen scheitert.
 
 Binden Sie beide schreibgeschützt in jeden Pod eines Jobs ein, in Ihrer Values-Datei:
 

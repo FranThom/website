@@ -3,7 +3,7 @@ layout: default
 title: ネイティブ
 parent: インストール
 nav_order: 2
-translated_from: 7ff4bce27b0acab6e65225f2b6d85e26ff06106e
+translated_from: 595cf70ab4adcc447c6b74d969637b428e6f1027
 ---
 
 # ネイティブインストール
@@ -53,7 +53,7 @@ translated_from: 7ff4bce27b0acab6e65225f2b6d85e26ff06106e
 
 * **AnsibleForms** : アプリの GitHub リリースにあるリリースバンドル `ansibleforms-<version>-linux-<arch>.tar.gz` 。Node.js 向けにビルドされたアプリです。バンドルがないバージョンでは *コンテナーなしには AnsibleForms 7.3.0 以降が必要です。* と表示されます
 * **Node.js** : バンドルが指定するメジャーバージョンの最新リリース。nodejs.org から取得します
-* **Python と Ansible** : まず uv を入れ、それを使って RTE イメージと同じ Python と、Ansible およびfull RTE イメージのライブラリを含む仮想環境を用意し、その Ansible コレクションを入れます（ [RTE イメージ](../rte/images.html) を参照）。数分かかります
+* **Python と Ansible** : まず uv を入れ、それを使って EE イメージと同じ Python と、Ansible およびfull EE イメージのライブラリを含む仮想環境を用意し、その Ansible コレクションを入れます（ [EE イメージ](../rte/images.html) を参照）。数分かかります
 * **初期ファイル** : [docker-compose プロジェクト](https://github.com/ansibleforms/docker) の `data` フォルダーにあるフォーム、プレイブック、設定です。新規の Docker Compose インストールと同じものです。ランナーは Ansible の設定、ssh と git の設定だけを残します
 
 コントローラーの場合は、さらに MariaDB に `AnsibleForms` スキーマを作成し、インスタンス名を付けたデータベースユーザーを作成します。このユーザーはそのスキーマに対するすべての権限を持ち、それ以外には権限を持たず、このサーバーからのみサインインできます。

@@ -2,7 +2,7 @@
 layout: default
 title: 概念
 nav_order: 4
-translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
+translated_from: b346a0c14aa2970bb64aa6a9144293d4c3ab8243
 ---
 
 # 概念
@@ -31,7 +31,7 @@ translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
 | **[ランナー](runners.html)** | ジョブの実行場所。 **接続 > ランナー** で追加します。プレイブックには AnsibleForms ランナー（種類 `rte` ）、テンプレートやジョブには `awx` （AWX、または派生の `aap` や `ascender` ）、 `semaphore` 、 `rundeck` 、 `jenkins` を使います。フォームは `runner:` で 1 つを選ぶか、その種類の既定のランナーで実行されます |
 | **[AnsibleForms ランナー](rte/runner/)** | AnsibleForms 独自のランナーで、種類は `rte` （アプリでは **AnsibleForms** ）。各ジョブを専用のコンテナーまたは Pod で実行する Go のプログラム、Runner です |
 | **[Node ランナー](rte/run.html)** | 最初の AnsibleForms ランナー。 `AF_ROLE=rte` で起動したサーバーで、すべてのプレイブックを自身のコンテナー内で実行します。非推奨で、8.0 で削除されます |
-| **[ランタイム環境](runtime-environments.html)** | 略して RTE。ジョブが実行されるイメージで、python、ansible-core、コレクションを備えます（ `ansibleforms-rte-full` または独自のもの） |
+| **[実行環境](runtime-environments.html)** | 略して EE。ジョブが実行されるイメージで、python、ansible-core、コレクションを備えます（ `ansibleforms-rte-full` または独自のもの） |
 | **[承認ポイント](forms/approval.html)** | 承認ロールを持つユーザーが承認または拒否するまで、ジョブを一時停止する箇所 |
 | **[ワークフロー](workflows/)** | 成功時、失敗時、または常にでつながれたプレイブック、承認、その他のワークフローのグラフ。AWX の構文で記述します |
 | **[マルチステップフォーム](forms/multistep.html)** | 7 以降は非推奨。複数のプレイブックやテンプレートを順に実行するフォームで、ワークフローが置き換えます |

@@ -3,7 +3,7 @@ layout: default
 title: Typen referenties
 parent: Inloggegevens
 nav_order: 1
-translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
+translated_from: 67d992c5000a6b45e49070a0892e14c9f93f6ae2
 ---
 
 # Typen referenties
@@ -38,8 +38,8 @@ Het type zegt waarvoor een referentie dient. Het bepaalt welke velden het dialoo
 | Semaphore, Rundeck | Het API-token en het adres van dat product | Een runner van dat type |
 | Jenkins | Een gebruiker, het API-token en het adres van een Jenkins | Een Jenkins-runner |
 | HashiCorp Vault | Het token en het adres waarmee een Vault-store zich aanmeldt | Een [HashiCorp Vault](../secret-stores/hashicorp-vault.html)-secret store |
-| Container-registry | Een gebruiker en haar wachtwoord of token, zonder adres: dat staat in de registry. Vanaf 7.9.0 | Een [registry](../registries.html), waarheen een builder de runtime-omgevingen pusht en waaruit een runner ze pullt |
-| Ondertekeningssleutel | Een privésleutel van cosign en zijn wachtwoord. Vanaf 7.9.0 | De `sign` van een runtime-omgeving, waarmee een [builder](../rte/builder.html) zijn image ondertekent |
+| Container-registry | Een gebruiker en haar wachtwoord of token, zonder adres: dat staat in de registry. Vanaf 7.9.0 | Een [registry](../registries.html), waarheen een builder de uitvoeringsomgevingen pusht en waaruit een runner ze pullt |
+| Ondertekeningssleutel | Een privésleutel van cosign en zijn wachtwoord. Vanaf 7.9.0 | De `sign` van een uitvoeringsomgeving, waarmee een [builder](../rte/builder.html) zijn image ondertekent |
 
 Een databasereferentie kan van het type MySQL, MSSQL, PostgreSQL, Oracle of MongoDB zijn. Vanaf 7.5.0 wordt ze gekozen door een database uit [Verbindingen > Databases](../databases.html), en de upgrade naar 7.5.0 maakt voor elke databasereferentie een database met dezelfde naam.
 
@@ -100,6 +100,6 @@ Ze meldt zich met het een of het ander aan, nooit met beide: bij opslaan wist ee
 
 Wanneer een formulier de referentie in `ansibleCredentials` noemt, schrijft de runner de sleutel, in de container waarin het playbook draait, naar een privé tijdelijk bestand (in een eigen map, alleen leesbaar voor zijn gebruiker) en geeft hem aan het playbook door als `ansible_ssh_private_key_file`. Een sleutel met een wachtwoordzin wordt geladen in een `ssh-agent` die alleen voor die job wordt gestart, en het bestand wordt verwijderd zodra hij geladen is. Het bestand en de agent zijn weg wanneer de job eindigt, ook bij een mislukte of afgebroken job, zodat er geen sleutel achterblijft.
 
-De [RTE-images](../rte/images.html) hebben `ssh-agent` en `ssh-add`; op een eigen image zonder ze faalt een job met een sleutel met wachtwoordzin, met die melding.
+De [EE-images](../rte/images.html) hebben `ssh-agent` en `ssh-add`; op een eigen image zonder ze faalt een job met een sleutel met wachtwoordzin, met die melding.
 
 De `credentials` van een formulier die een SSH-referentie noemen, geven de sleutel aan het playbook als `private_key`, en de wachtwoordzin als `private_key_passphrase`. In de [configuratie-seed](../seed/) is de sleutel de `client_key` van de referentie en de wachtwoordzin `key_passphrase`.

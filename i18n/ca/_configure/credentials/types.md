@@ -3,7 +3,7 @@ layout: default
 title: Tipus de credencial
 parent: Credencials
 nav_order: 1
-translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
+translated_from: 67d992c5000a6b45e49070a0892e14c9f93f6ae2
 ---
 
 # Tipus de credencial
@@ -100,6 +100,6 @@ Inicia la sessió amb l'una o l'altra, mai amb les dues: en desar, una clau elim
 
 Quan un formulari nomena la credencial a `ansibleCredentials`, el runner escriu la clau, al contenidor on s'executa el playbook, en un fitxer temporal privat (una carpeta pròpia, llegible només pel seu usuari) i la passa al playbook com a `ansible_ssh_private_key_file`. Una clau amb frase de pas es carrega en un `ssh-agent` iniciat només per a aquesta tasca, i el fitxer s'elimina un cop carregada. El fitxer i l'agent desapareixen quan acaba la tasca, incloses les fallides o avortades, de manera que no queda cap clau enrere.
 
-Les [imatges RTE](../rte/images.html) tenen `ssh-agent` i `ssh-add`; una imatge pròpia sense aquestes eines fa fallar, i ho diu, una tasca la clau de la qual té frase de pas.
+Les [imatges EE](../rte/images.html) tenen `ssh-agent` i `ssh-add`; una imatge pròpia sense aquestes eines fa fallar, i ho diu, una tasca la clau de la qual té frase de pas.
 
 Les `credentials` d'un formulari que nomenen una credencial SSH passen la clau al playbook com a `private_key`, i la seva frase de pas com a `private_key_passphrase`. A la [llavor de configuració](../seed/), la clau és el `client_key` de la credencial i la seva frase de pas, `key_passphrase`.

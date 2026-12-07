@@ -3,7 +3,7 @@ layout: default
 title: Ansible 自己的布局
 parent: Git 仓库
 nav_order: 9
-translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
+translated_from: 459dcb16d7c8e62f6148efa79703000e090f70a0
 ---
 
 # 采用 Ansible 自己布局的仓库
@@ -140,7 +140,7 @@ inventory: inventories/production/hosts.yaml
 
 | 运行器 | 它们来自哪里 |
 |---|---|
-| 用 Go 编写的 [Runner](../rte/runner/) | 作业的镜像，即一个[运行时环境](../runtime-environments.html)，以及 [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) 为每个作业提供的文件 |
+| 用 Go 编写的 [Runner](../rte/runner/) | 作业的镜像，即一个[执行环境](../runtime-environments.html)，以及 [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) 为每个作业提供的文件 |
 | [Node 运行器](../rte/run.html) | 它自己的容器：它的镜像，以及挂载在 `/etc/ansible/collections`、`/etc/ansible/roles` 和 `/etc/ansible/ansible.cfg` 的内容 |
 
 [Docker Compose](../installation/docker-compose.html) 项目通过 `RTE_JOB_MOUNTS` 把应用的 `ansible.cfg`、角色和 collection 放在每个作业的 `/etc/ansible` 中。Ansible 只读取一个 `ansible.cfg`，即它找到的第一个：仓库根目录下的 `ansible.cfg` 优先于 `/etc/ansible` 中的那个。

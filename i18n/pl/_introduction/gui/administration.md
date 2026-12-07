@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
+translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
 ---
 
 # Administracja
@@ -121,12 +121,12 @@ Systemy, z którymi łączy się AnsibleForms, i dane, którymi się w nich logu
 | Strona | Do czego służy |
 |---|---|
 | **Repozytoria** | Repozytoria git, z których pochodzą formularze i playbooki. Zobacz [Repozytoria git](../repositories/). |
-| **Rejestry** | Rejestry kontenerów, do których wypychane są środowiska uruchomieniowe, od 7.9.0. Zobacz [Rejestry](../registries.html). |
+| **Rejestry** | Rejestry kontenerów, do których wypychane są środowiska wykonawcze, od 7.9.0. Zobacz [Rejestry](../registries.html). |
 | **Poświadczenia** | Konta i sekrety, których używają formularze, playbooki i połączenia. Zobacz [Poświadczenia](../credentials.html). |
 | **Magazyny sekretów** | HashiCorp Vault i CyberArk, z których można odczytywać poświadczenia. Zobacz [Magazyny sekretów](../secret-stores/). |
 | **Bazy danych** | Bazy danych, które odpytują formularze, każda ze swoim poświadczeniem. Zobacz [Bazy danych](../databases.html). |
 | **Runnery** | Miejsca, w których działają zadania: runnery AnsibleForms dla playbooków oraz AWX i podobne dla szablonów. Zobacz [Runnery](../runners.html). |
-| **Buildery** | Buildery, które budują obrazy środowisk uruchomieniowych, od 7.9.0. Zobacz [Builder RTE](../rte/builder.html). |
+| **Buildery** | Buildery, które budują obrazy środowisk wykonawczych, od 7.9.0. Zobacz [Builder RTE](../rte/builder.html). |
 | **SSH** | Para kluczy, którą aplikacja łączy się z git, oraz znane hosty. Zobacz [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Powiadomienia** | Serwery SMTP, Slack, Microsoft Teams, Telegram i webhooki. Zobacz [Kanały powiadomień](../notification-channels.html). |
 | **Asystent czatu** | Dostawca AI asystenta czatu. Zobacz [Asystent czatu](../chat/). |

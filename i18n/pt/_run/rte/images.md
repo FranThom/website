@@ -3,7 +3,7 @@ layout: default
 title: O que contém
 parent: Ambientes de execução
 nav_order: 1
-translated_from: e97e3358714823dd97ac7e547031469986014fe8
+translated_from: 6686272f7c16252d1a155a5af656b522f5c77a71
 ---
 
 # O que contém um ambiente de execução
@@ -17,7 +17,7 @@ As três imagens publicadas, a sua, e o contrato que um runner fala
 
 ---
 
-## As imagens RTE
+## As imagens EE
 
 Um ambiente de execução é a imagem em que uma tarefa corre: python, ansible-core, e as collections e bibliotecas que os playbooks usam. São publicados três em camadas, cada uma construída sobre a anterior, com as mesmas tags que o controlador (consulte [Tags das imagens](../installation/#image-tags)):
 

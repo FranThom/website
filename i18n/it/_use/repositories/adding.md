@@ -3,7 +3,7 @@ layout: default
 title: Aggiungere un repository
 parent: Repository Git
 nav_order: 1
-translated_from: 1a9675b7d6f448fc564170d122cedda1da002d71
+translated_from: 070d50f4a7e0323d81006ce2a51dbba7b6118d14
 ---
 
 # Aggiungere un repository

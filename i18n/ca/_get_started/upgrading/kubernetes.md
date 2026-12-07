@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Actualització
 nav_order: 4
-translated_from: fa2d66055d3b9129c2c23753cd54bd4f646cb3ad
+translated_from: d9a82ec89cef4d21a090707951e18e9e66659f46
 ---
 
 # Kubernetes
@@ -49,7 +49,7 @@ Des de la 7.3.0 el chart també instal·la un runner independent, amb `runner.en
 
 ## De la 7.8 a la 7.9
 
-El chart 7.9.0 executa el [Runner](../rte/runner/) en Go en lloc del runner de Node, cada tasca en un pod propi (consulta [Tria la imatge de l'RTE](../installation/kubernetes.html#4-choose-the-rte-image)):
+El chart 7.9.0 executa el [Runner](../rte/runner/) en Go en lloc del runner de Node, cada tasca en un pod propi (consulta [Tria la imatge de l'RTE](../installation/kubernetes.html#4-choose-the-ee-image)):
 
 * Fitxers del playbook al volum compartit: al seu repositori o a `containers.rte.podPerJob.mounts`
 * `containers.rte.podPerJob.enabled: false` manté el runner de Node, cada tasca al seu contenidor com abans
@@ -57,7 +57,7 @@ El chart 7.9.0 executa el [Runner](../rte/runner/) en Go en lloc del runner de N
 
 ### Playbooks que fan servir rols o col·leccions del volum
 
-A Docker cada tasca rep els rols i les col·leccions del volum, a `/etc/ansible/roles` i `/etc/ansible/collections`. A Kubernetes el pod d'una tasca només munta el que indica [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-rte-image), i un playbook que els usa falla.
+A Docker cada tasca rep els rols i les col·leccions del volum, a `/etc/ansible/roles` i `/etc/ansible/collections`. A Kubernetes el pod d'una tasca només munta el que indica [`containers.rte.podPerJob.mounts`](../installation/kubernetes.html#4-choose-the-ee-image), i un playbook que els usa falla.
 
 Munta'ls al pod de cada tasca, només de lectura, al teu fitxer de valors:
 

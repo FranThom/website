@@ -3,7 +3,7 @@ layout: default
 title: Al Dissenyador
 parent: Entorns d'execució
 nav_order: 2
-translated_from: d4156de950e354eeed69eb45c2063e88232ba0bb
+translated_from: dbace3ce2f026d5421777ee6fbe8e26b66cbadbc
 ---
 
 # Entorns d'execució al Dissenyador
@@ -31,7 +31,7 @@ Des de 7.9.0 descrius un entorn d'execució al Dissenyador; un [builder](builder
 
 Cada entorn d'execució es construeix a partir de `ansibleforms-rte-base` de la versió de l'app, de manera que un amb l'etiqueta `app` la imatge del qual es va construir per a una versió anterior es mostra així a la pàgina **Entorns d'execució**, amb **Recompila-los**.
 
-Un formulari executa les seves tasques en un entorn d'execució amb una compilació correcta indicant-lo, `executionEnvironment: rte-netapp`, en un runner que executa cada tasca en un contenidor propi (vegeu [El seu entorn d'execució](../forms/ansible.html#its-runtime-environment)).
+Un formulari executa les seves tasques en un entorn d'execució amb una compilació correcta indicant-lo, `executionEnvironment: rte-netapp`, en un runner que executa cada tasca en un contenidor propi (vegeu [El seu entorn d'execució](../forms/ansible.html#its-execution-environment)).
 
 ---
 
@@ -44,10 +44,10 @@ rte-netapp/
   rte.yaml
 ```
 
-El seu `rte.yaml` llista el que va a la imatge, sota `runner_rte:`:
+El seu `rte.yaml` llista el que va a la imatge, sota `runner_execution_environments:`:
 
 ```yaml
-runner_rte:
+runner_execution_environments:
   - name: rte-netapp
     description: NetApp playbooks of the storage team
     arch: all
@@ -70,6 +70,8 @@ runner_rte:
 ```
 
 Totes les claus excepte el nom es poden ometre; la barra d'eines de la pestanya **YAML** ajusta cada part en un diàleg.
+
+Abans de 7.10.0 la clau era `runner_rte:`, i encara es llegeix: el Designer la reanomena quan desa una entrada del fitxer.
 
 | Clau | Què és |
 |---|---|

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Een image per job
-parent: Runtime-omgevingen
+parent: Uitvoeringsomgevingen
 nav_order: 5
-translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # Een image per job
@@ -17,7 +17,7 @@ In welk image een job draait, de images die een runner toestaat, privé-images
 
 ---
 
-Voor beheerders: vanaf 7.9.0 draait de [Runner](runner/) elke job in het image van een runtime-omgeving, per job gekozen.
+Voor beheerders: vanaf 7.9.0 draait de [Runner](runner/) elke job in het image van een uitvoeringsomgeving, per job gekozen.
 
 ---
 
@@ -29,7 +29,7 @@ Een job draait in het image dat `RTE_IMAGE` noemt, standaard `ghcr.io/ansiblefor
 
 ## Welk image
 
-Vanaf 7.9.0 mag een job in een ander image draaien, dat de controller met de job meestuurt en dat de runner ophaalt voordat hij de job start. Het image is het image dat zijn formulier noemt met `executionEnvironment`, anders het **Standaardimage** van de runner op [zijn pagina](../runners/runner-page.html#the-settings-tab), anders `RTE_IMAGE`. De controller biedt alleen zijn toegestane images aan: een formulier noemt `rte-full`, `rte-core` of een runtime-omgeving van de Designer met een geslaagde build (zie [Zijn runtime-omgeving](../forms/ansible.html#its-runtime-environment)).
+Vanaf 7.9.0 mag een job in een ander image draaien, dat de controller met de job meestuurt en dat de runner ophaalt voordat hij de job start. Het image is het image dat zijn formulier noemt met `executionEnvironment`, anders het **Standaardimage** van de runner op [zijn pagina](../runners/runner-page.html#the-settings-tab), anders `RTE_IMAGE`. De controller biedt alleen zijn toegestane images aan: een formulier noemt `rte-full`, `rte-core` of een uitvoeringsomgeving van de Designer met een geslaagde build (zie [Zijn uitvoeringsomgeving](../forms/ansible.html#its-execution-environment)).
 
 Een Node-runner draait elke job in zijn eigen image, dus een job die een image noemt, mislukt daar, met een melding die dat zegt.
 

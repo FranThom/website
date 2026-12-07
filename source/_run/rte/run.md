@@ -22,7 +22,7 @@ For administrators: the Node runner runs all through 7.x, but a new runner is th
 
 ## What it is
 
-The Node runner is the controller started with `AF_ROLE=rte`, next to python and ansible, without a web interface. It is the first runner of AnsibleForms 7, and the only one that speaks the deprecated database mode. Its image is the runtime environment itself: one of the [published images](images.html), `ansibleforms-rte-base`, `-core` or `-full`, or one built on them, and every playbook runs inside its container as a child process. It is deprecated, and removed in 8.0 together with database mode.
+The Node runner is the controller started with `AF_ROLE=rte`, next to python and ansible, without a web interface. It is the first runner of AnsibleForms 7, and the only one that speaks the deprecated database mode. Its image is the execution environment itself: one of the [published images](images.html), `ansibleforms-rte-base`, `-core` or `-full`, or one built on them, and every playbook runs inside its container as a child process. It is deprecated, and removed in 8.0 together with database mode.
 
 ---
 
@@ -128,7 +128,7 @@ The diagram shows one socket per runner whichever side opened it: the controller
 * **The server** : the same Node.js server as the controller, started with `AF_ROLE=rte` (set in the image) under `tini`
 * **Left out** : the web interface, the login, the scheduler, the worker and every database module, which this role does not load
 * **What it listens on** : its `PORT` (`8000`): `/live` and `/ready` for probes and `/metrics` for Prometheus, and inbound the socket the controller dials, `/rte/v1/socket`. An outbound runner takes no connection from the controller
-* **Python and ansible** : brought by the image layer you pick (see [The RTE images](images.html#the-rte-images))
+* **Python and ansible** : brought by the image layer you pick (see [The EE images](images.html#the-ee-images))
 * **The user** : the server and every playbook run as `node` (uid 1000), never as root
 
 **What it shares with the controller.** Its token, and with `RTE_FILES=local` the controller's files. With `RTE_FILES=transfer`, the default, the playbooks and inventories come with each job, and the runner needs no shared disk:

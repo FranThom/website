@@ -2,7 +2,7 @@
 layout: default
 title: FAQ oceny
 nav_order: 6
-translated_from: 731a656c844e6262715e5c8d0a7a291e3b6321f2
+translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
 ---
 
 # FAQ oceny
@@ -36,7 +36,7 @@ Co jest szyfrowane i jakimi kluczami:
 
 | Pytanie | Odpowiedź |
 |---|---|
-| Czy dane są szyfrowane w trakcie przesyłania? | Przez [HTTPS](../security/https.html), obsługiwany przez aplikację lub twój reverse proxy, oraz `wss://` między aplikacją a jej środowiskami uruchomieniowymi. |
+| Czy dane są szyfrowane w trakcie przesyłania? | Przez [HTTPS](../security/https.html), obsługiwany przez aplikację lub twój reverse proxy, oraz `wss://` między aplikacją a jej środowiskami wykonawczymi. |
 | Czy dane są szyfrowane w spoczynku? | Każdy przechowywany sekret jest szyfrowany przez aplikację algorytmem AES-256. Zadania i ich wyniki są przechowywane bez zmian: użyj szyfrowania w spoczynku samej bazy danych. Zobacz [Przechowywane sekrety](measures.html#stored-secrets). |
 | Kto ma klucze? | Ty: [`ENCRYPTION_SECRET`](../security/secrets.html) ustawiasz sam, jest trzymany poza kopiami zapasowymi i można go rotować. |
 | Czy sekrety mogą zostać w naszym vaulcie? | Tak: [HashiCorp Vault i CyberArk](../secret-stores/) są odczytywane wtedy, gdy zadanie ich potrzebuje. |

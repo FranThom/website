@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 13c9af83ae6fa40d093d365f29f8d474e61c0632
+translated_from: 3141f6742f9ec410336e7f2a54a2bdb1c4c2b2f4
 ---
 
 # Instalacja
@@ -50,20 +50,20 @@ Każda metoda uruchamia obok aplikacji jeden runner, który uruchamia zadania (z
 
 Obraz jest publikowany jako `ghcr.io/ansibleforms/ansibleforms` w GitHub Container Registry, który należy do projektu i nie ogranicza anonimowych pobrań. Każde wydanie od 7.0.0 jest publikowane wyłącznie tam, a wydania 6.x również tam są.
 
-Od wersji 7 playbooki działają w środowisku uruchomieniowym, obrazie publikowanym w trzech warstwach obok aplikacji (zobacz [Obrazy RTE](../rte/images.html)):
+Od wersji 7 playbooki działają w środowisku wykonawczym, obrazie publikowanym w trzech warstwach obok aplikacji (zobacz [Obrazy RTE](../rte/images.html)):
 
 | Obraz | Czym jest |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms` | Aplikacja webowa i API, bez pythona i ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Środowisko uruchomieniowe bez pythona i ansible: baza dla własnego obrazu |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | Środowisko wykonawcze bez pythona i ansible: baza dla własnego obrazu |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | Baza z pythonem, ansible-core i kilkoma bibliotekami: ten, do którego dodajesz swoje kolekcje |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full` | Core z pakietem `ansible`, jego kolekcjami i bibliotekami: domyślne środowisko uruchomieniowe |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full` | Core z pakietem `ansible`, jego kolekcjami i bibliotekami: domyślne środowisko wykonawcze |
 
-Cztery obrazy są budowane w tym samym przebiegu i mają te same tagi, więc tag obrazu RTE zawsze odpowiada tagowi aplikacji. Od wersji 7.6.0 każdy tag zawiera obraz dla `linux/amd64` i jeden dla `linux/arm64`, a Docker, Podman i Kubernetes same pobierają ten, który pasuje do hosta. Obraz [runnera AnsibleForms](../rte/runner/), `ghcr.io/ansibleforms/ansibleforms-rte-runner`, pochodzi z osobnego repozytorium, a jego wersje od 7.8.0 podążają za wersjami aplikacji.
+Cztery obrazy są budowane w tym samym przebiegu i mają te same tagi, więc tag obrazu EE zawsze odpowiada tagowi aplikacji. Od wersji 7.6.0 każdy tag zawiera obraz dla `linux/amd64` i jeden dla `linux/arm64`, a Docker, Podman i Kubernetes same pobierają ten, który pasuje do hosta. Obraz [runnera AnsibleForms](../rte/runner/), `ghcr.io/ansibleforms/ansibleforms-rte-runner`, pochodzi z osobnego repozytorium, a jego wersje od 7.8.0 podążają za wersjami aplikacji.
 
 Stare repozytorium Docker Hub, `ansibleguy/ansibleforms`, nie jest już aktualizowane. Zachowuje istniejące wydania, ale nie dostaje nowych wersji żadnej z linii. Jeśli pobierasz z niego obrazy, przejdź na `ghcr.io/ansibleforms/ansibleforms` z tym samym tagiem, aby nadal otrzymywać aktualizacje.
 
-Na każdym obrazie dostępne są następujące tagi; obrazy RTE zaczynają się od 7.0.0, więc nie mają tagów 6.x:
+Na każdym obrazie dostępne są następujące tagi; obrazy EE zaczynają się od 7.0.0, więc nie mają tagów 6.x:
 
 | Tag | Wskazuje na |
 |---|---|

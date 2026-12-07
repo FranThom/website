@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
+translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
 ---
 
 # 管理
@@ -121,12 +121,12 @@ AnsibleForms 访问的系统，以及登录这些系统所用的凭据。
 | 页面 | 用途 |
 |---|---|
 | **仓库** | 表单和 playbook 所来自的 git 仓库。参见 [Git 仓库](../repositories/)。 |
-| **镜像仓库** | 运行时环境推送到的容器镜像仓库，自 7.9.0 起。参见[镜像仓库](../registries.html)。 |
+| **镜像仓库** | 执行环境推送到的容器镜像仓库，自 7.9.0 起。参见[镜像仓库](../registries.html)。 |
 | **凭据** | 表单、playbook 和连接所使用的账户和密钥。参见 [凭据](../credentials.html)。 |
 | **密钥库** | 可以从中读取凭据的 HashiCorp Vault 和 CyberArk。参见 [密钥库](../secret-stores/)。 |
 | **数据库** | 表单查询的数据库，各自带有其凭据。参见[数据库](../databases.html)。 |
 | **运行器** | 作业运行的地方：用于 playbook 的 AnsibleForms 运行器，以及用于模板的 AWX 等。参见 [运行器](../runners.html)。 |
-| **构建器** | 构建运行时环境镜像的构建器，自 7.9.0 起。参见 [RTE 构建器](../rte/builder.html)。 |
+| **构建器** | 构建执行环境镜像的构建器，自 7.9.0 起。参见 [RTE 构建器](../rte/builder.html)。 |
 | **SSH** | 应用连接 git 时所用的密钥对，以及已知主机。参见 [SSH](../repositories/authentication.html#ssh-with-the-generated-key)。 |
 | **通知** | SMTP 服务器、Slack、Microsoft Teams、Telegram 和 webhook。参见 [通知通道](../notification-channels.html)。 |
 | **聊天助手** | 聊天助手的 AI 提供方。参见 [聊天助手](../chat/)。 |

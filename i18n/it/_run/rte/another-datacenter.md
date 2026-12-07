@@ -3,7 +3,7 @@ layout: default
 title: Un altro datacenter
 parent: Runner AnsibleForms
 nav_order: 6
-translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
+translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
 ---
 
 # Un runner in un altro datacenter
@@ -76,7 +76,7 @@ Il runner avvia un container per ogni job tramite il socket del motore, quindi l
 
 | Requisito | Perché |
 |---|---|
-| Linux su **x86_64** (amd64) o **aarch64** (arm64) | L'immagine del runner e le immagini RTE sono pubblicate per entrambe |
+| Linux su **x86_64** (amd64) o **aarch64** (arm64) | L'immagine del runner e le immagini EE sono pubblicate per entrambe |
 | 2 CPU e 4 GB di memoria, o di più | Fino a [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) job (10) girano insieme, ognuno un container con i suoi fork: dimensionalo per quelli |
 | 20 GB di disco libero | L'immagine `-rte-full` occupa circa 3,3 GB, più una nuova durante gli aggiornamenti, i file dei job che il controller invia e i container dei job |
 | Docker, o Podman con il suo socket | Il runner avvia tramite esso i container dei job |
@@ -416,7 +416,7 @@ Un modulo gira sul runner che indica, quindi aggiungi la stessa riga a ogni modu
 
 ```yaml
 runner: rte-dc2
-executionEnvironment: rte-vmware     # optional: a runtime environment of the Designer (step 4, option B)
+executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
 Vedi [Runner](../runners.html) per il runner predefinito e gli altri tipi di runner.

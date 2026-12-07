@@ -3,7 +3,7 @@ layout: default
 title: "Paramètres d'un runner"
 parent: Runners
 nav_order: 3
-translated_from: 75712fa0b088e7661ffd9e8e74c9780e269888bd
+translated_from: ad871a50242485eae263cd826f1795ea67641e61
 ---
 
 # Paramètres d'un runner
@@ -57,7 +57,7 @@ L'onglet Paramètres gère un runner AnsibleForms depuis le contrôleur, sans mo
 
 Un runner Node en mode base de données (obsolète) n'a pas de socket : il lit ces paramètres depuis ses propres variables, et l'onglet l'indique.
 
-**Image par défaut.** Depuis la 7.9.0, un [Runner](../rte/runner/) connecté, qui exécute chaque job dans un conteneur à part, a une **Image par défaut** sur cet onglet : l'image dans laquelle ses jobs s'exécutent quand leur formulaire n'en nomme aucune. Il propose `rte-full`, `rte-core` et les environnements d'exécution du concepteur dont la construction a réussi. Laissée sur **Sa propre image (RTE_IMAGE)**, les jobs s'exécutent dans le `RTE_IMAGE` du Runner. Un formulaire nomme la sienne avec `executionEnvironment` (voir [Son environnement d'exécution](../forms/ansible.html#its-runtime-environment)). Un runner Node exécute chaque job dans sa propre image : son onglet n'a pas ce champ.
+**Image par défaut.** Depuis la 7.9.0, un [Runner](../rte/runner/) connecté, qui exécute chaque job dans un conteneur à part, a une **Image par défaut** sur cet onglet : l'image dans laquelle ses jobs s'exécutent quand leur formulaire n'en nomme aucune. Il propose `rte-full`, `rte-core` et les environnements d'exécution du concepteur dont la construction a réussi. Laissée sur **Sa propre image (RTE_IMAGE)**, les jobs s'exécutent dans le `RTE_IMAGE` du Runner. Un formulaire nomme la sienne avec `executionEnvironment` (voir [Son environnement d'exécution](../forms/ansible.html#its-execution-environment)). Un runner Node exécute chaque job dans sa propre image : son onglet n'a pas ce champ.
 
 ---
 

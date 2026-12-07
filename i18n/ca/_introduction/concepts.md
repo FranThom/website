@@ -2,7 +2,7 @@
 layout: default
 title: Conceptes
 nav_order: 4
-translated_from: c26a34732c013100ca19a6f009ead19630bce9c8
+translated_from: b346a0c14aa2970bb64aa6a9144293d4c3ab8243
 ---
 
 # Conceptes
@@ -31,7 +31,7 @@ Els termes que es fan servir en aquesta documentació:
 | **[Runner](runners.html)** | On s'executa una tasca, afegit a **Connexions > Runners**: un runner d'AnsibleForms (tipus `rte`) per a playbooks, `awx` (AWX, o la variant `aap` o `ascender`), `semaphore`, `rundeck` o `jenkins` per a plantilles i jobs. Un formulari en tria un amb `runner:`, o s'executa al runner predeterminat del seu tipus |
 | **[Runner d'AnsibleForms](rte/runner/)** | El runner propi d'AnsibleForms, de tipus `rte` (**AnsibleForms** a l'aplicació): el Runner, un programa en Go que executa cada tasca en un contenidor o pod propi |
 | **[Runner de Node](rte/run.html)** | El primer runner d'AnsibleForms, el servidor iniciat amb `AF_ROLE=rte`, que executa cada playbook dins del seu propi contenidor; obsolet, eliminat a la 8.0 |
-| **[Entorn d'execució](runtime-environments.html)** | RTE per abreujar: la imatge on s'executa una tasca, amb python, ansible-core i les col·leccions (`ansibleforms-rte-full` o una de pròpia) |
+| **[Entorn d'execució](runtime-environments.html)** | EE per abreujar: la imatge on s'executa una tasca, amb python, ansible-core i les col·leccions (`ansibleforms-rte-full` o una de pròpia) |
 | **[Punt d'aprovació](forms/approval.html)** | Una pausa en una tasca fins que un usuari amb un rol d'aprovació l'aprova o la rebutja |
 | **[Workflow](workflows/)** | Un graf de playbooks, aprovacions i altres workflows enllaçats en cas d'èxit, en cas d'error o sempre, amb la sintaxi d'AWX |
 | **[Formulari de diversos passos](forms/multistep.html)** | Obsolet des de la 7: un formulari que executa diversos playbooks o plantilles en seqüència; el substitueix un workflow |

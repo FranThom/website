@@ -2,7 +2,7 @@
 layout: default
 title: セキュリティ対策
 nav_order: 2
-translated_from: a28dbf3ca29fc59f1696f4ad800757b53fbad7aa
+translated_from: 17b01c4577531c2fff245901f9d1d96cdbd3e40e
 ---
 
 # セキュリティ対策
@@ -30,7 +30,7 @@ AnsibleForms はセルフホスト型で、お客様のインフラストラク�
 |---|---|---|
 | アプリケーション | Web インターフェイス、REST API、スケジューラー | 独自のデータはありません。すべてデータベースにあります |
 | MySQL または MariaDB | アプリケーションのデータベース | ユーザー、グループ、認証情報 (暗号化済み)、extravars と出力を含むジョブ、監査ログ |
-| AnsibleForms ランナー | 各 playbook を、ランタイム環境のイメージから専用のコンテナーで実行します | 実行するジョブのファイル、そのジョブの実行中だけ保持するシークレット、コンテナーエンジンのソケットまたは API へのアクセス |
+| AnsibleForms ランナー | 各 playbook を、実行環境のイメージから専用のコンテナーで実行します | 実行するジョブのファイル、そのジョブの実行中だけ保持するシークレット、コンテナーエンジンのソケットまたは API へのアクセス |
 | 永続フォルダー | 設定、フォーム、playbook、アップロード | フォームと playbook が使うファイル |
 
 全体像は [動作のしくみ](../how-it-works.html) を、ランナーについては [セキュリティの境界](../rte/runner/#the-security-boundary) を参照してください。

@@ -1,15 +1,15 @@
 ---
 layout: default
 title: 构建器
-parent: 运行时环境
+parent: 执行环境
 nav_order: 3
-translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
+translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
 ---
 
 # RTE 构建器
 {: .no_toc }
 
-运行构建器，由它构建设计器的运行时环境
+运行构建器，由它构建设计器的执行环境
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -19,11 +19,11 @@ translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
 
 ## 它是什么
 
-RTE 构建器是一个独立的小产品 [ansibleforms/builder](https://github.com/ansibleforms/builder)，随 AnsibleForms 的每个版本以相同版本号发布。它像运行器一样在 **设置 > 连接 > 构建器** 下添加，并以其名称和令牌主动连接控制器。有人构建运行时环境时，控制器写出它的 Dockerfile，把构建交给一个在线的构建器，并附上为该构建器密封的镜像仓库登录信息和签名密钥。构建器用 BuildKit 构建镜像、推送镜像，需要时为其签名，并把构建日志作为一个作业流式发回 **作业** 页面。
+RTE 构建器是一个独立的小产品 [ansibleforms/builder](https://github.com/ansibleforms/builder)，随 AnsibleForms 的每个版本以相同版本号发布。它像运行器一样在 **设置 > 连接 > 构建器** 下添加，并以其名称和令牌主动连接控制器。有人构建执行环境时，控制器写出它的 Dockerfile，把构建交给一个在线的构建器，并附上为该构建器密封的镜像仓库登录信息和签名密钥。构建器用 BuildKit 构建镜像、推送镜像，需要时为其签名，并把构建日志作为一个作业流式发回 **作业** 页面。
 
-它推送到运行时环境指定的镜像仓库，即 [连接 > 镜像仓库](../registries.html) 中的一个，使用该镜像仓库的地址和其凭据的登录信息。镜像仓库的 **TLS 检查** 关闭时，它推送和签名时不检查镜像仓库的证书，适用于自签名证书。
+它推送到执行环境指定的镜像仓库，即 [连接 > 镜像仓库](../registries.html) 中的一个，使用该镜像仓库的地址和其凭据的登录信息。镜像仓库的 **TLS 检查** 关闭时，它推送和签名时不检查镜像仓库的证书，适用于自签名证书。
 
-构建器需要支持运行时环境的控制器，即 AnsibleForms 7.9.0 或更高版本。它从不读取控制器的数据库和仓库，也不运行任何 playbook。
+构建器需要支持执行环境的控制器，即 AnsibleForms 7.9.0 或更高版本。它从不读取控制器的数据库和仓库，也不运行任何 playbook。
 
 ---
 
@@ -113,13 +113,13 @@ rootless 容器本身已位于一个用户命名空间中，rootlesskit 无法�
 
 ## amd64 和 arm64
 
-运行时环境的 `arch` 说明它为哪种架构构建：`all`（默认）为 amd64 和 arm64 构建一个镜像。构建器以原生方式构建其主机自身的架构；另一种架构通过 QEMU 模拟，主机需要注册一次：
+执行环境的 `arch` 说明它为哪种架构构建：`all`（默认）为 amd64 和 arm64 构建一个镜像。构建器以原生方式构建其主机自身的架构；另一种架构通过 QEMU 模拟，主机需要注册一次：
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-主机重启后请再次运行它，或让它随主机启动。当 pip 编译一个没有该架构 wheel 的包时，模拟构建会更慢，常常慢好几倍。没有 QEMU 时，需要它的构建会停止并说明原因：请把运行时环境的 `arch` 设为主机自身的架构，或注册 QEMU。在 Kubernetes 上，请在构建器运行的节点上注册它。[原生构建器](../installation/installer.html#a-native-builder) 完全不需要这些：它的 BuildKit 自带 QEMU 模拟器。
+主机重启后请再次运行它，或让它随主机启动。当 pip 编译一个没有该架构 wheel 的包时，模拟构建会更慢，常常慢好几倍。没有 QEMU 时，需要它的构建会停止并说明原因：请把执行环境的 `arch` 设为主机自身的架构，或注册 QEMU。在 Kubernetes 上，请在构建器运行的节点上注册它。[原生构建器](../installation/installer.html#a-native-builder) 完全不需要这些：它的 BuildKit 自带 QEMU 模拟器。
 
 ---
 

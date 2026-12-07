@@ -1,12 +1,12 @@
 ---
 layout: default
 title: Wat erin zit
-parent: Runtime-omgevingen
+parent: Uitvoeringsomgevingen
 nav_order: 1
-translated_from: e97e3358714823dd97ac7e547031469986014fe8
+translated_from: 6686272f7c16252d1a155a5af656b522f5c77a71
 ---
 
-# Wat er in een runtime-omgeving zit
+# Wat er in een uitvoeringsomgeving zit
 {: .no_toc }
 
 De drie gepubliceerde images, je eigen, en het contract van een runner
@@ -17,9 +17,9 @@ De drie gepubliceerde images, je eigen, en het contract van een runner
 
 ---
 
-## De RTE-images
+## De EE-images
 
-Een runtime-omgeving is het image waarin een job draait: python, ansible-core, en de collecties en bibliotheken die de playbooks gebruiken. Er worden er drie in lagen gepubliceerd, elk gebouwd op de vorige, met dezelfde tags als de controller (zie [Image-tags](../installation/#image-tags)):
+Een uitvoeringsomgeving is het image waarin een job draait: python, ansible-core, en de collecties en bibliotheken die de playbooks gebruiken. Er worden er drie in lagen gepubliceerd, elk gebouwd op de vorige, met dezelfde tags als de controller (zie [Image-tags](../installation/#image-tags)):
 
 | Image | Wat erin zit | Gebruik het |
 |---|---|---|

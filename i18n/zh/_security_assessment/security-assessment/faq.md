@@ -2,7 +2,7 @@
 layout: default
 title: 评估常见问题
 nav_order: 6
-translated_from: 731a656c844e6262715e5c8d0a7a291e3b6321f2
+translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
 ---
 
 # 评估常见问题
@@ -36,7 +36,7 @@ translated_from: 731a656c844e6262715e5c8d0a7a291e3b6321f2
 
 | 问题 | 回答 |
 |---|---|
-| 数据在传输中是否加密？ | 通过 [HTTPS](../security/https.html) 加密，由应用程序或您的反向代理提供，应用程序与其运行时环境之间使用 `wss://` 。 |
+| 数据在传输中是否加密？ | 通过 [HTTPS](../security/https.html) 加密，由应用程序或您的反向代理提供，应用程序与其执行环境之间使用 `wss://` 。 |
 | 数据在静态存储时是否加密？ | 应用程序用 AES-256 加密每一个存储的机密。作业及其输出按原样存储：请使用数据库自身的静态加密。参见[存储的机密](measures.html#stored-secrets)。 |
 | 密钥由谁持有？ | 由您持有： [`ENCRYPTION_SECRET`](../security/secrets.html) 由您设置，不包含在备份中，并且可以轮换。 |
 | 机密可以留在我们自己的 vault 中吗？ | 可以：作业需要时会读取 [HashiCorp Vault 和 CyberArk](../secret-stores/)。 |

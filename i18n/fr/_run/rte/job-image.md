@@ -3,7 +3,7 @@ layout: default
 title: Une image par job
 parent: Environnements d'exécution
 nav_order: 5
-translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # Une image par job
@@ -29,7 +29,7 @@ Un job tourne dans l'image que nomme `RTE_IMAGE`, `ghcr.io/ansibleforms/ansiblef
 
 ## Quelle image
 
-Depuis la 7.9.0, un job peut tourner dans une autre image, que le contrôleur envoie avec le job et que le runner tire avant de le démarrer. L'image est celle que nomme son formulaire avec `executionEnvironment`, sinon l'**Image par défaut** du runner sur [sa page](../runners/runner-page.html#the-settings-tab), sinon `RTE_IMAGE`. Le contrôleur ne propose que ses images autorisées : un formulaire nomme `rte-full`, `rte-core` ou un environnement d'exécution du concepteur dont la construction a réussi (voir [Son environnement d'exécution](../forms/ansible.html#its-runtime-environment)).
+Depuis la 7.9.0, un job peut tourner dans une autre image, que le contrôleur envoie avec le job et que le runner tire avant de le démarrer. L'image est celle que nomme son formulaire avec `executionEnvironment`, sinon l'**Image par défaut** du runner sur [sa page](../runners/runner-page.html#the-settings-tab), sinon `RTE_IMAGE`. Le contrôleur ne propose que ses images autorisées : un formulaire nomme `rte-full`, `rte-core` ou un environnement d'exécution du concepteur dont la construction a réussi (voir [Son environnement d'exécution](../forms/ansible.html#its-execution-environment)).
 
 Un runner Node exécute chaque job dans sa propre image, si bien qu'un job qui nomme une image y échoue, en le signalant.
 

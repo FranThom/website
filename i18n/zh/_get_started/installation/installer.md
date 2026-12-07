@@ -3,7 +3,7 @@ layout: default
 title: 安装程序
 parent: 安装
 nav_order: 1
-translated_from: b83825e1a173e98b511e23772388e4f7039d5af0
+translated_from: 06857211ce13f67ce37b02e1d3cd640118f97e38
 ---
 
 # 安装程序
@@ -29,7 +29,7 @@ translated_from: b83825e1a173e98b511e23772388e4f7039d5af0
 |---|---|
 | 控制器 | 完整的应用：Web 界面、其数据库和它自己的运行器。首次安装请选择此项 |
 | 运行器 | 为安装在别处的 AnsibleForms 运行 playbook 的运行器，例如位于另一个网络、DMZ 或另一个数据中心。它通过单个 WebSocket 与 AnsibleForms 通信，且不持有任何数据库凭据 |
-| 构建器 | [RTE 构建器](../rte/builder.html)，为别处的 AnsibleForms 构建它所定义的 RTE 镜像，并推送到各自的镜像仓库。它同样通过单个 WebSocket 与 AnsibleForms 通信。直接安装在服务器上时，BuildKit 作为 root 服务在它旁边运行 |
+| 构建器 | [RTE 构建器](../rte/builder.html)，为别处的 AnsibleForms 构建它所定义的 EE 镜像，并推送到各自的镜像仓库。它同样通过单个 WebSocket 与 AnsibleForms 通信。直接安装在服务器上时，BuildKit 作为 root 服务在它旁边运行 |
 
 可安装到的引擎：
 
@@ -40,7 +40,7 @@ translated_from: b83825e1a173e98b511e23772388e4f7039d5af0
 | Kubernetes | [Helm chart](kubernetes.html)，部署在 `kubectl` 可访问的集群上。控制器通过 ingress 对外提供服务；运行器和构建器分别使用 chart 的 runner 模式和 builder 模式 |
 | 直接安装在此服务器上 | 不使用容器：服务器上运行 Node.js、MariaDB 和 Ansible，AnsibleForms 作为 systemd 服务运行（构建器则是它的二进制文件和 BuildKit）。参见 [原生安装](native.html) |
 
-在 Docker、Podman 和 Kubernetes 上，控制器或运行器实例的运行器是 [AnsibleForms 运行器](../rte/runner/)，它从某个运行时环境的镜像（默认为 `ansibleforms-rte-full`）为每个作业启动各自的容器或 pod。直接安装在服务器上时，它是 [Node 运行器](../rte/run.html)，在它自己的服务内运行每个 playbook（参见[作业如何运行](../run/)）。
+在 Docker、Podman 和 Kubernetes 上，控制器或运行器实例的运行器是 [AnsibleForms 运行器](../rte/runner/)，它从某个执行环境的镜像（默认为 `ansibleforms-rte-full`）为每个作业启动各自的容器或 pod。直接安装在服务器上时，它是 [Node 运行器](../rte/run.html)，在它自己的服务内运行每个 playbook（参见[作业如何运行](../run/)）。
 
 安装完成后，同一个程序还可以升级安装、进行备份、显示状态以及删除安装。它也能接管不是由它安装的 AnsibleForms，例如根据 Docker Compose 项目手动搭建的实例（参见 [已有的安装](#an-existing-installation)）。
 
@@ -166,7 +166,7 @@ Certificate fingerprint: 3f9c-07a1
 
 ## 构建器
 
-构建器是为运行在别处的 AnsibleForms（7.9.0 或更高版本）服务的 [RTE 构建器](../rte/builder.html)：它构建该 AnsibleForms 定义的 RTE 镜像，并推送到各自的镜像仓库。与运行器一样，它通过一条 WebSocket 主动连接 AnsibleForms，且不持有任何数据库凭据；外部无法连入它，因此它在主机上没有端口。向导会询问它特有的两件事：
+构建器是为运行在别处的 AnsibleForms（7.9.0 或更高版本）服务的 [RTE 构建器](../rte/builder.html)：它构建该 AnsibleForms 定义的 EE 镜像，并推送到各自的镜像仓库。与运行器一样，它通过一条 WebSocket 主动连接 AnsibleForms，且不持有任何数据库凭据；外部无法连入它，因此它在主机上没有端口。向导会询问它特有的两件事：
 
 | 步骤 | 询问内容 |
 |---|---|
@@ -210,7 +210,7 @@ compose 文件以 unconfined 的 seccomp 和 AppArmor 运行构建器，这是�
 
 没有 root 权限时，安装程序会拒绝，并提示用 `sudo` 运行它，或把构建器安装在 Docker、Podman 或 Kubernetes 上。它需要带二进制文件的构建器发布，更早的版本会给出提示。升级、回滚、卸载和接管与原生运行器相同（参见 [原生安装](native.html)）：升级会把 builder 升到新版本，把 BuildKit 升到安装程序固定的版本。BuildKit 的服务和套接字名称固定，因此一台服务器只能有一个原生构建器。
 
-**BuildKit 以 root 身份运行。** 它是服务器上的 root 守护进程，并在那里根据设计器运行时环境的 Dockerfile 执行每次构建的 `RUN` 步骤。请让该服务器只用于构建，只把运行时环境交给可信的人，或者把构建器安装在 Docker、Podman 或 Kubernetes 上，在那里它的 BuildKit 无需 root 即可运行。
+**BuildKit 以 root 身份运行。** 它是服务器上的 root 守护进程，并在那里根据设计器执行环境的 Dockerfile 执行每次构建的 `RUN` 步骤。请让该服务器只用于构建，只把执行环境交给可信的人，或者把构建器安装在 Docker、Podman 或 Kubernetes 上，在那里它的 BuildKit 无需 root 即可运行。
 
 ---
 
@@ -383,7 +383,7 @@ curl -fsSL https://ansibleforms.com/install | sudo sh -s -- install --yes \
 
 对于已存在的数据库，缺失的数据库设置（`MYSQLDB_USER` 或某个密码）无法凭空补上，因此升级会在任何更改之前停止。回滚会把 compose 文件、`.env` 和种子恢复原样。
 
-运行器与其 AnsibleForms 运行相同的版本：请先升级 AnsibleForms，再升级它的运行器。运行器的升级会为新版本的镜像（运行器的镜像及其作业的运行时环境）重写其 compose 文件，并原样保留其 `.env` 和数据。构建器也是如此：请先升级 AnsibleForms，再升级它的构建器；构建器的升级会为新镜像重写 `docker-compose.yml`，并保留 `.env` 和 `work` 卷。原生构建器的升级会把 builder 升到新版本，把 BuildKit 升到安装程序固定的版本，并保留 `builder.env`。
+运行器与其 AnsibleForms 运行相同的版本：请先升级 AnsibleForms，再升级它的运行器。运行器的升级会为新版本的镜像（运行器的镜像及其作业的执行环境）重写其 compose 文件，并原样保留其 `.env` 和数据。构建器也是如此：请先升级 AnsibleForms，再升级它的构建器；构建器的升级会为新镜像重写 `docker-compose.yml`，并保留 `.env` 和 `work` 卷。原生构建器的升级会把 builder 升到新版本，把 BuildKit 升到安装程序固定的版本，并保留 `builder.env`。
 
 ---
 

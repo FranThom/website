@@ -49,20 +49,20 @@ Every method runs one runner next to the app, which runs the jobs (see [How a jo
 
 The image is published as `ghcr.io/ansibleforms/ansibleforms` on the GitHub Container Registry, which belongs to the project and does not rate-limit anonymous pulls. Every release from 7.0.0 on is published there only, and the 6.x releases are there too.
 
-Since 7, playbooks run in a runtime environment, an image published in three layers next to the app (see [The RTE images](../rte/images.html)):
+Since 7, playbooks run in an execution environment, an image published in three layers next to the app (see [The EE images](../rte/images.html)):
 
 | Image | What it is |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms` | The web application and the API, without python or ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | The runtime environment without python or ansible: the base for your own |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | The execution environment without python or ansible: the base for your own |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | The base with python, ansible-core and a few libraries: the one to add your collections to |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full` | The core with the `ansible` package, its collections and libraries: the default runtime environment |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full` | The core with the `ansible` package, its collections and libraries: the default execution environment |
 
-The four images are built in the same run and carry the same tags, so an RTE image's tag always matches the app's. From 7.6.0 every tag holds an image for `linux/amd64` and one for `linux/arm64`, and Docker, Podman and Kubernetes pull the one of the host by themselves. The [AnsibleForms runner](../rte/runner/)'s image, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, comes from a repository of its own, its versions following the app's from 7.8.0.
+The four images are built in the same run and carry the same tags, so an EE image's tag always matches the app's. From 7.6.0 every tag holds an image for `linux/amd64` and one for `linux/arm64`, and Docker, Podman and Kubernetes pull the one of the host by themselves. The [AnsibleForms runner](../rte/runner/)'s image, `ghcr.io/ansibleforms/ansibleforms-rte-runner`, comes from a repository of its own, its versions following the app's from 7.8.0.
 
 The old Docker Hub repository, `ansibleguy/ansibleforms`, is no longer updated. It keeps its existing releases but receives no new versions of either line. If you pull from it, switch to `ghcr.io/ansibleforms/ansibleforms` with the same tag to keep receiving updates.
 
-The following tags are available on each image; the RTE images start at 7.0.0, so they have no 6.x tags:
+The following tags are available on each image; the EE images start at 7.0.0, so they have no 6.x tags:
 
 | Tag | Points to |
 |---|---|

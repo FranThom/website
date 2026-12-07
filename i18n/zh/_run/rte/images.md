@@ -1,12 +1,12 @@
 ---
 layout: default
 title: 其中包含什么
-parent: 运行时环境
+parent: 执行环境
 nav_order: 1
-translated_from: e97e3358714823dd97ac7e547031469986014fe8
+translated_from: 6686272f7c16252d1a155a5af656b522f5c77a71
 ---
 
-# 运行时环境包含什么
+# 执行环境包含什么
 {: .no_toc }
 
 三种已发布的镜像、您自己的镜像，以及运行器使用的协议约定
@@ -17,9 +17,9 @@ translated_from: e97e3358714823dd97ac7e547031469986014fe8
 
 ---
 
-## 运行时环境包含什么
+## 执行环境包含什么
 
-运行时环境是作业运行所在的镜像：python、ansible-core，以及 playbook 所用的集合和库。已发布的三个镜像分层构建，每一层都基于前一层，标签与控制器相同（参见 [镜像标签](../installation/#image-tags)）：
+执行环境是作业运行所在的镜像：python、ansible-core，以及 playbook 所用的集合和库。已发布的三个镜像分层构建，每一层都基于前一层，标签与控制器相同（参见 [镜像标签](../installation/#image-tags)）：
 
 | 镜像 | 包含的内容 | 用途 |
 |---|---|---|

@@ -5,7 +5,7 @@ nav_order: 6
 has_children: true
 has_toc: false
 permalink: /credentials.html
-translated_from: e5016dafdf4263fd514d2ab000fd549a5803fcf9
+translated_from: b6ba5376338f55419dfeb8785c984443a635a813
 ---
 
 # Inloggegevens
@@ -50,7 +50,7 @@ Vanaf 7.3.0 kan een referentie waarvan een verbinding of een aanmelding afhangt 
 | Verbindingstypen: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` en `cyberark` | Een runner of een secret store haalt er zijn adres en zijn geheim uit |
 | Aanmeldtypen: `oidc`, `entraid` en `ldap` | Een SSO-provider of een LDAP-directory meldt er gebruikers mee aan |
 | `registry`, vanaf 7.9.0 | Een [registry](registries.html) stuurt haar naar zijn adres: wie haar noemt, kiest waar de login naartoe gaat |
-| `signing_key`, vanaf 7.9.0 | Een builder ondertekent de images van de runtime-omgevingen ermee, als het team |
+| `signing_key`, vanaf 7.9.0 | Een builder ondertekent de images van de uitvoeringsomgevingen ermee, als het team |
 | Elke referentie die een runner noemt | De runner meldt zich ermee aan, en voor een wijziging van de runner zelf is ook een admin nodig |
 
 Andere gebruikers met toegang tot de referenties zien deze alleen-lezen. Een gebruiker die zo'n referentie naar een andere server zou kunnen laten wijzen, zou elk geheim ontvangen dat erdoorheen wordt verstuurd; daarom volgt de regel die voor runners. Nog drie regels houden die gebruikers weg van geheimen die ze anders niet zouden kunnen lezen:

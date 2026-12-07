@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 13c9af83ae6fa40d093d365f29f8d474e61c0632
+translated_from: 3141f6742f9ec410336e7f2a54a2bdb1c4c2b2f4
 ---
 
 # インストール
@@ -50,20 +50,20 @@ curl -fsSL https://ansibleforms.com/install | sh
 
 イメージは GitHub Container Registry に `ghcr.io/ansibleforms/ansibleforms` として公開されています。このレジストリはプロジェクトが所有しており、匿名の pull にレート制限はありません。7.0.0 以降のすべてのリリースはここでのみ公開され、6.x のリリースもここにあります。
 
-バージョン 7 以降、プレイブックはランタイム環境で実行されます。これはアプリの隣に 3 つのレイヤーで公開されているイメージです（ [RTE イメージ](../rte/images.html) を参照）。
+バージョン 7 以降、プレイブックは実行環境で実行されます。これはアプリの隣に 3 つのレイヤーで公開されているイメージです（ [EE イメージ](../rte/images.html) を参照）。
 
 | イメージ | 内容 |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms` | Web アプリケーションと API。python と ansible は含みません |
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | python と ansible を含まないランタイム環境。独自のイメージのベースです |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | python と ansible を含まない実行環境。独自のイメージのベースです |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | ベースに python、ansible-core、いくつかのライブラリを加えたもの。コレクションを追加するならこれです |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full` | core に `ansible` パッケージ、そのコレクションとライブラリを加えたもの。既定のランタイム環境です |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full` | core に `ansible` パッケージ、そのコレクションとライブラリを加えたもの。既定の実行環境です |
 
-4 つのイメージは同じ実行でビルドされ、同じタグが付くため、RTE イメージのタグは常にアプリのタグと一致します。7.6.0 からは、各タグが `linux/amd64` 用と `linux/arm64` 用のイメージを持ち、Docker、Podman、Kubernetes はホストに合うものを自動的に pull します。 [AnsibleForms ランナー](../rte/runner/) のイメージ `ghcr.io/ansibleforms/ansibleforms-rte-runner` は専用のリポジトリから公開され、7.8.0 からそのバージョンはアプリのバージョンに従います。
+4 つのイメージは同じ実行でビルドされ、同じタグが付くため、EE イメージのタグは常にアプリのタグと一致します。7.6.0 からは、各タグが `linux/amd64` 用と `linux/arm64` 用のイメージを持ち、Docker、Podman、Kubernetes はホストに合うものを自動的に pull します。 [AnsibleForms ランナー](../rte/runner/) のイメージ `ghcr.io/ansibleforms/ansibleforms-rte-runner` は専用のリポジトリから公開され、7.8.0 からそのバージョンはアプリのバージョンに従います。
 
 以前の Docker Hub リポジトリ `ansibleguy/ansibleforms` は更新されなくなりました。既存のリリースは残っていますが、どちらの系列の新しいバージョンも公開されません。そこから pull している場合は、同じタグのまま `ghcr.io/ansibleforms/ansibleforms` に切り替えると、引き続き更新を受け取れます。
 
-各イメージで次のタグを使用できます。RTE イメージは 7.0.0 から始まっているため、6.x のタグはありません。
+各イメージで次のタグを使用できます。EE イメージは 7.0.0 から始まっているため、6.x のタグはありません。
 
 | タグ | 指す先 |
 |---|---|

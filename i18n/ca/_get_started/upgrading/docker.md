@@ -3,7 +3,7 @@ layout: default
 title: Docker
 parent: Actualització
 nav_order: 1
-translated_from: 8b36352de48819df551d625176ba70f378e170a6
+translated_from: db153b891c61fb6cf5798319ee42aa5724c30274
 ---
 
 # Docker

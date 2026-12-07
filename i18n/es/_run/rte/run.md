@@ -3,7 +3,7 @@ layout: default
 title: El runner de Node
 parent: Runner de AnsibleForms
 nav_order: 7
-translated_from: 09d7d9e2404cf1f24fd7a8d4ca61ba71a7ad3260
+translated_from: 39e9885f5278f9f8bceb69c734b8b26cad757e5d
 ---
 
 # El runner de Node
@@ -129,7 +129,7 @@ El diagrama muestra un socket por runner, lo abra quien lo abra: el controlador 
 * **El servidor** : el mismo servidor Node.js que el controlador, arrancado con `AF_ROLE=rte` (definido en la imagen) bajo `tini`
 * **Lo que se deja fuera** : la interfaz web, el inicio de sesión, el programador, el worker y todos los módulos de base de datos, que este rol no carga
 * **En qué escucha** : en su `PORT` (`8000`): `/live` y `/ready` para las sondas y `/metrics` para Prometheus, y en modo entrante el socket al que llama el controlador, `/rte/v1/socket`. Un runner saliente no acepta ninguna conexión del controlador
-* **Python y ansible** : los aporta la capa de imagen que elijas (consulta [Las imágenes del runner](images.html#the-rte-images))
+* **Python y ansible** : los aporta la capa de imagen que elijas (consulta [Las imágenes del runner](images.html#the-ee-images))
 * **El usuario** : el servidor y todos los playbooks se ejecutan como `node` (uid 1000), nunca como root
 
 **Qué comparte con el controlador.** Su token, y con `RTE_FILES=local` los archivos del controlador. Con `RTE_FILES=transfer`, el predeterminado, los playbooks y los inventarios llegan con cada trabajo, y el runner no necesita ningún disco compartido:

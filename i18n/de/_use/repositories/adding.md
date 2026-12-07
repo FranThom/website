@@ -3,7 +3,7 @@ layout: default
 title: Ein Repository hinzufügen
 parent: Git-Repositories
 nav_order: 1
-translated_from: 1a9675b7d6f448fc564170d122cedda1da002d71
+translated_from: 070d50f4a7e0323d81006ce2a51dbba7b6118d14
 ---
 
 # Ein Repository hinzufügen
@@ -117,7 +117,7 @@ Der Ordner muss im Branch schon existieren: Die App legt ihn nicht an, also zuer
 Ab 7.9.0 behält ein ausgeschaltetes Repository seine Einstellungen und seine Arbeitskopie, aber die App pullt es nicht und liest nichts daraus. Schalten Sie es mit **Deaktivieren** im Zeilenmenü sofort aus, oder mit dem Schalter **Aktiviert** am Ende seines Tabs **Details**, der erst mit **Speichern** geschrieben wird. Solange es aus ist:
 
 - wird es nicht gepullt: nicht nach seinem Zeitplan, nicht beim Start, nicht von **Alle pullen**, und ein **Pull**, **Push** oder **Zurücksetzen** wird abgelehnt mit der Meldung `The repository '<name>' is disabled`;
-- wird nichts daraus gelesen: seine Formulare, Playbooks, Inventare, Workflows, Rollen, Kategorien, Konstanten, Laufzeitumgebungen und die Objekte seiner Verwendungstypen bleiben außen vor, als gäbe es sie nicht;
+- wird nichts daraus gelesen: seine Formulare, Playbooks, Inventare, Workflows, Rollen, Kategorien, Konstanten, Ausführungsumgebungen und die Objekte seiner Verwendungstypen bleiben außen vor, als gäbe es sie nicht;
 - wird nichts hineingespeichert: Ein Speichern des Designers oder eines Objekts, das es enthält, wird abgelehnt, mit einer entsprechenden Meldung.
 
 Wieder eingeschaltet, wird es sofort im Hintergrund gepullt oder geklont, wenn es das nie war. Ein ausgeschaltet hinzugefügtes Repository wird nicht geklont, bis es eingeschaltet wird.

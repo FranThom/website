@@ -38,7 +38,7 @@ Since version 7 the app runs nothing itself: every job runs on a **runner**, add
 
 | Form type | Runs on a runner of type | What runs |
 |---|---|---|
-| `ansible` | AnsibleForms | A playbook, in a container of a runtime environment |
+| `ansible` | AnsibleForms | A playbook, in a container of an execution environment |
 | `awx`, `aap`, `ascender` | AWX (the flavours AWX, AAP and Ascender) | A job or workflow template |
 | `semaphore` | Semaphore | A Semaphore UI template |
 | `rundeck` | Rundeck | A Rundeck job |

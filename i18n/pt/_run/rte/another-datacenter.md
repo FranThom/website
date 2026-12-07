@@ -3,7 +3,7 @@ layout: default
 title: Outro centro de dados
 parent: Runner AnsibleForms
 nav_order: 6
-translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
+translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
 ---
 
 # Um runner noutro centro de dados
@@ -416,7 +416,7 @@ Um formulário corre no runner que nomeia, por isso acrescente a mesma linha a t
 
 ```yaml
 runner: rte-dc2
-executionEnvironment: rte-vmware     # optional: a runtime environment of the Designer (step 4, option B)
+executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
 Consulte [Runners](../runners.html) para o runner predefinido e os outros tipos de runner.

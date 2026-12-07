@@ -49,7 +49,7 @@ From 7.3.0 a credential that a connection or a sign-in depends on can only be ad
 | Connection types: `rte`, `awx`, `aap`, `ascender`, `semaphore`, `rundeck`, `jenkins`, `vault` and `cyberark` | A runner or a secret store takes its address and its secret from it |
 | Sign-in types: `oidc`, `entraid` and `ldap` | An SSO provider or an LDAP directory signs users in with it |
 | `registry`, from 7.9.0 | A [registry](registries.html) sends it to its address: whoever names it chooses where the login goes |
-| `signing_key`, from 7.9.0 | A builder signs the runtime environments' images with it, as the team |
+| `signing_key`, from 7.9.0 | A builder signs the execution environments' images with it, as the team |
 | Any credential a runner names | The runner signs in with it, and a change of the runner itself needs an admin too |
 
 Other users with access to the credentials see these read only. A user who could point such a credential at another server would receive every secret sent through it, which is why the rule follows the one for runners. Three more rules keep those users away from secrets they could not otherwise read:

@@ -3,7 +3,7 @@ layout: default
 title: Ansible 標準のレイアウト
 parent: Git リポジトリ
 nav_order: 9
-translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
+translated_from: 459dcb16d7c8e62f6148efa79703000e090f70a0
 ---
 
 # Ansible 標準のレイアウトのリポジトリ
@@ -140,7 +140,7 @@ inventory: inventories/production/hosts.yaml
 
 | ランナー | 取得元 |
 |---|---|
-| Go の [Runner](../rte/runner/) | ジョブのイメージ（ [ランタイム環境](../runtime-environments.html) ）と、 [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) が各ジョブに渡すファイル |
+| Go の [Runner](../rte/runner/) | ジョブのイメージ（ [実行環境](../runtime-environments.html) ）と、 [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) が各ジョブに渡すファイル |
 | [Node ランナー](../rte/run.html) | ランナー自身のコンテナー。そのイメージと、 `/etc/ansible/collections` 、 `/etc/ansible/roles` 、 `/etc/ansible/ansible.cfg` にマウントされたもの |
 
 [Docker Compose](../installation/docker-compose.html) プロジェクトは、 `RTE_JOB_MOUNTS` を通じて、アプリの `ansible.cfg` 、ロール、コレクションを `/etc/ansible` で各ジョブに渡します。Ansible が読み込む `ansible.cfg` は最初に見つけた一つだけなので、リポジトリのルートにある `ansible.cfg` が `/etc/ansible` のものより優先されます。

@@ -2,7 +2,7 @@
 layout: default
 title: Preguntas de evaluación
 nav_order: 6
-translated_from: 731a656c844e6262715e5c8d0a7a291e3b6321f2
+translated_from: 21079bd500323effd5df3fa2ee447ed0adc21b1a
 ---
 
 # Preguntas de evaluación

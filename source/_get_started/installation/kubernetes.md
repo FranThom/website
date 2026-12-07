@@ -135,11 +135,11 @@ The Secret must hold `DB_USER`, `DB_PASSWORD`, `ENCRYPTION_SECRET`, `ADMIN_USERN
 
 ---
 
-## 4. Choose the RTE image
+## 4. Choose the EE image
 
-AnsibleForms 7 runs no playbook itself: a runner does (see [How a job runs](../run/)). The chart runs one as a second container in the server pod (`containers.rte`) and registers it as the default runner `rte`, so playbook forms work without any setup. Since 7.3.0 the app dials it on `127.0.0.1` and keeps one WebSocket open (`RTE_MODE=inbound`, see [Modes](../rte/modes.html)): the runner gets no database settings and no encryption key. The chart's config seed declares a credential of type AnsibleForms with the token and that address, and the runner, mode inbound, that signs in with it. That runner is the [AnsibleForms runner](../rte/runner/), written in Go, which runs each job in a pod of its own, in the release's namespace and from a runtime environment's image, `containers.rte.image`, removed once the job ends. The app sends the job's files over the socket, so every job starts from a clean container and needs no shared volume. The chart adds the ServiceAccount, Role and RoleBinding the Runner needs (see [The runner on Kubernetes](../rte/runner/kubernetes.html#with-helm)), and only the runner's container gets their token, never the app.
+AnsibleForms 7 runs no playbook itself: a runner does (see [How a job runs](../run/)). The chart runs one as a second container in the server pod (`containers.rte`) and registers it as the default runner `rte`, so playbook forms work without any setup. Since 7.3.0 the app dials it on `127.0.0.1` and keeps one WebSocket open (`RTE_MODE=inbound`, see [Modes](../rte/modes.html)): the runner gets no database settings and no encryption key. The chart's config seed declares a credential of type AnsibleForms with the token and that address, and the runner, mode inbound, that signs in with it. That runner is the [AnsibleForms runner](../rte/runner/), written in Go, which runs each job in a pod of its own, in the release's namespace and from an execution environment's image, `containers.rte.image`, removed once the job ends. The app sends the job's files over the socket, so every job starts from a clean container and needs no shared volume. The chart adds the ServiceAccount, Role and RoleBinding the Runner needs (see [The runner on Kubernetes](../rte/runner/kubernetes.html#with-helm)), and only the runner's container gets their token, never the app.
 
-The default image, `ghcr.io/ansibleforms/ansibleforms-rte-full`, holds ansible with its collections and the Python libraries the 6.5 image had. For more, or less, build your own on one of the three RTE layers (`ansibleforms-rte-base`, `-rte-core` or `-rte-full`, see [The RTE images](../rte/images.html)) and point the chart at it:
+The default image, `ghcr.io/ansibleforms/ansibleforms-rte-full`, holds ansible with its collections and the Python libraries the 6.5 image had. For more, or less, build your own on one of the three RTE layers (`ansibleforms-rte-base`, `-rte-core` or `-rte-full`, see [The EE images](../rte/images.html)) and point the chart at it:
 
 ```yaml
 containers:
@@ -312,13 +312,13 @@ helm install runner1 ansibleforms/ansibleforms \
 
 Without a join token, the Runner asks to join and waits until an admin approves it under **Connections > Runners**. Once approved, it signs in with its own `RTE_TOKEN`, kept in the `<release>-keys` Secret: keep that Secret with the release. The [installer](installer.html#kubernetes) installs this runner mode too, when you choose the Runner role and Kubernetes.
 
-**A pod per job.** By default the pod runs the AnsibleForms runner (`containers.rte.podPerJob.image`), as the server pod does: each job runs in a pod of its own from `containers.rte.image`, and the Runner's own pod keeps only its spool and its cache of the jobs' files. The jobs mount no volume unless `containers.rte.podPerJob.mounts` lists one, and are placed by `containers.rte.podPerJob`, not `containers.server` (see [Placing the jobs' pods](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` runs the Node runner instead, every job in its pod. Coming from the Node runner, its playbooks' files need the same care as for [the server pod's runner](#4-choose-the-rte-image). See [The runner on Kubernetes](../rte/runner/kubernetes.html#with-helm) for the Role and the rest.
+**A pod per job.** By default the pod runs the AnsibleForms runner (`containers.rte.podPerJob.image`), as the server pod does: each job runs in a pod of its own from `containers.rte.image`, and the Runner's own pod keeps only its spool and its cache of the jobs' files. The jobs mount no volume unless `containers.rte.podPerJob.mounts` lists one, and are placed by `containers.rte.podPerJob`, not `containers.server` (see [Placing the jobs' pods](../rte/runner/kubernetes.html#placing-the-jobs-pods)). `containers.rte.podPerJob.enabled: false` runs the Node runner instead, every job in its pod. Coming from the Node runner, its playbooks' files need the same care as for [the server pod's runner](#4-choose-the-ee-image). See [The runner on Kubernetes](../rte/runner/kubernetes.html#with-helm) for the Role and the rest.
 
 ---
 
 ## A Builder on Kubernetes
 
-With `builder.enabled`, the chart installs only the [RTE builder](../rte/builder.html), which builds the RTE images an AnsibleForms installed elsewhere defines, from 7.9.0 on, and pushes them to their registry. It dials the app as a Runner does and keeps one WebSocket open, so it needs no database, no encryption key and no inbound port, only its way out to the app and to the registries. Its pod needs a namespace at the **privileged** Pod Security level (see [Pod Security](#pod-security) below):
+With `builder.enabled`, the chart installs only the [RTE builder](../rte/builder.html), which builds the EE images an AnsibleForms installed elsewhere defines, from 7.9.0 on, and pushes them to their registry. It dials the app as a Runner does and keeps one WebSocket open, so it needs no database, no encryption key and no inbound port, only its way out to the app and to the registries. Its pod needs a namespace at the **privileged** Pod Security level (see [Pod Security](#pod-security) below):
 
 ```bash
 kubectl create namespace builders
@@ -392,6 +392,6 @@ The chart's [README](https://github.com/ansibleforms/helm-charts/tree/main/chart
 * **Your own database** : set `mysql.enabled: false` and point AnsibleForms at an existing MySQL server
 * **Forms from ConfigMaps** : provide the base configuration and the form files through ConfigMaps
 * **HTTPS behind an ingress**, resources, node placement and private registries
-* **The runner next to the app** : its token, a runtime environment of your own, or none at all
+* **The runner next to the app** : its token, an execution environment of your own, or none at all
 
 To move to a newer release, see [Upgrading on Kubernetes](../upgrading/kubernetes.html).

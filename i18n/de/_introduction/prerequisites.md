@@ -2,7 +2,7 @@
 layout: default
 title: Voraussetzungen
 nav_order: 5
-translated_from: c66dba8b676679047919ab409488e1152531d58f
+translated_from: b3c526d4532d92b5d6408b3abce5814c9cdf12af
 ---
 
 # Voraussetzungen
@@ -29,7 +29,7 @@ AnsibleForms läuft als Container, als systemd-Dienste auf dem Server selbst ode
 | [Kubernetes](installation/kubernetes.html) | Einen Cluster, Helm 3 und eine StorageClass (oder vorab angelegte PersistentVolumes) |
 | [Aus dem Quellcode](installation/from-source.html) | Node.js 26 (mindestens 24) mit npm, Git und Ansible für den Prozess des Node-Runners, der die Playbooks ausführt |
 
-Das App-Image, `ghcr.io/ansibleforms/ansibleforms`, enthält Node.js und die Werkzeuge, die der Server aufruft (git, ssh, den mariadb-Client und ytt), aber weder Python noch Ansible. Playbooks laufen auf einem Runner, dem [AnsibleForms-Runner](rte/runner/) (`ghcr.io/ansibleforms/ansibleforms-rte-runner`), der für jeden Job einen Container aus dem Image einer [Laufzeitumgebung](runtime-environments.html) startet: `ghcr.io/ansibleforms/ansibleforms-rte-full` oder ein Image, das Sie auf `ansibleforms-rte-core` bauen. Um sie zu starten, braucht er den Socket von Docker oder Podman oder die Kubernetes-API; die native Installation und eine Installation aus dem Quellcode betreiben stattdessen den veralteten [Node-Runner](rte/run.html), der die Playbooks selbst ausführt. Formulare, die nur Vorlagen auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins starten, brauchen keinen AnsibleForms-Runner.
+Das App-Image, `ghcr.io/ansibleforms/ansibleforms`, enthält Node.js und die Werkzeuge, die der Server aufruft (git, ssh, den mariadb-Client und ytt), aber weder Python noch Ansible. Playbooks laufen auf einem Runner, dem [AnsibleForms-Runner](rte/runner/) (`ghcr.io/ansibleforms/ansibleforms-rte-runner`), der für jeden Job einen Container aus dem Image einer [Ausführungsumgebung](runtime-environments.html) startet: `ghcr.io/ansibleforms/ansibleforms-rte-full` oder ein Image, das Sie auf `ansibleforms-rte-core` bauen. Um sie zu starten, braucht er den Socket von Docker oder Podman oder die Kubernetes-API; die native Installation und eine Installation aus dem Quellcode betreiben stattdessen den veralteten [Node-Runner](rte/run.html), der die Playbooks selbst ausführt. Formulare, die nur Vorlagen auf AWX, AAP, Ascender, Semaphore, Rundeck oder Jenkins starten, brauchen keinen AnsibleForms-Runner.
 
 ---
 

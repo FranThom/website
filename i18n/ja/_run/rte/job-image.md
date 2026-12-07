@@ -1,9 +1,9 @@
 ---
 layout: default
 title: ジョブごとのイメージ
-parent: ランタイム環境
+parent: 実行環境
 nav_order: 5
-translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # ジョブごとのイメージ
@@ -17,7 +17,7 @@ translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
 
 ---
 
-管理者向けです。7.9.0 から、 [ランナー](runner/) は各ジョブを、ジョブごとに選ばれたランタイム環境のイメージで実行します。
+管理者向けです。7.9.0 から、 [ランナー](runner/) は各ジョブを、ジョブごとに選ばれた実行環境のイメージで実行します。
 
 ---
 
@@ -29,7 +29,7 @@ translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
 
 ## どのイメージか
 
-7.9.0 から、ジョブは別のイメージで動けます。コントローラーがそれをジョブとともに送り、ランナーはジョブの開始前にプルします。イメージは、フォームが `executionEnvironment` で指定するもの、なければ [ランナーのページ](../runners/runner-page.html#the-settings-tab) の **既定のイメージ** 、それもなければ `RTE_IMAGE` です。コントローラーは許可されたイメージだけを提供します。フォームは `rte-full` 、 `rte-core` 、またはビルドに成功したデザイナーのランタイム環境を指定します（ [ランタイム環境](../forms/ansible.html#its-runtime-environment) を参照）。
+7.9.0 から、ジョブは別のイメージで動けます。コントローラーがそれをジョブとともに送り、ランナーはジョブの開始前にプルします。イメージは、フォームが `executionEnvironment` で指定するもの、なければ [ランナーのページ](../runners/runner-page.html#the-settings-tab) の **既定のイメージ** 、それもなければ `RTE_IMAGE` です。コントローラーは許可されたイメージだけを提供します。フォームは `rte-full` 、 `rte-core` 、またはビルドに成功したデザイナーの実行環境を指定します（ [実行環境](../forms/ansible.html#its-execution-environment) を参照）。
 
 Node ランナーはすべてのジョブを自身のイメージで実行するため、イメージを指定したジョブはそこではその旨を示して失敗します。
 

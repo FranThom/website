@@ -3,7 +3,7 @@ layout: default
 title: Un altre centre de dades
 parent: Runner d'AnsibleForms
 nav_order: 6
-translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
+translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
 ---
 
 # Un runner en un altre centre de dades
@@ -416,7 +416,7 @@ Un formulari s'executa al runner que nomena, així que afegeix la mateixa línia
 
 ```yaml
 runner: rte-dc2
-executionEnvironment: rte-vmware     # optional: a runtime environment of the Designer (step 4, option B)
+executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
 Vegeu [Runners](../runners.html) per al runner predeterminat i els altres tipus de runner.

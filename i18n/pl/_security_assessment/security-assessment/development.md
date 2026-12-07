@@ -2,7 +2,7 @@
 layout: default
 title: Bezpieczne wytwarzanie
 nav_order: 3
-translated_from: 6c2b86b3d4bc18593222ffd256f28e8150cf4ca4
+translated_from: 66ca989ac67dc2bd9d5f7f0674d29995399e2c67
 ---
 
 # Bezpieczne wytwarzanie
@@ -58,7 +58,7 @@ Dwa kolejne działają przy każdym pull requeście i raportują na jego temat:
 Kod i jego zależności są sprawdzane ponownie po scaleniu:
 
 * **CodeQL** analizuje też każdy push do `main` i do gałęzi wydań, a co tydzień cały kod: nowa reguła CodeQL sprawdza wtedy również kod scalony przed jej pojawieniem się.
-* **Dependabot** otwiera pull request dla każdej nowej wersji zależności: pakietów npm serwera i interfejsu, pakietów Pythona środowiska uruchomieniowego i GitHub Actions potoków co tydzień, a obrazów bazowych kontenerów codziennie.
+* **Dependabot** otwiera pull request dla każdej nowej wersji zależności: pakietów npm serwera i interfejsu, pakietów Pythona środowiska wykonawczego i GitHub Actions potoków co tydzień, a obrazów bazowych kontenerów codziennie.
 * Obrazy bazowe są przypięte przez digest (`node:26-trixie-slim@sha256:...`), więc build używa dokładnie przejrzanego obrazu. Dependabot przesuwa digest, gdy obraz zostanie przebudowany u źródła.
 
 ---
@@ -68,8 +68,8 @@ Kod i jego zależności są sprawdzane ponownie po scaleniu:
 Wydanie jest budowane i publikowane wyłącznie przez GitHub Actions, nigdy z maszyny programisty:
 
 * Wydanie powstaje z `main` (lub `release/6.x`), z dziennikiem zmian zbudowanym z jego pull requestów.
-* Obrazy są budowane przez [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) i wypychane do GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, wraz z [obrazami środowiska uruchomieniowego](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). Workflow i jego logi są publiczne, więc każdy może zobaczyć, co trafiło do obrazu.
-* Obrazy aplikacji i środowiska uruchomieniowego działają jako nieuprzywilejowany użytkownik `node` (uid 1000), nigdy jako root.
+* Obrazy są budowane przez [workflow Publish](https://github.com/ansibleforms/ansibleforms/blob/main/.github/workflows/publish.yml) i wypychane do GitHub Container Registry, `ghcr.io/ansibleforms/ansibleforms`, wraz z [obrazami środowiska wykonawczego](https://github.com/ansibleforms/rte/blob/main/.github/workflows/publish.yml). Workflow i jego logi są publiczne, więc każdy może zobaczyć, co trafiło do obrazu.
+* Obrazy aplikacji i środowiska wykonawczego działają jako nieuprzywilejowany użytkownik `node` (uid 1000), nigdy jako root.
 
 ---
 

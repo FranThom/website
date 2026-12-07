@@ -5,7 +5,7 @@ nav_order: 1
 has_children: true
 has_toc: false
 permalink: /installation/
-translated_from: 13c9af83ae6fa40d093d365f29f8d474e61c0632
+translated_from: 3141f6742f9ec410336e7f2a54a2bdb1c4c2b2f4
 ---
 
 # 安装
@@ -50,20 +50,20 @@ curl -fsSL https://ansibleforms.com/install | sh
 
 镜像以 `ghcr.io/ansibleforms/ansibleforms` 发布在 GitHub Container Registry 上，该仓库归项目所有，且不限制匿名拉取的速率。从 7.0.0 起的每个版本都只在那里发布，6.x 版本也在那里。
 
-从 7 开始，playbook 在运行时环境中运行，这是与应用并列发布的镜像，分为三层（参见 [RTE 镜像](../rte/images.html)）：
+从 7 开始，playbook 在执行环境中运行，这是与应用并列发布的镜像，分为三层（参见 [EE 镜像](../rte/images.html)）：
 
 | 镜像 | 说明 |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms` | Web 应用和 API，不含 python 和 ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-base` | 不含 python 和 ansible 的运行时环境：用于构建您自己的镜像 |
+| `ghcr.io/ansibleforms/ansibleforms-rte-base` | 不含 python 和 ansible 的执行环境：用于构建您自己的镜像 |
 | `ghcr.io/ansibleforms/ansibleforms-rte-core` | 在 base 的基础上加入 python、ansible-core 和少量库：用来添加您的 collection |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full` | 在 core 的基础上加入 `ansible` 包及其 collection 和库：默认的运行时环境 |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full` | 在 core 的基础上加入 `ansible` 包及其 collection 和库：默认的执行环境 |
 
-这四个镜像在同一次运行中构建，带有相同的标签，因此 RTE 镜像的标签始终与应用的标签一致。从 7.6.0 起，每个标签都包含一个 `linux/amd64` 镜像和一个 `linux/arm64` 镜像，Docker、Podman 和 Kubernetes 会自动拉取与主机相符的那个。[AnsibleForms 运行器](../rte/runner/)的镜像 `ghcr.io/ansibleforms/ansibleforms-rte-runner` 来自它自己的仓库，从 7.8.0 起其版本跟随应用的版本。
+这四个镜像在同一次运行中构建，带有相同的标签，因此 EE 镜像的标签始终与应用的标签一致。从 7.6.0 起，每个标签都包含一个 `linux/amd64` 镜像和一个 `linux/arm64` 镜像，Docker、Podman 和 Kubernetes 会自动拉取与主机相符的那个。[AnsibleForms 运行器](../rte/runner/)的镜像 `ghcr.io/ansibleforms/ansibleforms-rte-runner` 来自它自己的仓库，从 7.8.0 起其版本跟随应用的版本。
 
 旧的 Docker Hub 仓库 `ansibleguy/ansibleforms` 已不再更新。它保留了已有的版本，但两条版本线都不会再有新版本。如果您仍从那里拉取，请改用带相同标签的 `ghcr.io/ansibleforms/ansibleforms`，以继续获得更新。
 
-每个镜像都提供以下标签；RTE 镜像从 7.0.0 开始，因此没有 6.x 标签：
+每个镜像都提供以下标签；EE 镜像从 7.0.0 开始，因此没有 6.x 标签：
 
 | 标签 | 指向 |
 |---|---|

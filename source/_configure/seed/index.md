@@ -31,7 +31,7 @@ Set `CONFIG_SEED_PATH` to a YAML file, and AnsibleForms applies it at startup. T
 | `runners`          | Where jobs run: AnsibleForms, AWX / AAP / Ascender, Semaphore, Rundeck, Jenkins   |
 | `secret_stores`    | Secret stores (HashiCorp Vault, ...)                                              |
 | `credentials`      | Credentials                                                                       |
-| `registries`       | The container registries of the runtime environments, from 7.9.0                  |
+| `registries`       | The container registries of the execution environments, from 7.9.0                  |
 | `databases`        | The databases forms query, each with its credential, from 7.5.0                    |
 | `sso`              | SSO providers: Entra ID and OIDC (`oauth2` before 7.8.0)                          |
 | `repositories`     | Git repositories, and what the app reads from each                                |

@@ -37,7 +37,7 @@ The controller, its worker and its database stay where they are, in datacenter 1
 |---|---|---|
 | Datacenter 1 | The controller nodes, the worker, the database (as today) | Nothing new: it takes the runner's socket on its usual HTTPS address |
 | Datacenter 2, the runner host | Docker or Podman, and the runner's container | The controller at `CONTROLLER_URL` over HTTPS, and the engine's socket on this host |
-| Datacenter 2, a job's container | One per job, from the image of a [runtime environment](../runtime-environments.html), removed at its end | The managed hosts of datacenter 2 |
+| Datacenter 2, a job's container | One per job, from the image of a [execution environment](../runtime-environments.html), removed at its end | The managed hosts of datacenter 2 |
 
 The runner holds no database credentials and no `ENCRYPTION_SECRET`, only a token of its own. Nothing connects to it, so it needs no open port, no DNS name and no certificate. The controller sends the playbooks, the inventories and the job's credentials, sealed, with each job (`RTE_FILES=transfer`, the default), so the host needs no copy of them and no shared disk.
 
@@ -75,13 +75,13 @@ The runner starts a container for each job through the engine's socket, so the h
 
 | Need | Why |
 |---|---|
-| Linux on **x86_64** (amd64) or **aarch64** (arm64) | The runner's image and the RTE images are published for both |
+| Linux on **x86_64** (amd64) or **aarch64** (arm64) | The runner's image and the EE images are published for both |
 | 2 CPU and 4 GB of memory, or more | Up to [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) jobs (10) run at once, each a container with its forks: size it for them |
 | 20 GB of free disk | The `-rte-full` image is about 3.3 GB, plus a new one during updates, the job files the controller sends and the jobs' containers |
 | Docker, or Podman with its socket | The runner starts the jobs' containers through it |
 | The time set by NTP | The jobs' times are compared with the controller's |
 
-Python and ansible are not needed on the host: they are in the image of the runtime environment, and the runner is one Go binary.
+Python and ansible are not needed on the host: they are in the image of the execution environment, and the runner is one Go binary.
 
 **Docker**, on Ubuntu or Debian (other distributions: [docs.docker.com/engine/install](https://docs.docker.com/engine/install/)):
 
@@ -166,19 +166,19 @@ sudo chmod 700 /opt/af-rte/data/ssh && sudo chmod 600 /opt/af-rte/data/ssh/id_* 
 
 ## 4. The images
 
-The host needs two images: the runner's own, and the runtime environment its jobs run in.
+The host needs two images: the runner's own, and the execution environment its jobs run in.
 
 | Image | What it is |
 |---|---|
 | `ghcr.io/ansibleforms/ansibleforms-rte-runner:7` | The runner: one Go binary on Alpine, without python or ansible |
-| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | A runtime environment: python, ansible-core and the collections the playbooks use (see [What's in one](images.html)) |
+| `ghcr.io/ansibleforms/ansibleforms-rte-full:7` | An execution environment: python, ansible-core and the collections the playbooks use (see [What's in one](images.html)) |
 
 Before each job the runner has the engine pull the job's image, only when the host lacks it: an image already on the host is used as it is. A job's image is the one its form names, else its runner page's **Default image**, else the runner's `RTE_IMAGE` (step 5).
 
 ### Option A: the published images
 {: .no_toc }
 
-Both are on the GitHub Container Registry, public, no login needed. Take the same runtime environment as datacenter 1. `:7` follows the latest 7 release, as the controller's `:7` does:
+Both are on the GitHub Container Registry, public, no login needed. Take the same execution environment as datacenter 1. `:7` follows the latest 7 release, as the controller's `:7` does:
 
 ```bash
 docker pull ghcr.io/ansibleforms/ansibleforms-rte-runner:7
@@ -199,14 +199,14 @@ docker load < af-runner-7.tar.gz
 
 Load every image the forms of datacenter 2 name as well: a form's `rte-core` is `ghcr.io/ansibleforms/ansibleforms-rte-core:7`, and a job whose image the host lacks fails when the engine cannot pull it. Or push the images once to a registry of your own with `docker tag` and `docker push`, and use those names in the next steps.
 
-### Option B: your own runtime environment
+### Option B: your own execution environment
 {: .no_toc }
 
-When the playbooks of datacenter 2 need collections or python libraries the published images lack (the VMware ones for this datacenter's vCenter, for example), build a runtime environment and push it to a registry this host reaches. There are two ways:
+When the playbooks of datacenter 2 need collections or python libraries the published images lack (the VMware ones for this datacenter's vCenter, for example), build an execution environment and push it to a registry this host reaches. There are two ways:
 
 | Way | How | How a job gets it |
 |---|---|---|
-| In the Designer | Describe it under **Runtime environments**; a [builder](builder.html) builds it and pushes it to a [registry](../registries.html) | A form names it with `executionEnvironment`, or the runner page's **Default image** does. The runner pulls it with the registry's login, sent sealed with the job |
+| In the Designer | Describe it under **Execution environments**; a [builder](builder.html) builds it and pushes it to a [registry](../registries.html) | A form names it with `executionEnvironment`, or the runner page's **Default image** does. The runner pulls it with the registry's login, sent sealed with the job |
 | A Dockerfile | Build on `ansibleforms-rte-core:7`, as below, and push it to your own registry | Its name as `RTE_IMAGE` (step 5), for every job of this runner whose form names no image |
 
 A Dockerfile with the collections and python libraries of this datacenter:
@@ -411,11 +411,11 @@ The controller sends the playbooks folder and the inventory with the job, and th
 
 ## 11. Send the forms to it
 
-A form runs on the runner it names, so add the same line to every form for datacenter 2, and its runtime environment if it needs one:
+A form runs on the runner it names, so add the same line to every form for datacenter 2, and its execution environment if it needs one:
 
 ```yaml
 runner: rte-dc2
-executionEnvironment: rte-vmware     # optional: a runtime environment of the Designer (step 4, option B)
+executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
 See [Runners](../runners.html) for the default runner and the other runner types.
@@ -465,7 +465,7 @@ docker compose up -d
 docker image prune -f                                       # removes the images it no longer uses
 ```
 
-A running job goes on in its container meanwhile: the new runner container, with the same host name, finds it and follows it again (`job <n>'s container is still there: following it again`). Offline, `docker load` the new images (step 4) before `docker compose up -d`. Rebuild a runtime environment of your own on each release too: **Rebuild them** in the Designer, or `docker build` and `docker push` again.
+A running job goes on in its container meanwhile: the new runner container, with the same host name, finds it and follows it again (`job <n>'s container is still there: following it again`). Offline, `docker load` the new images (step 4) before `docker compose up -d`. Rebuild an execution environment of your own on each release too: **Rebuild them** in the Designer, or `docker build` and `docker push` again.
 
 ---
 

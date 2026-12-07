@@ -30,7 +30,7 @@ The terms used across this documentation:
 | **[Runner](runners.html)** | Where a job runs, added under **Connections > Runners**: an AnsibleForms runner (type `rte`) for playbooks, `awx` (AWX, or the flavour `aap` or `ascender`), `semaphore`, `rundeck` or `jenkins` for templates and jobs. A form picks one with `runner:`, or runs on the default runner of its type |
 | **[AnsibleForms runner](rte/runner/)** | AnsibleForms' own runner, of type `rte` (**AnsibleForms** in the app): the Runner, a Go program that runs each job in a container or pod of its own |
 | **[Node runner](rte/run.html)** | The first AnsibleForms runner, the server started with `AF_ROLE=rte`, which runs every playbook inside its own container; deprecated, removed in 8.0 |
-| **[Runtime environment](runtime-environments.html)** | RTE for short: the image a job runs in, with python, ansible-core and the collections (`ansibleforms-rte-full` or one of your own) |
+| **[Execution environment](runtime-environments.html)** | EE for short: the image a job runs in, with python, ansible-core and the collections (`ansibleforms-rte-full` or one of your own) |
 | **[Approval point](forms/approval.html)** | A pause in a job until a user with an approval role approves or rejects it |
 | **[Workflow](workflows/)** | A graph of playbooks, approvals and other workflows linked on success, on failure or always, in AWX's syntax |
 | **[Multistep form](forms/multistep.html)** | Deprecated since 7: a form that runs several playbooks or templates in sequence; a workflow replaces it |

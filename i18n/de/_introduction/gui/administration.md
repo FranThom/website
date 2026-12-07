@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
+translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
 ---
 
 # Administration
@@ -121,12 +121,12 @@ Die Systeme, die AnsibleForms erreicht, und womit es sich bei ihnen anmeldet.
 | Seite | Wofür sie da ist |
 |---|---|
 | **Repositories** | Die Git-Repositories, aus denen die Formulare und Playbooks kommen. Siehe [Git-Repositories](../repositories/). |
-| **Registries** | Die Container-Registries, in die die Laufzeitumgebungen gepusht werden, ab 7.9.0. Siehe [Registries](../registries.html). |
+| **Registries** | Die Container-Registries, in die die Ausführungsumgebungen gepusht werden, ab 7.9.0. Siehe [Registries](../registries.html). |
 | **Anmeldedaten** | Die Konten und Secrets, die Formulare, Playbooks und Verbindungen verwenden. Siehe [Anmeldedaten](../credentials.html). |
 | **Secret Stores** | HashiCorp Vault und CyberArk, aus denen sich Anmeldedaten lesen lassen. Siehe [Secret Stores](../secret-stores/). |
 | **Datenbanken** | Die Datenbanken, die Formulare abfragen, jede mit ihren Anmeldedaten. Siehe [Datenbanken](../databases.html). |
 | **Runner** | Wo Jobs laufen: AnsibleForms-Runner für Playbooks und AWX und Ähnliches für Vorlagen. Siehe [Runner](../runners.html). |
-| **Builder** | Die Builder, die die Images der Laufzeitumgebungen bauen, ab 7.9.0. Siehe [Der RTE-Builder](../rte/builder.html). |
+| **Builder** | Die Builder, die die Images der Ausführungsumgebungen bauen, ab 7.9.0. Siehe [Der RTE-Builder](../rte/builder.html). |
 | **SSH** | Das Schlüsselpaar, mit dem sich die App mit Git verbindet, und die bekannten Hosts. Siehe [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Benachrichtigungen** | SMTP-Server, Slack, Microsoft Teams, Telegram und Webhooks. Siehe [Benachrichtigungskanäle](../notification-channels.html). |
 | **Chat-Assistent** | Der KI-Anbieter des Chat-Assistenten. Siehe [Chat-Assistent](../chat/). |

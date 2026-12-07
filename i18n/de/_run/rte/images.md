@@ -1,12 +1,12 @@
 ---
 layout: default
 title: Was darin steckt
-parent: Laufzeitumgebungen
+parent: Ausführungsumgebungen
 nav_order: 1
-translated_from: e97e3358714823dd97ac7e547031469986014fe8
+translated_from: 6686272f7c16252d1a155a5af656b522f5c77a71
 ---
 
-# Was in einer Laufzeitumgebung steckt
+# Was in einer Ausführungsumgebung steckt
 {: .no_toc }
 
 Die drei veröffentlichten Images, Ihre eigenen und der Vertrag des Runners
@@ -17,9 +17,9 @@ Die drei veröffentlichten Images, Ihre eigenen und der Vertrag des Runners
 
 ---
 
-## Die RTE-Images
+## Die EE-Images
 
-Eine Laufzeitumgebung ist das Image, in dem ein Job läuft: Python, ansible-core und die Collections und Bibliotheken, die die Playbooks verwenden. Drei werden in Schichten veröffentlicht, jede auf der vorherigen aufgebaut, mit denselben Tags wie der Controller (siehe [Image-Tags](../installation/#image-tags)):
+Eine Ausführungsumgebung ist das Image, in dem ein Job läuft: Python, ansible-core und die Collections und Bibliotheken, die die Playbooks verwenden. Drei werden in Schichten veröffentlicht, jede auf der vorherigen aufgebaut, mit denselben Tags wie der Controller (siehe [Image-Tags](../installation/#image-tags)):
 
 | Image | Was es enthält | Verwendung |
 |---|---|---|

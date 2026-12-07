@@ -1,14 +1,14 @@
 ---
 layout: default
 title: Builder
-parent: Runtime environments
+parent: Execution environments
 nav_order: 3
 ---
 
 # The RTE builder
 {: .no_toc }
 
-Run the builder that builds the Designer's runtime environments
+Run the builder that builds the Designer's execution environments
 {: .fs-6 .fw-300 }
 
 1. TOC
@@ -18,11 +18,11 @@ Run the builder that builds the Designer's runtime environments
 
 ## What it is
 
-The RTE builder is a small product of its own, [ansibleforms/builder](https://github.com/ansibleforms/builder), released with every AnsibleForms release at the same version. It is added as a runner is, under **Settings > Connections > Builders**, and dials the controller with its name and token. When someone builds a runtime environment, the controller writes its Dockerfile and hands the build to a builder that is online, with the registry login and the signing key sealed for that builder. The builder builds its image with BuildKit, pushes it, signs it when asked, and streams the build's log back as a job on the **Jobs** page.
+The RTE builder is a small product of its own, [ansibleforms/builder](https://github.com/ansibleforms/builder), released with every AnsibleForms release at the same version. It is added as a runner is, under **Settings > Connections > Builders**, and dials the controller with its name and token. When someone builds an execution environment, the controller writes its Dockerfile and hands the build to a builder that is online, with the registry login and the signing key sealed for that builder. The builder builds its image with BuildKit, pushes it, signs it when asked, and streams the build's log back as a job on the **Jobs** page.
 
-It pushes to the registry the runtime environment names, one of [Connections > Registries](../registries.html), with that registry's address and its credential's login. With the registry's **TLS check** off, it pushes and signs without checking the registry's certificate, for a self-signed one.
+It pushes to the registry the execution environment names, one of [Connections > Registries](../registries.html), with that registry's address and its credential's login. With the registry's **TLS check** off, it pushes and signs without checking the registry's certificate, for a self-signed one.
 
-A builder needs a controller with runtime environments, AnsibleForms 7.9.0 or later. It never reads the controller's database nor its repositories, and runs no playbook.
+A builder needs a controller with execution environments, AnsibleForms 7.9.0 or later. It never reads the controller's database nor its repositories, and runs no playbook.
 
 ---
 
@@ -112,13 +112,13 @@ A rootless container already lives in a user namespace, where rootlesskit cannot
 
 ## amd64 and arm64
 
-A runtime environment's `arch` says what it is built for: `all` (the default) makes one image for amd64 and arm64. The builder builds its host's own architecture natively; the other one is emulated with QEMU, which the host needs registered once:
+An execution environment's `arch` says what it is built for: `all` (the default) makes one image for amd64 and arm64. The builder builds its host's own architecture natively; the other one is emulated with QEMU, which the host needs registered once:
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-Run it again after the host restarts, or start it with the host. Emulated builds are slower, often several times, when pip compiles a package that has no wheel for that architecture. Without QEMU, a build that needs it stops and says so: set the runtime environment's `arch` to the host's own, or register QEMU. On Kubernetes, register it on the nodes the builder runs on. A [native Builder](../installation/installer.html#a-native-builder) needs none of it: its BuildKit brings its own QEMU emulators.
+Run it again after the host restarts, or start it with the host. Emulated builds are slower, often several times, when pip compiles a package that has no wheel for that architecture. Without QEMU, a build that needs it stops and says so: set the execution environment's `arch` to the host's own, or register QEMU. On Kubernetes, register it on the nodes the builder runs on. A [native Builder](../installation/installer.html#a-native-builder) needs none of it: its BuildKit brings its own QEMU emulators.
 
 ---
 

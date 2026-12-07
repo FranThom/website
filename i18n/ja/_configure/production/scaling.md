@@ -3,7 +3,7 @@ layout: default
 title: スケーリング
 parent: 本番環境での運用
 nav_order: 4
-translated_from: 0e20314a45328f50a54861741bd05c614de0fda0
+translated_from: ea5062d7a9984bc8ad62ec4d30e19024906911f6
 ---
 
 # スケーリング
@@ -36,7 +36,7 @@ translated_from: 0e20314a45328f50a54861741bd05c614de0fda0
 
 ## ランナー
 
-プレイブックを実行するランナーには、専用のセクション [AnsibleForms ランナー](../rte/runner/) があります。AnsibleForms 独自のランナーは Go で書かれた Runner で、独自のイメージ（ `ansibleforms-rte-runner` ）を持つ独立した製品であり、このサーバーのロールではありません。各ジョブを [ランタイム環境](../runtime-environments.html) のイメージの専用のコンテナー（Kubernetes では Pod）で起動するので、ジョブの CPU とメモリはランナーのコンテナーではなく、そのコンテナーホストまたはクラスターで消費されます。このセクションでは、 [モード](../rte/modes.html) 、 [複数のランナー](../rte/several.html) 、 [別のデータセンター](../rte/another-datacenter.html) 、そして上記の非推奨の `rte` ロールで、すべてのプレイブックを自身のコンテナー内で実行する [Node ランナー](../rte/run.html) を扱います。
+プレイブックを実行するランナーには、専用のセクション [AnsibleForms ランナー](../rte/runner/) があります。AnsibleForms 独自のランナーは Go で書かれた Runner で、独自のイメージ（ `ansibleforms-rte-runner` ）を持つ独立した製品であり、このサーバーのロールではありません。各ジョブを [実行環境](../runtime-environments.html) のイメージの専用のコンテナー（Kubernetes では Pod）で起動するので、ジョブの CPU とメモリはランナーのコンテナーではなく、そのコンテナーホストまたはクラスターで消費されます。このセクションでは、 [モード](../rte/modes.html) 、 [複数のランナー](../rte/several.html) 、 [別のデータセンター](../rte/another-datacenter.html) 、そして上記の非推奨の `rte` ロールで、すべてのプレイブックを自身のコンテナー内で実行する [Node ランナー](../rte/run.html) を扱います。
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Builder
 parent: Entorns d'execució
 nav_order: 3
-translated_from: 31fa3cec73747c3f3771eee1f028a7b19d96faf7
+translated_from: 6bd1f25c91c0152b5b1d050675436461d19aa43a
 ---
 
 # El builder de l'RTE

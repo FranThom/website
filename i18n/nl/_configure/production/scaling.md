@@ -3,7 +3,7 @@ layout: default
 title: Schalen
 parent: Draaien in productie
 nav_order: 4
-translated_from: 0e20314a45328f50a54861741bd05c614de0fda0
+translated_from: ea5062d7a9984bc8ad62ec4d30e19024906911f6
 ---
 
 # Schalen
@@ -36,7 +36,7 @@ Tot en met 7.7 heette de rol `controller` nog `app`. Sinds 7.8.0 is `AF_ROLE=app
 
 ## De runner
 
-De runner die de playbooks draait heeft een eigen sectie: [AnsibleForms-runner](../rte/runner/). De eigen runner van AnsibleForms is de Runner, in Go, een product op zich met een eigen image (`ansibleforms-rte-runner`), geen rol van deze server. Hij start elke job in een eigen container, een pod op Kubernetes, van het image van een [runtime-omgeving](../runtime-environments.html), zodat de CPU en het geheugen van de jobs op zijn containerhost of cluster worden genomen, niet in de container van de runner. De sectie behandelt [zijn modi](../rte/modes.html), [meerdere runners](../rte/several.html), [een ander datacenter](../rte/another-datacenter.html) en [de Node-runner](../rte/run.html), de verouderde rol `rte` hierboven, die elk playbook in zijn eigen container draait.
+De runner die de playbooks draait heeft een eigen sectie: [AnsibleForms-runner](../rte/runner/). De eigen runner van AnsibleForms is de Runner, in Go, een product op zich met een eigen image (`ansibleforms-rte-runner`), geen rol van deze server. Hij start elke job in een eigen container, een pod op Kubernetes, van het image van een [uitvoeringsomgeving](../runtime-environments.html), zodat de CPU en het geheugen van de jobs op zijn containerhost of cluster worden genomen, niet in de container van de runner. De sectie behandelt [zijn modi](../rte/modes.html), [meerdere runners](../rte/several.html), [een ander datacenter](../rte/another-datacenter.html) en [de Node-runner](../rte/run.html), de verouderde rol `rte` hierboven, die elk playbook in zijn eigen container draait.
 
 ---
 

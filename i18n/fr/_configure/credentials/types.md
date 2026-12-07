@@ -3,7 +3,7 @@ layout: default
 title: Types d'identifiants
 parent: Identifiants
 nav_order: 1
-translated_from: 3a2c7b0453f19ecc54af81c6b6f44e21672cdfb8
+translated_from: 67d992c5000a6b45e49070a0892e14c9f93f6ae2
 ---
 
 # Types d'identifiants
@@ -100,6 +100,6 @@ Il se connecte avec l'un ou l'autre, jamais les deux : à l'enregistrement, une 
 
 Quand un formulaire nomme l'identifiant dans `ansibleCredentials`, le runner écrit la clé, dans le conteneur où s'exécute le playbook, dans un fichier temporaire privé (un dossier à lui, lisible par son seul utilisateur) et la passe au playbook sous la forme `ansible_ssh_private_key_file`. Une clé avec une phrase secrète est chargée dans un `ssh-agent` démarré pour ce seul job, et le fichier est supprimé une fois la clé chargée. Le fichier et l'agent disparaissent à la fin du job, y compris en cas d'échec ou d'abandon, si bien qu'aucune clé ne reste derrière.
 
-Les [images RTE](../rte/images.html) contiennent `ssh-agent` et `ssh-add` ; une image à vous qui ne les a pas fait échouer, avec un message qui l'explique, tout job dont la clé a une phrase secrète.
+Les [images EE](../rte/images.html) contiennent `ssh-agent` et `ssh-add` ; une image à vous qui ne les a pas fait échouer, avec un message qui l'explique, tout job dont la clé a une phrase secrète.
 
 Les `credentials` d'un formulaire qui nomment un identifiant SSH passent la clé au playbook sous la forme `private_key`, et sa phrase secrète sous la forme `private_key_passphrase`. Dans le [seed de configuration](../seed/), la clé est le `client_key` de l'identifiant et sa phrase secrète `key_passphrase`.

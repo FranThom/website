@@ -11,7 +11,7 @@ redirect_from:
   - /gui/restore.html
   - /gui/server-log.html
   - /gui/swagger-interface.html
-translated_from: 8b9541478d127a42007df6a846ae4ef61739494a
+translated_from: b62e9828d33777c49bbb9618d931a6a2c9da5629
 ---
 
 # Beheer
@@ -121,12 +121,12 @@ De systemen die AnsibleForms bereikt, en waarmee het zich daarbij aanmeldt.
 | Pagina | Waarvoor het dient |
 |---|---|
 | **Repositories** | De git-repositories waar de formulieren en playbooks vandaan komen. Zie [Git-repositories](../repositories/). |
-| **Registries** | De containerregistries waarheen de runtime-omgevingen worden gepusht, vanaf 7.9.0. Zie [Registries](../registries.html). |
+| **Registries** | De containerregistries waarheen de uitvoeringsomgevingen worden gepusht, vanaf 7.9.0. Zie [Registries](../registries.html). |
 | **Inloggegevens** | De accounts en secrets die formulieren, playbooks en verbindingen gebruiken. Zie [Referenties](../credentials.html). |
 | **Secret stores** | HashiCorp Vault en CyberArk, waaruit referenties kunnen worden gelezen. Zie [Secret stores](../secret-stores/). |
 | **Databases** | De databases die formulieren bevragen, elk met zijn referentie. Zie [Databases](../databases.html). |
 | **Runners** | Waar jobs draaien: AnsibleForms-runners voor playbooks, en AWX en dergelijke voor templates. Zie [Runners](../runners.html). |
-| **Builders** | De builders die de images van de runtime-omgevingen bouwen, vanaf 7.9.0. Zie [De RTE-builder](../rte/builder.html). |
+| **Builders** | De builders die de images van de uitvoeringsomgevingen bouwen, vanaf 7.9.0. Zie [De RTE-builder](../rte/builder.html). |
 | **SSH** | Het sleutelpaar waarmee de app verbinding maakt met git, en de known hosts. Zie [SSH](../repositories/authentication.html#ssh-with-the-generated-key). |
 | **Meldingen** | SMTP-servers, Slack, Microsoft Teams, Telegram en webhooks. Zie [Meldingskanalen](../notification-channels.html). |
 | **Chat-assistent** | De AI-provider van de chat-assistent. Zie [Chat-assistent](../chat/). |

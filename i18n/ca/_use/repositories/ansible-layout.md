@@ -3,7 +3,7 @@ layout: default
 title: L'estructura pròpia d'Ansible
 parent: Repositoris Git
 nav_order: 9
-translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
+translated_from: 459dcb16d7c8e62f6148efa79703000e090f70a0
 ---
 
 # Un repositori amb l'estructura pròpia d'Ansible

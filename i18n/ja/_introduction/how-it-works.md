@@ -2,7 +2,7 @@
 layout: default
 title: 仕組み
 nav_order: 2
-translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
+translated_from: 5ee77cccddbf3298e6520c784fd776d01685cef3
 ---
 
 # 仕組み
@@ -18,12 +18,12 @@ translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
 
 ## アーキテクチャ
 
-コントローラーは、MySQL データベースを使って Web アプリケーションと REST API を提供する Node.js サーバーです。フォームは YAML ファイルから読み取り、自分では何も実行しません。各ジョブを [ランナー](runners.html) に渡します。プレイブックは [AnsibleForms ランナー](rte/runner/) に渡され、ランナーはジョブごとに [ランタイム環境](runtime-environments.html) のイメージから専用のコンテナーで `ansible-playbook` を実行します。テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins に渡されます。
+コントローラーは、MySQL データベースを使って Web アプリケーションと REST API を提供する Node.js サーバーです。フォームは YAML ファイルから読み取り、自分では何も実行しません。各ジョブを [ランナー](runners.html) に渡します。プレイブックは [AnsibleForms ランナー](rte/runner/) に渡され、ランナーはジョブごとに [実行環境](runtime-environments.html) のイメージから専用のコンテナーで `ansible-playbook` を実行します。テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins に渡されます。
 
 <div class="af-diagram" markdown="0">
 <svg viewBox="0 0 760 640" role="img" aria-labelledby="afd-title afd-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:100%;height:auto;color:var(--body-text-color);font-family:inherit">
 <title id="afd-title">AnsibleForms のアーキテクチャ</title>
-<desc id="afd-desc">ブラウザーと任意の MCP クライアントがコントローラーと通信します。コントローラーはデータを MySQL と永続フォルダーに保存し、データソース、シークレットストア、Git リポジトリ、ログインプロバイダー、通知チャネル、Syslog サーバー、任意のモデルプロバイダーに接続します。各ジョブはランナーに渡します。プレイブックは 1 つ以上ある AnsibleForms ランナーのいずれかにそれぞれ 1 本の WebSocket で渡し、ランナーはジョブごとのコンテナーで ansible-playbook を実行して出力を返します。コンテナーはランタイム環境のイメージから作られます。テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins に渡します。</desc>
+<desc id="afd-desc">ブラウザーと任意の MCP クライアントがコントローラーと通信します。コントローラーはデータを MySQL と永続フォルダーに保存し、データソース、シークレットストア、Git リポジトリ、ログインプロバイダー、通知チャネル、Syslog サーバー、任意のモデルプロバイダーに接続します。各ジョブはランナーに渡します。プレイブックは 1 つ以上ある AnsibleForms ランナーのいずれかにそれぞれ 1 本の WebSocket で渡し、ランナーはジョブごとのコンテナーで ansible-playbook を実行して出力を返します。コンテナーは実行環境のイメージから作られます。テンプレートやジョブは AWX、AAP、Ascender、Semaphore、Rundeck、Jenkins に渡します。</desc>
 <style>
 .afd-box{fill:var(--af-accent-soft);stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}
 .afd-main{fill:none;stroke:var(--link-color);stroke-width:1.8}
@@ -118,7 +118,7 @@ translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
 <rect class="afd-inner afd-back afd-opt" x="401" y="559" width="150" height="60" rx="10"/>
 <rect class="afd-inner afd-opt" x="395" y="565" width="150" height="60" rx="10"/>
 <text class="afd-t" x="470" y="590" text-anchor="middle">ジョブのコンテナー</text>
-<text class="afd-s" x="470" y="608" text-anchor="middle">RTE イメージから</text>
+<text class="afd-s" x="470" y="608" text-anchor="middle">EE イメージから</text>
 <line class="afd-line" x1="470" y1="489" x2="470" y2="551" marker-end="url(#afd-arrow)"/>
 <text class="afd-s" x="478" y="538">ジョブごとのコンテナー</text>
 <line class="afd-go" x1="440" y1="332" x2="440" y2="373" marker-start="url(#afd-arrow)" marker-end="url(#afd-arrow)"/>
@@ -134,7 +134,7 @@ translated_from: afe682d33f3cbbc1748917c8a035793e1b6e74fe
 | **ブラウザー** | Vue の Web アプリケーション。フォーム、 [デザイナー](gui/designer-and-git.html) 、ジョブ履歴、設定 |
 | **コントローラー** | フォームを評価し、ジョブを記録し、ワークフローとスケジュールを実行し、各ジョブをそのランナーに渡して追跡し、 [REST API](api/) を提供します |
 | **ランナー** | ジョブの実行場所で、 **接続 > ランナー** で追加します。フォームは `runner: <name>` で 1 つを指定するか、その種類の既定のランナーを使います（ [ランナー](runners.html) を参照） |
-| **AnsibleForms ランナー** | 1 つ以上の [AnsibleForms ランナー](rte/runner/) です。それぞれが [ansible フォーム](forms/ansible.html) を、 [ランタイム環境](runtime-environments.html) のイメージから、その python ライブラリとコレクションとともにジョブごとのコンテナーで実行し、出力と最終的なステータスを 1 本の WebSocket でコントローラーに返します。データベースの認証情報は持ちません（ [ジョブの実行の流れ](run/) を参照） |
+| **AnsibleForms ランナー** | 1 つ以上の [AnsibleForms ランナー](rte/runner/) です。それぞれが [ansible フォーム](forms/ansible.html) を、 [実行環境](runtime-environments.html) のイメージから、その python ライブラリとコレクションとともにジョブごとのコンテナーで実行し、出力と最終的なステータスを 1 本の WebSocket でコントローラーに返します。データベースの認証情報は持ちません（ [ジョブの実行の流れ](run/) を参照） |
 | **AWX / AAP / Ascender、Semaphore、Rundeck、Jenkins** | テンプレートとジョブ用のランナーです。 [AWX フォーム](forms/awx.html) はジョブテンプレートまたはワークフローテンプレートを起動し、 [Semaphore](forms/semaphore.html) 、 [Rundeck](forms/rundeck.html) 、 [Jenkins](forms/jenkins.html) のフォームはそれぞれのジョブを起動して、コントローラーがその出力を追跡します |
 | **MySQL / MariaDB** | ジョブとその出力、ユーザー、認証情報、接続を保持します。読み書きするのはコントローラーだけです |
 | **永続フォルダー** | どのリポジトリも保持しないロール、カテゴリ、定数、フォームファイル、プレイブック、ログ、バックアップを保持します |

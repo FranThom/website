@@ -3,7 +3,7 @@ layout: default
 title: Un autre datacenter
 parent: Runner AnsibleForms
 nav_order: 6
-translated_from: d5b9dd3a9ee230f5206fa2cec9a3b4f8e266471e
+translated_from: d2c4215cb6760d001cbda0e4ffb5417fe7df82c5
 ---
 
 # Un runner dans un autre datacenter
@@ -76,7 +76,7 @@ Le runner démarre un conteneur pour chaque job via le socket du moteur, l'hôte
 
 | Besoin | Pourquoi |
 |---|---|
-| Linux sur **x86_64** (amd64) ou **aarch64** (arm64) | L'image du runner et les images RTE sont publiées pour les deux |
+| Linux sur **x86_64** (amd64) ou **aarch64** (arm64) | L'image du runner et les images EE sont publiées pour les deux |
 | 2 CPU et 4 Go de mémoire, ou plus | Jusqu'à [`RTE_MAX_JOBS`](runner/settings.html#the-jobs) jobs (10) tournent à la fois, chacun un conteneur avec ses forks : dimensionnez-le en conséquence |
 | 20 Go d'espace disque libre | L'image `-rte-full` fait environ 3,3 Go, plus une nouvelle pendant les mises à jour, les fichiers de job qu'envoie le contrôleur et les conteneurs des jobs |
 | Docker, ou Podman avec son socket | Le runner démarre les conteneurs des jobs par son intermédiaire |
@@ -416,7 +416,7 @@ Un formulaire s'exécute sur le runner qu'il nomme, ajoutez donc la même ligne 
 
 ```yaml
 runner: rte-dc2
-executionEnvironment: rte-vmware     # optional: a runtime environment of the Designer (step 4, option B)
+executionEnvironment: rte-vmware     # optional: an execution environment of the Designer (step 4, option B)
 ```
 
 Voir [Runners](../runners.html) pour le runner par défaut et les autres types de runners.

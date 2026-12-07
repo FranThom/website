@@ -3,7 +3,7 @@ layout: default
 title: Installateur
 parent: Installation
 nav_order: 1
-translated_from: b83825e1a173e98b511e23772388e4f7039d5af0
+translated_from: 06857211ce13f67ce37b02e1d3cd640118f97e38
 ---
 
 # L'installateur
@@ -29,7 +29,7 @@ L'installateur pose quelques questions dans un assistant en plein écran, affich
 |---|---|
 | Contrôleur | L'application complète : l'interface web, sa base de données et son propre runner. Choisissez-le pour une première installation |
 | Runner | Un runner qui exécute les playbooks d'un AnsibleForms installé ailleurs, par exemple dans un autre réseau, une DMZ ou un autre datacenter. Il communique avec AnsibleForms via un seul WebSocket et ne détient aucun identifiant de base de données |
-| Builder | Le [builder RTE](../rte/builder.html), qui construit les images RTE que définit un AnsibleForms installé ailleurs et les pousse vers leur registre. Il communique lui aussi avec AnsibleForms via un seul WebSocket. Directement sur le serveur, BuildKit tourne à côté comme service root |
+| Builder | Le [builder RTE](../rte/builder.html), qui construit les images EE que définit un AnsibleForms installé ailleurs et les pousse vers leur registre. Il communique lui aussi avec AnsibleForms via un seul WebSocket. Directement sur le serveur, BuildKit tourne à côté comme service root |
 
 Les moteurs sur lesquels il les installe :
 
@@ -166,7 +166,7 @@ Sur Kubernetes, un Runner est le mode runner du chart Helm, et toujours sortant 
 
 ## Un Builder
 
-Un Builder est le [builder RTE](../rte/builder.html) d'un AnsibleForms qui tourne ailleurs, en version 7.9.0 ou ultérieure : il construit les images RTE que cet AnsibleForms définit et les pousse vers leur registre. Comme un Runner, il appelle AnsibleForms via un seul WebSocket et ne détient aucun identifiant de base de données ; rien ne l'atteint de l'extérieur, il n'a donc aucun port sur l'hôte. L'assistant demande deux choses qui lui sont propres :
+Un Builder est le [builder RTE](../rte/builder.html) d'un AnsibleForms qui tourne ailleurs, en version 7.9.0 ou ultérieure : il construit les images EE que cet AnsibleForms définit et les pousse vers leur registre. Comme un Runner, il appelle AnsibleForms via un seul WebSocket et ne détient aucun identifiant de base de données ; rien ne l'atteint de l'extérieur, il n'a donc aucun port sur l'hôte. L'assistant demande deux choses qui lui sont propres :
 
 | Étape | Ce qu'elle demande |
 |---|---|

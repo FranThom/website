@@ -150,8 +150,8 @@ The `options` of a role switch features on or off for its members. The role's pa
 | `designAllWorkflows` | Show and edit every workflow in the designer. Without it, only the ones the user's forms use or no form uses yet (from 7.5.0) | On |
 | `allowInventoryDesign` | Edit the inventories in the designer: save, create, remove and push them. Without it, read-only | On |
 | `allowVarsFileDesign` | Edit the vars files in the designer: save, create, remove and push them. Without it, read-only | On |
-| `allowRteDesign` | Edit the [runtime environments](../rte/designer.html) in the designer. Without it, read-only (from 7.8.0) | On |
-| `allowRteBuild` | Build the runtime environments on a [builder](../rte/builder.html) (from 7.8.0) | Admins only |
+| `allowRteDesign` | Edit the [execution environments](../rte/designer.html) in the designer. Without it, read-only (from 7.8.0) | On |
+| `allowRteBuild` | Build the execution environments on a [builder](../rte/builder.html) (from 7.8.0) | Admins only |
 | `manageBuilders` | Add, approve, reject and remove the builders (from 7.8.0) | Admins only |
 | **Jobs** | | |
 | `showJobs` | See the jobs page | On |

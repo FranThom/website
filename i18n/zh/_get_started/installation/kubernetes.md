@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: 安装
 nav_order: 6
-translated_from: 9021133fa0432edeb77e0ccc22926c327a4492a9
+translated_from: ce2e5a366666b32b258ed5077149245586731727
 ---
 
 # Kubernetes
@@ -136,11 +136,11 @@ secrets:
 
 ---
 
-## 4. 选择 RTE 镜像
+## 4. 选择 EE 镜像
 
-AnsibleForms 7 自身不运行任何 playbook：由运行器来运行（参见[作业如何运行](../run/)）。chart 把一个运行器作为 server pod 中的第二个容器（`containers.rte`）运行，并将它注册为默认运行器 `rte`，因此 playbook 表单无需任何设置即可工作。从 7.3.0 起，应用通过 `127.0.0.1` 连接它并保持一条 WebSocket 连接（`RTE_MODE=inbound`，参见 [模式](../rte/modes.html)）：运行器不获取数据库设置，也不获取加密密钥。chart 的配置种子声明一个包含该令牌和地址、类型为 AnsibleForms 的凭据，以及使用该凭据登录的运行器（inbound 模式）。该运行器是用 Go 编写的 [AnsibleForms 运行器](../rte/runner/)，它在 release 的 namespace 中用某个运行时环境的镜像 `containers.rte.image` 为每个作业单独运行一个 pod，作业结束后即删除。应用通过 socket 发送作业的文件，因此每个作业都从一个干净的容器开始，无需共享卷。chart 会添加 Runner 所需的 ServiceAccount、Role 和 RoleBinding（参见 [Kubernetes 上的运行器](../rte/runner/kubernetes.html#with-helm)），且只有运行器的容器获得它们的令牌，应用永远不会获得。
+AnsibleForms 7 自身不运行任何 playbook：由运行器来运行（参见[作业如何运行](../run/)）。chart 把一个运行器作为 server pod 中的第二个容器（`containers.rte`）运行，并将它注册为默认运行器 `rte`，因此 playbook 表单无需任何设置即可工作。从 7.3.0 起，应用通过 `127.0.0.1` 连接它并保持一条 WebSocket 连接（`RTE_MODE=inbound`，参见 [模式](../rte/modes.html)）：运行器不获取数据库设置，也不获取加密密钥。chart 的配置种子声明一个包含该令牌和地址、类型为 AnsibleForms 的凭据，以及使用该凭据登录的运行器（inbound 模式）。该运行器是用 Go 编写的 [AnsibleForms 运行器](../rte/runner/)，它在 release 的 namespace 中用某个执行环境的镜像 `containers.rte.image` 为每个作业单独运行一个 pod，作业结束后即删除。应用通过 socket 发送作业的文件，因此每个作业都从一个干净的容器开始，无需共享卷。chart 会添加 Runner 所需的 ServiceAccount、Role 和 RoleBinding（参见 [Kubernetes 上的运行器](../rte/runner/kubernetes.html#with-helm)），且只有运行器的容器获得它们的令牌，应用永远不会获得。
 
-默认镜像 `ghcr.io/ansibleforms/ansibleforms-rte-full` 包含 ansible 及其 collection，以及 6.5 镜像中已有的 Python 库。需要更多或更少的内容时，请基于三层 RTE 镜像之一（`ansibleforms-rte-base`、`-rte-core` 或 `-rte-full`，参见 [RTE 镜像](../rte/images.html)）构建您自己的镜像，并让 chart 指向它：
+默认镜像 `ghcr.io/ansibleforms/ansibleforms-rte-full` 包含 ansible 及其 collection，以及 6.5 镜像中已有的 Python 库。需要更多或更少的内容时，请基于三层 EE 镜像之一（`ansibleforms-rte-base`、`-rte-core` 或 `-rte-full`，参见 [EE 镜像](../rte/images.html)）构建您自己的镜像，并让 chart 指向它：
 
 ```yaml
 containers:
@@ -313,13 +313,13 @@ helm install runner1 ansibleforms/ansibleforms \
 
 没有加入令牌时，运行器会请求加入，并等待管理员在 **连接 > 运行器** 下批准。获批后，它使用自己的 `RTE_TOKEN` 登录，该令牌保存在 `<release>-keys` Secret 中：请让该 Secret 与 release 一起保留。当您选择运行器角色和 Kubernetes 时，[安装程序](installer.html#kubernetes) 也会安装这种 runner 模式。
 
-**每个作业一个 Pod。** 默认情况下，该 Pod 与 server pod 一样运行 AnsibleForms 运行器（`containers.rte.podPerJob.image`）：每个作业从 `containers.rte.image` 在自己的 Pod 中运行，Runner 自己的 Pod 只保留其队列和作业文件的缓存。除非 `containers.rte.podPerJob.mounts` 列出了卷，否则作业不挂载任何卷，并且由 `containers.rte.podPerJob` 而不是 `containers.server` 放置（参见 [放置作业的 pod](../rte/runner/kubernetes.html#placing-the-jobs-pods)）。`containers.rte.podPerJob.enabled: false` 则改为运行 Node 运行器，每个作业在它的 Pod 中运行。从 Node 运行器迁移过来时，其 playbook 的文件需要与 [server pod 的运行器](#4-choose-the-rte-image) 同样的处理。关于 Role 及其余内容，参见 [Kubernetes 上的运行器](../rte/runner/kubernetes.html#with-helm)。
+**每个作业一个 Pod。** 默认情况下，该 Pod 与 server pod 一样运行 AnsibleForms 运行器（`containers.rte.podPerJob.image`）：每个作业从 `containers.rte.image` 在自己的 Pod 中运行，Runner 自己的 Pod 只保留其队列和作业文件的缓存。除非 `containers.rte.podPerJob.mounts` 列出了卷，否则作业不挂载任何卷，并且由 `containers.rte.podPerJob` 而不是 `containers.server` 放置（参见 [放置作业的 pod](../rte/runner/kubernetes.html#placing-the-jobs-pods)）。`containers.rte.podPerJob.enabled: false` 则改为运行 Node 运行器，每个作业在它的 Pod 中运行。从 Node 运行器迁移过来时，其 playbook 的文件需要与 [server pod 的运行器](#4-choose-the-ee-image) 同样的处理。关于 Role 及其余内容，参见 [Kubernetes 上的运行器](../rte/runner/kubernetes.html#with-helm)。
 
 ---
 
 ## Kubernetes 上的构建器
 
-设置 `builder.enabled` 后，chart 只安装 [RTE 构建器](../rte/builder.html)，它为安装在别处的 AnsibleForms（7.9.0 起）构建其定义的 RTE 镜像，并推送到各自的镜像仓库。它像运行器一样主动连接应用并保持一条 WebSocket 连接，因此不需要数据库、加密密钥或入站端口，只需要能出站访问应用和镜像仓库。它的 pod 需要一个处于 **privileged** Pod Security 级别的 namespace（参见下文 [Pod Security](#pod-security)）：
+设置 `builder.enabled` 后，chart 只安装 [RTE 构建器](../rte/builder.html)，它为安装在别处的 AnsibleForms（7.9.0 起）构建其定义的 EE 镜像，并推送到各自的镜像仓库。它像运行器一样主动连接应用并保持一条 WebSocket 连接，因此不需要数据库、加密密钥或入站端口，只需要能出站访问应用和镜像仓库。它的 pod 需要一个处于 **privileged** Pod Security 级别的 namespace（参见下文 [Pod Security](#pod-security)）：
 
 ```bash
 kubectl create namespace builders
@@ -393,6 +393,6 @@ chart 的 [README](https://github.com/ansibleforms/helm-charts/tree/main/charts/
 * **您自己的数据库**：设置 `mysql.enabled: false`，并让 AnsibleForms 指向已有的 MySQL 服务器
 * **来自 ConfigMap 的表单**：通过 ConfigMap 提供基础配置和表单文件
 * **ingress 后面的 HTTPS**、资源、节点调度和私有 registry
-* **应用旁边的运行器**：其令牌、您自己的运行时环境，或完全不使用
+* **应用旁边的运行器**：其令牌、您自己的执行环境，或完全不使用
 
 要迁移到更新的版本，请参见 [在 Kubernetes 上升级](../upgrading/kubernetes.html)。

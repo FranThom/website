@@ -3,7 +3,7 @@ layout: default
 title: Una imatge per tasca
 parent: Entorns d'execució
 nav_order: 5
-translated_from: c0c9b445c66d1b042fefb07ae98a0ff416bb8716
+translated_from: 57c946cf945157e90fbc1d207409845adeaef0c0
 ---
 
 # Una imatge per tasca
@@ -29,7 +29,7 @@ Una tasca s'executa a la imatge que nomena `RTE_IMAGE`, per defecte `ghcr.io/ans
 
 ## Quina imatge
 
-Des de la 7.9.0 una tasca pot executar-se en una altra imatge, que el controlador envia amb la tasca i el runner baixa abans d'iniciar-la. La imatge és la que el seu formulari nomena amb `executionEnvironment`, si no la **Imatge per defecte** del runner a [la seva pàgina](../runners/runner-page.html#the-settings-tab), si no `RTE_IMAGE`. El controlador només ofereix les imatges permeses: un formulari nomena `rte-full`, `rte-core` o un entorn d'execució del Dissenyador amb una compilació correcta (vegeu [El seu entorn d'execució](../forms/ansible.html#its-runtime-environment)).
+Des de la 7.9.0 una tasca pot executar-se en una altra imatge, que el controlador envia amb la tasca i el runner baixa abans d'iniciar-la. La imatge és la que el seu formulari nomena amb `executionEnvironment`, si no la **Imatge per defecte** del runner a [la seva pàgina](../runners/runner-page.html#the-settings-tab), si no `RTE_IMAGE`. El controlador només ofereix les imatges permeses: un formulari nomena `rte-full`, `rte-core` o un entorn d'execució del Dissenyador amb una compilació correcta (vegeu [El seu entorn d'execució](../forms/ansible.html#its-execution-environment)).
 
 Un runner de Node executa cada tasca en la seva pròpia imatge, així que una tasca que nomena una imatge hi falla, i ho diu.
 

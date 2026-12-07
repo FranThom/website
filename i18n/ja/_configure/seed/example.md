@@ -3,7 +3,7 @@ layout: default
 title: 例
 parent: 構成シード
 nav_order: 1
-translated_from: 67093429697d3bd562fa86bb9b87aa8ad9554be7
+translated_from: edc84d12e7a46e9ae176eb3b1bb7512c5e9da058
 ---
 
 # 例
@@ -87,7 +87,7 @@ credentials:
 
 registries:                      # from 7.9.0
   items:
-    - name: ghcr                 # the name a runtime environment's registry gives
+    - name: ghcr                 # the name an execution environment's registry gives
       url: ghcr.io/myorg         # its host, with its port and path if any; https only
       credential: ghcr-login     # a credential of type registry; none for a public registry
       tls_verify: true           # false for a self-signed certificate
@@ -306,7 +306,7 @@ ssh:
 
 7.5.0 からは、 `databases` セクションでフォームが照会する [データベース](../databases.html) を宣言します。項目には `name` 、種類がデータベースの `credential` 、任意の `description` があります。シードは認証情報の後にそれを適用し、ほかの種類の認証情報は拒否します。
 
-7.9.0 からは、 `registries` セクションでランタイム環境のプッシュ先となる [レジストリ](../registries.html) を宣言します。項目には `name` と `url` があり、任意で `description` 、種類がレジストリの `credential` 、 `tls_verify` （指定がなければオン）を指定できます。シードは認証情報の後にそれを適用し、ほかの種類の認証情報は拒否します。
+7.9.0 からは、 `registries` セクションで実行環境のプッシュ先となる [レジストリ](../registries.html) を宣言します。項目には `name` と `url` があり、任意で `description` 、種類がレジストリの `credential` 、 `tls_verify` （指定がなければオン）を指定できます。シードは認証情報の後にそれを適用し、ほかの種類の認証情報は拒否します。
 
 7.9.0 からは、リポジトリ、認証情報、シークレットストア、データベース、レジストリに `enabled: false` を指定してオフにできます。保持はされますが使用されません（ [リポジトリをオフにする](../repositories/adding.html#turning-a-repository-off) を参照）。 `enabled` のない新しいものはオンです。
 

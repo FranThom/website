@@ -3,7 +3,7 @@ layout: default
 title: De eigen indeling van Ansible
 parent: Git-repositories
 nav_order: 9
-translated_from: 624a34e7985a37084305d72f031535aa87edcd3c
+translated_from: 459dcb16d7c8e62f6148efa79703000e090f70a0
 ---
 
 # Een repository in de eigen indeling van Ansible
@@ -140,7 +140,7 @@ De collecties, rollen en `ansible.cfg` die de repository niet bevat, komen van d
 
 | Runner | Waar ze vandaan komen |
 |---|---|
-| De [Runner](../rte/runner/), in Go | Het image van de job, een [runtime-omgeving](../runtime-environments.html), en de bestanden die [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) elke job geeft |
+| De [Runner](../rte/runner/), in Go | Het image van de job, een [uitvoeringsomgeving](../runtime-environments.html), en de bestanden die [`RTE_JOB_MOUNTS`](../rte/runner/docker.html#host-folders-in-the-jobs) elke job geeft |
 | De [Node-runner](../rte/run.html) | Zijn eigen container: zijn image, en wat gemount is op `/etc/ansible/collections`, `/etc/ansible/roles` en `/etc/ansible/ansible.cfg` |
 
 Het [Docker Compose](../installation/docker-compose.html)-project geeft elke job de `ansible.cfg`, rollen en collecties van de app in `/etc/ansible`, via `RTE_JOB_MOUNTS`. Ansible leest maar één `ansible.cfg`, de eerste die het vindt: een `ansible.cfg` in de root van de repository wint van die in `/etc/ansible`.
