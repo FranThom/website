@@ -70,6 +70,8 @@ These are read on the `kubernetes` engine only.
 | `RTE_JOB_AFFINITY` | The jobs' pods' `affinity`, a JSON object; a ReadWriteOnce claim of `RTE_JOB_MOUNTS` still pins them to the Runner's node |
 | `RTE_JOB_PRIORITY_CLASS_NAME` | The jobs' pods' priority class |
 | `RTE_JOB_RESOURCES` | The `resources` of a job's container and of its `agent` init container, a JSON object of `requests` and `limits` (default: none, so a LimitRange gives its defaults) |
+| `RTE_JOB_ATTACH_RETRY_SECONDS` | How long the attach to a job's pod is tried again while the API answers it with a 5xx, as on a node just added (see [A job on a node just added](kubernetes.html#a-job-on-a-node-just-added)), whole seconds from 0 to 3600, 0 for no retry (default: 120) |
+| `RTE_JOB_ATTACH_BACKOFF_SECONDS` | The longest wait between two tries of that attach, whole seconds from 1 to 60 (default: 2) |
 
 ---
 

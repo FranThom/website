@@ -3,7 +3,7 @@ layout: default
 title: Configuració
 parent: Runner d'AnsibleForms
 nav_order: 2
-translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
+translated_from: 1f71aaef1981510568778c66c9006e574bb6919e
 ---
 
 # La configuració del runner
@@ -71,6 +71,8 @@ Aquestes només es llegeixen amb el motor `kubernetes`.
 | `RTE_JOB_AFFINITY` | L'`affinity` dels pods de les tasques, un objecte JSON; un claim ReadWriteOnce de `RTE_JOB_MOUNTS` encara els fixa al node del Runner |
 | `RTE_JOB_PRIORITY_CLASS_NAME` | La priority class dels pods de les tasques |
 | `RTE_JOB_RESOURCES` | Els `resources` del contenidor d'una tasca i del seu init container `agent`, un objecte JSON de `requests` i `limits` (per defecte: cap, així que un LimitRange els dona els seus valors per defecte) |
+| `RTE_JOB_ATTACH_RETRY_SECONDS` | Quant de temps es torna a intentar l'attach del pod d'una tasca mentre l'API hi respon amb un 5xx, com en un node acabat d'afegir (vegeu [Una tasca en un node acabat d'afegir](kubernetes.html#a-job-on-a-node-just-added)), en segons sencers del 0 al 3600, 0 per no tornar a intentar-ho (per defecte: 120) |
+| `RTE_JOB_ATTACH_BACKOFF_SECONDS` | L'espera més llarga entre dos intents d'aquest attach, en segons sencers de l'1 al 60 (per defecte: 2) |
 
 ---
 

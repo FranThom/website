@@ -3,7 +3,7 @@ layout: default
 title: 设置
 parent: AnsibleForms 运行器
 nav_order: 2
-translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
+translated_from: 1f71aaef1981510568778c66c9006e574bb6919e
 ---
 
 # 运行器的设置
@@ -71,6 +71,8 @@ Runner 读取的每个环境变量及其默认值
 | `RTE_JOB_AFFINITY` | 作业的 pod 的 `affinity`，一个 JSON 对象；`RTE_JOB_MOUNTS` 的 ReadWriteOnce claim 仍会把它们固定到 Runner 所在的节点 |
 | `RTE_JOB_PRIORITY_CLASS_NAME` | 作业的 pod 的优先级类（priority class） |
 | `RTE_JOB_RESOURCES` | 作业容器及其 init 容器 `agent` 的 `resources`，一个包含 `requests` 和 `limits` 的 JSON 对象（默认：无，因此由 LimitRange 提供其默认值） |
+| `RTE_JOB_ATTACH_RETRY_SECONDS` | 当 API 返回 5xx 时（例如在刚加入的节点上，参见 [刚加入的节点上的作业](kubernetes.html#a-job-on-a-node-just-added)），作业 pod 的 attach 被重试多长时间，以整秒计，从 0 到 3600，0 表示不重试（默认：120） |
+| `RTE_JOB_ATTACH_BACKOFF_SECONDS` | 该 attach 两次尝试之间的最长等待时间，以整秒计，从 1 到 60（默认：2） |
 
 ---
 

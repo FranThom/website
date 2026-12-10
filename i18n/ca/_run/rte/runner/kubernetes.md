@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Runner d'AnsibleForms
 nav_order: 4
-translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
+translated_from: cd41b4abef471ab8cc9cb8c767a4417e3c4b1d89
 ---
 
 # El runner a Kubernetes
@@ -38,6 +38,7 @@ El chart d'AnsibleForms executa el Runner per defecte, com a runner del pod del 
 | `containers.rte.podPerJob.mounts` | Camins dels volums del Runner al pod de cada tasca: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | On s'executen els pods de les tasques, com explica [Ubicar els pods de les tasques](#placing-the-jobs-pods) (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
 | `containers.rte.podPerJob.resources` | Els requests i limits del contenidor de la tasca i del seu init container `agent` (`RTE_JOB_RESOURCES`) |
+| `containers.rte.podPerJob.attachRetrySeconds`, `attachBackoffSeconds` | Quant de temps es torna a intentar l'attach del pod d'una tasca, i l'espera més llarga entre dos intents, com explica [Una tasca en un node acabat d'afegir](#a-job-on-a-node-just-added) (`RTE_JOB_ATTACH_RETRY_SECONDS`, `RTE_JOB_ATTACH_BACKOFF_SECONDS`) |
 | `containers.rte.image` | La imatge que executen els pods de les tasques, l'`RTE_IMAGE` del Runner |
 
 Una instal·lació completa, l'aplicació amb el seu MySQL, executa el Runner al costat de l'aplicació al pod del servidor, sense res més per configurar:
@@ -213,3 +214,31 @@ containers:
 ```
 
 `containers.server` continua ubicant el pod del Runner mateix, i `containers.rte.resources` dimensiona el contenidor del Runner, no els de les tasques.
+
+---
+
+## Una tasca en un node acabat d'afegir
+
+El Runner escriu la tasca a l'stdin del seu pod a través de l'attach de l'API, que l'API passa al kubelet del node. En un clúster on els kubelets demanen el seu certificat de servei a l'API, com els d'EKS, un node acabat d'afegir (per Karpenter o per un cluster autoscaler) està Ready, i accepta pods, abans que aquest certificat estigui aprovat: fins que ho estigui, l'API respon a aquest attach amb un 500, i la tasca fallava amb `expected handshake response status code 101 but got 500`. A EKS el pla de control aprova ell mateix aquests certificats, sovint entre 30 s i un minut després que el node els demani.
+
+A partir del Runner 7.11.0, un attach al qual l'API respon amb un 5xx es torna a intentar, durant `RTE_JOB_ATTACH_RETRY_SECONDS` com a màxim (120 per defecte): l'espera entre dos intents comença en un segon i es duplica, fins a `RTE_JOB_ATTACH_BACKOFF_SECONDS` (2 per defecte), i l'últim intent es fa al final d'aquest temps. Cada nou intent envia la tasca sencera. El Runner llegeix el pod entre dos intents, i desisteix quan el contenidor de la tasca o el seu pod ha acabat, i diu com; un avortament atura els intents de seguida, i la tasca acaba `aborted`. Després d'una resposta per sota de 500 (un 404, el pod ja no hi és), o de cap resposta (un error de TLS o de xarxa entre el Runner i l'API), l'attach no es torna a intentar, i la tasca falla amb aquest error, com abans. Una pausa o una represa, escrites al mateix stdin, es tornen a intentar de la mateixa manera.
+
+Passat `RTE_JOB_ATTACH_RETRY_SECONDS`, la tasca falla amb el missatge de l'API i el nombre d'intents que ha calgut, i el seu pod s'elimina. El Runner registra un avís al primer nou intent, i un altre quan un attach s'obre després de diversos intents, amb el temps que ha trigat, per ajustar-ne el valor. On els certificats triguen més, augmenta tots dos valors:
+
+```yaml
+env:
+  - name: RTE_JOB_ATTACH_RETRY_SECONDS
+    value: "300"
+  - name: RTE_JOB_ATTACH_BACKOFF_SECONDS
+    value: "5"
+```
+
+Cadascuna és un nombre sencer de segons, `RTE_JOB_ATTACH_RETRY_SECONDS` del 0 al 3600 (0 per no tornar a intentar-ho) i `RTE_JOB_ATTACH_BACKOFF_SECONDS` de l'1 al 60: un altre valor atura el Runner en arrencar, i en nomena la variable; amb Helm, el chart el rebutja. Al chart, són `containers.rte.podPerJob.attachRetrySeconds` i `attachBackoffSeconds`; un valor que es deixa buit no s'escriu, i s'aplica el valor per defecte del Runner:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      attachRetrySeconds: 300
+      attachBackoffSeconds: 5
+```

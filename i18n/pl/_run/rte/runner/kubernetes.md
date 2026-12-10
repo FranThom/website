@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Runner AnsibleForms
 nav_order: 4
-translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
+translated_from: cd41b4abef471ab8cc9cb8c767a4417e3c4b1d89
 ---
 
 # Runner na Kubernetesie
@@ -38,6 +38,7 @@ Chart AnsibleForms domyślnie uruchamia Runnera, jako runner poda serwera i w sw
 | `containers.rte.podPerJob.mounts` | Ścieżki wolumenów Runnera w podzie każdego zadania: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | Gdzie działają pody zadań, jak wyjaśnia [Rozmieszczanie podów zadań](#placing-the-jobs-pods) (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
 | `containers.rte.podPerJob.resources` | Requests i limits kontenera zadania i jego kontenera init `agent` (`RTE_JOB_RESOURCES`) |
+| `containers.rte.podPerJob.attachRetrySeconds`, `attachBackoffSeconds` | Jak długo attach poda zadania jest ponawiany i najdłuższe oczekiwanie między dwiema próbami, jak wyjaśnia [Zadanie na świeżo dodanym węźle](#a-job-on-a-node-just-added) (`RTE_JOB_ATTACH_RETRY_SECONDS`, `RTE_JOB_ATTACH_BACKOFF_SECONDS`) |
 | `containers.rte.image` | Obraz, który uruchamiają pody zadań, `RTE_IMAGE` Runnera |
 
 Pełna instalacja, aplikacja z jej MySQL, uruchamia Runnera obok aplikacji w podzie serwera, bez dodatkowych ustawień:
@@ -213,3 +214,31 @@ containers:
 ```
 
 `containers.server` nadal rozmieszcza własny pod Runnera, a `containers.rte.resources` określa rozmiar kontenera Runnera, nie zadań.
+
+---
+
+## Zadanie na świeżo dodanym węźle
+
+Runner zapisuje zadanie na stdin jego poda przez attach API, który API przekazuje do kubeleta węzła. W klastrze, którego kubelety proszą API o swój certyfikat serwujący, jak na EKS, świeżo dodany węzeł (przez Karpentera lub cluster autoscaler) jest Ready i przyjmuje pody, zanim ten certyfikat zostanie zatwierdzony: do tego czasu API odpowiada na ten attach błędem 500, a zadanie kończyło się błędem `expected handshake response status code 101 but got 500`. Na EKS te certyfikaty zatwierdza sama płaszczyzna sterowania, często od 30 s do minuty po tym, jak węzeł o nie poprosi.
+
+Od Runnera 7.11.0 attach, na który API odpowiada 5xx, jest ponawiany, najwyżej przez `RTE_JOB_ATTACH_RETRY_SECONDS` (domyślnie 120): oczekiwanie między dwiema próbami zaczyna się od sekundy i podwaja się, do `RTE_JOB_ATTACH_BACKOFF_SECONDS` (domyślnie 2), a ostatnia próba odbywa się na końcu tego czasu. Każda ponowna próba wysyła całe zadanie. Między dwiema próbami Runner czyta pod i rezygnuje, gdy kontener zadania lub jego pod się zakończył, podając jak; przerwanie od razu kończy ponawianie, a zadanie kończy się jako `aborted`. Po odpowiedzi poniżej 500 (404, poda już nie ma) lub braku odpowiedzi (błąd TLS lub sieci między Runnerem a API) attach nie jest ponawiany, a zadanie kończy się tym błędem, jak wcześniej. Wstrzymanie lub wznowienie, zapisywane na ten sam stdin, jest ponawiane w ten sam sposób.
+
+Po upływie `RTE_JOB_ATTACH_RETRY_SECONDS` zadanie kończy się błędem z komunikatem API i liczbą prób, a jego pod jest usuwany. Runner zapisuje w logu komunikat przy pierwszej ponownej próbie oraz gdy attach otworzy się po kilku próbach, z czasem, jaki to zajęło, by według niego dostroić ustawienie. Tam, gdzie zatwierdzenie certyfikatów trwa dłużej, zwiększ obie wartości:
+
+```yaml
+env:
+  - name: RTE_JOB_ATTACH_RETRY_SECONDS
+    value: "300"
+  - name: RTE_JOB_ATTACH_BACKOFF_SECONDS
+    value: "5"
+```
+
+Każda z nich to całkowita liczba sekund, `RTE_JOB_ATTACH_RETRY_SECONDS` od 0 do 3600 (0 oznacza brak ponawiania), a `RTE_JOB_ATTACH_BACKOFF_SECONDS` od 1 do 60: inna wartość zatrzymuje Runnera przy starcie, z nazwą zmiennej; z Helmem odrzuca ją chart. W charcie są to `containers.rte.podPerJob.attachRetrySeconds` i `attachBackoffSeconds`; wartość pozostawiona pusta nie jest zapisywana i obowiązuje wartość domyślna Runnera:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      attachRetrySeconds: 300
+      attachBackoffSeconds: 5
+```

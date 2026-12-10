@@ -3,7 +3,7 @@ layout: default
 title: Definições
 parent: Runner AnsibleForms
 nav_order: 2
-translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
+translated_from: 1f71aaef1981510568778c66c9006e574bb6919e
 ---
 
 # As definições do runner
@@ -71,6 +71,8 @@ Estas só são lidas com o motor `kubernetes`.
 | `RTE_JOB_AFFINITY` | A `affinity` dos pods das tarefas, um objeto JSON; um claim ReadWriteOnce de `RTE_JOB_MOUNTS` continua a fixá-los ao nó do Runner |
 | `RTE_JOB_PRIORITY_CLASS_NAME` | A priority class dos pods das tarefas |
 | `RTE_JOB_RESOURCES` | Os `resources` do contentor de uma tarefa e do seu init container `agent`, um objeto JSON de `requests` e `limits` (predefinição: nenhum, por isso uma LimitRange dá as suas predefinições) |
+| `RTE_JOB_ATTACH_RETRY_SECONDS` | Durante quanto tempo o attach do pod de uma tarefa é tentado de novo enquanto a API responde 5xx, como num nó recém-adicionado (ver [Uma tarefa num nó recém-adicionado](kubernetes.html#a-job-on-a-node-just-added)), em segundos inteiros de 0 a 3600, 0 para não tentar de novo (predefinição: 120) |
+| `RTE_JOB_ATTACH_BACKOFF_SECONDS` | A espera mais longa entre duas tentativas desse attach, em segundos inteiros de 1 a 60 (predefinição: 2) |
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Runner AnsibleForms
 nav_order: 4
-translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
+translated_from: cd41b4abef471ab8cc9cb8c767a4417e3c4b1d89
 ---
 
 # Le runner sur Kubernetes
@@ -38,6 +38,7 @@ Le chart AnsibleForms exécute le Runner par défaut, comme runner du pod serveu
 | `containers.rte.podPerJob.mounts` | Des chemins des volumes du Runner dans le pod de chaque job : `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | Où tournent les pods des jobs, comme l'explique [Placer les pods des jobs](#placing-the-jobs-pods) (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
 | `containers.rte.podPerJob.resources` | Les requests et limits du conteneur du job et de son init container `agent` (`RTE_JOB_RESOURCES`) |
+| `containers.rte.podPerJob.attachRetrySeconds`, `attachBackoffSeconds` | Pendant combien de temps l'attach au pod d'un job est réessayé, et le délai maximal entre deux tentatives, comme l'explique [Un job sur un nœud qui vient d'être ajouté](#a-job-on-a-node-just-added) (`RTE_JOB_ATTACH_RETRY_SECONDS`, `RTE_JOB_ATTACH_BACKOFF_SECONDS`) |
 | `containers.rte.image` | L'image qu'exécutent les pods des jobs, le `RTE_IMAGE` du Runner |
 
 Une installation complète, l'application avec son MySQL, exécute le Runner à côté de l'application dans le pod serveur, sans rien de plus à régler :
@@ -213,3 +214,31 @@ containers:
 ```
 
 `containers.server` place toujours le propre pod du Runner, et `containers.rte.resources` dimensionne le conteneur du Runner, pas ceux des jobs.
+
+---
+
+## Un job sur un nœud qui vient d'être ajouté
+
+Le Runner écrit le job sur le stdin de son pod via l'attach de l'API, que l'API transmet au kubelet du nœud. Sur un cluster dont les kubelets demandent leur certificat serveur à l'API, comme ceux d'EKS, un nœud qui vient d'être ajouté (par Karpenter ou un cluster autoscaler) est Ready et reçoit des pods avant que ce certificat soit approuvé : d'ici là, l'API répond à cet attach par une erreur 500, et le job échouait avec `expected handshake response status code 101 but got 500`. Sur EKS, le plan de contrôle approuve lui-même ces certificats, souvent entre 30 s et une minute après la demande du nœud.
+
+Depuis le Runner 7.11.0, un attach auquel l'API répond par un 5xx est réessayé, pendant au plus `RTE_JOB_ATTACH_RETRY_SECONDS` (120 par défaut) : l'attente entre deux tentatives commence à une seconde et double à chaque fois, jusqu'à `RTE_JOB_ATTACH_BACKOFF_SECONDS` (2 par défaut), et la dernière tentative a lieu au bout de ce délai. Chaque nouvelle tentative envoie le job en entier. Entre deux tentatives, le Runner consulte le pod et abandonne si le conteneur du job ou son pod s'est terminé, en indiquant comment il s'est terminé ; une interruption met fin aux tentatives sur-le-champ, et le job se termine `aborted`. Après une réponse inférieure à 500 (un 404 : le pod a disparu) ou en l'absence de réponse (une erreur TLS ou réseau entre le Runner et l'API), l'attach n'est pas réessayé, et le job échoue avec cette erreur, comme avant. Une pause ou une reprise, écrite sur le même stdin, est réessayée de la même façon.
+
+Au-delà de `RTE_JOB_ATTACH_RETRY_SECONDS`, le job échoue avec le message de l'API et le nombre de tentatives effectuées, et son pod est supprimé. Le Runner journalise la première nouvelle tentative, puis l'ouverture d'un attach après plusieurs tentatives, avec le temps qu'il a fallu : de quoi ajuster le réglage. Là où les certificats mettent plus longtemps à être approuvés, augmentez les deux :
+
+```yaml
+env:
+  - name: RTE_JOB_ATTACH_RETRY_SECONDS
+    value: "300"
+  - name: RTE_JOB_ATTACH_BACKOFF_SECONDS
+    value: "5"
+```
+
+Toutes deux sont des nombres entiers de secondes, `RTE_JOB_ATTACH_RETRY_SECONDS` de 0 à 3600 (0 pour ne pas réessayer) et `RTE_JOB_ATTACH_BACKOFF_SECONDS` de 1 à 60 : toute autre valeur arrête le Runner dès son démarrage, avec un message qui nomme la variable ; avec Helm, c'est le chart qui la refuse. Dans le chart, ce sont `containers.rte.podPerJob.attachRetrySeconds` et `attachBackoffSeconds` ; une valeur laissée vide n'est pas écrite, et la valeur par défaut du Runner s'applique :
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      attachRetrySeconds: 300
+      attachBackoffSeconds: 5
+```

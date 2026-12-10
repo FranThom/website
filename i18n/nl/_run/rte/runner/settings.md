@@ -3,7 +3,7 @@ layout: default
 title: Instellingen
 parent: AnsibleForms-runner
 nav_order: 2
-translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
+translated_from: 1f71aaef1981510568778c66c9006e574bb6919e
 ---
 
 # De instellingen van de runner
@@ -71,6 +71,8 @@ Deze worden alleen gelezen op de engine `kubernetes`.
 | `RTE_JOB_AFFINITY` | De `affinity` van de pods van de jobs, een JSON-object; een claim ReadWriteOnce van `RTE_JOB_MOUNTS` pint ze nog steeds vast op de node van de Runner |
 | `RTE_JOB_PRIORITY_CLASS_NAME` | De priority class van de pods van de jobs |
 | `RTE_JOB_RESOURCES` | De `resources` van de container van een job en van zijn init container `agent`, een JSON-object van `requests` en `limits` (standaard: geen, zodat een LimitRange zijn standaardwaarden geeft) |
+| `RTE_JOB_ATTACH_RETRY_SECONDS` | Hoe lang de attach van de pod van een job opnieuw geprobeerd wordt zolang de API er 5xx op antwoordt, zoals op een net toegevoegde node (zie [Een job op een net toegevoegde node](kubernetes.html#a-job-on-a-node-just-added)), hele seconden van 0 tot 3600, 0 voor geen nieuwe poging (standaard: 120) |
+| `RTE_JOB_ATTACH_BACKOFF_SECONDS` | De langste wachttijd tussen twee pogingen van die attach, hele seconden van 1 tot 60 (standaard: 2) |
 
 ---
 

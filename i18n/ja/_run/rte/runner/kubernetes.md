@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: AnsibleForms ランナー
 nav_order: 4
-translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
+translated_from: cd41b4abef471ab8cc9cb8c767a4417e3c4b1d89
 ---
 
 # Kubernetes 上のランナー
@@ -38,6 +38,7 @@ AnsibleForms のチャートは既定で Runner を実行します。サーバ�
 | `containers.rte.podPerJob.mounts` | 各ジョブの Pod に渡す Runner のボリュームのパス： `path` 、 `mountPath` 、 `readWrite` （ `RTE_JOB_MOUNTS` ） |
 | `containers.rte.podPerJob.nodeSelector` 、 `tolerations` 、 `affinity` 、 `priorityClassName` | ジョブの Pod を動かす場所。 [ジョブの Pod の配置](#placing-the-jobs-pods) で説明します（ `RTE_JOB_NODE_SELECTOR` 、 `RTE_JOB_TOLERATIONS` 、 `RTE_JOB_AFFINITY` 、 `RTE_JOB_PRIORITY_CLASS_NAME` ） |
 | `containers.rte.podPerJob.resources` | ジョブのコンテナーとその init コンテナー `agent` のリクエストとリミット（ `RTE_JOB_RESOURCES` ） |
+| `containers.rte.podPerJob.attachRetrySeconds` 、 `attachBackoffSeconds` | ジョブの Pod への attach を再試行する時間と、2 回の試行のあいだの最長の待ち時間。 [追加されたばかりのノード上のジョブ](#a-job-on-a-node-just-added) で説明します（ `RTE_JOB_ATTACH_RETRY_SECONDS` 、 `RTE_JOB_ATTACH_BACKOFF_SECONDS` ） |
 | `containers.rte.image` | ジョブの Pod が動かすイメージ。Runner の `RTE_IMAGE` |
 
 フルインストール（アプリとその MySQL）では、サーバー Pod の中でアプリの隣に Runner が動きます。追加の設定は不要です。
@@ -213,3 +214,31 @@ containers:
 ```
 
 `containers.server` は引き続き Runner 自身の Pod を配置し、 `containers.rte.resources` はジョブではなく Runner のコンテナーのサイズを決めます。
+
+---
+
+## 追加されたばかりのノード上のジョブ
+
+Runner は API の attach を通じてジョブを Pod の標準入力に書き込み、API はそれをノードの kubelet に渡します。EKS のように kubelet がサービング証明書を API に要求するクラスターでは、Karpenter やクラスターオートスケーラーで追加されたばかりのノードが、その証明書が承認される前に Ready になり、Pod を受け入れます。承認されるまで API はその attach に 500 を返し、ジョブは `expected handshake response status code 101 but got 500` で失敗していました。EKS ではコントロールプレーン自身がこれらの証明書を承認し、多くの場合ノードが要求してから 30 秒から 1 分かかります。
+
+Runner 7.11.0 から、API が 5xx を返した attach は、最大で `RTE_JOB_ATTACH_RETRY_SECONDS` （既定 120）のあいだ再試行されます。2 回の試行のあいだの待ち時間は 1 秒から始まって倍になり、 `RTE_JOB_ATTACH_BACKOFF_SECONDS` （既定 2）まで伸び、最後の試行はその時間の終わりに行われます。再試行ではジョブ全体を送ります。Runner は試行のあいだに Pod を読み、ジョブのコンテナーまたは Pod が終了していれば、その終わり方を示してあきらめます。中止すると再試行はすぐに終わり、ジョブは `aborted` で終了します。500 未満の応答（404、Pod の消失）や応答がない場合（Runner と API のあいだの TLS やネットワークのエラー）は attach を再試行せず、これまでどおりジョブはそのエラーを示して失敗します。同じ標準入力に書き込まれる一時停止と再開も、同じように再試行されます。
+
+`RTE_JOB_ATTACH_RETRY_SECONDS` を過ぎると、ジョブは API のメッセージと試行回数を示して失敗し、その Pod は削除されます。Runner は最初の再試行のときと、何回かの試行のあとに attach が開いたときに、かかった時間とともに notice をログに出すので、設定の調整に使えます。証明書の承認に時間がかかる環境では、両方を増やします。
+
+```yaml
+env:
+  - name: RTE_JOB_ATTACH_RETRY_SECONDS
+    value: "300"
+  - name: RTE_JOB_ATTACH_BACKOFF_SECONDS
+    value: "5"
+```
+
+どちらも整数の秒数で、 `RTE_JOB_ATTACH_RETRY_SECONDS` は 0 から 3600（0 なら再試行なし）、 `RTE_JOB_ATTACH_BACKOFF_SECONDS` は 1 から 60 です。ほかの値では、Runner は起動時にその変数名を示して停止し、Helm ではチャートがその値を拒否します。チャートでは `containers.rte.podPerJob.attachRetrySeconds` と `attachBackoffSeconds` です。空のままにした値は書き込まれず、Runner の既定値が使われます。
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      attachRetrySeconds: 300
+      attachBackoffSeconds: 5
+```

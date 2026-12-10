@@ -3,7 +3,7 @@ layout: default
 title: 設定
 parent: AnsibleForms ランナー
 nav_order: 2
-translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
+translated_from: 1f71aaef1981510568778c66c9006e574bb6919e
 ---
 
 # ランナーの設定
@@ -71,6 +71,8 @@ Runner とコントローラーの接続方法を決める設定です。常に�
 | `RTE_JOB_AFFINITY` | ジョブの Pod の `affinity` 。JSON オブジェクト。 `RTE_JOB_MOUNTS` の ReadWriteOnce のクレームがあれば、それでも Runner のノードに固定されます |
 | `RTE_JOB_PRIORITY_CLASS_NAME` | ジョブの Pod の PriorityClass |
 | `RTE_JOB_RESOURCES` | ジョブのコンテナーとその init コンテナー `agent` の `resources` 。 `requests` と `limits` の JSON オブジェクト（既定：なし。LimitRange が既定値を与えます） |
+| `RTE_JOB_ATTACH_RETRY_SECONDS` | API が 5xx を返すあいだ、ジョブの Pod への attach を再試行する時間。追加されたばかりのノードで起こります（[追加されたばかりのノード上のジョブ](kubernetes.html#a-job-on-a-node-just-added)を参照）。0 から 3600 の整数の秒数で、0 なら再試行なし（既定：120） |
+| `RTE_JOB_ATTACH_BACKOFF_SECONDS` | その attach の 2 回の試行のあいだの最長の待ち時間。1 から 60 の整数の秒数（既定：2） |
 
 ---
 

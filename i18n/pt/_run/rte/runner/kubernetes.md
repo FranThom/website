@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: Runner AnsibleForms
 nav_order: 4
-translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
+translated_from: cd41b4abef471ab8cc9cb8c767a4417e3c4b1d89
 ---
 
 # O runner em Kubernetes
@@ -38,6 +38,7 @@ O chart do AnsibleForms corre o Runner por predefinição, como o runner do pod 
 | `containers.rte.podPerJob.mounts` | Caminhos dos volumes do Runner no pod de cada tarefa: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | Onde correm os pods das tarefas, como explica [Colocar os pods das tarefas](#placing-the-jobs-pods) (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
 | `containers.rte.podPerJob.resources` | Os requests e limits do contentor da tarefa e do seu init container `agent` (`RTE_JOB_RESOURCES`) |
+| `containers.rte.podPerJob.attachRetrySeconds`, `attachBackoffSeconds` | Durante quanto tempo o attach do pod de uma tarefa é tentado de novo, e a espera mais longa entre duas tentativas, como explica [Uma tarefa num nó recém-adicionado](#a-job-on-a-node-just-added) (`RTE_JOB_ATTACH_RETRY_SECONDS`, `RTE_JOB_ATTACH_BACKOFF_SECONDS`) |
 | `containers.rte.image` | A imagem que os pods das tarefas correm, o `RTE_IMAGE` do Runner |
 
 Uma instalação completa, a aplicação com o seu MySQL, corre o Runner ao lado da aplicação no pod do servidor, sem mais nada a definir:
@@ -213,3 +214,31 @@ containers:
 ```
 
 `containers.server` continua a colocar o pod do próprio Runner, e `containers.rte.resources` dimensiona o contentor do Runner, não os das tarefas.
+
+---
+
+## Uma tarefa num nó recém-adicionado
+
+O Runner escreve a tarefa no stdin do seu pod através do attach da API, que a API passa ao kubelet do nó. Num cluster cujos kubelets pedem à API o seu certificado de serviço, como os do EKS, um nó recém-adicionado (pelo Karpenter ou por um cluster autoscaler) está Ready, e aceita pods, antes de esse certificado ser aprovado: até lá, a API responde a esse attach com um 500, e a tarefa falhava com `expected handshake response status code 101 but got 500`. No EKS é o próprio control plane que aprova estes certificados, muitas vezes entre 30 s e um minuto depois de o nó os pedir.
+
+A partir do Runner 7.11.0, um attach a que a API responde 5xx é tentado de novo, durante `RTE_JOB_ATTACH_RETRY_SECONDS` no máximo (120 por predefinição): a espera entre duas tentativas começa num segundo e duplica, até `RTE_JOB_ATTACH_BACKOFF_SECONDS` (2 por predefinição), e a última tentativa é feita no fim desse tempo. Cada nova tentativa envia a tarefa inteira. O Runner lê o pod entre duas tentativas, e desiste quando o contentor da tarefa ou o seu pod terminou, dizendo como; abortar para as tentativas de imediato, e a tarefa termina `aborted`. Depois de uma resposta abaixo de 500 (um 404, o pod já não existe), ou de nenhuma resposta (um erro de TLS ou de rede entre o Runner e a API), o attach não é tentado de novo, e a tarefa falha com esse erro, como antes. Uma pausa ou uma retoma, escritas no mesmo stdin, são tentadas de novo da mesma forma.
+
+Passado `RTE_JOB_ATTACH_RETRY_SECONDS`, a tarefa falha com a mensagem da API e quantas tentativas foram precisas, e o seu pod é removido. O Runner regista um aviso na primeira nova tentativa, e outro quando um attach abre após várias tentativas, com quanto tempo demorou, para afinar a definição. Onde os certificados demoram mais, aumente ambos:
+
+```yaml
+env:
+  - name: RTE_JOB_ATTACH_RETRY_SECONDS
+    value: "300"
+  - name: RTE_JOB_ATTACH_BACKOFF_SECONDS
+    value: "5"
+```
+
+Cada uma é um número inteiro de segundos, `RTE_JOB_ATTACH_RETRY_SECONDS` de 0 a 3600 (0 para não tentar de novo) e `RTE_JOB_ATTACH_BACKOFF_SECONDS` de 1 a 60: outro valor para o Runner no arranque, indicando a variável; com Helm, o chart recusa-o. No chart, são `containers.rte.podPerJob.attachRetrySeconds` e `attachBackoffSeconds`; um valor deixado vazio não é escrito, e aplica-se a predefinição do Runner:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      attachRetrySeconds: 300
+      attachBackoffSeconds: 5
+```

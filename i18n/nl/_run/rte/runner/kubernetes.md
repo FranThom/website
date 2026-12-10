@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: AnsibleForms-runner
 nav_order: 4
-translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
+translated_from: cd41b4abef471ab8cc9cb8c767a4417e3c4b1d89
 ---
 
 # De runner op Kubernetes
@@ -38,6 +38,7 @@ De AnsibleForms-chart draait standaard de Runner, als de runner van de serverpod
 | `containers.rte.podPerJob.mounts` | Paden van de volumes van de Runner in de pod van elke job: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | Waar de pods van de jobs draaien, zoals [De pods van de jobs plaatsen](#placing-the-jobs-pods) uitlegt (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
 | `containers.rte.podPerJob.resources` | De requests en limits van de container van de job en van zijn init container `agent` (`RTE_JOB_RESOURCES`) |
+| `containers.rte.podPerJob.attachRetrySeconds`, `attachBackoffSeconds` | Hoe lang de attach van de pod van een job opnieuw geprobeerd wordt, en de langste wachttijd tussen twee pogingen, zoals [Een job op een net toegevoegde node](#a-job-on-a-node-just-added) uitlegt (`RTE_JOB_ATTACH_RETRY_SECONDS`, `RTE_JOB_ATTACH_BACKOFF_SECONDS`) |
 | `containers.rte.image` | Het image dat de pods van de jobs draaien, de `RTE_IMAGE` van de Runner |
 
 Een volledige installatie, de app met zijn MySQL, draait de Runner naast de app in de serverpod, zonder iets extra in te stellen:
@@ -213,3 +214,31 @@ containers:
 ```
 
 `containers.server` plaatst nog steeds de eigen pod van de Runner, en `containers.rte.resources` bepaalt de grootte van de container van de Runner, niet die van de jobs.
+
+---
+
+## Een job op een net toegevoegde node
+
+De Runner schrijft de job op de stdin van zijn pod via de attach van de API, die de API doorgeeft aan de kubelet van de node. Op een cluster waarvan de kubelets hun serving-certificaat bij de API aanvragen, zoals die van EKS, is een net toegevoegde node (door Karpenter of een cluster autoscaler) Ready en neemt hij pods aan voordat dat certificaat goedgekeurd is: tot dan antwoordt de API op die attach met een 500, en mislukte de job met `expected handshake response status code 101 but got 500`. Op EKS keurt het control plane deze certificaten zelf goed, vaak 30 s tot een minuut nadat de node erom vraagt.
+
+Vanaf Runner 7.11.0 wordt een attach waarop de API 5xx antwoordt opnieuw geprobeerd, gedurende hoogstens `RTE_JOB_ATTACH_RETRY_SECONDS` (standaard 120): de wachttijd tussen twee pogingen begint bij een seconde en verdubbelt, tot `RTE_JOB_ATTACH_BACKOFF_SECONDS` (standaard 2), en de laatste poging gebeurt aan het eind van die tijd. Elke nieuwe poging stuurt de hele job. De Runner leest de pod tussen twee pogingen, en geeft het op als de container van de job of zijn pod beëindigd is, en zegt hoe; een afbreking beëindigt de pogingen meteen, en de job eindigt als `aborted`. Na een antwoord onder 500 (een 404, de pod is weg), of helemaal geen antwoord (een TLS- of netwerkfout tussen de Runner en de API), wordt de attach niet opnieuw geprobeerd, en mislukt de job met die fout, zoals voorheen. Een pauze of een hervatting, geschreven op dezelfde stdin, wordt op dezelfde manier opnieuw geprobeerd.
+
+Na `RTE_JOB_ATTACH_RETRY_SECONDS` mislukt de job met het bericht van de API en het aantal pogingen, en wordt zijn pod verwijderd. De Runner logt een notice bij de eerste nieuwe poging, en nog een wanneer een attach na meerdere pogingen opengaat, met hoe lang dat duurde, om de instelling op af te stemmen. Waar certificaten langer duren, verhoog ze allebei:
+
+```yaml
+env:
+  - name: RTE_JOB_ATTACH_RETRY_SECONDS
+    value: "300"
+  - name: RTE_JOB_ATTACH_BACKOFF_SECONDS
+    value: "5"
+```
+
+Elke is een geheel aantal seconden, `RTE_JOB_ATTACH_RETRY_SECONDS` van 0 tot 3600 (0 voor geen nieuwe poging) en `RTE_JOB_ATTACH_BACKOFF_SECONDS` van 1 tot 60: een andere waarde stopt de Runner bij zijn start, met de naam van de variabele; met Helm weigert de chart hem. In de chart zijn het `containers.rte.podPerJob.attachRetrySeconds` en `attachBackoffSeconds`; een leeg gelaten waarde wordt niet geschreven, en de standaardwaarde van de Runner geldt:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      attachRetrySeconds: 300
+      attachBackoffSeconds: 5
+```

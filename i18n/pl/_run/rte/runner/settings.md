@@ -3,7 +3,7 @@ layout: default
 title: Ustawienia
 parent: Runner AnsibleForms
 nav_order: 2
-translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
+translated_from: 1f71aaef1981510568778c66c9006e574bb6919e
 ---
 
 # Ustawienia runnera
@@ -71,6 +71,8 @@ Te zmienne są odczytywane tylko przy silniku `kubernetes`.
 | `RTE_JOB_AFFINITY` | `affinity` podów zadań, obiekt JSON; claim ReadWriteOnce z `RTE_JOB_MOUNTS` nadal przypina je do węzła Runnera |
 | `RTE_JOB_PRIORITY_CLASS_NAME` | Klasa priorytetu podów zadań |
 | `RTE_JOB_RESOURCES` | `resources` kontenera zadania i jego kontenera init `agent`, obiekt JSON z `requests` i `limits` (domyślnie: brak, więc domyślne wartości daje LimitRange) |
+| `RTE_JOB_ATTACH_RETRY_SECONDS` | Jak długo attach poda zadania jest ponawiany, gdy API odpowiada 5xx, jak na świeżo dodanym węźle (zob. [Zadanie na świeżo dodanym węźle](kubernetes.html#a-job-on-a-node-just-added)), całkowita liczba sekund od 0 do 3600, 0 oznacza brak ponawiania (domyślnie: 120) |
+| `RTE_JOB_ATTACH_BACKOFF_SECONDS` | Najdłuższe oczekiwanie między dwiema próbami tego attach, całkowita liczba sekund od 1 do 60 (domyślnie: 2) |
 
 ---
 

@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes
 parent: AnsibleForms 运行器
 nav_order: 4
-translated_from: 7111ebf881a435aca7999d789db2de5eb808a432
+translated_from: cd41b4abef471ab8cc9cb8c767a4417e3c4b1d89
 ---
 
 # Kubernetes 上的运行器
@@ -38,6 +38,7 @@ AnsibleForms chart 默认运行 Runner，作为服务器 pod 的运行器，也�
 | `containers.rte.podPerJob.mounts` | Runner 的卷在每个作业 pod 中的路径：`path`、`mountPath`、`readWrite`（`RTE_JOB_MOUNTS`） |
 | `containers.rte.podPerJob.nodeSelector`、`tolerations`、`affinity`、`priorityClassName` | 作业的 pod 在哪里运行，如 [放置作业的 pod](#placing-the-jobs-pods) 所述（`RTE_JOB_NODE_SELECTOR`、`RTE_JOB_TOLERATIONS`、`RTE_JOB_AFFINITY`、`RTE_JOB_PRIORITY_CLASS_NAME`） |
 | `containers.rte.podPerJob.resources` | 作业容器及其 init 容器 `agent` 的 requests 和 limits（`RTE_JOB_RESOURCES`） |
+| `containers.rte.podPerJob.attachRetrySeconds`、`attachBackoffSeconds` | 作业 pod 的 attach 被重试多长时间，以及两次尝试之间的最长等待时间，参见 [刚加入的节点上的作业](#a-job-on-a-node-just-added)（`RTE_JOB_ATTACH_RETRY_SECONDS`、`RTE_JOB_ATTACH_BACKOFF_SECONDS`） |
 | `containers.rte.image` | 作业的 pod 运行的镜像，即 Runner 的 `RTE_IMAGE` |
 
 完整安装，即应用及其 MySQL，会在服务器 pod 中、应用旁边运行 Runner，无需再做任何设置：
@@ -213,3 +214,31 @@ containers:
 ```
 
 `containers.server` 仍然决定 Runner 自己的 pod 放在哪里，而 `containers.rte.resources` 设定的是 Runner 容器的大小，而不是作业容器的大小。
+
+---
+
+## 刚加入的节点上的作业
+
+Runner 通过 API 的 attach 把作业写入其 pod 的 stdin，API 会把这个 attach 转给节点的 kubelet。在 kubelet 向 API 申请服务证书的集群上（EKS 即是如此），刚加入的节点（由 Karpenter 或集群自动扩缩器加入）在该证书获批之前就已是 Ready 并接收 pod：在此之前，API 对该 attach 返回 500，以往作业会以 `expected handshake response status code 101 but got 500` 失败。在 EKS 上，这些证书由控制平面自己批准，通常在节点请求后 30 秒到一分钟。
+
+从 Runner 7.11.0 起，API 返回 5xx 的 attach 会被重试，总共最多 `RTE_JOB_ATTACH_RETRY_SECONDS`（默认 120）：两次尝试之间的等待从一秒开始并逐次翻倍，最长为 `RTE_JOB_ATTACH_BACKOFF_SECONDS`（默认 2），最后一次尝试在这段时间结束时进行。每次重试都会发送整个作业。Runner 在两次尝试之间读取 pod，若作业容器或其 pod 已结束则放弃，并说明其结束方式；中止会立即结束重试，作业以 `aborted` 结束。收到低于 500 的响应（404，pod 已不存在）或没有响应（Runner 与 API 之间的 TLS 或网络错误）时，attach 不会重试，作业会像以前一样以该错误失败。写入同一个 stdin 的暂停或恢复也会以同样的方式重试。
+
+超过 `RTE_JOB_ATTACH_RETRY_SECONDS` 后，作业会以 API 的消息和所用的尝试次数失败，其 pod 会被删除。Runner 会在第一次重试时记录一条 notice，并在 attach 经多次尝试后打开时再记录一条，附上所用时间，可据此调整该设置。在证书批准较慢的环境中，请调大这两个值：
+
+```yaml
+env:
+  - name: RTE_JOB_ATTACH_RETRY_SECONDS
+    value: "300"
+  - name: RTE_JOB_ATTACH_BACKOFF_SECONDS
+    value: "5"
+```
+
+两者都是整数秒，`RTE_JOB_ATTACH_RETRY_SECONDS` 从 0 到 3600（0 表示不重试），`RTE_JOB_ATTACH_BACKOFF_SECONDS` 从 1 到 60：其他值会让 Runner 在启动时停止，并指出该变量；使用 Helm 时，chart 会拒绝该值。在 chart 中，它们是 `containers.rte.podPerJob.attachRetrySeconds` 和 `attachBackoffSeconds`；留空的值不会写入，使用 Runner 的默认值：
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      attachRetrySeconds: 300
+      attachBackoffSeconds: 5
+```

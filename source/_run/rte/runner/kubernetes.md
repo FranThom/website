@@ -37,6 +37,7 @@ The AnsibleForms chart runs the Runner by default, as the runner of the server p
 | `containers.rte.podPerJob.mounts` | Paths of the Runner's volumes in every job's pod: `path`, `mountPath`, `readWrite` (`RTE_JOB_MOUNTS`) |
 | `containers.rte.podPerJob.nodeSelector`, `tolerations`, `affinity`, `priorityClassName` | Where the jobs' pods run, as [Placing the jobs' pods](#placing-the-jobs-pods) explains (`RTE_JOB_NODE_SELECTOR`, `RTE_JOB_TOLERATIONS`, `RTE_JOB_AFFINITY`, `RTE_JOB_PRIORITY_CLASS_NAME`) |
 | `containers.rte.podPerJob.resources` | The requests and limits of the job's container and its `agent` init container (`RTE_JOB_RESOURCES`) |
+| `containers.rte.podPerJob.attachRetrySeconds`, `attachBackoffSeconds` | How long the attach to a job's pod is tried again, and the longest wait between two tries, as [A job on a node just added](#a-job-on-a-node-just-added) explains (`RTE_JOB_ATTACH_RETRY_SECONDS`, `RTE_JOB_ATTACH_BACKOFF_SECONDS`) |
 | `containers.rte.image` | The image the jobs' pods run, the Runner's `RTE_IMAGE` |
 
 A full install, the app with its MySQL, runs the Runner next to the app in the server pod, with nothing more to set:
@@ -212,3 +213,31 @@ containers:
 ```
 
 `containers.server` still places the Runner's own pod, and `containers.rte.resources` sizes the Runner's container, not the jobs'.
+
+---
+
+## A job on a node just added
+
+The Runner writes the job on its pod's stdin through the API's attach, which the API passes to the node's kubelet. On a cluster whose kubelets ask the API for their serving certificate, as EKS's do, a node just added (by Karpenter or a cluster autoscaler) is Ready, and takes pods, before that certificate is approved: until it is, the API answers that attach with a 500, and the job failed with `expected handshake response status code 101 but got 500`. On EKS the control plane approves these certificates itself, often 30 s to a minute after the node asks.
+
+From Runner 7.11.0 on, an attach the API answers 5xx is tried again, for `RTE_JOB_ATTACH_RETRY_SECONDS` at most (120 by default): the wait between two tries starts at a second and doubles, up to `RTE_JOB_ATTACH_BACKOFF_SECONDS` (2 by default), and the last try is made at the end of that time. A retry sends the whole job. The Runner reads the pod between two tries, and gives up when the job's container or its pod ended, saying how; an abort ends the retries at once, and the job ends `aborted`. After an answer below 500 (a 404, the pod gone), or none at all (a TLS or network error between the Runner and the API), the attach is not tried again, and the job fails with that error, as before. A pause or a resume, written on the same stdin, is tried again the same way.
+
+Past `RTE_JOB_ATTACH_RETRY_SECONDS` the job fails with the API's message and how many tries it took, and its pod is removed. The Runner logs a notice at the first retry, and another when an attach opens after several tries, with how long it took, to tune the setting by. Where certificates take longer, raise both:
+
+```yaml
+env:
+  - name: RTE_JOB_ATTACH_RETRY_SECONDS
+    value: "300"
+  - name: RTE_JOB_ATTACH_BACKOFF_SECONDS
+    value: "5"
+```
+
+Each is a whole number of seconds, `RTE_JOB_ATTACH_RETRY_SECONDS` from 0 to 3600 (0 for no retry) and `RTE_JOB_ATTACH_BACKOFF_SECONDS` from 1 to 60: another value stops the Runner at its start, naming the variable; with Helm, the chart refuses it. In the chart, they are `containers.rte.podPerJob.attachRetrySeconds` and `attachBackoffSeconds`; a value left empty is not written, and the Runner's default applies:
+
+```yaml
+containers:
+  rte:
+    podPerJob:
+      attachRetrySeconds: 300
+      attachBackoffSeconds: 5
+```

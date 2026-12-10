@@ -3,7 +3,7 @@ layout: default
 title: Paramètres
 parent: Runner AnsibleForms
 nav_order: 2
-translated_from: 10d70df3e31da54ceb05bdfc4c7040208b151715
+translated_from: 1f71aaef1981510568778c66c9006e574bb6919e
 ---
 
 # Les paramètres du runner
@@ -71,6 +71,8 @@ Ceux-ci ne sont lus qu'avec le moteur `kubernetes`.
 | `RTE_JOB_AFFINITY` | L'`affinity` des pods des jobs, un objet JSON ; un claim ReadWriteOnce de `RTE_JOB_MOUNTS` continue de les attacher au nœud du Runner |
 | `RTE_JOB_PRIORITY_CLASS_NAME` | La priority class des pods des jobs |
 | `RTE_JOB_RESOURCES` | Les `resources` du conteneur d'un job et de son init container `agent`, un objet JSON de `requests` et `limits` (par défaut : aucune, un LimitRange leur donne donc ses valeurs par défaut) |
+| `RTE_JOB_ATTACH_RETRY_SECONDS` | Pendant combien de temps l'attach au pod d'un job est réessayé tant que l'API y répond par un 5xx, comme sur un nœud qui vient d'être ajouté (voir [Un job sur un nœud qui vient d'être ajouté](kubernetes.html#a-job-on-a-node-just-added)), un nombre entier de secondes, de 0 à 3600, 0 pour ne pas réessayer (par défaut : 120) |
+| `RTE_JOB_ATTACH_BACKOFF_SECONDS` | Le délai maximal entre deux tentatives de cet attach, un nombre entier de secondes, de 1 à 60 (par défaut : 2) |
 
 ---
 
